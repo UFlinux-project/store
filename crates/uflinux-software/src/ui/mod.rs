@@ -68,6 +68,7 @@ use crate::ui::pages::installed::Installed;
 use crate::ui::pages::repositories::Repositories;
 use crate::ui::pages::updates::Updates;
 use crate::ui::system::Call;
+use crate::ui::system::Repository;
 use crate::ui::worker::Reply;
 use crate::ui::worker::Request;
 use crate::ui::worker::Which;
@@ -606,6 +607,9 @@ impl Store {
         );
     }
 
+    /// The repository page's add box. What happens depends on what was typed and the page
+    /// cannot know, so the decision is here: a flatpak repository becomes a remote, anything
+    /// else becomes a line in the file the helper owns.
     pub fn add_remote(&self, url: &str) {
         if self.jobs.busy() {
             self.toast("Another change is still running.");
@@ -614,15 +618,25 @@ impl Store {
         let weak = self.weak.clone();
         let system = self.system.clone();
         let url = url.to_string();
-        let name = remote_name(&url);
+        let scope = self.prefs.borrow().flatpak_scope;
         self.jobs.run(
             &format!("Adding {url}"),
             move |_| {
-                helper_said(system.call(&Call::AddRemote {
-                    name,
-                    url,
-                    scope: Scope::System,
-                }))
+                if !is_flatpak_repository(&url) {
+                    return helper_said(system.call(&Call::SetRepository {
+                        url,
+                        operation: Repository::Add,
+                    }))
+                    .map(|words| format!("{words} · refresh the catalogue to see what it offers"));
+                }
+                if scope == Scope::System {
+                    let name = remote_name(&url);
+                    return helper_said(system.call(&Call::AddRemote { name, url }));
+                }
+                // A remote in `~/.local/share` is the person's own file, so libflatpak writes
+                // it and no polkit prompt appears for something they already own.
+                ufstore_flatpak::installs::add_remote(&new_remote(&url, scope))
+                    .map(|()| format!("{url} added to your own installation"))
             },
             move |ok, words| {
                 if let Some(store) = weak.upgrade() {
@@ -646,7 +660,14 @@ impl Store {
         let name = name.to_string();
         self.jobs.run(
             &format!("Removing {name}"),
-            move |_| helper_said(system.call(&Call::RemoveRemote { name, scope })),
+            move |_| {
+                if scope == Scope::System {
+                    return helper_said(system.call(&Call::RemoveRemote { name }));
+                }
+                // The helper only writes the system installation; this one is the person's.
+                ufstore_flatpak::installs::remove_remote(Scope::User, &name)
+                    .map(|()| format!("{name} removed from your own installation"))
+            },
             move |ok, words| {
                 if let Some(store) = weak.upgrade() {
                     store.toast(&words);
@@ -669,7 +690,12 @@ impl Store {
         self.jobs.run(
             &format!("{} {url}", if enabled { "Enabling" } else { "Disabling" }),
             move |_| {
-                helper_said(system.call(&Call::SetRepository { url, enabled }))
+                let operation = if enabled {
+                    Repository::Enable
+                } else {
+                    Repository::Disable
+                };
+                helper_said(system.call(&Call::SetRepository { url, operation }))
                     .map(|words| format!("{words} · refresh the catalogue to see what it offers"))
             },
             move |ok, words| {
@@ -1008,7 +1034,15 @@ fn plan(offering: &Offering, action: Action) -> Option<Call> {
     if !through_helper {
         return None;
     }
-    let (source_key, package) = (offering.source_key.clone(), offering.package.clone());
+    // apk is named by package and libflatpak by `name/arch/branch`, so the flatpak half of an
+    // entry is turned into a ref here rather than at the helper, which has no way to know the
+    // machine's architecture.
+    let package = if offering.kind == ufstore_core::SourceKind::Apk {
+        offering.package.clone()
+    } else {
+        triple_of(offering)
+    };
+    let source_key = offering.source_key.clone();
     Some(match action {
         // Install and update are separate methods on the bus because the helper checks the
         // opposite precondition in each: a transaction that fails because the package is already
@@ -1026,6 +1060,33 @@ fn plan(offering: &Offering, action: Action) -> Option<Call> {
             package,
         },
     })
+}
+
+/// Whether an address typed into the add box is a flatpak repository rather than a line for
+/// apk. A `.flatpakrepo` file is unambiguous and so are the project's two known flatpak hosts;
+/// everything else is apk's, because apk will read any line and libflatpak will not fetch any
+/// address. A person adding a third-party flatpak repository writes the `.flatpakrepo` URL.
+fn is_flatpak_repository(url: &str) -> bool {
+    url.ends_with(".flatpakrepo")
+        || matches!(
+            ufstore_core::classify_url(url),
+            ufstore_core::Origin::Flathub | ufstore_core::Origin::Flatpark
+        )
+}
+
+/// A remote as libflatpak should write it, for the installation the person prefers. The title
+/// is left out: the page shows the host part of the address until the remote itself says
+/// otherwise, and a title invented here would be a lie that outlives the guess.
+fn new_remote(url: &str, scope: Scope) -> ufstore_flatpak::remotes::RemoteEntry {
+    ufstore_flatpak::remotes::RemoteEntry {
+        name: remote_name(url),
+        url: Some(url.to_string()),
+        title: None,
+        homepage: None,
+        comment: None,
+        disabled: false,
+        scope,
+    }
 }
 
 /// The flatpak remote an offering comes from: `flatpak:flathub` is `flathub`.

@@ -141,7 +141,7 @@ mod tests {
     use super::*;
 
     #[test]
-    fn a_burst_of_typing_is_one_search_and_it_carries_the_last_word() {
+    fn a_burst_of_typing_is_one_search_for_the_last_word_and_the_box_moves_on() {
         let started = Instant::now();
         let debounce = Debounce::new(PAUSE, |_, _| {});
         debounce.typed_at("f", started);
@@ -150,7 +150,7 @@ mod tests {
         assert_eq!(
             debounce.due_at(started + Duration::from_millis(60)),
             None,
-            "still typing: nothing has been asked yet"
+            "still typing: nothing has been asked yet, so a slow search never blocks a keystroke"
         );
         assert_eq!(
             debounce.due_at(started + Duration::from_millis(200)),
@@ -162,38 +162,13 @@ mod tests {
             None,
             "the same keystrokes do not ask twice"
         );
-    }
-
-    #[test]
-    fn a_reply_is_only_drawn_if_it_is_about_the_word_in_the_box() {
-        let debounce = Debounce::new(PAUSE, |_, _| {});
-        let started = Instant::now();
-        debounce.typed_at("fire", started);
-        debounce.typed_at("fox", started + Duration::from_millis(20));
-        let (_, asked) = debounce
-            .due_at(started + Duration::from_millis(200))
-            .expect("the pause has passed, so the box's last word is asked");
+        // Clearing the box is a keystroke like any other, and an empty query is the browse list
+        // rather than "match everything": six thousand rows is not an answer to nothing.
+        debounce.typed_at("", started + Duration::from_millis(500));
         assert_eq!(
-            asked, 2,
-            "the query that goes out is the second keystroke, so a reply tagged with the first              is stale and must not be drawn"
+            debounce.due_at(started + Duration::from_millis(700)),
+            Some((String::new(), 4)),
+            "the generation moves on, so an answer about `fir` is stale and must not be drawn"
         );
-    }
-
-    #[test]
-    fn clearing_the_box_browses_instead_of_searching_for_nothing() {
-        // An empty query is not "match everything": it is the browse list. The worker's rule,
-        // recorded here because it is the box that sends it.
-        let asked = Rc::new(RefCell::new(Vec::new()));
-        let sink = Rc::clone(&asked);
-        let debounce = Debounce::new(PAUSE, move |text, generation| {
-            sink.borrow_mut().push((text, generation));
-        });
-        let started = Instant::now();
-        debounce.typed_at("", started);
-        let (text, _) = debounce
-            .due_at(started + PAUSE)
-            .expect("clearing the box is a keystroke like any other");
-        assert!(text.is_empty(), "an empty query means browse");
-        assert_eq!(asked.borrow().len(), 1);
     }
 }

@@ -327,15 +327,6 @@ mod tests {
             "the toast says what came back: {}",
             report.summary()
         );
-        assert!(
-            report.built_line().contains("connection timed out"),
-            "the page's line carries the helper's own reason"
-        );
-    }
-
-    #[test]
-    fn a_source_that_did_not_answer_is_named_rather_than_counted_away() {
-        let report = parse(FULL).expect("the shape the helper writes");
         let failures: Vec<&Source> = report.failures().collect();
         assert_eq!(failures.len(), 1, "one source failed out of three");
         assert_eq!(failures[0].key, "apk:community");
@@ -346,42 +337,43 @@ mod tests {
         );
         assert!(
             report.summary().contains("apk:community"),
-            "the summary names the source: {}",
+            "a source that did not answer is named, never counted away: {}",
             report.summary()
         );
-    }
-
-    #[test]
-    fn a_change_word_this_store_does_not_know_is_still_a_problem() {
+        assert!(
+            report.built_line().contains("connection timed out"),
+            "the page's line carries the reason, not just the count"
+        );
+        // A word this store does not know is reported rather than read as "nothing happened":
+        // the alternative is a newer helper silently turning a failed source into a success.
         let text = FULL.replace("\"change\":\"unchanged\"", "\"change\":\"reindexed\"");
-        let report = parse(&text).expect("an unknown word is not a parse failure");
-        let changed = report
+        let odd = parse(&text).expect("an unknown word is not a parse failure");
+        let changed = odd
             .sources
             .iter()
             .find(|source| source.key == "flatpak:flathub")
             .expect("the source is still listed");
         assert_eq!(changed.change, Change::Unknown("reindexed".to_string()));
-        assert!(
-            changed.change.is_problem(),
-            "a word we do not know is reported, never read as 'nothing happened'"
-        );
-    }
-
-    #[test]
-    fn a_report_from_an_older_helper_still_reads() {
-        let report =
+        assert!(changed.change.is_problem());
+        // An older helper that printed fewer fields is a shorter report, not a crash.
+        let thin =
             parse(r#"{"entries":10,"took_ms":5}"#).expect("missing fields default to nothing");
-        assert_eq!(report.entries, 10);
-        assert_eq!(report.updates, 0);
+        assert_eq!(thin.entries, 10);
+        assert_eq!(thin.updates, 0);
         assert!(
-            report.sources.is_empty(),
-            "no sources means nothing to report, not a crash"
+            thin.sources.is_empty() && thin.failures().next().is_none(),
+            "no sources means nothing to report"
         );
-        assert!(report.failures().next().is_none());
     }
 
     #[test]
-    fn a_helper_that_printed_nothing_is_an_error_and_not_an_empty_refresh() {
+    fn the_helper_is_where_the_packaging_put_it_and_silence_is_not_a_refresh() {
+        assert_eq!(helper_path(), PathBuf::from(paths::REFRESH_HELPER));
+        // SAFETY: this test owns the variable, and no other test in this binary reads it.
+        unsafe { std::env::set_var(paths::REFRESH_HELPER_ENV, "/tmp/ufs-refresh") };
+        assert_eq!(helper_path(), PathBuf::from("/tmp/ufs-refresh"));
+        // SAFETY: as above.
+        unsafe { std::env::remove_var(paths::REFRESH_HELPER_ENV) };
         // The failure this guards against is the silent one: stdout empty because the helper
         // crashed before printing, read as "refreshed, nothing changed".
         let error = parse("").expect_err("empty output is not a report");
@@ -389,16 +381,5 @@ mod tests {
             error.message().contains("refresh helper's report"),
             "{error:?}"
         );
-    }
-
-    #[test]
-    fn the_helper_is_where_the_packaging_put_it_unless_a_build_says_otherwise() {
-        let default = helper_path();
-        assert_eq!(default, PathBuf::from(paths::REFRESH_HELPER));
-        // SAFETY: this test owns the variable, and no other test in this binary reads it.
-        unsafe { std::env::set_var(paths::REFRESH_HELPER_ENV, "/tmp/ufs-refresh") };
-        assert_eq!(helper_path(), PathBuf::from("/tmp/ufs-refresh"));
-        // SAFETY: as above.
-        unsafe { std::env::remove_var(paths::REFRESH_HELPER_ENV) };
     }
 }

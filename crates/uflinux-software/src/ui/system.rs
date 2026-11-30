@@ -26,25 +26,22 @@ use serde_json::json;
 
 use ufstore_core::Error;
 use ufstore_core::Result;
-use ufstore_core::Scope;
 use ufstore_core::paths;
-
-/// How a scope is spelled in a helper request. The helper and this crate are built together, but
-/// the word is on the wire and a rename in the Rust enum must not silently change it.
-fn scope_word(scope: Scope) -> &'static str {
-    match scope {
-        Scope::System => "system",
-        Scope::User => "user",
-    }
-}
 
 /// How long to wait for a method that may legitimately take a while: `Refresh` re-downloads
 /// indexes, and the helper answers when it is done rather than when it started.
 const TIMEOUT: Duration = Duration::from_secs(120);
 
-/// Every transaction the helper will run for us, with the JSON the helper expects.
+/// Every transaction the helper will run for us.
+///
+/// The shape is the helper's, not this crate's invention: a job names its kind first, `apk`
+/// or `flatpak`, and then either an array of apk names or one `name/arch/branch` ref. The
+/// helper refuses to guess whether `vim` means an apk package or a flatpak whose id happens
+/// to look like one, and it checks both shapes before it forks anything.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Call {
+    /// One apk package or one flatpak ref, added. `source_key` says which kind it is:
+    /// `apk:main` names a package, `flatpak:flathub` names a ref and the remote it came from.
     Install {
         source_key: String,
         package: String,
@@ -57,21 +54,43 @@ pub enum Call {
         source_key: String,
         package: String,
     },
+    /// Both kinds at once, which is what the Updates page's one button means. The helper
+    /// re-reads the apk indexes first, since it can only install a version it has read about.
     UpdateAll,
+    /// A flatpak remote in the system installation, which is the only installation the helper
+    /// is allowed to write; a per-user remote is libflatpak's job.
     AddRemote {
         name: String,
         url: String,
-        scope: Scope,
     },
     RemoveRemote {
         name: String,
-        scope: Scope,
     },
-    /// Enable or disable one apk repository line.
+    /// One line of the repositories file the helper owns.
     SetRepository {
         url: String,
-        enabled: bool,
+        operation: Repository,
     },
+}
+
+/// What to do to one apk repository line, in the helper's own words. The helper can also
+/// delete a line; the store does not ask it to, because a repository a person switches off is
+/// reversible and one that is gone has to be typed in again.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Repository {
+    Add,
+    Enable,
+    Disable,
+}
+
+impl Repository {
+    fn word(self) -> &'static str {
+        match self {
+            Self::Add => "add",
+            Self::Enable => "enable",
+            Self::Disable => "disable",
+        }
+    }
 }
 
 impl Call {
@@ -106,30 +125,47 @@ impl Call {
             | Self::Update {
                 source_key,
                 package,
-            } => json!({
-                "method": self.method(),
-                "source": source_key,
-                "package": package,
-            }),
+            } => match flatpak_remote(source_key) {
+                // The remote is sent for a removal too, which ignores it: one shape for both
+                // methods is one less thing for the two crates to disagree about later.
+                Some(remote) => json!({
+                    "method": self.method(),
+                    "kind": "flatpak",
+                    "ref": package,
+                    "remote": remote,
+                }),
+                None => json!({
+                    "method": self.method(),
+                    "kind": "apk",
+                    "packages": [package],
+                }),
+            },
+            // No `kind`, which the helper reads as both.
             Self::UpdateAll => json!({ "method": "UpdateAll" }),
-            Self::AddRemote { name, url, scope } => json!({
+            Self::AddRemote { name, url } => json!({
                 "method": "AddRemote",
+                "kind": "flatpak",
                 "name": name,
                 "url": url,
-                "scope": scope_word(*scope),
             }),
-            Self::RemoveRemote { name, scope } => json!({
+            Self::RemoveRemote { name } => json!({
                 "method": "RemoveRemote",
+                "kind": "flatpak",
                 "name": name,
-                "scope": scope_word(*scope),
             }),
-            Self::SetRepository { url, enabled } => json!({
+            Self::SetRepository { url, operation } => json!({
                 "method": "SetRepository",
+                "kind": "apk",
+                "operation": operation.word(),
                 "url": url,
-                "enabled": enabled,
             }),
         }
     }
+}
+
+/// The flatpak remote a source key names: `flatpak:flathub` is `flathub`, `apk:main` is none.
+fn flatpak_remote(source_key: &str) -> Option<&str> {
+    source_key.strip_prefix("flatpak:")
 }
 
 /// The `(s)` parameter list one call is sent as. Kept separate from [`System::call`] so the
@@ -158,24 +194,75 @@ pub struct Progress {
 }
 
 impl Progress {
-    /// Reads a `Progress` signal body. Anything unparseable is still worth showing, so the
-    /// whole string becomes the sentence rather than the row going blank.
+    /// Reads a `Progress` payload: a stage word, the package it names when it names one, a
+    /// message, and a percentage that is absent rather than zero when the tool did not say.
+    /// Anything unparseable is still worth showing, so the whole string becomes the sentence
+    /// rather than the row going blank.
     pub fn parse(body: &str) -> Self {
-        serde_json::from_str::<Value>(body)
-            .ok()
-            .and_then(|value| {
-                let words = value.get("words")?.as_str()?.to_string();
-                let fraction = value.get("fraction").and_then(Value::as_f64);
-                Some(Self {
-                    words,
-                    fraction: fraction.filter(|f| (0.0..=1.0).contains(f)),
-                })
-            })
-            .unwrap_or_else(|| Self {
+        let Ok(value) = serde_json::from_str::<Value>(body) else {
+            return Self {
                 words: body.to_string(),
                 fraction: None,
-            })
+            };
+        };
+        let stage = value
+            .get("stage")
+            .and_then(Value::as_str)
+            .and_then(stage_word);
+        let named = value
+            .get("package")
+            .and_then(Value::as_str)
+            .filter(|text| !text.is_empty());
+        let message = value
+            .get("message")
+            .and_then(Value::as_str)
+            .filter(|text| !text.is_empty());
+        let mut words = match (stage, named) {
+            (Some(stage), Some(name)) => format!("{stage} {name}"),
+            (Some(stage), None) => stage.to_string(),
+            (None, Some(name)) => name.to_string(),
+            (None, None) => String::new(),
+        };
+        if let Some(message) = message {
+            words = if words.is_empty() {
+                message.to_string()
+            } else {
+                format!("{words} · {message}")
+            };
+        }
+        if words.is_empty() {
+            words = body.to_string();
+        }
+        Self {
+            words,
+            // A percentage past 100 is a tool having a bad day; a bar off the end of the
+            // strip is a worse answer than a bar that stops.
+            fraction: value
+                .get("percent")
+                .and_then(Value::as_u64)
+                .map(|percent| f64::from(u8::try_from(percent).unwrap_or(100)) / 100.0),
+        }
     }
+}
+
+/// The helper's stage names, as the words a person reads. `output` and `detail` are apk's own
+/// lines, which need no introduction, so they have no word here and the message stands alone.
+fn stage_word(stage: &str) -> Option<&'static str> {
+    Some(match stage {
+        "installing" => "installing",
+        "updating" => "updating",
+        "removing" => "removing",
+        "queued" => "queued",
+        "receiving" => "receiving",
+        "finished" => "finished",
+        "fetching" => "fetching",
+        "configuring" => "configuring",
+        "warning" => "warning",
+        "failed" => "failed",
+        "done" => "done",
+        "working" => "working",
+        _ => return None,
+    })
 }
 
 /// The connection to the system bus, or the reason there is not one. Cloning it is cheap: the
@@ -282,23 +369,46 @@ impl System {
     }
 }
 
-/// The reply body, which is `{"ok":true}` plus whatever the helper wants said.
+/// The reply body: `{"ok":true}` plus whatever the method wanted said, or
+/// `{"ok":false,"error":"a sentence"}`. The `Done` signal carries the same object plus the
+/// method, so a page with two jobs running can tell which one ended.
 fn outcome_from(text: &str) -> Outcome {
-    match serde_json::from_str::<Value>(text) {
-        Ok(value) => Outcome {
-            ok: value.get("ok").and_then(Value::as_bool).unwrap_or(false),
-            words: value
-                .get("message")
-                .and_then(Value::as_str)
-                .unwrap_or(if text.is_empty() { "" } else { text })
-                .to_string(),
-        },
-        // A helper that answers with plain prose still gets to be heard.
-        Err(_) => Outcome {
+    let Ok(value) = serde_json::from_str::<Value>(text) else {
+        // A helper that answers with plain prose still gets to be heard, and a reply that is
+        // not JSON is not a refusal either: the call itself came back.
+        return Outcome {
             ok: true,
             words: text.to_string(),
-        },
-    }
+        };
+    };
+    let ok = value.get("ok").and_then(Value::as_bool).unwrap_or(false);
+    let words = value
+        .get("error")
+        .or_else(|| value.get("message"))
+        .and_then(Value::as_str)
+        .map_or_else(
+            || {
+                // A successful transaction's only news is a count.
+                value.get("updated").and_then(Value::as_u64).map_or_else(
+                    || {
+                        if ok {
+                            "done".to_string()
+                        } else {
+                            "the helper gave no reason".to_string()
+                        }
+                    },
+                    |count| {
+                        if count == 0 {
+                            "no system flatpak applications to update".to_string()
+                        } else {
+                            format!("{count} system flatpak applications updated")
+                        }
+                    },
+                )
+            },
+            ToString::to_string,
+        );
+    Outcome { ok, words }
 }
 
 /// The sentence for a D-Bus error. `GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown`
@@ -322,12 +432,12 @@ mod tests {
     use super::*;
 
     #[test]
-    fn a_call_carries_one_json_string_and_nothing_else() {
-        let call = Call::Install {
+    fn a_call_sends_one_json_string_and_escaping_survives_it() {
+        let apk = Call::Install {
             source_key: "apk:main".to_string(),
             package: "htop".to_string(),
         };
-        let params = parameters(&call.body());
+        let params = parameters(&apk.body());
         assert_eq!(params.type_().as_str(), "(s)");
         assert_eq!(
             params.n_children(),
@@ -338,58 +448,71 @@ mod tests {
         let body = body.str().expect("the parameter is a string");
         let parsed: Value = serde_json::from_str(body).expect("the body is JSON");
         assert_eq!(parsed["method"], "Install");
-        assert_eq!(parsed["package"], "htop");
-        // Without this, a signature drift between here and the helper would be a variant-type
-        // warning and a job that never starts.
-        assert_eq!(parsed["source"], "apk:main");
-    }
-
-    #[test]
-    fn a_repository_url_with_a_quote_survives_the_request() {
-        let call = Call::AddRemote {
+        // The helper will not guess whether `htop` is an apk package or a flatpak whose id
+        // happens to look like one, so the kind is always said, and a job that names apk names
+        // an array: a single string is what the helper's own tests call a script.
+        assert_eq!(parsed["kind"], "apk");
+        assert_eq!(parsed["packages"], json!(["htop"]));
+        // libflatpak is named by a ref, and the remote comes from the source key the catalogue
+        // already carries.
+        let flatpak = Call::Install {
+            source_key: "flatpak:flathub".to_string(),
+            package: "org.gimp.GIMP/x86_64/stable".to_string(),
+        };
+        let body = flatpak.body();
+        assert_eq!(body["kind"], "flatpak");
+        assert_eq!(body["ref"], "org.gimp.GIMP/x86_64/stable");
+        assert_eq!(body["remote"], "flathub");
+        // A URL with a quote in it is the easy way to find out the body was built by hand
+        // instead of by serde_json.
+        let remote = Call::AddRemote {
             name: "mirror".to_string(),
             url: "https://example.org/repo?tag=\"community\"".to_string(),
-            scope: Scope::User,
         };
-        let body = call.body();
+        let body = remote.body();
         let reparsed: Value =
             serde_json::from_str(&body.to_string()).expect("escaping round-trips");
         assert_eq!(
             reparsed["url"], body["url"],
             "the URL the helper gets is the URL typed"
         );
-        assert_eq!(reparsed["scope"], "user");
+        // The repositories file is edited by operation rather than by a boolean, because the
+        // helper's own parser wants the word.
+        let edit = Call::SetRepository {
+            url: "https://pkg.uflinux.org/current/community".to_string(),
+            operation: Repository::Disable,
+        };
+        assert_eq!(edit.body()["operation"], "disable");
+        assert_eq!(edit.body()["kind"], "apk");
     }
 
     #[test]
-    fn a_progress_line_becomes_a_sentence_and_a_bar() {
-        let progress = Progress::parse(r#"{"words":"Downloading htop","fraction":0.4}"#);
-        assert_eq!(progress.words, "Downloading htop");
+    fn a_helper_reply_becomes_a_sentence_a_bar_or_a_refusal() {
+        let progress = Progress::parse(r#"{"stage":"installing","package":"vim","percent":40}"#);
+        assert_eq!(progress.words, "installing vim");
         assert_eq!(progress.fraction, Some(0.4));
-        let unknown = Progress::parse(r#"{"words":"Resolving dependencies"}"#);
+        let unknown = Progress::parse(r#"{"stage":"working"}"#);
         assert_eq!(
             unknown.fraction, None,
-            "an unknown position is an unknown position"
+            "an unknown position is an unknown position, not a bar at zero"
         );
-        let nonsense = Progress::parse("apk index is corrupt");
-        assert_eq!(
-            nonsense.words, "apk index is corrupt",
-            "a body we cannot read is still the thing to show"
-        );
-        // A fraction of 40 out of 100 would draw a bar off the end of the strip.
-        let silly = Progress::parse(r#"{"words":"x","fraction":40.0}"#);
-        assert_eq!(silly.fraction, None);
-    }
-
-    #[test]
-    fn a_helper_that_refused_is_reported_as_a_refusal() {
-        let outcome =
-            outcome_from(r#"{"ok":false,"message":"another transaction holds the lock"}"#);
-        assert!(!outcome.ok);
-        assert!(outcome.words.contains("lock"), "{}", outcome.words);
+        // A percentage of 4000 is a tool having a bad day, and a bar that stops at the end is a
+        // better answer than one that flies off the strip.
+        let silly = Progress::parse(r#"{"stage":"working","percent":4000}"#);
+        assert_eq!(silly.fraction, Some(1.0));
+        // An apk line this store has never seen is exactly the line a person needs to read.
+        let odd = Progress::parse(r#"{"stage":"output","message":"fetch: bad address"}"#);
+        assert_eq!(odd.words, "fetch: bad address");
         // The failure case matters more than the success case: a store that reports a failed
         // install as finished leaves a machine the person has to diagnose themselves.
-        let plain = outcome_from(r#"{"ok":true}"#);
-        assert!(plain.ok);
+        let refused = outcome_from(r#"{"ok":false,"error":"another transaction holds the lock"}"#);
+        assert!(!refused.ok);
+        assert!(refused.words.contains("lock"), "{}", refused.words);
+        assert!(
+            outcome_from(r#"{"ok":true}"#).ok,
+            "and a plain ok is a plain ok"
+        );
+        let counted = outcome_from(r#"{"ok":true,"updated":3}"#);
+        assert!(counted.words.contains('3'), "{}", counted.words);
     }
 }

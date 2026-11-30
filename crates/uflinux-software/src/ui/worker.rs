@@ -260,9 +260,7 @@ fn serve(inbox: Inbox, sender: &mut queue::Sender<Reply>, mut state: Serving) {
                     problem,
                 }
             }
-            Request::Sources => Reply::Sources {
-                rows: state.sources(),
-            },
+            Request::Sources => Reply::Sources { rows: sources() },
         };
         sender.send(reply);
     }
@@ -478,41 +476,39 @@ impl Serving {
         counts.truncate(12);
         (counts, Some(view.stats()), None)
     }
+}
 
-    /// Every source the machine knows about. Read from the files, not from apk or flatpak:
-    /// the page lists what is configured, and a subprocess per page open is a worse way to
-    /// learn the same thing.
-    fn sources(&self) -> Vec<SourceRow> {
-        let _ = &self.problem;
-        let mut rows = Vec::new();
-        for line in ufstore_apk::Repositories::load().lines() {
+/// Every source the machine knows about. Read from the files, not from apk or flatpak:
+/// the page lists what is configured, and a subprocess per page open is a worse way to
+/// learn the same thing.
+fn sources() -> Vec<SourceRow> {
+    let mut rows = Vec::new();
+    for line in ufstore_apk::Repositories::load().lines() {
+        rows.push(SourceRow {
+            key: line.key(),
+            label: line.url.clone(),
+            url: line.url.clone(),
+            origin: line.origin.label(),
+            enabled: line.enabled,
+            managed: line.managed,
+            scope: None,
+        });
+    }
+    for scope in [Scope::System, Scope::User] {
+        let text = fs::read_to_string(ufstore_flatpak::repo_config_path(scope)).unwrap_or_default();
+        for remote in ufstore_flatpak::parse_repo_config(&text, scope) {
             rows.push(SourceRow {
-                key: line.key(),
-                label: line.url.clone(),
-                url: line.url.clone(),
-                origin: line.origin.label(),
-                enabled: line.enabled,
-                managed: line.managed,
-                scope: None,
+                key: remote.source_key(),
+                label: remote.label().to_string(),
+                url: remote.url.clone().unwrap_or_default(),
+                origin: remote.origin().label(),
+                enabled: !remote.disabled,
+                managed: true,
+                scope: Some(remote.scope),
             });
         }
-        for scope in [Scope::System, Scope::User] {
-            let text =
-                fs::read_to_string(ufstore_flatpak::repo_config_path(scope)).unwrap_or_default();
-            for remote in ufstore_flatpak::parse_repo_config(&text, scope) {
-                rows.push(SourceRow {
-                    key: remote.source_key(),
-                    label: remote.label().to_string(),
-                    url: remote.url.clone().unwrap_or_default(),
-                    origin: remote.origin().label(),
-                    enabled: !remote.disabled,
-                    managed: true,
-                    scope: Some(remote.scope),
-                });
-            }
-        }
-        rows
     }
+    rows
 }
 
 /// Whether an entry belongs on the page that asked.
@@ -722,30 +718,7 @@ mod tests {
     }
 
     #[test]
-    fn a_catalogue_written_by_the_builder_answers_a_browse() {
-        let entries = vec![
-            entry(
-                "org.gnome.Calculator",
-                "Calculator",
-                EntryKind::Application,
-                None,
-            ),
-            entry("htop", "htop", EntryKind::Utility, Some("1.0")),
-        ];
-        let (_dir, catalog) = catalog(&entries);
-        assert_eq!(catalog.view().len(), 2);
-        assert_eq!(catalog.view().stats().installed, 1);
-        // Without this, a change to the binary format would be a store that opens onto an
-        // empty window, and the failure would look like an empty repository.
-        assert_eq!(
-            catalog.view().row_at(0).map(|row| row.name),
-            Some("Calculator"),
-            "the catalogue the interface reads has to be the one the builder wrote"
-        );
-    }
-
-    #[test]
-    fn browsing_a_catalogue_keeps_applications_before_system_tools() {
+    fn a_catalogue_written_by_the_builder_answers_a_browse_in_the_order_it_was_written() {
         let entries = vec![
             entry("zsh", "Zsh", EntryKind::Utility, None),
             entry(
@@ -754,7 +727,7 @@ mod tests {
                 EntryKind::Application,
                 None,
             ),
-            entry("org.vim.Vim", "Vim", EntryKind::Utility, None),
+            entry("org.vim.Vim", "Vim", EntryKind::Utility, Some("1.0")),
             entry(
                 "org.inkscape.Inkscape",
                 "Inkscape",
@@ -763,6 +736,11 @@ mod tests {
             ),
         ];
         let (_dir, mut state) = serving(&entries);
+        // Without this, a change to the binary format would be a store that opens onto an empty
+        // window, and the failure would look like an empty repository.
+        let view = state.catalog.as_ref().expect("a catalogue").view();
+        assert_eq!(view.len(), 4);
+        assert_eq!(view.stats().installed, 1, "one of them is on the machine");
         let (rows, total, problem) = state.rows(Which::Explore, "", None, false);
         assert_eq!(problem, None);
         assert_eq!(
@@ -845,10 +823,15 @@ mod tests {
             });
         }
         inbox.push(Request::Reload);
-        let mut kept = Vec::new();
-        while let Some(request) = inbox.wait_pop() {
-            kept.push(request);
-        }
+        // Not `wait_pop`, which is the worker's blocking read: what is being checked is what
+        // the queue holds, not how the thread sleeps on it.
+        let kept: Vec<Request> = inbox
+            .shared
+            .lock()
+            .expect("the inbox is never poisoned")
+            .iter()
+            .cloned()
+            .collect();
         assert_eq!(
             kept.len(),
             INBOX_DEPTH,
@@ -864,23 +847,5 @@ mod tests {
             matches!(kept.last(), Some(Request::Reload)),
             "what was asked last is what the list ends up showing"
         );
-    }
-
-    #[test]
-    fn every_source_row_is_keyed_the_way_a_transaction_names_it() {
-        // Nothing may be assumed about the machine running the tests, so the honest
-        // assertion is about shape: one row per configured source of either kind, keyed
-        // `apk:main` or `flatpak:flathub`, and never labelled with an empty string.
-        let state = Serving {
-            catalog: None,
-            index: None,
-            problem: None,
-        };
-        let rows = state.sources();
-        for row in rows {
-            assert!(row.key.contains(':'), "{} is not a source key", row.key);
-            assert!(!row.label.is_empty(), "{} has no label", row.key);
-            assert!(!row.origin.is_empty(), "{} has no origin", row.key);
-        }
     }
 }

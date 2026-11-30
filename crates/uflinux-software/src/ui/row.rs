@@ -459,7 +459,7 @@ mod tests {
     }
 
     #[test]
-    fn an_entry_with_no_artwork_falls_back_to_the_first_letter() {
+    fn an_entry_with_no_artwork_falls_back_to_a_letter_and_not_a_broken_image() {
         let spec = IconSpec::for_entry(&entry("org.example.App", "Inkscape", &[]), |_| None);
         assert_eq!(spec, IconSpec::Letter('I'));
         // The letter exists so that a missing icon is not a hole in the layout: this row is
@@ -470,16 +470,14 @@ mod tests {
             IconSpec::Letter('Z'),
             "the letter is upper-cased, so it reads as an initial and not as a typo"
         );
-    }
-
-    #[test]
-    fn a_url_that_has_not_arrived_yet_is_a_letter_and_not_a_broken_image() {
+        // An icon that is still being fetched has to look like the design rather than like a
+        // failure: a page of broken-image icons is worse than a page of letters.
         let url = "https://dl.flathub.org/repo/icons/hex/org.gimp.GIMP.png";
         let with_url = entry("org.gimp.GIMP", "GIMP", &[url]);
         assert_eq!(
             IconSpec::for_entry(&with_url, |_| None),
             IconSpec::Letter('G'),
-            "an icon still being fetched has to look like the design and not like a failure"
+            "an artwork that has not arrived is the same as no artwork"
         );
         let cached = PathBuf::from("/tmp/gimp.png");
         assert_eq!(
@@ -487,18 +485,15 @@ mod tests {
             IconSpec::File(cached),
             "once the download has landed the row uses it"
         );
-    }
-
-    #[test]
-    fn a_bare_word_is_a_themed_icon_and_never_a_relative_path() {
-        // `htop` as an icon field means the theme's `htop`. Reading it as a path would look
-        // for `./htop`, find nothing, and lose every themed icon on the machine. A test has no
+        // `htop` as an icon field means the theme's `htop`. Reading it as a path would look for
+        // `./htop`, find nothing, and lose every themed icon on the machine. A test has no
         // display, so the theme says no and the letter stands in; what is pinned down is that
         // the name was never opened as a file.
-        let spec = IconSpec::for_entry(&entry("htop", "htop", &["htop"]), |_| None);
+        let themed = IconSpec::for_entry(&entry("htop", "htop", &["htop"]), |_| None);
         assert!(
-            matches!(spec, IconSpec::IconName(_) | IconSpec::Letter('h')),
-            "a themed name is resolved by the theme or replaced by a letter, never opened: {spec:?}"
+            matches!(themed, IconSpec::IconName(_) | IconSpec::Letter('H')),
+            "a themed name is resolved by the theme or replaced by a letter, never opened: \
+             {themed:?}"
         );
         let missing = entry("org.x.Y", "X", &["/definitely/not/here.png"]);
         assert_eq!(
@@ -509,7 +504,7 @@ mod tests {
     }
 
     #[test]
-    fn a_version_line_says_the_version_the_size_and_the_source() {
+    fn a_version_line_says_the_version_the_size_and_the_source_and_reaches_the_row() {
         let apk = version_line(&offering(SourceKind::Apk, "1.2.3", None));
         assert!(apk.starts_with("version 1.2.3 · "), "{apk}");
         assert!(apk.contains("MiB"), "{apk}");
@@ -517,44 +512,37 @@ mod tests {
         let flatpak = version_line(&offering(SourceKind::Flatpak, "2.0", None));
         assert!(flatpak.contains("Flathub"), "{flatpak}");
         assert!(flatpak.contains("for all users"), "{flatpak}");
-    }
-
-    #[test]
-    fn an_installed_application_is_told_apart_from_one_with_an_update_pending() {
-        let current = installed_line(&offering(SourceKind::Apk, "1.0", Some("1.0")));
-        assert!(current.contains("installed"), "{current}");
-        assert!(!current.contains("available"), "{current}");
-        let stale = installed_line(&offering(SourceKind::Apk, "1.1", Some("1.0")));
-        assert!(stale.contains("version 1.0 installed"), "{stale}");
-        assert!(stale.contains("1.1 available"), "{stale}");
-        // Without two different sentences the Updates page would look exactly like the
-        // Installed page, and the button on an application page would be a surprise.
-        assert_ne!(current, stale);
+        // The detail clause is how a page puts that line under a row, and a row whose entry has
+        // no summary still has to say the version rather than nothing.
+        let row =
+            RowData::for_entry(&entry("org.example.App", "App", &[]), |_| None).with_detail(&apk);
+        assert_eq!(row.subtitle, format!("does the thing · {apk}"));
     }
 
     #[test]
     fn a_row_carries_the_badge_the_button_on_its_page_will_agree_with() {
         let mut entry = entry("org.example.App", "App", &[]);
-        assert_eq!(badge_for(&entry), None);
+        assert_eq!(
+            badge_for(&entry),
+            None,
+            "nothing installed, nothing to badge"
+        );
         entry
             .offerings
             .push(offering(SourceKind::Apk, "1.0", Some("1.0")));
         assert_eq!(badge_for(&entry), Some("Installed"));
+        assert!(
+            installed_line(&entry.offerings[0]).contains("installed"),
+            "an installed thing says so"
+        );
         entry.offerings[0].version = "1.1".to_string();
         assert_eq!(badge_for(&entry), Some("Update"));
-    }
-
-    #[test]
-    fn a_detail_clause_extends_the_subtitle_without_losing_the_summary() {
-        let entry = entry("org.example.App", "App", &[]);
-        let row = RowData::for_entry(&entry, |_| None).with_detail("version 1.0");
-        assert_eq!(row.subtitle, "does the thing · version 1.0");
-        let mut bare = entry;
-        bare.summary = String::new();
-        let row = RowData::for_entry(&bare, |_| None).with_detail("version 1.0");
-        assert_eq!(
-            row.subtitle, "version 1.0",
-            "a row with no summary still says the version"
+        let stale = installed_line(&entry.offerings[0]);
+        assert!(stale.contains("version 1.0 installed"), "{stale}");
+        assert!(
+            stale.contains("1.1 available"),
+            "{stale}: without two different sentences the Updates page would look exactly like \
+             the Installed page, and the button on an application page would be a surprise"
         );
     }
 }

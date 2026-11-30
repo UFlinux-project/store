@@ -88,20 +88,18 @@ impl<T: 'static> Receiver<T> {
         let fd = self.read.as_raw_fd();
         // The descriptor is owned by this receiver and GLib dups it into the source, so the
         // source holds a valid fd even if the receiver is dropped first.
-        {
-            unix_fd_add_local(fd, IOCondition::IN, move |_fd, _condition| {
-                loop {
-                    let next = {
-                        let mut items = items.lock().expect("the reply deque is never poisoned");
-                        items.pop_front()
-                    };
-                    let Some(item) = next else {
-                        return ControlFlow::Continue;
-                    };
-                    on_item(item);
-                }
-            })
-        }
+        unix_fd_add_local(fd, IOCondition::IN, move |_fd, _condition| {
+            loop {
+                let next = {
+                    let mut items = items.lock().expect("the reply deque is never poisoned");
+                    items.pop_front()
+                };
+                let Some(item) = next else {
+                    return ControlFlow::Continue;
+                };
+                on_item(item);
+            }
+        })
     }
 }
 

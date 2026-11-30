@@ -85,7 +85,7 @@ mod tests {
     use super::*;
 
     #[test]
-    fn an_icons_place_in_the_cache_is_stable_and_is_a_file_name() {
+    fn an_icons_place_in_the_cache_is_stable_and_only_holds_pictures() {
         let url = "https://dl.flathub.org/repo/icons/hex/org.gimp.GIMP.png";
         let path = cache_path(url);
         assert_eq!(
@@ -109,12 +109,8 @@ mod tests {
             path.starts_with(paths::icon_cache_dir()),
             "everything is inside the cache directory the preferences set a ceiling for"
         );
-    }
-
-    #[test]
-    fn a_thing_that_is_not_a_picture_is_not_a_cached_icon() {
         // The cache is keyed by URL, so a wrong body stays wrong until it is deleted. The guard
-        // is what stops a captive portal from poisoning it.
+        // is what stops a captive portal from poisoning the icon for every later start.
         let portal = ufstore_http::Response {
             url: "https://example.org/icon.png".to_string(),
             status: 200,

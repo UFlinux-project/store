@@ -33,14 +33,12 @@ impl Explore {
         cards.set_selection_mode(gtk::SelectionMode::None);
         cards.set_homogeneous(false);
         cards.set_max_children_per_line(6);
-        cards.set_selection_mode(gtk::SelectionMode::None);
         cards.set_margin_start(12);
         cards.set_margin_end(12);
         cards.set_margin_top(12);
         cards.set_margin_bottom(6);
         cards.set_row_spacing(6);
         cards.set_column_spacing(6);
-        cards.set_row_spacing(6);
         widget.append(&cards);
 
         let list_store = store.clone();
