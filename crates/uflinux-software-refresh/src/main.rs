@@ -53,6 +53,10 @@ struct Arguments {
     no_flatpak: bool,
     arch: Option<String>,
     cache: Option<std::path::PathBuf>,
+    /// `--unattended`: nobody is waiting for this run, so the person's own preference
+    /// decides whether it happens at all. The systemd unit passes it, at login and from the
+    /// timer; a person at a terminal, and the store's Refresh button, do not.
+    unattended: bool,
     /// `--json`: the format of the summary, which is a separate choice from the command,
     /// so `status --json` asks about the last run and prints it keyed.
     json: bool,
@@ -74,6 +78,7 @@ impl Arguments {
                 "status" | "--status" => args.command = Command::Status,
                 "--offline" => args.offline = true,
                 "--no-flatpak" => args.no_flatpak = true,
+                "--unattended" => args.unattended = true,
                 "--json" => args.json = true,
                 other if other.starts_with("--arch=") => {
                     args.arch = Some(other["--arch=".len()..].to_string());
@@ -91,6 +96,31 @@ impl Arguments {
     }
 }
 
+/// Whether a run that nobody asked for goes ahead.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum Permission {
+    /// The person allows background checking.
+    Allowed,
+    /// The person switched it off, and the run is over before it reached the network.
+    Refused,
+    /// The preference file could not be read, so the defaults - which allow it - decide, and
+    /// the run says so rather than looking like a decision that was made on purpose. A file
+    /// that cannot be read can only mean `Allowed` or this: a switch that was read as off
+    /// came out of the file, and a file that came out of the file was read.
+    Guessed,
+}
+
+/// The decision, as a function of the preferences rather than of the command line, because
+/// this is the one place in this program where a file on disk can stop a download and that
+/// is worth being able to check without a cache directory, a mirror, or a home directory.
+fn permission(preferences: &Preferences, unreadable: bool) -> Permission {
+    match (preferences.check_at_login, unreadable) {
+        (false, _) => Permission::Refused,
+        (true, true) => Permission::Guessed,
+        (true, false) => Permission::Allowed,
+    }
+}
+
 fn main() -> ExitCode {
     let args = match Arguments::parse(std::env::args().skip(1)) {
         Ok(args) => args,
@@ -98,7 +128,7 @@ fn main() -> ExitCode {
             eprintln!("uflinux-software-refresh: {message}");
             eprintln!(
                 "usage: uflinux-software-refresh [refresh|status] [--offline] [--no-flatpak] \
-                 [--arch=NAME] [--cache=DIR]"
+                 [--unattended] [--arch=NAME] [--cache=DIR]"
             );
             return ExitCode::FAILURE;
         }
@@ -128,7 +158,32 @@ fn run(args: &Arguments) -> Result<bool, String> {
             Ok(false)
         }
         Command::Refresh => {
-            let preferences = Preferences::load().0;
+            let (preferences, unreadable) = Preferences::load();
+            if args.unattended {
+                match permission(&preferences, unreadable.is_some()) {
+                    // The switch on the store's preferences page is a person saying that this
+                    // machine need not phone home when they did not ask it to.
+                    Permission::Refused => {
+                        println!(
+                            "not refreshing: checking for updates in the background is \
+                             switched off in the store's preferences"
+                        );
+                        return Ok(false);
+                    }
+                    // A preference file that cannot be read is not permission to ignore that
+                    // switch: the defaults say to check, so an unreadable file refreshes and
+                    // says why it is doing so.
+                    Permission::Guessed => eprintln!(
+                        "uflinux-software-refresh: {} could not be read ({reason}); refreshing \
+                         anyway, because that is what the defaults say",
+                        Preferences::path().display(),
+                        reason = unreadable
+                            .map(|error| error.to_string())
+                            .unwrap_or_default(),
+                    ),
+                    Permission::Allowed => {}
+                }
+            }
             let sources = sources();
             if sources.is_empty() {
                 eprintln!(
@@ -491,6 +546,35 @@ mod tests {
             Command::Refresh
         );
         assert!(!Arguments::default().offline);
+        // A run somebody asked for is not gated by a preference, whoever asked: pressing
+        // Refresh in the store has to refresh even with background checking switched off.
+        assert!(!Arguments::default().unattended);
+    }
+
+    #[test]
+    fn a_switched_off_preference_stops_a_run_nobody_asked_for() {
+        let mut prefs = Preferences::default();
+        assert_eq!(
+            permission(&prefs, false),
+            Permission::Allowed,
+            "the shipped defaults must not stop the login refresh"
+        );
+        prefs.check_at_login = false;
+        assert_eq!(permission(&prefs, false), Permission::Refused);
+        // The switch was read from the file, so the file was read: an unreadable file can
+        // never be the reason for refusing, only for guessing.
+        assert_eq!(permission(&prefs, true), Permission::Refused);
+    }
+
+    /// A preferences file that will not parse is the store's problem, not the login unit's:
+    /// the refresh goes ahead on the defaults and says so, rather than the machine quietly
+    /// going weeks without an index because one comma moved.
+    #[test]
+    fn a_preference_file_that_cannot_be_read_refreshes_on_the_defaults() {
+        assert_eq!(
+            permission(&Preferences::default(), true),
+            Permission::Guessed
+        );
     }
 
     #[test]
@@ -500,6 +584,7 @@ mod tests {
                 "status",
                 "--offline",
                 "--no-flatpak",
+                "--unattended",
                 "--arch=armhf",
                 "--cache=/tmp/c",
             ]

@@ -12,6 +12,13 @@
 # randomised so that a room full of machines on one uplink does not ask for the
 # same index in the same minute, every minute.
 #
+# The switch on the store's preferences page stops these runs too, because the timer starts
+# the same service and that service is the one that asks permission: a person who said not to
+# check in the background gets no hourly download either, which is what the sentence on the
+# row promises. `refresh_minutes` in the preferences is a different number for a different
+# question — how often a store that is open re-fetches — and changing it does not reschedule
+# this timer.
+#
 # UFLinux's own session is OpenRC plus elogind and runs no user manager, so on a
 # UFLinux desktop nothing reads these two files and the store refreshes when it is
 # opened. They are for a session that has systemd --user.

@@ -14,17 +14,23 @@
 # uflinux-software-refresh` is where a repository that stopped answering shows up
 # while the store is closed.
 #
-# MemoryHigh is the refresh's budget from docs/memory-budget.md, applied as a soft
-# cap rather than a kill line: the measured peak of a two-repository refresh is
-# 134 MiB, and a run that needs a little more than the budget should finish, not be
-# reclaimed into its own page cache and lose the update it came for.
+# MemoryHigh is the refresh's budget from docs/memory-budget.md, applied as a soft cap rather
+# than a kill line: the measured peak of a two-repository refresh is 139 MiB with the indexes
+# actually being downloaded and 134 MiB when the mirrors answer `304`, and a run that needs a
+# little more than the budget should finish, not be reclaimed into its own page cache and lose
+# the update it came for.
 [Unit]
 Description=Refresh the UFLinux software catalogue
 Documentation=https://docs.uflinux.org/desktop/software/
 
 [Service]
 Type=oneshot
-ExecStart=/usr/libexec/uflinux-software-refresh refresh
+# `--unattended` is what lets the person's own switch decide: "check for updates in the
+# background" on the store's preferences page stops this run before it reaches the network,
+# with exit status 0 and a line saying so, so the unit reads as `done` rather than `failed`.
+# A refresh started from the store is the same program without the flag, and always runs —
+# pressing Refresh has to refresh whatever the preference says.
+ExecStart=/usr/libexec/uflinux-software-refresh refresh --unattended
 Nice=10
 IOSchedulingClass=idle
 MemoryHigh=192M
