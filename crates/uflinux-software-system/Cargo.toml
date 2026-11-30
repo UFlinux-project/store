@@ -1,0 +1,27 @@
+[package]
+name = "uflinux-software-system"
+description = "The privileged helper the UFLinux software centre talks to over the system bus"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish = false
+
+[[bin]]
+name = "uflinux-software-system"
+path = "src/main.rs"
+
+[dependencies]
+ufstore-core.workspace = true
+ufstore-apk.workspace = true
+ufstore-flatpak.workspace = true
+gio.workspace = true
+glib.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+libc.workspace = true
+
+[lints]
+workspace = true

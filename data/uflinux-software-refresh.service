@@ -1,0 +1,35 @@
+# One refresh of the store's catalogue, run as the person who is logged in.
+#
+# The program needs no root: it reads /etc/apk/repositories, downloads a few
+# megabytes and writes only inside $XDG_CACHE_HOME/uflinux-software. Its exit
+# status is 0 when every repository answered and 1 when one did not, which is why
+# a run is worth logging: a failed unit here is the only sign of a repository that
+# stopped answering while the store was closed. The caches it did manage to write
+# still stand, so a failure costs an update to the catalogue and nothing else.
+#
+# No network condition and no ordering against the network: a user manager has
+# no network-online.target to order against, and `ConditionNetworkOnLine` is not
+# a key systemd knows. A run that reaches no repository is exactly the failure
+# this unit exists to make visible, and `systemctl --user status
+# uflinux-software-refresh` is where a repository that stopped answering shows up
+# while the store is closed.
+#
+# MemoryHigh is the refresh's budget from docs/memory-budget.md, applied as a soft
+# cap rather than a kill line: the measured peak of a two-repository refresh is
+# 134 MiB, and a run that needs a little more than the budget should finish, not be
+# reclaimed into its own page cache and lose the update it came for.
+[Unit]
+Description=Refresh the UFLinux software catalogue
+Documentation=https://docs.uflinux.org/desktop/software/
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/uflinux-software-refresh refresh
+Nice=10
+IOSchedulingClass=idle
+MemoryHigh=192M
+
+# Enabled at login, so the first run happens with the session rather than an hour
+# after it and the badge on the store's icon is honest before the window opens.
+[Install]
+WantedBy=default.target

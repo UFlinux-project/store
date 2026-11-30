@@ -1,0 +1,24 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Software
+Name[cs]=Software
+GenericName=App store
+GenericName[cs]=Obchod s aplikacemi
+Comment=Find, install and update applications
+Comment[cs]=Najděte, nainstalujte a aktualizujte aplikace
+# No MimeType and no Actions: the store opens on its own catalogue and takes no
+# file argument, and the `appstream://` scheme handler is not wired up yet, so a
+# URI passed today would be accepted and ignored. The name of the running
+# program is the WM_CLASS, which is why StartupWMClass repeats it rather than the
+# application id.
+Exec=uflinux-software
+TryExec=uflinux-software
+Icon=org.uflinux.Software
+Terminal=false
+NoDisplay=false
+Categories=Settings;PackageManager;
+Keywords=app;store;install;update;upgrade;package;software;repository;
+Keywords[cs]=aplikace;obchod;instalace;aktualizace;balíčky;software;repozitář;
+StartupNotify=true
+StartupWMClass=uflinux-software

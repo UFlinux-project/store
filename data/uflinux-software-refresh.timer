@@ -1,0 +1,27 @@
+# Keeps the catalogue current while the store is closed, so the update badge is
+# not a lie and the first search a person types has something behind it.
+#
+# 60 minutes is the store's own default interval: `refresh_minutes` in
+# crates/ufstore-core/src/prefs.rs, clamped to a day at the top. The number is
+# written twice because a unit file cannot read a JSON preference; a person who
+# changes the interval in the store changes how often a running store re-fetches,
+# and this unit stays at what the project ships.
+#
+# OnUnitActiveSec is measured from the last activation, and the service is enabled
+# at login, so the first run is login and the next one an hour later. The delay is
+# randomised so that a room full of machines on one uplink does not ask for the
+# same index in the same minute, every minute.
+#
+# UFLinux's own session is OpenRC plus elogind and runs no user manager, so on a
+# UFLinux desktop nothing reads these two files and the store refreshes when it is
+# opened. They are for a session that has systemd --user.
+[Unit]
+Description=Refresh the UFLinux software catalogue every hour
+Documentation=https://docs.uflinux.org/desktop/software/
+
+[Timer]
+OnUnitActiveSec=60min
+RandomizedDelaySec=10min
+
+[Install]
+WantedBy=timers.target

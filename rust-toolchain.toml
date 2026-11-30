@@ -1,0 +1,7 @@
+# The channel is a floor, not an exact pin: abuild must keep working with
+# whatever `rust` community ships, and this workspace refuses to build with
+# anything older than what Alpine 3.24 carries.
+[toolchain]
+channel = "1.96"
+components = ["rustfmt", "clippy"]
+profile = "minimal"

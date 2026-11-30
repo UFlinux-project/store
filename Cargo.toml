@@ -1,0 +1,137 @@
+# UFLinux Software - the app store for the UFLinux desktop.
+#
+# The workspace is split the way UFLinux Files splits itself: the crates that
+# do the actual work are plain Rust with no GLib in sight, and the three
+# binaries that need a display or a main loop are thin shells on top of them.
+# `default-members` therefore lists only the GLib-free crates, so `cargo test`
+# on a machine without gtk4 development headers still runs every test that is
+# not about widgets, and packaging builds `--workspace` inside the Alpine
+# chroot where those headers exist.
+[workspace]
+resolver = "3"
+members = [
+	"crates/ufstore-core",
+	"crates/ufstore-http",
+	"crates/ufstore-apk",
+	"crates/ufstore-catalog",
+	"crates/ufstore-search",
+	"crates/ufstore-index",
+	"crates/ufstore-flatpak",
+	"crates/uflinux-software",
+	"crates/uflinux-software-refresh",
+	"crates/uflinux-software-system",
+]
+
+# `ufstore-flatpak` links libflatpak, which is GLib, so it stays out with the
+# binaries. `uflinux-software-refresh` is a binary but needs no GLib at all - it
+# only fetches, parses and writes - so it stays in, and so does its test suite.
+default-members = [
+	"crates/ufstore-core",
+	"crates/ufstore-http",
+	"crates/ufstore-apk",
+	"crates/ufstore-catalog",
+	"crates/ufstore-search",
+	"crates/ufstore-index",
+	"crates/uflinux-software-refresh",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+# 1.96 is what Alpine 3.24 ships as `rust`/`cargo` (1.96.1 at the time of
+# writing). The channel in rust-toolchain.toml is a floor, not an exact pin:
+# abuild has to keep working with whatever community carries.
+rust-version = "1.96"
+license = "GPL-3.0-only"
+repository = "https://github.com/UFlinux-project/store"
+authors = ["UFLinux contributors <noreply@example.invalid>"]
+
+[workspace.dependencies]
+ufstore-core = { path = "crates/ufstore-core" }
+ufstore-http = { path = "crates/ufstore-http" }
+ufstore-apk = { path = "crates/ufstore-apk" }
+ufstore-catalog = { path = "crates/ufstore-catalog" }
+ufstore-search = { path = "crates/ufstore-search" }
+ufstore-index = { path = "crates/ufstore-index" }
+ufstore-flatpak = { path = "crates/ufstore-flatpak" }
+
+# gtk4 0.10 and libadwaita 0.8, the same binding set UFLinux Files resolves, and
+# for the same reason plus one of our own: libflatpak 0.7 requires glib ^0.21,
+# so the newer gtk4 0.11 / glib 0.22 pair the distro's settings workspace uses
+# cannot appear in this dependency graph at all. Both bindings link the one
+# system libgtk-4.so.1 and libadwaita-1.so.0.
+#
+# The feature floors are v4_18 and v1_7 rather than the 4.22 / 1.9.2 that Alpine
+# 3.24 ships, because the store deliberately calls nothing newer than that: the
+# widgets we want (AdwToolbarView, AdwNavigationView, AdwDialog, AdwToastOverlay,
+# AdwOverlaySplitView) are all 1.4 or 1.5. A floor we can also compile against
+# locally is worth more than a floor that only documents the target image, and a
+# lower floor costs nothing on a system that carries a newer library.
+# Named `gtk` and `adw`, with `package` pointing at the real crate names, because that is how the
+# file manager's workspace names them and the two applications are meant to be read side by side:
+# `adw::ToastOverlay` in both, not `libadwaita::ToastOverlay` in one.
+gtk = { package = "gtk4", version = "0.10", default-features = false, features = ["v4_18"] }
+adw = { package = "libadwaita", version = "0.8", default-features = false, features = ["v1_7", "gtk_v4_18"] }
+gio = { version = "0.21", default-features = false, features = ["v2_78"] }
+glib = { version = "0.21", default-features = false }
+# The binding crate's version features are a floor on libflatpak itself. 1.15.4
+# is below both the 1.16.6 Alpine 3.24 ships and what a development host carries,
+# and it is where the installation-list and transaction APIs we use settled.
+libflatpak = { version = "0.7", default-features = false, features = ["v1_15_4"] }
+
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+tantivy = { version = "0.27", default-features = false, features = ["mmap", "lz4-compression"] }
+flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
+tar = { version = "0.4", default-features = false }
+quick-xml = "0.37"
+libc = "0.2"
+# native-tls rather than rustls: the apps repository builds x86_64, aarch64,
+# ppc64le and riscv64, and ring does not cover every one of them. OpenSSL does,
+# and libcrypto3 is already in the base image.
+ureq = { version = "3", default-features = false, features = ["native-tls", "gzip"] }
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "warn"
+unused_lifetimes = "warn"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+# Deliberate, repeated choices rather than mistakes: sizes and counts are cast
+# down to the fixed-width record fields of catalog.bin, error returns are
+# documented where they matter and not everywhere, and module names here are the
+# domain vocabulary of the crate.
+cast_possible_truncation = "allow"
+cast_sign_loss = "allow"
+cast_precision_loss = "allow"
+cast_possible_wrap = "allow"
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+# Every getter in this workspace is a lookup into a byte buffer whose whole point is
+# that the caller reads the answer, and marking each one would be noise. Same for
+# `doc_markdown`: the words it wants backticked are the project's and the ecosystem's
+# names - UFLinux, GLib, apk, AppStream - not emphasis the reader would misread.
+must_use_candidate = "allow"
+return_self_not_must_use = "allow"
+doc_markdown = "allow"
+module_name_repetitions = "allow"
+needless_pass_by_value = "allow"
+similar_names = "allow"
+struct_excessive_bools = "allow"
+too_many_lines = "allow"
+items_after_statements = "allow"
+enum_glob_use = "allow"
+wildcard_imports = "allow"
+
+# The release profile mirrors the distro's own release settings, and the APKBUILD
+# re-exports it so `abuild`'s environment cannot quietly widen it.
+[profile.release]
+opt-level = "s"
+lto = "fat"
+codegen-units = 8
+panic = "abort"
+strip = "debuginfo"
+
+[profile.test]
+opt-level = 1

@@ -1,0 +1,55 @@
+//! What this machine has.
+//!
+//! The Installed page is the Explore list with a different question: entries with something
+//! installed, in the catalogue's order, with the installed version in the subtitle. It is not a
+//! second view of the package database — the catalogue already carries what is installed, and
+//! the refresh helper is the only thing that decides what "installed" means — so this page is a
+//! filter and nothing else.
+//!
+//! That choice is what keeps the page honest after a transaction: the button on a row is the
+//! same one the application page shows, because both read the same field of the same entry.
+
+use std::rc::Weak;
+
+use adw::prelude::*;
+
+use crate::ui::Store;
+use crate::ui::pages::RowList;
+
+/// The Installed page.
+pub struct Installed {
+    widget: gtk::Box,
+    list: RowList,
+}
+
+impl Installed {
+    pub fn new(store: Weak<Store>) -> Self {
+        let widget = gtk::Box::new(gtk::Orientation::Vertical, 0);
+        let opening = store.clone();
+        let refreshing = store;
+        let list = RowList::new(
+            "Nothing installed yet",
+            "Applications you install appear here, with the version that is on the machine.",
+            move |id| {
+                if let Some(store) = opening.upgrade() {
+                    store.open_entry(&id);
+                }
+            },
+            move || {
+                if let Some(store) = refreshing.upgrade() {
+                    store.refresh_now();
+                }
+            },
+        );
+        widget.append(list.widget());
+        Self { widget, list }
+    }
+
+    pub fn widget(&self) -> &gtk::Box {
+        &self.widget
+    }
+
+    pub fn list(&self) -> &RowList {
+        &self.list
+    }
+}

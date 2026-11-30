@@ -1,0 +1,21 @@
+[package]
+name = "ufstore-apk"
+description = "apk repositories, APKINDEX, the installed set, and what counts as an application"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+ufstore-core.workspace = true
+quick-xml.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+flate2.workspace = true
+tar.workspace = true
+
+[lints]
+workspace = true

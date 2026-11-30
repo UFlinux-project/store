@@ -1,0 +1,33 @@
+[package]
+name = "uflinux-software"
+description = "The UFLinux software centre"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish = false
+
+[[bin]]
+name = "uflinux-software"
+path = "src/main.rs"
+
+[dependencies]
+ufstore-core.workspace = true
+ufstore-catalog.workspace = true
+ufstore-search.workspace = true
+ufstore-apk.workspace = true
+ufstore-flatpak.workspace = true
+ufstore-http.workspace = true
+gtk.workspace = true
+adw.workspace = true
+gio.workspace = true
+glib.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+# Only for `pipe2`, which is the one thing a self-pipe needs that GLib does not expose.
+libc.workspace = true
+
+[lints]
+workspace = true

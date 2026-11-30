@@ -1,0 +1,22 @@
+[package]
+name = "ufstore-search"
+description = "The read side of the search index: query building, ranking, streaming results"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+ufstore-core.workspace = true
+ufstore-catalog.workspace = true
+tantivy.workspace = true
+
+# Only the examples read a repository index; the library never touches apk data.
+[dev-dependencies]
+ufstore-apk.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,22 @@
+[package]
+name = "ufstore-flatpak"
+description = "Flatpak remotes, installations and transactions"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+ufstore-core.workspace = true
+ufstore-apk.workspace = true
+ufstore-catalog.workspace = true
+libflatpak.workspace = true
+gio.workspace = true
+glib.workspace = true
+flate2.workspace = true
+
+[lints]
+workspace = true

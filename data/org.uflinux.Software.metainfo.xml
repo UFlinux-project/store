@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Copyright (C) 2026 UFLinux contributors
+  Copying and distribution of this file, with or without modification, are
+  permitted in any medium without royalty provided the copyright notice and
+  this notice are preserved. SPDX-License-Identifier: CC0-1.0
+-->
+<!--
+  The application is not released: this file describes what the programs in this
+  workspace do today, and nothing else. `<extends>` and `<provides>` are absent
+  because the store registers no mime type or URI scheme and asks no other
+  component for a settings panel or a D-Bus provider.
+-->
+<component type="desktop-application">
+  <id>org.uflinux.Software</id>
+  <launchable type="desktop-id">org.uflinux.Software.desktop</launchable>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-only</project_license>
+  <project_group>UFLinux</project_group>
+  <developer id="org.uflinux">
+    <name>UFLinux contributors</name>
+  </developer>
+  <name>Software</name>
+  <summary>Find, install and update applications on UFLinux</summary>
+  <summary xml:lang="cs">Najděte, nainstalujte a aktualizujte aplikace v UFLinuxu</summary>
+  <description>
+    <p>
+      One list of what can be put on this machine, whatever repository it comes
+      from. An application offered by more than one source is one entry with a
+      choice of where to take it, and the entry says which source it would use
+      and why.
+    </p>
+    <ul>
+      <li>Search over the apk repositories in /etc/apk/repositories and over the
+      configured flatpak remotes, with results as you type</li>
+      <li>Install, remove and update, through a root helper that is asked for
+      authorisation per operation</li>
+      <li>An updates page listing what has a newer version and where from</li>
+      <li>A per-application choice of source, and an ordered list of sources for
+      everything else</li>
+      <li>System tools and libraries kept out of the way, since neither is a
+      thing a person picks</li>
+    </ul>
+  </description>
+  <!-- Only the Czech summary and keywords are inline. A `<description xml:lang=…>`
+       is an error in a metainfo file rather than in installed AppStream data:
+       appstreamcli wants long descriptions to arrive from the project's po/ files,
+       so the translated paragraph belongs to the translation project and is merged
+       by appstream-compose at build time. -->
+  <!-- Screenshots are left out on purpose: the store has no published screenshot
+       yet, and a metainfo screenshot is a URL an AppStream builder will fetch. -->
+  <categories>
+    <category>System</category>
+    <category>PackageManager</category>
+  </categories>
+  <keywords>
+    <keyword>app store</keyword>
+    <keyword>install</keyword>
+    <keyword>update</keyword>
+    <keyword>packages</keyword>
+    <keyword>repositories</keyword>
+    <keyword xml:lang="cs">obchod s aplikacemi</keyword>
+    <keyword xml:lang="cs">instalace</keyword>
+    <keyword xml:lang="cs">aktualizace</keyword>
+    <keyword xml:lang="cs">balíčky</keyword>
+  </keywords>
+  <url type="homepage">https://uflinux.org/</url>
+  <url type="bugtracker">https://github.com/UFlinux-project/store/issues</url>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.1.0" date="2026-11-30">
+      <description>
+        <p>
+          First release: browsing and search over apk repositories and flatpak
+          remotes, install, remove and update through a polkit-authorized helper,
+          an updates page, and a choice of source per application.
+        </p>
+      </description>
+    </release>
+  </releases>
+</component>

@@ -1,0 +1,19 @@
+[package]
+name = "ufstore-catalog"
+description = "The merged application-level view, and catalog.bin"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+ufstore-core.workspace = true
+ufstore-apk.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

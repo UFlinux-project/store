@@ -1,0 +1,22 @@
+[package]
+name = "ufstore-http"
+description = "Conditional GETs, the fetch state file, and a bounded pool for the UFLinux software centre"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+ufstore-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+# native-tls rather than rustls: the apps repository builds x86_64, aarch64,
+# ppc64le and riscv64 and ring does not cover all of them. OpenSSL does, and
+# libcrypto3 is already in the base image.
+ureq = { workspace = true }
+
+[lints]
+workspace = true

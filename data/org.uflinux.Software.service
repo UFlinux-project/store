@@ -1,0 +1,16 @@
+# D-Bus activation for the privileged half of the software centre.
+#
+# The name is `SYSTEM_BUS_NAME` in crates/ufstore-core/src/paths.rs, and it is
+# what dbus-daemon looks a service file up by, so this file is installed as
+# org.uflinux.Software.System1.service; only its name in this source tree follows
+# the application rather than the bus.
+#
+# Activation is the normal way to start the helper, not a fallback: it holds no
+# state, keeps no catalogue in memory, and exits after 45 seconds of doing
+# nothing, so a session that never installs anything never pays for it. The
+# window asks for a transaction, the bus starts the process, the process answers
+# and goes away.
+[D-BUS Service]
+Name=org.uflinux.Software.System1
+Exec=/usr/libexec/uflinux-software-system
+User=root
