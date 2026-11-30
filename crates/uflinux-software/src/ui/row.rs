@@ -184,18 +184,26 @@ pub fn version_line(offering: &Offering) -> String {
     }
 }
 
-/// The sentence for an application that is already here: what is installed, and what is
-/// offered. Says both when they differ, because that difference is the reason the page has an
-/// Update button.
+/// The sentence for an application that is already here: what is installed, which installation it
+/// came from, and what is offered. Says both versions when they differ, because that difference is
+/// the reason the page has an Update button.
+///
+/// The installation is named for a flatpak because a per-user copy and a machine-wide one are two
+/// different things on a shared machine, and the Remove button under this line takes away only the
+/// copy the line names. apk has one installation, so its offerings say nothing.
 pub fn installed_line(offering: &Offering) -> String {
+    let installation = offering
+        .scope
+        .map(|scope| format!(" {}", scope_label(scope)))
+        .unwrap_or_default();
     match &offering.installed_version {
         Some(installed) if installed != &offering.version => format!(
-            "version {installed} installed · {} available · {}",
+            "version {installed} installed{installation} · {} available · {}",
             offering.version,
             human_bytes(offering.download_size)
         ),
         Some(installed) => format!(
-            "version {installed} installed · {} on disk",
+            "version {installed} installed{installation} · {} on disk",
             human_bytes(offering.installed_size)
         ),
         None => version_line(offering),
@@ -517,6 +525,29 @@ mod tests {
         let row =
             RowData::for_entry(&entry("org.example.App", "App", &[]), |_| None).with_detail(&apk);
         assert_eq!(row.subtitle, format!("does the thing · {apk}"));
+    }
+
+    /// The line under the button is where a copy says which installation it is in, and the Remove
+    /// under that line takes away only the copy the line names.
+    #[test]
+    fn an_installed_flatpak_says_which_installation_it_came_from() {
+        let system = installed_line(&offering(SourceKind::Flatpak, "2.0", Some("2.0")));
+        assert!(
+            system.contains("installed for all users"),
+            "a machine-wide copy says so: {system}"
+        );
+        let mut per_user = offering(SourceKind::Flatpak, "2.0", Some("2.0"));
+        per_user.scope = Some(Scope::User);
+        let user = installed_line(&per_user);
+        assert!(
+            user.contains("installed for this user only"),
+            "and a copy in the person's own directory says that instead: {user}"
+        );
+        let apk = installed_line(&offering(SourceKind::Apk, "1.0", Some("1.0")));
+        assert!(
+            apk.contains("version 1.0 installed ·"),
+            "apk has one installation and names no installation: {apk}"
+        );
     }
 
     #[test]

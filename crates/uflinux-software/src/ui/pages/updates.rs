@@ -14,6 +14,7 @@ use adw::prelude::*;
 
 use crate::ui::Store;
 use crate::ui::pages::RowList;
+use crate::ui::worker::Which;
 
 /// The Updates page.
 pub struct Updates {
@@ -51,6 +52,7 @@ impl Updates {
         widget.append(&bar);
 
         let opening = store.clone();
+        let deeper = store.clone();
         let refreshing = store;
         let list = RowList::new(
             "Everything is up to date",
@@ -63,6 +65,11 @@ impl Updates {
             move || {
                 if let Some(store) = refreshing.upgrade() {
                     store.refresh_now();
+                }
+            },
+            move || {
+                if let Some(store) = deeper.upgrade() {
+                    store.show_more(Which::Updates);
                 }
             },
         );

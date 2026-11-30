@@ -14,8 +14,11 @@
 //! would not be trusted with the button above it.
 //!
 //! The button is Install, Update, Remove, Open, or nothing, and which one it is comes from the
-//! catalog's own `status()` for the current preferences. The page therefore cannot disagree with
-//! the row that led here, because both read the same field of the same entry.
+//! catalog's own `status()` for the current preferences. A flatpak that would go to the machine's
+//! installation has a plainer button beside it, offering the person's own installation instead,
+//! because those are two different answers and only one of them needs a password. The page
+//! therefore cannot disagree with the row that led here, because both read the same field of the
+//! same entry.
 
 use std::cell::Cell;
 use std::cell::RefCell;
@@ -28,6 +31,8 @@ use ufstore_catalog::AppEntry;
 use ufstore_catalog::Offering;
 use ufstore_catalog::Status;
 use ufstore_catalog::entry::human_bytes;
+use ufstore_core::Scope;
+use ufstore_core::SourceKind;
 
 use crate::ui::Store;
 use crate::ui::pages::group;
@@ -45,6 +50,8 @@ pub struct ApplicationPage {
     classified: gtk::Label,
     line: gtk::Label,
     action: gtk::Button,
+    /// The same install, in the person's own flatpak installation.
+    user_only: gtk::Button,
     open: gtk::Button,
     sources: adw::ComboRow,
     labels: gtk::StringList,
@@ -121,6 +128,20 @@ impl ApplicationPage {
             }
         });
         actions.append(&action);
+        // The secondary button is for the one thing the main one cannot do: put a flatpak in the
+        // person's own installation rather than the machine's. It is plain rather than suggested
+        // because it is the same install with a different destination, not a second choice of
+        // action, and because the destination is what its label is about.
+        let user_only = gtk::Button::with_label("Install for this user only");
+        user_only.add_css_class("flat");
+        user_only.set_visible(false);
+        let per_user = store.clone();
+        user_only.connect_clicked(move |_| {
+            if let Some(store) = per_user.upgrade() {
+                store.install_for_current_user();
+            }
+        });
+        actions.append(&user_only);
         let open = gtk::Button::with_label("Open");
         open.add_css_class("flat");
         open.set_visible(false);
@@ -179,6 +200,7 @@ impl ApplicationPage {
             classified,
             line,
             action,
+            user_only,
             open,
             sources,
             labels,
@@ -292,6 +314,16 @@ impl ApplicationPage {
         self.action.set_label(status.label());
         self.action.set_visible(status != Status::Dependency);
         self.action.set_sensitive(status.actionable());
+        // The second button is for a flatpak that would otherwise go to the machine's installation.
+        // Where the offering is already the person's own, the two buttons would do the same thing,
+        // and two buttons that do one thing are a coin toss; an installed entry has no install to
+        // place anywhere, so it has no second button either.
+        self.user_only.set_visible(
+            status == Status::Available
+                && preferred.is_some_and(|offering| {
+                    offering.kind == SourceKind::Flatpak && offering.scope != Some(Scope::User)
+                }),
+        );
         self.open.set_visible(entry.launcher().is_some());
 
         let description = entry.description.clone().unwrap_or_default();

@@ -48,10 +48,29 @@ use crate::ui::row;
 use crate::ui::row::IconSpec;
 use crate::ui::row::RowData;
 
-/// Rows in one answer. Longer lists are what scrolling is for: a page this size is a few
-/// hundred kilobytes of strings, which is what makes copying it cheap enough not to think
-/// about, and small enough that the list fills in one frame.
+/// Rows in one answer, until somebody asks for another page of them. Longer lists are what
+/// scrolling is for: a page this size is a few hundred kilobytes of strings, which is what
+/// makes copying it cheap enough not to think about, and small enough that the list fills in
+/// one frame. A list that runs out asks for one page more, which keeps the ceiling on what a
+/// keystroke copies without putting a ceiling on what a person can read; the answer for a
+/// deeper window holds the whole window, so see [`Request::Rows`] for what a page does with it.
 const PAGE: usize = 120;
+
+/// The rows one answer holds: `pages` pages, or every match, capped to what the index says it
+/// can return.
+///
+/// `matched` is the answer to [`SearchIndex::count`] where there is an index to ask, and `None`
+/// where the answer comes from walking the mapped catalogue, which stops by itself. Tantivy's
+/// collector reserves room for twice its limit, so an answer that is not capped at all is
+/// capped to the number of matches rather than to a ceiling somebody invented.
+fn rows_wanted(show_all: bool, pages: usize, matched: Option<usize>) -> usize {
+    let wanted = if show_all {
+        usize::MAX
+    } else {
+        PAGE.saturating_mul(pages.max(1))
+    };
+    matched.map_or(wanted, |matched| wanted.min(matched.max(1)))
+}
 
 /// Artwork fetches per answer. The first screen of a store with nothing cached waits on this many
 /// requests and no more; see [`warm_artwork`].
@@ -82,6 +101,14 @@ pub enum Request {
         category: Option<String>,
         generation: u64,
         show_all: bool,
+        /// How many pages of the answer the page is asking for. One is what a list asks for when
+        /// it appears and when the question in it changes; more is what its "Show more" control
+        /// asks for. The answer then holds the whole window rather than the rows below the ones
+        /// already on screen, because the worker can answer a window in one pass, and a list
+        /// handed a second answer would have to work out for itself which rows it already had.
+        /// The list keeps the rows it has, so extending it does not move what the person is
+        /// looking at.
+        pages: usize,
     },
     /// Everything the application page shows.
     Details { id: String },
@@ -106,6 +133,9 @@ pub enum Reply {
         /// page. The page says this number out loud, so a truncated list cannot read as
         /// the whole truth.
         total: usize,
+        /// The `pages` of the request, echoed back so the list can tell an answer that
+        /// replaces it from one that extends it; see [`paging_for`].
+        pages: usize,
         /// Why the answer is empty when emptiness is a fault rather than a fact: no
         /// catalogue, an unreadable file, an index that refuses the query.
         problem: Option<String>,
@@ -125,6 +155,42 @@ pub enum Reply {
     Sources {
         rows: Vec<SourceRow>,
     },
+}
+
+/// What a list of rows does with an answer, given the rows it already shows.
+///
+/// Decided apart from the widgets so the rule can be read, and tested, without a display: a
+/// first answer and a deeper answer of the same question look the same apart from `pages`, and
+/// getting them wrong moves the row a person is looking at.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Paging {
+    /// Whether the list throws away what it holds before adding the answer. True when the
+    /// answer is not a window on what the list already shows, which is the case for a new
+    /// question and for an answer shallower than the list.
+    pub replace: bool,
+    /// Leading rows of the answer the list already has, and so does not add again.
+    pub known: usize,
+    /// Rows the list will show once the answer is applied, which is what the heading says.
+    pub shown: usize,
+    /// Whether to offer another page: there are rows the question matches that the list does
+    /// not show, and "show all packages" is off.
+    pub more: bool,
+}
+
+/// Applies the rule. `held` is what the list shows and `show_all` the view option; `rows`,
+/// `total` and `pages` come from a [`Reply::Rows`], `pages` being the echo of what was asked.
+///
+/// An answer asked for more than one page is the "Show more" answer, and its first `held` rows
+/// are the ones already on screen: appending the tail leaves every row where it was. A one-page
+/// answer is a whole list by definition, and so is a deeper answer that somehow holds fewer
+/// rows than the list, since a list cannot un-show rows by appending them.
+pub fn paging_for(rows: usize, total: usize, pages: usize, held: usize, show_all: bool) -> Paging {
+    Paging {
+        replace: pages < 2 || rows < held,
+        known: if pages < 2 || rows < held { 0 } else { held },
+        shown: rows,
+        more: !show_all && rows < total,
+    }
 }
 
 /// One category and how many entries it holds, for the Explore cards.
@@ -233,14 +299,16 @@ fn serve(inbox: Inbox, sender: &mut queue::Sender<Reply>, mut state: Serving) {
                 category,
                 generation,
                 show_all,
+                pages,
             } => {
                 let (rows, total, problem) =
-                    state.rows(which, &query, category.as_deref(), show_all);
+                    state.rows(which, &query, category.as_deref(), show_all, pages);
                 Reply::Rows {
                     which,
                     generation,
                     rows,
                     total,
+                    pages,
                     problem,
                 }
             }
@@ -309,6 +377,7 @@ impl Serving {
         query: &str,
         category: Option<&str>,
         show_all: bool,
+        pages: usize,
     ) -> (Vec<RowData>, usize, Option<String>) {
         let Some(catalog) = self.catalog.as_ref() else {
             return (
@@ -324,14 +393,15 @@ impl Serving {
         let view = catalog.view();
         let query = query.trim();
         if !query.is_empty() {
-            return self.searched(view, query, which, show_all);
+            return self.searched(view, query, which, show_all, pages);
         }
         if category.is_some() && self.index.is_some() {
-            return self.tagged(view, category.unwrap_or_default(), show_all);
+            return self.tagged(view, category.unwrap_or_default(), show_all, pages);
         }
         // Browsing. The catalogue is written in browse order by `builder::sort_entries`, so
         // this is a filter over rows in file order and not a sort of six thousand entries
         // every time a page changes.
+        let limit = rows_wanted(show_all, pages, None);
         let mut rows = Vec::new();
         let mut total = 0;
         let mut artwork = ARTWORK_PER_PAGE;
@@ -343,7 +413,7 @@ impl Serving {
                 continue;
             }
             total += 1;
-            if total > PAGE {
+            if rows.len() >= limit {
                 continue;
             }
             rows.push(row_for(&entry, &mut artwork, which));
@@ -360,24 +430,30 @@ impl Serving {
         query: &str,
         which: Which,
         show_all: bool,
+        pages: usize,
     ) -> (Vec<RowData>, usize, Option<String>) {
-        let request = SearchRequest::new(query).limit(PAGE);
-        let request = match which {
-            Which::Explore => request.applications_only(),
-            Which::Installed => request.installed_only(),
-            Which::Updates => request.updates_only(),
+        let question = match which {
+            Which::Explore => SearchRequest::new(query).applications_only(),
+            Which::Installed => SearchRequest::new(query).installed_only(),
+            Which::Updates => SearchRequest::new(query).updates_only(),
         };
         if let Some(index) = self.index.as_ref() {
+            // Asked for the match count first, because it is also the ceiling on a useful
+            // limit: the collector reserves room for twice its limit, and a window deeper
+            // than the number of matches asks for room nothing will fill.
+            let matched = index.count(&question).ok();
+            let request = question.limit(rows_wanted(show_all, pages, matched));
             return match index.search(&request) {
                 Ok(hits) => {
                     let rows = rows_for(view, hits.iter().map(|hit| hit.row), which, show_all);
-                    let total = index.count(&request).unwrap_or(rows.len()).max(rows.len());
+                    let total = matched.unwrap_or(rows.len()).max(rows.len());
                     (rows, total, None)
                 }
                 Err(error) => (Vec::new(), 0, Some(error.message())),
             };
         }
         let needle = query.to_lowercase();
+        let limit = rows_wanted(show_all, pages, None);
         let mut rows = Vec::new();
         let mut total = 0;
         let mut artwork = ARTWORK_PER_PAGE;
@@ -389,7 +465,7 @@ impl Serving {
                 continue;
             }
             total += 1;
-            if total > PAGE {
+            if rows.len() >= limit {
                 continue;
             }
             rows.push(row_for(&entry, &mut artwork, which));
@@ -404,14 +480,16 @@ impl Serving {
         view: &CatalogView<'static>,
         category: &str,
         show_all: bool,
+        pages: usize,
     ) -> (Vec<RowData>, usize, Option<String>) {
         let Some(index) = self.index.as_ref() else {
             return (Vec::new(), 0, None);
         };
-        let request = SearchRequest::new("")
+        let question = SearchRequest::new("")
             .in_category(category)
-            .applications_only()
-            .limit(PAGE);
+            .applications_only();
+        let matched = index.count(&question).ok();
+        let request = question.limit(rows_wanted(show_all, pages, matched));
         match index.search(&request) {
             Ok(hits) => {
                 let rows = rows_for(
@@ -420,7 +498,7 @@ impl Serving {
                     Which::Explore,
                     show_all,
                 );
-                let total = index.count(&request).unwrap_or(rows.len()).max(rows.len());
+                let total = matched.unwrap_or(rows.len()).max(rows.len());
                 (rows, total, None)
             }
             Err(error) => (Vec::new(), 0, Some(error.message())),
@@ -741,7 +819,7 @@ mod tests {
         let view = state.catalog.as_ref().expect("a catalogue").view();
         assert_eq!(view.len(), 4);
         assert_eq!(view.stats().installed, 1, "one of them is on the machine");
-        let (rows, total, problem) = state.rows(Which::Explore, "", None, false);
+        let (rows, total, problem) = state.rows(Which::Explore, "", None, false, 1);
         assert_eq!(problem, None);
         assert_eq!(
             total, 4,
@@ -768,13 +846,97 @@ mod tests {
             })
             .collect();
         let (_dir, mut state) = serving(&entries);
-        let (rows, total, _) = state.rows(Which::Explore, "", None, false);
+        let (rows, total, _) = state.rows(Which::Explore, "", None, false, 1);
         assert_eq!(
             rows.len(),
             PAGE,
             "one page, not two hundred rows of widgets"
         );
         assert_eq!(total, 200, "and the page says how many there really are");
+    }
+
+    /// What "Show more" relies on: a deeper answer to the same question starts with the rows the
+    /// shallower answer already gave, so the list appends a tail rather than rebuilding, and the
+    /// row a person is reading stays where it was.
+    #[test]
+    fn a_deeper_answer_holds_the_shallower_one_at_its_front() {
+        let entries: Vec<AppEntry> = (0..500)
+            .map(|index| {
+                entry(
+                    &format!("org.example.App{index:03}"),
+                    &format!("App {index:03}"),
+                    EntryKind::Application,
+                    None,
+                )
+            })
+            .collect();
+        let (_dir, mut state) = serving(&entries);
+        let (first, total, _) = state.rows(Which::Explore, "", None, false, 1);
+        let (deeper, _, _) = state.rows(Which::Explore, "", None, false, 3);
+        assert_eq!(first.len(), PAGE);
+        assert_eq!(
+            deeper.len(),
+            3 * PAGE,
+            "three pages asked, three pages answered"
+        );
+        assert_eq!(
+            total, 500,
+            "and the total does not move when the window grows"
+        );
+        let shallow: Vec<&str> = first.iter().map(|row| row.title.as_str()).collect();
+        let wide: Vec<&str> = deeper.iter().map(|row| row.title.as_str()).collect();
+        assert_eq!(
+            &wide[..shallow.len()],
+            shallow.as_slice(),
+            "the second answer is the first one with rows added at the end, which is what lets \
+             the list append instead of start over"
+        );
+        let (all, _, _) = state.rows(Which::Explore, "", None, true, 1);
+        assert_eq!(
+            all.len(),
+            500,
+            "\"show all packages\" is still every row, page count or no page count"
+        );
+    }
+
+    /// The second line of a row on the Installed page is the only place a copy can say which
+    /// installation it is in, and on a machine shared by two people that is the difference between
+    /// "mine" and "everybody's". The Remove button on the page under this row takes away only the
+    /// copy the row names.
+    #[test]
+    fn a_flatpak_row_names_the_installation_its_copy_was_put_in() {
+        let mut installed = entry("org.gimp.GIMP", "GIMP", EntryKind::Application, Some("2.0"));
+        installed.offerings = vec![flatpak("org.gimp.GIMP", "2.0", Some("2.0"), Scope::User)];
+        assert!(
+            detail_for(&installed, Which::Installed).contains("for this user only"),
+            "a copy in the person's own directory says so: {}",
+            detail_for(&installed, Which::Installed)
+        );
+
+        installed.offerings = vec![flatpak("org.gimp.GIMP", "2.0", Some("2.0"), Scope::System)];
+        assert!(
+            detail_for(&installed, Which::Installed).contains("for all users"),
+            "and a machine-wide copy says that instead: {}",
+            detail_for(&installed, Which::Installed)
+        );
+    }
+
+    /// The same offering as [`offering`], from a flatpak remote and in one named installation.
+    fn flatpak(package: &str, version: &str, installed: Option<&str>, scope: Scope) -> Offering {
+        Offering {
+            source_index: 0,
+            source_key: "flatpak:flathub".to_string(),
+            kind: SourceKind::Flatpak,
+            origin: Origin::Flathub,
+            package: package.to_string(),
+            version: version.to_string(),
+            download_size: 1024,
+            installed_size: 2048,
+            installed_version: installed.map(str::to_string),
+            scope: Some(scope),
+            runtime: None,
+            provides_commands: vec![package.to_string()],
+        }
     }
 
     #[test]
@@ -789,12 +951,12 @@ mod tests {
             ),
         ];
         let (_dir, mut state) = serving(&entries);
-        let (rows, _, _) = state.rows(Which::Explore, "calc", None, false);
+        let (rows, _, _) = state.rows(Which::Explore, "calc", None, false, 1);
         assert_eq!(rows.len(), 1, "one match, not the whole catalogue");
         assert_eq!(rows[0].title, "Calculator");
         // Without the fallback, a machine whose index has not been built would answer a
         // search with an empty list and no explanation at all.
-        let (none, _, _) = state.rows(Which::Explore, "zzzz", None, false);
+        let (none, _, _) = state.rows(Which::Explore, "zzzz", None, false, 1);
         assert!(none.is_empty(), "a query that matches nothing says nothing");
     }
 
@@ -805,7 +967,7 @@ mod tests {
             index: None,
             problem: None,
         };
-        let (rows, total, problem) = state.rows(Which::Explore, "", None, false);
+        let (rows, total, problem) = state.rows(Which::Explore, "", None, false, 1);
         assert!(rows.is_empty() && total == 0);
         assert_eq!(
             problem.as_deref(),

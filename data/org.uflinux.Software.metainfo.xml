@@ -8,8 +8,10 @@
 <!--
   The application is not released: this file describes what the programs in this
   workspace do today, and nothing else. `<extends>` and `<provides>` are absent
-  because the store registers no mime type or URI scheme and asks no other
-  component for a settings panel or a D-Bus provider.
+  because the store asks no other component for a settings panel or a D-Bus
+  provider, and because answering `appstream://` is already recorded by the
+  desktop file's `x-scheme-handler` entry, which appstream-compose reads on its
+  own.
 -->
 <component type="desktop-application">
   <id>org.uflinux.Software</id>
@@ -30,11 +32,20 @@
       choice of where to take it, and the entry says which source it would use
       and why.
     </p>
+    <p>
+      The store answers appstream:// links. A link naming a component id, from a
+      website or from another program, opens that application's page here rather
+      than being handed to a browser, and the command line takes the same
+      reference; an id this machine's catalogue does not know is answered by
+      saying so, on the page you were already looking at.
+    </p>
     <ul>
       <li>Search over the apk repositories in /etc/apk/repositories and over the
       configured flatpak remotes, with results as you type</li>
-      <li>Install, remove and update, through a root helper that is asked for
-      authorisation per operation</li>
+      <li>Install, remove and update apk and machine-wide flatpaks through a root
+      helper that is asked for authorisation per operation</li>
+      <li>A flatpak application can instead be installed for the current user
+      only, in that user's own installation, with no authorisation asked for</li>
       <li>An updates page listing what has a newer version and where from</li>
       <li>A per-application choice of source, and an ordered list of sources for
       everything else</li>

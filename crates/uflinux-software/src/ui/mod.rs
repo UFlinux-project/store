@@ -55,11 +55,13 @@ use ufstore_catalog::entry;
 use ufstore_core::ComponentId;
 use ufstore_core::Error;
 use ufstore_core::Preferences;
+use ufstore_core::Priority;
 use ufstore_core::Result;
 use ufstore_core::Scope;
 use ufstore_core::paths;
 use ufstore_core::prefs::Scheme;
 
+use crate::cli;
 use crate::ui::jobs::Event;
 use crate::ui::jobs::Jobs;
 use crate::ui::pages::application::ApplicationPage;
@@ -100,6 +102,14 @@ pub struct Store {
     /// One counter per list page. A reply whose generation is older than this is dropped, so a
     /// late answer about `fir` cannot overwrite the list for `firefox`.
     generations: [Cell<u64>; 3],
+    /// The last rows question each list page asked, so its "Show more" control can ask the same
+    /// question again with a deeper window. A page number is only meaningful next to the query it
+    /// pages through, which is why the two live in one place.
+    questions: [RefCell<Option<Question>>; 3],
+    /// A component named by an `appstream://` link or by the command line, waiting for the
+    /// catalogue's answer. The page cannot be drawn before the entry arrives, and an id this
+    /// catalogue does not have has to turn into a sentence rather than into an empty page.
+    named: RefCell<Option<Named>>,
     /// The search box's state, held so its timer source stays alive.
     keep_search: RefCell<Option<search::Debounce>>,
     category: RefCell<Option<String>>,
@@ -226,6 +236,8 @@ impl Store {
             repositories,
             application,
             generations: [Cell::new(0), Cell::new(0), Cell::new(0)],
+            questions: [const { RefCell::new(None) }; 3],
+            named: RefCell::new(None),
             keep_search: RefCell::new(None),
             category: RefCell::new(None),
             last_refresh: RefCell::new(None),
@@ -326,23 +338,54 @@ impl Store {
                 if *generation < self.generations[slot(*which)].get() {
                     return;
                 }
+                let show_all = self.prefs.borrow().show_all_packages;
                 match which {
-                    Which::Explore => self.explore.list().set_rows(&reply),
-                    Which::Installed => self.installed.list().set_rows(&reply),
+                    Which::Explore => self.explore.list().set_rows(&reply, show_all),
+                    Which::Installed => self.installed.list().set_rows(&reply, show_all),
                     Which::Updates => {
-                        self.updates.list().set_rows(&reply);
+                        self.updates.list().set_rows(&reply, show_all);
                         self.updates
-                            .set_count(rows_in(&reply), &self.failed_source_keys());
+                            .set_count(matches_in(&reply), &self.failed_source_keys());
                     }
                 }
                 if let Some(problem) = problem {
                     self.toast(problem);
                 }
             }
-            Reply::Details { entry } => match entry.as_deref() {
-                Some(entry) => self.application.show(entry),
-                None => self.toast("That application is not in the catalogue any more."),
-            },
+            Reply::Details { entry } => {
+                let named = self.named.borrow_mut().take();
+                match (entry.as_deref(), named) {
+                    (Some(entry), named) => {
+                        self.application.show(entry);
+                        self.outer.set_visible_child_name("entry");
+                        if let Some(named) = named {
+                            if let Some(rest) = cli::one_at_a_time(&named.also) {
+                                self.toast(&rest);
+                            }
+                            if named.install {
+                                self.act_on_current();
+                            }
+                        }
+                    }
+                    (None, Some(named)) => {
+                        // The id came from somewhere else and this catalogue has no such entry,
+                        // which is a fact about the catalogue rather than a mistake by the person
+                        // who followed the link, so it is a toast on the page they are on.
+                        let mut notice = format!(
+                            "No application named {} is known to this catalogue.",
+                            named.id
+                        );
+                        if let Some(rest) = cli::one_at_a_time(&named.also) {
+                            notice.push(' ');
+                            notice.push_str(&rest);
+                        }
+                        self.toast(&notice);
+                    }
+                    (None, None) => {
+                        self.toast("That application is not in the catalogue any more.");
+                    }
+                }
+            }
             Reply::Catalog {
                 categories,
                 stats,
@@ -383,6 +426,22 @@ impl Store {
         self.outer.set_visible_child_name("entry");
     }
 
+    /// The page for one application named from outside the window: an `appstream://` link, or
+    /// `--show` or `--install`. Nothing is shown until the catalogue answers, because an id this
+    /// catalogue does not know is a sentence and not an empty page. `install` presses the page's
+    /// own button once the page is up, which is what makes the command line honour the same scope
+    /// preference and source priority a click would, instead of keeping a second set of rules for
+    /// the same transaction. `also` names what the same command asked for and this window will not
+    /// show.
+    pub fn open_component(self: &Rc<Self>, id: &str, install: bool, also: &[String]) {
+        self.named.replace(Some(Named {
+            id: id.to_string(),
+            install,
+            also: also.to_vec(),
+        }));
+        self.worker.ask(Request::Details { id: id.to_string() });
+    }
+
     fn ask_rows(self: &Rc<Self>, which: Which, query: &str, generation: u64) {
         self.generations[slot(which)].set(generation);
         let category = if query.is_empty() {
@@ -394,13 +453,29 @@ impl Store {
     }
 
     fn ask(&self, which: Which, query: &str, category: Option<String>, generation: u64) {
-        self.worker.ask(Request::Rows {
+        let question = Question {
             which,
             query: query.to_string(),
             category,
             generation,
-            show_all: self.prefs.borrow().show_all_packages,
-        });
+            pages: 1,
+        };
+        self.questions[slot(which)].replace(Some(question.clone()));
+        self.worker
+            .ask(question.request(self.prefs.borrow().show_all_packages));
+    }
+
+    /// The button under a list that showed a page of a longer answer: the same question, one page
+    /// deeper. The generation does not move, because the question has not changed, and the answer
+    /// therefore extends the list instead of starting it over.
+    pub fn show_more(self: &Rc<Self>, which: Which) {
+        let Some(mut question) = self.questions[slot(which)].borrow().clone() else {
+            return;
+        };
+        question.pages += 1;
+        self.questions[slot(which)].replace(Some(question.clone()));
+        self.worker
+            .ask(question.request(self.prefs.borrow().show_all_packages));
     }
 
     fn next(&self, which: Which) -> u64 {
@@ -434,28 +509,69 @@ impl Store {
         let Some(entry) = self.application.current() else {
             return;
         };
-        let prefs = self.prefs.borrow();
-        let pinned = prefs.pinned_source(&entry.id).map(str::to_string);
-        let priority = prefs.priority();
-        drop(prefs);
-        let Some(offering) = entry.preferred(&priority, pinned.as_deref()).cloned() else {
+        let (priority, pinned) = self.choice(&entry);
+        let status = entry.status(&priority, pinned.as_deref());
+        let offering = match status {
+            Status::Available => entry.preferred(&priority, pinned.as_deref()),
+            // The copy on the disk, not the copy the priority list would have chosen for a fresh
+            // install: this is what makes Remove take away the thing that is actually on the
+            // machine, from the installation it is actually in.
+            _ => entry.installed_or_preferred(&priority, pinned.as_deref()),
+        };
+        let Some(offering) = offering.cloned() else {
             self.toast("Nothing in the configured sources offers this.");
             return;
         };
-        match entry.status(&priority, pinned.as_deref()) {
-            Status::Available => self.change(&entry, &offering, Action::Install),
-            Status::Update => self.change(&entry, &offering, Action::Update),
+        match status {
+            Status::Available => self.change(&entry, &offering, Action::Install, None),
+            Status::Update => self.change(&entry, &offering, Action::Update, None),
             Status::Installed | Status::InstalledElsewhere | Status::Dependency => {
-                self.change(&entry, &offering, Action::Remove);
+                self.change(&entry, &offering, Action::Remove, None);
             }
         }
     }
 
-    /// One application, one offering, and one of the three things a person can mean by the
-    /// button. The three are kept apart rather than collapsed into "add or take away" because the
-    /// helper distinguishes them: `Update` refuses when nothing is installed and `Install` refuses
-    /// when something is, and getting that wrong is a transaction that fails after a polkit prompt.
-    fn change(&self, entry: &AppEntry, offering: &Offering, action: Action) {
+    /// The application page's secondary button, for the one case the main button cannot do: the
+    /// offering is a flatpak that would go to the system installation, and the person would rather
+    /// have the application in their own. No authorisation is asked for, because the destination is
+    /// a directory they already own.
+    pub fn install_for_current_user(&self) {
+        let Some(entry) = self.application.current() else {
+            return;
+        };
+        let (priority, pinned) = self.choice(&entry);
+        let Some(offering) = entry.preferred(&priority, pinned.as_deref()).cloned() else {
+            self.toast("Nothing in the configured sources offers this.");
+            return;
+        };
+        if offering.kind != ufstore_core::SourceKind::Flatpak {
+            // apk writes the one package database this machine has; there is no per-user apk for the
+            // button to have meant. The page hides the button for these, so this is the command
+            // line's path and a preference that changed under an open page.
+            self.toast("Only flatpak applications can be installed for one user.");
+            return;
+        }
+        self.change(&entry, &offering, Action::Install, Some(Scope::User));
+    }
+
+    /// The two preferences a change reads: the ordered sources, and this entry's own pin.
+    fn choice(&self, entry: &AppEntry) -> (Priority, Option<String>) {
+        let prefs = self.prefs.borrow();
+        (
+            prefs.priority(),
+            prefs.pinned_source(&entry.id).map(str::to_string),
+        )
+    }
+
+    /// One application, one offering, one of the three things a person can mean by the button, and
+    /// the installation a flatpak change writes to. The three are kept apart rather than collapsed
+    /// into "add or take away" because the helper distinguishes them: `Update` refuses when nothing
+    /// is installed and `Install` refuses when something is, and getting that wrong is a transaction
+    /// that fails after a polkit prompt.
+    ///
+    /// `into` is an installation the person chose over the one the offering names, which is the
+    /// page's "for this user only" button and nothing else. `None` is the offering's own scope.
+    fn change(&self, entry: &AppEntry, offering: &Offering, action: Action, into: Option<Scope>) {
         if self.jobs.busy() {
             self.toast("Another change is still running.");
             return;
@@ -465,19 +581,44 @@ impl Store {
         let verb = action.gerund();
         let past = action.past();
         let adding = action != Action::Remove;
+        // apk has one installation, the machine's; a flatpak's is the offering's unless the page
+        // said otherwise. What the job says about itself names the installation too, because a
+        // person who chose "for this user only" should see that choice in the sentence that
+        // confirms it.
+        let scope = match offering.kind {
+            ufstore_core::SourceKind::Apk => Scope::System,
+            ufstore_core::SourceKind::Flatpak => into.or(offering.scope).unwrap_or(Scope::System),
+        };
+        let (words, done) = match scope {
+            Scope::System => (format!("{verb} {name}"), format!("{name} {past}")),
+            Scope::User => (
+                format!("{verb} {name} for this user only"),
+                format!("{name} {past} for this user only"),
+            ),
+        };
         // A system-scope change goes to the helper, which is the only process allowed to write
         // `/usr`. A per-user flatpak is the person's own directory, so libflatpak is called
         // directly here and no polkit prompt appears for something in `~/.local/share`.
-        if let Some(call) = plan(offering, action) {
-            self.transaction(format!("{verb} {name}"), call, format!("{name} {past}"), id);
+        if scope == Scope::System {
+            self.transaction(words, plan(offering, action), done, id);
             return;
         }
         let remote = remote_of(offering);
         let triple = triple_of(offering);
+        let from = offering.scope.unwrap_or(Scope::System);
         let weak = self.weak.clone();
         self.jobs.run(
-            &format!("{verb} {name}"),
+            &words,
             move |sink| {
+                // A ref that the system's Flathub offers is invisible to a transaction on the
+                // person's own installation until that installation can see Flathub as well, so the
+                // remote comes first, and the sentence at the end says that it did.
+                let added = match (adding, from) {
+                    (true, Scope::System) => {
+                        ufstore_flatpak::installs::copy_remote(&remote, Scope::System, Scope::User)?
+                    }
+                    _ => false,
+                };
                 forward_flatpak(&sink, |progress| {
                     if adding {
                         // Install and update are the same call in libflatpak: the transaction
@@ -492,7 +633,11 @@ impl Store {
                         ufstore_flatpak::transaction::uninstall(Scope::User, &triple, progress)
                     }
                 })?;
-                Ok(format!("{name} {past}"))
+                Ok(if added {
+                    format!("{done} · {remote} added to your own installation")
+                } else {
+                    done
+                })
             },
             move |ok, words| after(&weak, ok, &words, &id),
         );
@@ -1026,14 +1171,12 @@ impl Action {
     }
 }
 
-/// Where a change has to go for one offering, or `None` when the person's own flatpak installation
-/// can be written directly.
-fn plan(offering: &Offering, action: Action) -> Option<Call> {
-    let through_helper =
-        offering.kind == ufstore_core::SourceKind::Apk || offering.scope == Some(Scope::System);
-    if !through_helper {
-        return None;
-    }
+/// The helper call for one system-scope change. The helper is the only process that may write
+/// `/usr`, so everything system-wide is its business: apk's because there is one machine-wide
+/// package database, and a flatpak's because that is the installation the person is using. A change
+/// to the person's own installation is not this function's business, and neither is one the page
+/// sent there; see [`Store::change`].
+fn plan(offering: &Offering, action: Action) -> Call {
     // apk is named by package and libflatpak by `name/arch/branch`, so the flatpak half of an
     // entry is turned into a ref here rather than at the helper, which has no way to know the
     // machine's architecture.
@@ -1043,7 +1186,7 @@ fn plan(offering: &Offering, action: Action) -> Option<Call> {
         triple_of(offering)
     };
     let source_key = offering.source_key.clone();
-    Some(match action {
+    match action {
         // Install and update are separate methods on the bus because the helper checks the
         // opposite precondition in each: a transaction that fails because the package is already
         // there is a worse answer than one that was never sent.
@@ -1059,7 +1202,7 @@ fn plan(offering: &Offering, action: Action) -> Option<Call> {
             source_key,
             package,
         },
-    })
+    }
 }
 
 /// Whether an address typed into the add box is a flatpak repository rather than a line for
@@ -1171,9 +1314,46 @@ fn slot(which: Which) -> usize {
     }
 }
 
-fn rows_in(reply: &Reply) -> usize {
+/// The question a list page last asked, with how deep into its answer the list has read.
+///
+/// Kept because "the next page of that" has to name the question again: a page number on its own
+/// is meaningless next to a query it was not asked with. The generation travels with it so a
+/// deeper answer carries the same tag as the one it extends.
+#[derive(Clone, Debug)]
+struct Question {
+    which: Which,
+    query: String,
+    category: Option<String>,
+    generation: u64,
+    pages: usize,
+}
+
+impl Question {
+    fn request(&self, show_all: bool) -> Request {
+        Request::Rows {
+            which: self.which,
+            query: self.query.clone(),
+            category: self.category.clone(),
+            generation: self.generation,
+            show_all,
+            pages: self.pages,
+        }
+    }
+}
+
+/// A component named from outside the window, kept until the catalogue answers for it; see
+/// [`Store::named`].
+struct Named {
+    id: String,
+    install: bool,
+    also: Vec<String>,
+}
+
+/// How many rows an answer says match, which is not how many the list shows: the Updates button
+/// counts what there is to update, and a list that pages does not change that number.
+fn matches_in(reply: &Reply) -> usize {
     match reply {
-        Reply::Rows { rows, .. } => rows.len(),
+        Reply::Rows { total, .. } => *total,
         _ => 0,
     }
 }
@@ -1187,31 +1367,45 @@ thread_local! {
     static OPEN: RefCell<Vec<Rc<Store>>> = const { RefCell::new(Vec::new()) };
 }
 
-/// Opens a window and runs the main loop.
-pub fn run() -> ExitCode {
+/// Opens a window and runs the main loop. `opening` is the command line's answer, read by
+/// [`crate::cli`]; `argv` is that answer in the one form GLib is asked to interpret, which is a
+/// program name and then one `appstream://` link per application named. Passing links rather than
+/// the raw arguments is what makes a second invocation work: the desktop's scheme handler sends the
+/// same thing, so the second invocation is answered by the window already on screen instead of
+/// opening a second one or exiting without a word.
+pub fn run(opening: cli::Invocation, argv: Vec<String>) -> ExitCode {
     css::install();
-    let app = adw::Application::builder().application_id(APP_ID).build();
+    let app = adw::Application::builder()
+        .application_id(APP_ID)
+        .flags(gio::ApplicationFlags::HANDLES_OPEN)
+        .build();
     let weak = app.downgrade();
     app.connect_activate(move |app| {
-        let store = Rc::new_cyclic(|store| Store::new(app, store.clone(), Preferences::load()));
-        store.start();
-        let window = store.window().clone();
-        app.add_window(&window);
-        window.present();
-        let id = window.downgrade();
-        window.connect_close_request(move |_| {
-            OPEN.with(|open| {
-                let mut open = open.borrow_mut();
-                if let Some(at) = open
-                    .iter()
-                    .position(|store| store.window().downgrade() == id)
-                {
-                    open.remove(at);
-                }
-            });
-            glib::Propagation::Proceed
-        });
-        OPEN.with(|open| open.borrow_mut().push(store));
+        open_window(app);
+    });
+
+    // The `appstream://` answer, whether it arrived in this process's arguments or was handed to a
+    // window already on screen: one handler either way. The install flag is this process's own
+    // command line's, and is honoured once, because an invocation that arrives later over the bus
+    // asked for a page and said nothing about installing.
+    let opening = RefCell::new(Some(opening));
+    app.connect_open(move |app, files, _hint| {
+        let intended = opening.borrow_mut().take();
+        let install = intended.as_ref().is_some_and(cli::Invocation::installs);
+        let store = active_store(app).unwrap_or_else(|| open_window(app));
+        // A reference this store cannot read is reported as its own text, which is what the person
+        // typed or clicked, rather than as a paraphrase of it.
+        let named: Vec<String> = files
+            .iter()
+            .map(|file| {
+                let uri = file.uri();
+                cli::component_of(uri.as_str()).unwrap_or_else(|| uri.to_string())
+            })
+            .collect();
+        if let Some((first, rest)) = named.split_first() {
+            store.open_component(first, install, rest);
+        }
+        store.window().present();
     });
 
     let about = gio::SimpleAction::new("about", None);
@@ -1222,10 +1416,45 @@ pub fn run() -> ExitCode {
     });
     app.add_action(&about);
 
-    let name = std::env::args()
-        .next()
-        .unwrap_or_else(|| String::from("uflinux-software"));
-    app.run_with_args(&[name]).into()
+    app.run_with_args(&argv).into()
+}
+
+/// Builds a window, the store behind it, and the arrangement that drops the store when the window
+/// is closed.
+fn open_window(app: &adw::Application) -> Rc<Store> {
+    let store = Rc::new_cyclic(|store| Store::new(app, store.clone(), Preferences::load()));
+    store.start();
+    let window = store.window().clone();
+    app.add_window(&window);
+    window.present();
+    let id = window.downgrade();
+    window.connect_close_request(move |_| {
+        OPEN.with(|open| {
+            let mut open = open.borrow_mut();
+            if let Some(at) = open
+                .iter()
+                .position(|store| store.window().downgrade() == id)
+            {
+                open.remove(at);
+            }
+        });
+        glib::Propagation::Proceed
+    });
+    OPEN.with(|open| open.borrow_mut().push(store.clone()));
+    store
+}
+
+/// The store that owns a window of this application, when it has one. A second invocation has to be
+/// answered by the window that is already there; a window that is not there yet is the first
+/// invocation, and gets one built.
+fn active_store(app: &adw::Application) -> Option<Rc<Store>> {
+    let window = app.active_window()?;
+    OPEN.with(|open| {
+        open.borrow()
+            .iter()
+            .find(|store| store.window() == &window)
+            .cloned()
+    })
 }
 
 /// The About window. Built fresh each time, because `adw::AboutWindow` reads its properties when

@@ -17,6 +17,7 @@ use adw::prelude::*;
 use crate::ui::Store;
 use crate::ui::pages::RowList;
 use crate::ui::worker::CategoryCount;
+use crate::ui::worker::Which;
 
 /// The Explore page.
 pub struct Explore {
@@ -42,6 +43,7 @@ impl Explore {
         widget.append(&cards);
 
         let list_store = store.clone();
+        let deeper = store.clone();
         let list = RowList::new(
             "Nothing matches yet",
             "Try a shorter word, or press Escape to browse everything again.",
@@ -53,6 +55,11 @@ impl Explore {
             move || {
                 if let Some(store) = store.upgrade() {
                     store.refresh_now();
+                }
+            },
+            move || {
+                if let Some(store) = deeper.upgrade() {
+                    store.show_more(Which::Explore);
                 }
             },
         );

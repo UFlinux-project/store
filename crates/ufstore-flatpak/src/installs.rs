@@ -280,6 +280,42 @@ pub fn add_remote(remote: &RemoteEntry) -> Result<()> {
     Ok(())
 }
 
+/// Makes one installation's remote available in another, so a transaction on the second can pull
+/// from it: a ref that the system's Flathub offers cannot be installed into `~/.local/share` by a
+/// transaction that cannot see Flathub, and libflatpak says so as `Remote "flathub" not found`.
+///
+/// The copy keeps the name, the URL and the title, because a remote that arrives under somebody
+/// else's name looks like a different repository. An installation that already has that name is
+/// left exactly as it is, URL included: whoever put it there chose it.
+///
+/// Returns whether a remote was added, which the caller says out loud: an install that also
+/// configured a repository is a thing the person should hear about.
+pub fn copy_remote(name: &str, from: Scope, into: Scope) -> Result<bool> {
+    let target = open(into)?;
+    if remote_entries(&target, into)?
+        .iter()
+        .any(|remote| remote.name == name)
+    {
+        return Ok(false);
+    }
+    let source = open(from)?;
+    let mut copied = remote_entries(&source, from)?
+        .into_iter()
+        .find(|remote| remote.name == name)
+        .ok_or_else(|| {
+            Error::parse(
+                "flatpak remote",
+                format!("no remote named {name} to copy into the other installation"),
+            )
+        })?;
+    copied.scope = into;
+    // A remote that is switched off where it came from still describes the same repository, but a
+    // copy nobody can install from is a file in the way.
+    copied.disabled = false;
+    add_remote(&copied)?;
+    Ok(true)
+}
+
 /// Removes a remote from one installation. The refs it brought stay installed, which is
 /// flatpak's rule and the store's too: removing a repository does not remove applications.
 pub fn remove_remote(scope: Scope, name: &str) -> Result<()> {

@@ -15,6 +15,7 @@ use adw::prelude::*;
 
 use crate::ui::Store;
 use crate::ui::pages::RowList;
+use crate::ui::worker::Which;
 
 /// The Installed page.
 pub struct Installed {
@@ -26,6 +27,7 @@ impl Installed {
     pub fn new(store: Weak<Store>) -> Self {
         let widget = gtk::Box::new(gtk::Orientation::Vertical, 0);
         let opening = store.clone();
+        let deeper = store.clone();
         let refreshing = store;
         let list = RowList::new(
             "Nothing installed yet",
@@ -38,6 +40,11 @@ impl Installed {
             move || {
                 if let Some(store) = refreshing.upgrade() {
                     store.refresh_now();
+                }
+            },
+            move || {
+                if let Some(store) = deeper.upgrade() {
+                    store.show_more(Which::Installed);
                 }
             },
         );
