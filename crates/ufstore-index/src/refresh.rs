@@ -1,6 +1,7 @@
 //! The run itself.
 
 use std::path::Path;
+use std::sync::mpsc::Receiver;
 use std::time::Duration;
 use std::time::Instant;
 
@@ -128,16 +129,20 @@ pub enum Event {
 
 /// One refresh of everything.
 ///
-/// The fields are the inputs, all of them data the caller already has: the helper reads the
-/// repository files and the flatpak installations, then hands them over. Nothing here is
-/// fetched by the builder and nothing is written before [`Refresh::refresh`] is called.
+/// The fields are the inputs: data the caller already has, or has already started gathering on
+/// another thread. Nothing here is fetched by the builder and nothing is written before
+/// [`Refresh::refresh`] is called.
 pub struct Refresh<'a> {
     /// Every configured source, enabled or not: a disabled one still gets a line in the
     /// report, because "why is Flathub not showing anything" is a question the page has to
     /// be able to answer.
     pub sources: &'a [Source],
-    /// What the flatpak installations offer, gathered by the caller.
+    /// What the flatpak installations offer, gathered by the caller before the run.
     pub flatpak_offers: &'a [FlatpakOffer],
+    /// What the flatpak installations offer, still being gathered elsewhere: see
+    /// [`Refresh::with_flatpak_from`]. Whatever arrives here wins over
+    /// [`Self::flatpak_offers`], which is why a caller supplies the half one way or the other.
+    pub flatpak_arriving: Option<Receiver<Vec<FlatpakOffer>>>,
     /// The local package database, when one could be read.
     pub installed: Option<&'a Installed>,
     /// Metainfo and desktop files found on the machine.
@@ -166,6 +171,7 @@ impl<'a> Refresh<'a> {
         Self {
             sources,
             flatpak_offers: &[],
+            flatpak_arriving: None,
             installed: None,
             meta: MetaIndex::empty(),
             aliases: Aliases::builtin(),
@@ -178,8 +184,35 @@ impl<'a> Refresh<'a> {
         }
     }
 
+    /// The flatpak half, already gathered. The serial route: correct for any caller that has the
+    /// offers in hand, and the route a `--no-flatpak` run leaves unused. A caller that gathered
+    /// them on a thread uses [`Refresh::with_flatpak_from`] instead, which is what the refresh
+    /// helper does.
     pub fn with_flatpak(mut self, offers: &'a [FlatpakOffer]) -> Self {
         self.flatpak_offers = offers;
+        self
+    }
+
+    /// Takes the flatpak half from a thread that is gathering it right now, rather than from a
+    /// slice the caller waited for.
+    ///
+    /// The scan of the two installations is the slowest read-only step a refresh does: it syncs
+    /// every remote, which is a round trip to each one, lists the refs, reads each remote's
+    /// cached AppStream, and asks libflatpak what is installed and what has an update. None of
+    /// it has anything to do with the apk indexes, so a caller that has started it on another
+    /// thread hands the receiver over here and this method joins it at the one point the answers
+    /// are needed, after every index has been fetched and parsed. The wall time goes from the sum
+    /// of the two halves to the larger of them.
+    ///
+    /// The memory does not grow, either way. The offers are held for the whole run before they
+    /// are merged, so an overlapping scan and a serial one have the same peak; what changes is
+    /// when the wait happens.
+    ///
+    /// A thread that panicked or was never started leaves the channel empty, and an empty channel
+    /// means no flatpak entries, which is the same answer as a machine with no flatpaks. It is
+    /// the caller's job to say out loud that its own thread died.
+    pub fn with_flatpak_from(mut self, arrived: Receiver<Vec<FlatpakOffer>>) -> Self {
+        self.flatpak_arriving = Some(arrived);
         self
     }
 
@@ -258,7 +291,14 @@ impl<'a> Refresh<'a> {
         if let Some(installed) = self.installed {
             builder.add_apk_installed(&self.installed_source(), installed);
         }
-        for offer in self.flatpak_offers {
+        // The flatpak half, joined here rather than at the top of the function, which is the
+        // whole reason the field exists: by now every index has been fetched and parsed, so the
+        // scan of the installations has had all of that time to run beside it.
+        let gathered = self
+            .flatpak_arriving
+            .as_ref()
+            .map(|arrived| arrived.recv().unwrap_or_default());
+        for offer in gathered.as_deref().unwrap_or(self.flatpak_offers) {
             builder.add_flatpak(offer);
         }
 
@@ -623,6 +663,8 @@ pub fn refresh(request: &Refresh<'_>) -> Result<Report> {
 mod tests {
     use super::*;
     use std::path::PathBuf;
+    use std::sync::mpsc::channel;
+    use std::thread;
     use ufstore_catalog::FlatpakOffer;
     use ufstore_core::Origin;
     use ufstore_core::Scope;
@@ -911,29 +953,7 @@ mod tests {
     fn a_flatpak_offer_becomes_an_entry_next_to_the_apk_ones() {
         let mirror = Mirror::new("flatpak", INDEX_TEXT);
         let source = mirror.source(true);
-        // The triple is what `flatpak list` writes, and the last part is what the store
-        // calls the version: flatpak has no other number to show.
-        let offer = FlatpakOffer {
-            remote_key: "flatpak:flathub".to_string(),
-            origin: Origin::Flathub,
-            branch: "org.inkscape.Inkscape/x86_64/1.4.2".to_string(),
-            id: "org.inkscape.Inkscape".to_string(),
-            installed_branch: None,
-            name: Some("Inkscape".to_string()),
-            summary: Some("Edit SVG drawings".to_string()),
-            description: None,
-            categories: vec!["Graphics".to_string()],
-            keywords: Vec::new(),
-            icons: Vec::new(),
-            license: None,
-            homepage: Some("https://inkscape.org".to_string()),
-            download_size: 100,
-            installed_size: 0,
-            runtime: Some("org.gnome.Platform/x86_64/48".to_string()),
-            scope: Scope::System,
-            is_application: true,
-            commands: Vec::new(),
-        };
+        let offer = inkscape_offer();
         let preferences = Preferences::default();
         let report = Refresh::new(&[source], &preferences, mirror.cache())
             .with_flatpak(&[offer])
@@ -958,6 +978,78 @@ mod tests {
             .expect("search");
         assert_eq!(hits.len(), 1);
         assert_eq!(catalog.row_at(hits[0].row).expect("row").name, "Inkscape");
+    }
+
+    /// The other half of the same promise, arrived at by the route the refresh helper actually
+    /// takes: the scan runs while the indexes are fetched and parsed, so it is finished some time
+    /// after the run has begun. The sleep is the test — the refresh has to wait for the answer
+    /// rather than merge whatever happens to be in the channel when it reaches the join, which
+    /// would mean a store whose flatpak applications appear and vanish depending on how busy the
+    /// mirror was.
+    #[test]
+    fn a_flatpak_half_that_arrives_late_is_still_merged() {
+        let mirror = Mirror::new("flatpak-late", INDEX_TEXT);
+        let source = mirror.source(true);
+        let (arrived, waiting) = channel();
+        thread::spawn(move || {
+            thread::sleep(Duration::from_millis(200));
+            let _ = arrived.send(vec![inkscape_offer()]);
+        });
+        let preferences = Preferences::default();
+        let report = Refresh::new(&[source], &preferences, mirror.cache())
+            .with_flatpak_from(waiting)
+            .refresh(&mut |_| {}, &Cancel::new())
+            .expect("refresh");
+
+        assert_eq!(report.entries, 3, "the flatpak entry was waited for");
+        assert_eq!(report.applications, 1);
+    }
+
+    /// A scan that died, or was never started, leaves the channel empty. That is the same answer
+    /// as a machine with no flatpaks on it: two apk entries and a store that works, rather than a
+    /// refresh that fails and a catalogue left as it was yesterday.
+    #[test]
+    fn a_flatpak_half_that_never_arrives_costs_only_the_flatpaks() {
+        let mirror = Mirror::new("flatpak-lost", INDEX_TEXT);
+        let source = mirror.source(true);
+        let (arrived, waiting) = channel();
+        drop(arrived);
+        let preferences = Preferences::default();
+        let report = Refresh::new(&[source], &preferences, mirror.cache())
+            .with_flatpak_from(waiting)
+            .refresh(&mut |_| {}, &Cancel::new())
+            .expect("refresh");
+
+        assert_eq!(report.entries, 2, "the apk half, on its own");
+        assert_eq!(report.applications, 0);
+    }
+
+    /// One flatpak application, as libflatpak describes it.
+    ///
+    /// The triple is what `flatpak list` writes, and its last part is what the store calls the
+    /// version: flatpak has no other number to show.
+    fn inkscape_offer() -> FlatpakOffer {
+        FlatpakOffer {
+            remote_key: "flatpak:flathub".to_string(),
+            origin: Origin::Flathub,
+            branch: "org.inkscape.Inkscape/x86_64/1.4.2".to_string(),
+            id: "org.inkscape.Inkscape".to_string(),
+            installed_branch: None,
+            name: Some("Inkscape".to_string()),
+            summary: Some("Edit SVG drawings".to_string()),
+            description: None,
+            categories: vec!["Graphics".to_string()],
+            keywords: Vec::new(),
+            icons: Vec::new(),
+            license: None,
+            homepage: Some("https://inkscape.org".to_string()),
+            download_size: 100,
+            installed_size: 0,
+            runtime: Some("org.gnome.Platform/x86_64/48".to_string()),
+            scope: Scope::System,
+            is_application: true,
+            commands: Vec::new(),
+        }
     }
 
     #[test]

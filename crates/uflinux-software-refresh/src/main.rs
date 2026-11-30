@@ -23,13 +23,18 @@
 //! did before: both caches are replaced at the end, together, or not at all.
 
 use std::io::Write;
+use std::panic::catch_unwind;
 use std::process::ExitCode;
+use std::sync::mpsc::Receiver;
+use std::sync::mpsc::channel;
+use std::thread;
 
 use ufstore_apk::installed::Installed;
 use ufstore_apk::metainfo::ComponentMeta;
 use ufstore_apk::metainfo::DesktopEntry;
 use ufstore_apk::repositories::Repositories;
 use ufstore_catalog::Aliases;
+use ufstore_catalog::FlatpakOffer;
 use ufstore_catalog::MetaIndex;
 use ufstore_core::Cancel;
 use ufstore_core::Preferences;
@@ -191,23 +196,29 @@ fn run(args: &Arguments) -> Result<bool, String> {
                     paths::apk_dir().join("repositories").display()
                 );
             }
+            // The flatpak half starts first, before anything else is read, and the refresh joins
+            // it once every apk index has been downloaded and parsed: see
+            // `Refresh::with_flatpak_from`. On a machine that has flatpaks this is the slowest
+            // read-only step a refresh does — every remote is synced, which is a round trip each —
+            // and it has nothing to do with the apk indexes, so the two halves run beside each
+            // other and the run costs the larger of them rather than their sum.
+            let flatpak = if args.no_flatpak {
+                None
+            } else {
+                Some(scan_installations())
+            };
             let installed = Installed::load().ok();
             let meta = MetaIndex::build(&ComponentMeta::scan_all(), &DesktopEntry::scan_all());
             let aliases = published_aliases().unwrap_or_else(Aliases::builtin);
-            let flatpak = if args.no_flatpak {
-                Vec::new()
-            } else {
-                // Read-only libflatpak calls: no display, no main loop, and the whole
-                // point is that the catalogue has to mention flatpaks too.
-                ufstore_flatpak::collect()
-            };
 
             let mut request = Refresh::new(&sources, &preferences, cache.clone())
                 .with_metadata(meta)
                 .with_aliases(aliases)
-                .with_flatpak(&flatpak)
                 .offline(args.offline)
                 .with_fetch(Fetch::new());
+            if let Some(arrived) = flatpak {
+                request = request.with_flatpak_from(arrived);
+            }
             if let Some(installed) = &installed {
                 request = request.with_installed(installed);
             }
@@ -230,6 +241,42 @@ fn run(args: &Arguments) -> Result<bool, String> {
             Ok(report.has_problems())
         }
     }
+}
+
+/// Gathers the flatpak offers on a thread of this program's own and returns the end of the
+/// channel the answer arrives on, which [`Refresh::with_flatpak_from`] joins when it needs them.
+///
+/// Read-only libflatpak calls: no display, no main loop, and the whole point is that the
+/// catalogue has to mention flatpaks too. The thread is detached rather than joined here because
+/// the refresh joins the answer at the moment it is useful, after the apk half's own work; a
+/// refresh cancelled before that point is on its way out of the process anyway, and a read-only
+/// scan leaves nothing half-finished behind.
+///
+/// A panic inside libflatpak is caught: one remote whose summary libflatpak cannot read should
+/// cost the flatpak entries and nothing else, not the whole refresh, which would leave the store
+/// showing yesterday's catalogue because one half of what it lists could not be listed.
+fn scan_installations() -> Receiver<Vec<FlatpakOffer>> {
+    let (arrived, waiting) = channel();
+    if let Err(why) = thread::Builder::new()
+        .name("uf-refresh-flatpak".to_string())
+        .spawn(move || {
+            let offers = catch_unwind(ufstore_flatpak::collect).unwrap_or_else(|_| {
+                eprintln!(
+                    "uflinux-software-refresh: the flatpak scan stopped unexpectedly; the \
+                     catalogue will name no flatpak applications this time"
+                );
+                Vec::new()
+            });
+            // A refresh that was cancelled has stopped listening; nothing is gained by saying so.
+            let _ = arrived.send(offers);
+        })
+    {
+        eprintln!(
+            "uflinux-software-refresh: could not start the flatpak scan ({why}); the catalogue \
+             will name no flatpak applications this time"
+        );
+    }
+    waiting
 }
 
 /// The apk sources, in the order apk itself would read them.

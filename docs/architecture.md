@@ -61,6 +61,14 @@ also why both are written last, together, and atomically: a window that opens th
 from before the refresh sees a consistent world, and one that opens the pair after it
 sees the new one.
 
+The two halves of the input are unrelated until the builder joins them, so the refresh runs
+them at the same time: the apk indexes go out as one batch and are parsed while a thread of
+the helper's own scans the flatpak installations, and that thread is joined at the one point
+its answers are needed, after every index has been read. The scan syncs every remote, so on
+a machine with Flathub it is the slower of the two halves and the only network the flatpak
+side ever does; the peak memory is the same either way, because the offers were always held
+for the whole run, and what the overlap buys is wall time.
+
 ## The cache
 
 ```text
