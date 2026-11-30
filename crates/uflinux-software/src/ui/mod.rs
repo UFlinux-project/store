@@ -112,6 +112,8 @@ pub struct Store {
     named: RefCell<Option<Named>>,
     /// The search box's state, held so its timer source stays alive.
     keep_search: RefCell<Option<search::Debounce>>,
+    /// The box itself, so the `search` action can put a query into it rather than around it.
+    search_box: RefCell<Option<gtk::SearchEntry>>,
     category: RefCell<Option<String>>,
     /// The last refresh report, which is the only thing the repository page can say about the
     /// catalogue besides "not built yet".
@@ -239,6 +241,7 @@ impl Store {
             questions: [const { RefCell::new(None) }; 3],
             named: RefCell::new(None),
             keep_search: RefCell::new(None),
+            search_box: RefCell::new(None),
             category: RefCell::new(None),
             last_refresh: RefCell::new(None),
             weak,
@@ -324,6 +327,7 @@ impl Store {
         });
         let entry = search::entry(&debounce);
         *self.keep_search.borrow_mut() = Some(debounce);
+        *self.search_box.borrow_mut() = Some(entry.clone());
         entry
     }
 
@@ -1055,6 +1059,58 @@ impl Store {
             }
         });
         window.add_action(&refresh);
+
+        // A query that arrives from somewhere other than the keyboard: a shell running
+        // `gapplication action org.uflinux.Software search --string=firefox`, a launcher's
+        // search, and the build's own profile-training driver. It goes through the box rather
+        // than straight to the worker on purpose. The box has to show the words the list is
+        // answering, and the debounce and the generation counter are what stop two queries
+        // landing in the wrong order — whichever way either of them arrived.
+        let search = gio::SimpleAction::new("search", Some(glib::VariantTy::STRING));
+        let weak = self.weak.clone();
+        search.connect_activate(move |_, target| {
+            let Some(store) = weak.upgrade() else { return };
+            let Some(query) = target.and_then(|value| value.str().map(str::to_string)) else {
+                return;
+            };
+            let Some(entry) = store.search_box.borrow().clone() else {
+                return;
+            };
+            entry.set_text(&query);
+            // Said twice on purpose. `search-changed` is documented as the signal for a change
+            // that came from a person, and a GTK that chooses not to emit it for a string set by
+            // a program is within its word; the box would then read `firefox` over a list of
+            // everything, which is the bug the box exists to prevent. Telling the debounce again
+            // costs one re-armed timer, since a second `typed` with the same words replaces the
+            // first pending query rather than queueing behind it.
+            if let Some(debounce) = store.keep_search.borrow().clone() {
+                debounce.typed(&query);
+            }
+            // Whoever asked is not looking at the window, so the answer has to be brought to
+            // them; a person typing is already looking at the box, which is why this action does
+            // one thing typing does not.
+            store.outer.set_visible_child_name("pages");
+            store.stack.set_visible_child_name("explore");
+            entry.grab_focus();
+        });
+        window.add_action(&search);
+
+        // Ctrl+F. An action rather than a key press handler, so that the accelerator follows the
+        // widget's sensitivity instead of being answered by whichever widget has the focus.
+        let focus = gio::SimpleAction::new("focus-search", None);
+        let weak = self.weak.clone();
+        focus.connect_activate(move |_, _| {
+            let Some(store) = weak.upgrade() else { return };
+            if let Some(entry) = store.search_box.borrow().clone() {
+                entry.grab_focus();
+            }
+        });
+        window.add_action(&focus);
+        // The accelerator belongs to the application, which is where GTK looks them up from: the
+        // `win.` prefix is how a window action is named there.
+        if let Some(application) = window.application() {
+            application.set_accels_for_action("win.focus-search", &["<Control>f"]);
+        }
 
         let prefs = self.prefs.borrow();
 
