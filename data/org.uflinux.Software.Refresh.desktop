@@ -1,0 +1,30 @@
+# The login trigger, for every session rather than only for one that runs a user manager.
+#
+# UFLinux's own session is OpenRC plus elogind and runs no systemd user manager, so on the desktop
+# this package ships to nothing would read `uflinux-software-refresh.service` at login, and the
+# switch on the store's preferences page would promise a thing nobody does. An autostart entry is
+# read by any desktop that honours the specification, which includes that session and the GNOME and
+# KDE sessions people also run.
+#
+# One login mechanism rather than two. The service is installed and *not* enabled, so a session
+# that has a user manager honours this entry — systemd turns autostart entries into units unless
+# the file says `X-systemd-skip`, and this one does not — instead of refreshing twice, once from
+# the entry and once from a unit. The hourly timer is a separate question and still starts the
+# service, which does not need to be enabled in order to be started.
+#
+# `--unattended` is what lets the person's own switch decide. With background checking off the run
+# prints one line and exits 0, so a session that starts this on every login is not a session that
+# downloads on every login.
+#
+# Nothing here is shown to a person: no translations and no icon for a menu it never appears in,
+# and `NoDisplay` is what keeps it out of the menu anyway. The reverse-domain name is the
+# convention this package uses for everything that lands in a shared directory.
+[Desktop Entry]
+Type=Application
+Name=UFLinux software catalogue refresh
+Comment=Updates the software store's catalogue in the background
+Exec=/usr/libexec/uflinux-software-refresh refresh --unattended
+Terminal=false
+NoDisplay=true
+X-GNOME-Autostart-Enabled=true
+X-GNOME-Autostart-Phase=Applications

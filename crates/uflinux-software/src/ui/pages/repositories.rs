@@ -237,8 +237,13 @@ fn scope_row(store: Weak<Store>) -> gtk::Widget {
 
 fn login_row(store: Weak<Store>) -> gtk::Widget {
     let row = adw::SwitchRow::new();
-    row.set_title("Check for updates at login");
-    row.set_subtitle("The same refresh, run by a service rather than by this window");
+    // "in the background" rather than "at login", because what the switch stops is every run
+    // nobody asked for: the one at login and the hourly one, which is the same program started by
+    // a timer. The store's own Refresh button is not affected, and says so by refreshing.
+    row.set_title("Check for updates in the background");
+    row.set_subtitle(
+        "While this window is closed, at login and hourly. Refreshing here always works.",
+    );
     let weak = store.clone();
     row.connect_active_notify(move |row| {
         if let Some(store) = weak.upgrade() {

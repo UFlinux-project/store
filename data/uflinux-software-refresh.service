@@ -35,7 +35,9 @@ Nice=10
 IOSchedulingClass=idle
 MemoryHigh=192M
 
-# Enabled at login, so the first run happens with the session rather than an hour
-# after it and the badge on the store's icon is honest before the window opens.
-[Install]
-WantedBy=default.target
+# Not enabled, and so no `[Install]` section: the autostart entry in
+# org.uflinux.Software.Refresh.desktop is what runs this at login, on every session, including a
+# session with a user manager (systemd makes a unit out of an autostart entry unless the file says
+# otherwise). Enabling this service as well would refresh twice at login for no reason. The timer
+# starts this service either way, because a timer starting a service does not require it to be
+# enabled.

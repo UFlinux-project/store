@@ -1367,13 +1367,12 @@ thread_local! {
     static OPEN: RefCell<Vec<Rc<Store>>> = const { RefCell::new(Vec::new()) };
 }
 
-/// Opens a window and runs the main loop. `opening` is the command line's answer, read by
-/// [`crate::cli`]; `argv` is that answer in the one form GLib is asked to interpret, which is a
-/// program name and then one `appstream://` link per application named. Passing links rather than
-/// the raw arguments is what makes a second invocation work: the desktop's scheme handler sends the
-/// same thing, so the second invocation is answered by the window already on screen instead of
-/// opening a second one or exiting without a word.
-pub fn run(opening: cli::Invocation, argv: Vec<String>) -> ExitCode {
+/// Opens a window and runs the main loop. `argv` is the command line's answer in the one form GLib
+/// is asked to interpret, which is a program name and then one `appstream://` link per application
+/// named. Passing links rather than the raw arguments is what makes a second invocation work: the
+/// desktop's scheme handler sends the same thing, so the second invocation is answered by the
+/// window already on screen instead of opening a second one or exiting without a word.
+pub fn run(argv: Vec<String>) -> ExitCode {
     css::install();
     let app = adw::Application::builder()
         .application_id(APP_ID)
@@ -1385,13 +1384,11 @@ pub fn run(opening: cli::Invocation, argv: Vec<String>) -> ExitCode {
     });
 
     // The `appstream://` answer, whether it arrived in this process's arguments or was handed to a
-    // window already on screen: one handler either way. The install flag is this process's own
-    // command line's, and is honoured once, because an invocation that arrives later over the bus
-    // asked for a page and said nothing about installing.
-    let opening = RefCell::new(Some(opening));
+    // window already on screen: one handler, reading one thing. The wish to install rides on the
+    // link as `?install=1` rather than in this process's own command line, because GLib's `open`
+    // signal carries files and a hint and not the sender's flags — so an invocation that reaches a
+    // running window opens the page and installs, exactly as the first one in a session does.
     app.connect_open(move |app, files, _hint| {
-        let intended = opening.borrow_mut().take();
-        let install = intended.as_ref().is_some_and(cli::Invocation::installs);
         let store = active_store(app).unwrap_or_else(|| open_window(app));
         // A reference this store cannot read is reported as its own text, which is what the person
         // typed or clicked, rather than as a paraphrase of it.
@@ -1403,6 +1400,9 @@ pub fn run(opening: cli::Invocation, argv: Vec<String>) -> ExitCode {
             })
             .collect();
         if let Some((first, rest)) = named.split_first() {
+            let install = files
+                .first()
+                .is_some_and(|file| cli::wants_install(&file.uri()));
             store.open_component(first, install, rest);
         }
         store.window().present();

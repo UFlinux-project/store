@@ -36,9 +36,6 @@ fn main() -> ExitCode {
             eprintln!("uflinux-software: {problem}");
             ExitCode::FAILURE
         }
-        invocation => {
-            let argv = invocation.uris(&program);
-            ui::run(invocation, argv)
-        }
+        invocation => ui::run(invocation.uris(&program)),
     }
 }

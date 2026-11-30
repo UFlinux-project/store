@@ -7,10 +7,10 @@
 # changes the interval in the store changes how often a running store re-fetches,
 # and this unit stays at what the project ships.
 #
-# OnUnitActiveSec is measured from the last activation, and the service is enabled
-# at login, so the first run is login and the next one an hour later. The delay is
-# randomised so that a room full of machines on one uplink does not ask for the
-# same index in the same minute, every minute.
+# OnUnitActiveSec is measured from the last activation, and the autostart entry activates the
+# service at login, so the first timer run is an hour after the login run rather than an hour after
+# the session started. The delay is randomised so that a room full of machines on one uplink does
+# not ask for the same index in the same minute, every minute.
 #
 # The switch on the store's preferences page stops these runs too, because the timer starts
 # the same service and that service is the one that asks permission: a person who said not to
@@ -19,9 +19,11 @@
 # question — how often a store that is open re-fetches — and changing it does not reschedule
 # this timer.
 #
-# UFLinux's own session is OpenRC plus elogind and runs no user manager, so on a
-# UFLinux desktop nothing reads these two files and the store refreshes when it is
-# opened. They are for a session that has systemd --user.
+# UFLinux's own session is OpenRC plus elogind and runs no user manager, so on a UFLinux desktop
+# nothing reads this file: the login run happens, because an autostart entry is read by any session
+# that honours the specification, and the hourly one does not. A store that is open refreshes
+# itself, which is the reason this is a nicety rather than a requirement. It is for a session that
+# has systemd --user.
 [Unit]
 Description=Refresh the UFLinux software catalogue every hour
 Documentation=https://docs.uflinux.org/desktop/software/
