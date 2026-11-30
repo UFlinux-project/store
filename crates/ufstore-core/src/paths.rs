@@ -60,6 +60,24 @@ pub fn var_lib_root() -> PathBuf {
     override_dir("UFLINUX_SOFTWARE_VAR_DIR", || PathBuf::from("/var/lib"))
 }
 
+/// Architecture-independent data installed with the package.
+///
+/// `/usr/share` rather than `/usr/lib`, because none of it depends on the architecture.
+/// The override is there so a build tree can be tested against the file it is about to
+/// install rather than against the table compiled into the binary, which is the only
+/// thing a development machine would otherwise ever read.
+pub fn data_dir() -> PathBuf {
+    override_dir("UFLINUX_SOFTWARE_DATA_DIR", || {
+        PathBuf::from("/usr/share/uflinux/software")
+    })
+}
+
+/// The published package-name-to-component-id table. Absent is normal: the compiled
+/// table covers the browsers and the office suite, and this one is the wider set.
+pub fn aliases_path() -> PathBuf {
+    data_dir().join("aliases.json")
+}
+
 /// apk's own repository files.
 pub fn apk_dir() -> PathBuf {
     etc_root().join("apk")
@@ -142,6 +160,22 @@ mod tests {
         assert_eq!(index_dir(), dir.join("index"));
         assert_eq!(icon_cache_dir(), dir.join("icons"));
         unsafe { std::env::remove_var("UFLINUX_SOFTWARE_CACHE_DIR") };
+    }
+
+    #[test]
+    fn the_installed_data_root_can_be_moved() {
+        let _serial = test_env();
+        unsafe { std::env::set_var("UFLINUX_SOFTWARE_DATA_DIR", "/tmp/ufstore-share") };
+        assert_eq!(
+            aliases_path(),
+            PathBuf::from("/tmp/ufstore-share/aliases.json")
+        );
+        unsafe { std::env::remove_var("UFLINUX_SOFTWARE_DATA_DIR") };
+        assert_eq!(
+            aliases_path(),
+            PathBuf::from("/usr/share/uflinux/software/aliases.json"),
+            "the default is where the recipe installs the file"
+        );
     }
 
     #[test]

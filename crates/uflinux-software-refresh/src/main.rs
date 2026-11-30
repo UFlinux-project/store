@@ -214,15 +214,21 @@ fn title_of(line: &ufstore_apk::repositories::RepoLine) -> String {
 /// The published package-to-component overlay, if the distro ships one.
 ///
 /// It is data, not code, and it is in the `uflinux-software-data` package rather than
-/// compiled in, so a wrong mapping is fixed by an update rather than by a rebuild.
+/// compiled in, so a wrong mapping is fixed by an update rather than by a rebuild. The
+/// result already contains the compiled table, which `from_json` starts from; a file that
+/// contradicts it wins, because the file is newer than this binary.
+///
+/// `UFLINUX_SOFTWARE_DATA_DIR` moves the root, so a build tree can be measured against
+/// the `data/aliases.json` it will install instead of only against the compiled table.
 fn published_aliases() -> Option<Aliases> {
-    let path = std::path::Path::new("/usr/share/uflinux/software/aliases.json");
-    let text = std::fs::read_to_string(path).ok()?;
+    let path = ufstore_core::paths::aliases_path();
+    let text = std::fs::read_to_string(&path).ok()?;
     match Aliases::from_json(&text) {
-        Ok(overlay) => Some(Aliases::with_overlay(&overlay.pairs().collect::<Vec<_>>())),
+        Ok(aliases) => Some(aliases),
         Err(message) => {
             eprintln!(
-                "uflinux-software-refresh: ignoring {}: {message}",
+                "uflinux-software-refresh: ignoring {}, and filing what it would have \
+                 named by its package name: {message}",
                 path.display()
             );
             None

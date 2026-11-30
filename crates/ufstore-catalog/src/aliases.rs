@@ -259,4 +259,29 @@ mod tests {
         names.dedup();
         assert_eq!(names.len(), before, "the table has a repeated package name");
     }
+
+    /// The file that ships beside this workspace, checked as the refresh binary would check
+    /// it at `/usr/share/uflinux/software/aliases.json`. A typo in it is a whole class of
+    /// missing application, and the refresh only prints a warning and carries on, so the
+    /// only place that will notice is here.
+    #[test]
+    fn the_published_table_parses() {
+        let path = concat!(env!("CARGO_MANIFEST_DIR"), "/../../data/aliases.json");
+        let text = std::fs::read_to_string(path).expect("data/aliases.json is part of the tree");
+        let aliases = Aliases::from_json(&text).expect("the published table is readable");
+        assert!(
+            aliases.len() > BUILT_IN.len(),
+            "the published table is meant to be wider than the compiled one, and it has {}",
+            aliases.len()
+        );
+        // Every id is reverse-domain: a single label would be a package name mistaken for a
+        // component id, and it would not merge with anything.
+        for (package, id) in aliases.pairs() {
+            assert!(
+                id.rsplit('.').next().is_some_and(|last| !last.is_empty())
+                    && id.matches('.').count() >= 2,
+                "{package}: {id} is not a reverse-domain component id"
+            );
+        }
+    }
 }
