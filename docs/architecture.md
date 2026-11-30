@@ -26,7 +26,7 @@ mistake in any of them is a root mistake.
 | Crate | What it is for | Links GLib |
 |---|---|---|
 | `ufstore-core` | apk versions, source identity, preferences, paths, cancellation, atomic writes | no |
-| `ufstore-http` | fetching with conditional GET, a small thread pool, the download state file | no |
+| `ufstore-http` | fetching with conditional GET, a ceiling on every body, batches over one client, the download state file | no |
 | `ufstore-apk` | the apk on-disk reality: `APKINDEX`, `lib/apk/db`, `/etc/apk/repositories`, AppStream metainfo, the three-tier classifier | no |
 | `ufstore-catalog` | the compiled catalogue: `AppEntry`, the binary format, the builder, the name-to-component aliases | no |
 | `ufstore-search` | the Tantivy schema, the query builder, the searcher | no |

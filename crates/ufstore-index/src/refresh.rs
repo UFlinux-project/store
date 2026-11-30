@@ -14,10 +14,12 @@ use ufstore_core::Result;
 use ufstore_core::Source;
 use ufstore_core::SourceKind;
 use ufstore_http::Fetch;
+use ufstore_http::FetchError;
 use ufstore_http::FetchRecord;
+use ufstore_http::FetchRequest;
 use ufstore_http::FetchState;
+use ufstore_http::Response;
 use ufstore_http::now_unix;
-use ufstore_http::parallel_all;
 use ufstore_http::sha256_hex;
 
 use ufstore_catalog::Aliases;
@@ -149,11 +151,12 @@ pub struct Refresh<'a> {
     pub arch: String,
     /// Do not touch the network; use whatever is already cached.
     pub offline: bool,
-    /// Downloads in flight at once. Four is enough for a dozen repositories and polite to
-    /// a mirror.
-    pub threads: usize,
-    /// The client to fetch with. Shared between sources so a second index from the same
-    /// host reuses the connection.
+    /// Index requests allowed on the wire at once. Four is enough for a dozen repositories and
+    /// polite to a mirror; the requests go out as one batch, so this is the only thing that
+    /// decides how much of a mirror's patience is used at a time.
+    pub concurrency: usize,
+    /// The client to fetch with. One for the whole run, because the connection pool inside it is
+    /// what makes a second index from the same host cheap.
     pub fetch: Fetch,
 }
 
@@ -170,7 +173,7 @@ impl<'a> Refresh<'a> {
             cache,
             arch: ufstore_apk::native_arch(),
             offline: false,
-            threads: 4,
+            concurrency: 4,
             fetch: Fetch::new(),
         }
     }
@@ -314,7 +317,8 @@ impl<'a> Refresh<'a> {
         Ok(report)
     }
 
-    /// Asks every source that needs asking, at most `threads` at a time.
+    /// Asks every source that needs asking, as one batch, with at most `concurrency` of the
+    /// requests on the wire.
     fn fetch_all(
         &self,
         state: &mut FetchState,
@@ -341,22 +345,30 @@ impl<'a> Refresh<'a> {
                 .collect();
         }
 
-        let fetch = self.fetch.clone();
-        let results = parallel_all(jobs, self.threads, |job| {
-            run_job(&fetch, job).map_err(|error| error.message())
-        });
+        // Only a job that intends to ask is put in the batch: a switched-off source or an
+        // offline run has nothing to send, and asking anyway would cost a connection to a
+        // mirror the person turned off.
+        let mut asked: Vec<usize> = Vec::with_capacity(jobs.len());
+        let mut requests: Vec<FetchRequest<'_>> = Vec::with_capacity(jobs.len());
+        for (index, job) in jobs.iter().enumerate() {
+            if let (true, Some(url)) = (job.ask, job.url.as_deref()) {
+                asked.push(index);
+                requests.push(FetchRequest::index(url, job.previous.as_ref()));
+            }
+        }
+        let answers = self.fetch.get_all(&requests, self.concurrency);
 
-        let mut outcomes = Vec::with_capacity(results.len());
-        for (job, result) in results {
-            let outcome = match result {
-                Ok(outcome) => outcome,
-                Err(message) => Outcome {
-                    change: Change::Failed,
-                    bytes: 0,
-                    message: Some(message),
-                    record: job.previous.clone(),
-                },
-            };
+        // And back into job order, so that a report reads in the order the sources are
+        // configured rather than in the order the mirrors happened to answer.
+        let mut by_job: Vec<Option<std::result::Result<Response, FetchError>>> =
+            (0..jobs.len()).map(|_| None).collect();
+        for (index, answer) in asked.into_iter().zip(answers) {
+            by_job[index] = Some(answer);
+        }
+
+        let mut outcomes = Vec::with_capacity(jobs.len());
+        for (job, answer) in jobs.into_iter().zip(by_job) {
+            let outcome = outcome_for(&job, answer);
             if let Some(record) = outcome.record.clone()
                 && let Some(url) = &job.url
             {
@@ -517,35 +529,48 @@ impl Outcome {
     }
 }
 
-/// Does one source's work, in a worker thread.
-fn run_job(fetch: &Fetch, job: &Job) -> Result<Outcome> {
+/// What one source's answer means, including the cache file written for it.
+///
+/// A repository that will not answer is a line in the report, not a failed run: the cached index
+/// from the last good refresh is still parsed below, so the person sees yesterday's catalogue and
+/// a note about which mirror did not reply.
+fn outcome_for(job: &Job, answer: Option<std::result::Result<Response, FetchError>>) -> Outcome {
     if !job.ask {
-        return Ok(Outcome {
+        return Outcome {
             change: job.reason,
             bytes: 0,
             message: None,
             record: None,
-        });
+        };
     }
-    let url = job
-        .url
-        .as_deref()
-        .ok_or_else(|| Error::parse("repository", "the source has no URL"))?;
-    // A repository that will not answer is a line in the report, not a failed run: the
-    // cached index from the last good refresh is still parsed below, so the person sees
-    // yesterday's catalogue and a note about which mirror did not reply.
-    let response = fetch
-        .get_index(url, job.previous.as_ref())
-        .map_err(Error::from)?;
+    let response = match answer {
+        Some(Ok(response)) => response,
+        Some(Err(error)) => {
+            return Outcome {
+                change: Change::Failed,
+                bytes: 0,
+                message: Some(Error::from(error).message()),
+                record: job.previous.clone(),
+            };
+        }
+        None => {
+            return Outcome {
+                change: Change::Failed,
+                bytes: 0,
+                message: Some("the request was never sent".to_string()),
+                record: job.previous.clone(),
+            };
+        }
+    };
     if response.not_modified {
         let mut record = job.previous.clone().unwrap_or_default();
         record.fetched_unix = now_unix();
-        return Ok(Outcome {
+        return Outcome {
             change: Change::Unchanged,
             bytes: 0,
             message: None,
             record: Some(record),
-        });
+        };
     }
     let bytes = response.bytes.len() as u64;
     let record = FetchState::record_for(
@@ -554,13 +579,22 @@ fn run_job(fetch: &Fetch, job: &Job) -> Result<Outcome> {
         bytes,
         Some(sha256_hex(&response.bytes)),
     );
-    write_index(&job.file, &response.bytes)?;
-    Ok(Outcome {
-        change: Change::Updated,
-        bytes,
-        message: None,
-        record: Some(record),
-    })
+    // The hash and the write are the CPU half of a refresh, and they stay on this thread rather
+    // than on the two the client keeps for sockets.
+    match write_index(&job.file, &response.bytes) {
+        Ok(()) => Outcome {
+            change: Change::Updated,
+            bytes,
+            message: None,
+            record: Some(record),
+        },
+        Err(error) => Outcome {
+            change: Change::Failed,
+            bytes: 0,
+            message: Some(error.message()),
+            record: job.previous.clone(),
+        },
+    }
 }
 
 /// Puts a downloaded index in place.
@@ -961,7 +995,7 @@ mod tests {
                         Event::Unchanged { .. } => "unchanged",
                         Event::Cached { .. } => "cached",
                         Event::Failed { .. } => "failed",
-                    })
+                    });
                 },
                 &Cancel::new(),
             )

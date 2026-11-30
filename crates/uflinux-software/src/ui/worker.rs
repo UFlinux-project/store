@@ -404,7 +404,7 @@ impl Serving {
         let limit = rows_wanted(show_all, pages, None);
         let mut rows = Vec::new();
         let mut total = 0;
-        let mut artwork = ARTWORK_PER_PAGE;
+        let mut artwork = Artwork::default();
         for index in 0..view.len() {
             let Some(entry) = view.entry_at(index) else {
                 continue;
@@ -416,8 +416,11 @@ impl Serving {
             if rows.len() >= limit {
                 continue;
             }
-            rows.push(row_for(&entry, &mut artwork, which));
+            let row = row_for(&entry, which);
+            artwork.note(rows.len(), &entry, &row);
+            rows.push(row);
         }
+        artwork.fill(&mut rows);
         (rows, total, None)
     }
 
@@ -456,7 +459,7 @@ impl Serving {
         let limit = rows_wanted(show_all, pages, None);
         let mut rows = Vec::new();
         let mut total = 0;
-        let mut artwork = ARTWORK_PER_PAGE;
+        let mut artwork = Artwork::default();
         for index in 0..view.len() {
             let Some(entry) = view.entry_at(index) else {
                 continue;
@@ -468,8 +471,11 @@ impl Serving {
             if rows.len() >= limit {
                 continue;
             }
-            rows.push(row_for(&entry, &mut artwork, which));
+            let row = row_for(&entry, which);
+            artwork.note(rows.len(), &entry, &row);
+            rows.push(row);
         }
+        artwork.fill(&mut rows);
         (rows, total, None)
     }
 
@@ -616,7 +622,7 @@ fn rows_for(
     show_all: bool,
 ) -> Vec<RowData> {
     let mut rows = Vec::new();
-    let mut artwork = ARTWORK_PER_PAGE;
+    let mut artwork = Artwork::default();
     for index in row_numbers {
         let Some(entry) = view.entry_at(index) else {
             continue;
@@ -624,20 +630,20 @@ fn rows_for(
         if !wanted(which, &entry, show_all) {
             continue;
         }
-        rows.push(row_for(&entry, &mut artwork, which));
+        let row = row_for(&entry, which);
+        artwork.note(rows.len(), &entry, &row);
+        rows.push(row);
         if rows.len() >= PAGE {
             break;
         }
     }
+    artwork.fill(&mut rows);
     rows
 }
 
-/// One row, with the subtitle the page asked for and its artwork fetched if this page still has
-/// budget to fetch any.
-fn row_for(entry: &AppEntry, artwork: &mut usize, which: Which) -> RowData {
-    let mut row = RowData::for_entry(entry, icons::cached).with_detail(detail_for(entry, which));
-    warm_artwork(&mut row, entry, artwork);
-    row
+/// One row, with the subtitle the page asked for.
+fn row_for(entry: &AppEntry, which: Which) -> RowData {
+    RowData::for_entry(entry, icons::cached).with_detail(detail_for(entry, which))
 }
 
 /// The clause under the summary, which is different per page because each page asks a different
@@ -654,30 +660,65 @@ fn detail_for(entry: &AppEntry, which: Which) -> String {
     }
 }
 
-/// Downloads one entry's artwork and upgrades its row, at most [`ARTWORK_PER_PAGE`] times per
-/// answer.
+/// The artwork a page is missing: collected while its rows are built, fetched once when the page
+/// is finished, at most [`ARTWORK_PER_PAGE`] pictures per answer.
 ///
 /// The fetch is here, on the worker, between deciding what a page contains and sending it: the
 /// alternatives are a list of letters that fills in a second later, which means a redraw protocol
 /// nobody has written yet, or a row that fetches its own picture on the main thread, which is the
-/// blocking this module exists to prevent. The cost is bounded and deliberate — a page of a
-/// hundred and twenty applications waits on at most eight fetches, so the first screen of a fresh
-/// store is slower by one round trip and the rows below the eighth show a letter until the next
-/// answer. A source whose icon URL is dead costs one failed fetch per page, which is the price of
-/// not keeping a negative cache.
-fn warm_artwork(row: &mut RowData, entry: &AppEntry, budget: &mut usize) {
-    if *budget == 0 || !matches!(row.icon, IconSpec::Letter(_)) {
-        return;
+/// blocking this module exists to prevent.
+///
+/// What is batched is the waiting. Eight rows asking one after another cost eight round trips to
+/// `dl.flathub.org` before the first paint; asked together they cost one connection and one
+/// round trip, and the page is held up by the slowest of the eight rather than by all of them
+/// added up. The cost is bounded and deliberate either way — a page of a hundred and twenty
+/// applications waits on at most eight pictures, so the rows below the eighth show a letter until
+/// the next answer, and a source whose icon URL is dead costs one failed request per page, which
+/// is the price of not keeping a negative cache.
+#[derive(Default)]
+struct Artwork {
+    /// Row number and URL, in the order they were noticed.
+    wanted: Vec<(usize, String)>,
+}
+
+impl Artwork {
+    /// Notes that `row` would like the picture `entry` points at, while the page still has room
+    /// to wait for any.
+    fn note(&mut self, row: usize, entry: &AppEntry, data: &RowData) {
+        if self.wanted.len() >= ARTWORK_PER_PAGE || !matches!(data.icon, IconSpec::Letter(_)) {
+            return;
+        }
+        if let Some(url) = entry
+            .icon()
+            .filter(|icon| icon.starts_with("https://") || icon.starts_with("http://"))
+        {
+            self.wanted.push((row, url.to_string()));
+        }
     }
-    let Some(url) = entry
-        .icon()
-        .filter(|icon| icon.starts_with("https://") || icon.starts_with("http://"))
-    else {
-        return;
-    };
-    *budget -= 1;
-    if let Ok(path) = icons::download(url) {
-        row.icon = IconSpec::File(path);
+
+    /// Asks for everything noted, all at once, and upgrades the rows that got a picture. A
+    /// request that failed leaves its row showing a letter: the row is already on its way to the
+    /// screen and a store with no route to a mirror has worse to report than one missing image.
+    fn fill(self, rows: &mut [RowData]) {
+        if self.wanted.is_empty() {
+            return;
+        }
+        let requests: Vec<ufstore_http::FetchRequest<'_>> = self
+            .wanted
+            .iter()
+            .map(|(_, url)| ufstore_http::FetchRequest::image(url))
+            .collect();
+        let answers = ufstore_http::Fetch::new().get_all(&requests, ARTWORK_PER_PAGE);
+        for ((row, url), answer) in self.wanted.iter().zip(answers) {
+            let Ok(response) = answer else {
+                continue;
+            };
+            if let Ok(path) = icons::store(url, &response)
+                && let Some(row) = rows.get_mut(*row)
+            {
+                row.icon = IconSpec::File(path);
+            }
+        }
     }
 }
 

@@ -335,21 +335,6 @@ fn print_summary(report: &Report) {
         report.catalog_bytes,
         report.index_bytes,
     );
-    // Whether the kernel did the TLS records for this run. A line rather than an assumption:
-    // the option is a request, and a kernel without CONFIG_TLS, a cipher it does not
-    // implement, or an OpenSSL built without kTLS all answer it with "no" and cost nothing
-    // but the offload. Measured effect: docs/memory-budget.md.
-    let (tls, kernel) = ufstore_http::tls_connections();
-    println!(
-        "{tls} TLS connections, {kernel} with the kernel doing the records ({})",
-        if kernel == 0 {
-            "kTLS not in use"
-        } else if kernel == tls {
-            "kTLS in use"
-        } else {
-            "kTLS in use on some connections"
-        }
-    );
     for source in report
         .sources
         .iter()

@@ -7,32 +7,28 @@
 //!   makes an hourly refresh polite to `dl-cdn.alpinelinux.org` and affordable on
 //!   a metered link, so the logic lives in one place and is tested rather than
 //!   repeated at each call site.
-//! - **Bounded parallelism.** Fetching eleven indexes at once would be faster on
-//!   a fast link and worse everywhere else. [`pool::parallel_all`] runs a fixed
-//!   number of jobs at a time, which keeps the refresh helper's peak size flat
-//!   instead of proportional to the number of repositories.
 //! - **A ceiling on every body.** A repository is third-party content: an
 //!   index that claims to be four gigabytes is rejected rather than believed.
+//! - **Bounded concurrency.** Fetching eleven indexes at once would be faster on
+//!   a fast link and worse everywhere else, so [`Fetch::get_all`] takes a batch and a
+//!   number of requests allowed on the wire, and the client's own pool decides how many
+//!   connections that costs.
 //!
-//! Blocking I/O rather than async: the callers are worker threads that already
-//! exist (the refresh helper, the icon loader's pool), so an executor would be a
-//! dependency bought for nothing.
+//! The client is `reqwest`'s, on a runtime this crate owns: see [`fetch`] for why an
+//! executor is worth two threads, and for the one thing a caller has to know about it — that
+//! [`Fetch::get`] blocks and so belongs on a thread of the caller's own.
+//!
+//! CPU-heavy work does not come in here. Parsing an index, hashing a body and writing a cache
+//! file happen on the caller's threads, where they can use the cores a desktop has rather than
+//! the two this crate keeps for sockets.
 
 pub mod fetch;
-mod pool;
-mod socket;
 mod state;
-mod tls;
 
 pub use fetch::Fetch;
 pub use fetch::FetchError;
+pub use fetch::FetchRequest;
 pub use fetch::Response;
-pub use pool::Outcome;
-pub use pool::parallel_all;
-/// TLS connections this process has made, and of those how many the kernel did the TLS
-/// records for. `(tls, kernel)`. The refresh helper prints the pair, because whether the
-/// offload happened is a fact about the machine, not about the code.
-pub use socket::connections as tls_connections;
 pub use state::FetchRecord;
 pub use state::FetchState;
 pub use state::now_unix;

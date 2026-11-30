@@ -32,15 +32,27 @@ The whole helper, both repositories, from an empty cache:
 
 | run | time | peak RSS |
 |---|---|---|
-| cold, 3.0 MB downloaded | 1.96 s | 134 MiB |
-| repeat, both indexes answered `304` | 1.34 s | 134 MiB |
-| `--offline`, rebuild from the cached copies | 1.18 s | 134 MiB |
+| cold, 3.0 MB downloaded | 2.02 s | 136 MiB |
+| repeat, both indexes answered `304` | 1.34 s | 136 MiB |
+| `--offline`, rebuild from the cached copies | 1.19 s | 130 MiB |
 | `status`, no network and no writing | 0.066 s | 8 MiB |
 
 The repeat costs almost as much as the cold run because almost none of it is the
-network: two conditional GETs are answered in about a hundred milliseconds, and the rest
+network: two conditional GETs are answered in about sixty milliseconds, and the rest
 is re-parsing two indexes and rebuilding both caches. That is the price of replacing the
 index rather than patching it, and it is paid by a background process for two seconds.
+
+These are the numbers after the move to `reqwest`, and they are the same numbers as
+before it: the client's two runtime threads cost 2 MiB of reserved stack each and nothing
+measurable in the peak, because the peak has never been the HTTP part. Re-measure with:
+
+```bash
+UFLINUX_SOFTWARE_ETC_DIR=/etc UFLINUX_SOFTWARE_DATA_DIR=/usr/share/uflinux/software \
+	./target/release/uflinux-software-refresh refresh --cache=/tmp/ufcache
+```
+
+and read `VmHWM` from `/proc/<pid>/status` while it runs; the peak is reached during the
+Tantivy pass, not during the download.
 
 ## A keystroke
 
@@ -91,7 +103,7 @@ sorted vector per question rather than one per page.
 | program | budget | measured | what the budget is made of |
 |---|---|---|---|
 | `uflinux-software` | 80 MiB | not measurable here | 8.3 MB of catalogue read once, the index as mappings, GTK and libadwaita, a page of 120 rows and one more page per *Show more* |
-| `uflinux-software-refresh` | 192 MiB | 139 MiB cold, 134 MiB warm | one index's parsed records, every catalog entry, Tantivy's writer |
+| `uflinux-software-refresh` | 192 MiB | 136 MiB cold, 136 MiB warm | one index's parsed records, every catalog entry, Tantivy's writer |
 | `uflinux-software-system` | 15 MiB | - | one request, one child process, one JSON reply |
 | the cache on disk | 20 MiB | 16 MiB | two repositories' indexes, catalogue and index |
 
@@ -100,7 +112,7 @@ timer, and the alternative - holding less by doing more work per byte - is the l
 below. The interface's budget is the tight one, because it is the one that competes with
 the applications a person is actually using.
 
-## What a download costs, and kTLS
+## What a download costs, and the kTLS detour
 
 Memory is not the only scarce thing on the machines this ships to. Decrypting a TLS
 record in this process costs a copy and an AES round per block, on the same four modest
@@ -108,9 +120,11 @@ cores that are trying to draw the list. kTLS is the kernel's TLS: after the hand
 record keys go to the socket with `setsockopt(TLS_TX)`/`setsockopt(TLS_RX)` and the body
 arrives as plaintext, so the crypto is not this process's work at all.
 
-Measured on a desktop x86-64 with AES-NI - a machine with no trouble of this kind, so the
-proportions are what matter, not the absolutes. Process CPU (`CLOCK_PROCESS_CPUTIME_ID`)
-for one download over `dl-cdn.alpinelinux.org`, `SSL_OP_ENABLE_KTLS` set either way:
+It was implemented, measured, and then removed with the transport it needed. The
+measurement stands on its own, so it is kept: process CPU
+(`CLOCK_PROCESS_CPUTIME_ID`) for one download over `dl-cdn.alpinelinux.org` on a desktop
+x86-64 with AES-NI - a machine with no trouble of this kind, so the proportions are what
+matter, not the absolutes - with `SSL_OP_ENABLE_KTLS` set either way:
 
 | download | userspace records | kernel records |
 |---|---|---|
@@ -120,39 +134,53 @@ for one download over `dl-cdn.alpinelinux.org`, `SSL_OP_ENABLE_KTLS` set either 
 | the 11.4 MB Flathub `appstream.xml.gz` | 65-77 ms | 37-38 ms |
 
 About 40 % of the per-byte cost of a download, from the point where the body is bigger
-than the handshake. A whole refresh of `main` and `community` takes 1.3 s either way,
+than the handshake. A whole refresh of `main` and `community` took 1.3 s either way,
 because three megabytes of crypto is nine milliseconds and the rest of the second is
-parsing 28,663 records and writing a Tantivy index; the saving shows up as a lower
-battery drain rather than a faster refresh, and on a board without AES in the silicon, as
-a bigger share of a much smaller machine.
+parsing 28,663 records and writing a Tantivy index. That sentence is the whole reason the
+offload is gone: the saving was real, was never visible in wall time, and showed up only
+as a lower battery drain.
 
-Two things had to be true for any of this to happen, and neither is obvious:
+**Why it cannot come back without giving something else up.** OpenSSL asks its BIO for a
+descriptor before it will offload, and will not offload over a memory BIO. The store now
+fetches with `reqwest`, whose native-tls backend hands the connection to
+`tokio-native-tls`, which puts a memory BIO pair between hyper and libssl because hyper -
+not libssl - owns the socket and the task that drives it. So `BIO_get_fd` has no
+descriptor to answer with, `/proc/net/tls_stat` does not move, and the one way to have
+both the kernel's records and this client would be to stop using the client's connection
+management and write the transport again. That is the trade the next paragraph is about.
 
-- **OpenSSL needs a socket BIO.** It asks its BIO for a descriptor before it will offload,
-  and the `openssl` crate's `SslStream` puts a memory BIO over a Rust stream - its own
-  `BIO_METHOD`, whose ctrl answers flush and MTU queries and nothing else - so
-  `BIO_get_fd` fails and the offload is quietly never attempted. That is why
-  `crates/ufstore-http/src/socket.rs` opens the TCP socket itself and hands the descriptor
-  to libssl with `SSL_set_rfd`/`SSL_set_wfd`, rather than using `SslStream` over `ureq`'s
-  transport. Through `SslStream`, with the option set, `/proc/net/tls_stat` does not move.
-- **`ureq` cannot set the option.** Its native-tls backend builds its own context from a
-  `TlsConfig` whose knobs are the provider, the roots, SNI and verification. Hence a
-  context of ours in `src/tls.rs`, and `ureq` kept for what it is good at: the parser,
-  conditional GETs, gzip, and the pool.
+**What the effort bought instead.** The same week produced a hand-written HTTP/2 client
+for `ureq` - 4,703 lines, a third of it tests, with the frame parser's bounds enforced and
+the HPACK and Huffman tables transcribed from the RFC. It did not reach a passing test
+run, and the reason it could not have won is structural rather than incidental: ureq's
+transport contract is synchronous and gives one transport to exactly one in-flight
+request, so several concurrent streams on one connection would have needed a task, and a
+task needs an executor, and the crate had no executor by design. Multiplexing was only
+ever available by giving up that design. So the executor was bought, the hand-written
+parser was deleted, and what it pays for is measurable on the case that repeats:
 
-The claim is checkable rather than trusted. A refresh ends with `2 TLS connections, 2 with
-the kernel doing the records (kTLS in use)`, from the transport's own count, and the
-kernel's own `/proc/net/tls_stat` goes up by the same two - `TlsTxSw` and `TlsRxSw`, software
-records, since no NIC here does TLS in hardware. With `UFLINUX_SOFTWARE_KTLS=0` the line
-reads `0 with the kernel doing the records` and the counters do not move at all, which is
-the A/B switch for the table above.
+```text
+three conditional checks: 55.29ms together, 89.07ms one after another
+```
 
-Where kTLS is not there, nothing is worse: `setsockopt` fails, OpenSSL notices, and the
-connection carries on with userspace crypto. A kernel built without `CONFIG_TLS`, a
+and on the case that does not, which is worth knowing too: three bulk indexes, 14.4 MB
+between them, download no faster as a batch than one after another on two worker threads.
+A refresh asks twelve mirrors "changed?" and a page of applications wants a dozen
+pictures; those are latency, and latency is what one connection carrying many requests
+fixes. A multi-megabyte body is bandwidth, and it is the same bandwidth whichever way the
+requests were issued.
+
+Both cases are in the code as a checkable claim rather than a belief:
+`cargo test -p ufstore-http --release -- --ignored --nocapture` prints the protocol each
+connection negotiated (all three of Alpine's CDN and Flathub negotiate HTTP/2 today), the
+bulk figure, and the conditional figure above.
+
+Where kTLS is not there, nothing is worse: a kernel built without `CONFIG_TLS`, a
 negotiated cipher the kernel does not implement (TLS 1.3 with ChaCha20-Poly1305, for one,
 which matters on the ARM machines), and a libssl built without `enable-ktls` all cost the
 offload and nothing else. Alpine's OpenSSL is built with it, in 3.21's 3.3.7 and 3.24's
-3.5.9 alike.
+3.5.9 alike - so the option is still there for whoever next wants to own a socket for
+another reason.
 
 ## What was not optimised, and what that costs
 

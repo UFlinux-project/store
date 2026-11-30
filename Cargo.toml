@@ -86,19 +86,37 @@ flate2 = { version = "1", default-features = false, features = ["rust_backend"] 
 tar = { version = "0.4", default-features = false }
 quick-xml = "0.37"
 libc = "0.2"
-# No TLS feature: `ufstore-http` supplies its own connector and its own socket
-# (crates/ufstore-http/src/tls.rs, src/socket.rs), because `ureq` offers no way to set an
-# OpenSSL option and one option is wanted — `SSL_OP_ENABLE_KTLS`, so that the record layer of
-# a multi-megabyte index download is the kernel's work rather than these cores'. OpenSSL
-# rather than rustls because the apps repository builds x86_64, aarch64, ppc64le and riscv64,
-# `ring` does not cover every one of them, and libcrypto3 is in the base image already.
-ureq = { version = "3", default-features = false, features = ["gzip"] }
-openssl = "0.10"
-# `SSL_set_rfd`, `SSL_connect`, `SSL_read`, `SSL_write`, `BIO_ctrl`: the calls the safe wrapper
-# does not bind, needed because the record layer is written here rather than by `SslStream`.
-openssl-sys = "0.9"
-# Only for `Ssl::as_ptr`, which the openssl crate exposes through this crate's trait.
-foreign-types = "0.3"
+# The store's one HTTP client. `default-features = false` because the defaults pull rustls and
+# a text-decoding layer neither of this application needs:
+#
+# - `native-tls`, not the default rustls: the apps repository builds x86_64, aarch64, ppc64le
+#   and riscv64, `ring` does not cover every one of them, and libcrypto3 is in the base image
+#   already. This is also what makes the TLS stack the one the rest of the system uses, so a
+#   person's trust store and a FIPS-ish build behave the same here as they do for curl.
+# - `http2` with it, and `native-tls` implies ALPN, so a page of icons is one connection to
+#   `dl.flathub.org` carrying twenty streams rather than twenty connections.
+# - `gzip`, because a mirror is free to answer an index with on-the-fly compression.
+# - `system-proxy`: a software centre on a corporate network that dialled direct anyway would
+#   look broken. Reads `$http_proxy` / `$HTTPS_PROXY`; there is no UI for it, which is the same
+#   deal the rest of the desktop makes.
+# - No `charset` (the store reads bytes, never decoded text), no `json`, no `cookies`, no
+#   `blocking`: the async client is driven by the two-thread runtime in `ufstore-http`.
+reqwest = { version = "0.13", default-features = false, features = [
+  "native-tls",
+  "gzip",
+  "http2",
+  "system-proxy",
+] }
+# Only for driving the async client from the worker threads that already exist: see
+# `ufstore_http::fetch`, which owns the runtime and keeps it to two worker threads.
+tokio = { version = "1", default-features = false, features = [
+  "rt-multi-thread",
+  "net",
+  "time",
+  "io-util",
+  "sync",
+] }
+futures-util = { version = "0.3", default-features = false, features = ["std"] }
 
 [workspace.lints.rust]
 unsafe_op_in_unsafe_fn = "warn"

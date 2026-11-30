@@ -4,7 +4,7 @@
 //! A list of a hundred and twenty applications cannot wait on a hundred and twenty fetches, and
 //! it cannot refetch them every time the list is redrawn either, so the first answer is a cache
 //! on disk and the second is that the fetch happens on the worker thread, after the rows are on
-//! screen.
+//! screen, as one batch rather than as a queue of single requests.
 //!
 //! The cache is a flat directory of files named after a hash of the URL. Nothing indexes it:
 //! a lookup is a `stat`, an eviction is an `unlink`, and the size ceiling in the preferences is
@@ -39,17 +39,12 @@ pub fn cached(url: &str) -> Option<PathBuf> {
     (metadata.len() > 0).then_some(path)
 }
 
-/// Fetches `url` into the cache and returns the file.
+/// Puts a fetched picture in the cache and returns the file.
 ///
-/// Blocks, so it belongs on the worker thread. The response has to look like an image before it
-/// is written: a captive portal's HTML page saved as `…png` would otherwise sit in the cache and
-/// draw as a broken image forever.
-pub fn download(url: &str) -> Result<PathBuf> {
-    let fetch = ufstore_http::Fetch::new();
-    let response = fetch.get_image(url).map_err(|error| Error::Http {
-        url: url.to_string(),
-        message: error.to_string(),
-    })?;
+/// The response has to look like an image before it is written: a captive portal's HTML page
+/// saved as `…png` would otherwise sit in the cache and draw as a broken image forever, keyed by
+/// a URL that would then never be asked for again.
+pub fn store(url: &str, response: &ufstore_http::Response) -> Result<PathBuf> {
     if !response.is_ok() {
         return Err(Error::Http {
             url: url.to_string(),
@@ -119,6 +114,7 @@ mod tests {
             last_modified: None,
             content_type: Some("text/html".to_string()),
             bytes: b"<html>sign in</html>".to_vec(),
+            http2: true,
         };
         assert!(!portal.looks_like_image());
         assert!(!portal.not_modified);
