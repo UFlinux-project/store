@@ -86,10 +86,19 @@ flate2 = { version = "1", default-features = false, features = ["rust_backend"] 
 tar = { version = "0.4", default-features = false }
 quick-xml = "0.37"
 libc = "0.2"
-# native-tls rather than rustls: the apps repository builds x86_64, aarch64,
-# ppc64le and riscv64, and ring does not cover every one of them. OpenSSL does,
-# and libcrypto3 is already in the base image.
-ureq = { version = "3", default-features = false, features = ["native-tls", "gzip"] }
+# No TLS feature: `ufstore-http` supplies its own connector and its own socket
+# (crates/ufstore-http/src/tls.rs, src/socket.rs), because `ureq` offers no way to set an
+# OpenSSL option and one option is wanted — `SSL_OP_ENABLE_KTLS`, so that the record layer of
+# a multi-megabyte index download is the kernel's work rather than these cores'. OpenSSL
+# rather than rustls because the apps repository builds x86_64, aarch64, ppc64le and riscv64,
+# `ring` does not cover every one of them, and libcrypto3 is in the base image already.
+ureq = { version = "3", default-features = false, features = ["gzip"] }
+openssl = "0.10"
+# `SSL_set_rfd`, `SSL_connect`, `SSL_read`, `SSL_write`, `BIO_ctrl`: the calls the safe wrapper
+# does not bind, needed because the record layer is written here rather than by `SslStream`.
+openssl-sys = "0.9"
+# Only for `Ssl::as_ptr`, which the openssl crate exposes through this crate's trait.
+foreign-types = "0.3"
 
 [workspace.lints.rust]
 unsafe_op_in_unsafe_fn = "warn"

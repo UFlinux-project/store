@@ -68,7 +68,7 @@ four-megabyte index - takes 27 ms.
 | program | budget | measured | what the budget is made of |
 |---|---|---|---|
 | `uflinux-software` | 80 MiB | - | 8.3 MB of catalogue read once, the index as mappings, GTK and libadwaita, sixty rows |
-| `uflinux-software-refresh` | 192 MiB | 134 MiB | one index's parsed records, every catalog entry, Tantivy's writer |
+| `uflinux-software-refresh` | 192 MiB | 139 MiB cold, 134 MiB warm | one index's parsed records, every catalog entry, Tantivy's writer |
 | `uflinux-software-system` | 15 MiB | - | one request, one child process, one JSON reply |
 | the cache on disk | 20 MiB | 16 MiB | two repositories' indexes, catalogue and index |
 
@@ -76,6 +76,60 @@ The refresh's budget is loose on purpose. It runs for two seconds, at login or o
 timer, and the alternative - holding less by doing more work per byte - is the list
 below. The interface's budget is the tight one, because it is the one that competes with
 the applications a person is actually using.
+
+## What a download costs, and kTLS
+
+Memory is not the only scarce thing on the machines this ships to. Decrypting a TLS
+record in this process costs a copy and an AES round per block, on the same four modest
+cores that are trying to draw the list. kTLS is the kernel's TLS: after the handshake the
+record keys go to the socket with `setsockopt(TLS_TX)`/`setsockopt(TLS_RX)` and the body
+arrives as plaintext, so the crypto is not this process's work at all.
+
+Measured on a desktop x86-64 with AES-NI - a machine with no trouble of this kind, so the
+proportions are what matter, not the absolutes. Process CPU (`CLOCK_PROCESS_CPUTIME_ID`)
+for one download over `dl-cdn.alpinelinux.org`, `SSL_OP_ENABLE_KTLS` set either way:
+
+| download | userspace records | kernel records |
+|---|---|---|
+| a 3 KB icon | 2 ms | 2 ms |
+| the 529 KB `main` index | 5 ms | 4 ms |
+| the 2.5 MB `community` index | 12-17 ms | 8-9 ms |
+| the 11.4 MB Flathub `appstream.xml.gz` | 65-77 ms | 37-38 ms |
+
+About 40 % of the per-byte cost of a download, from the point where the body is bigger
+than the handshake. A whole refresh of `main` and `community` takes 1.3 s either way,
+because three megabytes of crypto is nine milliseconds and the rest of the second is
+parsing 28,663 records and writing a Tantivy index; the saving shows up as a lower
+battery drain rather than a faster refresh, and on a board without AES in the silicon, as
+a bigger share of a much smaller machine.
+
+Two things had to be true for any of this to happen, and neither is obvious:
+
+- **OpenSSL needs a socket BIO.** It asks its BIO for a descriptor before it will offload,
+  and the `openssl` crate's `SslStream` puts a memory BIO over a Rust stream - its own
+  `BIO_METHOD`, whose ctrl answers flush and MTU queries and nothing else - so
+  `BIO_get_fd` fails and the offload is quietly never attempted. That is why
+  `crates/ufstore-http/src/socket.rs` opens the TCP socket itself and hands the descriptor
+  to libssl with `SSL_set_rfd`/`SSL_set_wfd`, rather than using `SslStream` over `ureq`'s
+  transport. Through `SslStream`, with the option set, `/proc/net/tls_stat` does not move.
+- **`ureq` cannot set the option.** Its native-tls backend builds its own context from a
+  `TlsConfig` whose knobs are the provider, the roots, SNI and verification. Hence a
+  context of ours in `src/tls.rs`, and `ureq` kept for what it is good at: the parser,
+  conditional GETs, gzip, and the pool.
+
+The claim is checkable rather than trusted. A refresh ends with `2 TLS connections, 2 with
+the kernel doing the records (kTLS in use)`, from the transport's own count, and the
+kernel's own `/proc/net/tls_stat` goes up by the same two - `TlsTxSw` and `TlsRxSw`, software
+records, since no NIC here does TLS in hardware. With `UFLINUX_SOFTWARE_KTLS=0` the line
+reads `0 with the kernel doing the records` and the counters do not move at all, which is
+the A/B switch for the table above.
+
+Where kTLS is not there, nothing is worse: `setsockopt` fails, OpenSSL notices, and the
+connection carries on with userspace crypto. A kernel built without `CONFIG_TLS`, a
+negotiated cipher the kernel does not implement (TLS 1.3 with ChaCha20-Poly1305, for one,
+which matters on the ARM machines), and a libssl built without `enable-ktls` all cost the
+offload and nothing else. Alpine's OpenSSL is built with it, in 3.21's 3.3.7 and 3.24's
+3.5.9 alike.
 
 ## What was not optimised, and what that costs
 
@@ -108,4 +162,20 @@ UFLINUX_SOFTWARE_ETC_DIR=/etc /usr/bin/time -v target/release/uflinux-software-r
 ```
 
 The example prints the phase table; `time -v`'s `Maximum resident set size` is the
-number the budget table is kept honest against.
+number the budget table is kept honest against. Run it against a cache with no
+`state.json` to measure the cold path, where the indexes really are downloaded, and
+again after that to measure the warm one - they differ by about 5 MiB, and the cold one
+is the number the budget has to cover.
+
+Whether the kernel did the TLS records is the last line the refresh prints, and the
+kernel's own witness is the delta of the two software counters:
+
+```bash
+before=$(awk '/^Tls(Tx|Rx)Sw/{s+=$2} END{print s}' /proc/net/tls_stat)
+UFLINUX_SOFTWARE_KTLS=1 uflinux-software-refresh refresh
+after=$(awk '/^Tls(Tx|Rx)Sw/{s+=$2} END{print s}' /proc/net/tls_stat)
+echo "kernel TLS connections this refresh: $((after - before))"
+```
+
+`UFLINUX_SOFTWARE_KTLS=0` on the same command is the comparison, and the CPU difference
+between the two is what the table in the section above is made of.

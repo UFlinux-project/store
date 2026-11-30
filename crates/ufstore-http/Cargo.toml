@@ -13,10 +13,14 @@ publish = false
 ufstore-core.workspace = true
 serde.workspace = true
 serde_json.workspace = true
-# native-tls rather than rustls: the apps repository builds x86_64, aarch64,
-# ppc64le and riscv64 and ring does not cover all of them. OpenSSL does, and
-# libcrypto3 is already in the base image.
+# No TLS feature of its own: the connector and the socket are in this crate, so that
+# SSL_OP_ENABLE_KTLS can be set on the context and on a socket BIO. See src/tls.rs and
+# src/socket.rs.
 ureq = { workspace = true }
+openssl.workspace = true
+openssl-sys.workspace = true
+foreign-types.workspace = true
+libc.workspace = true
 
 [lints]
 workspace = true

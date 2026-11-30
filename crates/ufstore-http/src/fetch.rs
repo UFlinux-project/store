@@ -13,16 +13,16 @@
 //!   avoid the network, and `ureq` cannot fetch it. Reading the file directly costs
 //!   ten lines and removes the need for a test server.
 //!
-//! TLS goes through OpenSSL rather than `ring`, which is why the agent is built
-//! explicitly instead of using the crate-level helpers.
+//! TLS goes through OpenSSL rather than `ring`, and through a connector of our own
+//! rather than `ureq`'s, so that one option can be set on the context: see
+//! [`tls`](crate::tls). That is also why the agent is built explicitly instead of
+//! using the crate-level helpers.
 
 use std::io::Read;
 use std::time::Duration;
 
 use ureq::Agent;
 use ureq::config::Config;
-use ureq::tls::TlsConfig;
-use ureq::tls::TlsProvider;
 
 use crate::MAX_IMAGE_BYTES;
 use crate::MAX_INDEX_BYTES;
@@ -149,14 +149,9 @@ impl Fetch {
             // such index"), not a transport failure, so it must reach us as a
             // status rather than as an error type.
             .http_status_as_error(false)
-            .tls_config(
-                TlsConfig::builder()
-                    .provider(TlsProvider::NativeTls)
-                    .build(),
-            )
             .build();
         Self {
-            agent: config.new_agent(),
+            agent: crate::tls::agent(config),
             connect_timeout,
             total_timeout,
         }

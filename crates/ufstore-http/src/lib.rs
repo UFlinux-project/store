@@ -19,14 +19,20 @@
 //! dependency bought for nothing.
 
 pub mod fetch;
-pub mod pool;
-pub mod state;
+mod pool;
+mod socket;
+mod state;
+mod tls;
 
 pub use fetch::Fetch;
 pub use fetch::FetchError;
 pub use fetch::Response;
 pub use pool::Outcome;
 pub use pool::parallel_all;
+/// TLS connections this process has made, and of those how many the kernel did the TLS
+/// records for. `(tls, kernel)`. The refresh helper prints the pair, because whether the
+/// offload happened is a fact about the machine, not about the code.
+pub use socket::connections as tls_connections;
 pub use state::FetchRecord;
 pub use state::FetchState;
 pub use state::now_unix;
