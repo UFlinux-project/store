@@ -108,15 +108,16 @@ reqwest = { version = "0.13", default-features = false, features = [
   "system-proxy",
 ] }
 # Only for driving the async client from the worker threads that already exist: see
-# `ufstore_http::fetch`, which owns the runtime and keeps it to two worker threads.
+# `ufstore_http::fetch`, which owns the runtime and keeps it to two worker threads. The four
+# features are what that file touches: a runtime and a task set, and the two drivers
+# `enable_all` turns on, without which a runtime could not carry a socket or time out on one.
+# What hyper needs to read from a stream it asks for itself.
 tokio = { version = "1", default-features = false, features = [
+  "rt",
   "rt-multi-thread",
   "net",
   "time",
-  "io-util",
-  "sync",
 ] }
-futures-util = { version = "0.3", default-features = false, features = ["std"] }
 
 [workspace.lints.rust]
 unsafe_op_in_unsafe_fn = "warn"
