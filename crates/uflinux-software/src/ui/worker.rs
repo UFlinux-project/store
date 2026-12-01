@@ -28,6 +28,7 @@ use std::io;
 use std::sync::Arc;
 use std::sync::Condvar;
 use std::sync::Mutex;
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::thread;
 
 use glib::source::SourceId;
@@ -42,39 +43,15 @@ use ufstore_core::paths;
 use ufstore_search::Request as SearchRequest;
 use ufstore_search::SearchIndex;
 
-use crate::ui::icons;
 use crate::ui::queue;
 use crate::ui::row;
-use crate::ui::row::IconSpec;
 use crate::ui::row::RowData;
 
-/// Rows in one answer, until somebody asks for another page of them. Longer lists are what
-/// scrolling is for: a page this size is a few hundred kilobytes of strings, which is what
-/// makes copying it cheap enough not to think about, and small enough that the list fills in
-/// one frame. A list that runs out asks for one page more, which keeps the ceiling on what a
-/// keystroke copies without putting a ceiling on what a person can read; the answer for a
-/// deeper window holds the whole window, so see [`Request::Rows`] for what a page does with it.
 const PAGE: usize = 120;
 
-/// The rows one answer holds: `pages` pages, or every match, capped to what the index says it
-/// can return.
-///
-/// `matched` is the answer to [`SearchIndex::count`] where there is an index to ask, and `None`
-/// where the answer comes from walking the mapped catalogue, which stops by itself. Tantivy's
-/// collector reserves room for twice its limit, so an answer that is not capped at all is
-/// capped to the number of matches rather than to a ceiling somebody invented.
-fn rows_wanted(show_all: bool, pages: usize, matched: Option<usize>) -> usize {
-    let wanted = if show_all {
-        usize::MAX
-    } else {
-        PAGE.saturating_mul(pages.max(1))
-    };
-    matched.map_or(wanted, |matched| wanted.min(matched.max(1)))
+fn offset(page: usize) -> usize {
+    page.saturating_sub(1).saturating_mul(PAGE)
 }
-
-/// Artwork fetches per answer. The first screen of a store with nothing cached waits on this many
-/// requests and no more; see [`warm_artwork`].
-const ARTWORK_PER_PAGE: usize = 8;
 
 /// Requests unanswered before the oldest is dropped. Two would cover the one in flight
 /// plus the one typed now; four means a slow search never blocks a keystroke.
@@ -101,17 +78,11 @@ pub enum Request {
         category: Option<String>,
         generation: u64,
         show_all: bool,
-        /// How many pages of the answer the page is asking for. One is what a list asks for when
-        /// it appears and when the question in it changes; more is what its "Show more" control
-        /// asks for. The answer then holds the whole window rather than the rows below the ones
-        /// already on screen, because the worker can answer a window in one pass, and a list
-        /// handed a second answer would have to work out for itself which rows it already had.
-        /// The list keeps the rows it has, so extending it does not move what the person is
-        /// looking at.
+        /// Page number, starting at one.
         pages: usize,
     },
     /// Everything the application page shows.
-    Details { id: String },
+    Details { id: String, serial: u64 },
     /// The category cards on the Explore page, and the counts the header repeats.
     Categories,
     /// The source list on the repository page: `/etc/apk/repositories` and the flatpak
@@ -134,17 +105,21 @@ pub enum Reply {
         /// the whole truth.
         total: usize,
         /// The `pages` of the request, echoed back so the list can tell an answer that
-        /// replaces it from one that extends it; see [`paging_for`].
+        /// replaces it from one that extends it; starting at one.
         pages: usize,
         /// Why the answer is empty when emptiness is a fault rather than a fact: no
         /// catalogue, an unreadable file, an index that refuses the query.
         problem: Option<String>,
     },
     Details {
+        id: String,
+        serial: u64,
         entry: Option<Box<AppEntry>>,
+        missing_catalog: bool,
     },
     Catalog {
         categories: Vec<CategoryCount>,
+        featured: Vec<RowData>,
         stats: Option<CatalogStats>,
         /// How many bytes the catalogue is in memory, so the repository page can say what the
         /// store is actually reading rather than what it hopes it is reading.
@@ -155,42 +130,6 @@ pub enum Reply {
     Sources {
         rows: Vec<SourceRow>,
     },
-}
-
-/// What a list of rows does with an answer, given the rows it already shows.
-///
-/// Decided apart from the widgets so the rule can be read, and tested, without a display: a
-/// first answer and a deeper answer of the same question look the same apart from `pages`, and
-/// getting them wrong moves the row a person is looking at.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub struct Paging {
-    /// Whether the list throws away what it holds before adding the answer. True when the
-    /// answer is not a window on what the list already shows, which is the case for a new
-    /// question and for an answer shallower than the list.
-    pub replace: bool,
-    /// Leading rows of the answer the list already has, and so does not add again.
-    pub known: usize,
-    /// Rows the list will show once the answer is applied, which is what the heading says.
-    pub shown: usize,
-    /// Whether to offer another page: there are rows the question matches that the list does
-    /// not show, and "show all packages" is off.
-    pub more: bool,
-}
-
-/// Applies the rule. `held` is what the list shows and `show_all` the view option; `rows`,
-/// `total` and `pages` come from a [`Reply::Rows`], `pages` being the echo of what was asked.
-///
-/// An answer asked for more than one page is the "Show more" answer, and its first `held` rows
-/// are the ones already on screen: appending the tail leaves every row where it was. A one-page
-/// answer is a whole list by definition, and so is a deeper answer that somehow holds fewer
-/// rows than the list, since a list cannot un-show rows by appending them.
-pub fn paging_for(rows: usize, total: usize, pages: usize, held: usize, show_all: bool) -> Paging {
-    Paging {
-        replace: pages < 2 || rows < held,
-        known: if pages < 2 || rows < held { 0 } else { held },
-        shown: rows,
-        more: !show_all && rows < total,
-    }
 }
 
 /// One category and how many entries it holds, for the Explore cards.
@@ -230,10 +169,9 @@ impl Worker {
         let inbox = Inbox::default();
         let worker_inbox = inbox.clone();
         let (mut sender, receiver) = queue::queue::<Reply>();
-        let serving = Serving::open();
         thread::Builder::new()
             .name("ufs-catalog".to_string())
-            .spawn(move || serve(worker_inbox, &mut sender, serving))
+            .spawn(move || serve(worker_inbox, &mut sender))
             .expect("the catalogue thread is what every page waits on");
         Self { inbox, receiver }
     }
@@ -254,20 +192,41 @@ impl Worker {
     }
 }
 
+impl Drop for Worker {
+    fn drop(&mut self) {
+        let _queue = self
+            .inbox
+            .shared
+            .lock()
+            .expect("the inbox is never poisoned");
+        self.inbox.closed.store(true, Ordering::Relaxed);
+        self.inbox.signal.notify_one();
+    }
+}
+
 /// The request queue: a mutex, a condition variable, and a rule about what gets dropped.
 #[derive(Clone, Default)]
 struct Inbox {
     shared: Arc<Mutex<VecDeque<Request>>>,
     signal: Arc<Condvar>,
+    closed: Arc<AtomicBool>,
 }
 
 impl Inbox {
     fn push(&self, request: Request) {
         let mut queue = self.shared.lock().expect("the inbox is never poisoned");
+        queue.retain(|old| !matches!((old, &request),
+            (Request::Reload, Request::Reload)
+            | (Request::Categories, Request::Categories)
+            | (Request::Sources, Request::Sources)
+            | (Request::Details { .. }, Request::Details { .. }))
+            && !matches!((old, &request), (Request::Rows { which: old, .. }, Request::Rows { which: new, .. }) if old == new));
         // A reload is never the request that gets dropped: dropping it would leave the
         // interface showing the old catalogue while saying it had been refreshed.
         if queue.len() >= INBOX_DEPTH
-            && let Some(at) = queue.iter().position(|old| !matches!(old, Request::Reload))
+            && let Some(at) = queue
+                .iter()
+                .position(|old| !matches!(old, Request::Reload | Request::Details { .. }))
         {
             queue.remove(at);
         }
@@ -277,11 +236,14 @@ impl Inbox {
 
     fn wait_pop(&self) -> Option<Request> {
         let mut queue = self.shared.lock().expect("the inbox is never poisoned");
-        while queue.is_empty() {
+        while queue.is_empty() && !self.closed.load(Ordering::Relaxed) {
             queue = self
                 .signal
                 .wait(queue)
                 .expect("the catalogue thread has no reason to die");
+        }
+        if self.closed.load(Ordering::Relaxed) {
+            return None;
         }
         queue.pop_front()
     }
@@ -290,8 +252,10 @@ impl Inbox {
 /// The thread's loop: one request at a time, in order, and the answer is queued before the
 /// next request is taken. That ordering is what lets the interface use a generation counter
 /// to tell a stale answer from a current one.
-fn serve(inbox: Inbox, sender: &mut queue::Sender<Reply>, mut state: Serving) {
+fn serve(inbox: Inbox, sender: &mut queue::Sender<Reply>) {
+    let mut serving = None;
     while let Some(request) = inbox.wait_pop() {
+        let state = serving.get_or_insert_with(Serving::open);
         let reply = match request {
             Request::Rows {
                 which,
@@ -312,8 +276,11 @@ fn serve(inbox: Inbox, sender: &mut queue::Sender<Reply>, mut state: Serving) {
                     problem,
                 }
             }
-            Request::Details { id } => Reply::Details {
+            Request::Details { id, serial } => Reply::Details {
                 entry: state.details(&id),
+                missing_catalog: state.catalog.is_none(),
+                id,
+                serial,
             },
             Request::Categories | Request::Reload => {
                 if matches!(request, Request::Reload) {
@@ -323,6 +290,7 @@ fn serve(inbox: Inbox, sender: &mut queue::Sender<Reply>, mut state: Serving) {
                 let (categories, stats, problem) = state.summary();
                 Reply::Catalog {
                     categories,
+                    featured: state.featured(),
                     stats,
                     mapped,
                     problem,
@@ -401,26 +369,33 @@ impl Serving {
         // Browsing. The catalogue is written in browse order by `builder::sort_entries`, so
         // this is a filter over rows in file order and not a sort of six thousand entries
         // every time a page changes.
-        let limit = rows_wanted(show_all, pages, None);
+        let offset = offset(pages);
         let mut rows = Vec::new();
         let mut total = 0;
-        let mut artwork = Artwork::default();
         for index in 0..view.len() {
-            let Some(entry) = view.entry_at(index) else {
-                continue;
+            let wanted = match which {
+                Which::Explore => {
+                    view.entry_kind(index).is_some_and(|kind| {
+                        show_all || matches!(kind, EntryKind::Application | EntryKind::Utility)
+                    }) && category.is_none_or(|tag| {
+                        view.categories_at(index)
+                            .iter()
+                            .any(|name| name.eq_ignore_ascii_case(tag))
+                    })
+                }
+                Which::Installed => view.is_installed_at(index),
+                Which::Updates => view.has_update_at(index),
             };
-            if !wanted(which, &entry, show_all) {
-                continue;
+            if wanted {
+                total += 1;
+                if total > offset
+                    && rows.len() < PAGE
+                    && let Some(entry) = view.entry_at(index)
+                {
+                    rows.push(row_for(&entry, which));
+                }
             }
-            total += 1;
-            if rows.len() >= limit {
-                continue;
-            }
-            let row = row_for(&entry, which);
-            artwork.note(rows.len(), &entry, &row);
-            rows.push(row);
         }
-        artwork.fill(&mut rows);
         (rows, total, None)
     }
 
@@ -429,14 +404,15 @@ impl Serving {
     /// is not an empty window.
     fn searched(
         &self,
-        view: &CatalogView<'static>,
+        view: &CatalogView<'_>,
         query: &str,
         which: Which,
         show_all: bool,
         pages: usize,
     ) -> (Vec<RowData>, usize, Option<String>) {
         let question = match which {
-            Which::Explore => SearchRequest::new(query).applications_only(),
+            Which::Explore if !show_all => SearchRequest::new(query).applications_only(),
+            Which::Explore => SearchRequest::new(query),
             Which::Installed => SearchRequest::new(query).installed_only(),
             Which::Updates => SearchRequest::new(query).updates_only(),
         };
@@ -445,21 +421,20 @@ impl Serving {
             // limit: the collector reserves room for twice its limit, and a window deeper
             // than the number of matches asks for room nothing will fill.
             let matched = index.count(&question).ok();
-            let request = question.limit(rows_wanted(show_all, pages, matched));
+            let request = question.limit(PAGE).offset(offset(pages));
             return match index.search(&request) {
                 Ok(hits) => {
                     let rows = rows_for(view, hits.iter().map(|hit| hit.row), which, show_all);
-                    let total = matched.unwrap_or(rows.len()).max(rows.len());
+                    let total = matched.unwrap_or_else(|| offset(pages) + rows.len());
                     (rows, total, None)
                 }
                 Err(error) => (Vec::new(), 0, Some(error.message())),
             };
         }
         let needle = query.to_lowercase();
-        let limit = rows_wanted(show_all, pages, None);
+        let offset = offset(pages);
         let mut rows = Vec::new();
         let mut total = 0;
-        let mut artwork = Artwork::default();
         for index in 0..view.len() {
             let Some(entry) = view.entry_at(index) else {
                 continue;
@@ -468,14 +443,12 @@ impl Serving {
                 continue;
             }
             total += 1;
-            if rows.len() >= limit {
+            if total <= offset || rows.len() >= PAGE {
                 continue;
             }
             let row = row_for(&entry, which);
-            artwork.note(rows.len(), &entry, &row);
             rows.push(row);
         }
-        artwork.fill(&mut rows);
         (rows, total, None)
     }
 
@@ -483,7 +456,7 @@ impl Serving {
     /// asks for.
     fn tagged(
         &self,
-        view: &CatalogView<'static>,
+        view: &CatalogView<'_>,
         category: &str,
         show_all: bool,
         pages: usize,
@@ -495,7 +468,7 @@ impl Serving {
             .in_category(category)
             .applications_only();
         let matched = index.count(&question).ok();
-        let request = question.limit(rows_wanted(show_all, pages, matched));
+        let request = question.limit(PAGE).offset(offset(pages));
         match index.search(&request) {
             Ok(hits) => {
                 let rows = rows_for(
@@ -504,7 +477,7 @@ impl Serving {
                     Which::Explore,
                     show_all,
                 );
-                let total = matched.unwrap_or(rows.len()).max(rows.len());
+                let total = matched.unwrap_or_else(|| offset(pages) + rows.len());
                 (rows, total, None)
             }
             Err(error) => (Vec::new(), 0, Some(error.message())),
@@ -519,6 +492,46 @@ impl Serving {
     }
 
     /// How many bytes of catalogue the worker is holding, zero when it is holding none.
+    fn featured(&self) -> Vec<RowData> {
+        const CURATED: &[&str] = &[
+            "com.google.Chrome",
+            "com.discordapp.Discord",
+            "com.valvesoftware.Steam",
+            "com.spotify.Client",
+            "org.videolan.VLC",
+            "com.visualstudio.code",
+            "ai.storyteller.PhotoCraft",
+            "org.blender.Blender",
+            "com.epicgames.Launcher",
+            "com.blackmagic.Resolve",
+            "com.openai.ChatGPT",
+            "io.github.bherbruck.SolidCraft",
+            "ai.storyteller.PDFCraft",
+            "org.telegram",
+            "com.obsproject.Studio",
+            "com.mojang.Minecraft",
+            "org.mozilla.Thunderbird",
+        ];
+        let Some(view) = self.catalog.as_ref().map(OwnedCatalog::view) else {
+            return Vec::new();
+        };
+        let mut rows: Vec<_> = CURATED
+            .iter()
+            .filter_map(|id| self.details(id))
+            .map(|entry| row_for(&entry, Which::Explore))
+            .collect();
+        if rows.is_empty() {
+            rows.extend(
+                (0..view.len())
+                    .filter_map(|index| view.entry_at(index))
+                    .filter(|entry| entry.kind.exploriable())
+                    .take(9)
+                    .map(|entry| row_for(&entry, Which::Explore)),
+            );
+        }
+        rows
+    }
+
     fn mapped(&self) -> u64 {
         self.catalog.as_ref().map_or(0, OwnedCatalog::size)
     }
@@ -528,36 +541,26 @@ impl Serving {
         let Some(view) = self.catalog.as_ref().map(OwnedCatalog::view) else {
             return (Vec::new(), None, self.problem.clone());
         };
-        let mut counts: Vec<CategoryCount> = Vec::new();
+        let mut totals: std::collections::BTreeMap<String, CategoryCount> =
+            std::collections::BTreeMap::new();
         for index in 0..view.len() {
-            let Some(entry) = view.entry_at(index) else {
-                continue;
-            };
-            if !entry.kind.exploriable() {
+            if !view.entry_kind(index).is_some_and(EntryKind::exploriable) {
                 continue;
             }
-            let Some(name) = entry.category() else {
-                continue;
-            };
-            if let Some(existing) = counts
-                .iter_mut()
-                .find(|card| card.name.eq_ignore_ascii_case(name))
-            {
-                existing.count += 1;
-            } else {
-                counts.push(CategoryCount {
-                    name: name.to_string(),
-                    count: 1,
-                });
+            for name in view.categories_at(index) {
+                totals
+                    .entry(name.to_ascii_lowercase())
+                    .or_insert(CategoryCount { name, count: 0 })
+                    .count += 1;
             }
         }
+        let mut counts: Vec<_> = totals.into_values().collect();
         counts.sort_by(|left, right| {
             right
                 .count
                 .cmp(&left.count)
                 .then_with(|| left.name.cmp(&right.name))
         });
-        counts.truncate(12);
         (counts, Some(view.stats()), None)
     }
 }
@@ -616,13 +619,12 @@ fn matches(entry: &AppEntry, needle: &str) -> bool {
 
 /// Rows for a list of catalogue row numbers, in the order the answer gave them.
 fn rows_for(
-    view: &CatalogView<'static>,
+    view: &CatalogView<'_>,
     row_numbers: impl Iterator<Item = usize>,
     which: Which,
     show_all: bool,
 ) -> Vec<RowData> {
     let mut rows = Vec::new();
-    let mut artwork = Artwork::default();
     for index in row_numbers {
         let Some(entry) = view.entry_at(index) else {
             continue;
@@ -631,19 +633,16 @@ fn rows_for(
             continue;
         }
         let row = row_for(&entry, which);
-        artwork.note(rows.len(), &entry, &row);
         rows.push(row);
-        if rows.len() >= PAGE {
-            break;
-        }
     }
-    artwork.fill(&mut rows);
     rows
 }
 
 /// One row, with the subtitle the page asked for.
 fn row_for(entry: &AppEntry, which: Which) -> RowData {
-    RowData::for_entry(entry, icons::cached).with_detail(detail_for(entry, which))
+    let mut row = RowData::for_entry(entry, |_| None).with_detail(detail_for(entry, which));
+    row.icon = row::widget_icon(entry);
+    row
 }
 
 /// The clause under the summary, which is different per page because each page asks a different
@@ -657,68 +656,6 @@ fn detail_for(entry: &AppEntry, which: Which) -> String {
             .iter()
             .find(|offering| offering.is_installed())
             .map_or_else(String::new, row::installed_line),
-    }
-}
-
-/// The artwork a page is missing: collected while its rows are built, fetched once when the page
-/// is finished, at most [`ARTWORK_PER_PAGE`] pictures per answer.
-///
-/// The fetch is here, on the worker, between deciding what a page contains and sending it: the
-/// alternatives are a list of letters that fills in a second later, which means a redraw protocol
-/// nobody has written yet, or a row that fetches its own picture on the main thread, which is the
-/// blocking this module exists to prevent.
-///
-/// What is batched is the waiting. Eight rows asking one after another cost eight round trips to
-/// `dl.flathub.org` before the first paint; asked together they cost one connection and one
-/// round trip, and the page is held up by the slowest of the eight rather than by all of them
-/// added up. The cost is bounded and deliberate either way — a page of a hundred and twenty
-/// applications waits on at most eight pictures, so the rows below the eighth show a letter until
-/// the next answer, and a source whose icon URL is dead costs one failed request per page, which
-/// is the price of not keeping a negative cache.
-#[derive(Default)]
-struct Artwork {
-    /// Row number and URL, in the order they were noticed.
-    wanted: Vec<(usize, String)>,
-}
-
-impl Artwork {
-    /// Notes that `row` would like the picture `entry` points at, while the page still has room
-    /// to wait for any.
-    fn note(&mut self, row: usize, entry: &AppEntry, data: &RowData) {
-        if self.wanted.len() >= ARTWORK_PER_PAGE || !matches!(data.icon, IconSpec::Letter(_)) {
-            return;
-        }
-        if let Some(url) = entry
-            .icon()
-            .filter(|icon| icon.starts_with("https://") || icon.starts_with("http://"))
-        {
-            self.wanted.push((row, url.to_string()));
-        }
-    }
-
-    /// Asks for everything noted, all at once, and upgrades the rows that got a picture. A
-    /// request that failed leaves its row showing a letter: the row is already on its way to the
-    /// screen and a store with no route to a mirror has worse to report than one missing image.
-    fn fill(self, rows: &mut [RowData]) {
-        if self.wanted.is_empty() {
-            return;
-        }
-        let requests: Vec<ufstore_http::FetchRequest<'_>> = self
-            .wanted
-            .iter()
-            .map(|(_, url)| ufstore_http::FetchRequest::image(url))
-            .collect();
-        let answers = ufstore_http::Fetch::new().get_all(&requests, ARTWORK_PER_PAGE);
-        for ((row, url), answer) in self.wanted.iter().zip(answers) {
-            let Ok(response) = answer else {
-                continue;
-            };
-            if let Ok(path) = icons::store(url, &response)
-                && let Some(row) = rows.get_mut(*row)
-            {
-                row.icon = IconSpec::File(path);
-            }
-        }
     }
 }
 
@@ -753,7 +690,7 @@ impl OwnedCatalog {
         })
     }
 
-    pub fn view(&self) -> &CatalogView<'static> {
+    pub fn view(&self) -> &CatalogView<'_> {
         &self.view
     }
 
@@ -800,6 +737,7 @@ mod tests {
             categories: vec!["Utilities".to_string()],
             keywords: Vec::new(),
             icons: Vec::new(),
+            screenshots: Vec::new(),
             license: None,
             homepage: None,
             classification: "filed as a system tool: no icon and no .desktop file".to_string(),
@@ -896,12 +834,9 @@ mod tests {
         assert_eq!(total, 200, "and the page says how many there really are");
     }
 
-    /// What "Show more" relies on: a deeper answer to the same question starts with the rows the
-    /// shallower answer already gave, so the list appends a tail rather than rebuilding, and the
-    /// row a person is reading stays where it was.
     #[test]
-    fn a_deeper_answer_holds_the_shallower_one_at_its_front() {
-        let entries: Vec<AppEntry> = (0..500)
+    fn page_requests_return_only_the_requested_rows() {
+        let entries: Vec<_> = (0..260)
             .map(|index| {
                 entry(
                     &format!("org.example.App{index:03}"),
@@ -912,32 +847,15 @@ mod tests {
             })
             .collect();
         let (_dir, mut state) = serving(&entries);
-        let (first, total, _) = state.rows(Which::Explore, "", None, false, 1);
-        let (deeper, _, _) = state.rows(Which::Explore, "", None, false, 3);
-        assert_eq!(first.len(), PAGE);
+        let (first, total, _) = state.rows(Which::Explore, "", None, true, 1);
+        let (second, _, _) = state.rows(Which::Explore, "", None, true, 2);
+        let (last, _, _) = state.rows(Which::Explore, "", None, true, 3);
         assert_eq!(
-            deeper.len(),
-            3 * PAGE,
-            "three pages asked, three pages answered"
+            (first.len(), second.len(), last.len(), total),
+            (120, 120, 20, 260)
         );
-        assert_eq!(
-            total, 500,
-            "and the total does not move when the window grows"
-        );
-        let shallow: Vec<&str> = first.iter().map(|row| row.title.as_str()).collect();
-        let wide: Vec<&str> = deeper.iter().map(|row| row.title.as_str()).collect();
-        assert_eq!(
-            &wide[..shallow.len()],
-            shallow.as_slice(),
-            "the second answer is the first one with rows added at the end, which is what lets \
-             the list append instead of start over"
-        );
-        let (all, _, _) = state.rows(Which::Explore, "", None, true, 1);
-        assert_eq!(
-            all.len(),
-            500,
-            "\"show all packages\" is still every row, page count or no page count"
-        );
+        assert_eq!(second.first().unwrap().title, "App 120");
+        assert_eq!(last.last().unwrap().title, "App 259");
     }
 
     /// The second line of a row on the Installed page is the only place a copy can say which
@@ -1020,9 +938,18 @@ mod tests {
     #[test]
     fn a_burst_of_requests_keeps_the_newest_and_drops_the_oldest() {
         let inbox = Inbox::default();
-        for index in 0..INBOX_DEPTH + 3 {
-            inbox.push(Request::Details {
-                id: format!("org.example.{index}"),
+        inbox.push(Request::Details {
+            id: "org.example.App".into(),
+            serial: 1,
+        });
+        for which in [Which::Explore, Which::Installed, Which::Updates] {
+            inbox.push(Request::Rows {
+                which,
+                query: String::new(),
+                category: None,
+                generation: 1,
+                show_all: false,
+                pages: 1,
             });
         }
         inbox.push(Request::Reload);

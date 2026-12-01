@@ -251,6 +251,7 @@ mod tests {
             categories: vec!["TextEditor".to_string()],
             keywords: vec!["vi".to_string()],
             icons: Vec::new(),
+            screenshots: Vec::new(),
             license: None,
             homepage: None,
             classification: "test".to_string(),

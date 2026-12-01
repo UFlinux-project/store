@@ -85,10 +85,15 @@ impl<T: 'static> Receiver<T> {
         F: FnMut(T) + 'static,
     {
         let items = Arc::clone(&self.items);
-        let fd = self.read.as_raw_fd();
-        // The descriptor is owned by this receiver and GLib dups it into the source, so the
-        // source holds a valid fd even if the receiver is dropped first.
-        unix_fd_add_local(fd, IOCondition::IN, move |_fd, _condition| {
+        let descriptor = self.read.try_clone().expect("duplicate wake-up descriptor");
+        let fd = descriptor.as_raw_fd();
+        // The closure owns the duplicate until its GLib source is removed.
+        unix_fd_add_local(fd, IOCondition::IN, move |fd, _condition| {
+            let _keep_alive = &descriptor;
+            let mut buffer = [0_u8; 256];
+            // SAFETY: GLib supplies the open descriptor and the buffer is writable.
+            while unsafe { libc::read(fd, buffer.as_mut_ptr().cast(), buffer.len()) } > 0 {}
+
             loop {
                 let next = {
                     let mut items = items.lock().expect("the reply deque is never poisoned");

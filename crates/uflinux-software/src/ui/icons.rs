@@ -1,18 +1,4 @@
-//! Application artwork: where a downloaded icon lives, and how it gets there.
-//!
-//! AppStream gives the store either a themed icon name or a URL, and the URLs are the problem.
-//! A list of a hundred and twenty applications cannot wait on a hundred and twenty fetches, and
-//! it cannot refetch them every time the list is redrawn either, so the first answer is a cache
-//! on disk and the second is that the fetch happens on the worker thread, after the rows are on
-//! screen, as one batch rather than as a queue of single requests.
-//!
-//! The cache is a flat directory of files named after a hash of the URL. Nothing indexes it:
-//! a lookup is a `stat`, an eviction is an `unlink`, and the size ceiling in the preferences is
-//! enforced by the same helper that writes the catalogue rather than by the interface, which is
-//! open for minutes at a time and would otherwise have to remember everything it has ever drawn.
-//!
-//! A failed fetch is not an error the person sees. The row already shows a letter, and a store
-//! that cannot reach flathub.org has worse things to report than one missing picture.
+//! Bounded background loading and caching of application artwork.
 
 use std::fs;
 use std::path::PathBuf;
@@ -61,7 +47,17 @@ pub fn store(url: &str, response: &ufstore_http::Response) -> Result<PathBuf> {
         ));
     }
     let path = cache_path(url);
-    ufstore_core::atomic::write(&path, &response.bytes, 0o644)?;
+    use std::io::Write as _;
+    let directory = paths::icon_cache_dir();
+    fs::create_dir_all(&directory).map_err(|error| Error::io("creating artwork cache", error))?;
+    let mut temporary = tempfile::NamedTempFile::new_in(&directory)
+        .map_err(|error| Error::io("staging artwork", error))?;
+    temporary
+        .write_all(&response.bytes)
+        .map_err(|error| Error::io("writing artwork", error))?;
+    temporary
+        .persist(&path)
+        .map_err(|error| Error::io("publishing artwork", error.error))?;
     Ok(path)
 }
 
@@ -118,5 +114,180 @@ mod tests {
         };
         assert!(!portal.looks_like_image());
         assert!(!portal.not_modified);
+    }
+}
+
+use std::cell::RefCell;
+use std::collections::{HashMap, VecDeque};
+use std::sync::Arc;
+use std::sync::atomic::{AtomicUsize, Ordering};
+use std::sync::mpsc::{SyncSender, sync_channel};
+
+use gtk::gdk;
+
+#[derive(Clone, Debug, PartialEq, Eq, Hash)]
+pub enum Location {
+    File(PathBuf),
+    Remote(String),
+    Screenshot(String),
+}
+
+pub struct Ticket(Option<Arc<AtomicUsize>>);
+
+impl Drop for Ticket {
+    fn drop(&mut self) {
+        if let Some(listeners) = &self.0 {
+            listeners.fetch_sub(1, Ordering::Relaxed);
+        }
+    }
+}
+
+type Ready = Box<dyn FnOnce(Option<gdk::Texture>)>;
+type Artwork = (Location, Option<gdk::Texture>);
+
+struct Pending {
+    listeners: Arc<AtomicUsize>,
+    waiters: Vec<Ready>,
+}
+
+struct Loader {
+    jobs: SyncSender<(Location, Arc<AtomicUsize>)>,
+    pending: std::rc::Rc<RefCell<HashMap<Location, Pending>>>,
+    cache: std::rc::Rc<RefCell<VecDeque<Artwork>>>,
+}
+
+thread_local! {
+    static LOADER: RefCell<Option<Loader>> = const { RefCell::new(None) };
+}
+
+pub fn load(location: Location, ready: impl FnOnce(Option<gdk::Texture>) + 'static) -> Ticket {
+    let mut ready = Some(Box::new(ready) as Ready);
+    let mut cached = None;
+    let interest = LOADER.with_borrow_mut(|loader| {
+        let loader = loader.get_or_insert_with(Loader::new);
+        if let Some((_, texture)) = loader
+            .cache
+            .borrow()
+            .iter()
+            .find(|(key, _)| key == &location)
+        {
+            cached = Some(texture.clone());
+            return None;
+        }
+        let mut pending = loader.pending.borrow_mut();
+        if let Some(request) = pending.get_mut(&location) {
+            if request.waiters.len() == 32 {
+                return None;
+            }
+            request.listeners.fetch_add(1, Ordering::Relaxed);
+            request
+                .waiters
+                .push(ready.take().expect("new artwork callback"));
+            return Some(request.listeners.clone());
+        }
+        let listeners = Arc::new(AtomicUsize::new(1));
+        loader
+            .jobs
+            .try_send((location.clone(), listeners.clone()))
+            .ok()?;
+        pending.insert(
+            location,
+            Pending {
+                listeners: listeners.clone(),
+                waiters: vec![ready.take().expect("new artwork callback")],
+            },
+        );
+        Some(listeners)
+    });
+    if let Some(ready) = ready {
+        ready(cached.flatten());
+    }
+    Ticket(interest)
+}
+
+impl Loader {
+    fn new() -> Self {
+        let (jobs, input) = sync_channel::<(Location, Arc<AtomicUsize>)>(64);
+        let input = Arc::new(std::sync::Mutex::new(input));
+        let (output, answers) = super::queue::queue::<(Location, bool, Option<gdk::Texture>)>();
+        for index in 0..4 {
+            let input = input.clone();
+            let mut output = output.clone();
+            std::thread::Builder::new()
+                .name(format!("ufs-artwork-{index}"))
+                .spawn(move || {
+                    loop {
+                        let request = input.lock().expect("artwork queue").recv();
+                        let Ok((location, listeners)) = request else {
+                            break;
+                        };
+                        let attempted = listeners.load(Ordering::Relaxed) != 0;
+                        let texture = if attempted { decode(&location) } else { None };
+                        output.send((location, attempted, texture));
+                    }
+                })
+                .expect("start artwork worker");
+        }
+
+        let pending = std::rc::Rc::new(RefCell::new(HashMap::<Location, Pending>::new()));
+        let cache = std::rc::Rc::new(RefCell::new(VecDeque::<Artwork>::new()));
+        let awaiting = pending.clone();
+        let thumbnails = cache.clone();
+        answers.watch(move |(location, attempted, texture)| {
+            if attempted {
+                let mut cache = thumbnails.borrow_mut();
+                let screenshots = matches!(&location, Location::Screenshot(_));
+                let matching =
+                    |(key, _): &&Artwork| matches!(key, Location::Screenshot(_)) == screenshots;
+                let maximum = if screenshots { 4 } else { 64 };
+                if cache.iter().filter(matching).count() >= maximum {
+                    if let Some(oldest) = cache.iter().position(|item| matching(&item)) {
+                        cache.remove(oldest);
+                    }
+                }
+                cache.push_back((location.clone(), texture.clone()));
+            }
+            let request = awaiting.borrow_mut().remove(&location);
+            if let Some(request) = request {
+                for callback in request.waiters {
+                    callback(texture.clone());
+                }
+            }
+        });
+        Self {
+            jobs,
+            pending,
+            cache,
+        }
+    }
+}
+
+fn decode(location: &Location) -> Option<gdk::Texture> {
+    use glib::translate::{FromGlibPtrFull, ToGlibPtr};
+    let path = match location {
+        Location::File(path) => path.clone(),
+        Location::Remote(url) | Location::Screenshot(url) => {
+            if let Some(path) = cached(url) {
+                path
+            } else {
+                let response = ufstore_http::Fetch::new()
+                    .get_all(&[ufstore_http::FetchRequest::image(url)], 1)
+                    .pop()?
+                    .ok()?;
+                store(url, &response).ok()?
+            }
+        }
+    };
+    let (width, height) = if matches!(location, Location::Screenshot(_)) {
+        (960, 600)
+    } else {
+        (96, 96)
+    };
+    let pixbuf = gtk::gdk_pixbuf::Pixbuf::from_file_at_scale(path, width, height, true).ok()?;
+    // The pixbuf is owned by this worker. GDK creates an immutable texture for transfer.
+    unsafe {
+        Some(FromGlibPtrFull::from_glib_full(
+            gdk::ffi::gdk_texture_new_for_pixbuf(pixbuf.to_glib_none().0),
+        ))
     }
 }

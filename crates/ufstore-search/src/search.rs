@@ -541,6 +541,7 @@ mod tests {
             categories: vec![category.to_string()],
             keywords: Vec::new(),
             icons: Vec::new(),
+            screenshots: Vec::new(),
             license: None,
             homepage: None,
             classification: "test".to_string(),

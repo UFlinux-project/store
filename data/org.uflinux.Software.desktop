@@ -7,17 +7,8 @@ GenericName=App store
 GenericName[cs]=Obchod s aplikacemi
 Comment=Find, install and update applications
 Comment[cs]=Najděte, nainstalujte a aktualizujte aplikace
-# The store answers appstream:// links, which is what MimeType is for: a click on
-# such a link sends the id after the scheme here, and the page for that id opens, or
-# the window says its catalogue has no such application. The Exec line carries no %U
-# because a launcher with no field code to fill appends the URIs, which is the same
-# place the program looks. What is still not accepted is a file: the store installs
-# and removes applications and opens no document, so a path arrives as a reference to
-# nothing and is reported as one. There are no Actions because there is no second way
-# to start it. The name of the running program is the WM_CLASS, which is why
-# StartupWMClass repeats it rather than the application id.
-MimeType=x-scheme-handler/appstream;
-Exec=uflinux-software
+MimeType=x-scheme-handler/appstream;application/x-alpine-package-keeper-package;application/vnd.flatpak.ref;
+Exec=uflinux-software %U
 TryExec=uflinux-software
 Icon=org.uflinux.Software
 Terminal=false

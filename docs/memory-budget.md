@@ -75,34 +75,32 @@ to keep the list from being rebuilt forty times for four keystrokes.
 Opening both caches - what the window does at start-up, 8.3 MB of catalogue plus a
 four-megabyte index - takes 27 ms.
 
-## A list that grows
+## Desktop release measurements
 
-The list is a page of 120 rows, and *Show more* adds another 120 without moving the rows
-already on screen. Every one of those rows is a real widget tree - a row, two labels, a
-picture - so the size of the list is the interface's one variable, and the only one that a
-person controls by clicking: the whole browse list of a two-repository machine is 28,663
-rows, and a search that matches 6,120 of them is 51 presses away.
+Alpine 3.24.4 under Xvfb, with 28,665 catalogue entries and cold and warm
+artwork-cache runs. The first card and search result were detected through
+AT-SPI. Idle CPU is measured over one second as a percentage of one core.
 
-Nothing about the window has a measured number, because nothing about the window can be
-measured here: there is no display and no `Xvfb` on the machine these figures were taken
-on, which is why the budget table's measured column for `uflinux-software` is empty
-rather than optimistic. The first measurement to take, on a machine with a screen, is
-resident set at one page and then at the deepest list *Show more* reaches, with the
-catalogue and index already open so the comparison is only the rows. If a deep list
-breaks the budget the answer is not a smaller page — it is a `GtkListView` with a
-factory, which recycles row widgets instead of accumulating them, and which is the
-structure that makes a deep list cheap rather than merely reachable.
+| Measurement | Previous desktop | Redesigned desktop |
+|---|---:|---:|
+| First window | 130–140 ms | 114–115 ms |
+| First matching catalogue card | 231–266 ms | 156–157 ms |
+| Typed query to matching row | 317–329 ms | 143–147 ms |
+| Idle CPU | 100% | 1% |
+| Resident memory | 131–136 MiB | 128–133 MiB |
+| Proportional set size | 113–117 MiB | 110–113 MiB |
 
-What is bounded whatever that measurement says: a deeper answer begins with the shallower
-one, so the strings for rows already on screen are re-sent across the queue and then
-dropped, not copied into a second widget tree, and the worker's candidate list is one
-sorted vector per question rather than one per page.
+Draining the worker wake-up pipe accounted for the idle CPU change. Browsing
+and search deliver results in pages of 120, and GTK recycles the visible
+cells as the list grows. The desktop still exceeds the 80 MiB budget in this
+setup. Measuring the same workload on UFLinux under its Wayland compositor
+would establish how much memory comes from the graphics stack.
 
 ## The budgets
 
 | program | budget | measured | what the budget is made of |
 |---|---|---|---|
-| `uflinux-software` | 80 MiB | not measurable here | 8.3 MB of catalogue read once, the index as mappings, GTK and libadwaita, a page of 120 rows and one more page per *Show more* |
+| `uflinux-software` | 80 MiB | 128–133 MiB under Xvfb | 8.3 MB of catalogue read once, the index as mappings, GTK and libadwaita, a page of 120 rows and one more page per *Show more* |
 | `uflinux-software-refresh` | 192 MiB | 136 MiB cold, 136 MiB warm | one index's parsed records, every catalog entry, Tantivy's writer |
 | `uflinux-software-system` | 15 MiB | - | one request, one child process, one JSON reply |
 | the cache on disk | 20 MiB | 16 MiB | two repositories' indexes, catalogue and index |

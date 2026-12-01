@@ -128,6 +128,7 @@ impl Debounce {
 
     /// The query to run now, if the pause has passed. Consumes the pending text, so the next
     /// call says there is nothing to do.
+    #[cfg(test)]
     pub fn due_at(&self, now: Instant) -> Option<(String, u64)> {
         due_at(&self.inner, now)
     }
@@ -154,11 +155,17 @@ fn due_at(inner: &Inner, now: Instant) -> Option<(String, u64)> {
 pub fn entry(debounce: &Debounce) -> gtk::SearchEntry {
     let entry = gtk::SearchEntry::new();
     entry.set_placeholder_text(Some("Search applications"));
-    entry.set_width_chars(28);
+    entry.set_width_chars(18);
+    entry.set_search_delay(0);
     let fired = debounce.clone();
     entry.connect_search_changed(move |entry| fired.typed(&entry.text()));
     let cleared = debounce.clone();
-    entry.connect_stop_search(move |_| cleared.cancel());
+    entry.connect_stop_search(move |entry| {
+        if !entry.text().is_empty() {
+            entry.set_text("");
+            cleared.typed("");
+        }
+    });
     entry
 }
 

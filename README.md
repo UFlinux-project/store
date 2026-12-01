@@ -66,9 +66,22 @@ screenshots, no history page.
 refresh helper, so `cargo test` runs the whole suite that is not about widgets on
 a machine with no GTK headers installed.
 
+## Opening apps and packages
+
+The web store uses `appstream://COMPONENT` links to open an app overview for
+review. UFLinux desktop defaults select Software as the AppStream handler.
+Use **Install from File…**, the file manager, or pass a local `.apk` or
+`.flatpakref` path to `uflinux-software` to review an installation.
+
+Alpine packages use the system installation. A local APK with an unverified
+signature needs separate confirmation and fresh administrator authorization.
+In that case apk resolves dependencies from the installed system. Flatpak
+references use the scope selected in Software and show any repositories the
+installation may add.
+
 ## Building and testing
 
-The workspace needs the toolchain `rust-toolchain.toml` names — 1.96, which is
+The GUI uses libadwaita 1.9 and GTK 4.18 or later. The workspace needs the toolchain `rust-toolchain.toml` names — 1.96, which is
 what Alpine 3.24 ships as `rust`. On a development host that is the rustup
 install rather than whatever `cargo` happens to be on `PATH`:
 
@@ -109,7 +122,7 @@ separate:
 
 | Program | Budget | Measured | Why that number |
 |---|---|---|---|
-| `uflinux-software` | 80 MiB | — | the window plus a mapped catalogue and a search index, on a machine with 512 MiB |
+| `uflinux-software` | 80 MiB | 128–133 MiB under Xvfb | the window plus a mapped catalogue and a search index, on a machine with 512 MiB |
 | `uflinux-software-refresh` | 192 MiB | 134 MiB | one index's parsed records, every catalog entry, Tantivy's writer |
 | `uflinux-software-system` | 15 MiB | — | one request, one child process, one JSON reply |
 | the cache on disk | 20 MiB | 16 MiB | two repositories' indexes, the catalogue and the index |

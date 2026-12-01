@@ -66,6 +66,7 @@ pub struct FlatpakOffer {
     pub categories: Vec<String>,
     pub keywords: Vec<String>,
     pub icons: Vec<String>,
+    pub screenshots: Vec<String>,
     pub license: Option<String>,
     pub homepage: Option<String>,
     pub download_size: u64,
@@ -129,11 +130,23 @@ impl MetaIndex {
     }
 
     /// The metadata a set of installed files brings with it.
-    pub fn for_files(&self, files: &[String]) -> Option<&MetaMatch> {
-        files.iter().find_map(|path| {
-            let name = path.rsplit('/').next()?;
-            self.by_name.get(name)
-        })
+    pub fn for_files(&self, files: &[String]) -> (Option<&ComponentMeta>, Option<&DesktopEntry>) {
+        let mut component = None;
+        let mut desktop = None;
+        for path in files {
+            let Some(name) = path.rsplit('/').next() else {
+                continue;
+            };
+            let Some(matched) = self.by_name.get(name) else {
+                continue;
+            };
+            component = component.or(matched.component.as_ref());
+            desktop = desktop.or(matched.desktop.as_ref());
+            if component.is_some() && desktop.is_some() {
+                break;
+            }
+        }
+        (component, desktop)
     }
 
     /// Metadata addressed by component id, which is how a flatpak's own AppStream cache is
@@ -181,6 +194,7 @@ struct Partial {
     categories: Vec<String>,
     keywords: Vec<String>,
     icons: Vec<String>,
+    screenshots: Vec<String>,
     license: Option<String>,
     homepage: Option<String>,
     kind: EntryKind,
@@ -202,6 +216,7 @@ impl Partial {
             categories: Vec::new(),
             keywords: Vec::new(),
             icons: Vec::new(),
+            screenshots: Vec::new(),
             license: None,
             homepage: None,
             kind: EntryKind::Component,
@@ -238,6 +253,8 @@ impl Partial {
         extend(&mut self.categories, text.categories);
         extend(&mut self.keywords, text.keywords);
         extend(&mut self.icons, text.icons);
+        extend(&mut self.screenshots, text.screenshots);
+        self.screenshots.truncate(5);
     }
 
     fn raise_kind(&mut self, kind: EntryKind) {
@@ -262,6 +279,7 @@ struct EntryText {
     categories: Vec<String>,
     keywords: Vec<String>,
     icons: Vec<String>,
+    screenshots: Vec<String>,
     license: Option<String>,
     homepage: Option<String>,
 }
@@ -309,11 +327,9 @@ impl CatalogBuilder {
         record: &ApkRecord,
         installed_package: Option<&ufstore_apk::installed::InstalledPackage>,
     ) {
-        let files: Vec<String> =
-            installed_package.map_or_else(Vec::new, |package| package.metadata_files.clone());
-        let matched = self.meta.for_files(&files);
-        let component = matched.and_then(|found| found.component.as_ref());
-        let desktop = matched.and_then(|found| found.desktop.as_ref());
+        let (component, desktop) = installed_package.map_or((None, None), |package| {
+            self.meta.for_files(&package.metadata_files)
+        });
 
         // The alias table is the catalogue's own claim about this package, so it is handed
         // to the classifier as evidence: a package the store names after an application is
@@ -349,6 +365,7 @@ impl CatalogBuilder {
                 categories: Vec::new(),
                 keywords: Vec::new(),
                 icons: Vec::new(),
+                screenshots: Vec::new(),
                 license: record.license.clone(),
                 homepage: record.url.clone(),
             },
@@ -364,6 +381,7 @@ impl CatalogBuilder {
                     categories: component.categories.clone(),
                     keywords: component.keywords.clone(),
                     icons: component.icons.clone(),
+                    screenshots: component.screenshots.clone(),
                     license: component.project_license.clone(),
                     homepage: homepage_of(&component.urls),
                 },
@@ -402,15 +420,18 @@ impl CatalogBuilder {
     /// still on the Installed page. A package the index already covered is not added
     /// twice; its installed version is recorded where the offering already is.
     pub fn add_apk_installed(&mut self, source: &ufstore_core::Source, installed: &Installed) {
-        for package in installed.packages() {
-            let known = self.partial.values().any(|partial| {
-                partial.offerings.iter().any(|offering| {
-                    offering.kind == SourceKind::Apk && offering.package == package.name
-                })
-            });
-            if known {
-                continue;
-            }
+        let indexed: std::collections::HashSet<_> = self
+            .partial
+            .values()
+            .flat_map(|partial| &partial.offerings)
+            .filter(|offering| offering.kind == SourceKind::Apk)
+            .map(|offering| offering.package.as_str())
+            .collect();
+        let missing: Vec<_> = installed
+            .packages()
+            .filter(|package| !indexed.contains(package.name.as_str()))
+            .collect();
+        for package in missing {
             let record = ufstore_apk::installed::as_apk_record(package);
             self.add_apk_record(source, &record, Some(package));
         }
@@ -440,6 +461,7 @@ impl CatalogBuilder {
                     categories: component.categories.clone(),
                     keywords: component.keywords.clone(),
                     icons: component.icons.clone(),
+                    screenshots: component.screenshots.clone(),
                     license: component.project_license.clone(),
                     homepage: homepage_of(&component.urls),
                 },
@@ -456,6 +478,7 @@ impl CatalogBuilder {
                 categories: offer.categories.clone(),
                 keywords: offer.keywords.clone(),
                 icons: offer.icons.clone(),
+                screenshots: offer.screenshots.clone(),
                 license: offer.license.clone(),
                 homepage: offer.homepage.clone(),
             },
@@ -554,6 +577,7 @@ impl Partial {
             categories: self.categories,
             keywords: self.keywords,
             icons: self.icons,
+            screenshots: self.screenshots,
             license: self.license,
             homepage: self.homepage,
             classification: self.classification,
@@ -751,6 +775,7 @@ mod tests {
             categories: vec!["Utility".to_string()],
             keywords: vec!["math".to_string()],
             icons: vec!["org.gnome.Calculator".to_string()],
+            screenshots: Vec::new(),
             desktop_ids: vec!["org.gnome.Calculator.desktop".to_string()],
             package: None,
             project_license: Some("GPL-3.0-or-later".to_string()),
@@ -861,6 +886,7 @@ mod tests {
             categories: vec!["Chat".to_string()],
             keywords: Vec::new(),
             icons: vec!["https://flathub.org/icons/vesktop.png".to_string()],
+            screenshots: Vec::new(),
             license: None,
             homepage: None,
             download_size: 90_000_000,
@@ -902,6 +928,7 @@ mod tests {
             categories: Vec::new(),
             keywords: Vec::new(),
             icons: Vec::new(),
+            screenshots: Vec::new(),
             license: None,
             homepage: None,
             download_size: 1,
@@ -934,6 +961,7 @@ mod tests {
             categories: Vec::new(),
             keywords: Vec::new(),
             icons: Vec::new(),
+            screenshots: Vec::new(),
             license: None,
             homepage: None,
             download_size: 200_000_000,

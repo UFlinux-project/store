@@ -1041,6 +1041,7 @@ mod tests {
             categories: vec!["Graphics".to_string()],
             keywords: Vec::new(),
             icons: Vec::new(),
+            screenshots: Vec::new(),
             license: None,
             homepage: Some("https://inkscape.org".to_string()),
             download_size: 100,

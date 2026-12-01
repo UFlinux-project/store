@@ -108,24 +108,123 @@ fn new_transaction(installation: &Installation) -> Result<Transaction> {
 /// Runs a transaction, forwarding its signals.
 fn run(transaction: Transaction, progress: ProgressFn) -> Result<()> {
     let sink = std::rc::Rc::new(std::cell::RefCell::new(progress));
-    for (signal, kind) in [("added", true), ("done", false)] {
-        let sink = std::rc::Rc::clone(&sink);
-        transaction.connect_local(signal, false, move |values| {
-            let operation = values[1].get::<libflatpak::TransactionOperation>().ok()?;
-            let what = operation
-                .get_ref()
-                .map_or_else(|| "flatpak".to_string(), |value| value.to_string());
-            (sink.borrow_mut())(if kind {
-                Progress::Queued { what }
-            } else {
-                Progress::Done { what }
+    let operations = sink.clone();
+    transaction.connect_new_operation(move |_, operation, progress| {
+        let what = operation
+            .get_ref()
+            .map_or_else(|| "flatpak".to_string(), |value| value.to_string());
+        (operations.borrow_mut())(Progress::Queued { what: what.clone() });
+        let sink = operations.clone();
+        progress.set_update_frequency(250);
+        progress.connect_changed(move |progress| {
+            (sink.borrow_mut())(Progress::Operation {
+                what: what.clone(),
+                fraction: f64::from(progress.progress().clamp(0, 100)) / 100.0,
             });
-            None
         });
-    }
+    });
     let cancellable: Option<&Cancellable> = None;
     transaction
         .run(cancellable)
         .map_err(|error| Error::parse("flatpak", error.message()))?;
     Ok(())
+}
+
+pub struct RefPreview {
+    pub name: String,
+    pub branch: String,
+    pub url: String,
+    pub runtime_repo: Option<String>,
+}
+
+pub fn preview_ref(bytes: &[u8], scope: Scope) -> Result<RefPreview> {
+    let key = glib::KeyFile::new();
+    let text = std::str::from_utf8(bytes)
+        .map_err(|error| Error::parse("Flatpak reference", error.to_string()))?;
+    key.load_from_data(text, glib::KeyFileFlags::NONE)
+        .map_err(|error| Error::parse("Flatpak reference", error.message()))?;
+    let field = |name| {
+        key.string("Flatpak Ref", name)
+            .map(|value| value.to_string())
+            .map_err(|error| Error::parse("Flatpak reference", error.message()))
+    };
+    let name = field("Name")?;
+    let branch = field("Branch").unwrap_or_else(|_| "stable".to_string());
+    let prefix = if key.boolean("Flatpak Ref", "IsRuntime").unwrap_or(false) {
+        "runtime"
+    } else {
+        "app"
+    };
+    libflatpak::Ref::parse(&format!("{prefix}/{name}/{}/{branch}", crate::arch()))
+        .map_err(|error| Error::parse("Flatpak reference", error.message()))?;
+    let url = field("Url")?;
+    let runtime_repo = field("RuntimeRepo").ok();
+    for url in std::iter::once(&url).chain(runtime_repo.iter()) {
+        if !allowed_ref_url(url, scope) {
+            return Err(Error::unsupported(
+                "The Flatpak reference uses an unsupported repository URL.",
+            ));
+        }
+    }
+    Ok(RefPreview {
+        name,
+        branch,
+        url,
+        runtime_repo,
+    })
+}
+
+fn allowed_ref_url(url: &str, scope: Scope) -> bool {
+    let Ok(parsed) = glib::Uri::parse(url, glib::UriFlags::NONE) else {
+        return false;
+    };
+    match parsed.scheme().as_str() {
+        "https" => {
+            parsed.host().is_some_and(|host| !host.is_empty()) && parsed.userinfo().is_none()
+        }
+        "file" if scope == Scope::User => parsed.path().starts_with('/'),
+        _ => false,
+    }
+}
+
+pub fn preview_repository(bytes: &[u8], scope: Scope) -> Result<String> {
+    let remote = libflatpak::Remote::from_file("uflinux-review", &glib::Bytes::from(bytes))
+        .map_err(|error| Error::parse("Flatpak repository", error.message()))?;
+    remote
+        .url()
+        .map(|value| value.to_string())
+        .filter(|url| allowed_ref_url(url, scope))
+        .ok_or_else(|| {
+            Error::unsupported("The Flatpak runtime repository uses an unsupported URL.")
+        })
+}
+
+pub fn install_ref(
+    scope: Scope,
+    bytes: &[u8],
+    runtime_url: Option<String>,
+    progress: ProgressFn,
+) -> Result<()> {
+    let preview = preview_ref(bytes, scope)?;
+    let installation = open(scope)?;
+    let transaction = new_transaction(&installation)?;
+    transaction.connect_add_new_remote(move |_, reason, _, _, url| {
+        allowed_ref_url(url, scope)
+            && match reason {
+                libflatpak::TransactionRemoteReason::GenericRepo => {
+                    url.trim_end_matches('/') == preview.url.trim_end_matches('/')
+                }
+                libflatpak::TransactionRemoteReason::RuntimeDeps => {
+                    preview.runtime_repo.is_some()
+                        && runtime_url.as_ref().is_some_and(|approved| {
+                            approved.trim_end_matches('/') == url.trim_end_matches('/')
+                        })
+                }
+                _ => false,
+            }
+    });
+    transaction
+        .add_install_flatpakref(&glib::Bytes::from(bytes))
+        .map_err(|error| Error::parse("Flatpak reference installation", error.message()))?;
+    run(transaction, progress)
 }

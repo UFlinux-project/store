@@ -177,6 +177,7 @@ pub struct AppEntry {
     pub keywords: Vec<String>,
     /// Icon references: remote URLs, then themed names, best first.
     pub icons: Vec<String>,
+    pub screenshots: Vec<String>,
     pub license: Option<String>,
     pub homepage: Option<String>,
     /// Where this entry's name came from, in words, so a person can see why an apk
@@ -442,6 +443,7 @@ mod tests {
             categories: vec!["TextEditor".to_string()],
             keywords: Vec::new(),
             icons: vec!["org.example.Editor".to_string()],
+            screenshots: Vec::new(),
             license: Some("GPL-3.0-or-later".to_string()),
             homepage: None,
             classification: "it installs the command editor".to_string(),

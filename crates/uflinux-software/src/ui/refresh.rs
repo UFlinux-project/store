@@ -188,6 +188,14 @@ fn human_duration(took: Duration) -> String {
 
 /// Runs the helper and reads its report. Blocks: call it from a job thread.
 pub fn run() -> Result<Report> {
+    run_with(&[])
+}
+
+pub fn run_local() -> Result<Report> {
+    run_with(&["--offline"])
+}
+
+fn run_with(options: &[&str]) -> Result<Report> {
     let path = helper_path();
     if !path.is_file() {
         return Err(Error::unsupported(format!(
@@ -195,7 +203,8 @@ pub fn run() -> Result<Report> {
             path.display()
         )));
     }
-    let argv = [path.as_os_str(), std::ffi::OsStr::new("--json")];
+    let mut argv = vec![path.as_os_str(), std::ffi::OsStr::new("--json")];
+    argv.extend(options.iter().map(std::ffi::OsStr::new));
     let subprocess = gio::Subprocess::newv(
         &argv,
         gio::SubprocessFlags::STDOUT_PIPE | gio::SubprocessFlags::STDERR_PIPE,

@@ -21,6 +21,15 @@
 
 /// The rules. Every selector names a class this crate adds.
 pub const CSS: &str = r"
+.ufs-sidebar { background: var(--sidebar-bg-color); color: var(--sidebar-fg-color); }
+.ufs-page { padding: 18px; }
+.ufs-grid { background: transparent; padding: 2px; }
+.ufs-grid child { background: var(--card-bg-color); border-radius: 12px; padding: 12px; margin: 4px; min-height: 57px; }
+.ufs-grid child:hover, .ufs-grid child:selected { background: var(--view-bg-color); }
+button.ufs-feature { background: var(--card-bg-color); padding: 14px; border-radius: 15px; min-height: 64px; }
+button.ufs-feature:hover { background: var(--view-bg-color); }
+.ufs-screenshot { background: var(--card-bg-color); border-radius: 12px; }
+button.ufs-hero { background: color-mix(in srgb, var(--accent-bg-color) 20%, var(--card-bg-color)); min-height: 160px; }
 /* The store's lists. The theme gives a selected row no corner at all, which reads
    as a square block in a list of applications; the list rounds it and adds the
    padding the theme's 2px does not. Scoped to `.ufs-list` so it cannot reach the

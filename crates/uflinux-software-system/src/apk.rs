@@ -146,6 +146,28 @@ fn os_root(etc: &Path) -> Option<String> {
 
 /// Runs one verb, forwarding every line of its output as a `Progress` signal.
 pub fn run(verb: Verb, packages: &[String], report: &Reporter) -> Result<()> {
+    run_arguments(verb, arguments(verb, packages), report)
+}
+
+pub fn install_file(path: &Path, unverified: bool, report: &Reporter) -> Result<()> {
+    let mut args = global_options(Verb::Add, &paths::etc_root());
+    if unverified {
+        args.extend(
+            [
+                "--allow-untrusted",
+                "--network=no",
+                "--cache=no",
+                "--repositories-file",
+                "/dev/null",
+            ]
+            .map(str::to_string),
+        );
+    }
+    args.extend(["add".to_string(), path.display().to_string()]);
+    run_arguments(Verb::Add, args, report)
+}
+
+fn run_arguments(verb: Verb, arguments: Vec<String>, report: &Reporter) -> Result<()> {
     let Some(program) = executable() else {
         return Err(Error::unsupported(
             "apk is not on this system, so nothing can be installed or removed.",
@@ -153,7 +175,7 @@ pub fn run(verb: Verb, packages: &[String], report: &Reporter) -> Result<()> {
     };
     let mut command = Command::new(program);
     command
-        .args(arguments(verb, packages))
+        .args(arguments)
         // The sentences this module reads back are matched literally, so they have to
         // be the ones this file was written against.
         .env("LC_ALL", "C")

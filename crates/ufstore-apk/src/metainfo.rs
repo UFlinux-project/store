@@ -49,6 +49,8 @@ pub struct ComponentMeta {
     pub keywords: Vec<String>,
     /// Icon URLs or themed icon names, largest declared first.
     pub icons: Vec<String>,
+    #[serde(default)]
+    pub screenshots: Vec<String>,
     /// The desktop file this component belongs to, when it names one.
     pub desktop_ids: Vec<String>,
     /// The package the component claims to come from, when it says.
@@ -109,6 +111,8 @@ impl ComponentMeta {
         let mut path: Vec<String> = Vec::new();
         let mut kind = String::new();
         let mut url_type = String::new();
+        let mut screenshot_source = false;
+        let mut screenshot_added = false;
         let mut launchable_type = String::new();
         let mut in_description = false;
         let mut description_depth = 0usize;
@@ -123,6 +127,13 @@ impl ComponentMeta {
                     if name == "url" {
                         url_type =
                             attribute(&start, "type").unwrap_or_else(|| "unknown".to_string());
+                    }
+                    if name == "screenshot" {
+                        screenshot_added = false;
+                    }
+                    if name == "image" {
+                        screenshot_source =
+                            attribute(&start, "type").is_none_or(|kind| kind == "source");
                     }
                     if name == "launchable" {
                         launchable_type =
@@ -170,6 +181,15 @@ impl ComponentMeta {
                         // is the value, and the `width`/`height` attributes only order
                         // the list, which the store does not need to do.
                         (_, "icon") => push(&mut meta.icons, value),
+                        ("screenshot", "image")
+                            if screenshot_source
+                                && !screenshot_added
+                                && meta.screenshots.len() < 5
+                                && value.starts_with("https://") =>
+                        {
+                            push(&mut meta.screenshots, value);
+                            screenshot_added = true;
+                        }
                         // `<launchable type="desktop-id">org.example.X.desktop</launchable>`.
                         (_, "launchable") if launchable_type == "desktop-id" => {
                             push(&mut meta.desktop_ids, value);
@@ -461,6 +481,29 @@ fn attribute(start: &quick_xml::events::BytesStart<'_>, name: &str) -> Option<St
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn screenshots_take_one_https_source_per_screenshot() {
+        let meta = super::ComponentMeta::from_xml(
+            r#"
+          <component type="desktop-application"><id>org.sample.App</id><screenshots>
+            <screenshot><image type="thumbnail">https://example.test/thumbnail.png</image>
+              <image type="source">https://example.test/source.png</image>
+              <image type="source">https://example.test/duplicate.png</image></screenshot>
+            <screenshot><image>https://example.test/second.png</image></screenshot>
+            <screenshot><image>file:///tmp/image.png</image></screenshot>
+          </screenshots></component>"#,
+            None,
+        )
+        .unwrap();
+        assert_eq!(
+            meta.screenshots,
+            [
+                "https://example.test/source.png",
+                "https://example.test/second.png"
+            ]
+        );
+    }
+
     use super::*;
 
     const CALC: &str = r#"<?xml version="1.0" encoding="UTF-8"?>

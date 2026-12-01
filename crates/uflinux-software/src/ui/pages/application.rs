@@ -38,7 +38,6 @@ use crate::ui::Store;
 use crate::ui::pages::group;
 use crate::ui::pages::refill;
 use crate::ui::row;
-use crate::ui::row::IconSpec;
 
 /// The application page.
 pub struct ApplicationPage {
@@ -55,7 +54,12 @@ pub struct ApplicationPage {
     open: gtk::Button,
     sources: adw::ComboRow,
     labels: gtk::StringList,
+    screenshots: gtk::Box,
+    screenshot_controls: gtk::Box,
+    carousel: adw::Carousel,
+    screenshot_handler: RefCell<Option<glib::SignalHandlerId>>,
     about: gtk::Label,
+    about_group: adw::PreferencesGroup,
     facts: adw::PreferencesGroup,
     /// The rows under "Details". `AdwPreferencesGroup` has no child iterator, so the rows a page
     /// adds are kept here to be taken away again when the next entry is shown.
@@ -114,7 +118,9 @@ impl ApplicationPage {
         head.append(&text);
         body.append(&head);
 
-        let actions = gtk::Box::new(gtk::Orientation::Horizontal, 6);
+        let actions = adw::WrapBox::new();
+        actions.set_child_spacing(6);
+        actions.set_line_spacing(6);
         actions.set_margin_start(18);
         actions.set_margin_end(18);
         actions.set_margin_bottom(12);
@@ -177,7 +183,45 @@ impl ApplicationPage {
         source_group.add(&sources);
         body.append(&source_group);
 
-        let about_group = group("About", "");
+        let screenshots = gtk::Box::new(gtk::Orientation::Vertical, 8);
+        screenshots.set_margin_start(18);
+        screenshots.set_margin_end(18);
+        screenshots.set_margin_top(12);
+        screenshots.set_margin_bottom(12);
+        let screenshot_title = gtk::Label::new(Some("Screenshots"));
+        screenshot_title.set_xalign(0.0);
+        screenshot_title.add_css_class("title-3");
+        screenshots.append(&screenshot_title);
+        let carousel = adw::Carousel::new();
+        carousel.set_spacing(12);
+        carousel.set_height_request(280);
+        screenshots.append(&carousel);
+        let navigation = gtk::Box::new(gtk::Orientation::Horizontal, 8);
+        navigation.set_halign(gtk::Align::Center);
+        for (icon, label, direction) in [
+            ("go-previous-symbolic", "Previous screenshot", -1_i32),
+            ("go-next-symbolic", "Next screenshot", 1_i32),
+        ] {
+            let button = gtk::Button::from_icon_name(icon);
+            button.set_tooltip_text(Some(label));
+            button.add_css_class("flat");
+            let carousel = carousel.clone();
+            button.connect_clicked(move |_| {
+                let current = carousel.position().round() as i32;
+                let next = current + direction;
+                if next >= 0 && (next as u32) < carousel.n_pages() {
+                    carousel.scroll_to(&carousel.nth_page(next as u32), true);
+                }
+            });
+            navigation.append(&button);
+        }
+        let indicators = adw::CarouselIndicatorDots::new();
+        indicators.set_carousel(Some(&carousel));
+        navigation.append(&indicators);
+        screenshots.append(&navigation);
+        screenshots.set_visible(false);
+        body.append(&screenshots);
+        let about_group = group("About this app", "");
         let about = gtk::Label::new(None);
         about.set_xalign(0.0);
         about.set_wrap(true);
@@ -189,10 +233,13 @@ impl ApplicationPage {
         let facts = group("Details", "");
         body.append(&facts);
 
+        let width = adw::Clamp::new();
+        width.set_maximum_size(1020);
+        width.set_child(Some(&body));
         let current = Rc::new(RefCell::new(None));
         let settling = Rc::new(Cell::new(false));
         let page = Self {
-            widget: crate::ui::pages::scrolled(&body),
+            widget: crate::ui::pages::scrolled(&width),
             image,
             avatar,
             title,
@@ -204,7 +251,12 @@ impl ApplicationPage {
             open,
             sources,
             labels,
+            screenshots,
+            screenshot_controls: navigation,
+            carousel,
+            screenshot_handler: RefCell::default(),
             about,
+            about_group,
             facts,
             fact_rows: RefCell::new(Vec::new()),
             store,
@@ -247,8 +299,12 @@ impl ApplicationPage {
         let Some(store) = self.store.upgrade() else {
             return;
         };
+        if !self.showing(entry.id.as_str()) {
+            self.widget.vadjustment().set_value(0.0);
+        }
         self.current.replace(Some(entry.clone()));
 
+        self.show_screenshots(&entry.screenshots);
         self.title.set_text(&entry.name);
         self.summary.set_text(&entry.summary);
         self.summary.set_visible(!entry.summary.is_empty());
@@ -256,23 +312,12 @@ impl ApplicationPage {
         self.classified
             .set_visible(!entry.classification.is_empty());
 
-        match IconSpec::for_entry(entry, crate::ui::icons::cached) {
-            IconSpec::File(path) => {
-                self.image.set_from_file(Some(&path));
-                self.image.set_visible(true);
-                self.avatar.set_visible(false);
-            }
-            IconSpec::IconName(name) => {
-                self.image.set_icon_name(Some(&name));
-                self.image.set_visible(true);
-                self.avatar.set_visible(false);
-            }
-            IconSpec::Letter(letter) => {
-                self.image.set_visible(false);
-                self.avatar.set_text(Some(&letter.to_string()));
-                self.avatar.set_visible(true);
-            }
-        }
+        crate::ui::row::paint_icon(
+            &self.image,
+            &self.avatar,
+            &crate::ui::row::widget_icon(entry),
+            &entry.name,
+        );
 
         let prefs = store.prefs();
         let priority = prefs.priority();
@@ -328,7 +373,7 @@ impl ApplicationPage {
 
         let description = entry.description.clone().unwrap_or_default();
         self.about.set_text(&description);
-        self.about.set_visible(!description.is_empty());
+        self.about_group.set_visible(!description.is_empty());
 
         refill(
             &self.facts,
@@ -345,6 +390,80 @@ impl ApplicationPage {
     }
 
     /// The entry on screen, which the header's button acts on.
+    fn show_screenshots(&self, urls: &[String]) {
+        if let Some(handler) = self.screenshot_handler.take() {
+            self.carousel.disconnect(handler);
+        }
+        while self.carousel.n_pages() != 0 {
+            self.carousel.remove(&self.carousel.nth_page(0));
+        }
+        self.screenshots.set_visible(!urls.is_empty());
+        self.screenshot_controls.set_visible(urls.len() > 1);
+        let weak = self.carousel.downgrade();
+        let urls = urls.to_vec();
+        let current = Rc::new(Cell::new(None));
+        for _ in &urls {
+            let picture = gtk::Picture::new();
+            picture.set_size_request(220, 180);
+            picture.set_hexpand(true);
+            picture.set_can_shrink(true);
+            picture.set_content_fit(gtk::ContentFit::Contain);
+            let frame = gtk::Stack::new();
+            frame.set_size_request(200, 180);
+            frame.add_css_class("ufs-screenshot");
+            frame.add_named(&picture, Some("image"));
+            let spinner = adw::Spinner::new();
+            spinner.set_halign(gtk::Align::Center);
+            spinner.set_valign(gtk::Align::Center);
+            frame.add_named(&spinner, Some("loading"));
+            frame.add_named(
+                &gtk::Label::new(Some("Screenshot unavailable")),
+                Some("unavailable"),
+            );
+            frame.set_visible_child_name("loading");
+            self.carousel.append(&frame);
+        }
+        let load = move |index: u32| {
+            let Some(url) = urls.get(index as usize) else {
+                return;
+            };
+            let Some(carousel) = weak.upgrade() else {
+                return;
+            };
+            let Ok(frame) = carousel.nth_page(index).downcast::<gtk::Stack>() else {
+                return;
+            };
+            if current.replace(Some(index)) == Some(index)
+                || frame.visible_child_name().as_deref() != Some("loading")
+            {
+                return;
+            }
+            let weak = frame.downgrade();
+            let ticket = crate::ui::icons::load(
+                crate::ui::icons::Location::Screenshot(url.clone()),
+                move |texture| {
+                    let Some(frame) = weak.upgrade() else { return };
+                    if let Some(texture) = texture
+                        && let Some(picture) =
+                            frame.child_by_name("image").and_downcast::<gtk::Picture>()
+                    {
+                        picture.set_paintable(Some(&texture));
+                        frame.set_visible_child_name("image");
+                    } else {
+                        frame.set_visible_child_name("unavailable");
+                    }
+                },
+            );
+            // Removing the page releases its queued artwork request.
+            unsafe { frame.set_data("ufs-screenshot-ticket", ticket) };
+        };
+        load(0);
+        self.screenshot_handler.replace(Some(
+            self.carousel
+                .connect_page_changed(move |_, page| load(page)),
+        ));
+    }
+
     pub fn current(&self) -> Option<AppEntry> {
         self.current.borrow().clone()
     }

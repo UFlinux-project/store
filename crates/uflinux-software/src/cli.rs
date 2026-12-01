@@ -1,24 +1,10 @@
-//! The arguments, read as a sentence rather than as a stream of tokens.
-//!
-//! The store answers `appstream://` links, which means an argument can arrive from a desktop
-//! launcher, a browser, or a script rather than from a person who read a manual page. Three
-//! consequences follow, and all three are here rather than spread through the startup path: the
-//! grammar is one function over a list of strings, so it can be read and argued with; a reference
-//! to something the store does not have is one sentence on standard error and no window, because
-//! a window is the wrong place to report that you typed `--colour`; and an id that is well formed
-//! but unknown is *not* an error at all, since the catalogue is a list this machine happens to
-//! have and not the list of everything.
-//!
-//! GLib is given nothing to parse. It reads a bare `--install` as a relative path and hands back a
-//! `file:` URI for it, which is a reasonable rule for a text editor and a wrong one here, so
-//! [`Invocation::uris`] spells out what GLib is allowed to see and the rest travels with the
-//! parsed answer.
+//! Command-line parsing and AppStream component identifiers.
 
-/// What the arguments ask for.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Invocation {
     /// Nothing was named: open on Explore, which is what somebody who double-clicks an icon wants.
     Explore,
+    Files(Vec<String>),
     /// One application's page, with the page's own button pressed once it is up when `install`
     /// says so. The install goes through the button and not through a second code path, so the
     /// scope preference and the source priority are the ones the person would have got by clicking.
@@ -46,9 +32,20 @@ impl Invocation {
     /// invocation and the fifth take the same road into the same window.
     pub fn uris(&self, program: &str) -> Vec<String> {
         let mut argv = vec![program.to_string()];
+        if let Self::Files(files) = self {
+            argv.extend(files.iter().cloned());
+        }
         if let Self::Component { id, install, also } = self {
-            argv.push(link(id, *install));
-            argv.extend(also.iter().map(|id| link(id, false)));
+            if *install {
+                argv.push("--install".into());
+                argv.push(id.clone());
+            } else {
+                argv.push(link(id));
+            }
+            argv.extend(
+                also.iter()
+                    .map(|id| if *install { id.clone() } else { link(id) }),
+            );
         }
         argv
     }
@@ -56,11 +53,10 @@ impl Invocation {
 
 /// The usage, in the shape `--help` has trained people to read.
 pub const USAGE: &str = "\
-Usage: uflinux-software [OPTION…] [appstream://COMPONENT]
+Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]
 
 Opens the software store. A component id, or an appstream:// link naming one, opens
-that application's page instead of the browse list. A link may carry ?install=1, which
-is what --install writes; the page's own confirmation still applies.
+that application's page. Open Alpine .apk and .flatpakref files to review them for installation.
 
 Options:
   -h, --help           Show this help
@@ -81,6 +77,17 @@ pub fn parse(arguments: &[String]) -> Invocation {
         return Invocation::Explore;
     };
     match first.as_str() {
+        "--" => {
+            return Invocation::Files(
+                arguments[1..]
+                    .iter()
+                    .map(|arg| {
+                        use gio::prelude::FileExt;
+                        gio::File::for_commandline_arg(arg).uri().to_string()
+                    })
+                    .collect(),
+            );
+        }
         "--help" | "-h" => return Invocation::Help,
         "--version" | "-V" => return Invocation::Version,
         _ if first.starts_with('-') && first != "--show" && first != "--install" => {
@@ -104,6 +111,15 @@ pub fn parse(arguments: &[String]) -> Invocation {
         (first, arguments)
     };
 
+    if !first.starts_with('-')
+        && arguments.iter().any(|arg| {
+            arg.starts_with("file:")
+                || arg.to_ascii_lowercase().ends_with(".apk")
+                || arg.to_ascii_lowercase().ends_with(".flatpakref")
+        })
+    {
+        return Invocation::Files(arguments.to_vec());
+    }
     let Some(id) = component_of(reference) else {
         return Invocation::Reject(names_nothing(reference));
     };
@@ -128,7 +144,7 @@ pub fn parse(arguments: &[String]) -> Invocation {
 /// and the id typed by hand with no scheme at all. Percent-escapes are undone because a component
 /// id is a URI path segment and whoever wrote the link may have escaped its dots. A slash rules a
 /// reference out on purpose: `appstream://` links and ids never contain one, so an argument that
-/// does is a path, and a path is a file, and this store does not open files.
+/// does is handled by the file-open path.
 pub fn component_of(reference: &str) -> Option<String> {
     let rest = match reference.strip_prefix("appstream://") {
         Some(rest) => rest,
@@ -141,7 +157,11 @@ pub fn component_of(reference: &str) -> Option<String> {
         .unwrap_or_default()
         .trim_end_matches('/');
     let id = unescape(id);
-    if id.is_empty() || id.contains('/') {
+    if id.is_empty()
+        || !id
+            .bytes()
+            .all(|byte| byte.is_ascii_alphanumeric() || matches!(byte, b'.' | b'-' | b'_' | b'+'))
+    {
         return None;
     }
     Some(id)
@@ -162,40 +182,8 @@ pub fn one_at_a_time(rest: &[String]) -> Option<String> {
     ))
 }
 
-/// The link for an id, which is the only form of an argument worth handing to GLib.
-///
-/// `--install` travels as a parameter on the link rather than as a second channel, because the
-/// link is the only part of an invocation that reaches a window already on screen: GLib's `open`
-/// signal carries files and a hint, not the sender's flags, and a bare `--install` would be read
-/// as a path. So the first invocation and the fifth carry their intention in the same place, and
-/// one line in the open handler reads it. The parameter asks for what the page's button asks for,
-/// which means it is the button's confirmation and the helper's authorisation that decide, not
-/// whoever wrote the link.
-fn link(id: &str, install: bool) -> String {
-    if install {
-        format!("appstream://{id}?install=1")
-    } else {
-        format!("appstream://{id}")
-    }
-}
-
-/// Whether a reference asks for the install as well as the page. `install=0` is understood, so
-/// that a link written by a program that knows the parameter can say no rather than leaving it
-/// off and being read as silence by a later version of this code.
-pub fn wants_install(reference: &str) -> bool {
-    let Some(at) = reference.find(['?', '#']) else {
-        return false;
-    };
-    // Whatever follows the `#` is read as part of the query too, since a reference with both a
-    // parameter and a fragment is unusual enough that the difference costs nothing to ignore.
-    let query = &reference[at + 1..];
-    query.split('&').any(|pair| {
-        let (name, value) = match pair.split_once('=') {
-            Some(parts) => parts,
-            None => (pair, "1"),
-        };
-        name == "install" && matches!(value, "1" | "true")
-    })
+fn link(id: &str) -> String {
+    format!("appstream://{id}")
 }
 
 fn not_an_option(word: &str) -> String {
@@ -348,70 +336,35 @@ mod tests {
         assert_eq!(also, vec!["org.gnome.Maps", "org.inkscape.Inkscape"]);
         let notice = one_at_a_time(&also).expect("two of them were left closed");
         assert!(notice.contains("org.gnome.Maps") && notice.contains("org.inkscape.Inkscape"));
+    }
 
-        // What GLib is asked to open, and therefore what a running instance is sent: one link per
-        // application, so the second invocation of a desktop link reaches the window it belongs to.
-        // The install wish rides on the link, because nothing else about an invocation crosses over
-        // to a window that is already running.
-        let argv = parse(&arguments(&["--install", "org.gimp.GIMP"])).uris("uflinux-software");
+    #[test]
+    fn explicit_install_and_external_links_are_distinct() {
+        let program = "uflinux-software";
         assert_eq!(
-            argv,
-            vec!["uflinux-software", "appstream://org.gimp.GIMP?install=1"]
+            parse(&arguments(&["--install", "org.gimp.GIMP"])).uris(program),
+            vec![program, "--install", "org.gimp.GIMP"]
         );
-        // A page named as an extra is not installed, only opened, so its link carries no wish.
-        let argv = parse(&arguments(&[
-            "--install",
-            "org.gimp.GIMP",
-            "org.gnome.Maps",
-        ]))
-        .uris("uflinux-software");
         assert_eq!(
-            argv,
-            vec![
-                "uflinux-software",
-                "appstream://org.gimp.GIMP?install=1",
-                "appstream://org.gnome.Maps",
-            ]
+            parse(&arguments(&["appstream://org.gimp.GIMP?install=1"])).uris(program),
+            vec![program, "appstream://org.gimp.GIMP"]
+        );
+        assert_eq!(
+            component_of("appstream://org.gimp.GIMP?install=1").as_deref(),
+            Some("org.gimp.GIMP")
         );
     }
 
-    /// The two halves of one question, checked together: what `--install` writes and what an open
-    /// window reads have to agree, or a second invocation opens a page and stays silent about the
-    /// flag it was given.
     #[test]
-    fn the_wish_to_install_survives_the_link() {
-        let argv = parse(&arguments(&["--install", "org.gimp.GIMP"])).uris("uflinux-software");
-        let link = argv.get(1).expect("one link for one application");
-        assert!(
-            wants_install(link),
-            "what --install wrote is not what the window reads: {link}"
-        );
+    fn preserves_local_paths_and_file_uris() {
         assert_eq!(
-            component_of(link),
-            Some("org.gimp.GIMP".to_string()),
-            "the parameter must not become part of the id"
+            parse(&arguments(&[
+                "some package.apk",
+                "file:///tmp/app.flatpakref"
+            ]))
+            .uris("store"),
+            vec!["store", "some package.apk", "file:///tmp/app.flatpakref"]
         );
-
-        assert!(wants_install("appstream://org.gimp.GIMP?install=true"));
-        assert!(wants_install(
-            "appstream://org.gimp.GIMP?distro=fedora&install=1"
-        ));
-        assert!(
-            !wants_install("appstream://org.gimp.GIMP"),
-            "a plain link opens a page and installs nothing"
-        );
-        assert!(
-            !wants_install("appstream://org.gimp.GIMP?install=0"),
-            "a link can say no, and no has to be read as no"
-        );
-        assert!(
-            !wants_install("appstream://org.gimp.GIMP?distro=fedora"),
-            "someone else's parameter is not ours to honour"
-        );
-
-        // The same trip a desktop launcher takes, through the type the handler is handed.
-        let file = gio::File::for_commandline_arg("appstream://org.gimp.GIMP?install=1");
-        assert!(wants_install(file.uri().as_str()));
     }
 
     #[test]

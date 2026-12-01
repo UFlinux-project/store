@@ -46,7 +46,7 @@ use ufstore_core::Result;
 /// The format version of `catalog.bin`. A file written by a different version is
 /// replaced rather than upgraded, because the catalog is a cache: everything in it can
 /// be rebuilt from the indexes, so an old one is never worth migrating.
-pub const FORMAT_VERSION: u32 = 1;
+pub const FORMAT_VERSION: u32 = 2;
 
 /// Writes the catalog, replacing any previous one.
 pub fn write(path: &std::path::Path, entries: &[AppEntry], built_at: i64) -> Result<()> {

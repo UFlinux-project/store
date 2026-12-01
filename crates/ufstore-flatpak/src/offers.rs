@@ -126,6 +126,7 @@ pub fn offers(
             categories: component.map_or_else(Vec::new, |found| found.categories.clone()),
             keywords: component.map_or_else(Vec::new, |found| found.keywords.clone()),
             icons: component.map_or_else(Vec::new, |found| found.icons.clone()),
+            screenshots: component.map_or_else(Vec::new, |found| found.screenshots.clone()),
             license: component.and_then(|found| found.project_license.clone()),
             homepage: component
                 .and_then(homepage)
@@ -172,6 +173,7 @@ pub fn offers(
             categories: component.map_or_else(Vec::new, |meta| meta.categories.clone()),
             keywords: component.map_or_else(Vec::new, |meta| meta.keywords.clone()),
             icons: component.map_or_else(Vec::new, |meta| meta.icons.clone()),
+            screenshots: component.map_or_else(Vec::new, |meta| meta.screenshots.clone()),
             license: component.and_then(|meta| meta.project_license.clone()),
             homepage: None,
             download_size: 0,

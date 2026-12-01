@@ -1,31 +1,9 @@
-//! The window, and the state every page reaches through.
-//!
-//! One window, one `adw::ViewStack`, and a `Store` that owns what the pages share: the
-//! preferences, the catalogue worker, the privileged helper's bus connection, the job strip and
-//! the toast overlay. Pages do not talk to each other. They ask the store for a page of rows, the
-//! store asks the worker, and the answer goes back to whichever page asked for it.
-//!
-//! A sidebar switcher rather than one in the header bar, because the file manager does it that way
-//! and the two applications are meant to sit side by side on the same desktop: the same muscle
-//! memory, the same width behaviour, the same place to look for the fourth page. The cost is that
-//! `adw::ViewSwitcherSidebar` is newer than the libadwaita this is built against, so the sidebar is
-//! a vertical `adw::ViewSwitcher` in an `adw::OverlaySplitView` — four lines that the file manager
-//! also has to write.
-//!
-//! The application page is not in the switcher. It is a detail view of a row on another page, and
-//! a sidebar entry for it would be a destination that means nothing on its own; so the window's
-//! outermost stack has four destinations and one detail, and Back is how you get from one to the
-//! other.
-//!
-//! Nothing here blocks. The catalogue is read on the worker, a refresh is a subprocess on a job
-//! thread, a transaction is a D-Bus call on a job thread or a libflatpak call on one, and the only
-//! thing the main thread does is draw what arrived. The cost of that arrangement is that every
-//! answer can be stale by the time it lands, which is what the generation counters are for: a
-//! reply is drawn only if it is about the word the box still holds.
+//! The store window, navigation, and coordination of background jobs.
 
 pub mod css;
 pub mod icons;
 pub mod jobs;
+mod local;
 pub mod pages;
 pub mod queue;
 pub mod refresh;
@@ -83,16 +61,28 @@ const APP_ID: &str = "org.uflinux.Software";
 pub struct Store {
     window: adw::ApplicationWindow,
     header: adw::HeaderBar,
+    content_header: adw::HeaderBar,
+    sidebar_body: gtk::Box,
     toasts: adw::ToastOverlay,
     jobs: Jobs,
     worker: Worker,
-    system: system::System,
+    system: RefCell<system::System>,
+    ready: Cell<bool>,
     prefs: RefCell<Preferences>,
     /// The helper's `Progress` subscriptions, held for as long as the window is up.
     keep_subscriptions: RefCell<Vec<gio::SignalSubscription>>,
     /// The two self-pipe sources. Dropping one stops delivery, so the store owns them.
     keep_sources: RefCell<Vec<glib::SourceId>>,
-    outer: gtk::Stack,
+    navigation: adw::NavigationView,
+    details: adw::NavigationPage,
+    split: adw::NavigationSplitView,
+    sidebar: adw::Sidebar,
+    categories: adw::SidebarSection,
+    category_ids: RefCell<Vec<String>>,
+    detail_id: RefCell<Option<String>>,
+    detail_serial: Cell<u64>,
+    file_queue: RefCell<std::collections::VecDeque<gio::File>>,
+    reviewing_file: Cell<bool>,
     stack: adw::ViewStack,
     explore: Explore,
     installed: Installed,
@@ -123,21 +113,26 @@ pub struct Store {
     weak: Weak<Store>,
 }
 
+impl Drop for Store {
+    fn drop(&mut self) {
+        for source in self.keep_sources.get_mut().drain(..) {
+            source.remove();
+        }
+    }
+}
+
 impl Store {
     /// Builds the window's whole widget tree and the state behind it. `weak` is the store's own
     /// handle, from `Rc::new_cyclic`.
-    pub fn new(
-        app: &adw::Application,
-        weak: Weak<Store>,
-        loaded: (Preferences, Option<Error>),
-    ) -> Self {
-        let (prefs, problem) = loaded;
+    pub fn new(app: &adw::Application, weak: Weak<Store>) -> Self {
         let toasts = adw::ToastOverlay::new();
         let jobs = Jobs::new();
         let worker = Worker::start();
-        let system = system::System::establish();
+        let system = RefCell::new(system::System::default());
 
         let stack = adw::ViewStack::new();
+        stack.set_hhomogeneous(false);
+        stack.set_vhomogeneous(false);
         let explore = Explore::new(weak.clone());
         let installed = Installed::new(weak.clone());
         let updates = Updates::new(weak.clone());
@@ -175,62 +170,101 @@ impl Store {
                 .set_use_underline(false);
         }
 
-        // The switcher goes in the header bar, in the wide policy, which is what the file
-        // manager's window does with its own destinations: the same widget, the same place to look
-        // in, the same shrinking behaviour when the window is narrow. `adw::ViewSwitcherSidebar`
-        // would have been a sidebar for free, but it is libadwaita 1.9 and this crate is built
-        // against the 1.7 the distribution ships; a plain `ViewSwitcher` turned vertical is not
-        // available either, because these bindings do not expose an orientation for it.
-        let switcher = adw::ViewSwitcher::new();
-        switcher.set_stack(Some(&stack));
-        switcher.set_policy(adw::ViewSwitcherPolicy::Wide);
-
         let header = adw::HeaderBar::new();
-        header.pack_start(&switcher);
-        let toolbar = adw::ToolbarView::new();
-        toolbar.add_top_bar(&header);
-        toolbar.set_content(Some(&stack));
+        let sidebar = adw::Sidebar::new();
+        sidebar.set_vexpand(true);
+        let destinations = adw::SidebarSection::new();
+        for (title, icon) in [
+            ("Discover", "compass-symbolic"),
+            ("All Apps", "view-grid-symbolic"),
+            ("Installed", "folder-download-symbolic"),
+            ("Updates", "software-update-available-symbolic"),
+            ("Repositories", "folder-remote-symbolic"),
+        ] {
+            let item = adw::SidebarItem::builder()
+                .title(title)
+                .icon_name(icon)
+                .build();
+            destinations.append(item);
+        }
+        let categories = adw::SidebarSection::new();
+        categories.set_title(Some("Categories"));
+        sidebar.append(destinations);
+        sidebar.append(categories.clone());
+        sidebar.set_selected(0);
 
-        // The stack is built before the page it will show, because the detail page's Back button
-        // has to say which child of this stack to show and is itself inside that child.
-        let outer = gtk::Stack::new();
-        outer.set_transition_type(gtk::StackTransitionType::SlideLeftRight);
-        let detail = gtk::Box::new(gtk::Orientation::Vertical, 0);
-        detail.set_vexpand(true);
-        let detail_bar = adw::HeaderBar::new();
-        let back = gtk::Button::with_label("Back");
-        back.add_css_class("flat");
-        let back_target = outer.clone();
-        back.connect_clicked(move |_| back_target.set_visible_child_name("pages"));
-        detail_bar.pack_start(&back);
-        detail.append(&detail_bar);
-        detail.append(application.widget());
+        let side = adw::ToolbarView::new();
+        side.add_top_bar(&header);
+        side.add_css_class("ufs-sidebar");
+        let sidebar_body = gtk::Box::new(gtk::Orientation::Vertical, 0);
+        let scrolled = gtk::ScrolledWindow::builder()
+            .hscrollbar_policy(gtk::PolicyType::Never)
+            .child(&sidebar)
+            .vexpand(true)
+            .build();
+        sidebar_body.append(&scrolled);
+        side.set_content(Some(&sidebar_body));
+        let content = adw::ToolbarView::new();
+        let content_header = adw::HeaderBar::new();
+        content.add_top_bar(&content_header);
+        content.set_content(Some(&stack));
+        let split = adw::NavigationSplitView::builder()
+            .sidebar(&adw::NavigationPage::new(&side, "Software"))
+            .content(&adw::NavigationPage::new(&content, "Software"))
+            .min_sidebar_width(220.0)
+            .max_sidebar_width(280.0)
+            .show_content(true)
+            .build();
 
-        outer.add_named(&toolbar, Some("pages"));
-        outer.add_named(&detail, Some("entry"));
-        outer.set_visible_child_name("pages");
+        let detail = adw::ToolbarView::new();
+        detail.add_top_bar(&adw::HeaderBar::new());
+        detail.set_content(Some(application.widget()));
+        let details = adw::NavigationPage::new(&detail, "App Overview");
+        let navigation = adw::NavigationView::new();
+        navigation.add(&adw::NavigationPage::new(&split, "Software"));
+        navigation.add(&details);
 
         let root = gtk::Box::new(gtk::Orientation::Vertical, 0);
         root.append(jobs.widget());
-        root.append(&outer);
+        root.append(&navigation);
+        navigation.set_vexpand(true);
         toasts.set_child(Some(&root));
 
         let window = adw::ApplicationWindow::new(app);
         window.set_content(Some(&toasts));
-        window.set_default_size(1000, 680);
+        window.set_default_size(1120, 760);
+        window.set_size_request(440, 420);
         window.set_title(Some("Software"));
+        let breakpoint = adw::Breakpoint::new(
+            adw::BreakpointCondition::parse("max-width: 720sp").expect("valid breakpoint"),
+        );
+        breakpoint.add_setter(&split, "collapsed", Some(&true.to_value()));
+        breakpoint.add_setter(&sidebar, "mode", Some(&adw::SidebarMode::Page.to_value()));
+        window.add_breakpoint(breakpoint);
 
         let store = Self {
             window,
             header,
+            content_header,
+            sidebar_body,
             toasts,
             jobs,
             worker,
             system,
-            prefs: RefCell::new(prefs),
+            ready: Cell::new(false),
+            prefs: RefCell::new(Preferences::default()),
             keep_subscriptions: RefCell::new(Vec::new()),
             keep_sources: RefCell::new(Vec::new()),
-            outer,
+            navigation,
+            details,
+            split,
+            sidebar,
+            categories,
+            category_ids: RefCell::default(),
+            detail_id: RefCell::new(None),
+            detail_serial: Cell::new(0),
+            file_queue: RefCell::default(),
+            reviewing_file: Cell::new(false),
             stack,
             explore,
             installed,
@@ -246,7 +280,6 @@ impl Store {
             last_refresh: RefCell::new(None),
             weak,
         };
-        store.report_problem(problem.as_ref());
         store
     }
 
@@ -261,7 +294,7 @@ impl Store {
                 error.message()
             ));
         }
-        if !self.system.available() {
+        if !self.system.borrow().available() {
             lines.push(format!(
                 "{} is not on the system bus, so nothing can be installed or removed from here.",
                 paths::SYSTEM_BUS_NAME
@@ -275,30 +308,80 @@ impl Store {
     /// questions. Called once, after the store is inside its `Rc`, because the handlers hold the
     /// store weakly and the menu's actions need a live store to talk to.
     pub fn start(self: &Rc<Self>) {
-        let entry = self.search_entry();
-        self.header.pack_start(&entry);
+        let weak = self.weak.clone();
+        self.navigation.connect_popped(move |_, _| {
+            if let Some(store) = weak.upgrade() {
+                store.detail_id.take();
+                store.named.take();
+            }
+        });
+        self.search_entry();
+        let weak = self.weak.clone();
+        self.split.connect_collapsed_notify(move |_| {
+            if let Some(store) = weak.upgrade() {
+                store.position_search();
+            }
+        });
+        self.position_search();
+        let weak = self.weak.clone();
+        self.sidebar.connect_activated(move |_, position| {
+            let Some(store) = weak.upgrade() else { return };
+            if let Some(entry) = store.search_box.borrow().as_ref() {
+                entry.set_text("");
+                if let Some(debounce) = store.keep_search.borrow().as_ref() {
+                    debounce.cancel();
+                }
+            }
+            store.show_destination(position);
+            store.split.set_show_content(true);
+        });
         let menu = gtk::MenuButton::new();
         menu.set_icon_name("open-menu-symbolic");
         menu.set_tooltip_text(Some("Menu"));
         menu.set_popover(Some(&gtk::PopoverMenu::from_model(Some(&menu_model()))));
         self.header.pack_end(&menu);
+        let compact_menu = gtk::MenuButton::builder()
+            .icon_name("open-menu-symbolic")
+            .tooltip_text("Menu")
+            .menu_model(&menu_model())
+            .visible(self.split.is_collapsed())
+            .build();
+        self.content_header.pack_end(&compact_menu);
+        self.split
+            .bind_property("collapsed", &compact_menu, "visible")
+            .sync_create()
+            .build();
 
         let source = self.jobs.attach();
         self.keep_sources.borrow_mut().push(source);
 
-        // The helper's progress: the same events a job thread would push, from the main context.
-        let sink = std::sync::Arc::new(std::sync::Mutex::new(self.jobs.sender()));
-        *self.keep_subscriptions.borrow_mut() = self.system.watch(move |progress| {
-            if let Ok(mut sink) = sink.lock() {
-                sink.send(Event::Words(progress.words));
-                if let Some(fraction) = progress.fraction {
-                    sink.send(Event::Fraction(fraction));
+        let weak = self.weak.clone();
+        glib::MainContext::default().spawn_local(async move {
+            let loaded =
+                gio::spawn_blocking(|| (Preferences::load(), system::System::establish())).await;
+            let Some(store) = weak.upgrade() else { return };
+            let ((prefs, problem), system) = loaded.unwrap_or_default();
+            *store.prefs.borrow_mut() = prefs;
+            let sink = std::sync::Arc::new(std::sync::Mutex::new(store.jobs.sender()));
+            *store.keep_subscriptions.borrow_mut() = system.watch(move |progress| {
+                if let Ok(mut sink) = sink.lock() {
+                    sink.send(Event::Words(progress.words));
+                    if let Some(fraction) = progress.fraction {
+                        sink.send(Event::Fraction(fraction));
+                    }
                 }
+            });
+            *store.system.borrow_mut() = system;
+            store.report_problem(problem.as_ref());
+            store.setup_actions();
+            store.apply_scheme();
+            store.ready.set(true);
+            store.review_next_file();
+            let pending = store.detail_id.borrow().clone();
+            if let Some(id) = pending {
+                store.request_detail(&id);
             }
         });
-
-        self.setup_actions();
-        self.apply_scheme();
 
         let weak = Rc::downgrade(self);
         let source = self.worker.deliver(move |reply| {
@@ -310,7 +393,7 @@ impl Store {
 
         self.worker.ask(Request::Categories);
         self.worker.ask(Request::Sources);
-        self.browse(None);
+        self.discover();
     }
 
     pub fn window(&self) -> &adw::ApplicationWindow {
@@ -342,12 +425,11 @@ impl Store {
                 if *generation < self.generations[slot(*which)].get() {
                     return;
                 }
-                let show_all = self.prefs.borrow().show_all_packages;
                 match which {
-                    Which::Explore => self.explore.list().set_rows(&reply, show_all),
-                    Which::Installed => self.installed.list().set_rows(&reply, show_all),
+                    Which::Explore => self.explore.list().set_rows(&reply),
+                    Which::Installed => self.installed.list().set_rows(&reply),
                     Which::Updates => {
-                        self.updates.list().set_rows(&reply, show_all);
+                        self.updates.list().set_rows(&reply);
                         self.updates
                             .set_count(matches_in(&reply), &self.failed_source_keys());
                     }
@@ -356,18 +438,51 @@ impl Store {
                     self.toast(problem);
                 }
             }
-            Reply::Details { entry } => {
+            Reply::Details {
+                id,
+                serial,
+                entry,
+                missing_catalog,
+            } => {
+                if !self.ready.get()
+                    || *serial != self.detail_serial.get()
+                    || self.detail_id.borrow().as_deref() != Some(id.as_str())
+                {
+                    return;
+                }
+                if *missing_catalog
+                    && self
+                        .named
+                        .borrow()
+                        .as_ref()
+                        .is_some_and(|named| !named.retried)
+                {
+                    if let Some(named) = self.named.borrow_mut().as_mut() {
+                        named.retried = true;
+                    }
+                    if !self.jobs.busy() {
+                        self.refresh_now();
+                        return;
+                    }
+                }
                 let named = self.named.borrow_mut().take();
                 match (entry.as_deref(), named) {
                     (Some(entry), named) => {
                         self.application.show(entry);
-                        self.outer.set_visible_child_name("entry");
+                        if self.navigation.visible_page().as_ref() != Some(&self.details) {
+                            self.navigation.push(&self.details);
+                        }
                         if let Some(named) = named {
                             if let Some(rest) = cli::one_at_a_time(&named.also) {
                                 self.toast(&rest);
                             }
                             if named.install {
-                                self.act_on_current();
+                                let (priority, pinned) = self.choice(entry);
+                                if entry.status(&priority, pinned.as_deref()) == Status::Available {
+                                    self.act_on_current();
+                                } else {
+                                    self.toast("This app is already installed or unavailable from the configured sources.");
+                                }
                             }
                         }
                     }
@@ -394,9 +509,11 @@ impl Store {
                 categories,
                 stats,
                 mapped,
+                featured,
                 problem,
             } => {
-                self.explore.set_categories(&self.weak, categories);
+                self.explore.set_featured(featured);
+                self.set_categories(categories);
                 match (stats, problem) {
                     (Some(stats), _) => {
                         let line =
@@ -419,6 +536,11 @@ impl Store {
     pub fn browse(self: &Rc<Self>, category: Option<String>) {
         let generation = self.next(Which::Explore);
         self.ask(Which::Explore, "", category.clone(), generation);
+        self.explore.show_catalogue(
+            &category
+                .as_deref()
+                .map_or_else(|| "All Apps".to_string(), category_title),
+        );
         self.category.replace(category);
         self.stack.set_visible_child_name("explore");
     }
@@ -426,8 +548,8 @@ impl Store {
     /// A row was pressed: ask for the entry and show the detail page. The page is drawn when the
     /// answer arrives, which for a local read is the next time round the main loop.
     pub fn open_entry(&self, id: &str) {
-        self.worker.ask(Request::Details { id: id.to_string() });
-        self.outer.set_visible_child_name("entry");
+        self.named.take();
+        self.request_detail(id);
     }
 
     /// The page for one application named from outside the window: an `appstream://` link, or
@@ -442,18 +564,128 @@ impl Store {
             id: id.to_string(),
             install,
             also: also.to_vec(),
+            retried: false,
         }));
-        self.worker.ask(Request::Details { id: id.to_string() });
+        self.request_detail(id);
     }
 
-    fn ask_rows(self: &Rc<Self>, which: Which, query: &str, generation: u64) {
-        self.generations[slot(which)].set(generation);
-        let category = if query.is_empty() {
-            self.category.borrow().clone()
-        } else {
-            None
+    fn request_detail(&self, id: &str) {
+        let serial = self.detail_serial.get().wrapping_add(1);
+        self.detail_serial.set(serial);
+        self.detail_id.replace(Some(id.to_string()));
+        self.worker.ask(Request::Details {
+            id: id.to_string(),
+            serial,
+        });
+    }
+
+    fn position_search(&self) {
+        let Some(entry) = self.search_box.borrow().clone() else {
+            return;
         };
-        self.ask(which, query, category, generation);
+        if self.split.is_collapsed() {
+            if entry.parent().as_ref() == Some(self.sidebar_body.upcast_ref()) {
+                self.sidebar_body.remove(&entry);
+            }
+            entry.set_margin_top(0);
+            entry.set_margin_bottom(0);
+            entry.set_margin_start(0);
+            entry.set_margin_end(0);
+            self.content_header.set_title_widget(Some(&entry));
+        } else {
+            self.content_header.set_title_widget(None::<&gtk::Widget>);
+            entry.set_margin_top(6);
+            entry.set_margin_bottom(10);
+            entry.set_margin_start(10);
+            entry.set_margin_end(10);
+            self.sidebar_body.prepend(&entry);
+        }
+    }
+
+    fn set_categories(&self, categories: &[worker::CategoryCount]) {
+        let mut ids: Vec<_> = categories
+            .iter()
+            .map(|category| category.name.clone())
+            .collect();
+        ids.sort_by_key(|name| {
+            [
+                "Game",
+                "Utility",
+                "Network",
+                "AudioVideo",
+                "Office",
+                "Development",
+            ]
+            .iter()
+            .position(|key| name.eq_ignore_ascii_case(key))
+            .unwrap_or(6)
+        });
+        if *self.category_ids.borrow() == ids {
+            return;
+        }
+        let previous = self.sidebar.selected();
+        while let Some(item) = self.categories.item(0) {
+            self.categories.remove(&item);
+        }
+        for id in &ids {
+            self.categories
+                .append(adw::SidebarItem::new(&category_title(id)));
+        }
+        let selection = if previous < 5 {
+            previous
+        } else {
+            self.category
+                .borrow()
+                .as_ref()
+                .and_then(|current| ids.iter().position(|id| id == current))
+                .map_or(0, |index| index as u32 + 5)
+        };
+        self.category_ids.replace(ids);
+        self.sidebar.set_selected(selection);
+    }
+
+    fn show_destination(self: &Rc<Self>, position: u32) {
+        match position {
+            0 => self.discover(),
+            1 => self.browse(None),
+            2 => self.show_section("installed", Which::Installed),
+            3 => self.show_section("updates", Which::Updates),
+            4 => {
+                self.stack.set_visible_child_name("repositories");
+                self.worker.ask(Request::Sources);
+            }
+            _ => {
+                let category = self
+                    .category_ids
+                    .borrow()
+                    .get(position.saturating_sub(5) as usize)
+                    .cloned();
+                self.browse(category);
+            }
+        }
+    }
+
+    fn discover(&self) {
+        self.category.replace(None);
+        self.stack.set_visible_child_name("explore");
+        self.explore.show_discover();
+    }
+
+    fn show_section(&self, name: &str, which: Which) {
+        self.stack.set_visible_child_name(name);
+        self.ask(which, "", None, self.next(which));
+    }
+
+    fn ask_rows(self: &Rc<Self>, which: Which, query: &str, _generation: u64) {
+        let query = query.trim();
+        if query.is_empty() {
+            self.show_destination(self.sidebar.selected());
+        } else {
+            self.stack.set_visible_child_name("explore");
+            self.explore.show_catalogue("Search Results");
+            self.split.set_show_content(true);
+            self.ask(which, query, None, self.next(which));
+        }
     }
 
     fn ask(&self, which: Which, query: &str, category: Option<String>, generation: u64) {
@@ -493,7 +725,12 @@ impl Store {
     fn reload_pages(&self) {
         let which = self.visible_page();
         let generation = self.next(which);
-        self.ask(which, "", None, generation);
+        let previous = self.questions[slot(which)].borrow().clone();
+        if let Some(previous) = previous {
+            self.ask(which, &previous.query, previous.category, generation);
+        } else {
+            self.ask(which, "", None, generation);
+        }
         self.worker.ask(Request::Categories);
         self.worker.ask(Request::Sources);
     }
@@ -649,7 +886,7 @@ impl Store {
 
     /// One helper call on a job thread.
     fn transaction(&self, words: String, call: Call, done: String, id: ComponentId) {
-        let system = self.system.clone();
+        let system = self.system.borrow().clone();
         let weak = self.weak.clone();
         self.jobs.run(
             &words,
@@ -676,7 +913,7 @@ impl Store {
             self.toast("Another change is still running.");
             return;
         }
-        let system = self.system.clone();
+        let system = self.system.borrow().clone();
         let weak = self.weak.clone();
         self.jobs.run(
             "Updating everything",
@@ -752,6 +989,10 @@ impl Store {
                     store.worker.ask(Request::Reload);
                     store.reload_pages();
                 }
+                let pending = store.named.borrow().as_ref().map(|named| named.id.clone());
+                if let Some(id) = pending {
+                    store.request_detail(&id);
+                }
             },
         );
     }
@@ -765,7 +1006,7 @@ impl Store {
             return;
         }
         let weak = self.weak.clone();
-        let system = self.system.clone();
+        let system = self.system.borrow().clone();
         let url = url.to_string();
         let scope = self.prefs.borrow().flatpak_scope;
         self.jobs.run(
@@ -805,7 +1046,7 @@ impl Store {
             return;
         }
         let weak = self.weak.clone();
-        let system = self.system.clone();
+        let system = self.system.borrow().clone();
         let name = name.to_string();
         self.jobs.run(
             &format!("Removing {name}"),
@@ -834,7 +1075,7 @@ impl Store {
             return;
         }
         let weak = self.weak.clone();
-        let system = self.system.clone();
+        let system = self.system.borrow().clone();
         let url = url.to_string();
         self.jobs.run(
             &format!("{} {url}", if enabled { "Enabling" } else { "Disabling" }),
@@ -863,9 +1104,9 @@ impl Store {
         match Preferences::edit(|prefs| prefs.pin_source(&entry.id, key)) {
             Ok(prefs) => {
                 *self.prefs.borrow_mut() = prefs;
-                self.worker.ask(Request::Details {
-                    id: entry.id.as_str().to_string(),
-                });
+                if self.navigation.visible_page().as_ref() == Some(&self.details) {
+                    self.request_detail(entry.id.as_str());
+                }
             }
             Err(error) => self.fail(&error),
         }
@@ -1014,6 +1255,7 @@ pub fn menu_model() -> gio::Menu {
     let menu = gio::Menu::new();
 
     let work = gio::Menu::new();
+    work.append(Some("Install from File…"), Some("win.install-file"));
     work.append(Some("Refresh"), Some("win.refresh"));
     work.append(Some("Check for updates now"), Some("win.refresh"));
     menu.append_section(None, &work);
@@ -1059,6 +1301,7 @@ impl Store {
             }
         });
         window.add_action(&refresh);
+        local::add_action(self);
 
         // A query that arrives from somewhere other than the keyboard: a shell running
         // `gapplication action org.uflinux.Software search --string=firefox`, a launcher's
@@ -1089,8 +1332,8 @@ impl Store {
             // Whoever asked is not looking at the window, so the answer has to be brought to
             // them; a person typing is already looking at the box, which is why this action does
             // one thing typing does not.
-            store.outer.set_visible_child_name("pages");
-            store.stack.set_visible_child_name("explore");
+            store.navigation.pop();
+            store.split.set_show_content(true);
             entry.grab_focus();
         });
         window.add_action(&search);
@@ -1102,6 +1345,8 @@ impl Store {
         focus.connect_activate(move |_, _| {
             let Some(store) = weak.upgrade() else { return };
             if let Some(entry) = store.search_box.borrow().clone() {
+                store.navigation.pop();
+                store.split.set_show_content(true);
                 entry.grab_focus();
             }
         });
@@ -1144,7 +1389,7 @@ impl Store {
 
         let scheme = gio::SimpleAction::new_stateful(
             "scheme",
-            None,
+            Some(glib::VariantTy::STRING),
             &scheme_word(prefs.colour_scheme).to_variant(),
         );
         let weak = self.weak.clone();
@@ -1165,7 +1410,7 @@ impl Store {
 
         let flatpak = gio::SimpleAction::new_stateful(
             "flatpak",
-            None,
+            Some(glib::VariantTy::STRING),
             &scope_word(prefs.flatpak_scope).to_variant(),
         );
         let weak = self.weak.clone();
@@ -1183,6 +1428,27 @@ impl Store {
             store.set_flatpak_scope(scope);
         });
         window.add_action(&flatpak);
+    }
+}
+
+fn category_title(id: &str) -> String {
+    match id {
+        "Game" => "Games".into(),
+        "Utility" => "Utilities".into(),
+        "Network" => "Internet".into(),
+        "AudioVideo" => "Sound and Video".into(),
+        _ => {
+            let mut title = String::new();
+            let mut lower = false;
+            for character in id.chars() {
+                if lower && character.is_uppercase() {
+                    title.push(' ');
+                }
+                title.push(character);
+                lower = character.is_lowercase();
+            }
+            title
+        }
     }
 }
 
@@ -1338,10 +1604,10 @@ fn after(store: &Weak<Store>, ok: bool, words: &str, id: &ComponentId) {
         return;
     }
     store.worker.ask(Request::Reload);
-    if store.application.showing(id.as_str()) {
-        store.worker.ask(Request::Details {
-            id: id.as_str().to_string(),
-        });
+    if store.navigation.visible_page().as_ref() == Some(&store.details)
+        && store.application.showing(id.as_str())
+    {
+        store.request_detail(id.as_str());
     }
     store.reload_pages();
 }
@@ -1403,6 +1669,7 @@ struct Named {
     id: String,
     install: bool,
     also: Vec<String>,
+    retried: bool,
 }
 
 /// How many rows an answer says match, which is not how many the list shows: the Updates button
@@ -1423,47 +1690,52 @@ thread_local! {
     static OPEN: RefCell<Vec<Rc<Store>>> = const { RefCell::new(Vec::new()) };
 }
 
-/// Opens a window and runs the main loop. `argv` is the command line's answer in the one form GLib
-/// is asked to interpret, which is a program name and then one `appstream://` link per application
-/// named. Passing links rather than the raw arguments is what makes a second invocation work: the
-/// desktop's scheme handler sends the same thing, so the second invocation is answered by the
-/// window already on screen instead of opening a second one or exiting without a word.
+/// Runs the single-instance application and forwards CLI and desktop opens to its window.
 pub fn run(argv: Vec<String>) -> ExitCode {
-    css::install();
     let app = adw::Application::builder()
         .application_id(APP_ID)
-        .flags(gio::ApplicationFlags::HANDLES_OPEN)
+        .flags(gio::ApplicationFlags::HANDLES_OPEN | gio::ApplicationFlags::HANDLES_COMMAND_LINE)
         .build();
     let weak = app.downgrade();
     app.connect_activate(move |app| {
-        open_window(app);
+        active_store(app)
+            .unwrap_or_else(|| open_window(app))
+            .window()
+            .present();
     });
 
-    // The `appstream://` answer, whether it arrived in this process's arguments or was handed to a
-    // window already on screen: one handler, reading one thing. The wish to install rides on the
-    // link as `?install=1` rather than in this process's own command line, because GLib's `open`
-    // signal carries files and a hint and not the sender's flags — so an invocation that reaches a
-    // running window opens the page and installs, exactly as the first one in a session does.
+    app.connect_startup(|_| css::install());
     app.connect_open(move |app, files, _hint| {
         let store = active_store(app).unwrap_or_else(|| open_window(app));
-        // A reference this store cannot read is reported as its own text, which is what the person
-        // typed or clicked, rather than as a paraphrase of it.
-        let named: Vec<String> = files
-            .iter()
-            .map(|file| {
-                let uri = file.uri();
-                cli::component_of(uri.as_str()).unwrap_or_else(|| uri.to_string())
-            })
-            .collect();
-        if let Some((first, rest)) = named.split_first() {
-            let install = files
-                .first()
-                .is_some_and(|file| cli::wants_install(&file.uri()));
-            store.open_component(first, install, rest);
-        }
+        store.open_files(files);
         store.window().present();
     });
-
+    app.connect_command_line(|app, command| {
+        let args = command.arguments();
+        let references = &args[1..];
+        if references.is_empty() {
+            app.activate();
+        } else {
+            let store = active_store(app).unwrap_or_else(|| open_window(app));
+            if references[0] == "--install" {
+                if let Some(id) = references.get(1).and_then(|id| id.to_str()) {
+                    let also = references[2..]
+                        .iter()
+                        .map(|id| id.to_string_lossy().into_owned())
+                        .collect::<Vec<_>>();
+                    store.open_component(id, true, &also);
+                }
+            } else {
+                let files = references
+                    .iter()
+                    .map(|arg| command.create_file_for_arg(arg))
+                    .collect::<Vec<_>>();
+                store.open_files(&files);
+            }
+            store.window().present();
+        }
+        glib::ExitCode::SUCCESS
+    });
     let about = gio::SimpleAction::new("about", None);
     about.connect_activate(move |_, _| {
         if let Some(app) = weak.upgrade() {
@@ -1478,11 +1750,11 @@ pub fn run(argv: Vec<String>) -> ExitCode {
 /// Builds a window, the store behind it, and the arrangement that drops the store when the window
 /// is closed.
 fn open_window(app: &adw::Application) -> Rc<Store> {
-    let store = Rc::new_cyclic(|store| Store::new(app, store.clone(), Preferences::load()));
-    store.start();
+    let store = Rc::new_cyclic(|store| Store::new(app, store.clone()));
     let window = store.window().clone();
     app.add_window(&window);
     window.present();
+    store.start();
     let id = window.downgrade();
     window.connect_close_request(move |_| {
         OPEN.with(|open| {

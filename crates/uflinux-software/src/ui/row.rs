@@ -35,6 +35,7 @@ use ufstore_core::SourceKind;
 /// What to draw in a row's icon well.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum IconSpec {
+    Remote(String),
     /// A file on disk: the store's own icon cache, or a path a source handed us.
     File(PathBuf),
     /// A themed icon name, resolved by the icon theme at draw time.
@@ -75,6 +76,65 @@ impl IconSpec {
             Self::Letter(letter(&entry.name))
         }
     }
+}
+
+pub fn widget_icon(entry: &AppEntry) -> IconSpec {
+    match entry.icon() {
+        Some(icon) if is_url(icon) => IconSpec::Remote(icon.to_string()),
+        Some(icon) if icon.starts_with('/') => IconSpec::File(PathBuf::from(icon)),
+        Some(icon) => IconSpec::IconName(icon.to_string()),
+        None => IconSpec::Letter(letter(&entry.name)),
+    }
+}
+
+pub fn paint_icon(image: &gtk::Image, avatar: &adw::Avatar, icon: &IconSpec, title: &str) {
+    const GENERATION: &str = "ufs-icon-generation";
+    // Each binding replaces this generation. Only a completion for the live binding can draw.
+    let generation = unsafe {
+        image
+            .data::<u64>(GENERATION)
+            .map_or(0, |previous| *previous.as_ref())
+    } + 1;
+    unsafe { image.set_data(GENERATION, generation) };
+    // Dropping the previous ticket cancels artwork that is still queued.
+    unsafe { image.set_data("ufs-icon-ticket", None::<super::icons::Ticket>) };
+    image.clear();
+    image.set_visible(false);
+    avatar.set_text(Some(title));
+    avatar.set_visible(true);
+
+    let location = match icon {
+        IconSpec::Remote(url) => super::icons::Location::Remote(url.clone()),
+        IconSpec::File(path) => super::icons::Location::File(path.clone()),
+        IconSpec::IconName(name) if theme_has(name) => {
+            image.set_icon_name(Some(name));
+            image.set_visible(true);
+            avatar.set_visible(false);
+            return;
+        }
+        _ => return,
+    };
+    let target = image.downgrade();
+    let avatar = avatar.downgrade();
+    let ticket = super::icons::load(location, move |texture| {
+        let (Some(image), Some(avatar), Some(texture)) =
+            (target.upgrade(), avatar.upgrade(), texture)
+        else {
+            return;
+        };
+        let current = unsafe {
+            image
+                .data::<u64>(GENERATION)
+                .is_some_and(|value| *value.as_ref() == generation)
+        };
+        if current {
+            image.set_paintable(Some(&texture));
+            image.set_visible(true);
+            avatar.set_visible(false);
+        }
+    });
+    // The ticket is released if GTK rebinds or disposes of the cell.
+    unsafe { image.set_data("ufs-icon-ticket", Some(ticket)) };
 }
 
 /// The first character of a name, upper-cased, for the letter fallback.
@@ -292,11 +352,10 @@ pub fn factory() -> gtk::SignalListItemFactory {
         let Some(item) = item.downcast_ref::<gtk::ListItem>() else {
             return;
         };
-        let parts = Parts::build();
-        item.set_child(Some(&parts.outer));
-        // SAFETY: only this factory ever writes this key, always with a `Parts`, always on
-        // the main thread, and always exactly once per widget.
-        unsafe { parts.outer.set_data(PARTS, parts.clone()) };
+        let (outer, parts) = Parts::build();
+        item.set_child(Some(&outer));
+        // SAFETY: each list item owns its parts and the factory accesses them on the GTK thread.
+        unsafe { outer.set_data(PARTS, parts) };
     });
     factory.connect_bind(|_factory, item| {
         let Some(item) = item.downcast_ref::<gtk::ListItem>() else {
@@ -315,13 +374,23 @@ pub fn factory() -> gtk::SignalListItemFactory {
             unsafe { parts.as_ref() }.fill(&row.data());
         }
     });
+    factory.connect_unbind(|_, item| {
+        if let Some(item) = item.downcast_ref::<gtk::ListItem>()
+            && let Some(child) = item.child()
+        {
+            // SAFETY: this factory stores only Parts under this key.
+            if let Some(parts) = unsafe { child.data::<Parts>(PARTS) } {
+                let parts = unsafe { parts.as_ref() };
+                // Invalidate completions for this cell before cancelling its queued request.
+                paint_icon(&parts.image, &parts.avatar, &IconSpec::Letter('?'), "");
+            }
+        }
+    });
     factory
 }
 
 /// The widgets one row is made of.
-#[derive(Clone)]
 struct Parts {
-    outer: gtk::Box,
     image: gtk::Image,
     avatar: adw::Avatar,
     title: gtk::Label,
@@ -331,7 +400,7 @@ struct Parts {
 
 impl Parts {
     /// An empty row: the icon well, the two lines of text, the badge.
-    fn build() -> Self {
+    fn build() -> (gtk::Box, Self) {
         let outer = gtk::Box::new(gtk::Orientation::Horizontal, 12);
 
         let well = gtk::Box::new(gtk::Orientation::Vertical, 0);
@@ -370,14 +439,16 @@ impl Parts {
         badge.set_visible(false);
         outer.append(&badge);
 
-        Self {
+        (
             outer,
-            image,
-            avatar,
-            title,
-            subtitle,
-            badge,
-        }
+            Self {
+                image,
+                avatar,
+                title,
+                subtitle,
+                badge,
+            },
+        )
     }
 
     fn fill(&self, data: &RowData) {
@@ -391,23 +462,7 @@ impl Parts {
             }
             None => self.badge.set_visible(false),
         }
-        match &data.icon {
-            IconSpec::File(path) => {
-                self.image.set_from_file(Some(path));
-                self.image.set_visible(true);
-                self.avatar.set_visible(false);
-            }
-            IconSpec::IconName(name) => {
-                self.image.set_icon_name(Some(name));
-                self.image.set_visible(true);
-                self.avatar.set_visible(false);
-            }
-            IconSpec::Letter(letter) => {
-                self.image.set_visible(false);
-                self.avatar.set_text(Some(&letter.to_string()));
-                self.avatar.set_visible(true);
-            }
-        }
+        paint_icon(&self.image, &self.avatar, &data.icon, &data.title);
     }
 }
 
@@ -426,6 +481,7 @@ mod tests {
             categories: Vec::new(),
             keywords: Vec::new(),
             icons: icons.iter().map(|icon| (*icon).to_string()).collect(),
+            screenshots: Vec::new(),
             license: None,
             homepage: None,
             classification: String::new(),

@@ -111,15 +111,15 @@ page reads.
 ## Changing the system
 
 The window talks to `uflinux-software-system` over the system bus at
-`org.uflinux.Software`, object `/org/uflinux/Software`. Every method takes one JSON
-string and returns one JSON string, and there are two signals, `Progress` and `Done`.
-That shape is deliberate: the alternative is a generated interface, which means a
-proxy, a build step, and a protocol change requiring both binaries to be rebuilt in
-lockstep. With JSON, an older helper answers a newer window's request with
-`{"ok": false, "error": ...}` and the page shows a sentence.
+`org.uflinux.Software.System1`, object `/org/uflinux/Software/System`. Requests
+and replies carry JSON and the helper emits `Progress` and `Done` signals.
+`InstallFile` also carries a Unix file descriptor and verifies the digest of
+the reviewed file. APKs are staged in a private helper-owned directory.
+A separate polkit action authorizes packages with an unverified signature.
+That apk invocation reads the installed set with repository and cache access
+disabled.
 
-Four polkit actions gate the methods: `install`, `remove`, `update`,
-`configure-repositories`. `Refresh` and `Status` need no authorisation because they
+`Refresh` and `Status` need no authorisation because they
 change nothing - the helper runs the refresh helper as the calling user, not as root,
 and drops its privileges to do it.
 

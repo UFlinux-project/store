@@ -67,6 +67,7 @@ pub fn interface_xml() -> String {
              <arg type=\"s\" direction=\"out\"/></method>"
         );
     }
+    xml.push_str("<method name=\"InstallFile\"><arg type=\"s\" direction=\"in\"/><arg type=\"h\" direction=\"in\"/><arg type=\"s\" direction=\"out\"/></method>");
     for signal in SIGNALS {
         let _ = write!(xml, "<signal name=\"{signal}\"><arg type=\"s\"/></signal>");
     }
@@ -170,11 +171,11 @@ pub async fn authorize(
     let parameters = (
         ("system-bus-name", subject),
         action,
-        details.clone(),
+        details,
         // `ALLOW_USER_INTERACTION`: a person who is entitled to install something
         // should be asked, not refused.
         1u32,
-        details,
+        "",
     )
         .to_variant();
     let reply = call(
@@ -331,6 +332,7 @@ Groups: 10 100
                 "{method} is offered with no way to decide who may call it"
             );
         }
+        assert!(interface.lookup_method("InstallFile").is_some());
         for signal in SIGNALS {
             assert!(
                 interface.lookup_signal(signal).is_some(),

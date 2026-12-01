@@ -40,7 +40,7 @@ const HEADER_LEN: usize = 80;
 
 /// Fields per record, each eight bytes wide: a `u32` offset and a `u32` length, or two
 /// packed numbers where the field holds numbers rather than text.
-const ENTRY_FIELDS: usize = 14;
+const ENTRY_FIELDS: usize = 15;
 const ENTRY_STRIDE: usize = ENTRY_FIELDS * 8;
 const OFFERING_FIELDS: usize = 9;
 const OFFERING_STRIDE: usize = OFFERING_FIELDS * 8;
@@ -66,6 +66,7 @@ mod field {
     pub const FLAGS: usize = 12;
     /// First offering's index and how many there are.
     pub const OFFERINGS: usize = 13;
+    pub const SCREENSHOTS: usize = 14;
 }
 
 mod offering_field {
@@ -231,6 +232,7 @@ impl<'a> CatalogWriter<'a> {
         let categories = self.list(&entry.categories);
         let keywords = self.list(&entry.keywords);
         let icons = self.list(&entry.icons);
+        let screenshots = self.list(&entry.screenshots);
         let desktop_ids = self.list(&entry.desktop_ids);
         let commands = self.list(&entry.commands);
         let license = self.text(entry.license.as_deref().unwrap_or_default());
@@ -246,6 +248,7 @@ impl<'a> CatalogWriter<'a> {
         write_field(&mut record, field::CATEGORIES, categories);
         write_field(&mut record, field::KEYWORDS, keywords);
         write_field(&mut record, field::ICONS, icons);
+        write_field(&mut record, field::SCREENSHOTS, screenshots);
         write_field(&mut record, field::DESKTOP_IDS, desktop_ids);
         write_field(&mut record, field::COMMANDS, commands);
         write_field(&mut record, field::LICENSE, license);
@@ -367,6 +370,7 @@ pub struct CatalogView<'a> {
     source_count: usize,
     entries_at: usize,
     offerings_at: usize,
+    entry_stride: usize,
     sources_at: usize,
     strings_at: usize,
     /// Component id to entry position. Built at open, which is a pass over the ids and
@@ -385,9 +389,15 @@ impl<'a> CatalogView<'a> {
         if &bytes[0..4] != MAGIC {
             return Err("this is not a catalogue file".to_string());
         }
-        if u32_at(bytes, 4) != FORMAT_VERSION {
-            return Err("this catalogue was written by another version of the store".to_string());
-        }
+        let entry_stride = match u32_at(bytes, 4) {
+            1 => 14 * 8,
+            FORMAT_VERSION => ENTRY_STRIDE,
+            _ => {
+                return Err(
+                    "this catalogue was written by another version of the store".to_string()
+                );
+            }
+        };
         let built_at = i64::from_le_bytes(bytes[8..16].try_into().expect("checked length"));
         let entry_count = u32_at(bytes, 16) as usize;
         let offering_count = u32_at(bytes, 20) as usize;
@@ -396,12 +406,12 @@ impl<'a> CatalogView<'a> {
         let offerings_at = u64_at(bytes, 40) as usize;
         let sources_at = u64_at(bytes, 48) as usize;
         let strings_at = u64_at(bytes, 56) as usize;
-        let pool_len = u64_at(bytes, 72) as usize;
+        let pool_len = u64_at(bytes, 64) as usize;
 
         // Every table has to fit inside the file, or it is damaged and the caller should
         // rebuild it rather than read nonsense out of a wild offset.
         let tables = [
-            (entries_at, entry_count.saturating_mul(ENTRY_STRIDE)),
+            (entries_at, entry_count.saturating_mul(entry_stride)),
             (offerings_at, offering_count.saturating_mul(OFFERING_STRIDE)),
             (sources_at, source_count.saturating_mul(SOURCE_STRIDE)),
             (strings_at, pool_len),
@@ -413,7 +423,10 @@ impl<'a> CatalogView<'a> {
         }
         // Tables in order, because a writer that laid them out differently would leave
         // gaps the reader would read as text.
-        if !(entries_at <= offerings_at && offerings_at <= sources_at && sources_at <= strings_at) {
+        if entries_at + tables[0].1 > offerings_at
+            || offerings_at + tables[1].1 > sources_at
+            || sources_at + tables[2].1 > strings_at
+        {
             return Err("the catalogue is damaged and has to be rebuilt".to_string());
         }
 
@@ -425,6 +438,7 @@ impl<'a> CatalogView<'a> {
             source_count,
             entries_at,
             offerings_at,
+            entry_stride,
             sources_at,
             strings_at,
             by_id: BTreeMap::new(),
@@ -459,24 +473,30 @@ impl<'a> CatalogView<'a> {
     pub fn stats(&self) -> CatalogStats {
         let mut stats = CatalogStats::default();
         for index in 0..self.entry_count {
-            let Some(entry) = self.entry_at(index) else {
+            let Some(kind) = self.entry_kind(index) else {
                 continue;
             };
             stats.total += 1;
-            match entry.kind {
+            match kind {
                 EntryKind::Application => stats.applications += 1,
                 EntryKind::Utility => stats.utilities += 1,
                 EntryKind::Component => stats.components += 1,
             }
-            if entry.is_installed() {
-                stats.installed += 1;
+            let mut installed = false;
+            let mut update = false;
+            for record in self.entry_offerings(index) {
+                if let Some((_, flags)) = self.record_field(record, offering_field::PACKED) {
+                    *stats
+                        .by_origin
+                        .entry(origin_from_code(flags >> 8))
+                        .or_default() += 1;
+                }
+                let (is_installed, is_update) = self.offering_state(record);
+                installed |= is_installed;
+                update |= is_update;
             }
-            if entry.has_update() {
-                stats.updates += 1;
-            }
-            for offering in &entry.offerings {
-                *stats.by_origin.entry(offering.origin).or_default() += 1;
-            }
+            stats.installed += usize::from(installed);
+            stats.updates += usize::from(update);
         }
         stats
     }
@@ -516,7 +536,7 @@ impl<'a> CatalogView<'a> {
         if index >= self.entry_count {
             return None;
         }
-        let record = self.entries_at + index * ENTRY_STRIDE;
+        let record = self.entries_at + index * self.entry_stride;
         let id = ComponentId::new(self.entry_field(index, field::ID)?)?;
         let (offering_start, offering_count) = self
             .record_field(record, field::OFFERINGS)
@@ -543,6 +563,11 @@ impl<'a> CatalogView<'a> {
             categories: self.entry_list(index, field::CATEGORIES),
             keywords: self.entry_list(index, field::KEYWORDS),
             icons: self.entry_list(index, field::ICONS),
+            screenshots: if self.entry_stride == ENTRY_STRIDE {
+                self.entry_list(index, field::SCREENSHOTS)
+            } else {
+                Vec::new()
+            },
             license: self
                 .entry_field(index, field::LICENSE)
                 .filter(|text| !text.is_empty())
@@ -563,6 +588,62 @@ impl<'a> CatalogView<'a> {
         })
     }
 
+    pub fn is_installed_at(&self, index: usize) -> bool {
+        self.entry_offerings(index)
+            .any(|record| self.offering_state(record).0)
+    }
+
+    pub fn has_update_at(&self, index: usize) -> bool {
+        self.entry_offerings(index)
+            .any(|record| self.offering_state(record).1)
+    }
+
+    fn entry_offerings(&self, index: usize) -> impl Iterator<Item = usize> + '_ {
+        let (first, count) = if index < self.entry_count {
+            self.record_field(
+                self.entries_at + index * self.entry_stride,
+                field::OFFERINGS,
+            )
+            .unwrap_or_default()
+        } else {
+            (0, 0)
+        };
+        let start = first as usize;
+        let end = start
+            .saturating_add(count as usize)
+            .min(self.offering_count);
+        (start..end).map(|index| self.offerings_at + index * OFFERING_STRIDE)
+    }
+
+    fn offering_state(&self, record: usize) -> (bool, bool) {
+        let installed = self
+            .record_text(record, offering_field::INSTALLED_VERSION)
+            .filter(|version| !version.is_empty());
+        let Some(installed) = installed else {
+            return (false, false);
+        };
+        let update = self
+            .record_text(record, offering_field::VERSION)
+            .is_some_and(|version| ufstore_core::ApkVersion::is_upgrade(installed, version));
+        (true, update)
+    }
+
+    pub fn entry_kind(&self, index: usize) -> Option<EntryKind> {
+        if index >= self.entry_count {
+            return None;
+        }
+        let record = self.entries_at + index * self.entry_stride;
+        self.record_field(record, field::FLAGS)
+            .map(|flags| kind_from_code(flags.0))
+    }
+
+    pub fn categories_at(&self, index: usize) -> Vec<String> {
+        if index >= self.entry_count {
+            return Vec::new();
+        }
+        self.entry_list(index, field::CATEGORIES)
+    }
+
     /// The fields a list row needs, without touching the description, the keywords or the
     /// categories. This is why the file is laid out the way it is.
     pub fn row_at(&self, index: usize) -> Option<RowSummary<'_>> {
@@ -574,7 +655,7 @@ impl<'a> CatalogView<'a> {
             name: self.entry_field(index, field::NAME)?,
             summary: self.entry_field(index, field::SUMMARY)?,
             kind: kind_from_code(
-                self.record_field(self.entries_at + index * ENTRY_STRIDE, field::FLAGS)
+                self.record_field(self.entries_at + index * self.entry_stride, field::FLAGS)
                     .unwrap_or((0, 0))
                     .0,
             ),
@@ -639,12 +720,12 @@ impl<'a> CatalogView<'a> {
     }
 
     fn entry_field(&self, entry_index: usize, which: usize) -> Option<&'a str> {
-        let record = self.entries_at + entry_index * ENTRY_STRIDE;
+        let record = self.entries_at + entry_index * self.entry_stride;
         self.record_text(record, which)
     }
 
     fn entry_list(&self, entry_index: usize, which: usize) -> Vec<String> {
-        let record = self.entries_at + entry_index * ENTRY_STRIDE;
+        let record = self.entries_at + entry_index * self.entry_stride;
         self.record_list(record, which)
     }
 
@@ -880,6 +961,7 @@ mod tests {
                 format!("{id}.svg"),
                 "https://example.invalid/i.png".to_string(),
             ],
+            screenshots: vec!["https://example.org/screenshot.png".to_string()],
             license: Some("MIT".to_string()),
             homepage: Some("https://example.invalid".to_string()),
             classification: "it installs the command htop".to_string(),
@@ -900,6 +982,23 @@ mod tests {
                 .into_boxed_slice(),
         );
         CatalogView::open(bytes).expect("open")
+    }
+
+    #[test]
+    fn version_one_cache_opens_without_screenshots() {
+        let expected = entry("org.example.Test", "Test", vec![]);
+        let bytes = CatalogWriter::new(std::slice::from_ref(&expected)).build(0);
+        let mut legacy = bytes;
+        legacy[4..8].copy_from_slice(&1_u32.to_le_bytes());
+        legacy.drain(HEADER_LEN + 14 * 8..HEADER_LEN + ENTRY_STRIDE);
+        for at in [40, 48, 56] {
+            let offset = u64_at(&legacy, at) - 8;
+            legacy[at..at + 8].copy_from_slice(&offset.to_le_bytes());
+        }
+        let view = CatalogView::open(&legacy).unwrap();
+        let found = view.find(&expected.id).unwrap();
+        assert_eq!(found.name, expected.name);
+        assert!(found.screenshots.is_empty());
     }
 
     #[test]
@@ -1219,7 +1318,7 @@ mod tests {
             vec![offering("apk:main", Origin::Alpine, "a", "1")],
         )];
         let mut bytes = CatalogWriter::new(&entries).build(0);
-        bytes[72..80].copy_from_slice(&(u64::MAX / 2).to_le_bytes());
+        bytes[64..72].copy_from_slice(&(u64::MAX / 2).to_le_bytes());
         let error = CatalogView::open(&bytes).expect_err("must refuse");
         assert!(error.contains("damaged"), "{error}");
     }

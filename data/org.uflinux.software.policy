@@ -83,4 +83,15 @@
     <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/uflinux-software-system</annotate>
   </action>
 
+  <action id="org.uflinux.software.install-unverified">
+    <description>Install an Alpine package with an unverified signature</description>
+    <message>Administrator authorization is required to install an unverified Alpine package</message>
+    <icon_name>org.uflinux.Software</icon_name>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+  </action>
+
 </policyconfig>

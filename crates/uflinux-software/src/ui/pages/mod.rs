@@ -28,7 +28,6 @@ pub struct RowList {
     rows: gio::ListStore,
     /// Under the list, when the answer is a page of a longer one.
     more: gtk::Button,
-    empty: adw::StatusPage,
     not_built: adw::StatusPage,
 }
 
@@ -37,6 +36,41 @@ impl RowList {
     /// `on_refresh` is the button on the "no catalogue yet" page; `on_more` is the button under a
     /// list that showed a page of a longer answer.
     pub fn new(
+        empty_title: &str,
+        empty_description: &str,
+        on_activate: impl Fn(String) + 'static,
+        on_refresh: impl Fn() + 'static,
+        on_more: impl Fn() + 'static,
+    ) -> Self {
+        Self::build(
+            false,
+            empty_title,
+            empty_description,
+            on_activate,
+            on_refresh,
+            on_more,
+        )
+    }
+
+    pub fn grid(
+        empty_title: &str,
+        empty_description: &str,
+        on_activate: impl Fn(String) + 'static,
+        on_refresh: impl Fn() + 'static,
+        on_more: impl Fn() + 'static,
+    ) -> Self {
+        Self::build(
+            true,
+            empty_title,
+            empty_description,
+            on_activate,
+            on_refresh,
+            on_more,
+        )
+    }
+
+    fn build(
+        grid: bool,
         empty_title: &str,
         empty_description: &str,
         on_activate: impl Fn(String) + 'static,
@@ -63,22 +97,32 @@ impl RowList {
 
         let rows = gio::ListStore::new::<crate::ui::row::Row>();
         let selection = gtk::SingleSelection::new(Some(rows.clone()));
-        let list = gtk::ListView::new(Some(selection), Some(crate::ui::row::factory()));
-        list.add_css_class("ufs-list");
-        list.set_show_separators(true);
-        list.connect_activate(move |list, position| {
-            let item = list
-                .model()
-                .and_then(|model| model.downcast::<gtk::SingleSelection>().ok())
-                .and_then(|selection| selection.item(position));
-            if let Some(item) = item
-                && let Some(row) = item.downcast_ref::<crate::ui::row::Row>()
+        let on_activate = move |model: Option<gtk::SelectionModel>, position| {
+            if let Some(row) = model
+                .and_then(|model| model.item(position))
+                .and_downcast::<crate::ui::row::Row>()
             {
-                on_activate(row.data().id.as_str().to_string());
+                on_activate(row.data().id);
             }
-        });
+        };
         let scrolled = gtk::ScrolledWindow::new();
-        scrolled.set_child(Some(&list));
+        scrolled.set_hscrollbar_policy(gtk::PolicyType::Never);
+        if grid {
+            let view = gtk::GridView::new(Some(selection), Some(crate::ui::row::factory()));
+            view.set_min_columns(1);
+            view.set_max_columns(4);
+            view.set_single_click_activate(true);
+            view.add_css_class("ufs-grid");
+            view.connect_activate(move |view, position| on_activate(view.model(), position));
+            scrolled.set_child(Some(&view));
+        } else {
+            let list = gtk::ListView::new(Some(selection), Some(crate::ui::row::factory()));
+            list.add_css_class("ufs-list");
+            list.set_single_click_activate(true);
+            list.set_show_separators(true);
+            list.connect_activate(move |view, position| on_activate(view.model(), position));
+            scrolled.set_child(Some(&list));
+        }
         scrolled.set_vexpand(true);
 
         // The button under the list rather than as one more row of it: a row would mean reading
@@ -89,7 +133,10 @@ impl RowList {
         more.add_css_class("flat");
         more.set_margin_top(6);
         more.set_margin_bottom(6);
-        more.connect_clicked(move |_| on_more());
+        more.connect_clicked(move |button| {
+            button.set_sensitive(false);
+            on_more();
+        });
         let body = gtk::Box::new(gtk::Orientation::Vertical, 0);
         body.append(&scrolled);
         body.append(&more);
@@ -125,7 +172,6 @@ impl RowList {
             stack,
             rows,
             more,
-            empty,
             not_built,
         }
     }
@@ -139,7 +185,7 @@ impl RowList {
     /// exception, and the only kind that may be appended: it holds the rows already on screen
     /// plus the ones below them, and adding a tail is what leaves the list showing what it was
     /// showing.
-    pub fn set_rows(&self, reply: &worker::Reply, show_all: bool) {
+    pub fn set_rows(&self, reply: &worker::Reply) {
         let worker::Reply::Rows {
             rows,
             total,
@@ -159,32 +205,25 @@ impl RowList {
             self.heading.set_visible(false);
             return;
         }
-        if rows.is_empty() {
+        self.more.set_sensitive(true);
+        if rows.is_empty() && *pages == 1 {
             // Cleared even though it is not visible: a list that kept rows under an empty page
             // would count them as held the next time an answer is applied.
             self.rows.remove_all();
-            self.empty.set_title("Nothing here yet");
             self.stack.set_visible_child_name("empty");
             self.heading.set_visible(false);
             return;
         }
-        let paging = worker::paging_for(
-            rows.len(),
-            *total,
-            *pages,
-            self.rows.n_items() as usize,
-            show_all,
-        );
-        if paging.replace {
-            self.rows.remove_all();
+        let additions: Vec<_> = rows.iter().cloned().map(crate::ui::row::Row::new).collect();
+        if *pages == 1 {
+            self.rows.splice(0, self.rows.n_items(), &additions);
+        } else {
+            self.rows.splice(self.rows.n_items(), 0, &additions);
         }
-        for row in rows.iter().skip(paging.known) {
-            self.rows.append(&crate::ui::row::Row::new(row.clone()));
-        }
-        self.heading
-            .set_text(&heading_for(*which, *total, paging.shown));
-        self.heading.set_visible(*total > paging.shown);
-        self.more.set_visible(paging.more);
+        let shown = self.rows.n_items() as usize;
+        self.heading.set_text(&heading_for(*which, *total, shown));
+        self.heading.set_visible(*total > shown);
+        self.more.set_visible(shown < *total && !rows.is_empty());
         self.stack.set_visible_child_name("list");
     }
 }
@@ -241,70 +280,4 @@ pub fn group(title: &str, description: &str) -> adw::PreferencesGroup {
     group.set_margin_top(12);
     group.set_margin_bottom(12);
     group
-}
-
-#[cfg(test)]
-mod tests {
-    use super::heading_for;
-    use crate::ui::worker::Which;
-    use crate::ui::worker::paging_for;
-
-    /// What a list does with an answer and what it says about it, for the three situations the
-    /// paging control has to tell apart. The numbers are a catalogue of six thousand two hundred
-    /// and twenty applications, one page being a hundred and twenty rows.
-    #[test]
-    fn a_page_of_a_long_answer_says_so_and_keeps_the_next_one_an_append() {
-        let first = paging_for(120, 6120, 1, 0, false);
-        assert!(
-            first.replace,
-            "the first answer of a question is the whole of what the list shows"
-        );
-        assert_eq!((first.known, first.shown, first.more), (0, 120, true));
-        assert_eq!(
-            heading_for(Which::Explore, 6120, first.shown),
-            "showing 120 of 6120 applications",
-            "a list that is not the whole answer says how much of it is on screen"
-        );
-
-        // The same question, asked again by the button under the list.
-        let deeper = paging_for(240, 6120, 2, 120, false);
-        assert!(
-            !deeper.replace,
-            "the rows the list has are the front of this answer, so nothing is thrown away"
-        );
-        assert_eq!(
-            (deeper.known, deeper.shown, deeper.more),
-            (120, 240, true),
-            "one page of appending, and still more to ask for"
-        );
-        assert_eq!(
-            heading_for(Which::Explore, 6120, deeper.shown),
-            "showing 240 of 6120 applications"
-        );
-
-        let end = paging_for(6120, 6120, 51, 6000, false);
-        assert!(!end.more, "a list that shows every match offers no more");
-        assert_eq!(
-            heading_for(Which::Explore, 6120, end.shown),
-            "6120 applications",
-            "and stops hedging about how much of it you can see"
-        );
-    }
-
-    #[test]
-    fn showing_every_package_offers_no_more_and_a_shorter_answer_starts_the_list_over() {
-        let all = paging_for(6120, 6120, 1, 120, true);
-        assert!(
-            !all.more,
-            "\"show all packages\" is one answer with every row in it"
-        );
-
-        // The catalogue was rebuilt while the list showed three pages, and the store asks its
-        // question again from the first page.
-        let reset = paging_for(120, 6120, 1, 360, false);
-        assert!(
-            reset.replace && reset.known == 0,
-            "an answer holding fewer rows than the list cannot be appended to it"
-        );
-    }
 }

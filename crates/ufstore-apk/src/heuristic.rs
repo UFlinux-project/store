@@ -537,6 +537,7 @@ mod tests {
             categories: vec!["Utility".to_string()],
             keywords: Vec::new(),
             icons: Vec::new(),
+            screenshots: Vec::new(),
             desktop_ids: vec!["org.example.SomeGui.desktop".to_string()],
             package: None,
             project_license: None,

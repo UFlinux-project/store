@@ -74,7 +74,17 @@ impl Installed {
     }
 
     pub fn load_from(apk_dir: &Path) -> Result<Self> {
-        let text = std::fs::read_to_string(apk_dir.join("db/installed")).unwrap_or_default();
+        let root = apk_dir.parent().and_then(Path::parent);
+        let installed = apk_dir.join("db/installed");
+        let text = [
+            Some(installed),
+            root.map(|root| root.join("lib/apk/db/installed")),
+            root.map(|root| root.join("var/lib/apk/db/installed")),
+        ]
+        .into_iter()
+        .flatten()
+        .find_map(|path| std::fs::read_to_string(path).ok())
+        .unwrap_or_default();
         let world =
             parse_world(&std::fs::read_to_string(apk_dir.join("world")).unwrap_or_default());
         Ok(Self::from_texts(&text, world))
@@ -170,6 +180,7 @@ fn parse_installed_record(block: &str) -> Option<InstalledPackage> {
     let mut depends = Vec::new();
     let mut provides = Vec::new();
     let mut metadata_files = Vec::new();
+    let mut directory = "";
 
     for line in field_lines(block) {
         if line.value.is_empty() {
@@ -184,9 +195,10 @@ fn parse_installed_record(block: &str) -> Option<InstalledPackage> {
             'D' => depends = parse_list(line.value),
             'p' => provides = parse_list(line.value),
             'f' => collect_metadata_files(line.value, &mut metadata_files),
-            // `w:` world-run-time dependencies and `F:` flags are deliberately skipped:
-            // the store shows neither, and a record is not made invalid by a field it
-            // ignores.
+            'F' => directory = line.value,
+            'R' if directory.contains("/share/") => {
+                collect_metadata_files(&format!("{directory}/{}", line.value), &mut metadata_files);
+            }
             _ => {}
         }
     }
@@ -228,7 +240,7 @@ pub fn parse_world(text: &str) -> Vec<WorldLine> {
     text.lines()
         .map(str::trim)
         .filter(|line| !line.is_empty() && !line.starts_with('#'))
-        .map(|line| match line.find(['=', '>', '<']) {
+        .map(|line| match line.find(['=', '>', '<', '~', '@']) {
             Some(split) => WorldLine {
                 name: line[..split].to_string(),
                 constraint: Some(line[split..].to_string()),
@@ -271,6 +283,28 @@ pub fn as_apk_record(package: &InstalledPackage) -> ApkRecord {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn reads_the_alpine_database_below_the_same_root() {
+        let root = tempfile::tempdir().unwrap();
+        let etc = root.path().join("etc/apk");
+        std::fs::create_dir_all(&etc).unwrap();
+        let lib = root.path().join("lib/apk/db");
+        std::fs::create_dir_all(&lib).unwrap();
+        std::fs::write(etc.join("world"), "sample@local\n").unwrap();
+        std::fs::write(
+            lib.join("installed"),
+            "P:sample\nV:1-r0\nF:usr/share/applications\nR:org.sample.App.desktop\n\n",
+        )
+        .unwrap();
+        let state = super::Installed::load_from(&etc).unwrap();
+        let package = state.get("sample").unwrap();
+        assert!(package.requested);
+        assert_eq!(
+            package.metadata_files,
+            ["usr/share/applications/org.sample.App.desktop"]
+        );
+    }
+
     use super::*;
 
     const INSTALLED: &str = "\

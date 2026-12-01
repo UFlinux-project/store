@@ -61,17 +61,12 @@ ufstore-flatpak = { path = "crates/ufstore-flatpak" }
 # cannot appear in this dependency graph at all. Both bindings link the one
 # system libgtk-4.so.1 and libadwaita-1.so.0.
 #
-# The feature floors are v4_18 and v1_7 rather than the 4.22 / 1.9.2 that Alpine
-# 3.24 ships, because the store deliberately calls nothing newer than that: the
-# widgets we want (AdwToolbarView, AdwNavigationView, AdwDialog, AdwToastOverlay,
-# AdwOverlaySplitView) are all 1.4 or 1.5. A floor we can also compile against
-# locally is worth more than a floor that only documents the target image, and a
-# lower floor costs nothing on a system that carries a newer library.
+# The store sidebar uses libadwaita 1.9, which Alpine 3.24 provides.
 # Named `gtk` and `adw`, with `package` pointing at the real crate names, because that is how the
 # file manager's workspace names them and the two applications are meant to be read side by side:
 # `adw::ToastOverlay` in both, not `libadwaita::ToastOverlay` in one.
 gtk = { package = "gtk4", version = "0.10", default-features = false, features = ["v4_18"] }
-adw = { package = "libadwaita", version = "0.8", default-features = false, features = ["v1_7", "gtk_v4_18"] }
+adw = { package = "libadwaita", version = "0.8", default-features = false, features = ["v1_9", "gtk_v4_18"] }
 gio = { version = "0.21", default-features = false, features = ["v2_78"] }
 glib = { version = "0.21", default-features = false }
 # The binding crate's version features are a floor on libflatpak itself. 1.15.4
@@ -86,6 +81,8 @@ flate2 = { version = "1", default-features = false, features = ["rust_backend"] 
 tar = { version = "0.4", default-features = false }
 quick-xml = "0.37"
 libc = "0.2"
+openssl = "0.10"
+tempfile = "3"
 # The store's one HTTP client. `default-features = false` because the defaults pull rustls and
 # a text-decoding layer neither of this application needs:
 #

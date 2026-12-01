@@ -179,6 +179,10 @@ fn dispatch(
     parameters: &glib::Variant,
     invocation: gio::DBusMethodInvocation,
 ) {
+    if method == "InstallFile" {
+        install_file(state, connection, sender, parameters, invocation);
+        return;
+    }
     let Some((raw,)) = parameters.get::<(String,)>() else {
         answer(
             &invocation,
@@ -237,6 +241,107 @@ fn dispatch(
         answer(&invocation, reply);
         state.end(transaction);
     });
+}
+
+#[derive(serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+struct FileOptions {
+    kind: String,
+    digest: String,
+    unverified: bool,
+    runtime_url: Option<String>,
+}
+
+fn install_file(
+    state: &State,
+    connection: &gio::DBusConnection,
+    sender: Option<&str>,
+    parameters: &glib::Variant,
+    invocation: gio::DBusMethodInvocation,
+) {
+    use gio::prelude::UnixFDListExtManual;
+    use glib::variant::Handle;
+
+    let input = (|| {
+        let (raw, Handle(index)) = parameters.get::<(String, Handle)>()?;
+        if raw.len() > MAX_REQUEST {
+            return None;
+        }
+        let options: FileOptions = serde_json::from_str(&raw).ok()?;
+        if options.digest.len() != 64
+            || !options.digest.bytes().all(|byte| byte.is_ascii_hexdigit())
+            || !matches!(options.kind.as_str(), "apk" | "flatpakref")
+            || (options.unverified && options.kind != "apk")
+        {
+            return None;
+        }
+        let descriptor = invocation.message().unix_fd_list()?.get(index).ok()?;
+        Some((options, std::fs::File::from(descriptor)))
+    })();
+    let (Some((options, file)), Some(sender)) = (input, sender.map(str::to_owned)) else {
+        answer(
+            &invocation,
+            Reply::failed("Invalid installation file request."),
+        );
+        return;
+    };
+    if state.busy.get() {
+        answer(&invocation, Reply::from_error(&Error::Busy));
+        return;
+    }
+    let action = if options.unverified {
+        format!("{}.install-unverified", ufstore_core::paths::POLKIT_DOMAIN)
+    } else {
+        bus::action_id("Install").expect("install action")
+    };
+    let state = state.clone();
+    let connection = connection.clone();
+    state.begin(true);
+    glib::MainContext::default().spawn_local(async move {
+        let result = if let Err(error) = bus::authorize(&connection, &sender, Some(action)).await {
+            Err(error)
+        } else {
+            let reporter = bus::Reporter::new(&connection);
+            gio::spawn_blocking(move || execute_file(&options, &file, &reporter))
+                .await
+                .unwrap_or_else(|_| Err(Error::unsupported("The installation worker stopped.")))
+        };
+        let reply = match result {
+            Ok(()) => Reply::ok(),
+            Err(error) => Reply::from_error(&error),
+        };
+        answer(&invocation, reply);
+        state.end(true);
+    });
+}
+
+fn execute_file(options: &FileOptions, file: &std::fs::File, report: &bus::Reporter) -> Result<()> {
+    use ufstore_apk::local;
+
+    if options.kind == "flatpakref" {
+        let bytes = local::ref_bytes(file)?;
+        if local::digest(&bytes) != options.digest {
+            return Err(Error::unsupported(
+                "The Flatpak reference changed after review.",
+            ));
+        }
+        return flatpak::install_ref(&bytes, options.runtime_url.clone(), report.clone());
+    }
+
+    let stage =
+        tempfile::tempdir().map_err(|error| Error::io("creating private APK directory", error))?;
+    let path = stage.path().join("package.apk");
+    if local::stage(file, &path)? != options.digest {
+        return Err(Error::unsupported("The APK changed after review."));
+    }
+    let trusted = local::verification(&local::executable()?, &path)?;
+    if !trusted && !options.unverified {
+        return Err(Error::unsupported(
+            "Alpine could not verify the package signature.",
+        ));
+    }
+    let _ = local::inspect(&local::executable()?, &path)?;
+    apk::install_file(&path, !trusted, report)
 }
 
 /// Ends a call with an answer.

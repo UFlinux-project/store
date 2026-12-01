@@ -2424,6 +2424,7 @@ dependencies = [
  "libc",
  "serde",
  "serde_json",
+ "tempfile",
  "ufstore-apk",
  "ufstore-catalog",
  "ufstore-core",
@@ -2455,6 +2456,7 @@ dependencies = [
  "libc",
  "serde",
  "serde_json",
+ "tempfile",
  "ufstore-apk",
  "ufstore-core",
  "ufstore-flatpak",
@@ -2465,10 +2467,13 @@ name = "ufstore-apk"
 version = "0.1.0"
 dependencies = [
  "flate2",
+ "libc",
+ "openssl",
  "quick-xml",
  "serde",
  "serde_json",
  "tar",
+ "tempfile",
  "ufstore-core",
 ]
 

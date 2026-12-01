@@ -267,7 +267,7 @@ fn stage_word(stage: &str) -> Option<&'static str> {
 
 /// The connection to the system bus, or the reason there is not one. Cloning it is cheap: the
 /// connection is reference counted, and a job thread needs its own handle to make a call on.
-#[derive(Clone)]
+#[derive(Clone, Default)]
 pub struct System {
     connection: Option<gio::DBusConnection>,
     problem: Option<String>,
@@ -316,16 +316,65 @@ impl System {
                 paths::SYSTEM_BUS_INTERFACE,
                 call.method(),
                 Some(&parameters(&call.body())),
-                Some(glib::VariantTy::STRING),
+                Some(reply_type()),
                 gio::DBusCallFlags::NONE,
-                TIMEOUT.as_millis().min(i32::MAX as u128) as i32,
+                if matches!(
+                    call,
+                    Call::Install { .. }
+                        | Call::Update { .. }
+                        | Call::UpdateAll { .. }
+                        | Call::Remove { .. }
+                ) {
+                    i32::MAX
+                } else {
+                    TIMEOUT.as_millis() as i32
+                },
                 None::<&gio::Cancellable>,
             )
             .map_err(|error| Error::Bus {
                 name: paths::SYSTEM_BUS_NAME.to_string(),
                 message: helper_said(&error),
             })?;
-        Ok(outcome_from(reply.str().unwrap_or("")))
+        decode_reply(&reply)
+    }
+
+    pub fn install_file(
+        &self,
+        file: &std::fs::File,
+        kind: &str,
+        digest: &str,
+        unverified: bool,
+        runtime_url: Option<String>,
+    ) -> Result<Outcome> {
+        use gio::prelude::UnixFDListExtManual;
+        use glib::variant::Handle;
+
+        let connection = self
+            .connection
+            .as_ref()
+            .ok_or_else(|| Error::unsupported("The system helper is unavailable."))?;
+        let error = |error: glib::Error| Error::Bus {
+            name: paths::SYSTEM_BUS_NAME.to_string(),
+            message: helper_said(&error),
+        };
+        let descriptors = gio::UnixFDList::new();
+        let handle = descriptors.append(file).map_err(&error)?;
+        let options = serde_json::json!({ "kind": kind, "digest": digest, "unverified": unverified, "runtime_url": runtime_url });
+        let (reply, _) = connection
+            .call_with_unix_fd_list_sync(
+                Some(paths::SYSTEM_BUS_NAME),
+                paths::SYSTEM_BUS_PATH,
+                paths::SYSTEM_BUS_INTERFACE,
+                "InstallFile",
+                Some(&(options.to_string(), Handle(handle)).to_variant()),
+                Some(reply_type()),
+                gio::DBusCallFlags::NONE,
+                i32::MAX,
+                Some(&descriptors),
+                None::<&gio::Cancellable>,
+            )
+            .map_err(error)?;
+        decode_reply(&reply)
     }
 
     /// Listens for `Progress` and `Done`. Both signals carry one JSON string, and both are
@@ -357,11 +406,9 @@ impl System {
                     None,
                     gio::DBusSignalFlags::NONE,
                     move |signal| {
-                        let text = signal
-                            .parameters
-                            .str()
-                            .map_or_else(String::new, ToString::to_string);
-                        (sink.borrow_mut())(Progress::parse(&text));
+                        if let Some((text,)) = signal.parameters.get::<(String,)>() {
+                            (sink.borrow_mut())(Progress::parse(&text));
+                        }
                     },
                 )
             })
@@ -372,6 +419,17 @@ impl System {
 /// The reply body: `{"ok":true}` plus whatever the method wanted said, or
 /// `{"ok":false,"error":"a sentence"}`. The `Done` signal carries the same object plus the
 /// method, so a page with two jobs running can tell which one ended.
+fn reply_type() -> &'static glib::VariantTy {
+    glib::VariantTy::new("(s)").expect("valid reply signature")
+}
+
+fn decode_reply(reply: &glib::Variant) -> Result<Outcome> {
+    let (text,) = reply
+        .get::<(String,)>()
+        .ok_or_else(|| Error::unsupported("Invalid reply from the system helper."))?;
+    Ok(outcome_from(&text))
+}
+
 fn outcome_from(text: &str) -> Outcome {
     let Ok(value) = serde_json::from_str::<Value>(text) else {
         // A helper that answers with plain prose still gets to be heard, and a reply that is

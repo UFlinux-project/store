@@ -19,11 +19,21 @@ mod ui;
 use std::process::ExitCode;
 
 fn main() -> ExitCode {
-    let mut arguments = std::env::args();
-    let program = arguments
-        .next()
-        .unwrap_or_else(|| String::from("uflinux-software"));
-    match cli::parse(&arguments.collect::<Vec<String>>()) {
+    let mut arguments = std::env::args_os();
+    let program = arguments.next().map_or_else(
+        || String::from("uflinux-software"),
+        |name| name.to_string_lossy().into_owned(),
+    );
+    let arguments: Vec<_> = arguments
+        .map(|argument| match argument.into_string() {
+            Ok(text) => text,
+            Err(path) => {
+                use gio::prelude::FileExt;
+                gio::File::for_path(path).uri().to_string()
+            }
+        })
+        .collect();
+    match cli::parse(&arguments) {
         cli::Invocation::Help => {
             print!("{}", cli::USAGE);
             ExitCode::SUCCESS
