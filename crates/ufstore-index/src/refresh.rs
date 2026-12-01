@@ -151,7 +151,6 @@ pub struct Refresh<'a> {
     pub aliases: Aliases,
     pub preferences: &'a Preferences,
     pub cache: CacheLayout,
-    /// The architecture to fetch. [`arch::current`] is the right default.
     /// The architecture to fetch. [`ufstore_apk::native_arch`] is the right default.
     pub arch: String,
     /// Do not touch the network; use whatever is already cached.
@@ -700,28 +699,39 @@ mod tests {
     /// in the tests, and the same reader and the same URL shape as production.
     struct Mirror {
         root: PathBuf,
+        /// The directory a mirror keeps one architecture's index in, and the one the refresh
+        /// built here will be asked for. Naming `x86_64` outright would tie this file to the
+        /// machine it was written on: on an `aarch64` builder the refresh asks for `aarch64`,
+        /// and a mirror that publishes only `x86_64` is, to it, a mirror with no index at all -
+        /// every refresh below then reports a failure rather than the thing it means to test.
+        /// The records' own `A:` fields say nothing about this: nothing reads them.
+        arch: String,
     }
 
     impl Mirror {
         fn new(name: &str, index_text: &str) -> Self {
+            let arch = ufstore_apk::native_arch();
             let root = std::env::temp_dir().join(format!("ufstore-index-{name}"));
             let _ = std::fs::remove_dir_all(&root);
-            let arch_dir = root.join("repo/x86_64");
+            let arch_dir = root.join("repo").join(&arch);
             std::fs::create_dir_all(&arch_dir).expect("layout");
             std::fs::write(
                 arch_dir.join("APKINDEX.tar.gz"),
                 tar_gz(index_text.as_bytes()),
             )
             .expect("index");
-            Self { root }
+            Self { root, arch }
+        }
+
+        fn index_path(&self) -> PathBuf {
+            self.root
+                .join("repo")
+                .join(&self.arch)
+                .join("APKINDEX.tar.gz")
         }
 
         fn set_index(&self, index_text: &str) {
-            std::fs::write(
-                self.root.join("repo/x86_64/APKINDEX.tar.gz"),
-                tar_gz(index_text.as_bytes()),
-            )
-            .expect("replaced");
+            std::fs::write(self.index_path(), tar_gz(index_text.as_bytes())).expect("replaced");
         }
 
         fn url(&self) -> String {
@@ -771,7 +781,11 @@ mod tests {
 
     fn refresh_with(mirror: &Mirror, sources: &[Source]) -> Report {
         let preferences = Preferences::default();
-        let request = Refresh::new(sources, &preferences, mirror.cache()).with_fetch(Fetch::new());
+        let mut request =
+            Refresh::new(sources, &preferences, mirror.cache()).with_fetch(Fetch::new());
+        // Said out loud rather than left to the default, which is the same value today: the
+        // fixture is one architecture deep, so the refresh has to ask for that one.
+        request.arch = mirror.arch.clone();
         request
             .refresh(&mut |_| {}, &Cancel::new())
             .expect("refresh")
