@@ -1284,6 +1284,13 @@ pub fn menu_model() -> gio::Menu {
     about.append(Some("About Software"), Some("app.about"));
     menu.append_section(None, &about);
 
+    // Last, where a person looks for it, and an application action rather than a window one:
+    // closing the last window is what quits this store, so the two are the same request, and
+    // only `app.quit` is also the answer to something outside the window asking.
+    let leaving = gio::Menu::new();
+    leaving.append(Some("Quit"), Some("app.quit"));
+    menu.append_section(None, &leaving);
+
     menu
 }
 
@@ -1743,6 +1750,22 @@ pub fn run(argv: Vec<String>) -> ExitCode {
         }
     });
     app.add_action(&about);
+
+    // `app.quit`, the one way out of the window that asks for neither a pointer nor a key press:
+    // Ctrl+Q for a person, `gapplication action org.uflinux.Software quit` for a shell, and the
+    // same call over the session bus for the package build's profile-training run. That run has
+    // to end the window the way a person closes it because what the run is for is written down by
+    // the shutdown: GLib installs no signal handler, so a signalled store is killed where it
+    // stands and the build compiles three times to measure nothing.
+    let quit = gio::SimpleAction::new("quit", None);
+    let leaving = app.downgrade();
+    quit.connect_activate(move |_, _| {
+        if let Some(app) = leaving.upgrade() {
+            app.quit();
+        }
+    });
+    app.add_action(&quit);
+    app.set_accels_for_action("app.quit", &["<Control>q"]);
 
     app.run_with_args(&argv).into()
 }
