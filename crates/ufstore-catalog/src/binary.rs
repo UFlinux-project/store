@@ -276,7 +276,8 @@ impl<'a> CatalogWriter<'a> {
             source_kind_code(offering.kind)
                 | (origin_code(offering.origin) << 8)
                 | (scope_code(offering.scope) << 16)
-                | (u32::from(offering.installed_version.is_some()) << 24),
+                | (u32::from(offering.installed_version.is_some()) << 24)
+                | (u32::from(offering.update_pending) << 25),
         );
 
         let mut record = vec![0u8; OFFERING_STRIDE];
@@ -625,7 +626,10 @@ impl<'a> CatalogView<'a> {
         let update = self
             .record_text(record, offering_field::VERSION)
             .is_some_and(|version| ufstore_core::ApkVersion::is_upgrade(installed, version));
-        (true, update)
+        let pending = self
+            .record_field(record, offering_field::PACKED)
+            .is_some_and(|packed| packed.1 & (1 << 25) != 0);
+        (true, pending || update)
     }
 
     pub fn entry_kind(&self, index: usize) -> Option<EntryKind> {
@@ -635,6 +639,19 @@ impl<'a> CatalogView<'a> {
         let record = self.entries_at + index * self.entry_stride;
         self.record_field(record, field::FLAGS)
             .map(|flags| kind_from_code(flags.0))
+    }
+
+    pub fn primary_category_at(&self, index: usize) -> Option<&'a str> {
+        if index >= self.entry_count {
+            return None;
+        }
+        let record = self.entries_at + index * self.entry_stride;
+        let (offset, len) = self.record_field(record, field::CATEGORIES)?;
+        let bytes = self.pool_slice(offset, len)?;
+        if bytes.len() < 12 || u32_at(bytes, 0) == 0 {
+            return None;
+        }
+        self.text_at(u32_at(bytes, 4), u32_at(bytes, 8))
     }
 
     pub fn categories_at(&self, index: usize) -> Vec<String> {
@@ -705,6 +722,7 @@ impl<'a> CatalogView<'a> {
                 .to_string(),
             download_size: self.record_u64(record, offering_field::DOWNLOAD_SIZE),
             installed_size: self.record_u64(record, offering_field::INSTALLED_SIZE),
+            update_pending: packed.1 & (1 << 25) != 0,
             installed_version: self
                 .record_text(record, offering_field::INSTALLED_VERSION)
                 .filter(|_| installed)
@@ -942,6 +960,7 @@ mod tests {
             version: version.to_string(),
             download_size: 1234,
             installed_size: 5_000_000_000,
+            update_pending: false,
             installed_version: None,
             scope: None,
             runtime: None,
@@ -1083,6 +1102,21 @@ mod tests {
         // 5 GB does not fit in a u32, which is why sizes are stored as two halves.
         assert_eq!(offering.installed_size, 5_000_000_000);
         assert_eq!(offering.download_size, 1234);
+    }
+
+    #[test]
+    fn a_same_branch_update_survives_the_catalogue_round_trip() {
+        let mut offer = offering(
+            "flatpak:flathub",
+            Origin::Flathub,
+            "org.example.Drawing/x86_64/stable",
+            "stable",
+        );
+        offer.installed_version = Some("stable".into());
+        offer.update_pending = true;
+        let view = round_trip(&[entry("org.example.Drawing", "Drawing", vec![offer])]);
+        assert!(view.has_update_at(0));
+        assert!(view.entry_at(0).unwrap().has_update());
     }
 
     #[test]

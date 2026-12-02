@@ -1048,6 +1048,7 @@ mod tests {
             origin: Origin::Flathub,
             branch: "org.inkscape.Inkscape/x86_64/1.4.2".to_string(),
             id: "org.inkscape.Inkscape".to_string(),
+            update_pending: false,
             installed_branch: None,
             name: Some("Inkscape".to_string()),
             summary: Some("Edit SVG drawings".to_string()),

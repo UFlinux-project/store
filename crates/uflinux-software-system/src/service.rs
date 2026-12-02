@@ -220,7 +220,7 @@ fn dispatch(
     let method = job.method();
     let state = state.clone();
     let connection = connection.clone();
-    let report = bus::Reporter::new(&connection);
+    let report = bus::Reporter::new(&connection, &sender);
     state.begin(transaction);
     glib::MainContext::default().spawn_local(async move {
         let reply = handle(&state, &connection, &sender, job, &report).await;
@@ -301,7 +301,7 @@ fn install_file(
         let result = if let Err(error) = bus::authorize(&connection, &sender, Some(action)).await {
             Err(error)
         } else {
-            let reporter = bus::Reporter::new(&connection);
+            let reporter = bus::Reporter::new(&connection, &sender);
             gio::spawn_blocking(move || execute_file(&options, &file, &reporter))
                 .await
                 .unwrap_or_else(|_| Err(Error::unsupported("The installation worker stopped.")))

@@ -36,6 +36,9 @@ pub struct Repositories {
     built: adw::ActionRow,
     add: gtk::Entry,
     problem: adw::Banner,
+    colour: adw::ComboRow,
+    scope: adw::ComboRow,
+    settling: std::rc::Rc<std::cell::Cell<bool>>,
 }
 
 impl Repositories {
@@ -53,7 +56,7 @@ impl Repositories {
 
         let add_group = group(
             "Add a repository",
-            "A URL apk can read, written to the store's own file.",
+            "Enter an Alpine repository URL or a .flatpakrepo URL.",
         );
         let box_row = adw::ActionRow::new();
         box_row.set_activatable(false);
@@ -96,12 +99,12 @@ impl Repositories {
         catalogue.add(&refresh_row);
         body.append(&catalogue);
 
-        let preferences = group(
-            "Preferences",
-            "The same settings as the menu, where they can also be read.",
-        );
-        preferences.add(&colour_row(store.clone()));
-        preferences.add(&scope_row(store.clone()));
+        let preferences = group("Preferences", "");
+        let settling = std::rc::Rc::new(std::cell::Cell::new(false));
+        let colour = colour_row(store.clone(), &settling);
+        let scope = scope_row(store.clone(), &settling);
+        preferences.add(&colour);
+        preferences.add(&scope);
         preferences.add(&login_row(store.clone()));
         preferences.add(&all_row(store));
         body.append(&preferences);
@@ -114,11 +117,27 @@ impl Repositories {
             built,
             add,
             problem,
+            colour,
+            scope,
+            settling,
         }
     }
 
     pub fn widget(&self) -> &gtk::ScrolledWindow {
         &self.widget
+    }
+
+    pub fn set_preferences(&self, prefs: &ufstore_core::Preferences) {
+        use ufstore_core::prefs::Scheme;
+        self.settling.set(true);
+        self.colour.set_selected(match prefs.colour_scheme {
+            Scheme::Follow => 0,
+            Scheme::Light => 1,
+            Scheme::Dark => 2,
+        });
+        self.scope
+            .set_selected(u32::from(prefs.flatpak_scope == Scope::User));
+        self.settling.set(false);
     }
 
     /// Replaces the source rows. Called on open and after any change to a source.
@@ -196,7 +215,7 @@ fn source_row(store: &Weak<Store>, row: &SourceRow) -> adw::ActionRow {
 }
 
 /// Colour scheme: follow the desktop, or say which.
-fn colour_row(store: Weak<Store>) -> gtk::Widget {
+fn colour_row(store: Weak<Store>, settling: &std::rc::Rc<std::cell::Cell<bool>>) -> adw::ComboRow {
     let row = adw::ComboRow::new();
     row.set_title("Colour scheme");
     row.set_model(Some(&gtk::StringList::new(&[
@@ -205,16 +224,22 @@ fn colour_row(store: Weak<Store>) -> gtk::Widget {
         "Dark",
     ])));
     let weak = store.clone();
-    row.connect_selected_notify(move |row| match row.selected() {
-        0 => apply(&weak, ufstore_core::prefs::Scheme::Follow),
-        1 => apply(&weak, ufstore_core::prefs::Scheme::Light),
-        _ => apply(&weak, ufstore_core::prefs::Scheme::Dark),
+    let settling = settling.clone();
+    row.connect_selected_notify(move |row| {
+        if settling.get() {
+            return;
+        }
+        match row.selected() {
+            0 => apply(&weak, ufstore_core::prefs::Scheme::Follow),
+            1 => apply(&weak, ufstore_core::prefs::Scheme::Light),
+            _ => apply(&weak, ufstore_core::prefs::Scheme::Dark),
+        }
     });
-    row.upcast::<gtk::Widget>()
+    row
 }
 
 /// Where flatpak applications go when there is a choice.
-fn scope_row(store: Weak<Store>) -> gtk::Widget {
+fn scope_row(store: Weak<Store>, settling: &std::rc::Rc<std::cell::Cell<bool>>) -> adw::ComboRow {
     let row = adw::ComboRow::new();
     row.set_title("Flatpak installs");
     row.set_model(Some(&gtk::StringList::new(&[
@@ -222,7 +247,11 @@ fn scope_row(store: Weak<Store>) -> gtk::Widget {
         "For this user only",
     ])));
     let weak = store.clone();
+    let settling = settling.clone();
     row.connect_selected_notify(move |row| {
+        if settling.get() {
+            return;
+        }
         let scope = if row.selected() == 0 {
             Scope::System
         } else {
@@ -232,7 +261,7 @@ fn scope_row(store: Weak<Store>) -> gtk::Widget {
             store.set_flatpak_scope(scope);
         }
     });
-    row.upcast::<gtk::Widget>()
+    row
 }
 
 fn login_row(store: Weak<Store>) -> gtk::Widget {

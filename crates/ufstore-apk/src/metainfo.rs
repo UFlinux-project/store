@@ -116,11 +116,19 @@ impl ComponentMeta {
         let mut launchable_type = String::new();
         let mut in_description = false;
         let mut description_depth = 0usize;
+        let mut localized_depth = None;
 
         loop {
             match reader.read_event() {
                 Ok(Event::Start(start)) => {
                     let name = local(&start);
+                    if localized_depth.is_none()
+                        && start.attributes().flatten().any(|attr| {
+                            attr.key.as_ref() == b"xml:lang" && attr.value.as_ref() != b"C"
+                        })
+                    {
+                        localized_depth = Some(path.len() + 1);
+                    }
                     if name == "component" {
                         kind = attribute(&start, "type").unwrap_or_default();
                     }
@@ -153,9 +161,12 @@ impl ComponentMeta {
                     {
                         in_description = false;
                     }
+                    if localized_depth == Some(path.len()) {
+                        localized_depth = None;
+                    }
                     path.pop();
                 }
-                Ok(Event::Text(text_event)) => {
+                Ok(Event::Text(text_event)) if localized_depth.is_none() => {
                     let Ok(value) = text_event.unescape() else {
                         continue;
                     };

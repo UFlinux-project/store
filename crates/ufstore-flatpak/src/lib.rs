@@ -23,6 +23,7 @@
 //! offered once, from the system one, because that is the copy that launches.
 
 pub mod appstream;
+mod hubs;
 pub mod installs;
 pub mod offers;
 pub mod remotes;
@@ -94,8 +95,12 @@ pub(crate) fn home_dir() -> std::path::PathBuf {
 /// `appstream2/` cache) and a machine can have both; the store reads whichever exists and
 /// does not care which one flatpak considers canonical.
 pub fn appstream_candidates(scope: Scope, remote: &str, arch: &str) -> Vec<std::path::PathBuf> {
-    let root = installation_path(scope).join("cache");
+    let installation = installation_path(scope);
+    let active = installation.join(format!("appstream/{remote}/{arch}/active"));
+    let root = installation.join("cache");
     vec![
+        active.join("appstream.xml"),
+        active.join("appstream.xml.gz"),
         root.join(format!("appstream2/{remote}-{arch}"))
             .join("appstream.xml.gz"),
         root.join(format!("appstream2/{remote}-{arch}"))

@@ -187,15 +187,25 @@ fn human_duration(took: Duration) -> String {
 }
 
 /// Runs the helper and reads its report. Blocks: call it from a job thread.
-pub fn run() -> Result<Report> {
-    run_with(&[])
+pub fn run_with_progress(progress: impl FnMut(String)) -> Result<Report> {
+    run_with(&[], progress)
 }
 
 pub fn run_local() -> Result<Report> {
-    run_with(&["--offline"])
+    let report = run_with(&["--offline"], |_| {})?;
+    if let Some(source) = report.failures().find(|source| source.key == "refresh") {
+        return Err(Error::parse(
+            "catalogue",
+            source.message.as_deref().unwrap_or("Refresh failed"),
+        ));
+    }
+    Ok(report)
 }
 
-fn run_with(options: &[&str]) -> Result<Report> {
+fn run_with(options: &[&str], mut progress: impl FnMut(String)) -> Result<Report> {
+    use std::io::{BufRead, BufReader, Read};
+    use std::process::{Command, Stdio};
+
     let path = helper_path();
     if !path.is_file() {
         return Err(Error::unsupported(format!(
@@ -203,29 +213,50 @@ fn run_with(options: &[&str]) -> Result<Report> {
             path.display()
         )));
     }
-    let mut argv = vec![path.as_os_str(), std::ffi::OsStr::new("--json")];
-    argv.extend(options.iter().map(std::ffi::OsStr::new));
-    let subprocess = gio::Subprocess::newv(
-        &argv,
-        gio::SubprocessFlags::STDOUT_PIPE | gio::SubprocessFlags::STDERR_PIPE,
-    )
-    .map_err(|error| Error::io("starting the refresh helper", io_error(&error)))?;
-    let (stdout, stderr) = subprocess
-        .communicate(None, None::<&gio::Cancellable>)
-        .map_err(|error| Error::io("waiting for the refresh helper", io_error(&error)))?;
-    // `exit_status` is the raw wait status; zero is the only success there is.
-    let status = subprocess.exit_status();
-    let text = stdout
-        .map(|bytes| String::from_utf8_lossy(&bytes).into_owned())
-        .unwrap_or_default();
+    let mut child = Command::new(path)
+        .arg("--json")
+        .args(options)
+        .env("UFLINUX_STORE_REPORT_PROGRESS", "1")
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .spawn()
+        .map_err(|error| Error::io("starting the refresh helper", error))?;
+    let mut stdout = child.stdout.take().expect("piped stdout");
+    let stderr = child.stderr.take().expect("piped stderr");
+    let (text, stderr) = std::thread::scope(|scope| {
+        let report = scope.spawn(move || {
+            let mut text = String::new();
+            stdout.read_to_string(&mut text).map(|_| text)
+        });
+        let mut errors = Vec::new();
+        for line in BufReader::new(stderr)
+            .lines()
+            .map_while(std::result::Result::ok)
+        {
+            if let Some(step) = line.strip_prefix("store-progress: ") {
+                progress(step.to_owned());
+            } else {
+                errors.push(line);
+            }
+        }
+        (
+            report.join().expect("reading refresh report"),
+            errors.join("\n"),
+        )
+    });
+    let text = text.map_err(|error| Error::io("reading refresh report", error))?;
+    let status = child
+        .wait()
+        .map_err(|error| Error::io("waiting for the refresh helper", error))?;
     let mut report = parse(&text)?;
-    if status != 0 && report.failures().next().is_none() {
+    if !status.success() && report.failures().next().is_none() {
         // Non-zero with nothing named: the helper itself failed, and whatever it printed is
         // the best evidence of why.
-        let reason = stderr
-            .map(|bytes| String::from_utf8_lossy(&bytes).trim().to_string())
-            .filter(|text| !text.is_empty())
-            .unwrap_or_else(|| format!("the refresh helper exited with status {status}"));
+        let reason = if stderr.trim().is_empty() {
+            format!("the refresh helper exited with {status}")
+        } else {
+            stderr
+        };
         report.sources.push(Source {
             key: "refresh".to_string(),
             url: None,
@@ -302,11 +333,6 @@ pub fn parse(text: &str) -> Result<Report> {
             })
             .collect(),
     })
-}
-
-/// A GLib error from spawning a process, as the `std` error the `Error` enum wants.
-fn io_error(error: &glib::Error) -> std::io::Error {
-    std::io::Error::other(error.to_string())
 }
 
 #[cfg(test)]

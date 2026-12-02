@@ -22,6 +22,7 @@ enum Package {
 
 struct Review {
     name: String,
+    component: Option<String>,
     description: String,
     digest: String,
     package: Package,
@@ -185,8 +186,15 @@ impl Store {
         let system = self.system.borrow().clone();
         let weak = self.weak.clone();
         let name = review.name.clone();
-        self.jobs.run(
+        let package = review.component.is_none().then(|| name.clone());
+        let component = review.component.clone();
+        let package_for_refresh = package.clone();
+        let system_scope = package.is_some() || scope == Scope::System;
+        self.jobs.run_operation(
             &format!("Installing {name}"),
+            review.component.clone(),
+            package,
+            Some("Installing"),
             move |sink| {
                 match review.package {
                     Package::Apk { snapshot, trusted } => {
@@ -230,14 +238,21 @@ impl Store {
                 store.toast(&message);
                 if ok {
                     let weak = store.weak.clone();
-                    store.jobs.run(
-                        "Refreshing installed software",
+                    store.jobs.run_operation(
+                        "Refreshing installed apps",
+                        component,
+                        package_for_refresh,
+                        Some("Finishing…"),
                         |_| super::refresh::run_local().map(|_| String::new()),
                         move |updated, message| {
                             let Some(store) = weak.upgrade() else { return };
                             if updated {
                                 store.worker.ask(super::Request::Reload);
                                 store.reload_pages();
+                                let detail = store.detail_id.borrow().clone();
+                                if let Some(id) = detail {
+                                    store.request_detail(&id);
+                                }
                             } else {
                                 store.toast(&message);
                             }
@@ -249,6 +264,9 @@ impl Store {
                 }
             },
         );
+        if system_scope {
+            self.jobs.track_system();
+        }
     }
 
     fn file_review_finished(self: &Rc<Self>) {
@@ -285,6 +303,7 @@ fn inspect(path: PathBuf, scope: Scope) -> Result<Review> {
         }
         Ok(Review {
             name: record.name,
+            component: None,
             description: format!(
                 "Alpine package {} ({architecture})\nInstall for all users\n\n{}",
                 record.version, record.description
@@ -324,6 +343,7 @@ fn inspect(path: PathBuf, scope: Scope) -> Result<Review> {
             ));
         }
         Ok(Review {
+            component: ufstore_core::ComponentId::new(&info.name).map(|id| id.to_string()),
             name: info.name,
             description,
             digest: local::digest(&bytes),

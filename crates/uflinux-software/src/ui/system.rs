@@ -56,7 +56,9 @@ pub enum Call {
     },
     /// Both kinds at once, which is what the Updates page's one button means. The helper
     /// re-reads the apk indexes first, since it can only install a version it has read about.
-    UpdateAll,
+    UpdateAll {
+        kind: &'static str,
+    },
     /// A flatpak remote in the system installation, which is the only installation the helper
     /// is allowed to write; a per-user remote is libflatpak's job.
     AddRemote {
@@ -100,7 +102,7 @@ impl Call {
             Self::Install { .. } => "Install",
             Self::Remove { .. } => "Remove",
             Self::Update { .. } => "Update",
-            Self::UpdateAll => "UpdateAll",
+            Self::UpdateAll { .. } => "UpdateAll",
             Self::AddRemote { .. } => "AddRemote",
             Self::RemoveRemote { .. } => "RemoveRemote",
             Self::SetRepository { .. } => "SetRepository",
@@ -140,8 +142,7 @@ impl Call {
                     "packages": [package],
                 }),
             },
-            // No `kind`, which the helper reads as both.
-            Self::UpdateAll => json!({ "method": "UpdateAll" }),
+            Self::UpdateAll { kind } => json!({ "method": "UpdateAll", "kind": kind }),
             Self::AddRemote { name, url } => json!({
                 "method": "AddRemote",
                 "kind": "flatpak",
@@ -377,8 +378,7 @@ impl System {
         decode_reply(&reply)
     }
 
-    /// Listens for `Progress` and `Done`. Both signals carry one JSON string, and both are
-    /// emitted by whichever method is running, so one subscription covers every job.
+    /// Listens for progress steps from the helper. The method result supplies completion.
     ///
     /// The handler is not required to be `Send`: GLib delivers a signal subscription on the
     /// main context of whoever subscribed, which for the store is the thread that owns every
@@ -391,28 +391,19 @@ impl System {
         let Some(connection) = self.connection.as_ref() else {
             return Vec::new();
         };
-        // One shared sink rather than two closure clones: the two subscriptions have to reach
-        // the same job strip.
-        let sink = std::rc::Rc::new(std::cell::RefCell::new(on_progress));
-        ["Progress", "Done"]
-            .into_iter()
-            .map(|member| {
-                let sink = std::rc::Rc::clone(&sink);
-                connection.subscribe_to_signal(
-                    Some(paths::SYSTEM_BUS_NAME),
-                    Some(paths::SYSTEM_BUS_INTERFACE),
-                    Some(member),
-                    Some(paths::SYSTEM_BUS_PATH),
-                    None,
-                    gio::DBusSignalFlags::NONE,
-                    move |signal| {
-                        if let Some((text,)) = signal.parameters.get::<(String,)>() {
-                            (sink.borrow_mut())(Progress::parse(&text));
-                        }
-                    },
-                )
-            })
-            .collect()
+        vec![connection.subscribe_to_signal(
+            Some(paths::SYSTEM_BUS_NAME),
+            Some(paths::SYSTEM_BUS_INTERFACE),
+            Some("Progress"),
+            Some(paths::SYSTEM_BUS_PATH),
+            None,
+            gio::DBusSignalFlags::NONE,
+            move |signal| {
+                if let Some((text,)) = signal.parameters.get::<(String,)>() {
+                    on_progress(Progress::parse(&text));
+                }
+            },
+        )]
     }
 }
 

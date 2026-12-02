@@ -263,12 +263,14 @@ pub fn uid_from_status(status: &str) -> Option<u32> {
 #[derive(Clone)]
 pub struct Reporter {
     connection: gio::DBusConnection,
+    receiver: String,
 }
 
 impl Reporter {
-    pub fn new(connection: &gio::DBusConnection) -> Self {
+    pub fn new(connection: &gio::DBusConnection, receiver: &str) -> Self {
         Self {
             connection: connection.clone(),
+            receiver: receiver.to_owned(),
         }
     }
 
@@ -289,7 +291,7 @@ impl Reporter {
     /// every transaction regardless.
     fn send(&self, signal: &str, payload: &str) {
         let _ = self.connection.emit_signal(
-            None,
+            (signal == "Progress").then_some(self.receiver.as_str()),
             paths::SYSTEM_BUS_PATH,
             paths::SYSTEM_BUS_INTERFACE,
             signal,

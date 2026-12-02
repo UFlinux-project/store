@@ -11,6 +11,11 @@ publish = false
 
 [dependencies]
 ufstore-core.workspace = true
+ufstore-http.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+scraper = { version = "0.29", default-features = false }
+url = "2"
 ufstore-apk.workspace = true
 ufstore-catalog.workspace = true
 libflatpak.workspace = true

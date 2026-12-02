@@ -24,6 +24,7 @@
 
 use std::io::Write;
 use std::panic::catch_unwind;
+use std::path::PathBuf;
 use std::process::ExitCode;
 use std::sync::mpsc::Receiver;
 use std::sync::mpsc::channel;
@@ -189,6 +190,17 @@ fn run(args: &Arguments) -> Result<bool, String> {
                     Permission::Allowed => {}
                 }
             }
+            cache.ensure().map_err(|error| error.message())?;
+            let lock = std::fs::OpenOptions::new()
+                .create(true)
+                .truncate(false)
+                .read(true)
+                .write(true)
+                .open(cache.root().join("refresh.lock"))
+                .map_err(|error| format!("Could not open refresh lock: {error}"))?;
+            lock.lock()
+                .map_err(|error| format!("Could not lock the refresh cache: {error}"))?;
+
             let sources = sources();
             if sources.is_empty() {
                 eprintln!(
@@ -196,16 +208,14 @@ fn run(args: &Arguments) -> Result<bool, String> {
                     paths::apk_dir().join("repositories").display()
                 );
             }
-            // The flatpak half starts first, before anything else is read, and the refresh joins
-            // it once every apk index has been downloaded and parsed: see
-            // `Refresh::with_flatpak_from`. On a machine that has flatpaks this is the slowest
-            // read-only step a refresh does — every remote is synced, which is a round trip each —
-            // and it has nothing to do with the apk indexes, so the two halves run beside each
-            // other and the run costs the larger of them rather than their sum.
+            // Run hub discovery alongside APK indexing, then join the offers before publishing.
             let flatpak = if args.no_flatpak {
                 None
             } else {
-                Some(scan_installations())
+                if args.json && std::env::var_os("UFLINUX_STORE_REPORT_PROGRESS").is_some() {
+                    eprintln!("store-progress: Reading Flatpak sources");
+                }
+                Some(scan_installations(cache.root().to_path_buf(), args.offline))
             };
             let installed = Installed::load().ok();
             let meta = MetaIndex::build(&ComponentMeta::scan_all(), &DesktopEntry::scan_all());
@@ -216,9 +226,12 @@ fn run(args: &Arguments) -> Result<bool, String> {
                 .with_aliases(aliases)
                 .offline(args.offline)
                 .with_fetch(Fetch::new());
-            if let Some(arrived) = flatpak {
+            let flatpak_report = if let Some((arrived, report)) = flatpak {
                 request = request.with_flatpak_from(arrived);
-            }
+                Some(report)
+            } else {
+                None
+            };
             if let Some(installed) = &installed {
                 request = request.with_installed(installed);
             }
@@ -227,9 +240,27 @@ fn run(args: &Arguments) -> Result<bool, String> {
             }
 
             let mut progress = printer(args.json);
-            let report = request
+            let mut report = request
                 .refresh(&mut progress, &Cancel::new())
                 .map_err(|error| error.message())?;
+            if let Some(rows) = flatpak_report.and_then(|rows| rows.recv().ok()) {
+                report
+                    .sources
+                    .extend(rows.into_iter().map(|row| ufstore_index::SourceReport {
+                        key: row.key,
+                        url: row.url,
+                        change: if row.issue.is_some() {
+                            ufstore_index::Change::Failed
+                        } else if args.offline {
+                            ufstore_index::Change::Cached
+                        } else {
+                            ufstore_index::Change::Updated
+                        },
+                        records: row.records,
+                        bytes: 0,
+                        message: row.issue,
+                    }));
+            }
             if args.json {
                 print!(
                     "{}",
@@ -255,18 +286,28 @@ fn run(args: &Arguments) -> Result<bool, String> {
 /// A panic inside libflatpak is caught: one remote whose summary libflatpak cannot read should
 /// cost the flatpak entries and nothing else, not the whole refresh, which would leave the store
 /// showing yesterday's catalogue because one half of what it lists could not be listed.
-fn scan_installations() -> Receiver<Vec<FlatpakOffer>> {
+fn scan_installations(
+    cache: PathBuf,
+    offline: bool,
+) -> (
+    Receiver<Vec<FlatpakOffer>>,
+    Receiver<Vec<ufstore_flatpak::installs::RemoteRefresh>>,
+) {
     let (arrived, waiting) = channel();
+    let (reported, reports) = channel();
     if let Err(why) = thread::Builder::new()
         .name("uf-refresh-flatpak".to_string())
         .spawn(move || {
-            let offers = catch_unwind(ufstore_flatpak::collect).unwrap_or_else(|_| {
-                eprintln!(
-                    "uflinux-software-refresh: the flatpak scan stopped unexpectedly; the \
+            let (offers, rows) =
+                catch_unwind(|| ufstore_flatpak::installs::collect_catalogue(&cache, offline))
+                    .unwrap_or_else(|_| {
+                        eprintln!(
+                            "uflinux-software-refresh: the flatpak scan stopped unexpectedly; the \
                      catalogue will name no flatpak applications this time"
-                );
-                Vec::new()
-            });
+                        );
+                        (Vec::new(), Vec::new())
+                    });
+            let _ = reported.send(rows);
             // A refresh that was cancelled has stopped listening; nothing is gained by saying so.
             let _ = arrived.send(offers);
         })
@@ -276,7 +317,7 @@ fn scan_installations() -> Receiver<Vec<FlatpakOffer>> {
              will name no flatpak applications this time"
         );
     }
-    waiting
+    (waiting, reports)
 }
 
 /// The apk sources, in the order apk itself would read them.
@@ -341,8 +382,19 @@ fn published_aliases() -> Option<Aliases> {
 /// The line-by-line progress sink: one line per step on a terminal, nothing for `--json`,
 /// where the single object at the end is the whole story.
 fn printer(json: bool) -> impl FnMut(Event) {
+    let report_progress = std::env::var_os("UFLINUX_STORE_REPORT_PROGRESS").is_some();
     move |event| {
         if json {
+            if report_progress {
+                let step = match event {
+                    Event::Checking { key } => format!("Checking {key}"),
+                    Event::Parsed { key, .. } => format!("Reading {key}"),
+                    Event::Catalog { .. } => "Building the search index".into(),
+                    Event::Indexed { .. } => "Finishing catalogue refresh".into(),
+                    _ => return,
+                };
+                eprintln!("store-progress: {step}");
+            }
             return;
         }
         let stdout = std::io::stdout();

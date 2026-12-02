@@ -117,9 +117,9 @@ pub enum Reply {
         entry: Option<Box<AppEntry>>,
         missing_catalog: bool,
     },
+    Featured(Vec<FeaturedApp>),
     Catalog {
         categories: Vec<CategoryCount>,
-        featured: Vec<RowData>,
         stats: Option<CatalogStats>,
         /// How many bytes the catalogue is in memory, so the repository page can say what the
         /// store is actually reading rather than what it hopes it is reading.
@@ -130,6 +130,13 @@ pub enum Reply {
     Sources {
         rows: Vec<SourceRow>,
     },
+}
+
+/// Discover artwork is carried only for the cards that display a preview.
+#[derive(Debug)]
+pub struct FeaturedApp {
+    pub row: RowData,
+    pub preview: Option<String>,
 }
 
 /// One category and how many entries it holds, for the Explore cards.
@@ -286,11 +293,11 @@ fn serve(inbox: Inbox, sender: &mut queue::Sender<Reply>) {
                 if matches!(request, Request::Reload) {
                     state.reload();
                 }
+                sender.send(Reply::Featured(state.featured()));
                 let mapped = state.mapped();
                 let (categories, stats, problem) = state.summary();
                 Reply::Catalog {
                     categories,
-                    featured: state.featured(),
                     stats,
                     mapped,
                     problem,
@@ -306,6 +313,7 @@ fn serve(inbox: Inbox, sender: &mut queue::Sender<Reply>) {
 struct Serving {
     catalog: Option<OwnedCatalog>,
     index: Option<SearchIndex>,
+    index_checked: bool,
     problem: Option<String>,
 }
 
@@ -327,10 +335,10 @@ impl Serving {
         // depending on the indexer crate to learn one path name would link tantivy into the
         // interface's binary. `cache/search` is that crate's `search_dir`, and the comment
         // is the only thing that keeps the two honest.
-        let index = SearchIndex::open(&paths::cache_dir().join("search")).ok();
         Self {
             catalog,
-            index,
+            index: None,
+            index_checked: false,
             problem,
         }
     }
@@ -347,6 +355,11 @@ impl Serving {
         show_all: bool,
         pages: usize,
     ) -> (Vec<RowData>, usize, Option<String>) {
+        let query = query.trim();
+        if !query.is_empty() && !self.index_checked {
+            self.index_checked = true;
+            self.index = SearchIndex::open(&paths::cache_dir().join("search")).ok();
+        }
         let Some(catalog) = self.catalog.as_ref() else {
             return (
                 Vec::new(),
@@ -359,12 +372,8 @@ impl Serving {
             );
         };
         let view = catalog.view();
-        let query = query.trim();
         if !query.is_empty() {
             return self.searched(view, query, which, show_all, pages);
-        }
-        if category.is_some() && self.index.is_some() {
-            return self.tagged(view, category.unwrap_or_default(), show_all, pages);
         }
         // Browsing. The catalogue is written in browse order by `builder::sort_entries`, so
         // this is a filter over rows in file order and not a sort of six thousand entries
@@ -376,11 +385,14 @@ impl Serving {
             let wanted = match which {
                 Which::Explore => {
                     view.entry_kind(index).is_some_and(|kind| {
-                        show_all || matches!(kind, EntryKind::Application | EntryKind::Utility)
+                        if category.is_some() {
+                            kind.exploriable()
+                        } else {
+                            show_all || matches!(kind, EntryKind::Application | EntryKind::Utility)
+                        }
                     }) && category.is_none_or(|tag| {
-                        view.categories_at(index)
-                            .iter()
-                            .any(|name| name.eq_ignore_ascii_case(tag))
+                        view.primary_category_at(index)
+                            .is_some_and(|name| name.eq_ignore_ascii_case(tag))
                     })
                 }
                 Which::Installed => view.is_installed_at(index),
@@ -452,38 +464,6 @@ impl Serving {
         (rows, total, None)
     }
 
-    /// A browse narrowed by category rather than by text: what a card on the Explore page
-    /// asks for.
-    fn tagged(
-        &self,
-        view: &CatalogView<'_>,
-        category: &str,
-        show_all: bool,
-        pages: usize,
-    ) -> (Vec<RowData>, usize, Option<String>) {
-        let Some(index) = self.index.as_ref() else {
-            return (Vec::new(), 0, None);
-        };
-        let question = SearchRequest::new("")
-            .in_category(category)
-            .applications_only();
-        let matched = index.count(&question).ok();
-        let request = question.limit(PAGE).offset(offset(pages));
-        match index.search(&request) {
-            Ok(hits) => {
-                let rows = rows_for(
-                    view,
-                    hits.iter().map(|hit| hit.row),
-                    Which::Explore,
-                    show_all,
-                );
-                let total = matched.unwrap_or_else(|| offset(pages) + rows.len());
-                (rows, total, None)
-            }
-            Err(error) => (Vec::new(), 0, Some(error.message())),
-        }
-    }
-
     fn details(&self, id: &str) -> Option<Box<AppEntry>> {
         let view = self.catalog.as_ref()?.view();
         ComponentId::new(id)
@@ -491,8 +471,7 @@ impl Serving {
             .map(Box::new)
     }
 
-    /// How many bytes of catalogue the worker is holding, zero when it is holding none.
-    fn featured(&self) -> Vec<RowData> {
+    fn featured(&self) -> Vec<FeaturedApp> {
         const CURATED: &[&str] = &[
             "com.google.Chrome",
             "com.discordapp.Discord",
@@ -515,21 +494,37 @@ impl Serving {
         let Some(view) = self.catalog.as_ref().map(OwnedCatalog::view) else {
             return Vec::new();
         };
-        let mut rows: Vec<_> = CURATED
+        let mut entries: Vec<_> = CURATED
             .iter()
-            .filter_map(|id| self.details(id))
-            .map(|entry| row_for(&entry, Which::Explore))
+            .filter_map(|id| self.details(id).map(|entry| *entry))
             .collect();
-        if rows.is_empty() {
-            rows.extend(
+        if entries.is_empty() {
+            entries.extend(
                 (0..view.len())
+                    .filter(|&index| view.entry_kind(index).is_some_and(EntryKind::exploriable))
                     .filter_map(|index| view.entry_at(index))
-                    .filter(|entry| entry.kind.exploriable())
-                    .take(9)
-                    .map(|entry| row_for(&entry, Which::Explore)),
+                    .take(9),
             );
         }
-        rows
+        entries
+            .into_iter()
+            .enumerate()
+            .map(|(index, entry)| {
+                let preview = if index < 3 {
+                    entry
+                        .screenshots
+                        .iter()
+                        .find(|url| url.starts_with("https://"))
+                        .cloned()
+                } else {
+                    None
+                };
+                FeaturedApp {
+                    row: row_for(&entry, Which::Explore),
+                    preview,
+                }
+            })
+            .collect()
     }
 
     fn mapped(&self) -> u64 {
@@ -547,19 +542,21 @@ impl Serving {
             if !view.entry_kind(index).is_some_and(EntryKind::exploriable) {
                 continue;
             }
-            for name in view.categories_at(index) {
+            if let Some(name) = view.primary_category_at(index) {
                 totals
                     .entry(name.to_ascii_lowercase())
-                    .or_insert(CategoryCount { name, count: 0 })
+                    .or_insert_with(|| CategoryCount {
+                        name: name.to_string(),
+                        count: 0,
+                    })
                     .count += 1;
             }
         }
         let mut counts: Vec<_> = totals.into_values().collect();
         counts.sort_by(|left, right| {
-            right
-                .count
-                .cmp(&left.count)
-                .then_with(|| left.name.cmp(&right.name))
+            right.count.cmp(&left.count).then_with(|| {
+                super::category_title(&left.name).cmp(&super::category_title(&right.name))
+            })
         });
         (counts, Some(view.stats()), None)
     }
@@ -721,6 +718,7 @@ mod tests {
             version: version.to_string(),
             download_size: 1024,
             installed_size: 2048,
+            update_pending: false,
             installed_version: installed.map(str::to_string),
             scope: None,
             runtime: None,
@@ -769,6 +767,7 @@ mod tests {
             Serving {
                 catalog: Some(catalog),
                 index: None,
+                index_checked: true,
                 problem: None,
             },
         )
@@ -891,6 +890,7 @@ mod tests {
             version: version.to_string(),
             download_size: 1024,
             installed_size: 2048,
+            update_pending: false,
             installed_version: installed.map(str::to_string),
             scope: Some(scope),
             runtime: None,
@@ -924,6 +924,7 @@ mod tests {
         let mut state = Serving {
             catalog: None,
             index: None,
+            index_checked: true,
             problem: None,
         };
         let (rows, total, problem) = state.rows(Which::Explore, "", None, false, 1);

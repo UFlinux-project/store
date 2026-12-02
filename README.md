@@ -1,4 +1,4 @@
-# UFLinux Software
+# UFLinux Store
 
 The software centre for [UFLinux](https://github.com/UFlinux-project/uflinux):
 GTK4 on libadwaita, written in Rust. It shows one list of what can be put on this
@@ -69,14 +69,14 @@ a machine with no GTK headers installed.
 ## Opening apps and packages
 
 The web store uses `appstream://COMPONENT` links to open an app overview for
-review. UFLinux desktop defaults select Software as the AppStream handler.
+review. UFLinux desktop defaults select Store as the AppStream handler.
 Use **Install from File…**, the file manager, or pass a local `.apk` or
 `.flatpakref` path to `uflinux-software` to review an installation.
 
 Alpine packages use the system installation. A local APK with an unverified
 signature needs separate confirmation and fresh administrator authorization.
 In that case apk resolves dependencies from the installed system. Flatpak
-references use the scope selected in Software and show any repositories the
+references use the scope selected in Store and show any repositories the
 installation may add.
 
 ## Building and testing

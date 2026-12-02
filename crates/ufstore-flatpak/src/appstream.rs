@@ -54,19 +54,26 @@ fn find_tag(text: &str, from: usize, tag: &str) -> Option<usize> {
 /// so a page can say "Flathub" next to a description the store did not write.
 pub fn read_catalogue(path: &Path, source: &str) -> Result<Vec<ComponentMeta>> {
     let raw = std::fs::read(path).map_err(|error| Error::io("flatpak appstream", error))?;
-    let text = if path
-        .file_name()
-        .is_some_and(|name| name.to_string_lossy().ends_with(".gz"))
-        || raw.starts_with(&[0x1f, 0x8b])
-    {
-        let mut decoder = flate2::read::GzDecoder::new(raw.as_slice());
+    decode_catalogue(&raw, source)
+}
+
+pub(crate) fn decode_catalogue(raw: &[u8], source: &str) -> Result<Vec<ComponentMeta>> {
+    let text = if raw.starts_with(&[0x1f, 0x8b]) {
+        let decoder = flate2::read::GzDecoder::new(raw);
         let mut text = String::new();
         decoder
+            .take(128 * 1024 * 1024 + 1)
             .read_to_string(&mut text)
             .map_err(|error| Error::parse("flatpak appstream", error.to_string()))?;
+        if text.len() > 128 * 1024 * 1024 {
+            return Err(Error::parse(
+                "flatpak appstream",
+                "Catalogue exceeded its size limit",
+            ));
+        }
         text
     } else {
-        String::from_utf8_lossy(&raw).into_owned()
+        String::from_utf8_lossy(raw).into_owned()
     };
     Ok(parse_catalogue(&text, source))
 }

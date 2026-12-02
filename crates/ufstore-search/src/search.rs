@@ -513,6 +513,7 @@ mod tests {
             version: "1.0".to_string(),
             download_size: 10,
             installed_size: 20,
+            update_pending: false,
             installed_version: None,
             scope: None,
             runtime: None,

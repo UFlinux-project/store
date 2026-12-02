@@ -79,6 +79,8 @@ pub struct Offering {
     /// The version installed from *this* source, when one is. An entry can be installed
     /// from one source while a newer version sits in another, and the page has to say
     /// which is which.
+    #[serde(default)]
+    pub update_pending: bool,
     pub installed_version: Option<String>,
     /// Where a flatpak lands. `None` for an apk package, which has no choice to make.
     pub scope: Option<Scope>,
@@ -99,7 +101,9 @@ impl Offering {
     /// Whether a newer version of the same package is offered by this source.
     pub fn is_update(&self) -> bool {
         match &self.installed_version {
-            Some(installed) => version_is_newer(installed, &self.version, self.kind),
+            Some(installed) => {
+                self.update_pending || version_is_newer(installed, &self.version, self.kind)
+            }
             None => false,
         }
     }
@@ -427,6 +431,7 @@ mod tests {
             version: version.to_string(),
             download_size: 1_048_576,
             installed_size: 4_000_000,
+            update_pending: false,
             installed_version: None,
             scope: None,
             runtime: None,

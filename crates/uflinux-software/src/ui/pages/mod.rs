@@ -16,6 +16,7 @@ pub mod repositories;
 pub mod updates;
 
 use adw::prelude::*;
+use std::{cell::Cell, rc::Rc};
 
 use crate::ui::worker;
 use crate::ui::worker::Which;
@@ -27,7 +28,9 @@ pub struct RowList {
     stack: gtk::Stack,
     rows: gio::ListStore,
     /// Under the list, when the answer is a page of a longer one.
-    more: gtk::Button,
+    adjustment: gtk::Adjustment,
+    can_load: Rc<Cell<bool>>,
+    check_scroll: Rc<dyn Fn()>,
     not_built: adw::StatusPage,
 }
 
@@ -125,22 +128,34 @@ impl RowList {
         }
         scrolled.set_vexpand(true);
 
-        // The button under the list rather than as one more row of it: a row would mean reading
-        // to the end of a list you are trying to lengthen, and a row of a `ListView` has to be a
-        // `RowData`, which an invitation is not.
-        let more = gtk::Button::with_label("Show more");
-        more.set_halign(gtk::Align::Center);
-        more.add_css_class("flat");
-        more.set_margin_top(6);
-        more.set_margin_bottom(6);
-        more.connect_clicked(move |button| {
-            button.set_sensitive(false);
-            on_more();
-        });
-        let body = gtk::Box::new(gtk::Orientation::Vertical, 0);
-        body.append(&scrolled);
-        body.append(&more);
-        stack.add_named(&body, Some("list"));
+        let adjustment = scrolled.vadjustment();
+        let can_load = Rc::new(Cell::new(false));
+        let check_scroll: Rc<dyn Fn()> = {
+            let adjustment = adjustment.downgrade();
+            let scrolled = scrolled.downgrade();
+            let can_load = can_load.clone();
+            Rc::new(move || {
+                let (Some(adjustment), Some(scrolled)) = (adjustment.upgrade(), scrolled.upgrade())
+                else {
+                    return;
+                };
+                if scrolled.is_mapped()
+                    && adjustment.page_size() > 0.0
+                    && can_load.get()
+                    && adjustment.upper() - adjustment.value() - adjustment.page_size() <= 360.0
+                {
+                    can_load.set(false);
+                    on_more();
+                }
+            })
+        };
+        let check = check_scroll.clone();
+        adjustment.connect_value_changed(move |_| check());
+        let check = check_scroll.clone();
+        adjustment.connect_changed(move |_| check());
+        let check = check_scroll.clone();
+        scrolled.connect_map(move |_| check());
+        stack.add_named(&scrolled, Some("list"));
 
         let empty = adw::StatusPage::new();
         empty.set_title(empty_title);
@@ -171,7 +186,9 @@ impl RowList {
             heading,
             stack,
             rows,
-            more,
+            adjustment,
+            can_load,
+            check_scroll,
             not_built,
         }
     }
@@ -180,11 +197,12 @@ impl RowList {
         &self.widget
     }
 
-    /// Applies an answer. The rows are the worker's answer, wholesale: a page that patched its
-    /// list row by row would have to know which rows moved. A "Show more" answer is the one
-    /// exception, and the only kind that may be appended: it holds the rows already on screen
-    /// plus the ones below them, and adding a tail is what leaves the list showing what it was
-    /// showing.
+    /// Reset the scroll position and gate paging until a fresh first batch is ready.
+    pub fn reset_paging(&self) {
+        self.can_load.set(false);
+        self.adjustment.set_value(0.0);
+    }
+
     pub fn set_rows(&self, reply: &worker::Reply) {
         let worker::Reply::Rows {
             rows,
@@ -197,6 +215,7 @@ impl RowList {
         else {
             return;
         };
+        self.can_load.set(false);
         if let Some(problem) = problem {
             self.not_built.set_description(Some(&format!(
                 "{problem}. Press the button below to build it."
@@ -205,7 +224,6 @@ impl RowList {
             self.heading.set_visible(false);
             return;
         }
-        self.more.set_sensitive(true);
         if rows.is_empty() && *pages == 1 {
             // Cleared even though it is not visible: a list that kept rows under an empty page
             // would count them as held the next time an answer is applied.
@@ -223,8 +241,10 @@ impl RowList {
         let shown = self.rows.n_items() as usize;
         self.heading.set_text(&heading_for(*which, *total, shown));
         self.heading.set_visible(*total > shown);
-        self.more.set_visible(shown < *total && !rows.is_empty());
         self.stack.set_visible_child_name("list");
+        self.can_load.set(shown < *total && !rows.is_empty());
+        let check = self.check_scroll.clone();
+        glib::idle_add_local_once(move || check());
     }
 }
 

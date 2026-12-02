@@ -9,10 +9,10 @@
 //! interface's job queue, both of which already exist for exactly this.
 
 use gio::Cancellable;
-use libflatpak::Installation;
 use libflatpak::RefKind;
 use libflatpak::Remote as FlatpakRemote;
 use libflatpak::prelude::*;
+use libflatpak::{Installation, QueryFlags};
 
 use ufstore_apk::metainfo::ComponentMeta;
 use ufstore_core::Error;
@@ -73,11 +73,13 @@ pub fn installed_refs(installation: &Installation, scope: Scope) -> Result<Vec<I
         .map_err(|error| Error::parse("flatpak installations", error.message()))?;
     Ok(refs
         .iter()
+        .filter(|found| found.kind() == RefKind::App)
         .map(|found| InstalledRef {
             name: text(found.name()).unwrap_or_default(),
             arch: text(found.arch()).unwrap_or_default(),
             branch: text(found.branch()).unwrap_or_default(),
             origin: text(found.origin()),
+            commit: text(found.commit()),
             installed_size: found.installed_size(),
             appdata_name: text(found.appdata_name()),
             appdata_summary: text(found.appdata_summary()),
@@ -90,17 +92,26 @@ pub fn installed_refs(installation: &Installation, scope: Scope) -> Result<Vec<I
 
 /// What one remote offers, as refs: names, branches and sizes, no descriptions.
 pub fn available_refs(installation: &Installation, remote: &str) -> Result<Vec<AvailableRef>> {
-    let cancellable: Option<&Cancellable> = None;
+    read_refs(installation, remote, QueryFlags::NONE)
+}
+
+fn read_refs(
+    installation: &Installation,
+    remote: &str,
+    flags: QueryFlags,
+) -> Result<Vec<AvailableRef>> {
     let refs = installation
-        .list_remote_refs_sync(remote, cancellable)
+        .list_remote_refs_sync_full(remote, flags, None::<&Cancellable>)
         .map_err(|error| Error::parse("flatpak remote", error.message()))?;
     Ok(refs
         .iter()
+        .filter(|found| found.kind() == RefKind::App)
         .map(|found| AvailableRef {
             remote: text(found.remote_name()).unwrap_or_else(|| remote.to_string()),
             name: text(found.name()).unwrap_or_default(),
             arch: text(found.arch()).unwrap_or_default(),
             branch: text(found.branch()).unwrap_or_default(),
+            commit: text(found.commit()),
             download_size: found.download_size(),
             installed_size: found.installed_size(),
             end_of_life: text(found.end_of_life()),
@@ -153,12 +164,48 @@ pub fn sync_remote(installation: &Installation, remote: &str) -> Result<bool> {
 /// it needs no installation, no lock and no root, which matters because the interface reads
 /// it while the helper may be writing it.
 pub fn catalogue(installation: &Installation, remote: &str, arch: &str) -> Vec<ComponentMeta> {
-    let scope = if installation.is_user() {
-        Scope::User
-    } else {
-        Scope::System
-    };
-    appstream_for(scope, remote, arch)
+    let directory = installation
+        .remote_by_name(remote, None::<&Cancellable>)
+        .ok()
+        .and_then(|remote| remote.appstream_dir(Some(arch)))
+        .and_then(|dir| dir.path());
+    if let Some(directory) = directory {
+        for filename in ["appstream.xml", "appstream.xml.gz"] {
+            if let Ok(mut rows) = read_catalogue(&directory.join(filename), remote) {
+                for row in &mut rows {
+                    for icon in &mut row.icons {
+                        if icon
+                            .bytes()
+                            .all(|byte| byte.is_ascii_alphanumeric() || b"._-".contains(&byte))
+                        {
+                            let path = [128, 64]
+                                .into_iter()
+                                .map(|size| {
+                                    directory
+                                        .join("icons")
+                                        .join(format!("{size}x{size}"))
+                                        .join(&*icon)
+                                })
+                                .find(|path| path.is_file());
+                            if let Some(path) = path {
+                                *icon = path.to_string_lossy().into_owned();
+                            }
+                        }
+                    }
+                }
+                return rows;
+            }
+        }
+    }
+    appstream_for(
+        if installation.is_user() {
+            Scope::User
+        } else {
+            Scope::System
+        },
+        remote,
+        arch,
+    )
 }
 
 /// The same, for a scope, without an open installation: what the store reads while browsing.
@@ -247,28 +294,225 @@ pub fn snapshot(scope: Scope, sync: bool) -> Result<Snapshot> {
 
 /// The offers of both installations, joined, ready for the catalog builder.
 pub fn collect() -> Vec<ufstore_catalog::FlatpakOffer> {
-    let mut out = Vec::new();
+    collect_catalogue(&ufstore_core::paths::cache_dir(), false).0
+}
+
+pub struct RemoteRefresh {
+    pub key: String,
+    pub url: Option<String>,
+    pub records: usize,
+    pub issue: Option<String>,
+}
+
+pub fn collect_catalogue(
+    cache: &std::path::Path,
+    offline: bool,
+) -> (Vec<ufstore_catalog::FlatpakOffer>, Vec<RemoteRefresh>) {
+    use crate::hubs;
+    use ufstore_core::Origin;
+
+    let root = cache.join("flatpak");
+    let arch = arch();
+    let mut flathub = None;
+    let mut all_offers = Vec::new();
+    let mut reports = Vec::new();
     for scope in [Scope::System, Scope::User] {
-        let Ok(snap) = snapshot(scope, false) else {
+        let Ok(installation) = open(scope) else {
             continue;
         };
-        out.extend(crate::offers::offers(
-            &snap.installed,
-            &snap.available,
-            &snap.components,
-            &snap.remotes,
-        ));
+        let Ok(remotes) = remote_entries(&installation, scope) else {
+            continue;
+        };
+        let installed = installed_refs(&installation, scope).unwrap_or_default();
+        let mut scope_offers = Vec::new();
+        for remote in remotes.iter().filter(|remote| !remote.disabled) {
+            let Ok(handle) = installation.remote_by_name(&remote.name, None::<&Cancellable>) else {
+                continue;
+            };
+            if handle.is_noenumerate() {
+                continue;
+            }
+            let url = remote
+                .url
+                .as_deref()
+                .unwrap_or_default()
+                .trim_end_matches('/');
+            let cache_file = root.join(format!(
+                "refs-{}.json",
+                hubs::cache_key(&format!("{scope:?} {} {url} {arch}", remote.name),)
+            ));
+            let flags = if offline {
+                QueryFlags::ONLY_CACHED
+            } else {
+                QueryFlags::NONE
+            };
+            let mut issue = None;
+            let refs = match read_refs(&installation, &remote.name, flags) {
+                Ok(refs) if !offline => {
+                    let _ = ufstore_core::atomic::write_json(&cache_file, &refs);
+                    refs
+                }
+                result => {
+                    let cached = std::fs::read(&cache_file)
+                        .ok()
+                        .and_then(|bytes| serde_json::from_slice(&bytes).ok());
+                    match result {
+                        Ok(refs) if !refs.is_empty() => refs,
+                        Ok(refs) => cached.unwrap_or(refs),
+                        Err(error) => {
+                            if !offline {
+                                issue = Some(error.message());
+                            }
+                            cached.unwrap_or_default()
+                        }
+                    }
+                }
+            };
+            let stable_only = matches!(
+                url,
+                "https://dl.flathub.org/repo" | "https://dl.flatpark.org"
+            );
+            let refs: Vec<_> = refs
+                .into_iter()
+                .filter(|reference| {
+                    reference.arch == arch
+                        && reference.end_of_life.is_none()
+                        && (!stable_only || reference.branch == "stable")
+                })
+                .collect();
+            let (rich, metadata_issue) = match url {
+                "https://dl.flathub.org/repo" => flathub
+                    .get_or_insert_with(|| hubs::flathub(&root, &arch, offline))
+                    .clone(),
+                "https://dl.flatpark.org" => hubs::flatpark(&root, &refs, offline),
+                _ => {
+                    if !offline {
+                        let _ = sync_remote(&installation, &remote.name);
+                    }
+                    (Vec::new(), None)
+                }
+            };
+            let metadata =
+                hubs::merge_metadata(rich, catalogue(&installation, &remote.name, &arch));
+            let installed_here: Vec<_> = installed
+                .iter()
+                .filter(|found| found.origin.as_deref() == Some(remote.name.as_str()))
+                .cloned()
+                .collect();
+            let offers = crate::offers::offers(
+                &installed_here,
+                &refs,
+                &metadata,
+                std::slice::from_ref(remote),
+            );
+            reports.push(RemoteRefresh {
+                key: format!(
+                    "{} ({})",
+                    remote.source_key(),
+                    if scope == Scope::User {
+                        "user"
+                    } else {
+                        "system"
+                    }
+                ),
+                url: remote.url.clone(),
+                records: offers.len(),
+                issue: issue.or(metadata_issue),
+            });
+            scope_offers.extend(offers);
+        }
+        for found in installed {
+            if !scope_offers
+                .iter()
+                .any(|offer| offer.installed_branch.is_some() && offer.branch == found.triple())
+            {
+                scope_offers.extend(crate::offers::offers(&[found], &[], &[], &remotes));
+            }
+        }
+        all_offers.extend(scope_offers);
     }
-    out
+    // The builder prefers the last nonempty scalar and the first artwork/category.
+    // Normalize metadata for shared hub IDs before passing their installable refs to it.
+    let metadata_from = |origin| {
+        all_offers
+            .iter()
+            .filter(move |offer| offer.origin == origin)
+            .map(|offer| ComponentMeta {
+                id: offer.id.clone(),
+                name: offer.name.clone().unwrap_or_default(),
+                summary: offer.summary.clone().unwrap_or_default(),
+                description: offer.description.clone().unwrap_or_default(),
+                categories: offer.categories.clone(),
+                keywords: offer.keywords.clone(),
+                icons: offer.icons.clone(),
+                screenshots: offer.screenshots.clone(),
+                project_license: offer.license.clone(),
+                urls: offer
+                    .homepage
+                    .iter()
+                    .map(|url| ("homepage".into(), url.clone()))
+                    .collect(),
+                ..ComponentMeta::default()
+            })
+            .collect()
+    };
+    let preferred: std::collections::BTreeMap<_, _> = hubs::merge_metadata(
+        metadata_from(Origin::Flathub),
+        metadata_from(Origin::Flatpark),
+    )
+    .into_iter()
+    .filter_map(|row| ufstore_core::ComponentId::new(&row.id).map(|id| (id, row)))
+    .collect();
+    for offer in all_offers
+        .iter_mut()
+        .filter(|offer| matches!(offer.origin, Origin::Flathub | Origin::Flatpark))
+    {
+        if let Some(row) =
+            ufstore_core::ComponentId::new(&offer.id).and_then(|id| preferred.get(&id))
+        {
+            offer.name = Some(row.name.clone());
+            offer.summary = Some(row.summary.clone());
+            offer.description = (!row.description.is_empty()).then(|| row.description.clone());
+            offer.categories.clone_from(&row.categories);
+            offer.keywords.clone_from(&row.keywords);
+            offer.icons.clone_from(&row.icons);
+            offer.screenshots.clone_from(&row.screenshots);
+            offer.license.clone_from(&row.project_license);
+            offer.homepage = row.urls.first().map(|(_, url)| url.clone());
+        }
+    }
+    (all_offers, reports)
 }
 
 /// Adds a remote to one installation.
 pub fn add_remote(remote: &RemoteEntry) -> Result<()> {
     let installation = open(remote.scope)?;
-    let handle = FlatpakRemote::new(&remote.name);
-    if let Some(url) = &remote.url {
-        handle.set_url(url);
-    }
+    let handle = match &remote.url {
+        Some(url) if url.ends_with(".flatpakrepo") => {
+            if !url.starts_with("https://") {
+                return Err(Error::unsupported(
+                    "Flatpak repository descriptors must use HTTPS.",
+                ));
+            }
+            let response = ufstore_http::Fetch::new()
+                .get(url, None, 1024 * 1024)
+                .map_err(Error::from)?;
+            if !response.url.starts_with("https://") {
+                return Err(Error::unsupported(
+                    "Flatpak repository descriptors must use HTTPS.",
+                ));
+            }
+            FlatpakRemote::from_file(&remote.name, &glib::Bytes::from_owned(response.bytes))
+                .map_err(|error| Error::parse("flatpak repository", error.message()))?
+        }
+        url => {
+            let handle = FlatpakRemote::new(&remote.name);
+            if let Some(url) = url {
+                handle.set_url(url);
+            }
+            handle
+        }
+    };
     if let Some(title) = &remote.title {
         handle.set_title(title);
     }

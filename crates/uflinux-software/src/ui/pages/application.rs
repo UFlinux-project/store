@@ -52,6 +52,9 @@ pub struct ApplicationPage {
     /// The same install, in the person's own flatpak installation.
     user_only: gtk::Button,
     open: gtk::Button,
+    remove: gtk::Button,
+    install_state: gtk::Label,
+    operation_progress: gtk::ProgressBar,
     sources: adw::ComboRow,
     labels: gtk::StringList,
     screenshots: gtk::Box,
@@ -84,14 +87,17 @@ impl ApplicationPage {
 
         let well = gtk::Box::new(gtk::Orientation::Vertical, 0);
         well.add_css_class("ufs-icon");
+        well.set_valign(gtk::Align::Center);
         well.add_css_class("ufs-icon-large");
-        well.set_valign(gtk::Align::Start);
         let image = gtk::Image::new();
         image.set_pixel_size(96);
         image.set_visible(false);
         well.append(&image);
         let avatar = adw::Avatar::new(72, None::<&str>, true);
         avatar.set_show_initials(true);
+        avatar.set_halign(gtk::Align::Center);
+        avatar.set_valign(gtk::Align::Center);
+        avatar.set_vexpand(true);
         avatar.set_visible(false);
         well.append(&avatar);
         head.append(&well);
@@ -158,7 +164,26 @@ impl ApplicationPage {
             }
         });
         actions.append(&open);
+        let remove = gtk::Button::with_label("Remove");
+        remove.add_css_class("destructive-action");
+        let removing = store.clone();
+        remove.connect_clicked(move |_| {
+            if let Some(store) = removing.upgrade() {
+                store.remove_current();
+            }
+        });
+        actions.append(&remove);
+        let install_state = gtk::Label::new(None);
+        install_state.add_css_class("dim-label");
+        actions.append(&install_state);
         body.append(&actions);
+        let operation_progress = gtk::ProgressBar::new();
+        operation_progress.set_margin_start(18);
+        operation_progress.set_margin_end(18);
+        operation_progress.set_margin_bottom(12);
+        operation_progress.set_show_text(true);
+        operation_progress.set_visible(false);
+        body.append(&operation_progress);
 
         // Built here so it sits between the button and the source group, where the version line
         // belongs: it is the answer to "what would this do to my machine".
@@ -249,6 +274,9 @@ impl ApplicationPage {
             action,
             user_only,
             open,
+            remove,
+            install_state,
+            operation_progress,
             sources,
             labels,
             screenshots,
@@ -319,11 +347,7 @@ impl ApplicationPage {
             &entry.name,
         );
 
-        let prefs = store.prefs();
-        let priority = prefs.priority();
-        let pinned = prefs.pinned_source(&entry.id).map(str::to_string);
-        let status = entry.status(&priority, pinned.as_deref());
-        let preferred = entry.preferred(&priority, pinned.as_deref());
+        let preferred = store.preferred(entry);
 
         self.settling.set(true);
         while self.labels.n_items() > 0 {
@@ -336,7 +360,7 @@ impl ApplicationPage {
             entry
                 .offerings
                 .iter()
-                .position(|candidate| candidate.source_key == offering.source_key)
+                .position(|candidate| std::ptr::eq(candidate, offering))
                 .unwrap_or(0)
         });
         self.sources
@@ -356,20 +380,7 @@ impl ApplicationPage {
         self.line.set_margin_end(18);
         self.line.set_margin_bottom(12);
 
-        self.action.set_label(status.label());
-        self.action.set_visible(status != Status::Dependency);
-        self.action.set_sensitive(status.actionable());
-        // The second button is for a flatpak that would otherwise go to the machine's installation.
-        // Where the offering is already the person's own, the two buttons would do the same thing,
-        // and two buttons that do one thing are a coin toss; an installed entry has no install to
-        // place anywhere, so it has no second button either.
-        self.user_only.set_visible(
-            status == Status::Available
-                && preferred.is_some_and(|offering| {
-                    offering.kind == SourceKind::Flatpak && offering.scope != Some(Scope::User)
-                }),
-        );
-        self.open.set_visible(entry.launcher().is_some());
+        self.update_actions();
 
         let description = entry.description.clone().unwrap_or_default();
         self.about.set_text(&description);
@@ -387,6 +398,71 @@ impl ApplicationPage {
                 row
             }),
         );
+    }
+
+    pub fn update_actions(&self) {
+        let Some(store) = self.store.upgrade() else {
+            return;
+        };
+        let current = self.current.borrow();
+        let Some(entry) = current.as_ref() else {
+            return;
+        };
+        let status = store.app_status(entry);
+        let installed = entry.is_installed();
+        let active = store.jobs.operation();
+        let busy =
+            active.is_some() || store.settling_app.borrow().as_deref() == Some(entry.id.as_str());
+        let app_job = active.as_ref().filter(|job| {
+            job.component.as_deref() == Some(entry.id.as_str())
+                || job.package.as_ref().is_some_and(|package| {
+                    entry
+                        .offerings
+                        .iter()
+                        .any(|offer| offer.package == *package)
+                })
+        });
+        let caption = app_job
+            .and_then(|job| job.verb)
+            .or_else(|| {
+                (store.settling_app.borrow().as_deref() == Some(entry.id.as_str()))
+                    .then_some("Finishing…")
+            })
+            .or_else(|| installed.then_some("Installed"));
+        self.install_state.set_text(caption.unwrap_or_default());
+        self.install_state.set_visible(caption.is_some());
+        let fraction = app_job.and_then(|job| job.fraction);
+        self.operation_progress.set_visible(fraction.is_some());
+        if let Some(fraction) = fraction {
+            self.operation_progress.set_fraction(fraction);
+        }
+        self.action.set_label(status.label());
+        self.action
+            .set_visible(status.actionable() && app_job.is_none());
+        self.action.set_sensitive(!busy);
+        self.remove.set_visible(
+            installed && (entry.requested || entry.kind.exploriable()) && app_job.is_none(),
+        );
+        self.remove.set_sensitive(!busy);
+        self.open
+            .set_visible(installed && entry.launcher().is_some());
+        self.open.set_sensitive(app_job.is_none());
+        self.sources
+            .set_sensitive(!busy && entry.offerings.len() > 1);
+        self.user_only.set_visible(
+            status == Status::Available
+                && app_job.is_none()
+                && store.preferred(entry).is_some_and(|offering| {
+                    offering.kind == SourceKind::Flatpak
+                        && offering.scope != Some(Scope::User)
+                        && entry.offerings.iter().any(|candidate| {
+                            candidate.source_key == offering.source_key
+                                && candidate.package == offering.package
+                                && candidate.scope == Some(Scope::User)
+                        })
+                }),
+        );
+        self.user_only.set_sensitive(!busy);
     }
 
     /// The entry on screen, which the header's button acts on.

@@ -39,6 +39,15 @@ impl Updates {
         summary.set_hexpand(true);
         bar.append(&summary);
 
+        let check = gtk::Button::with_label("Check for Updates");
+        let refresh = store.clone();
+        check.connect_clicked(move |_| {
+            if let Some(store) = refresh.upgrade() {
+                store.refresh_now();
+            }
+        });
+        bar.append(&check);
+
         let all = gtk::Button::with_label("Update All");
         all.add_css_class("suggested-action");
         all.add_css_class("pill");

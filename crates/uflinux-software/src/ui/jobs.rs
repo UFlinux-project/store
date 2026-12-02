@@ -1,199 +1,293 @@
-//! The strip above the page that says work is happening, and the threads that drive it.
-//!
-//! An install is not instant: apk resolves dependencies, downloads, and runs scriptlets, and a
-//! flatpak transaction fetches runtimes on top of the application. The store's answer is one
-//! strip between the header and the page, with a sentence about the current step and a bar, and
-//! a toast when it ends. The alternative — a modal dialog — turns a two-second install into
-//! something the person cannot read the rest of the window during, and the alternative to both
-//! is a button that appears to do nothing.
-//!
-//! Jobs run on their own thread and report through [`crate::ui::queue`], so the strip is driven
-//! entirely by events and nothing ever touches a widget from a worker thread. Progress from the
-//! privileged helper arrives the same way: its D-Bus signals are dispatched on the main context
-//! and their handler pushes these same events, which is why the strip does not know or care
-//! which kind of job it is watching.
-//!
-//! One job at a time is enforced here rather than by the helper: apk's database takes a lock and
-//! so does a flatpak transaction, and a second job that fails three minutes later because the
-//! first still holds it is a worse experience than a button that is greyed out. The cost is that
-//! a refresh and an install cannot overlap, which the strip makes obvious by naming the one that
-//! is running.
-//!
-//! The strip reports nothing on its own. Whoever started a job gets a callback with the outcome
-//! and says what happened, because that page knows whether the person is looking at it.
+//! Operations shared by the header buttons and application detail page.
 
-use std::cell::Cell;
-use std::cell::RefCell;
-use std::collections::VecDeque;
+use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 use std::thread;
 
 use adw::prelude::*;
-use glib::source::SourceId;
-use gtk::pango;
-
+use glib::SourceId;
 use ufstore_core::Result;
 
 use crate::ui::queue;
 
-/// What a running job says about itself.
 #[derive(Clone, Debug)]
 pub enum Event {
-    /// A new step, in words. The bar keeps its last fraction: a step that does not know where it
-    /// is does not get to claim it has finished.
     Words(String),
-    /// How far along the current step is, `0.0` to `1.0`.
     Fraction(f64),
-    /// The job is over. The sentence is what the starter turns into a toast, so a job that
-    /// finished quietly still says what it did.
-    Done { ok: bool, words: String },
+}
+
+#[derive(Clone, Debug)]
+pub struct Operation {
+    pub component: Option<String>,
+    pub package: Option<String>,
+    pub verb: Option<&'static str>,
+    pub title: String,
+    pub step: String,
+    pub fraction: Option<f64>,
 }
 
 type Done = Box<dyn FnOnce(bool, String)>;
-type Work = Box<dyn FnOnce(queue::Sender<Event>) -> Result<String> + Send>;
+type Listener = Box<dyn Fn()>;
 
-/// The strip, and the queue it is driven by.
+enum Message {
+    Progress(u64, Event),
+    Done(u64, bool, String),
+}
+
+#[derive(Default)]
+struct State {
+    serial: Cell<u64>,
+    operation: RefCell<Option<Operation>>,
+    loading: Cell<bool>,
+    system: Cell<bool>,
+    callback: RefCell<Option<Done>>,
+    listeners: RefCell<Vec<Listener>>,
+}
+
+impl State {
+    fn notify(&self) {
+        for listener in self.listeners.borrow().iter() {
+            listener();
+        }
+    }
+
+    fn finish(&self, ok: bool, words: String) {
+        self.operation.take();
+        self.system.set(false);
+        let callback = self.callback.take();
+        if let Some(done) = callback {
+            done(ok, words);
+        }
+        self.notify();
+    }
+}
+
 pub struct Jobs {
-    widget: gtk::Box,
-    label: gtk::Label,
-    bar: gtk::ProgressBar,
-    spinner: gtk::Spinner,
-    running: Rc<Cell<usize>>,
-    /// One callback per running job, in the order they started. One job runs at a time, so this
-    /// holds at most one entry in practice; the deque is there so a job started from inside a
-    /// completion callback cannot be the one that gets delivered.
-    callbacks: Rc<RefCell<VecDeque<Done>>>,
-    sender: queue::Sender<Event>,
-    receiver: queue::Receiver<Event>,
+    state: Rc<State>,
+    sender: queue::Sender<Message>,
+    receiver: queue::Receiver<Message>,
 }
 
 impl Jobs {
-    /// Builds the strip. Hidden until something is running.
     pub fn new() -> Self {
-        let widget = gtk::Box::new(gtk::Orientation::Horizontal, 12);
-        widget.add_css_class("ufs-jobs");
-        widget.set_visible(false);
-
-        let spinner = gtk::Spinner::new();
-        widget.append(&spinner);
-
-        let label = gtk::Label::new(None);
-        label.add_css_class("caption");
-        label.set_ellipsize(pango::EllipsizeMode::End);
-        label.set_hexpand(true);
-        label.set_xalign(0.0);
-        widget.append(&label);
-
-        let bar = gtk::ProgressBar::new();
-        bar.add_css_class("ufs-job");
-        bar.set_valign(gtk::Align::Center);
-        widget.append(&bar);
-
         let (sender, receiver) = queue::queue();
         Self {
-            widget,
-            label,
-            bar,
-            spinner,
-            running: Rc::new(Cell::new(0)),
-            callbacks: Rc::new(RefCell::new(VecDeque::new())),
+            state: Rc::default(),
             sender,
             receiver,
         }
     }
 
-    pub fn widget(&self) -> &gtk::Box {
-        &self.widget
+    pub fn operation(&self) -> Option<Operation> {
+        self.state.operation.borrow().clone()
     }
 
-    /// Another way in, for a progress source that is not a job thread: the helper's D-Bus signals
-    /// arrive on the main context and push these same events.
-    pub fn sender(&self) -> queue::Sender<Event> {
-        self.sender.clone()
+    pub fn set_loading(&self, loading: bool) {
+        self.state.loading.set(loading);
+        self.state.notify();
     }
 
-    /// Starts delivering events. The returned id keeps the source alive, so the store holds it.
-    pub fn attach(&self) -> SourceId {
-        let widget = self.widget.clone();
-        let label = self.label.clone();
-        let bar = self.bar.clone();
-        let spinner = self.spinner.clone();
-        let running = Rc::clone(&self.running);
-        let callbacks = Rc::clone(&self.callbacks);
-        self.receiver.watch(move |event| match event {
-            Event::Words(words) => {
-                label.set_text(&words);
-                bar.set_text(Some(&words));
+    pub fn button(&self) -> gtk::MenuButton {
+        let button = gtk::MenuButton::builder()
+            .tooltip_text("Operations")
+            .build();
+        button.update_property(&[gtk::accessible::Property::Label("Operations")]);
+        let icon = gtk::Image::from_icon_name("view-list-symbolic");
+        let spinner = gtk::Spinner::new();
+        let ring = gtk::DrawingArea::builder()
+            .content_width(18)
+            .content_height(18)
+            .build();
+        let fraction = Rc::new(Cell::new(0.0));
+        let meter = fraction.clone();
+        ring.set_draw_func(move |_, cr, width, height| {
+            let (x, y) = (f64::from(width) / 2.0, f64::from(height) / 2.0);
+            let start = -std::f64::consts::FRAC_PI_2;
+            let turn = std::f64::consts::TAU;
+            cr.set_line_width(2.0);
+            cr.set_source_rgba(0.25, 0.53, 0.92, 0.35);
+            cr.arc(x, y, 7.0, start, start + turn);
+            let _ = cr.stroke();
+            cr.set_source_rgb(0.25, 0.53, 0.92);
+            cr.arc(x, y, 7.0, start, start + turn * meter.get());
+            let _ = cr.stroke();
+        });
+        let indicator = gtk::Box::new(gtk::Orientation::Horizontal, 0);
+        indicator.append(&icon);
+        indicator.append(&spinner);
+        indicator.append(&ring);
+        button.set_child(Some(&indicator));
+
+        let body = gtk::Box::new(gtk::Orientation::Vertical, 6);
+        body.set_size_request(250, -1);
+        body.set_margin_start(12);
+        body.set_margin_end(12);
+        body.set_margin_top(12);
+        body.set_margin_bottom(12);
+        let title = gtk::Label::new(None);
+        title.add_css_class("heading");
+        title.set_xalign(0.0);
+        title.set_wrap(true);
+        let step = gtk::Label::new(None);
+        step.add_css_class("dim-label");
+        step.set_xalign(0.0);
+        step.set_wrap(true);
+        let bar = gtk::ProgressBar::new();
+        bar.set_show_text(true);
+        let loading = gtk::Label::new(Some("Loading catalogue"));
+        loading.set_xalign(0.0);
+        for child in [
+            title.upcast_ref::<gtk::Widget>(),
+            step.upcast_ref(),
+            bar.upcast_ref(),
+            loading.upcast_ref(),
+        ] {
+            body.append(child);
+        }
+        let popover = gtk::Popover::new();
+        popover.set_child(Some(&body));
+        button.set_popover(Some(&popover));
+
+        let state = Rc::downgrade(&self.state);
+        let update = move || {
+            let Some(state) = state.upgrade() else { return };
+            let current = state.operation.borrow();
+            let operation = current.as_ref();
+            let active = state.loading.get() || operation.is_some();
+            let percent = operation.and_then(|job| job.fraction);
+            icon.set_visible(!active);
+            spinner.set_visible(active && percent.is_none());
+            spinner.set_spinning(active && percent.is_none());
+            ring.set_visible(percent.is_some());
+            if let Some(value) = percent {
+                fraction.set(value);
+                ring.queue_draw();
+                bar.set_fraction(value);
             }
-            Event::Fraction(fraction) => bar.set_fraction(fraction.clamp(0.0, 1.0)),
-            Event::Done { ok, words } => {
-                let finished = callbacks.borrow_mut().pop_front();
-                let left = running.get().saturating_sub(1);
-                running.set(left);
-                if left == 0 {
-                    widget.set_visible(false);
-                    spinner.set_spinning(false);
-                    bar.set_fraction(0.0);
-                }
-                // Outside the borrow above: a completion often starts another job, and that wants
-                // the lock this function is holding.
-                if let Some(done) = finished {
-                    done(ok, words);
-                }
+            bar.set_visible(percent.is_some());
+            title.set_visible(!state.loading.get() || operation.is_some());
+            title.set_text(operation.map_or("No operations in progress", |job| &job.title));
+            step.set_text(operation.map_or("", |job| &job.step));
+            step.set_visible(!step.text().is_empty());
+            loading.set_visible(state.loading.get());
+        };
+        update();
+        self.state.listeners.borrow_mut().push(Box::new(update));
+        button
+    }
+
+    pub fn track_system(&self) {
+        self.state.system.set(self.busy());
+    }
+
+    pub fn system_progress(&self, words: String, fraction: Option<f64>) {
+        if self.state.system.get() {
+            apply(&self.state, Event::Words(words));
+            if let Some(fraction) = fraction {
+                apply(&self.state, Event::Fraction(fraction));
             }
+        }
+    }
+
+    pub fn attach(&self, changed: impl Fn() + 'static) -> SourceId {
+        self.state.listeners.borrow_mut().push(Box::new(changed));
+        let state = self.state.clone();
+        self.receiver.watch(move |message| match message {
+            Message::Progress(serial, event) if state.serial.get() == serial => {
+                apply(&state, event)
+            }
+            Message::Done(serial, ok, words) if state.serial.get() == serial => {
+                state.finish(ok, words)
+            }
+            _ => {}
         })
     }
 
-    /// Whether something is already running.
     pub fn busy(&self) -> bool {
-        self.running.get() > 0
+        self.state.operation.borrow().is_some()
     }
 
-    /// Runs `work` on a thread, shows its progress, and calls `on_done` afterwards on the main
-    /// thread with the sentence the work returned.
-    pub fn run<W, C>(&self, words: &str, work: W, on_done: C)
+    pub fn run<W, C>(&self, words: &str, work: W, done: C)
     where
-        W: FnOnce(queue::Sender<Event>) -> Result<String> + Send + 'static,
+        W: FnOnce(Progress) -> Result<String> + Send + 'static,
         C: FnOnce(bool, String) + 'static,
     {
-        let work: Work = Box::new(work);
-        self.running.set(self.running.get() + 1);
-        self.widget.set_visible(true);
-        self.spinner.set_spinning(true);
-        self.bar.set_fraction(0.0);
-        self.bar.set_text(Some(words));
-        self.label.set_text(words);
-        self.callbacks.borrow_mut().push_back(Box::new(on_done));
+        self.run_operation(words, None, None, None, work, done);
+    }
 
+    pub fn run_operation<W, C>(
+        &self,
+        words: &str,
+        component: Option<String>,
+        package: Option<String>,
+        verb: Option<&'static str>,
+        work: W,
+        done: C,
+    ) where
+        W: FnOnce(Progress) -> Result<String> + Send + 'static,
+        C: FnOnce(bool, String) + 'static,
+    {
+        debug_assert!(!self.busy());
+        let serial = self.state.serial.get().wrapping_add(1);
+        self.state.serial.set(serial);
+        self.state.operation.replace(Some(Operation {
+            component,
+            package,
+            verb,
+            title: words.to_string(),
+            step: String::new(),
+            fraction: None,
+        }));
+        self.state.callback.replace(Some(Box::new(done)));
+        self.state.notify();
         let mut sender = self.sender.clone();
+        let progress = Progress {
+            serial,
+            sender: sender.clone(),
+        };
         let spawned = thread::Builder::new()
             .name("ufs-job".to_string())
             .spawn(move || {
-                let outcome = work(sender.clone());
-                // A job that failed still has a sentence to show: every variant of `Error` carries
-                // one saying what to do about it.
-                let (ok, words) = match outcome {
-                    Ok(words) => (true, words),
-                    Err(error) => (false, error.message()),
-                };
-                sender.send(Event::Done { ok, words });
+                let (ok, words) =
+                    match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| work(progress)))
+                    {
+                        Ok(Ok(words)) => (true, words),
+                        Ok(Err(error)) => (false, error.message()),
+                        Err(_) => (false, "The operation stopped unexpectedly.".to_string()),
+                    };
+                sender.send(Message::Done(serial, ok, words));
             });
         if spawned.is_err() {
-            // No thread means no job, and a strip that says "Installing" forever is a lie.
-            self.running.set(self.running.get() - 1);
-            self.widget.set_visible(false);
-            if let Some(done) = self.callbacks.borrow_mut().pop_front() {
-                done(
-                    false,
-                    "this process could not start a thread to work on".to_string(),
-                );
-            }
+            self.state
+                .finish(false, "Could not start the operation.".to_string());
         }
     }
 }
 
-impl Default for Jobs {
-    fn default() -> Self {
-        Self::new()
+#[derive(Clone)]
+pub struct Progress {
+    serial: u64,
+    sender: queue::Sender<Message>,
+}
+
+impl Progress {
+    pub fn send(&mut self, event: Event) {
+        self.sender.send(Message::Progress(self.serial, event));
     }
+}
+
+fn apply(state: &State, event: Event) {
+    {
+        let mut current = state.operation.borrow_mut();
+        let Some(operation) = current.as_mut() else {
+            return;
+        };
+        match event {
+            Event::Words(words) => operation.step = words,
+            Event::Fraction(fraction) => {
+                operation.fraction = fraction.is_finite().then(|| fraction.clamp(0.0, 1.0));
+            }
+        }
+    }
+    state.notify();
 }

@@ -267,6 +267,7 @@ mod tests {
                 version: "9.1".to_string(),
                 download_size: 1,
                 installed_size: 2,
+                update_pending: false,
                 installed_version: None,
                 scope: None,
                 runtime: None,

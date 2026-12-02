@@ -47,9 +47,27 @@ pub fn install(scope: Scope, remote: &str, triple: &str, progress: ProgressFn) -
     let installation = open(scope)?;
     let transaction = new_transaction(&installation)?;
     transaction
-        .add_install(remote, triple, &[])
+        .add_install(remote, &format!("app/{triple}"), &[])
         .map_err(|error| Error::parse("flatpak install", error.message()))?;
     run(transaction, progress)
+}
+
+/// Launches the exact app in the selected installation.
+pub fn launch(scope: Scope, triple: &str) -> Result<()> {
+    let reference = libflatpak::Ref::parse(&format!("app/{triple}"))
+        .map_err(|error| Error::parse("flatpak application", error.message()))?;
+    let name = reference
+        .name()
+        .ok_or_else(|| Error::parse("flatpak application", "Missing app ID"))?;
+    open(scope)?
+        .launch(
+            &name,
+            reference.arch().as_deref(),
+            reference.branch().as_deref(),
+            None,
+            None::<&gio::Cancellable>,
+        )
+        .map_err(|error| Error::parse("launching flatpak application", error.message()))
 }
 
 /// Removes one ref. Dependencies it pulled in are pruned by the same transaction, which is
@@ -58,7 +76,7 @@ pub fn uninstall(scope: Scope, triple: &str, progress: ProgressFn) -> Result<()>
     let installation = open(scope)?;
     let transaction = new_transaction(&installation)?;
     transaction
-        .add_uninstall(triple)
+        .add_uninstall(&format!("app/{triple}"))
         .map_err(|error| Error::parse("flatpak remove", error.message()))?;
     transaction.set_include_unused_uninstall_ops(true);
     run(transaction, progress)
@@ -78,7 +96,7 @@ pub fn update_all(scope: Scope, progress: ProgressFn) -> Result<usize> {
     let transaction = new_transaction(&installation)?;
     for triple in &pending {
         transaction
-            .add_update(triple, &[], None)
+            .add_update(&format!("app/{triple}"), &[], None)
             .map_err(|error| Error::parse("flatpak update", error.message()))?;
     }
     run(transaction, progress)?;
@@ -90,7 +108,7 @@ pub fn update(scope: Scope, triple: &str, progress: ProgressFn) -> Result<()> {
     let installation = open(scope)?;
     let transaction = new_transaction(&installation)?;
     transaction
-        .add_update(triple, &[], None)
+        .add_update(&format!("app/{triple}"), &[], None)
         .map_err(|error| Error::parse("flatpak update", error.message()))?;
     run(transaction, progress)
 }

@@ -405,12 +405,16 @@ impl Parts {
 
         let well = gtk::Box::new(gtk::Orientation::Vertical, 0);
         well.add_css_class("ufs-icon");
+        well.set_valign(gtk::Align::Center);
         let image = gtk::Image::new();
         image.set_pixel_size(48);
         image.set_visible(false);
         well.append(&image);
         let avatar = adw::Avatar::new(40, None::<&str>, true);
         avatar.set_show_initials(true);
+        avatar.set_halign(gtk::Align::Center);
+        avatar.set_valign(gtk::Align::Center);
+        avatar.set_vexpand(true);
         avatar.set_visible(false);
         well.append(&avatar);
         outer.append(&well);
@@ -511,6 +515,7 @@ mod tests {
             version: version.to_string(),
             download_size: 5 * 1024 * 1024,
             installed_size: 20 * 1024 * 1024,
+            update_pending: false,
             installed_version: installed.map(str::to_string),
             scope: if kind == SourceKind::Apk {
                 None

@@ -28,6 +28,7 @@ pub const CSS: &str = r"
 .ufs-grid child:hover, .ufs-grid child:selected { background: var(--view-bg-color); }
 button.ufs-feature { background: var(--card-bg-color); padding: 14px; border-radius: 15px; min-height: 64px; }
 button.ufs-feature:hover { background: var(--view-bg-color); }
+.ufs-feature-preview { background: alpha(currentColor, 0.045); border-radius: 8px; }
 .ufs-screenshot { background: var(--card-bg-color); border-radius: 12px; }
 button.ufs-hero { background: color-mix(in srgb, var(--accent-bg-color) 20%, var(--card-bg-color)); min-height: 160px; }
 /* The store's lists. The theme gives a selected row no corner at all, which reads
@@ -46,13 +47,10 @@ button.ufs-hero { background: color-mix(in srgb, var(--accent-bg-color) 20%, var
 box.ufs-icon {
     min-width: 48px;
     min-height: 48px;
-    border-radius: 12px;
-    background-color: alpha(currentColor, 0.05);
 }
 box.ufs-icon-large {
     min-width: 96px;
     min-height: 96px;
-    border-radius: 20px;
 }
 /* The category cards on the Explore page. They are buttons, so hover and active
    states come from the theme; what is left to say is that a card is a plate
@@ -62,17 +60,6 @@ button.ufs-card {
     padding: 12px;
     border-radius: 12px;
     background-color: alpha(currentColor, 0.035);
-}
-/* The strip above the page while a job runs, and while a refresh runs. Same
-   treatment the file manager gives its job strip: a hairline and a faint plate,
-   so it reads as chrome belonging to the header rather than as content. */
-box.ufs-jobs {
-    border-bottom: 1px solid alpha(currentColor, 0.12);
-    background-color: alpha(currentColor, 0.03);
-    padding: 6px 12px;
-}
-progressbar.ufs-job {
-    min-width: 200px;
 }
 /* The classifier's sentence: the store admitting how it decided an apk package is
    an application. Muted, because it explains a decision rather than making one. */

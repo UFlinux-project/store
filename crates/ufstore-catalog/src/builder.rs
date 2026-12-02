@@ -59,6 +59,7 @@ pub struct FlatpakOffer {
     pub id: String,
     /// The installed branch, when it is installed: the exact `x86_64/stable` triple, so an
     /// update from a different branch is visible rather than silently ignored.
+    pub update_pending: bool,
     pub installed_branch: Option<String>,
     pub name: Option<String>,
     pub summary: Option<String>,
@@ -406,6 +407,7 @@ impl CatalogBuilder {
             version: record.version.clone(),
             download_size: record.size,
             installed_size: record.installed_size,
+            update_pending: false,
             installed_version: installed_package.map(|package| package.version.clone()),
             scope: None,
             runtime: None,
@@ -511,6 +513,7 @@ impl CatalogBuilder {
             version: version_of_branch(&offer.branch),
             download_size: offer.download_size,
             installed_size: offer.installed_size,
+            update_pending: offer.update_pending,
             installed_version: offer.installed_branch.as_deref().map(version_of_branch),
             scope: Some(offer.scope),
             runtime: offer.runtime.clone(),
@@ -625,7 +628,7 @@ fn remote_label(origin: Origin, key: &str) -> String {
     match origin {
         Origin::Flathub => "Flathub".to_string(),
         Origin::Flatpark => "FlatPark".to_string(),
-        other => other.label().to_string().to_lowercase() + key,
+        _ => key.strip_prefix("flatpak:").unwrap_or(key).to_string(),
     }
 }
 
@@ -879,6 +882,7 @@ mod tests {
             origin: Origin::Flathub,
             branch: "vesktop/x86_64/stable".to_string(),
             id: "vesktop".to_string(),
+            update_pending: false,
             installed_branch: None,
             name: Some("Vesktop".to_string()),
             summary: Some("Voice chat for one community".to_string()),
@@ -921,6 +925,7 @@ mod tests {
             origin: Origin::Flathub,
             branch: "org.x.Y/x86_64/2.0".to_string(),
             id: "org.x.Y".to_string(),
+            update_pending: false,
             installed_branch: Some("org.x.Y/x86_64/1.9".to_string()),
             name: Some("Y".to_string()),
             summary: None,
@@ -954,6 +959,7 @@ mod tests {
             origin: Origin::Flathub,
             branch: "org.gnome.Platform/x86_64/49".to_string(),
             id: "org.gnome.Platform".to_string(),
+            update_pending: false,
             installed_branch: None,
             name: Some("GNOME Platform".to_string()),
             summary: None,

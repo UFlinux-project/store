@@ -30,6 +30,7 @@ pub struct InstalledRef {
     pub branch: String,
     /// The remote it came from, which flatpak records but can lose when a remote is removed.
     pub origin: Option<String>,
+    pub commit: Option<String>,
     pub installed_size: u64,
     /// The name and summary from the catalogue that was current when it was installed,
     /// which is what the Installed page shows before that remote's catalogue is downloaded.
@@ -52,12 +53,14 @@ impl InstalledRef {
 }
 
 /// One ref a remote offers.
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct AvailableRef {
     pub remote: String,
     pub name: String,
     pub arch: String,
     pub branch: String,
+    #[serde(default)]
+    pub commit: Option<String>,
     pub download_size: u64,
     pub installed_size: u64,
     pub end_of_life: Option<String>,
@@ -84,9 +87,11 @@ pub fn offers(
     components: &[ComponentMeta],
     remotes: &[RemoteEntry],
 ) -> Vec<FlatpakOffer> {
-    let by_id: std::collections::BTreeMap<&str, &ComponentMeta> = components
+    let by_id: std::collections::BTreeMap<_, &ComponentMeta> = components
         .iter()
-        .map(|component| (component.id.as_str(), component))
+        .filter_map(|component| {
+            ufstore_core::ComponentId::new(&component.id).map(|id| (id, component))
+        })
         .collect();
     let mut out = Vec::with_capacity(available.len() + installed.len());
 
@@ -94,10 +99,12 @@ pub fn offers(
         if !is_interesting(&offer.name) {
             continue;
         }
-        let component = by_id.get(offer.name.as_str()).copied();
+        let component =
+            ufstore_core::ComponentId::new(&offer.name).and_then(|id| by_id.get(&id).copied());
         let installed_match = installed.iter().find(|found| {
             found.name == offer.name
                 && found.arch == offer.arch
+                && found.branch == offer.branch
                 && found.origin.as_deref() == Some(&offer.remote)
         });
         if !component.is_some_and(ufstore_apk::ComponentMeta::is_application)
@@ -115,6 +122,10 @@ pub fn offers(
             origin: remote.map_or(Origin::ThirdParty, RemoteEntry::origin),
             branch: offer.triple(),
             id: offer.name.clone(),
+            update_pending: installed_match
+                .and_then(|found| found.commit.as_ref())
+                .zip(offer.commit.as_ref())
+                .is_some_and(|(installed, available)| installed != available),
             installed_branch: installed_match.map(InstalledRef::arch_branch),
             name: component
                 .map(|found| found.name.clone())
@@ -137,8 +148,8 @@ pub fn offers(
             // libflatpak does not say which runtime an application needs without fetching
             // its metadata per ref, and the download size already includes it.
             runtime: None,
-            scope: installed_match.map_or(Scope::System, |found| found.scope),
-            is_application: component.is_some_and(ComponentMeta::is_application),
+            scope: remote.map_or(Scope::System, |remote| remote.scope),
+            is_application: true,
             commands: Vec::new(),
         });
     }
@@ -151,17 +162,20 @@ pub fn offers(
         let offered = available.iter().any(|offer| {
             offer.name == found.name
                 && offer.arch == found.arch
+                && offer.branch == found.branch
                 && offer.remote == found.origin.clone().unwrap_or_default()
         });
         if offered {
             continue;
         }
-        let component = by_id.get(found.name.as_str()).copied();
+        let component =
+            ufstore_core::ComponentId::new(&found.name).and_then(|id| by_id.get(&id).copied());
         out.push(FlatpakOffer {
             remote_key: crate::source_key(found.origin.as_deref().unwrap_or("unknown")),
             origin: Origin::ThirdParty,
             branch: found.triple(),
             id: found.name.clone(),
+            update_pending: false,
             installed_branch: Some(found.arch_branch()),
             name: component
                 .map(|meta| meta.name.clone())
@@ -180,7 +194,7 @@ pub fn offers(
             installed_size: found.installed_size,
             runtime: None,
             scope: found.scope,
-            is_application: component.is_some_and(ComponentMeta::is_application),
+            is_application: true,
             commands: Vec::new(),
         });
     }
@@ -236,6 +250,7 @@ mod tests {
             name: name.to_string(),
             arch: "x86_64".to_string(),
             branch: branch.to_string(),
+            commit: None,
             download_size: 40_000_000,
             installed_size: 120_000_000,
             end_of_life: None,
@@ -247,6 +262,7 @@ mod tests {
             name: name.to_string(),
             arch: "x86_64".to_string(),
             branch: branch.to_string(),
+            commit: None,
             origin: Some(origin.to_string()),
             installed_size: 111_000_000,
             appdata_name: None,
@@ -319,29 +335,32 @@ mod tests {
     }
 
     #[test]
-    fn an_installed_application_carries_its_installed_version_and_its_scope() {
+    fn refs_keep_installed_scope_and_same_branch_update_state() {
+        let mut found = installed("org.inkscape.Inkscape", "flathub", "stable");
+        found.scope = Scope::User;
+        found.commit = Some("old-commit".into());
+        let mut next = available("flathub", "org.inkscape.Inkscape", "stable");
+        next.commit = Some("new-commit".into());
+        let beta = available("flathub", "org.inkscape.Inkscape", "beta");
+        let mut remotes = remotes();
+        remotes[0].scope = Scope::User;
         let out = offers(
-            &[{
-                let mut found = installed("org.inkscape.Inkscape", "flathub", "1.4.0");
-                found.scope = Scope::User;
-                found
-            }],
-            &[available("flathub", "org.inkscape.Inkscape", "1.4.2")],
+            &[found],
+            &[next, beta],
             &[component(
-                "org.inkscape.Inkscape",
+                "org.inkscape.Inkscape.desktop",
                 "desktop-application",
                 "Inkscape",
             )],
-            &remotes(),
+            &remotes,
         );
-        assert_eq!(out.len(), 1, "one offer, not one per side of the join");
-        assert_eq!(out[0].installed_branch.as_deref(), Some("x86_64/1.4.0"));
-        assert_eq!(
-            out[0].scope,
-            Scope::User,
-            "the copy on the machine is the user's"
-        );
-        assert_eq!(out[0].installed_size, 111_000_000, "what it takes up now");
+        assert_eq!(out.len(), 2);
+        assert!(out[0].update_pending);
+        assert_eq!(out[0].installed_branch.as_deref(), Some("x86_64/stable"));
+        assert_eq!(out[0].scope, Scope::User);
+        assert_eq!(out[1].scope, Scope::User);
+        assert_eq!(out[1].installed_branch, None);
+        assert!(!out[1].update_pending);
     }
 
     #[test]
@@ -409,8 +428,8 @@ mod tests {
         assert_eq!(out.len(), 1);
         assert_eq!(out[0].name.as_deref(), Some("Example Tool"));
         assert!(
-            !out[0].is_application,
-            "without a component saying application, the store does not claim it"
+            out[0].is_application,
+            "the installed refs provided by libflatpak already identify applications"
         );
     }
 
