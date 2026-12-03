@@ -38,10 +38,10 @@ default-members = [
 [workspace.package]
 version = "0.1.0"
 edition = "2024"
-# 1.96 is what Alpine 3.24 ships as `rust`/`cargo` (1.96.1 at the time of
-# writing). The channel in rust-toolchain.toml is a floor, not an exact pin:
-# abuild has to keep working with whatever community carries.
-rust-version = "1.96"
+# 1.100 is what Alpine 3.25 ships as `rust`/`cargo`. The channel in
+# rust-toolchain.toml is a floor, not an exact pin: abuild has to keep
+# working with whatever community carries.
+rust-version = "1.100"
 license = "GPL-3.0-only"
 repository = "https://github.com/UFlinux-project/store"
 authors = ["UFLinux contributors <noreply@example.invalid>"]
@@ -61,7 +61,8 @@ ufstore-flatpak = { path = "crates/ufstore-flatpak" }
 # cannot appear in this dependency graph at all. Both bindings link the one
 # system libgtk-4.so.1 and libadwaita-1.so.0.
 #
-# The store sidebar uses libadwaita 1.9, which Alpine 3.24 provides.
+# The store sidebar uses libadwaita 1.9; Alpine 3.25 ships 1.10, which clears
+# that floor.
 # Named `gtk` and `adw`, with `package` pointing at the real crate names, because that is how the
 # file manager's workspace names them and the two applications are meant to be read side by side:
 # `adw::ToastOverlay` in both, not `libadwaita::ToastOverlay` in one.
@@ -70,7 +71,7 @@ adw = { package = "libadwaita", version = "0.8", default-features = false, featu
 gio = { version = "0.21", default-features = false, features = ["v2_78"] }
 glib = { version = "0.21", default-features = false }
 # The binding crate's version features are a floor on libflatpak itself. 1.15.4
-# is below both the 1.16.6 Alpine 3.24 ships and what a development host carries,
+# is below both the 1.18.6 Alpine 3.25 ships and what a development host carries,
 # and it is where the installation-list and transaction APIs we use settled.
 libflatpak = { version = "0.7", default-features = false, features = ["v1_15_4"] }
 

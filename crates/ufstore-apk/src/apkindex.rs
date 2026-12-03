@@ -257,7 +257,7 @@ mod tests {
         let text = TWO_RECORDS.as_bytes();
         let packed = tar_gz(&[
             ("APKINDEX", text),
-            ("DESCRIPTION", b"v3.24.0-1\n".as_slice()),
+            ("DESCRIPTION", b"v3.25.0-1\n".as_slice()),
         ]);
         let index = ApkIndex::from_tar_gz(&packed).expect("parse");
         assert_eq!(index.len(), 2);
@@ -267,7 +267,7 @@ mod tests {
     fn a_signature_and_a_note_are_ignored() {
         let packed = tar_gz(&[
             (".SIGN.RSA.alpine-devel.rsa.pub", b"not an index".as_slice()),
-            ("DESCRIPTION", b"v3.24.0\n".as_slice()),
+            ("DESCRIPTION", b"v3.25.0\n".as_slice()),
             ("APKINDEX", TWO_RECORDS.as_bytes()),
         ]);
         assert_eq!(ApkIndex::from_tar_gz(&packed).expect("parse").len(), 2);
@@ -291,7 +291,7 @@ mod tests {
 
     #[test]
     fn an_archive_without_an_index_is_an_error_that_says_so() {
-        let packed = tar_gz(&[("DESCRIPTION", b"v3.24.0\n".as_slice())]);
+        let packed = tar_gz(&[("DESCRIPTION", b"v3.25.0\n".as_slice())]);
         let error = ApkIndex::from_tar_gz(&packed).expect_err("must fail");
         assert!(
             error.message().contains("APKINDEX"),

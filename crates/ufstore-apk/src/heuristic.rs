@@ -14,12 +14,12 @@
 //! 1. **A package whose `o:` differs from its `P:` is a subpackage of someone else's
 //!    aport.** `htop-doc` and `abseil-cpp-base` are not programs, and the field that
 //!    says so is in every index. This one rule removes two thirds of a real index:
-//!    Alpine 3.24's `main` for `x86_64` holds 5964 records and 1648 are primary.
+//!    Alpine 3.25's `main` for `x86_64` holds 6100 records and 1671 are primary.
 //! 2. **A record with an `i:` field is a split subpackage**, installed only because a
 //!    group was asked for. It is the same fact as rule 1, stated by a different
 //!    field, and it catches the subpackages that share their origin's name.
 //! 3. **A name ending in a known split suffix is a subpackage by convention.**
-//!    `-dev`, `-doc`, `-libs`, `-openrc`, `-static`, `-lang`. Six records in a real
+//!    `-dev`, `-doc`, `-libs`, `-openrc`, `-static`, `-lang`. Five records in a real
 //!    `main` index pass rules 1 and 2 and are caught here, which is why the rule is
 //!    kept even though it duplicates the first two.
 //! 4. **A base-system package is not a choice a person made.** `busybox`, `apk-tools`,
@@ -28,7 +28,7 @@
 //!    are never applications either.
 //! 5. **A package that installs an executable, or that ships a metainfo component, is
 //!    an application.** `p:cmd:htop=3.5.3-r0` is apk saying "this package puts `htop`
-//!    on the path", and 682 of the 1648 primary records in a real `main` index say
+//!    on the path", and 695 of the 1671 primary records in a real `main` index say
 //!    it. A metainfo file says something stronger and wins where both exist.
 //! 6. **Everything else is a component:** a library, a font, a data file, a shell
 //!    completion. It is listed when a person asks to see all packages and never

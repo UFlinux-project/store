@@ -215,7 +215,7 @@ fn split_tag(body: &str) -> (Option<String>, Option<&str>) {
     (None, (!body.is_empty()).then_some(body))
 }
 
-/// A bare `/srv/mirror/v3.24/main` line is a local copy of whatever it mirrors, and
+/// A bare `/srv/mirror/v3.25/main` line is a local copy of whatever it mirrors, and
 /// classification needs a scheme to have anything to match on.
 fn normalize_for_classification(url: &str, _file: &Path) -> String {
     if url.contains("://") {
@@ -362,12 +362,12 @@ mod tests {
 
     const DISTRO_FILE: &str = "\
 # UFLinux system repositories
-https://repo.uflinux.org/apk/v3.24/uflinux
-https://dl-cdn.alpinelinux.org/alpine/v3.24/main
-https://dl-cdn.alpinelinux.org/alpine/v3.24/community
-#https://dl-cdn.alpinelinux.org/alpine/v3.24/testing
-@local file:///srv/mirror/v3.24/local
-https://repo.uflinux.org/apk/v3.24/kernel/x86_64/Packages.adb
+https://repo.uflinux.org/apk/v3.25/uflinux
+https://dl-cdn.alpinelinux.org/alpine/v3.25/main
+https://dl-cdn.alpinelinux.org/alpine/v3.25/community
+#https://dl-cdn.alpinelinux.org/alpine/v3.25/testing
+@local file:///srv/mirror/v3.25/local
+https://repo.uflinux.org/apk/v3.25/kernel/x86_64/Packages.adb
 ";
 
     fn parsed(text: &str) -> Vec<RepoLine> {
@@ -378,7 +378,7 @@ https://repo.uflinux.org/apk/v3.24/kernel/x86_64/Packages.adb
     fn every_kind_of_line_is_understood() {
         let lines = parsed(DISTRO_FILE);
         assert_eq!(lines.len(), 6, "the header comment is not a repository");
-        assert_eq!(lines[0].url, "https://repo.uflinux.org/apk/v3.24/uflinux");
+        assert_eq!(lines[0].url, "https://repo.uflinux.org/apk/v3.25/uflinux");
         assert!(lines[0].enabled);
         assert_eq!(lines[0].origin, Origin::UflinuxDistro);
         assert_eq!(lines[0].line_number, 2);
@@ -439,12 +439,12 @@ https://repo.uflinux.org/apk/v3.24/kernel/x86_64/Packages.adb
         let mut lines = read_editable_from(DISTRO_FILE);
         assert!(set_enabled(
             &mut lines,
-            "https://dl-cdn.alpinelinux.org/alpine/v3.24/testing",
+            "https://dl-cdn.alpinelinux.org/alpine/v3.25/testing",
             true
         ));
         assert!(!set_enabled(
             &mut lines,
-            "https://dl-cdn.alpinelinux.org/alpine/v3.24/main",
+            "https://dl-cdn.alpinelinux.org/alpine/v3.25/main",
             true
         ));
         let text = render(&lines);
@@ -452,17 +452,17 @@ https://repo.uflinux.org/apk/v3.24/kernel/x86_64/Packages.adb
             text.starts_with("# UFLinux system repositories\n"),
             "{text}"
         );
-        assert!(text.contains("https://dl-cdn.alpinelinux.org/alpine/v3.24/testing\n"));
-        assert!(text.contains("@local file:///srv/mirror/v3.24/local\n"));
-        assert!(!text.contains("#https://dl-cdn.alpinelinux.org/alpine/v3.24/testing"));
+        assert!(text.contains("https://dl-cdn.alpinelinux.org/alpine/v3.25/testing\n"));
+        assert!(text.contains("@local file:///srv/mirror/v3.25/local\n"));
+        assert!(!text.contains("#https://dl-cdn.alpinelinux.org/alpine/v3.25/testing"));
 
         // And back again.
         assert!(set_enabled(
             &mut lines,
-            "https://dl-cdn.alpinelinux.org/alpine/v3.24/testing",
+            "https://dl-cdn.alpinelinux.org/alpine/v3.25/testing",
             false
         ));
-        assert!(render(&lines).contains("#https://dl-cdn.alpinelinux.org/alpine/v3.24/testing"));
+        assert!(render(&lines).contains("#https://dl-cdn.alpinelinux.org/alpine/v3.25/testing"));
     }
 
     #[test]
@@ -472,9 +472,9 @@ https://repo.uflinux.org/apk/v3.24/kernel/x86_64/Packages.adb
         assert_eq!(lines.len(), 7);
         assert!(!add(
             &mut lines,
-            "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/"
+            "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/"
         ));
-        assert!(add(&mut lines, "https://example.invalid/repo/v3.24/extra"));
+        assert!(add(&mut lines, "https://example.invalid/repo/v3.25/extra"));
         assert_eq!(lines.len(), 8);
     }
 
@@ -483,11 +483,11 @@ https://repo.uflinux.org/apk/v3.24/kernel/x86_64/Packages.adb
         let mut lines = read_editable_from(DISTRO_FILE);
         assert!(remove(
             &mut lines,
-            "https://dl-cdn.alpinelinux.org/alpine/v3.24/community"
+            "https://dl-cdn.alpinelinux.org/alpine/v3.25/community"
         ));
         assert!(!remove(
             &mut lines,
-            "https://dl-cdn.alpinelinux.org/alpine/v3.24/community"
+            "https://dl-cdn.alpinelinux.org/alpine/v3.25/community"
         ));
         let text = render(&lines);
         assert!(!text.contains("community"));

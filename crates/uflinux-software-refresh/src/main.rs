@@ -693,7 +693,7 @@ mod tests {
     #[test]
     fn a_repository_line_is_named_after_the_last_part_of_its_url() {
         let line = ufstore_apk::repositories::RepoLine {
-            url: "https://dl-cdn.alpinelinux.org/alpine/v3.24/community".to_string(),
+            url: "https://dl-cdn.alpinelinux.org/alpine/v3.25/community".to_string(),
             tag: None,
             enabled: true,
             file: std::path::PathBuf::from("/etc/apk/repositories"),

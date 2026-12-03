@@ -235,7 +235,7 @@ mod tests {
             "warning"
         );
         assert_eq!(
-            parsed("fetch https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/APKINDEX.tar.gz")
+            parsed("fetch https://dl-cdn.alpinelinux.org/alpine/v3.25/main/x86_64/APKINDEX.tar.gz")
                 ["stage"],
             "fetching"
         );

@@ -766,8 +766,8 @@ mod tests {
     fn a_warm_refresh_asked_at_once_is_quicker_than_asked_in_turn() {
         let fetch = Fetch::new();
         let indexes = [
-            "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/APKINDEX.tar.gz",
-            "https://dl-cdn.alpinelinux.org/alpine/v3.24/community/x86_64/APKINDEX.tar.gz",
+            "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/x86_64/APKINDEX.tar.gz",
+            "https://dl-cdn.alpinelinux.org/alpine/v3.25/community/x86_64/APKINDEX.tar.gz",
             "https://dl.flathub.org/repo/appstream/x86_64/appstream.xml.gz",
         ];
 

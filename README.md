@@ -81,8 +81,8 @@ installation may add.
 
 ## Building and testing
 
-The GUI uses libadwaita 1.9 and GTK 4.18 or later. The workspace needs the toolchain `rust-toolchain.toml` names — 1.96, which is
-what Alpine 3.24 ships as `rust`. On a development host that is the rustup
+The GUI uses libadwaita 1.9 and GTK 4.18 or later. The workspace needs the toolchain `rust-toolchain.toml` names — 1.100, which is
+what Alpine 3.25 ships as `rust`. On a development host that is the rustup
 install rather than whatever `cargo` happens to be on `PATH`:
 
 ```sh

@@ -138,12 +138,12 @@ mod tests {
     #[test]
     fn an_index_url_is_the_component_then_the_arch_then_the_file() {
         assert_eq!(
-            index_url("https://dl-cdn.alpinelinux.org/alpine/v3.24/main", "x86_64"),
-            "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/APKINDEX.tar.gz"
+            index_url("https://dl-cdn.alpinelinux.org/alpine/v3.25/main", "x86_64"),
+            "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/x86_64/APKINDEX.tar.gz"
         );
         assert_eq!(
-            index_url("file:///srv/alpine/v3.24/community/", "aarch64"),
-            "file:///srv/alpine/v3.24/community/aarch64/APKINDEX.tar.gz",
+            index_url("file:///srv/alpine/v3.25/community/", "aarch64"),
+            "file:///srv/alpine/v3.25/community/aarch64/APKINDEX.tar.gz",
             "a trailing slash is tolerated and never doubled"
         );
     }

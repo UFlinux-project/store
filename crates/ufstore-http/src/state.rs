@@ -374,7 +374,7 @@ mod tests {
         let path = scratch("round");
         let mut state = FetchState::default();
         state.insert(
-            "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/APKINDEX.tar.gz",
+            "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/x86_64/APKINDEX.tar.gz",
             FetchRecord {
                 etag: Some("W/\"abc\"".to_string()),
                 last_modified: Some("Wed, 01 Jan 2025 00:00:00 GMT".to_string()),
@@ -388,7 +388,7 @@ mod tests {
         let loaded = FetchState::load_from(&path);
         assert_eq!(loaded, state);
         let record = loaded
-            .get("https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/APKINDEX.tar.gz")
+            .get("https://dl-cdn.alpinelinux.org/alpine/v3.25/main/x86_64/APKINDEX.tar.gz")
             .expect("entry");
         assert_eq!(record.etag.as_deref(), Some("W/\"abc\""));
         assert_eq!(record.bytes, 1234);

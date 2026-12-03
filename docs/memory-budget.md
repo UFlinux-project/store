@@ -176,8 +176,8 @@ bulk figure, and the conditional figure above.
 Where kTLS is not there, nothing is worse: a kernel built without `CONFIG_TLS`, a
 negotiated cipher the kernel does not implement (TLS 1.3 with ChaCha20-Poly1305, for one,
 which matters on the ARM machines), and a libssl built without `enable-ktls` all cost the
-offload and nothing else. Alpine's OpenSSL is built with it, in 3.21's 3.3.7 and 3.24's
-3.5.9 alike - so the option is still there for whoever next wants to own a socket for
+offload and nothing else. Alpine's OpenSSL is built with it, in 3.21's 3.3.7 and 3.25's
+3.5.10 alike - so the option is still there for whoever next wants to own a socket for
 another reason.
 
 ## What was not optimised, and what that costs

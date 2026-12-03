@@ -113,8 +113,8 @@ mod tests {
 
     const DISTRO: &str = "\
 # UFLinux system repositories
-https://dl-cdn.alpinelinux.org/alpine/v3.24/main
-https://repo.uflinux.org/apk/v3.24/uflinux
+https://dl-cdn.alpinelinux.org/alpine/v3.25/main
+https://repo.uflinux.org/apk/v3.25/uflinux
 ";
 
     const APPS: &str = "https://repo.uflinux.org/apk/apps";
@@ -162,7 +162,7 @@ https://repo.uflinux.org/apk/v3.24/uflinux
         // An address apk already reads, from whichever file listed it first, is nothing
         // to write twice - and a trailing slash is the only difference apk ignores.
         let etc = fixture("already");
-        let url = "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/";
+        let url = "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/";
         assert!(
             !apply(&RepositoryEdit::Add {
                 url: url.to_string()
@@ -202,7 +202,7 @@ https://repo.uflinux.org/apk/v3.24/uflinux
             .expect("an enable")
         );
         assert!(body(&file()).contains(&format!("{APPS}\n")));
-        assert!(body(&etc.join("apk/repositories")).contains("alpine/v3.24/main"));
+        assert!(body(&etc.join("apk/repositories")).contains("alpine/v3.25/main"));
 
         assert!(
             apply(&RepositoryEdit::Remove {
@@ -226,7 +226,7 @@ https://repo.uflinux.org/apk/v3.24/uflinux
         // Enabling or removing a line the distro configured is a request that must not
         // be quietly dropped: a switch that does nothing reads as a broken switch.
         let error = apply(&RepositoryEdit::Disable {
-            url: "https://dl-cdn.alpinelinux.org/alpine/v3.24/main".to_string(),
+            url: "https://dl-cdn.alpinelinux.org/alpine/v3.25/main".to_string(),
         })
         .expect_err("the store does not own that line");
         let sentence = error.message();

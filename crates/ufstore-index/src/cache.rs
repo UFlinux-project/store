@@ -122,7 +122,7 @@ mod tests {
             key: key.to_string(),
             kind: SourceKind::Apk,
             title: "main".to_string(),
-            url: Some("https://mirror/v3.24/main".to_string()),
+            url: Some("https://mirror/v3.25/main".to_string()),
             origin: Origin::Alpine,
             enabled: true,
             managed: true,

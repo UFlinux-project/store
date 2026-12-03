@@ -255,19 +255,19 @@ mod tests {
     #[test]
     fn known_hosts_are_recognised() {
         assert_eq!(
-            classify_url("https://apps-repo.uflinux.org/apk/v3.24/uflinux-apps"),
+            classify_url("https://apps-repo.uflinux.org/apk/v3.25/uflinux-apps"),
             Origin::UflinuxApps
         );
         assert_eq!(
-            classify_url("https://repo.uflinux.org/apk/v3.24/uflinux"),
+            classify_url("https://repo.uflinux.org/apk/v3.25/uflinux"),
             Origin::UflinuxDistro
         );
         assert_eq!(
-            classify_url("https://repo.uflinux.org/apk/v3.24/kernel/x86_64/Packages.adb"),
+            classify_url("https://repo.uflinux.org/apk/v3.25/kernel/x86_64/Packages.adb"),
             Origin::UflinuxKernel
         );
         assert_eq!(
-            classify_url("https://dl-cdn.alpinelinux.org/alpine/v3.24/main"),
+            classify_url("https://dl-cdn.alpinelinux.org/alpine/v3.25/main"),
             Origin::Alpine
         );
         assert_eq!(
@@ -285,7 +285,7 @@ mod tests {
         // The host decides: only the project's own host counts as the project's
         // own repository.
         assert_eq!(
-            classify_url("https://example.invalid/apps-repo.uflinux.org/apk/v3.24/uflinux-apps"),
+            classify_url("https://example.invalid/apps-repo.uflinux.org/apk/v3.25/uflinux-apps"),
             Origin::ThirdParty
         );
         assert_eq!(classify_url("not a url"), Origin::ThirdParty);
@@ -295,7 +295,7 @@ mod tests {
     #[test]
     fn a_port_and_a_username_do_not_confuse_the_host() {
         assert_eq!(
-            classify_url("https://user@dl-cdn.alpinelinux.org:443/alpine/v3.24/community"),
+            classify_url("https://user@dl-cdn.alpinelinux.org:443/alpine/v3.25/community"),
             Origin::Alpine
         );
     }
