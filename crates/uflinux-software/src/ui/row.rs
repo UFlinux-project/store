@@ -16,7 +16,7 @@
 //! The icon well is the one piece of custom drawing here. Upstream artwork is missing often
 //! enough that its absence has to look designed: the well is a fixed square and what fills it
 //! — a cached download, a themed icon, or the first letter of the name — is decided by
-//! [`IconSpec::for_entry`]. That is a function rather than widget code precisely so it can be
+//! [`widget_icon`]. That is a function rather than widget code precisely so it can be
 //! tested without a display.
 
 use std::path::PathBuf;
@@ -42,40 +42,6 @@ pub enum IconSpec {
     IconName(String),
     /// Nothing to draw: the first letter of the name, on the plate the CSS gives the well.
     Letter(char),
-}
-
-impl IconSpec {
-    /// Decides what an entry's icon field means.
-    ///
-    /// `cached` maps a URL to the file the store has already downloaded and returns `None`
-    /// for anything it does not have. A URL that has not arrived yet is a letter rather than
-    /// a broken image: the fetch happens on the worker and the row is rebuilt when it lands.
-    pub fn for_entry(entry: &AppEntry, cached: impl Fn(&str) -> Option<PathBuf>) -> Self {
-        let Some(icon) = entry.icon() else {
-            return Self::Letter(letter(&entry.name));
-        };
-        if is_url(icon) {
-            return match cached(icon) {
-                Some(file) => Self::File(file),
-                None => Self::Letter(letter(&entry.name)),
-            };
-        }
-        if icon.starts_with('/') {
-            let path = PathBuf::from(icon);
-            return if path.is_file() {
-                Self::File(path)
-            } else {
-                Self::Letter(letter(&entry.name))
-            };
-        }
-        // A themed name has to exist in the theme. Otherwise GTK draws its own missing-image
-        // icon, which is a louder failure than a letter on a plate.
-        if theme_has(icon) {
-            Self::IconName(icon.to_string())
-        } else {
-            Self::Letter(letter(&entry.name))
-        }
-    }
 }
 
 pub fn widget_icon(entry: &AppEntry) -> IconSpec {
@@ -150,8 +116,7 @@ fn is_url(icon: &str) -> bool {
     icon.starts_with("https://") || icon.starts_with("http://")
 }
 
-/// Whether the current icon theme knows this name. False when there is no display, which is
-/// what lets a test call [`IconSpec::for_entry`] and expect a letter.
+/// Called on the GTK thread when binding an icon.
 fn theme_has(name: &str) -> bool {
     gtk::gdk::Display::default()
         .is_some_and(|display| gtk::IconTheme::for_display(&display).has_icon(name))
@@ -184,14 +149,14 @@ impl Default for RowData {
 }
 
 impl RowData {
-    /// A row for an entry, consulting `cached` for downloaded artwork.
-    pub fn for_entry(entry: &AppEntry, cached: impl Fn(&str) -> Option<PathBuf>) -> Self {
+    /// Keep theme lookups on GTK and all file access on the artwork workers.
+    pub fn for_entry(entry: &AppEntry) -> Self {
         Self {
             id: entry.id.as_str().to_string(),
             title: entry.name.clone(),
             subtitle: entry.summary.clone(),
             badge: badge_for(entry),
-            icon: IconSpec::for_entry(entry, cached),
+            icon: widget_icon(entry),
         }
     }
 
@@ -433,6 +398,10 @@ impl Parts {
         subtitle.set_xalign(0.0);
         subtitle.set_ellipsize(gtk::pango::EllipsizeMode::End);
         subtitle.set_lines(2);
+        subtitle.set_wrap(true);
+        subtitle.set_wrap_mode(gtk::pango::WrapMode::WordChar);
+        title.set_max_width_chars(23);
+        subtitle.set_max_width_chars(26);
         text.append(&subtitle);
         outer.append(&text);
 
@@ -441,7 +410,9 @@ impl Parts {
         badge.add_css_class("caption");
         badge.set_valign(gtk::Align::Center);
         badge.set_visible(false);
-        outer.append(&badge);
+        badge.set_halign(gtk::Align::Start);
+        badge.add_css_class("accent");
+        text.append(&badge);
 
         (
             outer,
@@ -529,46 +500,27 @@ mod tests {
 
     #[test]
     fn an_entry_with_no_artwork_falls_back_to_a_letter_and_not_a_broken_image() {
-        let spec = IconSpec::for_entry(&entry("org.example.App", "Inkscape", &[]), |_| None);
-        assert_eq!(spec, IconSpec::Letter('I'));
-        // The letter exists so that a missing icon is not a hole in the layout: this row is
-        // exactly as wide and as tall as one with artwork.
-        let lower = IconSpec::for_entry(&entry("org.x.y", "zygote", &[]), |_| None);
         assert_eq!(
-            lower,
-            IconSpec::Letter('Z'),
-            "the letter is upper-cased, so it reads as an initial and not as a typo"
+            widget_icon(&entry("org.example.App", "Inkscape", &[])),
+            IconSpec::Letter('I')
         );
-        // An icon that is still being fetched has to look like the design rather than like a
-        // failure: a page of broken-image icons is worse than a page of letters.
+        assert_eq!(
+            widget_icon(&entry("org.x.y", "zygote", &[])),
+            IconSpec::Letter('Z')
+        );
         let url = "https://dl.flathub.org/repo/icons/hex/org.gimp.GIMP.png";
-        let with_url = entry("org.gimp.GIMP", "GIMP", &[url]);
         assert_eq!(
-            IconSpec::for_entry(&with_url, |_| None),
-            IconSpec::Letter('G'),
-            "an artwork that has not arrived is the same as no artwork"
+            widget_icon(&entry("gimp", "GIMP", &[url])),
+            IconSpec::Remote(url.into())
         );
-        let cached = PathBuf::from("/tmp/gimp.png");
         assert_eq!(
-            IconSpec::for_entry(&with_url, |_| Some(cached.clone())),
-            IconSpec::File(cached),
-            "once the download has landed the row uses it"
+            widget_icon(&entry("htop", "htop", &["htop"])),
+            IconSpec::IconName("htop".into())
         );
-        // `htop` as an icon field means the theme's `htop`. Reading it as a path would look for
-        // `./htop`, find nothing, and lose every themed icon on the machine. A test has no
-        // display, so the theme says no and the letter stands in; what is pinned down is that
-        // the name was never opened as a file.
-        let themed = IconSpec::for_entry(&entry("htop", "htop", &["htop"]), |_| None);
-        assert!(
-            matches!(themed, IconSpec::IconName(_) | IconSpec::Letter('H')),
-            "a themed name is resolved by the theme or replaced by a letter, never opened: \
-             {themed:?}"
-        );
-        let missing = entry("org.x.Y", "X", &["/definitely/not/here.png"]);
+        let path = "/definitely/not/here.png";
         assert_eq!(
-            IconSpec::for_entry(&missing, |_| None),
-            IconSpec::Letter('X'),
-            "a path that is not there is the same as no artwork at all"
+            widget_icon(&entry("x", "X", &[path])),
+            IconSpec::File(path.into())
         );
     }
 
@@ -577,14 +529,13 @@ mod tests {
         let apk = version_line(&offering(SourceKind::Apk, "1.2.3", None));
         assert!(apk.starts_with("version 1.2.3 · "), "{apk}");
         assert!(apk.contains("MiB"), "{apk}");
-        assert!(apk.contains("UFLinux"), "{apk}");
+        assert!(apk.contains("UFlinux"), "{apk}");
         let flatpak = version_line(&offering(SourceKind::Flatpak, "2.0", None));
         assert!(flatpak.contains("Flathub"), "{flatpak}");
         assert!(flatpak.contains("for all users"), "{flatpak}");
         // The detail clause is how a page puts that line under a row, and a row whose entry has
         // no summary still has to say the version rather than nothing.
-        let row =
-            RowData::for_entry(&entry("org.example.App", "App", &[]), |_| None).with_detail(&apk);
+        let row = RowData::for_entry(&entry("org.example.App", "App", &[])).with_detail(&apk);
         assert_eq!(row.subtitle, format!("does the thing · {apk}"));
     }
 

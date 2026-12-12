@@ -8,7 +8,7 @@
 //!
 //! So two things, both of which look like polish and are not:
 //!
-//! - **A pause before acting.** One hundred and twenty milliseconds, which is about how long a
+//! - **A pause before acting.** Seventy-five milliseconds, which is about how long a
 //!   person pausing to look at the word they have typed takes, and about a tenth of how long
 //!   they notice a list taking to appear.
 //! - **A generation number on every request.** A reply whose generation is older than the box's
@@ -30,7 +30,7 @@ use adw::prelude::*;
 use glib::source::SourceId;
 
 /// How long the store waits after the last keystroke.
-pub const PAUSE: Duration = Duration::from_millis(120);
+pub const PAUSE: Duration = Duration::from_millis(75);
 
 /// The state behind the box.
 #[derive(Clone)]
@@ -155,10 +155,9 @@ fn due_at(inner: &Inner, now: Instant) -> Option<(String, u64)> {
 pub fn entry(debounce: &Debounce) -> gtk::SearchEntry {
     let entry = gtk::SearchEntry::new();
     entry.set_placeholder_text(Some("Search applications"));
-    entry.set_width_chars(18);
-    entry.set_search_delay(0);
+    entry.set_width_chars(10);
     let fired = debounce.clone();
-    entry.connect_search_changed(move |entry| fired.typed(&entry.text()));
+    entry.connect_changed(move |entry| fired.typed(&entry.text()));
     let cleared = debounce.clone();
     entry.connect_stop_search(move |entry| {
         if !entry.text().is_empty() {

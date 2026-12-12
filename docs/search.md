@@ -61,13 +61,15 @@ application page shows:
 - **Component**: everything else, which is most of a Linux distribution: libraries,
   headers, locales, documentation, fonts, and the `-dev` and `-doc` of both.
 
-The tiers matter because the store shows applications by default. Showing all 28,663
-entries is a checkbox, not a different program, but the first screen a person sees should
-not be `libidn2` and `openrc-logupd`.
+Store search and All Apps include applications by default. **Show Packages**
+includes the other two kinds, even when the search index is unavailable.
+Category pages stay focused on apps. The classification reason appears in
+**Technical Details** on the app page.
 
-The classifier's decision is never silent: each entry carries the sentence explaining it,
-and the page shows it in muted text under the summary. A store that hides an application
-without saying why gets blamed for the repository.
+Search waits 75 ms after the last edit. Pressing Enter submits immediately.
+The worker collects the current page and total count in one Tantivy query.
+For browsing it caches row positions per catalogue, so scrolling can request
+the next 120 entries without decoding every preceding entry.
 
 ## Names that do not match
 

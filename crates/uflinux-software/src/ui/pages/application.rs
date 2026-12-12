@@ -1,24 +1,5 @@
-//! One application, everything the store knows about it, and one button.
-//!
-//! The page answers three questions in this order, and the order is why the widget tree below
-//! looks the way it does: what is this, does the machine have it, and where would it come from.
-//! Then the store's own answer, the classifier's sentence about why this entry is filed where it
-//! is, in muted text under the summary rather than as a badge: it explains a decision and does not
-//! make one, and an apk package with no metainfo file is filed by heuristics whether or not the
-//! page says so.
-//!
-//! Below that are the facts a person checks before pressing the button: version, size, source,
-//! license, homepage, and the long description. The source chooser lists every offering, not only
-//! the installable ones, and picking one is a pin — it is written to the preferences and it is
-//! what the next install reads. A store that preferred flatpak on Tuesday and apk on Thursday
-//! would not be trusted with the button above it.
-//!
-//! The button is Install, Update, Remove, Open, or nothing, and which one it is comes from the
-//! catalog's own `status()` for the current preferences. A flatpak that would go to the machine's
-//! installation has a plainer button beside it, offering the person's own installation instead,
-//! because those are two different answers and only one of them needs a password. The page
-//! therefore cannot disagree with the row that led here, because both read the same field of the
-//! same entry.
+//! One detail page per application. The selected offering determines every action.
+//! Only deliberate source changes update the saved preference.
 
 use std::cell::Cell;
 use std::cell::RefCell;
@@ -29,9 +10,7 @@ use adw::prelude::*;
 
 use ufstore_catalog::AppEntry;
 use ufstore_catalog::Offering;
-use ufstore_catalog::Status;
 use ufstore_catalog::entry::human_bytes;
-use ufstore_core::Scope;
 use ufstore_core::SourceKind;
 
 use crate::ui::Store;
@@ -49,8 +28,8 @@ pub struct ApplicationPage {
     classified: gtk::Label,
     line: gtk::Label,
     action: gtk::Button,
-    /// The same install, in the person's own flatpak installation.
-    user_only: gtk::Button,
+    copies: adw::PreferencesGroup,
+    copy_rows: RefCell<Vec<adw::ActionRow>>,
     open: gtk::Button,
     remove: gtk::Button,
     install_state: gtk::Label,
@@ -63,7 +42,7 @@ pub struct ApplicationPage {
     screenshot_handler: RefCell<Option<glib::SignalHandlerId>>,
     about: gtk::Label,
     about_group: adw::PreferencesGroup,
-    facts: adw::PreferencesGroup,
+    facts: adw::ExpanderRow,
     /// The rows under "Details". `AdwPreferencesGroup` has no child iterator, so the rows a page
     /// adds are kept here to be taken away again when the next entry is shown.
     fact_rows: RefCell<Vec<adw::ActionRow>>,
@@ -83,7 +62,7 @@ impl ApplicationPage {
         head.set_margin_start(18);
         head.set_margin_end(18);
         head.set_margin_top(18);
-        head.set_margin_bottom(6);
+        head.set_margin_bottom(14);
 
         let well = gtk::Box::new(gtk::Orientation::Vertical, 0);
         well.add_css_class("ufs-icon");
@@ -116,12 +95,14 @@ impl ApplicationPage {
         summary.set_wrap(true);
         text.append(&summary);
         let classified = gtk::Label::new(None);
-        classified.add_css_class("ufs-classified");
+
         classified.set_xalign(0.0);
         classified.set_wrap(true);
         classified.set_visible(false);
-        text.append(&classified);
+        classified.set_wrap_mode(gtk::pango::WrapMode::WordChar);
         head.append(&text);
+        title.set_wrap_mode(gtk::pango::WrapMode::WordChar);
+        summary.set_wrap_mode(gtk::pango::WrapMode::WordChar);
         body.append(&head);
 
         let actions = adw::WrapBox::new();
@@ -140,22 +121,9 @@ impl ApplicationPage {
             }
         });
         actions.append(&action);
-        // The secondary button is for the one thing the main one cannot do: put a flatpak in the
-        // person's own installation rather than the machine's. It is plain rather than suggested
-        // because it is the same install with a different destination, not a second choice of
-        // action, and because the destination is what its label is about.
-        let user_only = gtk::Button::with_label("Install for this user only");
-        user_only.add_css_class("flat");
-        user_only.set_visible(false);
-        let per_user = store.clone();
-        user_only.connect_clicked(move |_| {
-            if let Some(store) = per_user.upgrade() {
-                store.install_for_current_user();
-            }
-        });
-        actions.append(&user_only);
         let open = gtk::Button::with_label("Open");
-        open.add_css_class("flat");
+        open.add_css_class("suggested-action");
+        open.add_css_class("pill");
         open.set_visible(false);
         let opening = store.clone();
         open.connect_clicked(move |_| {
@@ -165,7 +133,8 @@ impl ApplicationPage {
         });
         actions.append(&open);
         let remove = gtk::Button::with_label("Remove");
-        remove.add_css_class("destructive-action");
+        remove.add_css_class("flat");
+        remove.add_css_class("error");
         let removing = store.clone();
         remove.connect_clicked(move |_| {
             if let Some(store) = removing.upgrade() {
@@ -197,12 +166,12 @@ impl ApplicationPage {
         line.set_visible(false);
         body.append(&line);
 
-        let source_group = group(
-            "Source",
-            "Every source that offers this. Choosing one is a pin, and the next install obeys it.",
-        );
+        let source_group = group("", "");
+        source_group.set_margin_top(0);
         let sources = adw::ComboRow::new();
-        sources.set_title("Where this comes from");
+        sources.set_title("Source");
+        sources.set_use_subtitle(true);
+        sources.set_use_markup(false);
         let labels = gtk::StringList::new(&[]);
         sources.set_model(Some(&labels));
         source_group.add(&sources);
@@ -251,15 +220,26 @@ impl ApplicationPage {
         about.set_xalign(0.0);
         about.set_wrap(true);
         about.set_selectable(true);
-        about.set_visible(false);
+        about.set_wrap_mode(gtk::pango::WrapMode::WordChar);
         about_group.add(&about);
         body.append(&about_group);
 
-        let facts = group("Details", "");
-        body.append(&facts);
+        let copies = group("Installed Copies", "Select a copy to manage it.");
+        body.append(&copies);
+        let details = group("", "");
+        let facts = adw::ExpanderRow::new();
+        facts.set_title("Technical Details");
+        classified.set_margin_top(12);
+        classified.set_margin_bottom(12);
+        classified.set_margin_start(12);
+        classified.set_margin_end(12);
+        classified.add_css_class("dim-label");
+        facts.add_row(&classified);
+        details.add(&facts);
+        body.append(&details);
 
         let width = adw::Clamp::new();
-        width.set_maximum_size(1020);
+        width.set_maximum_size(880);
         width.set_child(Some(&body));
         let current = Rc::new(RefCell::new(None));
         let settling = Rc::new(Cell::new(false));
@@ -272,7 +252,8 @@ impl ApplicationPage {
             classified,
             line,
             action,
-            user_only,
+            copies,
+            copy_rows: Default::default(),
             open,
             remove,
             install_state,
@@ -306,19 +287,25 @@ impl ApplicationPage {
             if settling.get() {
                 return;
             }
-            let index = usize::try_from(row.selected()).unwrap_or(usize::MAX);
-            let key = current
-                .borrow()
-                .as_ref()
-                .and_then(|entry| entry.offerings.get(index))
-                .map(|offering| offering.source_key.clone());
-            let (Some(store), Some(entry), Some(key)) =
-                (store.upgrade(), current.borrow().clone(), key)
-            else {
+            let Some(store) = store.upgrade() else { return };
+            let current = current.borrow();
+            let Some(entry) = current.as_ref() else {
                 return;
             };
-            store.pin(&entry, Some(&key));
+            if let Some(offer) = entry.offerings.get(row.selected() as usize) {
+                store.pin(entry, offer);
+                store.application().update_actions();
+            }
         });
+    }
+
+    pub fn selection(&self) -> Option<(AppEntry, Offering)> {
+        let entry = self.current()?;
+        let offer = entry
+            .offerings
+            .get(self.sources.selected() as usize)?
+            .clone();
+        Some((entry, offer))
     }
 
     /// Shows one entry. Called when a row is activated and again after any transaction, so the
@@ -327,12 +314,23 @@ impl ApplicationPage {
         let Some(store) = self.store.upgrade() else {
             return;
         };
-        if !self.showing(entry.id.as_str()) {
+        let same = self.showing(entry.id.as_str());
+        if !same {
             self.widget.vadjustment().set_value(0.0);
+            self.facts.set_expanded(false);
         }
-        self.current.replace(Some(entry.clone()));
-
-        self.show_screenshots(&entry.screenshots);
+        let old = self.current.replace(Some(entry.clone()));
+        if !same
+            || old
+                .as_ref()
+                .is_none_or(|old| old.screenshots != entry.screenshots)
+        {
+            self.show_screenshots(if crate::ui::icons::screenshots_allowed() {
+                &entry.screenshots
+            } else {
+                &[]
+            });
+        }
         self.title.set_text(&entry.name);
         self.summary.set_text(&entry.summary);
         self.summary.set_visible(!entry.summary.is_empty());
@@ -347,57 +345,85 @@ impl ApplicationPage {
             &entry.name,
         );
 
-        let preferred = store.preferred(entry);
-
+        let mut preferred = entry.selected(&store.prefs.borrow());
+        if store.stack.visible_child_name().as_deref() == Some("updates")
+            && !preferred.is_some_and(Offering::is_update)
+        {
+            preferred = entry.offerings.iter().find(|o| o.is_update()).or(preferred);
+        }
+        let chosen = preferred
+            .and_then(|selected| {
+                entry
+                    .offerings
+                    .iter()
+                    .position(|o| std::ptr::eq(o, selected))
+            })
+            .unwrap_or(0);
         self.settling.set(true);
-        while self.labels.n_items() > 0 {
-            self.labels.remove(0);
+        if !same
+            || old
+                .as_ref()
+                .is_none_or(|old| old.offerings != entry.offerings)
+        {
+            let labels: Vec<_> = entry.offerings.iter().map(source_label).collect();
+            self.labels.splice(
+                0,
+                self.labels.n_items(),
+                &labels.iter().map(String::as_str).collect::<Vec<_>>(),
+            );
+            let copies = entry.installed_copies();
+            self.copies.set_visible(copies.len() > 1);
+            refill(
+                &self.copies,
+                &mut self.copy_rows.borrow_mut(),
+                copies.into_iter().map(|(index, offer)| {
+                    let copy = adw::ActionRow::builder()
+                        .use_markup(false)
+                        .title(source_label(offer))
+                        .subtitle(row::installed_line(offer))
+                        .activatable(true)
+                        .build();
+                    let chooser = self.sources.downgrade();
+                    let page = self.widget.downgrade();
+                    copy.connect_activated(move |_| {
+                        if let Some(chooser) = chooser.upgrade() {
+                            chooser.set_selected(index as u32);
+                        }
+                        if let Some(page) = page.upgrade() {
+                            page.vadjustment().set_value(0.);
+                        }
+                    });
+                    let status = gtk::Image::from_icon_name(if offer.is_update() {
+                        "software-update-available-symbolic"
+                    } else {
+                        "go-up-symbolic"
+                    });
+                    copy.add_suffix(&status);
+                    copy
+                }),
+            );
         }
-        for offering in &entry.offerings {
-            self.labels.append(&source_label(offering));
-        }
-        let chosen = preferred.map_or(0, |offering| {
-            entry
-                .offerings
-                .iter()
-                .position(|candidate| std::ptr::eq(candidate, offering))
-                .unwrap_or(0)
-        });
-        self.sources
-            .set_selected(u32::try_from(chosen).unwrap_or(0));
-        // One offering means there is nothing to choose, and a chooser that cannot be moved is
-        // worse explained than one that is simply not there.
-        self.sources.set_sensitive(entry.offerings.len() > 1);
+        self.sources.set_selected(chosen as u32);
         self.settling.set(false);
-
-        self.line
-            .set_text(&preferred.map_or_else(String::new, row::installed_line));
-        self.line.set_visible(!self.line.text().is_empty());
-        self.line.add_css_class("dim-label");
-        self.line.set_xalign(0.0);
-        self.line.set_wrap(true);
-        self.line.set_margin_start(18);
-        self.line.set_margin_end(18);
-        self.line.set_margin_bottom(12);
-
         self.update_actions();
 
         let description = entry.description.clone().unwrap_or_default();
         self.about.set_text(&description);
         self.about_group.set_visible(!description.is_empty());
 
-        refill(
-            &self.facts,
-            &mut self.fact_rows.borrow_mut(),
-            facts(entry).into_iter().map(|(title, value)| {
-                let row = adw::ActionRow::builder()
-                    .title(title)
-                    .subtitle(&value)
-                    .build();
-                row.set_activatable(false);
-                row
-            }),
-        );
+        let mut rows = self.fact_rows.borrow_mut();
+        for row in rows.drain(..) {
+            self.facts.remove(&row);
+        }
+        for (title, value) in facts(entry) {
+            let row = adw::ActionRow::builder()
+                .use_markup(false)
+                .title(title)
+                .subtitle(value)
+                .build();
+            self.facts.add_row(&row);
+            rows.push(row);
+        }
     }
 
     pub fn update_actions(&self) {
@@ -408,8 +434,25 @@ impl ApplicationPage {
         let Some(entry) = current.as_ref() else {
             return;
         };
-        let status = store.app_status(entry);
-        let installed = entry.is_installed();
+        let Some(offer) = entry.offerings.get(self.sources.selected() as usize) else {
+            return;
+        };
+        let installed = offer.is_installed();
+        let other_remote = !installed
+            && entry
+                .offerings
+                .iter()
+                .any(|o| o.is_installed() && o.package == offer.package && o.scope == offer.scope);
+        let line = if other_remote {
+            "Already installed from another remote".into()
+        } else {
+            row::installed_line(offer)
+        };
+        if self.line.text() != line {
+            self.line.set_text(&line);
+        }
+        self.line
+            .set_visible(offer.download_size > 0 || installed || other_remote);
         let active = store.jobs.operation();
         let busy =
             active.is_some() || store.settling_app.borrow().as_deref() == Some(entry.id.as_str());
@@ -422,13 +465,10 @@ impl ApplicationPage {
                         .any(|offer| offer.package == *package)
                 })
         });
-        let caption = app_job
-            .and_then(|job| job.verb)
-            .or_else(|| {
-                (store.settling_app.borrow().as_deref() == Some(entry.id.as_str()))
-                    .then_some("Finishing…")
-            })
-            .or_else(|| installed.then_some("Installed"));
+        let caption = app_job.and_then(|job| job.verb).or_else(|| {
+            (store.settling_app.borrow().as_deref() == Some(entry.id.as_str()))
+                .then_some("Finishing…")
+        });
         self.install_state.set_text(caption.unwrap_or_default());
         self.install_state.set_visible(caption.is_some());
         let fraction = app_job.and_then(|job| job.fraction);
@@ -436,33 +476,28 @@ impl ApplicationPage {
         if let Some(fraction) = fraction {
             self.operation_progress.set_fraction(fraction);
         }
-        self.action.set_label(status.label());
+        let caption = if installed {
+            "Update"
+        } else if entry.is_installed() {
+            "Install Another Copy"
+        } else {
+            "Install"
+        };
+        self.action.set_label(caption);
         self.action
-            .set_visible(status.actionable() && app_job.is_none());
+            .set_visible((!installed || offer.is_update()) && !other_remote && app_job.is_none());
         self.action.set_sensitive(!busy);
         self.remove.set_visible(
             installed && (entry.requested || entry.kind.exploriable()) && app_job.is_none(),
         );
         self.remove.set_sensitive(!busy);
-        self.open
-            .set_visible(installed && entry.launcher().is_some());
+        self.open.set_visible(
+            installed && (offer.kind == SourceKind::Flatpak || entry.launcher().is_some()),
+        );
         self.open.set_sensitive(app_job.is_none());
         self.sources
             .set_sensitive(!busy && entry.offerings.len() > 1);
-        self.user_only.set_visible(
-            status == Status::Available
-                && app_job.is_none()
-                && store.preferred(entry).is_some_and(|offering| {
-                    offering.kind == SourceKind::Flatpak
-                        && offering.scope != Some(Scope::User)
-                        && entry.offerings.iter().any(|candidate| {
-                            candidate.source_key == offering.source_key
-                                && candidate.package == offering.package
-                                && candidate.scope == Some(Scope::User)
-                        })
-                }),
-        );
-        self.user_only.set_sensitive(!busy);
+        self.copies.set_sensitive(!busy);
     }
 
     /// The entry on screen, which the header's button acts on.
@@ -480,12 +515,14 @@ impl ApplicationPage {
         let current = Rc::new(Cell::new(None));
         for _ in &urls {
             let picture = gtk::Picture::new();
-            picture.set_size_request(220, 180);
+            picture.set_size_request(160, 160);
             picture.set_hexpand(true);
             picture.set_can_shrink(true);
             picture.set_content_fit(gtk::ContentFit::Contain);
             let frame = gtk::Stack::new();
-            frame.set_size_request(200, 180);
+            frame.set_hexpand(true);
+            frame.set_size_request(180, 160);
+            frame.set_overflow(gtk::Overflow::Hidden);
             frame.add_css_class("ufs-screenshot");
             frame.add_named(&picture, Some("image"));
             let spinner = adw::Spinner::new();
@@ -540,6 +577,13 @@ impl ApplicationPage {
         ));
     }
 
+    /// The page is retained across visits. Release full-size screenshots on Back.
+    pub fn dismiss(&self) {
+        self.current.take();
+        self.show_screenshots(&[]);
+        self.image.clear();
+    }
+
     pub fn current(&self) -> Option<AppEntry> {
         self.current.borrow().clone()
     }
@@ -555,21 +599,32 @@ impl ApplicationPage {
 
 /// The chooser's label for one offering: source, version, size, and whose machine it would land
 /// on, because "for this user only" is a thing a person on a shared machine should see first.
-fn source_label(offering: &Offering) -> String {
-    let size = human_bytes(offering.download_size);
-    match offering.scope {
+pub(crate) fn source_label(offering: &Offering) -> String {
+    let source = offering
+        .source_key
+        .split_once(':')
+        .map_or(offering.source_key.as_str(), |(_, key)| key);
+    let mut label = match offering.scope {
         Some(scope) => format!(
-            "{} · version {} · {size} · {}",
-            offering.origin_label(),
+            "Flatpak · {source} · {} · {}",
             offering.version,
             row::scope_label(scope)
         ),
         None => format!(
-            "{} · version {} · {size}",
+            "APK · {} · {source} · {} {}",
             offering.origin_label(),
+            offering.package,
             offering.version
         ),
+    };
+    if offering.is_update() {
+        label.push_str(" · Update available");
+    } else if offering.is_installed() {
+        label.push_str(" · Installed");
+    } else if offering.download_size > 0 {
+        label.push_str(&format!(" · {}", human_bytes(offering.download_size)));
     }
+    label
 }
 
 /// The rows under "Details": the things that are one line each, and only the ones that exist.

@@ -6,9 +6,19 @@ machine, whatever repository it comes from — the apk repositories in
 `/etc/apk/repositories` and the flatpak remotes configured on it — and it
 installs, removes and updates from that list.
 
-An application offered by four sources is one entry with four offerings, not four
-entries. The entry says which source it would use, why, and what choosing another
-one would cost.
+**Store** opens on Discover with featured apps, categories and a searchable
+All Apps grid. Enable **Show Packages** in the three-dot menu to include system tools
+and libraries in All Apps and search. **Manage** has its own sidebar for
+installed software, updates, repositories and preferences.
+Search stays at the top of the sidebar and remembers each section's query.
+When the sidebar collapses, search moves below the window header. The
+Store / Manage switch moves to the bottom on small screens.
+
+An app offered by Alpine and Flatpak has one page when its component IDs
+match or the shipped alias table links them. Select a source or installed
+copy on that page to act on it. The initial selection favours installed
+copies, then saved choices, then the configured source order. The Tasks
+button shows a pie for known progress and a spinner while the total is unknown.
 
 ## Three programs
 
@@ -43,9 +53,10 @@ longer argument.
 - System tools and libraries kept out of the way by default, with a rule for the
   decision that the interface can show.
 
-What it does not do yet: no categories for apk packages (Alpine publishes no
-AppStream metadata beside its indexes, so there is nothing to read), no
-screenshots, no history page.
+Categories and screenshots depend on the metadata available for each app.
+An Alpine package can use the artwork and description of its matching Flatpak.
+After updating the alias table, refresh the catalogue to regroup installed
+software and rebuild the search index.
 
 ## The crates
 
@@ -70,8 +81,9 @@ a machine with no GTK headers installed.
 
 The web store uses `appstream://COMPONENT` links to open an app overview for
 review. UFLinux desktop defaults select Store as the AppStream handler.
-Use **Install from File…**, the file manager, or pass a local `.apk` or
-`.flatpakref` path to `uflinux-software` to review an installation.
+To review a local `.apk` or `.flatpakref`, choose **Install from File…** in
+the three-dot menu in Store or Manage. You can also open the file from the
+file manager or pass its path to `uflinux-software`.
 
 Alpine packages use the system installation. A local APK with an unverified
 signature needs separate confirmation and fresh administrator authorization.
@@ -122,12 +134,14 @@ separate:
 
 | Program | Budget | Measured | Why that number |
 |---|---|---|---|
-| `uflinux-software` | 80 MiB | 128–133 MiB under Xvfb | the window plus a mapped catalogue and a search index, on a machine with 512 MiB |
-| `uflinux-software-refresh` | 192 MiB | 134 MiB | one index's parsed records, every catalog entry, Tantivy's writer |
+| `uflinux-software` | 80 MiB | 128.5 MiB under Xvfb | GTK window, catalogue buffer, search index and artwork |
+| `uflinux-software-refresh` | 192 MiB | 105–174 MiB offline | one index's parsed records, every catalog entry, Tantivy's writer |
 | `uflinux-software-system` | 15 MiB | — | one request, one child process, one JSON reply |
 | the cache on disk | 20 MiB | 16 MiB | two repositories' indexes, the catalogue and the index |
 
-Measured from a release build against two real Alpine 3.24 indexes — `main` and
+The [desktop measurements](docs/memory-budget.md#store-and-manage-release-measurements) use Alpine 3.25.
+
+Earlier release measurements used two real Alpine 3.24 indexes — `main` and
 `community`, 28,674 records, 28,663 entries:
 
 ```text

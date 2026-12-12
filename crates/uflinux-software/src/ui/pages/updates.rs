@@ -20,14 +20,23 @@ use crate::ui::worker::Which;
 pub struct Updates {
     widget: gtk::Box,
     summary: gtk::Label,
+    all: gtk::Button,
     list: RowList,
 }
 
 impl Updates {
     pub fn new(store: Weak<Store>) -> Self {
-        let widget = gtk::Box::new(gtk::Orientation::Vertical, 0);
+        let widget = gtk::Box::new(gtk::Orientation::Vertical, 8);
+        let heading = gtk::Label::new(Some("Updates"));
+        heading.add_css_class("title-1");
+        heading.set_xalign(0.0);
+        heading.set_margin_top(16);
+        heading.set_margin_start(18);
+        widget.append(&heading);
 
-        let bar = gtk::Box::new(gtk::Orientation::Horizontal, 12);
+        let bar = adw::WrapBox::new();
+        bar.set_child_spacing(8);
+        bar.set_line_spacing(8);
         bar.set_margin_start(12);
         bar.set_margin_end(12);
         bar.set_margin_top(12);
@@ -35,6 +44,8 @@ impl Updates {
 
         let summary = gtk::Label::new(Some("Nothing to update"));
         summary.add_css_class("dim-label");
+        summary.set_wrap(true);
+        summary.set_wrap_mode(gtk::pango::WrapMode::WordChar);
         summary.set_xalign(0.0);
         summary.set_hexpand(true);
         bar.append(&summary);
@@ -58,6 +69,7 @@ impl Updates {
             }
         });
         bar.append(&all);
+        all.set_sensitive(false);
         widget.append(&bar);
 
         let opening = store.clone();
@@ -87,6 +99,7 @@ impl Updates {
         Self {
             widget,
             summary,
+            all,
             list,
         }
     }
@@ -112,5 +125,6 @@ impl Updates {
             format!("{base} · {} did not answer", failed_sources.join(", "))
         };
         self.summary.set_text(&text);
+        self.all.set_sensitive(updates > 0);
     }
 }

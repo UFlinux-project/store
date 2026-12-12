@@ -325,17 +325,20 @@ impl SearchIndex {
 
     /// The answer to a request, best first.
     pub fn search(&self, request: &Request) -> Result<Vec<Hit>> {
+        self.search_page(request).map(|(hits, _)| hits)
+    }
+
+    /// Collect the total and the requested window from the same index snapshot.
+    pub fn search_page(&self, request: &Request) -> Result<(Vec<Hit>, usize)> {
         let Some(query) = self.query_for(request) else {
-            return Ok(Vec::new());
+            return Ok((Vec::new(), 0));
         };
         let searcher = self.reader.searcher();
-        let collected: Vec<(f32, DocAddress)> = searcher
-            .search(
-                &query,
-                &TopDocs::with_limit(request.limit)
-                    .and_offset(request.offset)
-                    .order_by_score(),
-            )
+        let top = TopDocs::with_limit(request.limit)
+            .and_offset(request.offset)
+            .order_by_score();
+        let (collected, total): (Vec<(f32, DocAddress)>, usize) = searcher
+            .search(&query, &(top, Count))
             .map_err(|error| Error::parse("search index", error.to_string()))?;
 
         // One fast-field reader per segment, opened at most once, because a hit's payload
@@ -361,7 +364,7 @@ impl SearchIndex {
                 });
             }
         }
-        Ok(hits)
+        Ok((hits, total))
     }
 
     /// How many entries a request matches, without reading any of them: the number on the
@@ -906,11 +909,12 @@ mod tests {
         let first = index
             .search(&Request::new("").applications_only().limit(2))
             .expect("search");
-        let second = index
-            .search(&Request::new("").applications_only().limit(2).offset(2))
+        let (second, total) = index
+            .search_page(&Request::new("").applications_only().limit(2).offset(2))
             .expect("search");
         assert_eq!(rows(&all), vec![0, 1, 2]);
         assert_eq!(rows(&first), vec![0, 1]);
         assert_eq!(rows(&second), vec![2]);
+        assert_eq!(total, all.len());
     }
 }

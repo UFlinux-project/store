@@ -22,6 +22,17 @@
 
 use std::collections::BTreeMap;
 
+/// Previous desktop IDs published for renamed applications. Scope these to
+/// the package, since a different program may still own the old ID.
+pub fn former_id(package: &str) -> Option<&'static str> {
+    match package {
+        "luanti" => Some("net.minetest.minetest"),
+        "kwalletmanager" => Some("org.kde.kwalletmanager5"),
+        "kleopatra" => Some("org.kde.kwatchgnupg"),
+        _ => None,
+    }
+}
+
 /// Package name to component id.
 #[derive(Clone, Debug, Default)]
 pub struct Aliases {
@@ -149,7 +160,6 @@ const BUILT_IN: &[(&str, &str)] = &[
     // Development.
     ("gnome-text-editor", "org.gnome.TextEditor"),
     ("gedit", "org.gnome.gedit"),
-    ("gedit-plugins", "org.gnome.gedit"),
     ("gnome-calculator", "org.gnome.Calculator"),
     ("gnome-disc-usage", "org.gnome.DiskUtility"),
     ("gnome-system-monitor", "org.gnome.SystemMonitor"),

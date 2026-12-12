@@ -55,9 +55,9 @@ impl Origin {
     /// The label the repository page shows next to a source.
     pub fn label(self) -> &'static str {
         match self {
-            Self::UflinuxApps => "UFLinux apps",
-            Self::UflinuxDistro => "UFLinux system",
-            Self::UflinuxKernel => "UFLinux kernel",
+            Self::UflinuxApps => "UFlinux apps",
+            Self::UflinuxDistro => "UFlinux system",
+            Self::UflinuxKernel => "UFlinux kernel",
             Self::Alpine => "Alpine Linux",
             Self::Flathub => "Flathub",
             Self::Flatpark => "FlatPark",
@@ -101,7 +101,7 @@ pub fn classify_url(url: &str) -> Origin {
                 Origin::UflinuxDistro
             }
         }
-        "dl-cdn.alpinelinux.org" | "dl.alpinelinux.org" => Origin::Alpine,
+        "cdn.alpinelinux.org" | "dl-cdn.alpinelinux.org" | "dl.alpinelinux.org" => Origin::Alpine,
         "dl.flathub.org" | "flathub.org" => Origin::Flathub,
         "dl.flatpark.org" | "flatpark.org" => Origin::Flatpark,
         _ if host.ends_with(".github.io") => Origin::ThirdParty,

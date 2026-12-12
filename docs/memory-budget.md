@@ -75,7 +75,43 @@ to keep the list from being rebuilt forty times for four keystrokes.
 Opening both caches - what the window does at start-up, 8.3 MB of catalogue plus a
 four-megabyte index - takes 27 ms.
 
-## Desktop release measurements
+## Store and Manage release measurements
+
+These are medians of three runs of each locked workspace release build on
+Alpine 3.25 x86_64 with GTK 4.24.2 and libadwaita 1.10. Both binaries opened
+the same warm Alpine catalogue of 28,636 entries. Xvfb used GTK's X11 backend
+and Cairo renderer. Results on a Wayland desktop with a GPU may differ.
+
+| Measurement | Before (3ddaa22) | Store and Manage | Target |
+|---|---:|---:|---:|
+| First window | 135 ms | 146 ms | 120 ms |
+| First matching card | 160 ms | 157 ms | 160 ms |
+| Search to first match | 151 ms | 104 ms | 100 ms |
+| Idle CPU, one core | 1% | 1% | 1% |
+| Resident memory after search | 134.1 MiB | 128.5 MiB | 120 MiB |
+
+AT-SPI polled for the Store window and the VLC label from process launch.
+After Ctrl+F, xdotool typed `firefox` with zero delay. Search time includes
+typing, the 75 ms debounce and the wait for the `firefox-esr` label. The
+measurements include accessibility polling and scheduling overhead. CPU is
+the change in process ticks over one idle second. Memory is VmRSS from
+`/proc` at the end of that second. With `GDK_DISABLE=gl,vulkan` the new
+window used 102.3 MiB. The app leaves rendering choices to GTK.
+
+The first window, search and resident memory missed their targets in this
+setup. The long-term desktop budget remains 80 MiB. The UI creates management
+and detail pages on first visit, reuses visible cells, and keeps numeric row
+positions for paging. Artwork uses four workers, bounded thumbnail caches and
+a disk limit. The detail carousel releases large textures when closed.
+
+The refresh helper peaked at 105.3 MiB rebuilding the cached Alpine indexes
+with `refresh --offline --no-flatpak`. An offline mixed fixture peaked at
+174.2 MiB for 31,829 entries, including 3,457 apps. It used cached Flathub
+AppStream metadata, stable refs derived from the metadata, and two simulated
+installed Alpine packages. These are single-run Linux high-water marks.
+A live Flatpak refresh may have different costs.
+
+## Earlier desktop release measurements
 
 Alpine 3.24.4 under Xvfb, with 28,665 catalogue entries and cold and warm
 artwork-cache runs. The first card and search result were detected through
@@ -100,7 +136,7 @@ would establish how much memory comes from the graphics stack.
 
 | program | budget | measured | what the budget is made of |
 |---|---|---|---|
-| `uflinux-software` | 80 MiB | 128–133 MiB under Xvfb | 8.3 MB of catalogue read once, the index as mappings, GTK and libadwaita, a page of 120 rows and one more page per *Show more* |
+| `uflinux-software` | 80 MiB | 128.5 MiB under Xvfb | catalogue buffer, search index, GTK, libadwaita, artwork and pages of 120 rows |
 | `uflinux-software-refresh` | 192 MiB | 136 MiB cold, 136 MiB warm | one index's parsed records, every catalog entry, Tantivy's writer |
 | `uflinux-software-system` | 15 MiB | - | one request, one child process, one JSON reply |
 | the cache on disk | 20 MiB | 16 MiB | two repositories' indexes, catalogue and index |

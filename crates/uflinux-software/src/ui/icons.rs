@@ -58,6 +58,7 @@ pub fn store(url: &str, response: &ufstore_http::Response) -> Result<PathBuf> {
     temporary
         .persist(&path)
         .map_err(|error| Error::io("publishing artwork", error.error))?;
+    account_download(&directory, response.bytes.len() as u64);
     Ok(path)
 }
 
@@ -130,6 +131,59 @@ pub enum Location {
     File(PathBuf),
     Remote(String),
     Screenshot(String),
+    Preview(String, bool),
+}
+
+static DISK_LIMIT: AtomicUsize = AtomicUsize::new(64 * 1024 * 1024);
+static METERED: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(true);
+
+pub fn configure(limit_mib: u32, metered: bool) {
+    DISK_LIMIT.store(limit_mib as usize * 1024 * 1024, Ordering::Relaxed);
+    METERED.store(metered, Ordering::Relaxed);
+}
+
+pub fn screenshots_allowed() -> bool {
+    !METERED.load(Ordering::Relaxed)
+}
+
+// Keep one running byte count. Only rescan on first write or at the high watermark.
+fn account_download(directory: &std::path::Path, written: u64) {
+    static SIZE: std::sync::Mutex<Option<u64>> = std::sync::Mutex::new(None);
+    let mut size = SIZE.lock().expect("artwork cache size");
+    let limit = DISK_LIMIT.load(Ordering::Relaxed) as u64;
+    if let Some(used) = size.as_mut() {
+        *used += written;
+        if *used <= limit {
+            return;
+        }
+    }
+    let Ok(items) = fs::read_dir(directory) else {
+        return;
+    };
+    let mut files = Vec::new();
+    let mut total = 0;
+    for file in items.flatten() {
+        let path = file.path();
+        if path.extension().is_none_or(|ext| ext != "png") {
+            continue;
+        }
+        if let Ok(meta) = file.metadata() {
+            total += meta.len();
+            files.push((meta.modified().ok(), meta.len(), path));
+        }
+    }
+    if total > limit {
+        files.sort_unstable();
+        for (_, bytes, path) in files {
+            if total <= limit * 9 / 10 {
+                break;
+            }
+            if fs::remove_file(path).is_ok() {
+                total -= bytes;
+            }
+        }
+    }
+    *size = Some(total);
 }
 
 pub struct Ticket(Option<Arc<AtomicUsize>>);
@@ -161,6 +215,11 @@ thread_local! {
 }
 
 pub fn load(location: Location, ready: impl FnOnce(Option<gdk::Texture>) + 'static) -> Ticket {
+    if matches!(location, Location::Preview(..) | Location::Screenshot(_)) && !screenshots_allowed()
+    {
+        ready(None);
+        return Ticket(None);
+    }
     let mut ready = Some(Box::new(ready) as Ready);
     let mut cached = None;
     let interest = LOADER.with_borrow_mut(|loader| {
@@ -234,11 +293,15 @@ impl Loader {
         let awaiting = pending.clone();
         let thumbnails = cache.clone();
         answers.watch(move |(location, attempted, texture)| {
-            if attempted {
+            // The carousel owns its currently loaded pages. Keep only smaller previews
+            // in the shared cache so closing a detail page releases its full-size art.
+            if attempted && texture.is_some() && !matches!(location, Location::Screenshot(_)) {
                 let mut cache = thumbnails.borrow_mut();
-                let screenshots = matches!(&location, Location::Screenshot(_));
-                let matching =
-                    |(key, _): &&Artwork| matches!(key, Location::Screenshot(_)) == screenshots;
+                let screenshots =
+                    matches!(&location, Location::Screenshot(_) | Location::Preview(..));
+                let matching = |(key, _): &&Artwork| {
+                    matches!(key, Location::Screenshot(_) | Location::Preview(..)) == screenshots
+                };
                 let maximum = if screenshots { 4 } else { 64 };
                 if cache.iter().filter(matching).count() >= maximum {
                     if let Some(oldest) = cache.iter().position(|item| matching(&item)) {
@@ -266,7 +329,7 @@ fn decode(location: &Location) -> Option<gdk::Texture> {
     use glib::translate::{FromGlibPtrFull, ToGlibPtr};
     let path = match location {
         Location::File(path) => path.clone(),
-        Location::Remote(url) | Location::Screenshot(url) => {
+        Location::Remote(url) | Location::Screenshot(url) | Location::Preview(url, _) => {
             if let Some(path) = cached(url) {
                 path
             } else {
@@ -278,10 +341,11 @@ fn decode(location: &Location) -> Option<gdk::Texture> {
             }
         }
     };
-    let (width, height) = if matches!(location, Location::Screenshot(_)) {
-        (960, 600)
-    } else {
-        (96, 96)
+    let (width, height) = match location {
+        Location::Screenshot(_) => (960, 600),
+        Location::Preview(_, true) => (640, 360),
+        Location::Preview(_, false) => (480, 200),
+        _ => (96, 96),
     };
     let pixbuf = gtk::gdk_pixbuf::Pixbuf::from_file_at_scale(path, width, height, true).ok()?;
     // The pixbuf is owned by this worker. GDK creates an immutable texture for transfer.

@@ -13,6 +13,10 @@ pub struct Explore {
     widget: gtk::Stack,
     featured: gtk::Box,
     shelf: gtk::FlowBox,
+    secondary: gtk::Box,
+    displayed: RefCell<Option<Vec<FeaturedApp>>>,
+    section: gtk::Box,
+    intro: gtk::Box,
     heading: gtk::Label,
     list: RowList,
     store: Weak<Store>,
@@ -25,69 +29,68 @@ impl Explore {
         widget.set_vhomogeneous(false);
         let body = gtk::Box::new(gtk::Orientation::Vertical, 18);
         body.add_css_class("ufs-page");
-        let brand = gtk::Box::new(gtk::Orientation::Horizontal, 10);
-        brand.set_halign(gtk::Align::Center);
-        let logo = gtk::Image::new();
-        logo.set_pixel_size(48);
-        let bytes = glib::Bytes::from_static(include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../data/icons/uflinux-logo.svg"
-        )));
-        let stream = gio::MemoryInputStream::from_bytes(&bytes);
-        if let Ok(pixbuf) = gtk::gdk_pixbuf::Pixbuf::from_stream_at_scale(
-            &stream,
-            48,
-            48,
-            true,
-            None::<&gio::Cancellable>,
-        ) {
-            logo.set_paintable(Some(&gtk::gdk::Texture::for_pixbuf(&pixbuf)));
-        }
-        brand.append(&logo);
-        brand.append(&heading("UFlinux.", "title-1"));
-        body.append(&brand);
-        let intro = heading("Find your next app for UFlinux.", "title-3");
-        intro.set_halign(gtk::Align::Center);
-        intro.set_justify(gtk::Justification::Center);
+        let intro = gtk::Box::new(gtk::Orientation::Vertical, 4);
+        intro.append(&heading("Discover", "title-1"));
+        intro.append(&heading("Find your next app for UFlinux.", "dim-label"));
         body.append(&intro);
-        body.append(&heading("Featured apps", "title-2"));
         let featured = gtk::Box::new(gtk::Orientation::Horizontal, 12);
         featured.set_homogeneous(true);
+        let secondary = gtk::Box::new(gtk::Orientation::Vertical, 12);
+        secondary.set_homogeneous(true);
         body.append(&featured);
+        let section = gtk::Box::new(gtk::Orientation::Horizontal, 8);
+        let title = heading("Featured Apps", "title-2");
+        title.set_hexpand(true);
+        section.append(&title);
+        body.append(&section);
         let shelf = gtk::FlowBox::builder()
             .selection_mode(gtk::SelectionMode::None)
             .homogeneous(true)
-            .max_children_per_line(4)
+            .min_children_per_line(1)
+            .max_children_per_line(5)
             .column_spacing(10)
             .row_spacing(10)
             .build();
         body.append(&shelf);
-        let all = gtk::Button::with_label("Browse All Apps");
+        let all = gtk::Button::with_label("All Apps");
+        all.add_css_class("flat");
+        all.add_css_class("accent");
         all.set_halign(gtk::Align::Start);
         let weak = store.clone();
         all.connect_clicked(move |_| {
             if let Some(store) = weak.upgrade() {
                 store.sidebar.set_selected(1);
-                store.browse(None);
+                store.select_destination(1);
             }
         });
-        body.append(&all);
+        section.append(&all);
+        let clamp = adw::Clamp::new();
+        clamp.set_maximum_size(1360);
+        clamp.set_tightening_threshold(1120);
+        clamp.set_child(Some(&body));
         let scrolled = gtk::ScrolledWindow::builder()
             .hscrollbar_policy(gtk::PolicyType::Never)
-            .child(&body)
+            .child(&clamp)
             .build();
-        let narrow = adw::Breakpoint::new(
-            adw::BreakpointCondition::parse("max-width: 720sp").expect("valid breakpoint"),
-        );
-        narrow.add_setter(
-            &featured,
-            "orientation",
-            Some(&gtk::Orientation::Vertical.to_value()),
-        );
         let preview = adw::BreakpointBin::new();
-        preview.set_size_request(280, 180);
+        preview.set_size_request(260, 180);
         preview.set_child(Some(&scrolled));
-        preview.add_breakpoint(narrow);
+        for (limit, orientation) in [
+            (640, gtk::Orientation::Horizontal),
+            (440, gtk::Orientation::Vertical),
+        ] {
+            let rule = adw::Breakpoint::new(
+                adw::BreakpointCondition::parse(&format!("max-width: {limit}sp")).unwrap(),
+            );
+            rule.add_setter(
+                &featured,
+                "orientation",
+                Some(&gtk::Orientation::Vertical.to_value()),
+            );
+            rule.add_setter(&featured, "homogeneous", Some(&false.to_value()));
+            rule.add_setter(&secondary, "orientation", Some(&orientation.to_value()));
+            preview.add_breakpoint(rule);
+        }
         widget.add_named(&preview, Some("discover"));
 
         let activate = store.clone();
@@ -122,6 +125,10 @@ impl Explore {
             widget,
             featured,
             shelf,
+            secondary,
+            section,
+            intro,
+            displayed: RefCell::default(),
             heading,
             list,
             store,
@@ -143,6 +150,16 @@ impl Explore {
     }
 
     pub fn set_featured(&self, rows: &[FeaturedApp]) {
+        if self.displayed.borrow().as_deref() == Some(rows) {
+            return;
+        }
+        self.displayed.replace(Some(rows.to_vec()));
+        self.intro.set_visible(!rows.is_empty());
+        self.section.set_visible(rows.len() > 3);
+        self.shelf.set_visible(rows.len() > 3);
+        while let Some(child) = self.secondary.first_child() {
+            self.secondary.remove(&child);
+        }
         while let Some(child) = self.featured.first_child() {
             self.featured.remove(&child);
         }
@@ -157,22 +174,38 @@ impl Explore {
                     store.refresh_now();
                 }
             });
-            self.featured.append(&refresh);
+            let status = adw::StatusPage::new();
+            status.set_icon_name(Some("system-software-install-symbolic"));
+            status.set_title("No apps available");
+            status.set_description(Some(
+                "Refresh the catalogue or check your repositories in Manage.",
+            ));
+            refresh.add_css_class("suggested-action");
+            refresh.add_css_class("pill");
+            refresh.set_halign(gtk::Align::Center);
+            status.set_child(Some(&refresh));
+            self.featured.append(&status);
             return;
         }
         if let Some(first) = rows.first() {
             self.featured.append(&self.preview_card(first, true));
         }
-        let side = gtk::Box::new(gtk::Orientation::Vertical, 12);
-        for row in rows.iter().skip(1).take(2) {
-            side.append(&self.preview_card(row, false));
+        for (index, row) in rows.iter().skip(1).take(2).enumerate() {
+            let card = self.preview_card(row, false);
+            card.add_css_class(if index == 0 {
+                "ufs-secondary"
+            } else {
+                "ufs-tertiary"
+            });
+            self.secondary.append(&card);
         }
-        if side.first_child().is_some() {
-            self.featured.append(&side);
+        if self.secondary.first_child().is_some() {
+            self.featured.append(&self.secondary);
         }
         for row in rows.iter().skip(3) {
-            self.shelf
-                .append(&self.card(&row.row, &card_copy(&row.row, false)));
+            let card = self.card(&row.row, &card_copy(&row.row, false, true));
+            card.add_css_class("ufs-small");
+            self.shelf.append(&card);
         }
     }
 
@@ -181,15 +214,23 @@ impl Explore {
         let content = gtk::Box::new(gtk::Orientation::Vertical, 10);
         content.set_vexpand(true);
         let frame = gtk::Overlay::new();
-        frame.set_height_request(if hero { 220 } else { 104 });
+        frame.set_height_request(if hero { 182 } else { 86 });
         frame.set_vexpand(true);
         frame.set_overflow(gtk::Overflow::Hidden);
         frame.add_css_class("ufs-feature-preview");
-        let fallback = app_icon(row, if hero { 72 } else { 48 });
+        let fallback = app_icon(row, if hero { 96 } else { 56 });
         fallback.set_halign(gtk::Align::Center);
         frame.set_child(Some(&fallback));
 
-        if let Some(url) = &app.preview {
+        let preview = app
+            .preview
+            .as_ref()
+            .filter(|_| icons::screenshots_allowed());
+        let copy = card_copy(row, hero, preview.is_some());
+        if let Some(url) = preview {
+            let small_icon = copy.first_child().unwrap();
+            small_icon.set_visible(false);
+            let small_icon = small_icon.downgrade();
             let picture = gtk::Picture::new();
             picture.set_content_fit(if hero {
                 gtk::ContentFit::Contain
@@ -210,8 +251,9 @@ impl Explore {
                 }
                 let picture = picture.clone();
                 let fallback = fallback.clone();
+                let small_icon = small_icon.clone();
                 ticket.replace(Some(icons::load(
-                    Location::Screenshot(url.clone()),
+                    Location::Preview(url.clone(), hero),
                     move |texture| {
                         if let (Some(picture), Some(fallback), Some(texture)) =
                             (picture.upgrade(), fallback.upgrade(), texture)
@@ -219,6 +261,9 @@ impl Explore {
                             picture.set_paintable(Some(&texture));
                             picture.set_visible(true);
                             fallback.set_visible(false);
+                            if let Some(icon) = small_icon.upgrade() {
+                                icon.set_visible(true);
+                            }
                         }
                     },
                 )));
@@ -226,7 +271,7 @@ impl Explore {
         }
 
         content.append(&frame);
-        content.append(&card_copy(row, hero));
+        content.append(&copy);
         let card = self.card(row, &content);
         card.set_vexpand(true);
         if hero {
@@ -238,6 +283,7 @@ impl Explore {
     fn card(&self, row: &RowData, content: &gtk::Box) -> gtk::Button {
         let card = gtk::Button::new();
         card.add_css_class("ufs-feature");
+        card.set_tooltip_text(Some(&format!("{}\n{}", row.title, row.subtitle)));
         card.set_hexpand(true);
         card.set_child(Some(content));
         let id = row.id.clone();
@@ -264,9 +310,11 @@ fn app_icon(row: &RowData, size: i32) -> gtk::Overlay {
     artwork
 }
 
-fn card_copy(row: &RowData, hero: bool) -> gtk::Box {
+fn card_copy(row: &RowData, hero: bool, icon: bool) -> gtk::Box {
     let copy = gtk::Box::new(gtk::Orientation::Horizontal, 12);
-    copy.append(&app_icon(row, if hero { 48 } else { 42 }));
+    if icon {
+        copy.append(&app_icon(row, if hero { 48 } else { 40 }));
+    }
     let labels = gtk::Box::new(gtk::Orientation::Vertical, 4);
     labels.set_valign(gtk::Align::Center);
     let title = heading(&row.title, if hero { "title-2" } else { "heading" });
@@ -275,10 +323,16 @@ fn card_copy(row: &RowData, hero: bool) -> gtk::Box {
     title.set_ellipsize(gtk::pango::EllipsizeMode::End);
     labels.append(&title);
     let subtitle = heading(&row.subtitle, "dim-label");
+    subtitle.add_css_class("caption");
     subtitle.set_max_width_chars(if hero { 42 } else { 23 });
     subtitle.set_lines(2);
     subtitle.set_ellipsize(gtk::pango::EllipsizeMode::End);
     labels.append(&subtitle);
+    if let Some(badge) = row.badge {
+        let status = heading(badge, "caption-heading");
+        status.add_css_class("accent");
+        labels.append(&status);
+    }
     copy.append(&labels);
     copy
 }

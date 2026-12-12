@@ -138,7 +138,16 @@ from Flathub or from FlatPark, and the answer to "which one do I get" is a posit
 The default order is UFLinux's apps repository, the distro's own repository, Alpine's
 `main` and `community`, Flathub, FlatPark, and then anything else - apk repositories
 ahead of flatpak remotes, so adding a third-party source never silently outranks the
-distro's own. One application whose offerings come from several sources is one entry
-with several offerings; the page shows the chosen one and lets the person pick another,
-which is stored as a pin against the component id rather than as a change to the global
-order.
+distro's own.
+
+The catalogue groups applications by normalized component ID. Curated apk
+aliases bridge different package names and short launchers. Similar display
+names alone never establish identity. Metadata fallback works per field,
+so an Alpine name and a Flatpak screenshot can coexist on the same entry.
+
+The detail page favours installed copies, then the saved choice and global
+order. A saved choice records the source key, package or Flatpak ref, and
+scope. Older preferences with only a source key remain valid. Multiple apk
+repositories can offer the same installed package. The installed copies list
+shows it once and keeps Flatpak branches and user or system installs separate.
+Opening a page from Updates selects a copy with a pending update.

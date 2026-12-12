@@ -1,75 +1,45 @@
-//! The application stylesheet.
-//!
-//! libadwaita is the theme layer, so almost everything a software centre shows is
-//! already drawn: the sidebar rows, the preference groups, the toasts, the empty
-//! states and the stack transitions are all Adwaita's. What is left here is the
-//! three things this app has that libadwaita has no opinion about — the row, the
-//! icon well that stands in for a missing icon, and the strip that says a job is
-//! running.
-//!
-//! Two rules keep this file small, both borrowed from the file manager's identical
-//! file. A rule belongs here only if it styles a class this crate's own code sets:
-//! never a widget's position in a tree, which is the selector that silently stops
-//! matching when a widget is swapped for another. And text colour, font size and
-//! weight come from the theme's own classes (`.title`, `.subtitle`, `.dim-label`,
-//! `.warning`) rather than from here, because a rule that duplicates the theme is
-//! a rule that has to be maintained.
-//!
-//! The CSS is a string rather than a compiled `GResource`: a resource would mean a
-//! `glib-compile-resources` step and a second install path for nine rules, and it
-//! would make the binary depend on where it was installed.
+//! Theme-aware surfaces for the storefront. Typography and controls use Adwaita.
 
-/// The rules. Every selector names a class this crate adds.
 pub const CSS: &str = r"
 .ufs-sidebar { background: var(--sidebar-bg-color); color: var(--sidebar-fg-color); }
-.ufs-page { padding: 18px; }
+.ufs-count { background: var(--accent-bg-color); color: var(--accent-fg-color); border-radius: 999px; padding: 2px 7px; }
+.ufs-page { padding: 18px 22px; }
 .ufs-grid { background: transparent; padding: 2px; }
-.ufs-grid child { background: var(--card-bg-color); border-radius: 12px; padding: 12px; margin: 4px; min-height: 57px; }
-.ufs-grid child:hover, .ufs-grid child:selected { background: var(--view-bg-color); }
-button.ufs-feature { background: var(--card-bg-color); padding: 14px; border-radius: 15px; min-height: 64px; }
-button.ufs-feature:hover { background: var(--view-bg-color); }
-.ufs-feature-preview { background: alpha(currentColor, 0.045); border-radius: 8px; }
-.ufs-screenshot { background: var(--card-bg-color); border-radius: 12px; }
-button.ufs-hero { background: color-mix(in srgb, var(--accent-bg-color) 20%, var(--card-bg-color)); min-height: 160px; }
-/* The store's lists. The theme gives a selected row no corner at all, which reads
-   as a square block in a list of applications; the list rounds it and adds the
-   padding the theme's 2px does not. Scoped to `.ufs-list` so it cannot reach the
-   sidebar's own rows, whose radius `.navigation-sidebar` already sets. */
+.ufs-grid child, button.ufs-feature {
+  color: var(--card-fg-color);
+  background: var(--card-bg-color);
+  border-radius: 16px;
+  padding: 14px;
+  box-shadow: 0 1px 3px alpha(black, .10), inset 0 0 0 1px alpha(currentColor,.05);
+}
+.ufs-grid child { margin: 5px; min-height: 60px; }
+button.ufs-feature { font-weight: normal; }
+button.ufs-small { min-height: 62px; }
+.ufs-grid child:hover, button.ufs-feature:hover {
+  box-shadow: inset 0 0 0 2px alpha(var(--accent-color),.62), 0 2px 5px alpha(black,.1);
+}
+.ufs-grid child:selected { box-shadow: inset 0 0 0 2px var(--accent-color); }
+button.ufs-hero {
+  background: linear-gradient(140deg, color-mix(in srgb,var(--accent-bg-color) 25%,var(--card-bg-color)),var(--card-bg-color));
+  padding: 20px;
+}
+button.ufs-secondary { background: linear-gradient(120deg,color-mix(in srgb,#a56de2 21%,var(--card-bg-color)),var(--card-bg-color)); }
+button.ufs-tertiary { background: linear-gradient(120deg,color-mix(in srgb,#24b59b 20%,var(--card-bg-color)),var(--card-bg-color)); }
+.ufs-feature-preview, .ufs-screenshot { border-radius: 10px; }
+.ufs-screenshot { background: var(--card-bg-color); }
+.ufs-list { background: transparent; padding: 2px; }
 .ufs-list row {
-    padding: 3px 6px;
+  padding: 12px 14px;
+  margin: 4px 2px;
+  color: var(--card-fg-color);
+  background: var(--card-bg-color);
+  border-radius: 14px;
+  box-shadow: 0 1px 3px alpha(black, .10), inset 0 0 0 1px alpha(currentColor,.05);
 }
-.ufs-list row:selected {
-    border-radius: 8px;
-}
-/* The icon well. A fixed square with a faint plate, so a row whose upstream never
-   published artwork is exactly as wide and as tall as one whose artwork arrived:
-   the missing icon has to look like the design, not like a broken image. */
-box.ufs-icon {
-    min-width: 48px;
-    min-height: 48px;
-}
-box.ufs-icon-large {
-    min-width: 96px;
-    min-height: 96px;
-}
-/* The category cards on the Explore page. They are buttons, so hover and active
-   states come from the theme; what is left to say is that a card is a plate
-   rather than a flat label. */
-button.ufs-card {
-    min-width: 150px;
-    padding: 12px;
-    border-radius: 12px;
-    background-color: alpha(currentColor, 0.035);
-}
-/* The classifier's sentence: the store admitting how it decided an apk package is
-   an application. Muted, because it explains a decision rather than making one. */
-label.ufs-classified {
-    opacity: 0.72;
-    font-size: 0.9em;
-}
-box.ufs-empty {
-    padding: 42px;
-}
+.ufs-list row:hover { box-shadow: inset 0 0 0 2px alpha(var(--accent-color),.62); }
+.ufs-management { padding: 0 14px 12px; }
+box.ufs-icon { min-width: 48px; min-height: 48px; }
+box.ufs-icon-large { min-width: 80px; min-height: 80px; }
 ";
 
 /// Install the stylesheet for the current display.

@@ -49,16 +49,6 @@ impl Scope {
     }
 }
 
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "kebab-case")]
-pub enum Scheme {
-    /// Follow `org.gnome.desktop.interface`, which is what the desktop sets.
-    #[default]
-    Follow,
-    Light,
-    Dark,
-}
-
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Preferences {
@@ -69,6 +59,8 @@ pub struct Preferences {
     /// own pin, not an apk pin, so nothing depends on how the package manager
     /// treats it.
     pub app_source: BTreeMap<String, String>,
+    /// Exact package or Flatpak ref and installation, alongside legacy source pins.
+    pub app_target: BTreeMap<String, (String, Option<Scope>)>,
     pub flatpak_scope: Scope,
     /// How often a running store re-fetches the indexes. Zero means only when a
     /// person presses Refresh.
@@ -80,7 +72,6 @@ pub struct Preferences {
     pub metered: bool,
     /// Show libraries and split packages as well as applications.
     pub show_all_packages: bool,
-    pub colour_scheme: Scheme,
     /// Ceiling for the downloaded icon cache, in mebibytes.
     pub icon_cache_mib: u32,
     /// A transaction larger than this asks for confirmation first.
@@ -96,6 +87,7 @@ impl Default for Preferences {
                 .map(|key| (*key).to_string())
                 .collect(),
             app_source: BTreeMap::new(),
+            app_target: BTreeMap::new(),
             flatpak_scope: Scope::default(),
             // An hour: long enough that opening the store does not always mean a
             // download, short enough that a morning's updates show up.
@@ -103,7 +95,6 @@ impl Default for Preferences {
             check_at_login: true,
             metered: false,
             show_all_packages: false,
-            colour_scheme: Scheme::default(),
             icon_cache_mib: 64,
             confirm_above_mib: 200,
         }
@@ -178,6 +169,7 @@ impl Preferences {
     }
 
     pub fn pin_source(&mut self, id: &ComponentId, source_key: Option<&str>) {
+        self.app_target.remove(id.as_str());
         match source_key {
             Some(key) => {
                 self.app_source
@@ -225,6 +217,21 @@ mod tests {
         let (prefs, error) = Preferences::load_from(&path);
         assert_eq!(prefs, Preferences::default());
         assert!(error.is_some(), "the UI has to be able to report this");
+    }
+
+    #[test]
+    fn legacy_colour_overrides_are_ignored_and_dropped_on_save() {
+        for scheme in ["light", "dark"] {
+            let legacy = serde_json::json!({"colour_scheme": scheme, "flatpak_scope": "user"});
+            let prefs: Preferences = serde_json::from_value(legacy).unwrap();
+            assert_eq!(prefs.flatpak_scope, Scope::User);
+            assert!(
+                serde_json::to_value(prefs)
+                    .unwrap()
+                    .get("colour_scheme")
+                    .is_none()
+            );
+        }
     }
 
     #[test]

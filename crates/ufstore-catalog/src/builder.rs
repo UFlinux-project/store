@@ -91,6 +91,7 @@ pub struct FlatpakOffer {
 #[derive(Clone, Debug, Default)]
 pub struct MetaIndex {
     by_name: BTreeMap<String, MetaMatch>,
+    by_id: BTreeMap<ComponentId, String>,
 }
 
 /// What the metadata says about one application.
@@ -123,7 +124,27 @@ impl MetaIndex {
                 entry.desktop = Some(desktop.clone());
             }
         }
-        Self { by_name }
+        let mut by_id = BTreeMap::new();
+        for (name, matched) in &by_name {
+            if let Some(id) = matched
+                .component
+                .as_ref()
+                .and_then(|c| ComponentId::new(&c.id))
+            {
+                by_id.entry(id).or_insert_with(|| name.clone());
+            }
+        }
+        // Launchers are a fallback when a component has no metainfo file.
+        for (name, matched) in &by_name {
+            if let Some(id) = matched
+                .desktop
+                .as_ref()
+                .and_then(|d| ComponentId::new(d.component_id()))
+            {
+                by_id.entry(id).or_insert_with(|| name.clone());
+            }
+        }
+        Self { by_name, by_id }
     }
 
     pub fn empty() -> Self {
@@ -153,17 +174,7 @@ impl MetaIndex {
     /// Metadata addressed by component id, which is how a flatpak's own AppStream cache is
     /// looked up without pretending it is an installed file.
     pub fn by_component_id(&self, id: &str) -> Option<&MetaMatch> {
-        let folded = id.to_lowercase();
-        self.by_name.values().find(|matched| {
-            matched
-                .component
-                .as_ref()
-                .is_some_and(|component| component.id.to_lowercase() == folded)
-                || matched
-                    .desktop
-                    .as_ref()
-                    .is_some_and(|desktop| desktop.component_id().to_lowercase() == folded)
-        })
+        self.by_name.get(self.by_id.get(&ComponentId::new(id)?)?)
     }
 
     pub fn len(&self) -> usize {
@@ -182,6 +193,7 @@ impl MetaIndex {
 enum TextRank {
     None,
     ApkIndex,
+    Desktop,
     AppStreamCache,
     Metainfo,
 }
@@ -204,7 +216,7 @@ struct Partial {
     commands: Vec<String>,
     offerings: Vec<Offering>,
     requested: bool,
-    text_rank: TextRank,
+    text_rank: [TextRank; 5],
 }
 
 impl Partial {
@@ -226,30 +238,27 @@ impl Partial {
             commands: Vec::new(),
             offerings: Vec::new(),
             requested: false,
-            text_rank: TextRank::None,
+            text_rank: [TextRank::None; 5],
         }
     }
 
     /// Takes text from a source, if that source knows more than the last one.
     fn adopt_text(&mut self, rank: TextRank, text: EntryText) {
-        if rank < self.text_rank {
-            return;
-        }
-        self.text_rank = rank;
-        if let Some(name) = text.name.filter(|value| !value.is_empty()) {
-            self.name = Some(name);
-        }
-        if let Some(summary) = text.summary.filter(|value| !value.is_empty()) {
-            self.summary = Some(summary);
-        }
-        if let Some(description) = text.description.filter(|value| !value.is_empty()) {
-            self.description = Some(description);
-        }
-        if let Some(license) = text.license.filter(|value| !value.is_empty()) {
-            self.license = Some(license);
-        }
-        if let Some(homepage) = text.homepage.filter(|value| !value.is_empty()) {
-            self.homepage = Some(homepage);
+        // An authoritative title does not imply an authoritative description or icon.
+        let fields = [
+            (&mut self.name, text.name),
+            (&mut self.summary, text.summary),
+            (&mut self.description, text.description),
+            (&mut self.license, text.license),
+            (&mut self.homepage, text.homepage),
+        ];
+        for ((target, value), previous) in fields.into_iter().zip(&mut self.text_rank) {
+            if rank >= *previous
+                && let Some(value) = value.filter(|v| !v.trim().is_empty())
+            {
+                *target = Some(value);
+                *previous = rank;
+            }
         }
         extend(&mut self.categories, text.categories);
         extend(&mut self.keywords, text.keywords);
@@ -390,7 +399,12 @@ impl CatalogBuilder {
         }
         if let Some(desktop) = desktop {
             push(&mut partial.desktop_ids, desktop.id.clone());
-            if partial.name.as_deref().unwrap_or_default().is_empty() {
+            if let Some(icon) = &desktop.icon {
+                push(&mut partial.icons, icon.clone());
+            }
+            extend(&mut partial.categories, desktop.categories.clone());
+            if partial.text_rank[0] < TextRank::Desktop && !desktop.name.trim().is_empty() {
+                partial.text_rank[0] = TextRank::Desktop;
                 partial.name = Some(desktop.name.clone());
             }
             if desktop.launchable() && partial.kind != EntryKind::Component {
@@ -537,20 +551,31 @@ impl CatalogBuilder {
         component: Option<&ComponentMeta>,
         desktop: Option<&DesktopEntry>,
     ) -> ComponentId {
-        // Metadata first: it is the only key two different packaging formats agree on.
-        if let Some(component) = component
-            && let Some(id) = ComponentId::new(&component.id)
+        let alias = self
+            .aliases
+            .component_for(package)
+            .and_then(ComponentId::new);
+        let meta = component.and_then(|c| ComponentId::new(&c.id));
+        let launcher = desktop.and_then(|d| ComponentId::new(d.component_id()));
+        if let Some(old) = crate::aliases::former_id(package)
+            && let Some(alias) = alias.as_ref()
+            && meta
+                .as_ref()
+                .or(launcher.as_ref())
+                .is_some_and(|id| id.as_str() == old)
         {
-            return id;
+            return alias.clone();
         }
-        if let Some(desktop) = desktop
-            && let Some(id) = ComponentId::new(desktop.component_id())
-        {
-            return id;
-        }
-        ComponentId::from_package_name(package, &|name| {
-            self.aliases.component_for(name).map(str::to_string)
-        })
+        // A short launcher name like vlc.desktop must not undo the curated
+        // mapping on installation. A distinct upstream app ID takes precedence.
+        meta.as_ref()
+            .filter(|id| id.is_reverse_dns())
+            .cloned()
+            .or_else(|| launcher.as_ref().filter(|id| id.is_reverse_dns()).cloned())
+            .or(alias)
+            .or(meta)
+            .or(launcher)
+            .unwrap_or_else(|| ComponentId::from_package_name(package, &|_| None))
     }
 }
 
@@ -571,6 +596,12 @@ impl Partial {
                     ApkVersion::parse(&right.version).cmp(&ApkVersion::parse(&left.version))
                 })
                 .then_with(|| left.source_key.cmp(&right.source_key))
+        });
+        offerings.dedup_by(|a, b| {
+            a.source_key == b.source_key
+                && a.package == b.package
+                && a.scope == b.scope
+                && a.version == b.version
         });
         Some(AppEntry {
             id: self.id,
@@ -708,6 +739,23 @@ mod tests {
     }
 
     #[test]
+    fn component_lookup_falls_back_to_a_launcher() {
+        let desktop = DesktopEntry {
+            id: "org.example.Editor.desktop".into(),
+            ..Default::default()
+        };
+        let index = MetaIndex::build(&[], std::slice::from_ref(&desktop));
+        assert_eq!(
+            index
+                .by_component_id("org.example.editor")
+                .unwrap()
+                .desktop
+                .as_ref(),
+            Some(&desktop)
+        );
+    }
+
+    #[test]
     fn an_index_record_becomes_an_entry_with_one_offering() {
         let mut builder = CatalogBuilder::new(Aliases::builtin(), MetaIndex::empty());
         builder.add_apk_record(&source("apk:main", Origin::Alpine, 0), &htop(), None);
@@ -813,6 +861,79 @@ mod tests {
             Some("Supports financial operations.")
         );
         assert!(entries[0].requested, "it is in the world file");
+    }
+
+    #[test]
+    fn generic_launcher_keeps_the_canonical_id_but_conflicting_metadata_wins() {
+        let builder = CatalogBuilder::new(Aliases::builtin(), MetaIndex::empty());
+        let desktop = DesktopEntry {
+            id: "vlc.desktop".into(),
+            ..Default::default()
+        };
+        assert_eq!(
+            builder.id_for("vlc", None, Some(&desktop)).as_str(),
+            "org.videolan.vlc"
+        );
+        let component = ComponentMeta {
+            id: "org.example.Different".into(),
+            ..Default::default()
+        };
+        assert_eq!(
+            builder
+                .id_for("vlc", Some(&component), Some(&desktop))
+                .as_str(),
+            "org.example.different"
+        );
+        assert_eq!(
+            builder.id_for("gedit-plugins", None, None).as_str(),
+            "gedit-plugins"
+        );
+        let published = Aliases::from_json(include_str!("../../../data/aliases.json")).unwrap();
+        let builder = CatalogBuilder::new(published, MetaIndex::empty());
+        let old = ComponentMeta {
+            id: "net.minetest.minetest".into(),
+            ..Default::default()
+        };
+        assert_eq!(
+            builder.id_for("luanti", Some(&old), None).as_str(),
+            "org.luanti.luanti"
+        );
+    }
+
+    #[test]
+    fn lower_ranked_metadata_fills_gaps_without_replacing_authoritative_fields() {
+        let mut partial = Partial::new(ComponentId::new("org.example.App").unwrap());
+        for (rank, name, description) in [
+            (TextRank::Metainfo, "Official", None),
+            (
+                TextRank::AppStreamCache,
+                "Alternate",
+                Some("Long description"),
+            ),
+        ] {
+            partial.adopt_text(
+                rank,
+                EntryText {
+                    name: Some(name.into()),
+                    summary: None,
+                    description: description.map(String::from),
+                    categories: vec!["Office".into()],
+                    keywords: Vec::new(),
+                    icons: Vec::new(),
+                    screenshots: description
+                        .map(|_| "https://example.com/image.png".to_string())
+                        .into_iter()
+                        .collect(),
+                    license: None,
+                    homepage: None,
+                },
+            );
+        }
+        let entry = partial.into_entry(&Priority::default_order()).unwrap();
+        assert_eq!(entry.name, "Official");
+        assert_eq!(entry.description.as_deref(), Some("Long description"));
+        assert_eq!(entry.screenshots.len(), 1);
+        assert_eq!(entry.categories, ["Office"]);
     }
 
     #[test]

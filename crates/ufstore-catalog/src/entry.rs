@@ -94,6 +94,13 @@ pub struct Offering {
 }
 
 impl Offering {
+    pub fn same_installation(&self, other: &Self) -> bool {
+        self.kind == other.kind
+            && self.package == other.package
+            && self.scope == other.scope
+            && (self.kind == SourceKind::Apk || self.source_key == other.source_key)
+    }
+
     pub fn is_installed(&self) -> bool {
         self.installed_version.is_some()
     }
@@ -230,27 +237,75 @@ impl AppEntry {
         pinned_source: Option<&str>,
         prefer_installed: bool,
     ) -> Option<&Offering> {
-        let usable: Vec<&Offering> = self.offerings.iter().collect();
-        if usable.is_empty() {
-            return None;
-        }
-        if let Some(key) = pinned_source
-            && let Some(pinned) = usable.iter().find(|offer| offer.source_key == key)
-        {
-            return Some(pinned);
-        }
-        if prefer_installed
-            && let Some(installed) = usable
-                .iter()
-                .filter(|offer| offer.is_installed())
-                .max_by(|left, right| rank_by(priority, left).cmp(&rank_by(priority, right)))
-        {
-            return Some(installed);
-        }
-        usable
+        self.offerings.iter().rev().max_by_key(|offer| {
+            (
+                prefer_installed && offer.is_installed(),
+                pinned_source == Some(offer.source_key.as_str()),
+                rank_by(priority, offer),
+            )
+        })
+    }
+
+    /// APK can report one installed package in several repositories. Prefer
+    /// the row showing an available update when representing that installation.
+    pub fn installed_copies(&self) -> Vec<(usize, &Offering)> {
+        let mut copies: Vec<(usize, &Offering)> = Vec::new();
+        for (index, offer) in self
+            .offerings
             .iter()
-            .max_by(|left, right| rank_by(priority, left).cmp(&rank_by(priority, right)))
-            .copied()
+            .enumerate()
+            .filter(|(_, o)| o.is_installed())
+        {
+            if let Some(previous) = copies.iter_mut().find(|(_, o)| o.same_installation(offer)) {
+                if offer.is_update() && !previous.1.is_update() {
+                    *previous = (index, offer);
+                }
+            } else {
+                copies.push((index, offer));
+            }
+        }
+        copies
+    }
+
+    /// Older catalogues could key an app by its package or short launcher name.
+    pub fn legacy_ids(&self) -> impl Iterator<Item = ComponentId> + '_ {
+        self.offerings
+            .iter()
+            .filter(|o| o.kind == SourceKind::Apk)
+            .flat_map(|o| {
+                std::iter::once(o.package.as_str()).chain(crate::aliases::former_id(&o.package))
+            })
+            .chain(self.desktop_ids.iter().map(String::as_str))
+            .filter_map(ComponentId::new)
+            .filter(|id| id != &self.id)
+    }
+
+    /// An installed copy always wins over a saved choice for a new installation.
+    pub fn selected(&self, prefs: &ufstore_core::Preferences) -> Option<&Offering> {
+        let pinned = std::iter::once(self.id.clone())
+            .chain(self.legacy_ids())
+            .find_map(|id| {
+                prefs
+                    .pinned_source(&id)
+                    .map(|key| (key, prefs.app_target.get(id.as_str())))
+            });
+        let priority = prefs.priority();
+        self.offerings.iter().rev().max_by_key(|offer| {
+            let source = pinned.is_some_and(|(key, _)| offer.source_key == key);
+            let exact = source
+                && pinned.is_some_and(|(_, target)| {
+                    target.is_some_and(|(package, scope)| {
+                        offer.package == *package && offer.scope == *scope
+                    })
+                });
+            (
+                offer.is_installed(),
+                exact,
+                source,
+                rank_by(&priority, offer),
+                offer.scope == Some(prefs.flatpak_scope),
+            )
+        })
     }
 
     /// The status the interface shows.
@@ -336,6 +391,12 @@ impl AppEntry {
         let mut terms = vec![self.name.as_str(), self.summary.as_str(), self.id.as_str()];
         terms.extend(self.offerings.iter().map(|offer| offer.package.as_str()));
         terms.extend(self.offerings.iter().map(|offer| offer.source_key.as_str()));
+        terms.extend(
+            self.offerings
+                .iter()
+                .filter_map(|o| crate::aliases::former_id(&o.package)),
+        );
+        terms.extend(self.desktop_ids.iter().map(String::as_str));
         terms.extend(self.commands.iter().map(String::as_str));
         terms.extend(self.keywords.iter().map(String::as_str));
         terms.extend(self.categories.iter().map(String::as_str));
@@ -458,6 +519,71 @@ mod tests {
             offerings,
             requested: false,
         }
+    }
+
+    #[test]
+    fn exact_scope_and_ref_are_preserved_but_installed_copies_come_first() {
+        let apk = offering("apk:main", Origin::Alpine, "editor", "1.0");
+        let mut flat = offering(
+            "flatpak:flathub",
+            Origin::Flathub,
+            "org.example.Editor/x86_64/stable",
+            "stable",
+        );
+        flat.scope = Some(Scope::System);
+        let mut user = flat.clone();
+        user.scope = Some(Scope::User);
+        let mut beta = user.clone();
+        beta.package = "org.example.Editor/x86_64/beta".into();
+        beta.version = "beta".into();
+        let mut app = entry(vec![apk, flat, user, beta.clone()]);
+        let mut prefs = ufstore_core::Preferences::default();
+        prefs.flatpak_scope = Scope::System;
+        assert_eq!(app.selected(&prefs), app.offerings.first());
+        prefs.pin_source(
+            &ComponentId::new("editor").unwrap(),
+            Some("flatpak:flathub"),
+        );
+        assert_eq!(app.selected(&prefs), app.offerings.get(1));
+        prefs.pin_source(&app.id, Some("flatpak:flathub"));
+        prefs
+            .app_target
+            .insert(app.id.to_string(), (beta.package.clone(), beta.scope));
+        assert_eq!(app.selected(&prefs), Some(&beta));
+        app.offerings[0].installed_version = Some("1.0".into());
+        assert_eq!(app.selected(&prefs), app.offerings.first());
+        assert!(
+            app.installed_or_preferred(&prefs.priority(), Some("flatpak:flathub"))
+                .unwrap()
+                .is_installed()
+        );
+        app.offerings[3].installed_version = Some("beta".into());
+        assert_eq!(app.selected(&prefs), app.offerings.get(3));
+        prefs.pin_source(&app.id, None);
+        assert!(prefs.app_target.is_empty());
+    }
+
+    #[test]
+    fn installed_copies_group_apk_repositories_but_preserve_flatpak_scopes() {
+        let mut apk = offering("apk:main", Origin::Alpine, "editor", "1.0");
+        apk.installed_version = Some("1.0".into());
+        let mut newer = apk.clone();
+        newer.source_key = "apk:community".into();
+        newer.version = "2.0".into();
+        let mut user = offering(
+            "flatpak:flathub",
+            Origin::Flathub,
+            "org.example.Editor/x86_64/stable",
+            "1.0",
+        );
+        user.installed_version = Some("1.0".into());
+        user.scope = Some(Scope::User);
+        let mut system = user.clone();
+        system.scope = Some(Scope::System);
+        let app = entry(vec![apk, user, system, newer]);
+        let indices: Vec<_> = app.installed_copies().into_iter().map(|(i, _)| i).collect();
+        assert_eq!(indices, [3, 1, 2]);
+        assert!(app.has_update());
     }
 
     #[test]

@@ -13,7 +13,7 @@ use crate::ui::queue;
 #[derive(Clone, Debug)]
 pub enum Event {
     Words(String),
-    Fraction(f64),
+    Step(String, Option<f64>),
 }
 
 #[derive(Clone, Debug)]
@@ -88,34 +88,42 @@ impl Jobs {
     }
 
     pub fn button(&self) -> gtk::MenuButton {
-        let button = gtk::MenuButton::builder()
-            .tooltip_text("Operations")
-            .build();
-        button.update_property(&[gtk::accessible::Property::Label("Operations")]);
+        let button = gtk::MenuButton::builder().tooltip_text("Tasks").build();
+        button.update_property(&[gtk::accessible::Property::Label("Tasks")]);
         let icon = gtk::Image::from_icon_name("view-list-symbolic");
-        let spinner = gtk::Spinner::new();
+        let spinner = adw::Spinner::new();
+        spinner.set_size_request(18, 18);
         let ring = gtk::DrawingArea::builder()
             .content_width(18)
             .content_height(18)
             .build();
         let fraction = Rc::new(Cell::new(0.0));
         let meter = fraction.clone();
-        ring.set_draw_func(move |_, cr, width, height| {
-            let (x, y) = (f64::from(width) / 2.0, f64::from(height) / 2.0);
+        ring.set_draw_func(move |area, cr, width, height| {
+            let (x, y) = (f64::from(width) / 2., f64::from(height) / 2.);
+            let radius = x.min(y) - 1.;
+            let color = area.color();
             let start = -std::f64::consts::FRAC_PI_2;
             let turn = std::f64::consts::TAU;
-            cr.set_line_width(2.0);
-            cr.set_source_rgba(0.25, 0.53, 0.92, 0.35);
-            cr.arc(x, y, 7.0, start, start + turn);
+            cr.set_source_rgba(
+                color.red().into(),
+                color.green().into(),
+                color.blue().into(),
+                1.,
+            );
+            cr.set_line_width(1.5);
+            cr.arc(x, y, radius, start, start + turn);
             let _ = cr.stroke();
-            cr.set_source_rgb(0.25, 0.53, 0.92);
-            cr.arc(x, y, 7.0, start, start + turn * meter.get());
-            let _ = cr.stroke();
+            cr.move_to(x, y);
+            cr.arc(x, y, radius - 1.6, start, start + turn * meter.get());
+            cr.close_path();
+            let _ = cr.fill();
         });
-        let indicator = gtk::Box::new(gtk::Orientation::Horizontal, 0);
-        indicator.append(&icon);
-        indicator.append(&spinner);
-        indicator.append(&ring);
+        // Reserve the same space for every state so the header stays still.
+        let indicator = gtk::Stack::new();
+        indicator.add_named(&icon, Some("idle"));
+        indicator.add_named(&spinner, Some("busy"));
+        indicator.add_named(&ring, Some("progress"));
         button.set_child(Some(&indicator));
 
         let body = gtk::Box::new(gtk::Orientation::Vertical, 6);
@@ -149,20 +157,33 @@ impl Jobs {
         button.set_popover(Some(&popover));
 
         let state = Rc::downgrade(&self.state);
+        let weak_button = button.downgrade();
         let update = move || {
             let Some(state) = state.upgrade() else { return };
             let current = state.operation.borrow();
             let operation = current.as_ref();
             let active = state.loading.get() || operation.is_some();
             let percent = operation.and_then(|job| job.fraction);
-            icon.set_visible(!active);
-            spinner.set_visible(active && percent.is_none());
-            spinner.set_spinning(active && percent.is_none());
-            ring.set_visible(percent.is_some());
+            indicator.set_visible_child_name(match percent {
+                Some(_) => "progress",
+                None if active => "busy",
+                None => "idle",
+            });
             if let Some(value) = percent {
-                fraction.set(value);
-                ring.queue_draw();
+                if fraction.replace(value) != value {
+                    ring.queue_draw();
+                }
                 bar.set_fraction(value);
+            }
+            let label = match (operation, percent) {
+                (Some(job), Some(f)) => format!("Tasks · {} · {:.0}%", job.title, f * 100.),
+                (Some(job), _) => format!("Tasks · {}", job.title),
+                _ if active => "Tasks · Loading catalogue".into(),
+                _ => "Tasks".into(),
+            };
+            if let Some(button) = weak_button.upgrade() {
+                button.set_tooltip_text(Some(&label));
+                button.update_property(&[gtk::accessible::Property::Label(&label)]);
             }
             bar.set_visible(percent.is_some());
             title.set_visible(!state.loading.get() || operation.is_some());
@@ -182,10 +203,7 @@ impl Jobs {
 
     pub fn system_progress(&self, words: String, fraction: Option<f64>) {
         if self.state.system.get() {
-            apply(&self.state, Event::Words(words));
-            if let Some(fraction) = fraction {
-                apply(&self.state, Event::Fraction(fraction));
-            }
+            apply(&self.state, Event::Step(words, fraction));
         }
     }
 
@@ -282,12 +300,58 @@ fn apply(state: &State, event: Event) {
         let Some(operation) = current.as_mut() else {
             return;
         };
-        match event {
-            Event::Words(words) => operation.step = words,
-            Event::Fraction(fraction) => {
-                operation.fraction = fraction.is_finite().then(|| fraction.clamp(0.0, 1.0));
-            }
+        let (words, fraction) = match event {
+            Event::Words(words) => (words, None),
+            Event::Step(words, fraction) => (words, fraction),
+        };
+        let fraction = fraction
+            .filter(|f| f.is_finite())
+            .map(|f| (f.clamp(0., 1.) * 100.).round() / 100.);
+        if operation.fraction == fraction && operation.step == words {
+            return;
         }
+        operation.step = words;
+        operation.fraction = fraction;
     }
     state.notify();
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn duplicate_percentages_are_coalesced_and_a_new_phase_clears_the_pie() {
+        let state = State::default();
+        state.operation.replace(Some(Operation {
+            component: None,
+            package: None,
+            verb: None,
+            title: "Update".into(),
+            step: String::new(),
+            fraction: None,
+        }));
+        let changes = Rc::new(Cell::new(0));
+        let count = changes.clone();
+        state
+            .listeners
+            .borrow_mut()
+            .push(Box::new(move || count.set(count.get() + 1)));
+        for f in [0.251, 0.252] {
+            apply(&state, Event::Step("Download".into(), Some(f)));
+        }
+        assert_eq!(changes.get(), 1);
+        assert_eq!(
+            state.operation.borrow().as_ref().unwrap().fraction,
+            Some(0.25)
+        );
+        apply(&state, Event::Words("Finishing".into()));
+        assert_eq!(state.operation.borrow().as_ref().unwrap().fraction, None);
+        apply(&state, Event::Step("Download".into(), Some(2.)));
+        assert_eq!(
+            state.operation.borrow().as_ref().unwrap().fraction,
+            Some(1.)
+        );
+        apply(&state, Event::Step("Download".into(), Some(f64::NAN)));
+        assert_eq!(state.operation.borrow().as_ref().unwrap().fraction, None);
+    }
 }

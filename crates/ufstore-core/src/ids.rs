@@ -118,9 +118,8 @@ impl fmt::Debug for ComponentId {
 /// hyphen, surrounding dots dropped. `None` when nothing is left, which is how
 /// `.desktop` on its own is rejected.
 fn normalize(raw: &str) -> Option<String> {
-    let trimmed = raw.trim();
-    let without_suffix = trimmed.strip_suffix(".desktop").unwrap_or(trimmed);
-    let folded = without_suffix.to_lowercase();
+    let normalized = raw.trim().to_lowercase();
+    let folded = normalized.strip_suffix(".desktop").unwrap_or(&normalized);
     let mut out = String::with_capacity(folded.len());
     let mut last_was_separator = false;
     for ch in folded.chars() {

@@ -53,9 +53,8 @@ fn offset(page: usize) -> usize {
     page.saturating_sub(1).saturating_mul(PAGE)
 }
 
-/// Requests unanswered before the oldest is dropped. Two would cover the one in flight
-/// plus the one typed now; four means a slow search never blocks a keystroke.
-const INBOX_DEPTH: usize = 4;
+/// One slot per list plus details, categories, sources and reload.
+const INBOX_DEPTH: usize = 7;
 
 /// Which page asked, so an answer can be delivered without the interface having to
 /// remember what it was waiting for. The generation does that job for staleness.
@@ -133,7 +132,7 @@ pub enum Reply {
 }
 
 /// Discover artwork is carried only for the cards that display a preview.
-#[derive(Debug)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub struct FeaturedApp {
     pub row: RowData,
     pub preview: Option<String>,
@@ -310,6 +309,39 @@ fn serve(inbox: Inbox, sender: &mut queue::Sender<Reply>) {
 }
 
 /// The catalogue and the index, as the worker thread holds them.
+#[derive(Default)]
+struct Browse {
+    apps: Vec<u32>,
+    installed: Vec<u32>,
+    updates: Vec<u32>,
+    categories: std::collections::BTreeMap<String, Vec<u32>>,
+}
+
+impl Browse {
+    fn build(view: &CatalogView<'_>) -> Self {
+        let mut browse = Self::default();
+        for index in 0..view.len() {
+            if view.entry_kind(index).is_some_and(EntryKind::exploriable) {
+                browse.apps.push(index as u32);
+                if let Some(name) = view.primary_category_at(index) {
+                    browse
+                        .categories
+                        .entry(name.to_string())
+                        .or_default()
+                        .push(index as u32);
+                }
+            }
+            if view.is_installed_at(index) {
+                browse.installed.push(index as u32);
+                if view.has_update_at(index) {
+                    browse.updates.push(index as u32);
+                }
+            }
+        }
+        browse
+    }
+}
+
 struct Serving {
     catalog: Option<OwnedCatalog>,
     index: Option<SearchIndex>,
@@ -358,7 +390,13 @@ impl Serving {
         let query = query.trim();
         if !query.is_empty() && !self.index_checked {
             self.index_checked = true;
-            self.index = SearchIndex::open(&paths::cache_dir().join("search")).ok();
+            self.index = SearchIndex::open(&paths::cache_dir().join("search"))
+                .ok()
+                .filter(|index| {
+                    self.catalog
+                        .as_ref()
+                        .is_some_and(|catalog| index.len() == catalog.view().len())
+                });
         }
         let Some(catalog) = self.catalog.as_ref() else {
             return (
@@ -375,40 +413,27 @@ impl Serving {
         if !query.is_empty() {
             return self.searched(view, query, which, show_all, pages);
         }
-        // Browsing. The catalogue is written in browse order by `builder::sort_entries`, so
-        // this is a filter over rows in file order and not a sort of six thousand entries
-        // every time a page changes.
-        let offset = offset(pages);
-        let mut rows = Vec::new();
-        let mut total = 0;
-        for index in 0..view.len() {
-            let wanted = match which {
-                Which::Explore => {
-                    view.entry_kind(index).is_some_and(|kind| {
-                        if category.is_some() {
-                            kind.exploriable()
-                        } else {
-                            show_all || matches!(kind, EntryKind::Application | EntryKind::Utility)
-                        }
-                    }) && category.is_none_or(|tag| {
-                        view.primary_category_at(index)
-                            .is_some_and(|name| name.eq_ignore_ascii_case(tag))
-                    })
-                }
-                Which::Installed => view.is_installed_at(index),
-                Which::Updates => view.has_update_at(index),
-            };
-            if wanted {
-                total += 1;
-                if total > offset
-                    && rows.len() < PAGE
-                    && let Some(entry) = view.entry_at(index)
-                {
-                    rows.push(row_for(&entry, which));
-                }
-            }
+        let start = offset(pages);
+        if which == Which::Explore && show_all && category.is_none() {
+            let end = start.saturating_add(PAGE).min(view.len());
+            return (rows_for(view, start..end, which, true), view.len(), None);
         }
-        (rows, total, None)
+        let browse = catalog.browse();
+        let indices: &[u32] = match which {
+            Which::Explore => match category {
+                Some(tag) => browse.categories.get(tag).map_or(&[], Vec::as_slice),
+                None => &browse.apps,
+            },
+            Which::Installed => &browse.installed,
+            Which::Updates => &browse.updates,
+        };
+        let page = indices
+            .get(start..)
+            .unwrap_or_default()
+            .iter()
+            .take(PAGE)
+            .map(|&i| i as usize);
+        (rows_for(view, page, which, show_all), indices.len(), None)
     }
 
     /// A text query. The index answers it when there is one; without it the store matches
@@ -429,15 +454,10 @@ impl Serving {
             Which::Updates => SearchRequest::new(query).updates_only(),
         };
         if let Some(index) = self.index.as_ref() {
-            // Asked for the match count first, because it is also the ceiling on a useful
-            // limit: the collector reserves room for twice its limit, and a window deeper
-            // than the number of matches asks for room nothing will fill.
-            let matched = index.count(&question).ok();
             let request = question.limit(PAGE).offset(offset(pages));
-            return match index.search(&request) {
-                Ok(hits) => {
+            return match index.search_page(&request) {
+                Ok((hits, total)) => {
                     let rows = rows_for(view, hits.iter().map(|hit| hit.row), which, show_all);
-                    let total = matched.unwrap_or_else(|| offset(pages) + rows.len());
                     (rows, total, None)
                 }
                 Err(error) => (Vec::new(), 0, Some(error.message())),
@@ -448,6 +468,12 @@ impl Serving {
         let mut rows = Vec::new();
         let mut total = 0;
         for index in 0..view.len() {
+            if which == Which::Explore
+                && !show_all
+                && !view.entry_kind(index).is_some_and(EntryKind::exploriable)
+            {
+                continue;
+            }
             let Some(entry) = view.entry_at(index) else {
                 continue;
             };
@@ -466,9 +492,21 @@ impl Serving {
 
     fn details(&self, id: &str) -> Option<Box<AppEntry>> {
         let view = self.catalog.as_ref()?.view();
-        ComponentId::new(id)
-            .and_then(|id| view.find(&id))
-            .map(Box::new)
+        let id = ComponentId::new(id)?;
+        if let Some(entry) = view.find(&id) {
+            return Some(Box::new(entry));
+        }
+        // External links may use an older package or launcher ID. Reject collisions.
+        let mut matches = self
+            .catalog
+            .as_ref()?
+            .browse()
+            .apps
+            .iter()
+            .filter_map(|&index| view.entry_at(index as usize))
+            .filter(|entry| entry.legacy_ids().any(|legacy| legacy == id));
+        let found = matches.next()?;
+        matches.next().is_none().then(|| Box::new(found))
     }
 
     fn featured(&self) -> Vec<FeaturedApp> {
@@ -496,15 +534,19 @@ impl Serving {
         };
         let mut entries: Vec<_> = CURATED
             .iter()
-            .filter_map(|id| self.details(id).map(|entry| *entry))
+            .filter_map(|id| view.find(&ComponentId::new(id)?))
+            .filter(|entry| entry.kind.exploriable())
             .collect();
-        if entries.is_empty() {
-            entries.extend(
-                (0..view.len())
-                    .filter(|&index| view.entry_kind(index).is_some_and(EntryKind::exploriable))
-                    .filter_map(|index| view.entry_at(index))
-                    .take(9),
-            );
+        for index in 0..view.len() {
+            if entries.len() >= CURATED.len() {
+                break;
+            }
+            if view.entry_kind(index).is_some_and(EntryKind::exploriable)
+                && let Some(entry) = view.entry_at(index)
+                && !entries.iter().any(|e| e.id == entry.id)
+            {
+                entries.push(entry);
+            }
         }
         entries
             .into_iter()
@@ -536,23 +578,18 @@ impl Serving {
         let Some(view) = self.catalog.as_ref().map(OwnedCatalog::view) else {
             return (Vec::new(), None, self.problem.clone());
         };
-        let mut totals: std::collections::BTreeMap<String, CategoryCount> =
-            std::collections::BTreeMap::new();
-        for index in 0..view.len() {
-            if !view.entry_kind(index).is_some_and(EntryKind::exploriable) {
-                continue;
-            }
-            if let Some(name) = view.primary_category_at(index) {
-                totals
-                    .entry(name.to_ascii_lowercase())
-                    .or_insert_with(|| CategoryCount {
-                        name: name.to_string(),
-                        count: 0,
-                    })
-                    .count += 1;
-            }
-        }
-        let mut counts: Vec<_> = totals.into_values().collect();
+        let mut counts: Vec<_> = self
+            .catalog
+            .as_ref()
+            .unwrap()
+            .browse()
+            .categories
+            .iter()
+            .map(|(name, rows)| CategoryCount {
+                name: name.clone(),
+                count: rows.len(),
+            })
+            .collect();
         counts.sort_by(|left, right| {
             right.count.cmp(&left.count).then_with(|| {
                 super::category_title(&left.name).cmp(&super::category_title(&right.name))
@@ -598,9 +635,7 @@ fn sources() -> Vec<SourceRow> {
 /// Whether an entry belongs on the page that asked.
 fn wanted(which: Which, entry: &AppEntry, show_all: bool) -> bool {
     match which {
-        Which::Explore => {
-            show_all || entry.kind == EntryKind::Application || entry.kind == EntryKind::Utility
-        }
+        Which::Explore => show_all || entry.kind.exploriable(),
         Which::Installed => entry.is_installed(),
         Which::Updates => entry.has_update(),
     }
@@ -637,9 +672,7 @@ fn rows_for(
 
 /// One row, with the subtitle the page asked for.
 fn row_for(entry: &AppEntry, which: Which) -> RowData {
-    let mut row = RowData::for_entry(entry, |_| None).with_detail(detail_for(entry, which));
-    row.icon = row::widget_icon(entry);
-    row
+    RowData::for_entry(entry).with_detail(detail_for(entry, which))
 }
 
 /// The clause under the summary, which is different per page because each page asks a different
@@ -648,11 +681,19 @@ fn row_for(entry: &AppEntry, which: Which) -> RowData {
 fn detail_for(entry: &AppEntry, which: Which) -> String {
     match which {
         Which::Explore => String::new(),
-        Which::Installed | Which::Updates => entry
-            .offerings
-            .iter()
-            .find(|offering| offering.is_installed())
-            .map_or_else(String::new, row::installed_line),
+        Which::Installed | Which::Updates => {
+            let copies = entry.installed_copies();
+            let relevant: Vec<_> = copies
+                .iter()
+                .filter(|(_, offer)| which == Which::Installed || offer.is_update())
+                .collect();
+            match relevant.as_slice() {
+                [] => String::new(),
+                [(_, offer)] => row::installed_line(offer),
+                _ if which == Which::Updates => format!("{} copies to update", relevant.len()),
+                _ => format!("{} installed copies", relevant.len()),
+            }
+        }
     }
 }
 
@@ -667,6 +708,7 @@ pub struct OwnedCatalog {
     // Declared before `bytes` so it is dropped first: the view has to stop borrowing before
     // the buffer it borrows is freed.
     view: CatalogView<'static>,
+    browse: std::cell::OnceCell<Browse>,
     bytes: Box<[u8]>,
 }
 
@@ -682,9 +724,14 @@ impl OwnedCatalog {
         // outlive it or alias a second borrow of it.
         let viewed: &'static [u8] = unsafe { std::mem::transmute(viewed) };
         Ok(Self {
+            browse: std::cell::OnceCell::new(),
             view: CatalogView::open(viewed)?,
             bytes,
         })
+    }
+
+    fn browse(&self) -> &Browse {
+        self.browse.get_or_init(|| Browse::build(self.view()))
     }
 
     pub fn view(&self) -> &CatalogView<'_> {
@@ -774,6 +821,33 @@ mod tests {
     }
 
     #[test]
+    fn legacy_links_only_resolve_an_unambiguous_application() {
+        let mut a = entry("org.example.Writer", "Writer", EntryKind::Application, None);
+        a.desktop_ids.push("writer.desktop".into());
+        let mut b = entry("org.other.Writer", "Writer", EntryKind::Application, None);
+        let (_dir, state) = serving(&[a.clone(), b.clone()]);
+        assert_eq!(state.details("writer").as_deref(), Some(&a));
+        b.desktop_ids.push("writer.desktop".into());
+        let (_dir, state) = serving(&[a.clone(), b]);
+        assert!(state.details("writer").is_none());
+        assert_eq!(state.details("org.example.Writer").as_deref(), Some(&a));
+    }
+
+    #[test]
+    fn discover_fills_missing_slots_without_repeating_apps_or_listing_libraries() {
+        let entries = [
+            entry("libabc", "ABC", EntryKind::Component, None),
+            entry("org.example.Editor", "Editor", EntryKind::Application, None),
+            entry("org.videolan.VLC", "VLC", EntryKind::Application, None),
+        ];
+        let (_dir, state) = serving(&entries);
+        let rows = state.featured();
+        assert_eq!(rows.len(), 2);
+        assert_eq!(rows[0].row.title, "VLC");
+        assert_eq!(rows[1].row.title, "Editor");
+    }
+
+    #[test]
     fn a_catalogue_written_by_the_builder_answers_a_browse_in_the_order_it_was_written() {
         let entries = vec![
             entry("zsh", "Zsh", EntryKind::Utility, None),
@@ -799,14 +873,14 @@ mod tests {
         assert_eq!(view.stats().installed, 1, "one of them is on the machine");
         let (rows, total, problem) = state.rows(Which::Explore, "", None, false, 1);
         assert_eq!(problem, None);
-        assert_eq!(
-            total, 4,
-            "tools are browsable too, they are only never a card"
-        );
+        assert_eq!(total, 2);
+        assert_eq!(state.rows(Which::Explore, "", None, true, 1).1, 4);
+        assert_eq!(state.rows(Which::Explore, "Zsh", None, false, 1).1, 0);
+        assert_eq!(state.rows(Which::Explore, "Zsh", None, true, 1).1, 1);
         let names: Vec<&str> = rows.iter().map(|row| row.title.as_str()).collect();
         assert_eq!(
             names,
-            vec!["Calculator", "Inkscape", "Vim", "Zsh"],
+            vec!["Calculator", "Inkscape"],
             "the browse order is the catalogue's order, which is why the page never sorts"
         );
     }
@@ -937,7 +1011,7 @@ mod tests {
     }
 
     #[test]
-    fn a_burst_of_requests_keeps_the_newest_and_drops_the_oldest() {
+    fn a_burst_of_requests_coalesces_duplicates_and_keeps_each_page() {
         let inbox = Inbox::default();
         inbox.push(Request::Details {
             id: "org.example.App".into(),
@@ -953,6 +1027,9 @@ mod tests {
                 pages: 1,
             });
         }
+        inbox.push(Request::Sources);
+        inbox.push(Request::Categories);
+        inbox.push(Request::Sources);
         inbox.push(Request::Reload);
         // Not `wait_pop`, which is the worker's blocking read: what is being checked is what
         // the queue holds, not how the thread sleeps on it.

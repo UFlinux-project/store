@@ -25,7 +25,13 @@ pub struct Installed {
 
 impl Installed {
     pub fn new(store: Weak<Store>) -> Self {
-        let widget = gtk::Box::new(gtk::Orientation::Vertical, 0);
+        let widget = gtk::Box::new(gtk::Orientation::Vertical, 8);
+        let heading = gtk::Label::new(Some("Installed"));
+        heading.add_css_class("title-1");
+        heading.set_xalign(0.0);
+        heading.set_margin_top(16);
+        heading.set_margin_start(18);
+        widget.append(&heading);
         let opening = store.clone();
         let deeper = store.clone();
         let refreshing = store;

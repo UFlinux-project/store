@@ -32,6 +32,7 @@ pub struct RowList {
     can_load: Rc<Cell<bool>>,
     check_scroll: Rc<dyn Fn()>,
     not_built: adw::StatusPage,
+    searching: Cell<bool>,
 }
 
 impl RowList {
@@ -81,6 +82,7 @@ impl RowList {
         on_more: impl Fn() + 'static,
     ) -> Self {
         let widget = gtk::Box::new(gtk::Orientation::Vertical, 0);
+        widget.set_vexpand(true);
 
         let heading = gtk::Label::new(None);
         heading.add_css_class("dim-label");
@@ -92,14 +94,19 @@ impl RowList {
         heading.set_margin_bottom(6);
         heading.set_visible(false);
         widget.append(&heading);
+        if !grid {
+            widget.add_css_class("ufs-management");
+        }
 
         let stack = gtk::Stack::new();
+        stack.set_hhomogeneous(false);
+        stack.set_vhomogeneous(false);
         stack.set_hexpand(true);
         stack.set_vexpand(true);
         stack.set_transition_type(gtk::StackTransitionType::Crossfade);
 
         let rows = gio::ListStore::new::<crate::ui::row::Row>();
-        let selection = gtk::SingleSelection::new(Some(rows.clone()));
+        let selection = gtk::NoSelection::new(Some(rows.clone()));
         let on_activate = move |model: Option<gtk::SelectionModel>, position| {
             if let Some(row) = model
                 .and_then(|model| model.item(position))
@@ -113,18 +120,29 @@ impl RowList {
         if grid {
             let view = gtk::GridView::new(Some(selection), Some(crate::ui::row::factory()));
             view.set_min_columns(1);
-            view.set_max_columns(4);
+            view.set_max_columns(5);
             view.set_single_click_activate(true);
             view.add_css_class("ufs-grid");
             view.connect_activate(move |view, position| on_activate(view.model(), position));
             scrolled.set_child(Some(&view));
+            let bin = adw::BreakpointBin::new();
+            bin.set_size_request(200, 100);
+            bin.set_child(Some(&scrolled));
+            for (limit, columns) in [(1180, 4u32), (940, 3), (705, 2), (470, 1)] {
+                let rule = adw::Breakpoint::new(
+                    adw::BreakpointCondition::parse(&format!("max-width: {limit}sp")).unwrap(),
+                );
+                rule.add_setter(&view, "max-columns", Some(&columns.to_value()));
+                bin.add_breakpoint(rule);
+            }
+            stack.add_named(&bin, Some("list"));
         } else {
             let list = gtk::ListView::new(Some(selection), Some(crate::ui::row::factory()));
             list.add_css_class("ufs-list");
             list.set_single_click_activate(true);
-            list.set_show_separators(true);
             list.connect_activate(move |view, position| on_activate(view.model(), position));
             scrolled.set_child(Some(&list));
+            stack.add_named(&scrolled, Some("list"));
         }
         scrolled.set_vexpand(true);
 
@@ -155,13 +173,17 @@ impl RowList {
         adjustment.connect_changed(move |_| check());
         let check = check_scroll.clone();
         scrolled.connect_map(move |_| check());
-        stack.add_named(&scrolled, Some("list"));
 
         let empty = adw::StatusPage::new();
         empty.set_title(empty_title);
         empty.set_description(Some(empty_description));
         empty.set_icon_name(Some("system-search-symbolic"));
         stack.add_named(&empty, Some("empty"));
+        let no_match = adw::StatusPage::new();
+        no_match.set_icon_name(Some("system-search-symbolic"));
+        no_match.set_title("No Results Found");
+        no_match.set_description(Some("Try a different search."));
+        stack.add_named(&no_match, Some("no-match"));
 
         let not_built = adw::StatusPage::new();
         not_built.set_title("The catalogue has not been built yet");
@@ -190,6 +212,7 @@ impl RowList {
             can_load,
             check_scroll,
             not_built,
+            searching: Cell::new(false),
         }
     }
 
@@ -198,7 +221,8 @@ impl RowList {
     }
 
     /// Reset the scroll position and gate paging until a fresh first batch is ready.
-    pub fn reset_paging(&self) {
+    pub fn reset_paging(&self, searching: bool) {
+        self.searching.set(searching);
         self.can_load.set(false);
         self.adjustment.set_value(0.0);
     }
@@ -228,7 +252,11 @@ impl RowList {
             // Cleared even though it is not visible: a list that kept rows under an empty page
             // would count them as held the next time an answer is applied.
             self.rows.remove_all();
-            self.stack.set_visible_child_name("empty");
+            self.stack.set_visible_child_name(if self.searching.get() {
+                "no-match"
+            } else {
+                "empty"
+            });
             self.heading.set_visible(false);
             return;
         }
@@ -251,14 +279,14 @@ impl RowList {
 /// The line above a list, saying how much of the answer is on screen.
 fn heading_for(which: Which, total: usize, shown: usize) -> String {
     let what = match which {
-        Which::Explore => "applications",
+        Which::Explore => "results",
         Which::Installed => "installed",
         Which::Updates => "updates",
     };
     if total == shown {
         format!("{total} {what}")
     } else {
-        format!("showing {shown} of {total} {what}")
+        format!("Showing {shown} of {total} {what}")
     }
 }
 
@@ -266,7 +294,7 @@ fn heading_for(which: Which, total: usize, shown: usize) -> String {
 pub fn scrolled(child: &impl IsA<gtk::Widget>) -> gtk::ScrolledWindow {
     let scrolled = gtk::ScrolledWindow::new();
     scrolled.set_child(Some(child));
-    scrolled.set_policy(gtk::PolicyType::Automatic, gtk::PolicyType::Automatic);
+    scrolled.set_policy(gtk::PolicyType::Never, gtk::PolicyType::Automatic);
     scrolled
 }
 
