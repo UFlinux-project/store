@@ -1,29 +1,7 @@
-# Keeps the catalogue current while the store is closed, so the update badge is
-# not a lie and the first search a person types has something behind it.
-#
-# 60 minutes is the store's own default interval: `refresh_minutes` in
-# crates/ufstore-core/src/prefs.rs, clamped to a day at the top. The number is
-# written twice because a unit file cannot read a JSON preference; a person who
-# changes the interval in the store changes how often a running store re-fetches,
-# and this unit stays at what the project ships.
-#
-# OnUnitActiveSec is measured from the last activation, and the autostart entry activates the
-# service at login, so the first timer run is an hour after the login run rather than an hour after
-# the session started. The delay is randomised so that a room full of machines on one uplink does
-# not ask for the same index in the same minute, every minute.
-#
-# The switch on the store's preferences page stops these runs too, because the timer starts
-# the same service and that service is the one that asks permission: a person who said not to
-# check in the background gets no hourly download either, which is what the sentence on the
-# row promises. `refresh_minutes` in the preferences is a different number for a different
-# question — how often a store that is open re-fetches — and changing it does not reschedule
-# this timer.
-#
-# UFLinux's own session is OpenRC plus elogind and runs no user manager, so on a UFLinux desktop
-# nothing reads this file: the login run happens, because an autostart entry is read by any session
-# that honours the specification, and the hourly one does not. A store that is open refreshes
-# itself, which is the reason this is a nicety rather than a requirement. It is for a session that
-# has systemd --user.
+# Optional for desktops with a systemd user manager. The default UFlinux
+# session checks at login through the desktop and does not run this timer.
+# The service honors the background preference. The refresh interval inside
+# an open Store window is independent of this timer.
 [Unit]
 Description=Refresh the UFlinux software catalogue every hour
 Documentation=https://docs.uflinux.org/desktop/software/

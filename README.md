@@ -1,4 +1,4 @@
-# UFLinux Store
+# UFlinux Store
 
 The software centre for [UFLinux](https://github.com/UFlinux-project/uflinux):
 GTK4 on libadwaita, written in Rust. It shows one list of what can be put on this
@@ -37,6 +37,14 @@ of doing nothing. The alternative — one setuid-root program — puts the XML p
 the HTTP client and the whole toolkit in front of root, and any mistake in any of
 them becomes a root mistake. [architecture.md](docs/architecture.md) is the
 longer argument.
+
+## Background checks
+
+The UFlinux desktop runs `uflinux-software-refresh refresh --login` once the
+panel is visible and the network is ready. This honors the Store preference,
+skips a busy cache, and reuses a successful login refresh for six hours while
+the catalog exists. Manual Refresh remains available. Other desktops can use
+the same login check through XDG autostart.
 
 ## What it does today
 

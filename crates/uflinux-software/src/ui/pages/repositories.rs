@@ -103,7 +103,7 @@ impl Repositories {
         preferences.add(&scope);
         let login = adw::SwitchRow::builder()
             .title("Check for updates in the background")
-            .subtitle("Check for updates at login when connected to the internet.")
+            .subtitle("At login, once you’re online. You can also refresh manually.")
             .build();
         login.set_action_name(Some("win.login-check"));
         preferences.add(&login);

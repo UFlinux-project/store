@@ -59,9 +59,9 @@ struct Arguments {
     no_flatpak: bool,
     arch: Option<String>,
     cache: Option<std::path::PathBuf>,
-    /// `--unattended`: nobody is waiting for this run, so the person's own preference
-    /// decides whether it happens at all. The systemd unit passes it, at login and from the
-    /// timer; a person at a terminal, and the store's Refresh button, do not.
+    /// Login passes --login. The optional timer uses --unattended.
+    /// Both honor the Store preference. Only login skips a recent refresh.
+    login: bool,
     unattended: bool,
     /// `--json`: the format of the summary, which is a separate choice from the command,
     /// so `status --json` asks about the last run and prints it keyed.
@@ -85,6 +85,10 @@ impl Arguments {
                 "--offline" => args.offline = true,
                 "--no-flatpak" => args.no_flatpak = true,
                 "--unattended" => args.unattended = true,
+                "--login" => {
+                    args.login = true;
+                    args.unattended = true;
+                }
                 "--json" => args.json = true,
                 other if other.starts_with("--arch=") => {
                     args.arch = Some(other["--arch=".len()..].to_string());
@@ -134,7 +138,7 @@ fn main() -> ExitCode {
             eprintln!("uflinux-software-refresh: {message}");
             eprintln!(
                 "usage: uflinux-software-refresh [refresh|status] [--offline] [--no-flatpak] \
-                 [--unattended] [--arch=NAME] [--cache=DIR]"
+                 [--unattended | --login] [--arch=NAME] [--cache=DIR]"
             );
             return ExitCode::FAILURE;
         }
@@ -198,8 +202,27 @@ fn run(args: &Arguments) -> Result<bool, String> {
                 .write(true)
                 .open(cache.root().join("refresh.lock"))
                 .map_err(|error| format!("Could not open refresh lock: {error}"))?;
-            lock.lock()
-                .map_err(|error| format!("Could not lock the refresh cache: {error}"))?;
+            let login = args.login && !args.offline;
+            let marker = cache.root().join("login-refresh-success.json");
+            if login {
+                match lock.try_lock() {
+                    Ok(()) => {}
+                    Err(std::fs::TryLockError::WouldBlock) => return Ok(false),
+                    Err(error) => return Err(format!("Could not lock the refresh cache: {error}")),
+                }
+                let recent = marker
+                    .metadata()
+                    .and_then(|meta| meta.modified())
+                    .ok()
+                    .and_then(|modified| modified.elapsed().ok())
+                    .is_some_and(|age| age < std::time::Duration::from_secs(6 * 60 * 60));
+                if recent && cache.catalog_path().is_file() {
+                    return Ok(false);
+                }
+            } else {
+                lock.lock()
+                    .map_err(|error| format!("Could not lock the refresh cache: {error}"))?;
+            }
 
             let sources = sources();
             if sources.is_empty() {
@@ -260,6 +283,10 @@ fn run(args: &Arguments) -> Result<bool, String> {
                         bytes: 0,
                         message: row.issue,
                     }));
+            }
+            if login && !report.sources.is_empty() && !report.has_problems() {
+                ufstore_core::atomic::write_json(&marker, &true)
+                    .map_err(|error| error.message())?;
             }
             if args.json {
                 print!(
@@ -633,6 +660,15 @@ mod tests {
         // A run somebody asked for is not gated by a preference, whoever asked: pressing
         // Refresh in the store has to refresh even with background checking switched off.
         assert!(!Arguments::default().unattended);
+    }
+
+    #[test]
+    fn desktop_login_respects_background_preferences() {
+        let login = Arguments::parse(["refresh", "--login"].into_iter().map(String::from)).unwrap();
+        assert_eq!(login.command, Command::Refresh);
+        assert!(login.login && login.unattended);
+        let timer = Arguments::parse(["--unattended"].into_iter().map(String::from)).unwrap();
+        assert!(timer.unattended && !timer.login);
     }
 
     #[test]

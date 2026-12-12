@@ -35,9 +35,5 @@ Nice=10
 IOSchedulingClass=idle
 MemoryHigh=192M
 
-# Not enabled, and so no `[Install]` section: the autostart entry in
-# org.uflinux.Software.Refresh.desktop is what runs this at login, on every session, including a
-# session with a user manager (systemd makes a unit out of an autostart entry unless the file says
-# otherwise). Enabling this service as well would refresh twice at login for no reason. The timer
-# starts this service either way, because a timer starting a service does not require it to be
-# enabled.
+# The optional timer starts this unit. Login is handled separately by the
+# UFlinux desktop or the XDG autostart entry on other desktops.
