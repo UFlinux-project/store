@@ -29,6 +29,10 @@ pub fn install(remote: &str, reference: &str, report: Reporter) -> Result<()> {
     transaction::install(Scope::System, remote, reference, steps(report))
 }
 
+pub fn install_official(remote: &str, reference: &str, report: Reporter) -> Result<()> {
+    transaction::install_official(remote, reference, steps(report))
+}
+
 pub fn install_ref(bytes: &[u8], runtime_url: Option<String>, report: Reporter) -> Result<()> {
     transaction::install_ref(Scope::System, bytes, runtime_url, steps(report))
 }

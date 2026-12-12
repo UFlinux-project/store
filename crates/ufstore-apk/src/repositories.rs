@@ -52,6 +52,19 @@ pub struct RepoLine {
 }
 
 impl RepoLine {
+    pub fn title(&self) -> String {
+        if self.origin == Origin::UflinuxKernel {
+            return "UFlinux kernels".into();
+        }
+        self.url
+            .trim_end_matches('/')
+            .rsplit('/')
+            .next()
+            .filter(|part| !part.is_empty())
+            .unwrap_or(&self.url)
+            .into()
+    }
+
     /// The stable key the preferences file stores.
     ///
     /// The last path element of the URL is the repository's own name (`main`,
@@ -162,6 +175,22 @@ fn read_file_into(path: &Path, into: &mut Vec<RepoLine>) {
     into.extend(parse_file(path, &text, managed));
 }
 
+/// The release package writes literal URLs, with an explicit format for v3 indexes.
+pub fn official_url(line: &str) -> Option<&str> {
+    let url = line.strip_prefix("v3 ").unwrap_or(line);
+    (url.starts_with("https://") && !url.chars().any(char::is_whitespace)).then_some(url)
+}
+
+pub fn official_lines() -> Vec<String> {
+    std::fs::read_to_string("/usr/share/uflinux/repositories")
+        .unwrap_or_default()
+        .lines()
+        .map(str::trim)
+        .filter(|line| official_url(line).is_some())
+        .map(str::to_owned)
+        .collect()
+}
+
 /// Parses one repositories file into lines, enabled and disabled alike.
 pub fn parse_file(path: &Path, text: &str, managed: bool) -> Vec<RepoLine> {
     let mut out = Vec::new();
@@ -196,7 +225,13 @@ pub fn parse_file(path: &Path, text: &str, managed: bool) -> Vec<RepoLine> {
             enabled,
             file: path.to_path_buf(),
             line_number: index + 1,
-            origin: classify_url(&normalize_for_classification(url, path)),
+            origin: if crate::direct_adb_index(url)
+                && classify_url(&normalize_for_classification(url, path)) == Origin::UflinuxDistro
+            {
+                Origin::UflinuxKernel
+            } else {
+                classify_url(&normalize_for_classification(url, path))
+            },
             managed,
         });
     }
@@ -367,7 +402,7 @@ https://dl-cdn.alpinelinux.org/alpine/v3.25/main
 https://dl-cdn.alpinelinux.org/alpine/v3.25/community
 #https://dl-cdn.alpinelinux.org/alpine/v3.25/testing
 @local file:///srv/mirror/v3.25/local
-https://repo.uflinux.org/apk/v3.25/kernel/x86_64/Packages.adb
+https://repo.uflinux.org/apk/v3.25/uflinux/x86_64/Packages.adb
 ";
 
     fn parsed(text: &str) -> Vec<RepoLine> {
@@ -415,6 +450,7 @@ https://repo.uflinux.org/apk/v3.25/kernel/x86_64/Packages.adb
             .find(|line| line.url.ends_with("Packages.adb"))
             .expect("kernel line");
         assert_eq!(kernel.origin, Origin::UflinuxKernel);
+        assert_eq!(kernel.title(), "UFlinux kernels");
     }
 
     #[test]

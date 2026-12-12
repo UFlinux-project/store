@@ -257,10 +257,11 @@ impl<'a> Refresh<'a> {
         for (source, outcome) in outcomes.drain(..) {
             let mut report = outcome.into_report(&source);
             let file = self.cache.index_file(&source);
-            report.records = match self.parse_into(&mut builder, &source, &file) {
-                // A switched-off source contributes nothing, even when its last download is
-                // still on disk: the switch is the person's decision about what to offer.
-                _ if !source.enabled => 0,
+            report.records = match if source.enabled {
+                self.parse_into(&mut builder, &source, &file)
+            } else {
+                Ok(0)
+            } {
                 Ok(records) => {
                     if records > 0 {
                         progress(Event::Parsed {
@@ -491,14 +492,10 @@ impl<'a> Refresh<'a> {
         source: &Source,
         file: &Path,
     ) -> std::result::Result<usize, String> {
-        let bytes = match std::fs::read(file) {
-            Ok(bytes) => bytes,
-            Err(error) if error.kind() == std::io::ErrorKind::NotFound => return Ok(0),
-            Err(error) => {
-                return Err(format!("the cached index cannot be read: {error}"));
-            }
-        };
-        let index = ApkIndex::from_tar_gz(&bytes)
+        if !file.exists() {
+            return Ok(0);
+        }
+        let index = read_index(file)
             .map_err(|error| format!("the cached index cannot be read: {}", error.message()))?;
         let records = index.len();
         builder.add_apk_index(source, &index, self.installed);
@@ -636,6 +633,15 @@ fn outcome_for(job: &Job, answer: Option<std::result::Result<Response, FetchErro
     }
 }
 
+fn read_index(path: &Path) -> Result<ApkIndex> {
+    if path.extension().is_some_and(|extension| extension == "adb") {
+        ApkIndex::from_adb(path)
+    } else {
+        let bytes = std::fs::read(path).map_err(|error| Error::io("APK index", error))?;
+        ApkIndex::from_tar_gz(&bytes)
+    }
+}
+
 /// Puts a downloaded index in place.
 ///
 /// Written to a sibling and renamed, so a refresh killed mid-download leaves the previous
@@ -643,6 +649,17 @@ fn outcome_for(job: &Job, answer: Option<std::result::Result<Response, FetchErro
 fn write_index(file: &Path, bytes: &[u8]) -> Result<()> {
     if let Some(parent) = file.parent() {
         std::fs::create_dir_all(parent).map_err(|error| Error::io("software cache", error))?;
+    }
+    if file.extension().is_some_and(|extension| extension == "adb") {
+        let staging = tempfile::Builder::new()
+            .suffix(".adb")
+            .tempfile_in(file.parent().unwrap_or_else(|| Path::new(".")))
+            .map_err(|error| Error::io("staging APKv3 index", error))?;
+        std::fs::write(staging.path(), bytes)
+            .map_err(|error| Error::io("writing APKv3 index", error))?;
+        read_index(staging.path())?;
+    } else {
+        ApkIndex::from_tar_gz(bytes)?;
     }
     ufstore_core::atomic::write(file, bytes, 0o644)
 }

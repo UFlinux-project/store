@@ -20,7 +20,8 @@ use crate::ui::worker::Which;
 pub struct Updates {
     widget: gtk::Box,
     summary: gtk::Label,
-    all: gtk::Button,
+    action: gtk::Button,
+    count: std::rc::Rc<std::cell::Cell<usize>>,
     list: RowList,
 }
 
@@ -42,7 +43,7 @@ impl Updates {
         bar.set_margin_top(12);
         bar.set_margin_bottom(6);
 
-        let summary = gtk::Label::new(Some("Nothing to update"));
+        let summary = gtk::Label::new(Some("Check for available updates"));
         summary.add_css_class("dim-label");
         summary.set_wrap(true);
         summary.set_wrap_mode(gtk::pango::WrapMode::WordChar);
@@ -50,32 +51,28 @@ impl Updates {
         summary.set_hexpand(true);
         bar.append(&summary);
 
-        let check = gtk::Button::with_label("Check for Updates");
-        let refresh = store.clone();
-        check.connect_clicked(move |_| {
-            if let Some(store) = refresh.upgrade() {
-                store.refresh_now();
+        let count = std::rc::Rc::new(std::cell::Cell::new(0));
+        let action = gtk::Button::with_label("Check for updates");
+        action.add_css_class("suggested-action");
+        action.add_css_class("pill");
+        let target = store.clone();
+        let current = count.clone();
+        action.connect_clicked(move |_| {
+            if let Some(store) = target.upgrade() {
+                if current.get() == 0 {
+                    store.refresh_now();
+                } else {
+                    store.update_all();
+                }
             }
         });
-        bar.append(&check);
-
-        let all = gtk::Button::with_label("Update All");
-        all.add_css_class("suggested-action");
-        all.add_css_class("pill");
-        let updating = store.clone();
-        all.connect_clicked(move |_| {
-            if let Some(store) = updating.upgrade() {
-                store.update_all();
-            }
-        });
-        bar.append(&all);
-        all.set_sensitive(false);
+        bar.append(&action);
         widget.append(&bar);
 
         let opening = store.clone();
         let deeper = store.clone();
         let refreshing = store;
-        let list = RowList::new(
+        let mut list = RowList::new(
             "Everything is up to date",
             "The next refresh will tell you if that stops being true.",
             move |id| {
@@ -94,12 +91,14 @@ impl Updates {
                 }
             },
         );
+        list.use_page_refresh_button();
         widget.append(list.widget());
 
         Self {
             widget,
             summary,
-            all,
+            action,
+            count,
             list,
         }
     }
@@ -112,9 +111,20 @@ impl Updates {
         &self.list
     }
 
+    pub fn set_busy(&self, busy: bool) {
+        self.action.set_sensitive(!busy);
+    }
+
     /// The line that says what Update All would do.
     pub fn set_count(&self, updates: usize, failed_sources: &[String]) {
+        self.count.set(updates);
+        self.action.set_label(if updates == 0 {
+            "Check for updates"
+        } else {
+            "Update All"
+        });
         let base = match updates {
+            0 if !failed_sources.is_empty() => "No updates confirmed".to_string(),
             0 => "Nothing to update".to_string(),
             1 => "one update".to_string(),
             count => format!("{count} updates"),
@@ -125,6 +135,5 @@ impl Updates {
             format!("{base} · {} did not answer", failed_sources.join(", "))
         };
         self.summary.set_text(&text);
-        self.all.set_sensitive(updates > 0);
     }
 }

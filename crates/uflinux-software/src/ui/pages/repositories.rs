@@ -187,6 +187,15 @@ fn source_row(store: &Weak<Store>, row: &SourceRow) -> adw::ActionRow {
         .title(&row.label)
         .activatable(false)
         .build();
+    if row.origin == ufstore_core::Origin::UflinuxKernel.label() && !row.managed {
+        action.set_subtitle(if row.enabled {
+            "Managed by UFlinux · enabled"
+        } else {
+            "Managed by UFlinux · off"
+        });
+        action.set_tooltip_text(Some(&row.url));
+        return action;
+    }
     if !row.managed {
         action.set_subtitle(&format!(
             "{} · {} · managed by the system",

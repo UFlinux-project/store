@@ -80,6 +80,107 @@ impl ApkIndex {
         Ok(Self::from_text(&text))
     }
 
+    /// Reads a signed APKv3 index using the system APK implementation.
+    pub fn from_adb(path: &std::path::Path) -> Result<Self> {
+        Self::from_adb_with_keys(path, &ufstore_core::paths::apk_dir().join("keys"))
+    }
+
+    fn from_adb_with_keys(path: &std::path::Path, keys: &std::path::Path) -> Result<Self> {
+        use serde::Deserialize;
+
+        #[derive(Deserialize)]
+        struct Index {
+            #[serde(default)]
+            packages: Vec<Package>,
+        }
+
+        #[derive(Deserialize)]
+        #[serde(rename_all = "kebab-case")]
+        struct Package {
+            name: String,
+            version: String,
+            arch: Option<String>,
+            hashes: Option<String>,
+            #[serde(default)]
+            description: String,
+            #[serde(default)]
+            file_size: u64,
+            #[serde(default)]
+            installed_size: u64,
+            origin: Option<String>,
+            url: Option<String>,
+            license: Option<String>,
+            maintainer: Option<String>,
+            build_time: Option<i64>,
+            repo_commit: Option<String>,
+            provider_priority: Option<i64>,
+            #[serde(default)]
+            depends: Vec<String>,
+            #[serde(default)]
+            provides: Vec<String>,
+            #[serde(default)]
+            install_if: Vec<String>,
+        }
+
+        let program = crate::local::executable()?;
+        let run = |arguments: &[&str]| {
+            let output = std::process::Command::new(&program)
+                .env("LC_ALL", "C")
+                .stdin(std::process::Stdio::null())
+                .arg("--keys-dir")
+                .arg(keys)
+                .args(arguments)
+                .arg(path)
+                .output()
+                .map_err(|error| Error::io("running apk", error))?;
+            if !output.status.success() {
+                return Err(Error::parse(
+                    "APKv3 index",
+                    format!(
+                        "{} {}",
+                        String::from_utf8_lossy(&output.stdout).trim(),
+                        String::from_utf8_lossy(&output.stderr).trim()
+                    ),
+                ));
+            }
+            Ok(output.stdout)
+        };
+        run(&["verify"])?;
+        let dump = run(&["adbdump", "--format", "json"])?;
+        let index: Index = serde_json::from_slice(&dump)
+            .map_err(|error| Error::parse("APKv3 index", error.to_string()))?;
+        let dependencies = |values: Vec<String>| crate::dependency::parse_list(&values.join(" "));
+        Ok(Self {
+            records: index
+                .packages
+                .into_iter()
+                .map(|package| ApkRecord {
+                    origin: package.origin.unwrap_or_else(|| package.name.clone()),
+                    name: package.name,
+                    version: package.version,
+                    arch: package.arch,
+                    checksum: package.hashes,
+                    summary: package.description,
+                    size: package.file_size,
+                    installed_size: package.installed_size,
+                    url: package.url,
+                    license: package.license,
+                    maintainer: package.maintainer,
+                    build_time: package.build_time,
+                    commit: package.repo_commit,
+                    provider_priority: package.provider_priority,
+                    depends: dependencies(package.depends),
+                    provides: dependencies(package.provides),
+                    install_if: dependencies(package.install_if),
+                    tag: None,
+                    unknown_fields: Vec::new(),
+                })
+                .collect(),
+            issues: Vec::new(),
+            unknown_fields: Vec::new(),
+        })
+    }
+
     /// Parses the index text itself, which is what the tests use and what a local
     /// `file://` repository arrives as after the tar is opened.
     pub fn from_text(text: &str) -> Self {
@@ -200,6 +301,65 @@ mod tests {
 
     const TWO_RECORDS: &str =
         "C:Q1a\nP:htop\nV:3.5.3-r0\nT:viewer\n\nC:Q1b\nP:less\nV:668\nT:pager\n\n";
+
+    #[test]
+    fn signed_adb_index_is_read_with_its_trusted_key() {
+        let Ok(apk) = crate::local::executable() else {
+            return;
+        };
+        let fixture = tempfile::tempdir().unwrap();
+        let package = fixture.path().join("linux-test.apk");
+        let index = fixture.path().join("Packages.adb");
+        let keys = fixture.path().join("keys");
+        let keyfile = fixture.path().join("test.pem");
+        let key = openssl::pkey::PKey::from_ec_key(
+            openssl::ec::EcKey::generate(
+                &openssl::ec::EcGroup::from_curve_name(openssl::nid::Nid::SECP384R1).unwrap(),
+            )
+            .unwrap(),
+        )
+        .unwrap();
+        std::fs::create_dir(&keys).unwrap();
+        std::fs::write(&keyfile, key.private_key_to_pem_pkcs8().unwrap()).unwrap();
+        let run = |arguments: &[&std::ffi::OsStr]| {
+            let output = std::process::Command::new(&apk)
+                .args(arguments)
+                .output()
+                .unwrap();
+            assert!(
+                output.status.success(),
+                "{}",
+                String::from_utf8_lossy(&output.stderr)
+            );
+        };
+        run(&[
+            "mkpkg".as_ref(),
+            "--info".as_ref(),
+            "name:linux-test".as_ref(),
+            "--info".as_ref(),
+            "version:2-r0".as_ref(),
+            "--info".as_ref(),
+            "arch:noarch".as_ref(),
+            "--sign-key".as_ref(),
+            keyfile.as_os_str(),
+            "--output".as_ref(),
+            package.as_os_str(),
+        ]);
+        run(&[
+            "--allow-untrusted".as_ref(),
+            "mkndx".as_ref(),
+            "--sign-key".as_ref(),
+            keyfile.as_os_str(),
+            "--output".as_ref(),
+            index.as_os_str(),
+            package.as_os_str(),
+        ]);
+        assert!(ApkIndex::from_adb_with_keys(&index, &keys).is_err());
+        std::fs::write(keys.join("test.pem.pub"), key.public_key_to_pem().unwrap()).unwrap();
+        let decoded = ApkIndex::from_adb_with_keys(&index, &keys).unwrap();
+        assert_eq!(decoded.records()[0].name, "linux-test");
+        assert_eq!(decoded.records()[0].version, "2-r0");
+    }
 
     #[test]
     fn every_record_in_a_well_formed_index_survives() {

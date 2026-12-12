@@ -52,6 +52,128 @@ pub fn install(scope: Scope, remote: &str, triple: &str, progress: ProgressFn) -
     run(transaction, progress)
 }
 
+/// Installs into the default system installation using only the two shipped remotes.
+pub fn install_official(remote: &str, triple: &str, progress: ProgressFn) -> Result<()> {
+    let installation = open(Scope::System)?;
+    let allowed: Vec<_> = ["flathub", "flatpark"]
+        .into_iter()
+        .filter(|name| official_remote(&installation, name).unwrap_or(false))
+        .collect();
+    if !allowed.contains(&remote) {
+        return Err(Error::unsupported(
+            "The official Flatpak source is disabled, missing, or could not be verified.",
+        ));
+    }
+    let transaction = new_transaction(&installation)?;
+    transaction.connect_add_new_remote(|_, _, _, _, _| false);
+    let rejected = std::rc::Rc::new(std::cell::Cell::new(false));
+    for pre_auth in [true, false] {
+        let allowed = allowed.clone();
+        let rejected = rejected.clone();
+        let installation = installation.clone();
+        let check = move |transaction: &Transaction| {
+            let mut verified = std::collections::BTreeSet::new();
+            let valid = transaction.operations().iter().all(|operation| {
+                operation.operation_type() != libflatpak::TransactionOperationType::Uninstall
+                    && operation.remote().is_some_and(|remote| {
+                        allowed.contains(&remote.as_str())
+                            && (!verified.insert(remote.clone())
+                                || official_remote(&installation, &remote).unwrap_or(false))
+                    })
+            });
+            rejected.set(!valid);
+            valid
+        };
+        if pre_auth {
+            transaction.connect_ready_pre_auth(check);
+        } else {
+            transaction.connect_ready(check);
+        }
+    }
+    transaction
+        .add_install(remote, &format!("app/{triple}"), &[])
+        .map_err(|error| Error::parse("flatpak install", error.message()))?;
+    let result = run(transaction, progress);
+    if rejected.get() {
+        return Err(Error::unsupported(
+            "An app or runtime would come from a Flatpak source outside the official list.",
+        ));
+    }
+    result
+}
+
+fn official_remote(installation: &Installation, name: &str) -> Option<bool> {
+    use gio::prelude::*;
+
+    let descriptor = glib::KeyFile::new();
+    descriptor
+        .load_from_file(
+            format!("/usr/share/flatpak/remotes.d/{name}.flatpakrepo"),
+            glib::KeyFileFlags::NONE,
+        )
+        .ok()?;
+    let url = descriptor.string("Flatpak Repo", "Url").ok()?;
+    let key = descriptor.string("Flatpak Repo", "GPGKey").ok()?;
+    let remote = installation.remote_by_name(name, Cancellable::NONE).ok()?;
+    if remote.is_disabled()
+        || !remote.is_gpg_verify()
+        || remote.url()?.trim_end_matches('/') != url.trim_end_matches('/')
+    {
+        return Some(false);
+    }
+    let repo = installation.path()?.path()?.join("repo");
+    let config = glib::KeyFile::new();
+    config
+        .load_from_file(repo.join("config"), glib::KeyFileFlags::NONE)
+        .ok()?;
+    let group = format!(r#"remote "{name}""#);
+    if config.string(&group, "gpgkeypath").is_ok()
+        || (!config
+            .boolean(&group, "gpg-verify-summary")
+            .unwrap_or(false)
+            && remote.collection_id().is_none())
+    {
+        return Some(false);
+    }
+    let scratch = tempfile::tempdir().ok()?;
+    let shipped = scratch.path().join("shipped.gpg");
+    std::fs::write(&shipped, glib::base64_decode(&key)).ok()?;
+    let shipped = fingerprints(scratch.path(), &shipped)?;
+    let installed = fingerprints(
+        scratch.path(),
+        &repo.join(format!("{name}.trustedkeys.gpg")),
+    )?;
+    Some(!installed.is_empty() && installed.is_subset(&shipped))
+}
+
+fn fingerprints(
+    home: &std::path::Path,
+    path: &std::path::Path,
+) -> Option<std::collections::BTreeSet<String>> {
+    let output = std::process::Command::new("/usr/bin/gpg")
+        .args(["--no-options", "--batch", "--no-tty", "--homedir"])
+        .arg(home)
+        .args(["--with-colons", "--show-keys", "--"])
+        .arg(path)
+        .output()
+        .ok()?;
+    if !output.status.success() {
+        return None;
+    }
+    Some(
+        String::from_utf8(output.stdout)
+            .ok()?
+            .lines()
+            .filter_map(|line| {
+                let mut fields = line.split(':');
+                (fields.next()? == "fpr")
+                    .then(|| fields.nth(8).map(str::to_owned))
+                    .flatten()
+            })
+            .collect(),
+    )
+}
+
 /// Launches the exact app in the selected installation.
 pub fn launch(scope: Scope, triple: &str) -> Result<()> {
     let reference = libflatpak::Ref::parse(&format!("app/{triple}"))

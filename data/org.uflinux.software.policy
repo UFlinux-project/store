@@ -4,26 +4,12 @@
  "https://specifications.freedesktop.org/PolicyKit/1.0/policyconfig.dtd">
 
 <!--
-  The four things /usr/libexec/uflinux-software-system will do to this machine.
-  The domain is `POLKIT_DOMAIN` in crates/ufstore-core/src/paths.rs, and the
-  helper asks for these by that name over the bus rather than through pkexec.
+  The system helper requests these actions over D-Bus. Browsing and catalogue
+  refresh run as the user and require no authorization.
 
-  Browsing costs nothing: reading a repository and building a catalogue are done
-  by the unprivileged refresh helper and need no action at all. These four are
-  the ones that write to the system, and each is a separate action so that an
-  administrator who wants `update` to be stricter than `install` can say so in a
-  rules file without patching anything.
-
-  `allow_active` is auth_admin_keep for the three package operations: the answer
-  is remembered for a few minutes, because updating is one prompt followed by
-  twenty packages, and a prompt per package is how people learn to distrust
-  prompts. `configure-repositories` asks again every time, since a repository is
-  a source of packages that have not been looked at yet.
-
-  The exec.path annotation is what pkexec would run for these actions and is what
-  stops another program claiming them; the store's own path is D-Bus activation
-  of the same binary, which does not consult it. See 50-uflinux-software.rules
-  for the local-seat narrowing.
+  The install-official action defaults to denial. The companion rule grants
+  it to active local sessions. The helper limits that operation to official
+  sources. Other installations use separate administrator actions.
 -->
 <policyconfig>
 
@@ -39,6 +25,17 @@
       <allow_active>auth_admin_keep</allow_active>
     </defaults>
     <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/uflinux-software-system</annotate>
+  </action>
+
+  <action id="org.uflinux.software.install-official">
+    <description>Install an application from the official UFlinux software sources</description>
+    <message>This installation requires an active local session</message>
+    <icon_name>org.uflinux.Software</icon_name>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>no</allow_active>
+    </defaults>
   </action>
 
   <action id="org.uflinux.software.remove">

@@ -607,7 +607,11 @@ fn sources() -> Vec<SourceRow> {
     for line in ufstore_apk::Repositories::load().lines() {
         rows.push(SourceRow {
             key: line.key(),
-            label: line.url.clone(),
+            label: if line.origin == ufstore_core::Origin::UflinuxKernel {
+                line.title()
+            } else {
+                line.url.clone()
+            },
             url: line.url.clone(),
             origin: line.origin.label(),
             enabled: line.enabled,

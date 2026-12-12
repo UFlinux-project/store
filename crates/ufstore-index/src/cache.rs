@@ -43,6 +43,15 @@ impl CacheLayout {
 
     /// Where one source's downloaded index lives.
     pub fn index_file(&self, source: &ufstore_core::Source) -> PathBuf {
+        if let Some(url) = source
+            .url
+            .as_deref()
+            .filter(|url| ufstore_apk::direct_adb_index(url))
+        {
+            return self
+                .source_dir(&format!("{}:{url}", source.key))
+                .join("Packages.adb");
+        }
         self.source_dir(&source.key).join("APKINDEX.tar.gz")
     }
 
@@ -50,6 +59,11 @@ impl CacheLayout {
     /// so a flatpak remote's AppStream cache could use the same rule later.
     pub fn file_for_key(&self, key: &str, name: &str) -> PathBuf {
         self.source_dir(key).join(name)
+    }
+
+    /// Completed refresh report read by the store window.
+    pub fn refresh_report_path(&self) -> PathBuf {
+        self.root.join(ufstore_core::paths::REFRESH_REPORT)
     }
 
     /// The `state.json` that holds the validators.

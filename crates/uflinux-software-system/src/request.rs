@@ -89,6 +89,7 @@ pub struct Remote {
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Request {
     Install(Target),
+    InstallOfficial(Target),
     Remove(Target),
     Update(Target),
     UpdateAll(Format),
@@ -105,6 +106,7 @@ impl Request {
     pub fn method(&self) -> &'static str {
         match self {
             Self::Install(_) => "Install",
+            Self::InstallOfficial(_) => "InstallOfficial",
             Self::Remove(_) => "Remove",
             Self::Update(_) => "Update",
             Self::UpdateAll(_) => "UpdateAll",
@@ -132,6 +134,7 @@ pub fn parse(method: &str, raw: &str) -> Result<Request> {
     let object = body(method, raw)?;
     match method {
         "Install" => Ok(Request::Install(target(&object, true)?)),
+        "InstallOfficial" => Ok(Request::InstallOfficial(target(&object, true)?)),
         "Remove" => Ok(Request::Remove(target(&object, false)?)),
         "Update" => Ok(Request::Update(target(&object, false)?)),
         "UpdateAll" => Ok(Request::UpdateAll(any_kind(&object)?)),

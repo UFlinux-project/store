@@ -61,8 +61,8 @@ pub enum Verb {
     Remove,
     /// `apk fix <names>`, to bring the named packages to the newest indexed version.
     Fix,
-    /// `apk fix`, for every installed package, with the orphan rule below.
-    FixAll,
+    /// `apk upgrade`, keeping installed packages that the indexes do not list.
+    Upgrade,
     /// `apk update`, to refresh the indexes apk itself reads. The store's own
     /// catalogue is fetched by the refresh helper; apk's copy is a different file and
     /// apk is the only thing that may write it.
@@ -74,24 +74,14 @@ impl Verb {
         match self {
             Self::Add => "add",
             Self::Remove => "del",
-            Self::Fix | Self::FixAll => "fix",
+            Self::Fix => "fix",
+            Self::Upgrade => "upgrade",
             Self::UpdateIndexes => "update",
         }
     }
 
     fn names_packages(self) -> bool {
         matches!(self, Self::Add | Self::Remove | Self::Fix)
-    }
-
-    /// `--available`, on the one verb where it matters.
-    ///
-    /// It tells apk that a package no repository offers is not something to keep, so
-    /// an upgrade of the whole machine drops the orphans instead of carrying them
-    /// forward forever. On a targeted `apk fix vim` it is refused: dropping unrelated
-    /// packages because someone clicked one application is the sort of surprise a
-    /// person never forgives.
-    fn drops_orphans(self) -> bool {
-        self == Self::FixAll
     }
 }
 
@@ -103,7 +93,7 @@ pub fn arguments(verb: Verb, packages: &[String]) -> Vec<String> {
 /// The same, given the `/etc` apk is to be told about, so the argv can be read
 /// without a root, a package database or an environment.
 fn arguments_from(verb: Verb, packages: &[String], etc: &Path) -> Vec<String> {
-    let mut arguments = global_options(verb, etc);
+    let mut arguments = global_options(etc);
     arguments.push(verb.word().to_string());
     if verb.names_packages() {
         arguments.extend(packages.iter().cloned());
@@ -112,7 +102,7 @@ fn arguments_from(verb: Verb, packages: &[String], etc: &Path) -> Vec<String> {
 }
 
 /// The options that go before the verb.
-fn global_options(verb: Verb, etc: &Path) -> Vec<String> {
+fn global_options(etc: &Path) -> Vec<String> {
     let mut options = vec![
         // `--no-progress` keeps the output to one line per step, which is what
         // [`crate::progress`] reads; the bar apk would draw is control characters.
@@ -121,9 +111,6 @@ fn global_options(verb: Verb, etc: &Path) -> Vec<String> {
         // shows, and drops the per-file noise nobody reads.
         String::from("--quiet"),
     ];
-    if verb.drops_orphans() {
-        options.push(String::from("--available"));
-    }
     if let Some(root) = os_root(etc) {
         options.push(String::from("--root"));
         options.push(root);
@@ -149,8 +136,64 @@ pub fn run(verb: Verb, packages: &[String], report: &Reporter) -> Result<()> {
     run_arguments(verb, arguments(verb, packages), report)
 }
 
+pub fn install_official(packages: &[String], report: &Reporter) -> Result<()> {
+    use ufstore_apk::repositories;
+
+    if packages.iter().any(|name| {
+        name.ends_with(".apk")
+            || !name
+                .bytes()
+                .all(|byte| byte.is_ascii_alphanumeric() || b"._+-".contains(&byte))
+    }) {
+        return Err(Error::unsupported(
+            "An official APK install requires plain package names.",
+        ));
+    }
+    let active = repositories::Repositories::load();
+    let shipped = repositories::official_lines();
+    let lines: Vec<_> = shipped
+        .iter()
+        .filter(|line| {
+            let Some(url) = repositories::official_url(line) else {
+                return false;
+            };
+            active.enabled().any(|entry| {
+                entry.tag.is_none()
+                    && repositories::official_url(&entry.url).is_some_and(|active| {
+                        active.trim_end_matches('/') == url.trim_end_matches('/')
+                    })
+            })
+        })
+        .collect();
+    if lines.is_empty() {
+        return Err(Error::unsupported(
+            "No official APK repositories are enabled.",
+        ));
+    }
+    let list = tempfile::NamedTempFile::new()
+        .map_err(|error| Error::io("creating official APK repository list", error))?;
+    let body = lines
+        .iter()
+        .map(|line| line.as_str())
+        .collect::<Vec<_>>()
+        .join("\n")
+        + "\n";
+    std::fs::write(list.path(), body)
+        .map_err(|error| Error::io("writing official APK repository list", error))?;
+    let mut args = global_options(&paths::etc_root());
+    // An explicit repositories file replaces both the normal file and its drop-ins.
+    args.extend([
+        "--cache=no".into(),
+        "--repositories-file".into(),
+        list.path().display().to_string(),
+        "add".into(),
+    ]);
+    args.extend(packages.iter().cloned());
+    run_arguments(Verb::Add, args, report)
+}
+
 pub fn install_file(path: &Path, unverified: bool, report: &Reporter) -> Result<()> {
-    let mut args = global_options(Verb::Add, &paths::etc_root());
+    let mut args = global_options(&paths::etc_root());
     if unverified {
         args.extend(
             [
@@ -325,11 +368,12 @@ mod tests {
     }
 
     #[test]
-    fn only_the_whole_system_upgrade_tells_apk_to_drop_orphans() {
-        let everything = words(Verb::FixAll, &[], Path::new("/etc"));
-        assert!(everything.iter().any(|argument| argument == "--available"));
-        // Dropping unrelated packages because someone clicked one application is the
-        // sort of surprise a person never forgives.
+    fn whole_system_upgrade_keeps_packages_absent_from_repositories() {
+        let everything = words(Verb::Upgrade, &[], Path::new("/etc"));
+        assert_eq!(
+            as_text(&everything),
+            vec!["--no-progress", "--quiet", "upgrade"]
+        );
         assert_eq!(
             as_text(&words(Verb::Fix, &["vim"], Path::new("/etc"))),
             vec!["--no-progress", "--quiet", "fix", "vim"]

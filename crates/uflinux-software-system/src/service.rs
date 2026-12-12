@@ -395,6 +395,15 @@ async fn handle(
 fn execute(job: &Request, report: &bus::Reporter) -> Result<Map<String, Value>> {
     let mut extra = Map::new();
     match job {
+        Request::InstallOfficial(Target::Apk { packages }) => {
+            apk::install_official(packages, report)?
+        }
+        Request::InstallOfficial(Target::Flatpak { remote, reference }) => {
+            let remote = remote
+                .as_deref()
+                .ok_or_else(|| Error::unsupported("Select an official Flatpak source."))?;
+            flatpak::install_official(remote, reference, report.clone())?;
+        }
         Request::Install(Target::Apk { packages }) => apk::run(apk::Verb::Add, packages, report)?,
         Request::Install(Target::Flatpak { remote, reference }) => {
             // The parser insists on a remote for an install.
@@ -422,7 +431,7 @@ fn execute(job: &Request, report: &bus::Reporter) -> Result<Map<String, Value>> 
                 // about, and the store's own catalogue is a different file that the
                 // refresh helper owns.
                 apk::run(apk::Verb::UpdateIndexes, &[], report)?;
-                apk::run(apk::Verb::FixAll, &[], report)?;
+                apk::run(apk::Verb::Upgrade, &[], report)?;
             }
             let updated = if format.covers(Format::Flatpak) {
                 flatpak::update_all(report.clone())?

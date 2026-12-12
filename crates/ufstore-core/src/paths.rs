@@ -114,6 +114,9 @@ pub const SYSTEM_BUS_NAME: &str = "org.uflinux.Software.System1";
 pub const SYSTEM_BUS_PATH: &str = "/org/uflinux/Software/System";
 pub const SYSTEM_BUS_INTERFACE: &str = "org.uflinux.Software.System1";
 
+/// Finished refresh report, published after the catalogue and search index.
+pub const REFRESH_REPORT: &str = "refresh-report.json";
+
 /// The path of the unprivileged refresh helper, resolved at run time so a build
 /// tree can point at its own binary.
 pub const REFRESH_HELPER: &str = "/usr/libexec/uflinux-software-refresh";

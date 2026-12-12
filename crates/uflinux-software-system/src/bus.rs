@@ -1,12 +1,7 @@
 //! The bus itself: the interface, the name, polkit, and who is asking.
 //!
-//! The interface is written out here rather than generated from a file, for the
-//! reason UFLinux Settings gives for the same choice: nine methods that each take
-//! one string and answer with one string are a dozen lines of `format!`, and a
-//! generated proxy would add a build step and a rebuild every time a field is added
-//! to a request. What it does cost is that a typo in a method name is a runtime
-//! "no such method" instead of a compile error, which is why the list below is one
-//! array and not nine hand-written strings.
+//! Most methods take and return one JSON string. Build their introspection
+//! entries from the shared method list so dispatch and introspection agree.
 //!
 //! The names come from `ufstore_core::paths`, so the helper and the store cannot
 //! disagree about which bus name to talk to. Nothing in this module knows what a
@@ -24,6 +19,7 @@ use crate::progress;
 /// Every method, in the order a page reaches for them.
 const METHODS: &[&str] = &[
     "Install",
+    "InstallOfficial",
     "Remove",
     "Update",
     "UpdateAll",
@@ -83,6 +79,7 @@ pub fn interface_xml() -> String {
 pub fn action_id(method: &str) -> Option<String> {
     let suffix = match method {
         "Install" => "install",
+        "InstallOfficial" => "install-official",
         "Remove" => "remove",
         "Update" | "UpdateAll" => "update",
         "AddRemote" | "RemoveRemote" | "SetRepository" => "configure-repositories",
@@ -166,6 +163,7 @@ pub async fn authorize(
     let Some(action) = action else {
         return Ok(());
     };
+    let interaction = u32::from(!action.ends_with(".install-official"));
     let subject = HashMap::from([("name".to_string(), sender.to_variant())]);
     let details = HashMap::<String, String>::new();
     let parameters = (
@@ -174,7 +172,7 @@ pub async fn authorize(
         details,
         // `ALLOW_USER_INTERACTION`: a person who is entitled to install something
         // should be asked, not refused.
-        1u32,
+        interaction,
         "",
     )
         .to_variant();
@@ -353,6 +351,11 @@ Groups: 10 100
             action_id("Install").as_deref(),
             Some(format!("{}.{suffix}", paths::POLKIT_DOMAIN, suffix = "install").as_str())
         );
+        assert_eq!(
+            action_id("InstallOfficial").as_deref(),
+            Some("org.uflinux.software.install-official")
+        );
+        assert_ne!(action_id("InstallOfficial"), action_id("Install"));
         assert_eq!(
             action_id("Remove").as_deref(),
             Some(format!("{}.{suffix}", paths::POLKIT_DOMAIN, suffix = "remove").as_str())

@@ -83,7 +83,7 @@ impl Error {
                     format!("{name}: {message}")
                 }
             }
-            Self::Denied => "Not authorised. Run the command shown by hand instead.".to_string(),
+            Self::Denied => "This operation is not authorised for the current session.".to_string(),
             Self::Busy => "Another transaction is still running.".to_string(),
             Self::NotFound { what } => format!("No such {what}."),
             Self::Unsupported { what } => what.clone(),

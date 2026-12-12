@@ -128,7 +128,17 @@ fn installed_arch_hint() -> Option<String> {
 /// The URL of one repository line's index for one architecture.
 pub fn index_url(repository_url: &str, arch: &str) -> String {
     let base = repository_url.trim_end_matches('/');
-    format!("{base}/{arch}/APKINDEX.tar.gz")
+    if direct_adb_index(base) {
+        base.to_owned()
+    } else {
+        format!("{base}/{arch}/APKINDEX.tar.gz")
+    }
+}
+
+pub fn direct_adb_index(url: &str) -> bool {
+    url.split(['?', '#'])
+        .next()
+        .is_some_and(|path| path.ends_with(".adb"))
 }
 
 #[cfg(test)]
@@ -140,6 +150,13 @@ mod tests {
         assert_eq!(
             index_url("https://dl-cdn.alpinelinux.org/alpine/v3.25/main", "x86_64"),
             "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/x86_64/APKINDEX.tar.gz"
+        );
+        assert_eq!(
+            index_url(
+                "https://repo.uflinux.org/apk/v3.25/uflinux/x86_64/Packages.adb",
+                "x86_64"
+            ),
+            "https://repo.uflinux.org/apk/v3.25/uflinux/x86_64/Packages.adb"
         );
         assert_eq!(
             index_url("file:///srv/alpine/v3.25/community/", "aarch64"),

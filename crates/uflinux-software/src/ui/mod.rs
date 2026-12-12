@@ -441,10 +441,13 @@ impl Store {
         });
         let weak = self.weak.clone();
         let source = self.jobs.attach(move || {
-            if let Some(store) = weak.upgrade()
-                && let Some(application) = store.application.get()
-            {
-                application.update_actions();
+            if let Some(store) = weak.upgrade() {
+                if let Some(updates) = store.updates.get() {
+                    updates.set_busy(store.jobs.busy());
+                }
+                if let Some(application) = store.application.get() {
+                    application.update_actions();
+                }
             }
         });
         self.keep_sources.borrow_mut().push(source);
@@ -488,6 +491,28 @@ impl Store {
             if let Some(store) = weak.upgrade() {
                 store.deliver(reply);
             }
+        });
+        self.keep_sources.borrow_mut().push(source);
+
+        let weak = Rc::downgrade(self);
+        let path = paths::cache_dir().join(paths::REFRESH_REPORT);
+        let mut last_seen = None;
+        let source = glib::timeout_add_seconds_local(1, move || {
+            let Some(store) = weak.upgrade() else {
+                return glib::ControlFlow::Break;
+            };
+            if !store.jobs.busy()
+                && let Ok(modified) = std::fs::metadata(&path).and_then(|file| file.modified())
+                && last_seen != Some(modified)
+                && let Ok(text) = std::fs::read_to_string(&path)
+                && let Ok(report) = refresh::parse(&text)
+            {
+                last_seen = Some(modified);
+                *store.last_refresh.borrow_mut() = Some(report);
+                store.worker.ask(Request::Reload);
+                store.reload_pages();
+            }
+            glib::ControlFlow::Continue
         });
         self.keep_sources.borrow_mut().push(source);
 
@@ -777,6 +802,7 @@ impl Store {
     fn updates(&self) -> &Updates {
         self.updates.get_or_init(|| {
             let page = Updates::new(self.weak.clone());
+            page.set_busy(self.jobs.busy());
             self.stack.add_named(page.widget(), Some("updates"));
             page
         })
@@ -1738,6 +1764,10 @@ fn plan(offering: &Offering, action: Action) -> Call {
         // Install and update are separate methods on the bus because the helper checks the
         // opposite precondition in each: a transaction that fails because the package is already
         // there is a worse answer than one that was never sent.
+        Action::Install if official_offering(offering) => Call::InstallOfficial {
+            source_key,
+            package,
+        },
         Action::Install => Call::Install {
             source_key,
             package,
@@ -1750,6 +1780,40 @@ fn plan(offering: &Offering, action: Action) -> Call {
             source_key,
             package,
         },
+    }
+}
+
+fn official_offering(offering: &Offering) -> bool {
+    match offering.kind {
+        ufstore_core::SourceKind::Apk => {
+            use ufstore_apk::repositories::{Repositories, official_lines, official_url};
+            let active = Repositories::load();
+            let shipped = official_lines();
+            let mut candidates = active.enabled().filter(|entry| {
+                entry.key() == offering.source_key && entry.origin == offering.origin
+            });
+            let official = |entry: &ufstore_apk::repositories::RepoLine| {
+                entry.tag.is_none()
+                    && shipped
+                        .iter()
+                        .filter_map(|line| official_url(line))
+                        .any(|url| {
+                            official_url(&entry.url).is_some_and(|active| {
+                                active.trim_end_matches('/') == url.trim_end_matches('/')
+                            })
+                        })
+            };
+            candidates.next().is_some_and(official) && candidates.all(official)
+        }
+        ufstore_core::SourceKind::Flatpak => {
+            let remote = remote_of(offering);
+            let origin = offering.origin;
+            matches!(
+                (remote.as_str(), origin),
+                ("flathub", ufstore_core::Origin::Flathub)
+                    | ("flatpark", ufstore_core::Origin::Flatpark)
+            )
+        }
     }
 }
 

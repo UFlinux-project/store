@@ -46,6 +46,10 @@ pub enum Call {
         source_key: String,
         package: String,
     },
+    InstallOfficial {
+        source_key: String,
+        package: String,
+    },
     Remove {
         source_key: String,
         package: String,
@@ -100,6 +104,7 @@ impl Call {
     pub fn method(&self) -> &'static str {
         match self {
             Self::Install { .. } => "Install",
+            Self::InstallOfficial { .. } => "InstallOfficial",
             Self::Remove { .. } => "Remove",
             Self::Update { .. } => "Update",
             Self::UpdateAll { .. } => "UpdateAll",
@@ -117,6 +122,10 @@ impl Call {
     pub fn body(&self) -> Value {
         match self {
             Self::Install {
+                source_key,
+                package,
+            }
+            | Self::InstallOfficial {
                 source_key,
                 package,
             }
@@ -322,6 +331,7 @@ impl System {
                 if matches!(
                     call,
                     Call::Install { .. }
+                        | Call::InstallOfficial { .. }
                         | Call::Update { .. }
                         | Call::UpdateAll { .. }
                         | Call::Remove { .. }

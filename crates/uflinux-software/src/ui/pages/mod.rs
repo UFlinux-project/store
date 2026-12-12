@@ -32,6 +32,7 @@ pub struct RowList {
     can_load: Rc<Cell<bool>>,
     check_scroll: Rc<dyn Fn()>,
     not_built: adw::StatusPage,
+    page_refresh_button: bool,
     searching: Cell<bool>,
 }
 
@@ -212,8 +213,14 @@ impl RowList {
             can_load,
             check_scroll,
             not_built,
+            page_refresh_button: false,
             searching: Cell::new(false),
         }
+    }
+
+    pub fn use_page_refresh_button(&mut self) {
+        self.page_refresh_button = true;
+        self.not_built.set_child(None::<&gtk::Widget>);
     }
 
     pub fn widget(&self) -> &gtk::Box {
@@ -242,7 +249,12 @@ impl RowList {
         self.can_load.set(false);
         if let Some(problem) = problem {
             self.not_built.set_description(Some(&format!(
-                "{problem}. Press the button below to build it."
+                "{problem}. {}",
+                if self.page_refresh_button {
+                    "Check for updates to build the catalogue."
+                } else {
+                    "Press the button below to build it."
+                }
             )));
             self.stack.set_visible_child_name("not-built");
             self.heading.set_visible(false);

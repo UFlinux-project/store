@@ -266,7 +266,18 @@ fn run(args: &Arguments) -> Result<bool, String> {
             let mut report = request
                 .refresh(&mut progress, &Cancel::new())
                 .map_err(|error| error.message())?;
+            let mut fresh = report
+                .sources
+                .iter()
+                .filter(|source| matches!(source.change, Change::Updated | Change::Unchanged))
+                .map(|source| source.key.clone())
+                .collect::<std::collections::HashSet<_>>();
             if let Some(rows) = flatpak_report.and_then(|rows| rows.recv().ok()) {
+                fresh.extend(
+                    rows.iter()
+                        .filter(|row| row.refs_current)
+                        .map(|row| row.key.clone()),
+                );
                 report
                     .sources
                     .extend(rows.into_iter().map(|row| ufstore_index::SourceReport {
@@ -284,14 +295,25 @@ fn run(args: &Arguments) -> Result<bool, String> {
                         message: row.issue,
                     }));
             }
-            if login && !report.sources.is_empty() && !report.has_problems() {
-                ufstore_core::atomic::write_json(&marker, &true)
-                    .map_err(|error| error.message())?;
+            let json = Json::of(&report);
+            ufstore_core::atomic::write_json(&cache.refresh_report_path(), &json)
+                .map_err(|error| error.message())?;
+            if login && !fresh.is_empty() {
+                let updates = confirmed_updates(&cache, &fresh)?;
+                if updates > 0
+                    && let Err(error) = notify_updates(updates)
+                {
+                    eprintln!("uflinux-software-refresh: could not notify about updates: {error}");
+                }
+                if !report.has_problems() {
+                    ufstore_core::atomic::write_json(&marker, &true)
+                        .map_err(|error| error.message())?;
+                }
             }
             if args.json {
                 print!(
                     "{}",
-                    serde_json::to_string(&Json::of(&report)).map_err(|error| error.to_string())?
+                    serde_json::to_string(&json).map_err(|error| error.to_string())?
                 );
             } else {
                 print_summary(&report);
@@ -299,6 +321,74 @@ fn run(args: &Arguments) -> Result<bool, String> {
             Ok(report.has_problems())
         }
     }
+}
+
+fn confirmed_updates(
+    cache: &CacheLayout,
+    fresh: &std::collections::HashSet<String>,
+) -> Result<usize, String> {
+    let bytes = std::fs::read(cache.catalog_path()).map_err(|error| error.to_string())?;
+    let catalogue = ufstore_catalog::read(&bytes).map_err(|error| error.message())?;
+    Ok((0..catalogue.len())
+        .filter(|&index| {
+            catalogue.has_update_at(index)
+                && catalogue.entry_at(index).is_some_and(|entry| {
+                    entry.offerings.iter().any(|offer| {
+                        offer.is_update()
+                            && match offer.kind {
+                                SourceKind::Apk => fresh.contains(&offer.source_key),
+                                SourceKind::Flatpak => {
+                                    let scope = if offer.scope.unwrap_or_default()
+                                        == ufstore_core::Scope::User
+                                    {
+                                        "user"
+                                    } else {
+                                        "system"
+                                    };
+                                    fresh.contains(&format!("{} ({scope})", offer.source_key))
+                                }
+                            }
+                    })
+                })
+        })
+        .count())
+}
+
+fn notify_updates(updates: usize) -> Result<(), gio::glib::Error> {
+    use gio::prelude::*;
+
+    let connection = gio::bus_get_sync(gio::BusType::Session, None::<&gio::Cancellable>)?;
+    let body = if updates == 1 {
+        "1 update is available".into()
+    } else {
+        format!("{updates} updates are available")
+    };
+    let hints =
+        std::collections::HashMap::from([("desktop-entry", "org.uflinux.Software".to_variant())]);
+    connection.call_sync(
+        Some("org.freedesktop.Notifications"),
+        "/org/freedesktop/Notifications",
+        "org.freedesktop.Notifications",
+        "Notify",
+        Some(
+            &(
+                "Store",
+                0u32,
+                "org.uflinux.Software",
+                "Software updates",
+                body,
+                Vec::<String>::new(),
+                hints,
+                -1i32,
+            )
+                .to_variant(),
+        ),
+        None,
+        gio::DBusCallFlags::NONE,
+        3000,
+        None::<&gio::Cancellable>,
+    )?;
+    Ok(())
 }
 
 /// Gathers the flatpak offers on a thread of this program's own and returns the end of the
@@ -373,12 +463,7 @@ fn sources() -> Vec<Source> {
 /// The name the repository page shows: the repository's own name, which is the last path
 /// element of its URL and the word a person uses for it.
 fn title_of(line: &ufstore_apk::repositories::RepoLine) -> String {
-    line.url
-        .trim_end_matches('/')
-        .rsplit('/')
-        .next()
-        .filter(|last| !last.is_empty())
-        .map_or_else(|| line.url.clone(), str::to_string)
+    line.title()
 }
 
 /// The published package-to-component overlay, if the distro ships one.
@@ -715,6 +800,8 @@ mod tests {
         assert_eq!(args.command, Command::Status);
         assert!(args.offline);
         assert!(args.no_flatpak);
+        assert!(args.unattended);
+        assert!(!args.login);
         assert_eq!(args.arch.as_deref(), Some("armhf"));
         assert_eq!(args.cache, Some(std::path::PathBuf::from("/tmp/c")));
 

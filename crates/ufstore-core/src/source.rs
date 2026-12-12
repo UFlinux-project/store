@@ -267,6 +267,10 @@ mod tests {
             Origin::UflinuxKernel
         );
         assert_eq!(
+            classify_url("https://cdn.alpinelinux.org/v3.25/main"),
+            Origin::Alpine
+        );
+        assert_eq!(
             classify_url("https://dl-cdn.alpinelinux.org/alpine/v3.25/main"),
             Origin::Alpine
         );

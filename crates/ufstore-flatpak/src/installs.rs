@@ -302,6 +302,7 @@ pub struct RemoteRefresh {
     pub url: Option<String>,
     pub records: usize,
     pub issue: Option<String>,
+    pub refs_current: bool,
 }
 
 pub fn collect_catalogue(
@@ -347,8 +348,10 @@ pub fn collect_catalogue(
                 QueryFlags::NONE
             };
             let mut issue = None;
+            let mut refs_current = false;
             let refs = match read_refs(&installation, &remote.name, flags) {
                 Ok(refs) if !offline => {
+                    refs_current = true;
                     let _ = ufstore_core::atomic::write_json(&cache_file, &refs);
                     refs
                 }
@@ -418,6 +421,7 @@ pub fn collect_catalogue(
                 url: remote.url.clone(),
                 records: offers.len(),
                 issue: issue.or(metadata_issue),
+                refs_current,
             });
             scope_offers.extend(offers);
         }
