@@ -32,6 +32,26 @@ use ufstore_core::paths;
 /// indexes, and the helper answers when it is done rather than when it started.
 const TIMEOUT: Duration = Duration::from_secs(120);
 
+/// UFLinux registers its polkit agent on demand. Wait for the desktop's reply
+/// before the system helper asks polkit to show a prompt. The system helper can
+/// still authorize the operation when another desktop provides the agent.
+fn prepare_authorization_agent() {
+    let Ok(bus) = gio::bus_get_sync(gio::BusType::Session, gio::Cancellable::NONE) else {
+        return;
+    };
+    let _ = bus.call_sync(
+        Some("org.uflinux.Desktop"),
+        "/org/uflinux/Desktop/Authorization",
+        "org.uflinux.Desktop.Authorization1",
+        "EnsureAuthorizationAgent",
+        None,
+        None,
+        gio::DBusCallFlags::NO_AUTO_START,
+        5_000,
+        gio::Cancellable::NONE,
+    );
+}
+
 /// Every transaction the helper will run for us.
 ///
 /// The shape is the helper's, not this crate's invention: a job names its kind first, `apk`
@@ -319,6 +339,9 @@ impl System {
                 ),
             });
         };
+        if !matches!(call, Call::InstallOfficial { .. }) {
+            prepare_authorization_agent();
+        }
         let reply = connection
             .call_sync(
                 Some(paths::SYSTEM_BUS_NAME),
@@ -371,6 +394,7 @@ impl System {
         let descriptors = gio::UnixFDList::new();
         let handle = descriptors.append(file).map_err(&error)?;
         let options = serde_json::json!({ "kind": kind, "digest": digest, "unverified": unverified, "runtime_url": runtime_url });
+        prepare_authorization_agent();
         let (reply, _) = connection
             .call_with_unix_fd_list_sync(
                 Some(paths::SYSTEM_BUS_NAME),
