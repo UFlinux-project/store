@@ -43,11 +43,9 @@ impl CacheLayout {
 
     /// Where one source's downloaded index lives.
     pub fn index_file(&self, source: &ufstore_core::Source) -> PathBuf {
-        if let Some(url) = source
-            .url
-            .as_deref()
-            .filter(|url| ufstore_apk::direct_adb_index(url))
-        {
+        if let Some(url) = source.url.as_deref().filter(|url| {
+            ufstore_apk::direct_adb_index(url) || ufstore_apk::unified_repository(url)
+        }) {
             return self
                 .source_dir(&format!("{}:{url}", source.key))
                 .join("Packages.adb");

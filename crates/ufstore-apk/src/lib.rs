@@ -125,10 +125,16 @@ fn installed_arch_hint() -> Option<String> {
     None
 }
 
+pub fn unified_repository(url: &str) -> bool {
+    url.trim_end_matches('/') == "https://repo.uflinux.org/apk/v3.25/uflinux"
+}
+
 /// The URL of one repository line's index for one architecture.
 pub fn index_url(repository_url: &str, arch: &str) -> String {
     let base = repository_url.trim_end_matches('/');
-    if direct_adb_index(base) {
+    if unified_repository(base) {
+        format!("{base}/{arch}/Packages.adb")
+    } else if direct_adb_index(base) {
         base.to_owned()
     } else {
         format!("{base}/{arch}/APKINDEX.tar.gz")

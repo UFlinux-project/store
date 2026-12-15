@@ -404,8 +404,12 @@ impl CatalogBuilder {
             }
             extend(&mut partial.categories, desktop.categories.clone());
             extend(&mut partial.keywords, desktop.keywords.clone());
-            if let Some(name) = &desktop.generic_name { push(&mut partial.keywords, name.clone()); }
-            if let Some(comment) = &desktop.comment { push(&mut partial.keywords, comment.clone()); }
+            if let Some(name) = &desktop.generic_name {
+                push(&mut partial.keywords, name.clone());
+            }
+            if let Some(comment) = &desktop.comment {
+                push(&mut partial.keywords, comment.clone());
+            }
             if partial.text_rank[0] < TextRank::Desktop && !desktop.name.trim().is_empty() {
                 partial.text_rank[0] = TextRank::Desktop;
                 partial.name = Some(desktop.name.clone());
@@ -419,7 +423,27 @@ impl CatalogBuilder {
             source_index: source.index,
             source_key: source.key.clone(),
             kind: SourceKind::Apk,
-            origin: source.origin,
+            origin: match source.origin {
+                Origin::UflinuxDistro if record.name.starts_with("linux-uflinux-") => {
+                    Origin::UflinuxKernel
+                }
+                Origin::UflinuxDistro
+                    if matches!(
+                        record.origin.as_str(),
+                        "hylki"
+                            | "mission-center"
+                            | "uflinux-files"
+                            | "uflinux-hardinfo2"
+                            | "uflinux-rds"
+                            | "uflinux-rds-moonlight"
+                            | "uflinux-software"
+                            | "uflinux-webbrowser"
+                    ) =>
+                {
+                    Origin::UflinuxApps
+                }
+                origin => origin,
+            },
             package: record.name.clone(),
             version: record.version.clone(),
             download_size: record.size,
