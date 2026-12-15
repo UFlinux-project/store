@@ -28,7 +28,7 @@ pub struct Updates {
 impl Updates {
     pub fn new(store: Weak<Store>) -> Self {
         let widget = gtk::Box::new(gtk::Orientation::Vertical, 8);
-        let heading = gtk::Label::new(Some("Updates"));
+        let heading = gtk::Label::new(Some(&crate::tr("Updates")));
         heading.add_css_class("title-1");
         heading.set_xalign(0.0);
         heading.set_margin_top(16);
@@ -43,7 +43,7 @@ impl Updates {
         bar.set_margin_top(12);
         bar.set_margin_bottom(6);
 
-        let summary = gtk::Label::new(Some("Check for available updates"));
+        let summary = gtk::Label::new(Some(&crate::tr("Check for available updates")));
         summary.add_css_class("dim-label");
         summary.set_wrap(true);
         summary.set_wrap_mode(gtk::pango::WrapMode::WordChar);
@@ -52,7 +52,7 @@ impl Updates {
         bar.append(&summary);
 
         let count = std::rc::Rc::new(std::cell::Cell::new(0));
-        let action = gtk::Button::with_label("Check for updates");
+        let action = gtk::Button::with_label(&crate::tr("Check for updates"));
         action.add_css_class("suggested-action");
         action.add_css_class("pill");
         let target = store.clone();
@@ -124,10 +124,17 @@ impl Updates {
             "Update All"
         });
         let base = match updates {
-            0 if !failed_sources.is_empty() => "No updates confirmed".to_string(),
-            0 => "Nothing to update".to_string(),
-            1 => "one update".to_string(),
-            count => format!("{count} updates"),
+            0 if !failed_sources.is_empty() => crate::tr("No updates confirmed"),
+            0 => crate::tr("Nothing to update"),
+            count => super::trn(
+                "{count} update",
+                "{count} updates",
+                u32::try_from(count).unwrap_or(u32::MAX),
+            )
+            .replace(
+                "{count}",
+                &ufstore_catalog::regional::number(count as f64, 0),
+            ),
         };
         let text = if failed_sources.is_empty() {
             base

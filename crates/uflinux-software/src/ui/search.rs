@@ -154,7 +154,7 @@ fn due_at(inner: &Inner, now: Instant) -> Option<(String, u64)> {
 /// The header bar's search entry.
 pub fn entry(debounce: &Debounce) -> gtk::SearchEntry {
     let entry = gtk::SearchEntry::new();
-    entry.set_placeholder_text(Some("Search applications"));
+    entry.set_placeholder_text(Some(&crate::tr("Search applications")));
     entry.set_width_chars(10);
     let fired = debounce.clone();
     entry.connect_changed(move |entry| fired.typed(&entry.text()));

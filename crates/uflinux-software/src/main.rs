@@ -14,11 +14,20 @@
 //! The window, the pages and the state behind them are in [`ui`].
 
 mod cli;
+mod regional;
 mod ui;
 
 use std::process::ExitCode;
 
 fn main() -> ExitCode {
+    ufstore_catalog::regional::install(regional::render);
+    gettextrs::setlocale(gettextrs::LocaleCategory::LcAll, "");
+    let _ = gettextrs::bindtextdomain(
+        "uflinux-software",
+        option_env!("LOCALEDIR").unwrap_or("/usr/share/locale"),
+    );
+    let _ = gettextrs::bind_textdomain_codeset("uflinux-software", "UTF-8");
+
     let mut arguments = std::env::args_os();
     let program = arguments.next().map_or_else(
         || String::from("uflinux-software"),
@@ -35,7 +44,7 @@ fn main() -> ExitCode {
         .collect();
     match cli::parse(&arguments) {
         cli::Invocation::Help => {
-            print!("{}", cli::USAGE);
+            print!("{}", tr(cli::USAGE));
             ExitCode::SUCCESS
         }
         cli::Invocation::Version => {
@@ -48,4 +57,9 @@ fn main() -> ExitCode {
         }
         invocation => ui::run(invocation.uris(&program)),
     }
+}
+
+fn tr(message: &str) -> String {
+    if message.is_empty() { return String::new(); }
+    gettextrs::dgettext("uflinux-software", message)
 }

@@ -182,18 +182,18 @@ impl RowList {
         stack.add_named(&empty, Some("empty"));
         let no_match = adw::StatusPage::new();
         no_match.set_icon_name(Some("system-search-symbolic"));
-        no_match.set_title("No Results Found");
-        no_match.set_description(Some("Try a different search."));
+        no_match.set_title(&crate::tr("No Results Found"));
+        no_match.set_description(Some(&crate::tr("Try a different search.")));
         stack.add_named(&no_match, Some("no-match"));
 
         let not_built = adw::StatusPage::new();
-        not_built.set_title("The catalogue has not been built yet");
+        not_built.set_title(&crate::tr("The catalogue has not been built yet"));
         not_built.set_description(Some(
             "The store reads one file that a first refresh writes. Nothing has been downloaded \
              and nothing has been installed yet.",
         ));
         not_built.set_icon_name(Some("software-update-available-symbolic"));
-        let button = gtk::Button::with_label("Build the catalogue now");
+        let button = gtk::Button::with_label(&crate::tr("Build the catalogue now"));
         button.set_halign(gtk::Align::Center);
         button.add_css_class("suggested-action");
         button.add_css_class("pill");
@@ -290,16 +290,30 @@ impl RowList {
 
 /// The line above a list, saying how much of the answer is on screen.
 fn heading_for(which: Which, total: usize, shown: usize) -> String {
-    let what = match which {
-        Which::Explore => "results",
-        Which::Installed => "installed",
-        Which::Updates => "updates",
-    };
-    if total == shown {
-        format!("{total} {what}")
-    } else {
-        format!("Showing {shown} of {total} {what}")
+    let count = u32::try_from(total).unwrap_or(u32::MAX);
+    let label = match which {
+        Which::Explore => trn("{count} result", "{count} results", count),
+        Which::Installed => trn("{count} installed app", "{count} installed apps", count),
+        Which::Updates => trn("{count} update", "{count} updates", count),
     }
+    .replace(
+        "{count}",
+        &ufstore_catalog::regional::number(total as f64, 0),
+    );
+    if total == shown {
+        label
+    } else {
+        crate::tr("Showing {shown} of {total}")
+            .replace(
+                "{shown}",
+                &ufstore_catalog::regional::number(shown as f64, 0),
+            )
+            .replace("{total}", &label)
+    }
+}
+
+fn trn(one: &str, many: &str, count: u32) -> String {
+    gettextrs::dngettext("uflinux-software", one, many, count)
 }
 
 /// A page's scrollable body.
@@ -331,9 +345,9 @@ pub fn refill<T: IsA<gtk::Widget>>(
 /// A group with a title and nothing else, the shape every page's body is made of.
 pub fn group(title: &str, description: &str) -> adw::PreferencesGroup {
     let group = adw::PreferencesGroup::new();
-    group.set_title(title);
+    group.set_title(&crate::tr(title));
     if !description.is_empty() {
-        group.set_description(Some(description));
+        group.set_description(Some(&crate::tr(description)));
     }
     group.set_margin_start(12);
     group.set_margin_end(12);

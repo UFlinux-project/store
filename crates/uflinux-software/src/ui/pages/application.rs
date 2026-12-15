@@ -84,7 +84,7 @@ impl ApplicationPage {
         let text = gtk::Box::new(gtk::Orientation::Vertical, 3);
         text.set_valign(gtk::Align::Center);
         text.set_hexpand(true);
-        let title = gtk::Label::new(Some("Application"));
+        let title = gtk::Label::new(Some(&crate::tr("Application")));
         title.add_css_class("title-1");
         title.set_xalign(0.0);
         title.set_wrap(true);
@@ -111,7 +111,7 @@ impl ApplicationPage {
         actions.set_margin_start(18);
         actions.set_margin_end(18);
         actions.set_margin_bottom(12);
-        let action = gtk::Button::with_label("Install");
+        let action = gtk::Button::with_label(&crate::tr("Install"));
         action.add_css_class("suggested-action");
         action.add_css_class("pill");
         let acting = store.clone();
@@ -121,7 +121,7 @@ impl ApplicationPage {
             }
         });
         actions.append(&action);
-        let open = gtk::Button::with_label("Open");
+        let open = gtk::Button::with_label(&crate::tr("Open"));
         open.add_css_class("suggested-action");
         open.add_css_class("pill");
         open.set_visible(false);
@@ -132,7 +132,7 @@ impl ApplicationPage {
             }
         });
         actions.append(&open);
-        let remove = gtk::Button::with_label("Remove");
+        let remove = gtk::Button::with_label(&crate::tr("Remove"));
         remove.add_css_class("flat");
         remove.add_css_class("error");
         let removing = store.clone();
@@ -169,7 +169,7 @@ impl ApplicationPage {
         let source_group = group("", "");
         source_group.set_margin_top(0);
         let sources = adw::ComboRow::new();
-        sources.set_title("Source");
+        sources.set_title(&crate::tr("Source"));
         sources.set_use_subtitle(true);
         sources.set_use_markup(false);
         let labels = gtk::StringList::new(&[]);
@@ -182,7 +182,7 @@ impl ApplicationPage {
         screenshots.set_margin_end(18);
         screenshots.set_margin_top(12);
         screenshots.set_margin_bottom(12);
-        let screenshot_title = gtk::Label::new(Some("Screenshots"));
+        let screenshot_title = gtk::Label::new(Some(&crate::tr("Screenshots")));
         screenshot_title.set_xalign(0.0);
         screenshot_title.add_css_class("title-3");
         screenshots.append(&screenshot_title);
@@ -228,7 +228,7 @@ impl ApplicationPage {
         body.append(&copies);
         let details = group("", "");
         let facts = adw::ExpanderRow::new();
-        facts.set_title("Technical Details");
+        facts.set_title(&crate::tr("Technical Details"));
         classified.set_margin_top(12);
         classified.set_margin_bottom(12);
         classified.set_margin_start(12);
@@ -530,7 +530,7 @@ impl ApplicationPage {
             spinner.set_valign(gtk::Align::Center);
             frame.add_named(&spinner, Some("loading"));
             frame.add_named(
-                &gtk::Label::new(Some("Screenshot unavailable")),
+                &gtk::Label::new(Some(&crate::tr("Screenshot unavailable"))),
                 Some("unavailable"),
             );
             frame.set_visible_child_name("loading");

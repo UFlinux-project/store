@@ -472,7 +472,10 @@ impl<'a> CatalogView<'a> {
     /// Counts by kind, by origin and by status, for the repository page and the
     /// "what is installed" headers. One pass, because the interface asks once.
     pub fn stats(&self) -> CatalogStats {
-        let mut stats = CatalogStats::default();
+        let mut stats = CatalogStats {
+            built_at: self.built_at(),
+            ..Default::default()
+        };
         for index in 0..self.entry_count {
             let Some(kind) = self.entry_kind(index) else {
                 continue;
@@ -834,6 +837,7 @@ pub struct RowSummary<'a> {
 /// Counts for the pages that show numbers rather than entries.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct CatalogStats {
+    pub built_at: i64,
     pub total: usize,
     pub applications: usize,
     pub utilities: usize,
@@ -1252,7 +1256,10 @@ mod tests {
         let view = round_trip(&[]);
         assert!(view.is_empty());
         assert_eq!(view.len(), 0);
-        assert_eq!(view.stats(), CatalogStats::default());
+        assert_eq!(
+            view.stats(),
+            CatalogStats { built_at: view.built_at(), ..Default::default() }
+        );
         assert_eq!(view.sources(), [] as [ufstore_core::Source; 0]);
     }
 

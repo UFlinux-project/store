@@ -52,7 +52,7 @@ impl Explore {
             .row_spacing(10)
             .build();
         body.append(&shelf);
-        let all = gtk::Button::with_label("All Apps");
+        let all = gtk::Button::with_label(&crate::tr("All Apps"));
         all.add_css_class("flat");
         all.add_css_class("accent");
         all.set_halign(gtk::Align::Start);
@@ -167,7 +167,7 @@ impl Explore {
             self.shelf.remove(&child);
         }
         if rows.is_empty() {
-            let refresh = gtk::Button::with_label("Refresh Catalogue");
+            let refresh = gtk::Button::with_label(&crate::tr("Refresh Catalogue"));
             let store = self.store.clone();
             refresh.connect_clicked(move |_| {
                 if let Some(store) = store.upgrade() {
@@ -176,9 +176,9 @@ impl Explore {
             });
             let status = adw::StatusPage::new();
             status.set_icon_name(Some("system-software-install-symbolic"));
-            status.set_title("No apps available");
+            status.set_title(&crate::tr("No apps available"));
             status.set_description(Some(
-                "Refresh the catalogue or check your repositories in Manage.",
+                &crate::tr("Refresh the catalogue or check your repositories in Manage."),
             ));
             refresh.add_css_class("suggested-action");
             refresh.add_css_class("pill");

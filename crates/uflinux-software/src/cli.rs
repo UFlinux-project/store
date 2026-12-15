@@ -52,7 +52,7 @@ impl Invocation {
 }
 
 /// The usage, in the shape `--help` has trained people to read.
-pub const USAGE: &str = "\
+pub const USAGE: &str = mark("\
 Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]
 
 Opens the software store. A component id, or an appstream:// link naming one, opens
@@ -63,7 +63,7 @@ Options:
   -V, --version        Show the version
       --show ID        Open the page of one application
       --install ID     Open that page and install the application
-";
+");
 
 /// The version line. The version is the crate's, because a binary that reports a version nobody
 /// built is worse than one that reports nothing.
@@ -387,3 +387,5 @@ mod tests {
         );
     }
 }
+
+const fn mark(s: &str) -> &str { s }

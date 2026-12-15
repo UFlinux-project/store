@@ -63,6 +63,14 @@ pub struct ComponentMeta {
     pub source: Option<String>,
 }
 
+// Exact regional variant, then the language, then the untagged source.
+fn rank(locale: &str, tag: &str) -> u8 {
+    if tag == "C" || tag.is_empty() { 1 }
+    else if tag.eq_ignore_ascii_case(locale) || tag.replace('-', "_").eq_ignore_ascii_case(locale) { 3 }
+    else if locale.split('_').next().is_some_and(|base| base.eq_ignore_ascii_case(tag)) { 2 }
+    else { 0 }
+}
+
 impl ComponentMeta {
     pub fn is_application(&self) -> bool {
         // `desktop-application` is the modern spelling of what older files write as
@@ -116,19 +124,18 @@ impl ComponentMeta {
         let mut launchable_type = String::new();
         let mut in_description = false;
         let mut description_depth = 0usize;
-        let mut localized_depth = None;
+        let locale = ufstore_core::paths::message_locale();
+        let mut ranks = Vec::new();
+        let mut name_rank = 0;
+        let mut summary_rank = 0;
+        let mut description_rank = 0;
 
         loop {
             match reader.read_event() {
                 Ok(Event::Start(start)) => {
                     let name = local(&start);
-                    if localized_depth.is_none()
-                        && start.attributes().flatten().any(|attr| {
-                            attr.key.as_ref() == b"xml:lang" && attr.value.as_ref() != b"C"
-                        })
-                    {
-                        localized_depth = Some(path.len() + 1);
-                    }
+                    let inherited = ranks.last().copied().unwrap_or(1);
+                    ranks.push(attribute(&start, "lang").map_or(inherited, |tag| rank(locale, &tag)));
                     if name == "component" {
                         kind = attribute(&start, "type").unwrap_or_default();
                     }
@@ -161,12 +168,12 @@ impl ComponentMeta {
                     {
                         in_description = false;
                     }
-                    if localized_depth == Some(path.len()) {
-                        localized_depth = None;
-                    }
+                    ranks.pop();
                     path.pop();
                 }
-                Ok(Event::Text(text_event)) if localized_depth.is_none() => {
+                Ok(Event::Text(text_event)) => {
+                    let priority = ranks.last().copied().unwrap_or(1);
+                    if priority == 0 { continue; }
                     let Ok(value) = text_event.unescape() else {
                         continue;
                     };
@@ -178,9 +185,19 @@ impl ComponentMeta {
                     let parent = path.iter().rev().nth(1).map_or("", String::as_str);
                     match (parent, leaf) {
                         (_, "id") if meta.id.is_empty() => meta.id = value.to_string(),
-                        (_, "name") if meta.name.is_empty() => meta.name = value.to_string(),
-                        (_, "summary") => meta.summary = value.to_string(),
-                        ("description" | "", "p") if in_description => {
+                        ("component" | "application", "name") if priority > name_rank => {
+                            name_rank = priority;
+                            meta.name = value.to_string();
+                        }
+                        (_, "summary") if priority > summary_rank => {
+                            summary_rank = priority;
+                            meta.summary = value.to_string();
+                        }
+                        ("description" | "", "p") if in_description && priority >= description_rank => {
+                            if priority > description_rank {
+                                meta.description.clear();
+                                description_rank = priority;
+                            }
                             if !meta.description.is_empty() {
                                 meta.description.push_str("\n\n");
                             }
@@ -299,6 +316,8 @@ pub struct DesktopEntry {
     pub id: String,
     pub name: String,
     pub generic_name: Option<String>,
+    #[serde(default)]
+    pub keywords: Vec<String>,
     pub comment: Option<String>,
     pub icon: Option<String>,
     pub categories: Vec<String>,
@@ -328,7 +347,8 @@ impl DesktopEntry {
             ..Default::default()
         };
         let mut in_main = false;
-        let mut has_locale = false;
+        let locale = ufstore_core::paths::message_locale();
+        let mut best = [0; 3];
         for line in text.lines() {
             let line = line.trim();
             if line.starts_with('[') {
@@ -342,17 +362,26 @@ impl DesktopEntry {
                 continue;
             };
             let value = value.trim();
-            // A key with a locale suffix (`Name[cs]=Kalkulačka`) is a translation of
-            // one the store does not select yet; recorded so the UI can say a
-            // translation exists rather than ignoring it.
-            if key.contains('[') {
-                has_locale = true;
+            let (field, priority) = match key.split_once('[') {
+                Some((field, suffix)) => (field, rank(locale, suffix.trim_end_matches(']'))),
+                None => (key, 1),
+            };
+            if priority == 0 || value.is_empty() { continue; }
+            if let Some(i) = ["Name", "GenericName", "Comment"].iter().position(|k| *k == field) {
+                if priority <= best[i] { continue; }
+                best[i] = priority;
+                match i {
+                    0 => entry.name = value.to_string(),
+                    1 => entry.generic_name = Some(value.to_string()),
+                    _ => entry.comment = Some(value.to_string()),
+                }
+                continue;
+            }
+            if field == "Keywords" {
+                for word in value.split(';') { push(&mut entry.keywords, word); }
                 continue;
             }
             match key {
-                "Name" if entry.name.is_empty() => entry.name = value.to_string(),
-                "GenericName" => entry.generic_name = Some(value.to_string()),
-                "Comment" if entry.comment.is_none() => entry.comment = Some(value.to_string()),
                 "Icon" => entry.icon = Some(value.to_string()),
                 "Exec" => entry.exec = Some(value.to_string()),
                 "Categories" => {
@@ -369,7 +398,6 @@ impl DesktopEntry {
                 _ => {}
             }
         }
-        let _ = has_locale;
         (!entry.name.is_empty() || entry.launchable()).then_some(entry)
     }
 
@@ -657,7 +685,8 @@ StartupNotify=true
     fn a_launcher_is_read_for_name_icon_and_categories() {
         let entry =
             DesktopEntry::from_text("org.gnome.Calculator.desktop", DESKTOP).expect("entry");
-        assert_eq!(entry.name, "Calculator");
+        let czech = super::rank(ufstore_core::paths::message_locale(), "cs") > 1;
+        assert_eq!(entry.name, if czech { "Kalkulačka" } else { "Calculator" });
         assert_eq!(entry.icon.as_deref(), Some("org.gnome.Calculator"));
         assert_eq!(entry.exec.as_deref(), Some("gnome-calculator %U"));
         assert!(entry.launchable());
@@ -702,4 +731,30 @@ StartupNotify=true
             );
         }
     }
+}
+
+#[test]
+fn language_match_respects_region_and_fallback() {
+    assert!(rank("cs_CZ", "cs-CZ") > rank("cs_CZ", "cs"));
+    assert!(rank("cs_CZ", "cs") > rank("cs_CZ", "C"));
+    assert_eq!(rank("cs_CZ", "fr"), 0);
+}
+
+#[test]
+fn language_sensitive_fields_never_override_identifiers() {
+    let source = r#"<component type="desktop-application"><id>org.example.App</id>
+        <name xml:lang="cs">Hodiny</name><name>Clock</name>
+        <summary>Time</summary><summary xml:lang="cs">Čas</summary>
+        <description><p>English</p><p xml:lang="cs">Česky</p></description>
+        </component>"#;
+    let meta = ComponentMeta::from_xml(source, None).unwrap();
+    let desktop = DesktopEntry::from_text("clock.desktop",
+        "[Desktop Entry]\nName=Clock\nName[cs]=Hodiny\nExec=clock\nExec[cs]=bad\nKeywords[cs]=čas;").unwrap();
+    assert_eq!(desktop.exec.as_deref(), Some("clock"));
+    let czech = rank(ufstore_core::paths::message_locale(), "cs") > 1;
+    assert_eq!(meta.name, if czech { "Hodiny" } else { "Clock" });
+    assert_eq!(desktop.name, meta.name);
+    assert_eq!(meta.summary, if czech { "Čas" } else { "Time" });
+    assert_eq!(meta.description, if czech { "Česky" } else { "English" });
+    assert_eq!(desktop.keywords.contains(&"čas".to_string()), czech);
 }

@@ -468,9 +468,9 @@ pub fn human_bytes(bytes: u64) -> String {
         unit += 1;
     }
     if value >= 10.0 {
-        format!("{value:.0} {}", UNITS[unit])
+        format!("{} {}", crate::regional::number(value, 0), UNITS[unit])
     } else {
-        format!("{value:.1} {}", UNITS[unit])
+        format!("{} {}", crate::regional::number(value, 1), UNITS[unit])
     }
 }
 

@@ -153,19 +153,19 @@ impl Store {
         header.set_title_widget(Some(&mode));
         add_header_actions(&header, &jobs);
         let back = gtk::Button::from_icon_name("sidebar-show-symbolic");
-        back.set_tooltip_text(Some("Toggle Sidebar"));
+        back.set_tooltip_text(Some(&crate::tr("Toggle Sidebar")));
         back.set_visible(false);
         header.pack_start(&back);
         let sidebar = adw::Sidebar::new();
         sidebar.set_vexpand(true);
         let destinations = adw::SidebarSection::new();
         for (title, icon) in [
-            ("Discover", "starred-symbolic"),
-            ("All Apps", "view-grid-symbolic"),
+            (mark("Discover"), "starred-symbolic"),
+            (mark("All Apps"), "view-grid-symbolic"),
         ] {
             destinations.append(
                 adw::SidebarItem::builder()
-                    .title(title)
+                    .title(crate::tr(title))
                     .icon_name(icon)
                     .build(),
             );
@@ -178,13 +178,13 @@ impl Store {
         updates_badge.set_valign(gtk::Align::Center);
         updates_badge.set_visible(false);
         for (title, icon) in [
-            ("Installed", "folder-download-symbolic"),
-            ("Updates", "software-update-available-symbolic"),
-            ("Repositories", "folder-remote-symbolic"),
-            ("Preferences", "preferences-system-symbolic"),
+            (mark("Installed"), "folder-download-symbolic"),
+            (mark("Updates"), "software-update-available-symbolic"),
+            (mark("Repositories"), "folder-remote-symbolic"),
+            (mark("Preferences"), "preferences-system-symbolic"),
         ] {
             let item = adw::SidebarItem::builder()
-                .title(title)
+                .title(crate::tr(title))
                 .icon_name(icon)
                 .build();
             if title == "Updates" {
@@ -195,7 +195,7 @@ impl Store {
         manage.append(local);
         manage.set_selected(0);
         let categories = adw::SidebarSection::new();
-        categories.set_title(Some("Categories"));
+        categories.set_title(Some(&crate::tr("Categories")));
         sidebar.append(destinations);
         sidebar.append(categories.clone());
         sidebar.set_selected(0);
@@ -211,8 +211,8 @@ impl Store {
         let content = adw::ToolbarView::new();
         content.set_content(Some(&stack));
         let split = adw::NavigationSplitView::builder()
-            .sidebar(&adw::NavigationPage::new(&sidebar_body, "Store"))
-            .content(&adw::NavigationPage::new(&content, "Store"))
+            .sidebar(&adw::NavigationPage::new(&sidebar_body, &crate::tr("Store")))
+            .content(&adw::NavigationPage::new(&content, &crate::tr("Store")))
             .min_sidebar_width(220.0)
             .max_sidebar_width(280.0)
             .show_content(true)
@@ -229,7 +229,7 @@ impl Store {
         let refresh_notice = adw::Banner::new(
             "Some repositories could not be refreshed. Results may be out of date.",
         );
-        refresh_notice.set_button_label(Some("Retry"));
+        refresh_notice.set_button_label(Some(&crate::tr("Retry")));
         refresh_notice.set_action_name(Some("win.refresh"));
         toolbar.append(&refresh_notice);
         content.add_top_bar(&toolbar);
@@ -272,7 +272,7 @@ impl Store {
             .sync_create()
             .build();
         shell.add_bottom_bar(&compact);
-        navigation.add(&adw::NavigationPage::new(&shell, "Store"));
+        navigation.add(&adw::NavigationPage::new(&shell, &crate::tr("Store")));
         navigation.add(&details);
 
         let root = gtk::Box::new(gtk::Orientation::Vertical, 0);
@@ -284,7 +284,7 @@ impl Store {
         window.set_content(Some(&toasts));
         window.set_default_size(1120, 760);
         window.set_size_request(320, 380);
-        window.set_title(Some("Store"));
+        window.set_title(Some(&crate::tr("Store")));
         let breakpoint = adw::Breakpoint::new(
             adw::BreakpointCondition::parse("max-width: 720sp").expect("valid breakpoint"),
         );
@@ -621,7 +621,7 @@ impl Store {
                                 if !entry.is_installed() {
                                     self.act_on_current();
                                 } else {
-                                    self.toast("This app is already installed or unavailable from the configured sources.");
+                                    self.toast(&crate::tr("This app is already installed or unavailable from the configured sources."));
                                 }
                             }
                         }
@@ -641,7 +641,7 @@ impl Store {
                         self.toast(&notice);
                     }
                     (None, None) => {
-                        self.toast("That application is not in the catalogue any more.");
+                        self.toast(&crate::tr("That application is not in the catalogue any more."));
                     }
                 }
             }
@@ -687,8 +687,8 @@ impl Store {
         self.ask(Which::Explore, "", category.clone(), generation);
         let title = match category.as_deref() {
             Some(id) => category_title(id),
-            None if self.prefs.borrow().show_all_packages => "Apps and Packages".into(),
-            None => "All Apps".into(),
+            None if self.prefs.borrow().show_all_packages => crate::tr("Apps and Packages"),
+            None => crate::tr("All Apps"),
         };
         self.explore.show_catalogue(&title);
         self.category.replace(category);
@@ -1043,8 +1043,8 @@ impl Store {
                 pages::application::source_label(&offer)
             )),
         );
-        dialog.add_response("cancel", "Cancel");
-        dialog.add_response("remove", "Remove");
+        dialog.add_response("cancel", &crate::tr("Cancel"));
+        dialog.add_response("remove", &crate::tr("Remove"));
         dialog.set_close_response("cancel");
         dialog.set_response_appearance("remove", adw::ResponseAppearance::Destructive);
         let weak = self.weak.clone();
@@ -1063,7 +1063,7 @@ impl Store {
     /// that fails after a polkit prompt.
     fn change(&self, entry: &AppEntry, offering: &Offering, action: Action) {
         if self.jobs.busy() {
-            self.toast("Another change is still running.");
+            self.toast(&crate::tr("Another change is still running."));
             return;
         }
         let name = entry.name.clone();
@@ -1134,7 +1134,7 @@ impl Store {
     /// two locks, and a person reading "Updating everything" expects both to be done when it ends.
     pub fn update_all(&self) {
         if self.jobs.busy() {
-            self.toast("Another change is still running.");
+            self.toast(&crate::tr("Another change is still running."));
             return;
         }
         let system = self.system.borrow().clone();
@@ -1184,7 +1184,7 @@ impl Store {
     /// Refreshes the catalogue and reports the result through Operations.
     pub fn refresh_now(&self) {
         if self.jobs.busy() {
-            self.toast("Something else is still running.");
+            self.toast(&crate::tr("Something else is still running."));
             return;
         }
         let weak = self.weak.clone();
@@ -1238,7 +1238,7 @@ impl Store {
     /// else becomes a line in the file the helper owns.
     pub fn add_remote(&self, url: &str) {
         if self.jobs.busy() {
-            self.toast("Another change is still running.");
+            self.toast(&crate::tr("Another change is still running."));
             return;
         }
         let weak = self.weak.clone();
@@ -1283,7 +1283,7 @@ impl Store {
 
     pub fn remove_remote(&self, name: &str, scope: Scope) {
         if self.jobs.busy() {
-            self.toast("Another change is still running.");
+            self.toast(&crate::tr("Another change is still running."));
             return;
         }
         let weak = self.weak.clone();
@@ -1313,7 +1313,7 @@ impl Store {
 
     pub fn set_repository(&self, url: &str, enabled: bool) {
         if self.jobs.busy() {
-            self.toast("Another change is still running.");
+            self.toast(&crate::tr("Another change is still running."));
             self.worker.ask(Request::Sources);
             return;
         }
@@ -1411,7 +1411,7 @@ impl Store {
                 match gio::spawn_blocking(move || Preferences::edit(edit)).await {
                     Ok(Ok(_)) => {}
                     Ok(Err(err)) => store.fail(&err),
-                    Err(_) => store.toast("Could not save preferences."),
+                    Err(_) => store.toast(&crate::tr("Could not save preferences.")),
                 }
             }
             store.saving.set(false);
@@ -1477,7 +1477,7 @@ impl Store {
                 match outcome {
                     Ok(Some(Ok(()))) => {}
                     Ok(Some(Err(err))) => store.toast(&err.to_string()),
-                    _ => store.toast("No launcher was found for this Alpine package."),
+                    _ => store.toast(&crate::tr("No launcher was found for this Alpine package.")),
                 }
             }
         });
@@ -1500,12 +1500,23 @@ impl Store {
 fn catalogue_line(stats: &CatalogStats, mapped: u64, report: Option<&refresh::Report>) -> String {
     let mut line = format!(
         "{} apps · {} packages · {} installed · {} updates\n{} on disk",
-        stats.applications,
-        stats.total,
-        stats.installed,
-        stats.updates,
+        ufstore_catalog::regional::number(stats.applications as f64, 0),
+        ufstore_catalog::regional::number(stats.total as f64, 0),
+        ufstore_catalog::regional::number(stats.installed as f64, 0),
+        ufstore_catalog::regional::number(stats.updates as f64, 0),
         entry::human_bytes(mapped)
     );
+    if stats.built_at > 0
+        && let Some(date) = ufstore_catalog::regional::render(1, stats.built_at as f64)
+        && let Some(time) = ufstore_catalog::regional::render(0, stats.built_at as f64)
+    {
+        line.push('\n');
+        line.push_str(
+            &crate::tr("Catalog updated {date} at {time}")
+                .replace("{date}", &date)
+                .replace("{time}", &time),
+        );
+    }
     if let Some(report) = report {
         line.push_str(&format!("\n{}", report.built_line()));
     }
@@ -1530,19 +1541,19 @@ fn helper_said(outcome: Result<system::Outcome>) -> Result<String> {
 pub fn menu_model() -> gio::Menu {
     let menu = gio::Menu::new();
     let browsing = gio::Menu::new();
-    browsing.append(Some("Show Packages"), Some("win.show-all"));
-    browsing.append(Some("Install from File…"), Some("win.install-file"));
+    browsing.append(Some(&crate::tr("Show Packages")), Some("win.show-all"));
+    browsing.append(Some(&crate::tr("Install from File…")), Some("win.install-file"));
     menu.append_section(None, &browsing);
 
     let about = gio::Menu::new();
-    about.append(Some("About Store"), Some("app.about"));
+    about.append(Some(&crate::tr("About Store")), Some("app.about"));
     menu.append_section(None, &about);
 
     // Last, where a person looks for it, and an application action rather than a window one:
     // closing the last window is what quits this store, so the two are the same request, and
     // only `app.quit` is also the answer to something outside the window asking.
     let leaving = gio::Menu::new();
-    leaving.append(Some("Quit"), Some("app.quit"));
+    leaving.append(Some(&crate::tr("Quit")), Some("app.quit"));
     menu.append_section(None, &leaving);
 
     menu
@@ -1653,8 +1664,8 @@ fn mode_switch() -> adw::ToggleGroup {
     let group = adw::ToggleGroup::new();
     group.set_homogeneous(true);
     group.add_css_class("round");
-    for label in ["Store", "Manage"] {
-        group.add(adw::Toggle::builder().label(label).build());
+    for label in [mark("Store"), mark("Manage")] {
+        group.add(adw::Toggle::builder().label(crate::tr(label)).build());
     }
     group.set_active(0);
     group
@@ -1668,7 +1679,7 @@ fn add_header_actions(header: &adw::HeaderBar, jobs: &Jobs) {
     let buttons = gtk::Box::new(gtk::Orientation::Horizontal, 0);
     let menu = gtk::MenuButton::builder()
         .icon_name("view-more-symbolic")
-        .tooltip_text("Main Menu")
+        .tooltip_text(crate::tr("Main Menu"))
         .menu_model(&menu_model())
         .build();
     menu.add_css_class("flat");
@@ -1681,11 +1692,11 @@ fn add_header_actions(header: &adw::HeaderBar, jobs: &Jobs) {
 
 fn category_title(id: &str) -> String {
     match id {
-        "Game" | "Games" => "Games".into(),
-        "Utility" | "Utilities" => "Utilities".into(),
-        "Network" | "Web" => "Internet".into(),
-        "Settings" | "System" => "System".into(),
-        "AudioVideo" => "Sound and video".into(),
+        "Game" | "Games" => crate::tr("Games"),
+        "Utility" | "Utilities" => crate::tr("Utilities"),
+        "Network" | "Web" => crate::tr("Internet"),
+        "Settings" | "System" => crate::tr("System"),
+        "AudioVideo" => crate::tr("Sound and video"),
         _ => category_words(id),
     }
 }
@@ -2173,3 +2184,5 @@ fn show_about(app: &gtk::Application) {
     );
     about.present(app.active_window().as_ref());
 }
+
+const fn mark(text: &str) -> &str { text }

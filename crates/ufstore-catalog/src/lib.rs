@@ -61,3 +61,5 @@ pub fn write(path: &std::path::Path, entries: &[AppEntry], built_at: i64) -> Res
 pub fn read(bytes: &[u8]) -> Result<CatalogView<'_>> {
     CatalogView::open(bytes).map_err(|message| Error::parse("catalog.bin", message))
 }
+
+pub mod regional;

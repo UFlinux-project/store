@@ -1,0 +1,29 @@
+name: Localization
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  catalogs:
+    runs-on: ubuntu-latest
+    container: fedora:latest
+    steps:
+      - run: dnf -qy install git make gettext python3
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Extract and validate translations
+        working-directory: po
+        run: |
+          set -eu
+          make pot
+          make check
+          make install DESTDIR="$RUNNER_TEMP/stage"
+          git diff --exit-code -- '*.pot'
+      - name: Check Czech plural selection in the installed catalog
+        run: |
+          python3 - <<'PY'
+          import gettext, os
+          root = os.environ["RUNNER_TEMP"] + "/stage/usr/share/locale"
+          cs = gettext.translation("uflinux-software", root, ["cs"])
+          for n, word in [(0, "výsledků"), (1, "výsledek"), (2, "výsledky"),
+                          (4, "výsledky"), (5, "výsledků"), (21, "výsledků")]:
+              assert cs.ngettext("{count} result", "{count} results", n) == "{count} " + word
+          PY

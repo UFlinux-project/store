@@ -26,7 +26,7 @@ pub struct Installed {
 impl Installed {
     pub fn new(store: Weak<Store>) -> Self {
         let widget = gtk::Box::new(gtk::Orientation::Vertical, 8);
-        let heading = gtk::Label::new(Some("Installed"));
+        let heading = gtk::Label::new(Some(&crate::tr("Installed")));
         heading.add_css_class("title-1");
         heading.set_xalign(0.0);
         heading.set_margin_top(16);

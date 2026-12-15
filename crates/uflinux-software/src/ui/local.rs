@@ -35,11 +35,11 @@ pub fn add_action(store: &Store) {
         let Some(store) = weak.upgrade() else { return };
         let weak = store.weak.clone();
         let dialog = gtk::FileDialog::builder()
-            .title("Install from File")
-            .accept_label("Review")
+            .title(crate::tr("Install from File"))
+            .accept_label(crate::tr("Review"))
             .build();
         let packages = gtk::FileFilter::new();
-        packages.set_name(Some("Alpine packages and Flatpak references"));
+        packages.set_name(Some(&crate::tr("Alpine packages and Flatpak references")));
         packages.add_suffix("apk");
         packages.add_suffix("flatpakref");
         let filters = gio::ListStore::new::<gtk::FileFilter>();
@@ -72,7 +72,9 @@ impl Store {
                 if let Some(id) = crate::cli::component_of(uri.as_str()) {
                     components.push(id);
                 } else {
-                    self.toast("This AppStream link does not identify an application.");
+                    self.toast(&crate::tr(
+                        "This AppStream link does not identify an application.",
+                    ));
                 }
             } else {
                 self.file_queue.borrow_mut().push_back(file.clone());
@@ -94,7 +96,7 @@ impl Store {
             if let Some(path) = file.path() {
                 break path;
             }
-            self.toast("Choose a local installation file.");
+            self.toast(&crate::tr("Choose a local installation file."));
         };
         let scope = self.prefs.borrow().flatpak_scope;
         self.reviewing_file.set(true);
@@ -108,10 +110,10 @@ impl Store {
                 Ok(review) => store.confirm_file(review, scope),
                 Err(error) => {
                     let dialog = adw::AlertDialog::new(
-                        Some("File Could Not Be Opened"),
+                        Some(&crate::tr("File Could Not Be Opened")),
                         Some(&error.message()),
                     );
-                    dialog.add_response("close", "Close");
+                    dialog.add_response("close", &crate::tr("Close"));
                     dialog.set_close_response("close");
                     let weak = store.weak.clone();
                     dialog.connect_response(None, move |_, _| {
@@ -127,11 +129,11 @@ impl Store {
 
     fn confirm_file(self: &Rc<Self>, review: Review, scope: Scope) {
         let dialog = adw::AlertDialog::new(
-            Some(&format!("Install {}?", review.name)),
+            Some(&crate::tr("Install {name}?").replace("{name}", &review.name)),
             Some(&review.description),
         );
-        dialog.add_response("cancel", "Cancel");
-        dialog.add_response("install", "Install");
+        dialog.add_response("cancel", &crate::tr("Cancel"));
+        dialog.add_response("install", &crate::tr("Install"));
         dialog.set_close_response("cancel");
         dialog.set_response_appearance("install", adw::ResponseAppearance::Suggested);
         let review = std::cell::RefCell::new(Some(review));
@@ -153,13 +155,13 @@ impl Store {
 
     fn confirm_unverified(self: &Rc<Self>, review: Review, scope: Scope) {
         let dialog = adw::AlertDialog::new(
-            Some("Unverified Package"),
-            Some(
+            Some(&crate::tr("Unverified Package")),
+            Some(&crate::tr(
                 "Alpine could not verify this signature. Installing gives the package system access. Continue only if you trust its origin. Any dependencies must already be installed.",
-            ),
+            )),
         );
-        dialog.add_response("cancel", "Cancel");
-        dialog.add_response("override", "Install Unverified Package");
+        dialog.add_response("cancel", &crate::tr("Cancel"));
+        dialog.add_response("override", &crate::tr("Install Unverified Package"));
         dialog.set_close_response("cancel");
         dialog.set_response_appearance("override", adw::ResponseAppearance::Destructive);
         let review = std::cell::RefCell::new(Some(review));
@@ -179,7 +181,9 @@ impl Store {
 
     fn install_reviewed(self: &Rc<Self>, review: Review, scope: Scope) {
         if self.jobs.busy() {
-            self.toast("Another change is running. Try opening the file again when it finishes.");
+            self.toast(&crate::tr(
+                "Another change is running. Try opening the file again when it finishes.",
+            ));
             self.file_review_finished();
             return;
         }
@@ -191,7 +195,7 @@ impl Store {
         let package_for_refresh = package.clone();
         let system_scope = package.is_some() || scope == Scope::System;
         self.jobs.run_operation(
-            &format!("Installing {name}"),
+            &crate::tr("Installing {name}").replace("{name}", &name),
             review.component.clone(),
             package,
             Some("Installing"),
@@ -231,7 +235,7 @@ impl Store {
                         ))?;
                     }
                 }
-                Ok(format!("{name} installed"))
+                Ok(crate::tr("{name} installed").replace("{name}", &name))
             },
             move |ok, message| {
                 let Some(store) = weak.upgrade() else { return };
@@ -239,7 +243,7 @@ impl Store {
                 if ok {
                     let weak = store.weak.clone();
                     store.jobs.run_operation(
-                        "Refreshing installed apps",
+                        &crate::tr("Refreshing installed apps"),
                         component,
                         package_for_refresh,
                         Some("Finishing…"),

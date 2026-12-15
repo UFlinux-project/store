@@ -39,24 +39,24 @@ impl Repositories {
     pub fn new(store: Weak<Store>) -> Self {
         let problem = adw::Banner::new("");
         let widget = adw::PreferencesPage::builder()
-            .title("Repositories")
+            .title(crate::tr("Repositories"))
             .banner(&problem)
             .build();
         let sources = adw::PreferencesGroup::builder()
-            .title("Repositories")
-            .description("Manage Alpine repositories and Flatpak remotes.")
+            .title(crate::tr("Repositories"))
+            .description(crate::tr("Manage Alpine repositories and Flatpak remotes."))
             .build();
         widget.add(&sources);
 
         let add_group = adw::PreferencesGroup::builder()
-            .title("Add a Repository")
-            .description("Enter an Alpine repository URL or a .flatpakrepo URL.")
+            .title(crate::tr("Add a Repository"))
+            .description(crate::tr("Enter an Alpine repository URL or a .flatpakrepo URL."))
             .build();
         let add = adw::EntryRow::builder()
-            .title("Repository URL")
+            .title(crate::tr("Repository URL"))
             .input_purpose(gtk::InputPurpose::Url)
             .build();
-        let button = gtk::Button::with_label("Add");
+        let button = gtk::Button::with_label(&crate::tr("Add"));
         button.add_css_class("suggested-action");
         button.set_valign(gtk::Align::Center);
         button.set_sensitive(false);
@@ -80,34 +80,34 @@ impl Repositories {
         widget.add(&add_group);
 
         let catalogue = adw::PreferencesGroup::builder()
-            .title("Catalogue")
-            .description("Local search index and application metadata.")
+            .title(crate::tr("Catalogue"))
+            .description(crate::tr("Local search index and application metadata."))
             .build();
         let built = adw::ActionRow::new();
-        built.set_title("Catalogue status");
+        built.set_title(&crate::tr("Catalogue status"));
         catalogue.add(&built);
         let refresh_row = adw::ButtonRow::builder()
-            .title("Refresh Catalogue")
+            .title(crate::tr("Refresh Catalogue"))
             .start_icon_name("view-refresh-symbolic")
             .action_name("win.refresh")
-            .tooltip_text("Fetch repository indexes and rebuild the catalogue and search index")
+            .tooltip_text(crate::tr("Fetch repository indexes and rebuild the catalogue and search index"))
             .build();
         catalogue.add(&refresh_row);
         widget.add(&catalogue);
 
         let preferences = adw::PreferencesGroup::builder()
-            .title("Preferences")
+            .title(crate::tr("Preferences"))
             .build();
         let settling = std::rc::Rc::new(std::cell::Cell::new(false));
         let scope = scope_row(store, &settling);
         preferences.add(&scope);
         let login = adw::SwitchRow::builder()
-            .title("Check for updates in the background")
-            .subtitle("At login, once you’re online. You can also refresh manually.")
+            .title(crate::tr("Check for updates in the background"))
+            .subtitle(crate::tr("At login, once you’re online. You can also refresh manually."))
             .build();
         login.set_action_name(Some("win.login-check"));
         preferences.add(&login);
-        let settings = adw::PreferencesPage::builder().title("Preferences").build();
+        let settings = adw::PreferencesPage::builder().title(crate::tr("Preferences")).build();
         settings.add(&preferences);
         Self {
             widget,
@@ -209,7 +209,7 @@ fn source_row(store: &Weak<Store>, row: &SourceRow) -> adw::ActionRow {
             row.key,
             crate::ui::row::scope_label(scope)
         ));
-        let remove = gtk::Button::with_label("Remove");
+        let remove = gtk::Button::with_label(&crate::tr("Remove"));
         remove.add_css_class("flat");
         remove.set_valign(gtk::Align::Center);
         let name = row.key.split(':').nth(1).unwrap_or(&row.key).to_string();
@@ -228,7 +228,7 @@ fn source_row(store: &Weak<Store>, row: &SourceRow) -> adw::ActionRow {
 /// Where flatpak applications go when there is a choice.
 fn scope_row(store: Weak<Store>, settling: &std::rc::Rc<std::cell::Cell<bool>>) -> adw::ComboRow {
     let row = adw::ComboRow::new();
-    row.set_title("Flatpak installs");
+    row.set_title(&crate::tr("Flatpak installs"));
     row.set_use_subtitle(true);
     row.set_model(Some(&gtk::StringList::new(&["All users", "Only me"])));
     let settling = settling.clone();

@@ -88,8 +88,8 @@ impl Jobs {
     }
 
     pub fn button(&self) -> gtk::MenuButton {
-        let button = gtk::MenuButton::builder().tooltip_text("Tasks").build();
-        button.update_property(&[gtk::accessible::Property::Label("Tasks")]);
+        let button = gtk::MenuButton::builder().tooltip_text(crate::tr("Tasks")).build();
+        button.update_property(&[gtk::accessible::Property::Label(&crate::tr("Tasks"))]);
         let icon = gtk::Image::from_icon_name("view-list-symbolic");
         let spinner = adw::Spinner::new();
         spinner.set_size_request(18, 18);
@@ -142,7 +142,7 @@ impl Jobs {
         step.set_wrap(true);
         let bar = gtk::ProgressBar::new();
         bar.set_show_text(true);
-        let loading = gtk::Label::new(Some("Loading catalogue"));
+        let loading = gtk::Label::new(Some(&crate::tr("Loading catalogue")));
         loading.set_xalign(0.0);
         for child in [
             title.upcast_ref::<gtk::Widget>(),
@@ -271,13 +271,13 @@ impl Jobs {
                     {
                         Ok(Ok(words)) => (true, words),
                         Ok(Err(error)) => (false, error.message()),
-                        Err(_) => (false, "The operation stopped unexpectedly.".to_string()),
+                        Err(_) => (false, crate::tr("The operation stopped unexpectedly.")),
                     };
                 sender.send(Message::Done(serial, ok, words));
             });
         if spawned.is_err() {
             self.state
-                .finish(false, "Could not start the operation.".to_string());
+                .finish(false, crate::tr("Could not start the operation."));
         }
     }
 }

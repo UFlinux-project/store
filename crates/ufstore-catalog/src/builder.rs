@@ -403,6 +403,9 @@ impl CatalogBuilder {
                 push(&mut partial.icons, icon.clone());
             }
             extend(&mut partial.categories, desktop.categories.clone());
+            extend(&mut partial.keywords, desktop.keywords.clone());
+            if let Some(name) = &desktop.generic_name { push(&mut partial.keywords, name.clone()); }
+            if let Some(comment) = &desktop.comment { push(&mut partial.keywords, comment.clone()); }
             if partial.text_rank[0] < TextRank::Desktop && !desktop.name.trim().is_empty() {
                 partial.text_rank[0] = TextRank::Desktop;
                 partial.name = Some(desktop.name.clone());

@@ -132,6 +132,13 @@ fn permission(preferences: &Preferences, unreadable: bool) -> Permission {
 }
 
 fn main() -> ExitCode {
+    gettextrs::setlocale(gettextrs::LocaleCategory::LcAll, "");
+    let _ = gettextrs::bindtextdomain(
+        "uflinux-software",
+        option_env!("LOCALEDIR").unwrap_or("/usr/share/locale"),
+    );
+    let _ = gettextrs::bind_textdomain_codeset("uflinux-software", "UTF-8");
+
     let args = match Arguments::parse(std::env::args().skip(1)) {
         Ok(args) => args,
         Err(message) => {
@@ -216,7 +223,8 @@ fn run(args: &Arguments) -> Result<bool, String> {
                     .ok()
                     .and_then(|modified| modified.elapsed().ok())
                     .is_some_and(|age| age < std::time::Duration::from_secs(6 * 60 * 60));
-                if recent && cache.catalog_path().is_file() {
+                if recent && cache.catalog_path().is_file()
+                    && std::fs::read_to_string(cache.root().join("catalog.locale")).as_deref().ok() == Some(paths::message_locale()) {
                     return Ok(false);
                 }
             } else {
@@ -266,6 +274,8 @@ fn run(args: &Arguments) -> Result<bool, String> {
             let mut report = request
                 .refresh(&mut progress, &Cancel::new())
                 .map_err(|error| error.message())?;
+            std::fs::write(cache.root().join("catalog.locale"), paths::message_locale())
+                .map_err(|error| error.to_string())?;
             let mut fresh = report
                 .sources
                 .iter()
@@ -562,7 +572,7 @@ fn print_summary(report: &Report) {
         );
     }
     if problems == 0 {
-        println!("every repository answered");
+        println!("{}", crate::tr("every repository answered"));
     }
 }
 
@@ -848,4 +858,9 @@ mod tests {
         assert!(text.contains("\"took_ms\":400"));
         assert!(text.contains("\"sources\":[]"));
     }
+}
+
+fn tr(message: &str) -> String {
+    if message.is_empty() { return String::new(); }
+    gettextrs::dgettext("uflinux-software", message)
 }
