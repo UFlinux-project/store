@@ -586,7 +586,7 @@ impl Store {
                 {
                     return;
                 }
-                if (*missing_catalog || entry.is_none())
+                if !paths::live_session() && (*missing_catalog || entry.is_none())
                     && self
                         .named
                         .borrow()
@@ -1272,7 +1272,7 @@ impl Store {
                     if ok {
                         store.repositories().clear_add_box(&submitted);
                         store.worker.ask(Request::Sources);
-                        if is_flatpak {
+                        if is_flatpak && !paths::live_session() {
                             store.refresh_now();
                         }
                     }
@@ -1304,7 +1304,9 @@ impl Store {
                     store.toast(&words);
                     if ok {
                         store.worker.ask(Request::Sources);
-                        store.refresh_now();
+                        if !paths::live_session() {
+                            store.refresh_now();
+                        }
                     }
                 }
             },

@@ -12,7 +12,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "every repository answered"
-msgstr ""
+msgstr "minden tárház válaszolt"
 
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
@@ -26,36 +26,46 @@ msgid ""
 "      --show ID        Open the page of one application\n"
 "      --install ID     Open that page and install the application\n"
 msgstr ""
+"Használat: uflinux-software [KAPCSOLÓ…] [appstream://COMPONENT | FÁJL…]\n"
+"\n"
+"Megnyitja a szoftveráruházat. Egy komponens azonosító, vagy egy appstream:// hivatkozás, amely egyet nevez meg, megnyitja\n"
+"az adott alkalmazás oldalát. Nyissa meg az Alpine .apk és .flatpakref fájljait, hogy áttekintse őket a telepítés előtt.\n"
+"\n"
+"Kapcsolók:\n"
+"  -h, --help           Ezen súgó megjelenítése\n"
+"  -V, --version        A verzió megjelenítése\n"
+"      --show AZONOSÍTÓ        Egy alkalmazás oldalának megnyitása\n"
+"      --install AZONOSÍTÓ     Az oldal megnyitása és az alkalmazás telepítése\n"
 
 msgid "Tasks"
-msgstr ""
+msgstr "Feladatok"
 
 msgid "Loading catalogue"
-msgstr ""
+msgstr "Katalógus betöltése"
 
 msgid "The operation stopped unexpectedly."
-msgstr ""
+msgstr "A művelet váratlanul leállt."
 
 msgid "Could not start the operation."
-msgstr ""
+msgstr "Nem sikerült elindítani a műveletet."
 
 msgid "Install from File"
-msgstr ""
+msgstr "Telepítés fájlból"
 
 msgid "Review"
-msgstr ""
+msgstr "Áttekintés"
 
 msgid "Alpine packages and Flatpak references"
-msgstr ""
+msgstr "Alpine csomagok és Flatpak hivatkozások"
 
 msgid "This AppStream link does not identify an application."
-msgstr ""
+msgstr "Ez a(z) AppStream hivatkozás nem azonosít alkalmazást."
 
 msgid "Choose a local installation file."
-msgstr ""
+msgstr "Válasszon egy helyi telepítőfájlt."
 
 msgid "File Could Not Be Opened"
-msgstr ""
+msgstr "A fájl nem nyitható meg"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Close"
@@ -63,7 +73,7 @@ msgstr "Bezárás"
 
 #, rust-format
 msgid "Install {name}?"
-msgstr ""
+msgstr "Telepítse a(z) {name} csomagot?"
 
 msgid "Cancel"
 msgstr "Mégse"
@@ -73,128 +83,135 @@ msgid "Install"
 msgstr "Telepítés"
 
 msgid "Unverified Package"
-msgstr ""
+msgstr "Nem ellenőrzött csomag"
 
 msgid ""
 "Alpine could not verify this signature. Installing gives the package system "
 "access. Continue only if you trust its origin. Any dependencies must already "
 "be installed."
 msgstr ""
+"Az Alpine nem tudta ellenőrizni ezt az aláírást. A telepítés a "
+"csomagrendszerhez való hozzáférést biztosít. Csak akkor folytassa, ha megbíz"
+" a forrásban. Minden függőséget már telepíteni kell."
 
 msgid "Install Unverified Package"
-msgstr ""
+msgstr "Nem ellenőrzött csomag telepítése"
 
 msgid "Another change is running. Try opening the file again when it finishes."
 msgstr ""
+"Egy másik módosítás fut. Próbálja újra megnyitni a fájlt, amikor "
+"befejeződik."
 
 #, rust-format
 msgid "Installing {name}"
-msgstr ""
+msgstr "A(z) {name} telepítése"
 
 #, rust-format
 msgid "{name} installed"
-msgstr ""
+msgstr "A(z) {name} telepítve"
 
 msgid "Refreshing installed apps"
-msgstr ""
+msgstr "Frissítés a telepített alkalmazások"
 
 msgid "Toggle Sidebar"
-msgstr ""
+msgstr "Oldalsáv átkapcsolása"
 
 msgid "Discover"
-msgstr ""
+msgstr "Felfedezés"
 
 msgid "All Apps"
-msgstr ""
+msgstr "Minden alkalmazás"
 
 msgid "Installed"
-msgstr ""
+msgstr "Telepített"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Updates"
 msgstr "Frissítés"
 
 msgid "Repositories"
-msgstr ""
+msgstr "Tárolók"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Preferences"
 msgstr "Beállítások"
 
 msgid "Categories"
-msgstr ""
+msgstr "Kategorizációk"
 
 msgid "Store"
-msgstr ""
+msgstr "Áruház"
 
 msgid "Retry"
-msgstr ""
+msgstr "Újrapróbálkozás"
 
 msgid ""
 "This app is already installed or unavailable from the configured sources."
 msgstr ""
+"Ez az alkalmazás már telepítve van, vagy nem érhető el a beállított "
+"forrásokból."
 
 msgid "That application is not in the catalogue any more."
-msgstr ""
+msgstr "Ez az alkalmazás már nincs a katalógusban."
 
 msgid "Apps and Packages"
-msgstr ""
+msgstr "Alkalmazások és csomagok"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Remove"
 msgstr "Eltávolítás"
 
 msgid "Another change is still running."
-msgstr ""
+msgstr "Egy másik módosítás még fut."
 
 msgid "Something else is still running."
-msgstr ""
+msgstr "Valami más még fut."
 
 msgid "Could not save preferences."
-msgstr ""
+msgstr "Nem sikerült menteni a beállításokat."
 
 msgid "No launcher was found for this Alpine package."
-msgstr ""
+msgstr "Nem található indító ehhez az Alpine csomaghoz."
 
 #, rust-format
 msgid "Catalog updated {date} at {time}"
-msgstr ""
+msgstr "A katalógus frissítve lett {date} {time}"
 
 msgid "Show Packages"
-msgstr ""
+msgstr "Csomagok megjelenítése"
 
 msgid "Install from File…"
-msgstr ""
+msgstr "Telepítés fájlból…"
 
 msgid "About Store"
-msgstr ""
+msgstr "A bolt névjegye"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Quit"
 msgstr "Kilépés"
 
 msgid "Manage"
-msgstr ""
+msgstr "Kezelés"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Main Menu"
 msgstr "Főmenü"
 
 msgid "Games"
-msgstr ""
+msgstr "Játékok"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Utilities"
 msgstr "Segédprogramok"
 
 msgid "Internet"
-msgstr ""
+msgstr "Internet"
 
 msgid "System"
 msgstr "Rendszer"
 
 msgid "Sound and video"
-msgstr ""
+msgstr "Hang és videó"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Application"
@@ -211,163 +228,168 @@ msgid "Screenshots"
 msgstr "Képernyőképek"
 
 msgid "About this app"
-msgstr ""
+msgstr "Ez az alkalmazás"
 
 msgid "Installed Copies"
-msgstr ""
+msgstr "Telepített példányok"
 
 msgid "Technical Details"
-msgstr ""
+msgstr "Technikai részletek"
 
 msgid "Screenshot unavailable"
-msgstr ""
+msgstr "A képernyőkép nem érhető el"
 
 msgid "Refresh Catalogue"
-msgstr ""
+msgstr "Katalógus frissítése"
 
 msgid "No apps available"
-msgstr ""
+msgstr "Nincs elérhető alkalmazás"
 
 msgid "Refresh the catalogue or check your repositories in Manage."
 msgstr ""
+"Frissítse a katalógust, vagy ellenőrizze a tárolóit a Kezelés menüben."
 
 # Matched against installed GNOME translation catalogs.
 msgid "No Results Found"
 msgstr "Nincs találat"
 
 msgid "Try a different search."
-msgstr ""
+msgstr "Próbáljon meg más keresést."
 
 msgid "The catalogue has not been built yet"
-msgstr ""
+msgstr "A katalógus még nem készült el"
 
 msgid "Build the catalogue now"
-msgstr ""
+msgstr "Katalógus elkészítése most"
 
 #, rust-format
 msgid "{count} result"
 msgid_plural "{count} results"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{count} találat"
+msgstr[1] "{count} találat"
 
 #, rust-format
 msgid "{count} installed app"
 msgid_plural "{count} installed apps"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{count} telepített alkalmazás"
+msgstr[1] "{count} telepített alkalmazás"
 
 #, rust-format
 msgid "{count} update"
 msgid_plural "{count} updates"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{count} frissítés"
+msgstr[1] "{count} frissítés"
 
 #, rust-format
 msgid "Showing {shown} of {total}"
-msgstr ""
+msgstr "{shown} megjelenítése {total}-ből"
 
 msgid "Manage Alpine repositories and Flatpak remotes."
-msgstr ""
+msgstr "Alpine tárolók és Flatpak távoli források kezelése."
 
 msgid "Add a Repository"
-msgstr ""
+msgstr "Tároló hozzáadása"
 
 msgid "Enter an Alpine repository URL or a .flatpakrepo URL."
-msgstr ""
+msgstr "Enter egy Alpine-tároló URL-t vagy egy .flatpakrepo URL-t."
 
 msgid "Repository URL"
-msgstr ""
+msgstr "Tároló URL"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Add"
 msgstr "Hozzáadás"
 
 msgid "Catalogue"
-msgstr ""
+msgstr "Katalógus"
 
 msgid "Local search index and application metadata."
-msgstr ""
+msgstr "Helyi keresési index és alkalmazásmetaadatok."
 
 msgid "Catalogue status"
-msgstr ""
+msgstr "Katalógus állapota"
 
 msgid "Fetch repository indexes and rebuild the catalogue and search index"
 msgstr ""
+"A tárolóindexek letöltése és a katalógus valamint a keresési index "
+"újjáépítése"
 
 msgid "Check for updates in the background"
-msgstr ""
+msgstr "Frissítések keresése a háttérben"
 
 msgid "At login, once you’re online. You can also refresh manually."
-msgstr ""
+msgstr "Bejelentkezéskor, ha online van. Kézzel is frissítheti."
 
 msgid "Flatpak installs"
-msgstr ""
+msgstr "Flatpak telepítés"
 
 msgid "Check for available updates"
-msgstr ""
+msgstr "Elérhető frissítések keresése"
 
 msgid "Check for updates"
-msgstr ""
+msgstr "Frissítések keresése"
 
 msgid "No updates confirmed"
-msgstr ""
+msgstr "Nincs megerősített frissítés"
 
 msgid "Nothing to update"
-msgstr ""
+msgstr "Nincs frissíthető elem"
 
 msgid "Search applications"
-msgstr ""
+msgstr "Alkalmazások keresése"
 
 msgid "App store"
-msgstr ""
+msgstr "Alkalmazásbolt"
 
 msgid "Find, install and update applications"
-msgstr ""
+msgstr "Alkalmazások keresése, telepítése és frissítése"
 
 msgid "app;store;install;update;upgrade;package;software;repository;"
-msgstr ""
+msgstr "alkalmazás;bolt;telepítés;frissítés;csomag;szoftver;tárhely;"
 
 msgid "Install applications and the packages they need"
-msgstr ""
+msgstr "Alkalmazások és a hozzájuk szükséges csomagok telepítése"
 
 msgid "Authorization is required to install software"
-msgstr ""
+msgstr "A szoftverek telepítéséhez engedély szükséges"
 
 msgid "Install an application from the official UFlinux software sources"
-msgstr ""
+msgstr "Alkalmazás telepítése a hivatalos UFlinux szoftverforrásokból"
 
 msgid "This installation requires an active local session"
-msgstr ""
+msgstr "Ehhez a telepítéshez aktív helyi munkamenet szükséges"
 
 msgid "Remove applications and the packages that came with them"
-msgstr ""
+msgstr "Alkalmazások és a hozzájuk tartozó csomagok eltávolítása"
 
 msgid "Authorization is required to remove software"
-msgstr ""
+msgstr "A szoftverek eltávolításához engedély szükséges"
 
 msgid "Update installed packages"
-msgstr ""
+msgstr "A telepített csomagok frissítése"
 
 msgid "Authorization is required to update the software on this machine"
-msgstr ""
+msgstr "Ezen a gépen lévő szoftverek frissítéséhez engedély szükséges"
 
 msgid "Add, switch off or remove a software repository"
-msgstr ""
+msgstr "Szoftvertároló hozzáadása, kikapcsolása vagy eltávolítása"
 
 msgid ""
 "Authentication is required to change which repositories this machine uses"
-msgstr ""
+msgstr "A gépen használt tárolók módosításához hitelesítés szükséges"
 
 msgid "Install an Alpine package with an unverified signature"
-msgstr ""
+msgstr "Alpine csomag telepítése ellenőrizetlen aláírással"
 
 msgid ""
 "Administrator authorization is required to install an unverified Alpine "
 "package"
 msgstr ""
+"Az ellenőrizetlen Alpine csomag telepítéséhez rendszergazdai engedély "
+"szükséges"
 
 msgid "Find, install and update applications on UFlinux"
-msgstr ""
+msgstr "Alkalmazások keresése, telepítése és frissítése a(z) UFlinux-n"
 
 msgid ""
 "One list of what can be put on this machine, whatever repository it comes "
@@ -375,6 +397,10 @@ msgid ""
 "choice of where to take it, and the entry says which source it would use and "
 "why."
 msgstr ""
+"Egyetlen lista arról, mit telepíthet erre a gépre, bármelyik tárolóból is "
+"származik. Ha egy alkalmazást több forrás is kínál, az egyetlen bejegyzés, "
+"amelyben kiválasztható a forrás, és a bejegyzés megjelöli, melyik forrást "
+"használja, és miért."
 
 msgid ""
 "The store answers appstream:// links. A link naming a component id, from a "
@@ -383,46 +409,62 @@ msgid ""
 "reference; an id this machine's catalogue does not know is answered by saying"
 " so, on the page you were already looking at."
 msgstr ""
+"A bolt az appstream:// hivatkozásokra válaszol. Egy komponens azonosítót "
+"megnevező hivatkozás, akár weboldalon, akár másik programból, itt megnyitja "
+"az alkalmazás oldalát, ahelyett, hogy a böngészőnek adná át; a parancssor "
+"ugyanazt a hivatkozást fogadja el; ha az azonosítót a gép katalógusa nem "
+"ismeri, erről az már megtekintett oldalon tájékoztat."
 
 msgid ""
 "Search over the apk repositories in /etc/apk/repositories and over the "
 "configured flatpak remotes, with results as you type"
 msgstr ""
+"Keresés a(z) /etc/apk/repositories apk-tárolóiban és a beállított flatpak "
+"távoli forrásokban, az eredmények megjelenítése gépelés közben"
 
 msgid ""
 "Install, remove and update apk and machine-wide flatpaks through a root "
 "helper that is asked for authorisation per operation"
 msgstr ""
+"apk és gépi szintű flatpak telepítése, eltávolítása és frissítése egy root "
+"segédprogramon keresztül, amely műveletről műveletre kér engedélyt"
 
 msgid ""
 "A flatpak application can instead be installed for the current user only, in "
 "that user's own installation, with no authorisation asked for"
 msgstr ""
+"Egy flatpak alkalmazás csak a jelenlegi felhasználó számára telepíthető, a "
+"felhasználó saját telepítésében, engedélykérés nélkül"
 
 msgid "An updates page listing what has a newer version and where from"
 msgstr ""
+"Frissítések oldala, amely felsorolja, miből van újabb verzió, és honnan"
 
 msgid ""
 "A per-application choice of source, and an ordered list of sources for "
 "everything else"
 msgstr ""
+"Forrás kiválasztása alkalmazásonként, valamint minden más elemhez rendelt "
+"források listája"
 
 msgid ""
 "System tools and libraries kept out of the way, since neither is a thing a "
 "person picks"
 msgstr ""
+"Rendszereszközök és könyvtárak, amelyek nem kerülnek a felhasználó elé, "
+"mivel egyiket sem választja ki egy személy"
 
 msgid "app store"
-msgstr ""
+msgstr "alkalmazásbolt"
 
 msgid "install"
-msgstr ""
+msgstr "telepítés"
 
 msgid "update"
-msgstr ""
+msgstr "frissítés"
 
 msgid "packages"
-msgstr ""
+msgstr "csomagok"
 
 msgid "repositories"
-msgstr ""
+msgstr "tárolók"

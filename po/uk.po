@@ -12,7 +12,7 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 1 : 2;\n"
 
 msgid "every repository answered"
-msgstr ""
+msgstr "кожне сховище відповіло"
 
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
@@ -26,36 +26,46 @@ msgid ""
 "      --show ID        Open the page of one application\n"
 "      --install ID     Open that page and install the application\n"
 msgstr ""
+"Використання: uflinux-software [ПАРАМЕТР…] [appstream://COMPONENT | ФАЙЛ…]\n"
+"\n"
+"Відкриває магазин програм. Ідентифікатор компонента або посилання appstream://, що вказує на нього, відкриває\n"
+"сторінку цієї програми. Відкрийте файли Alpine .apk та .flatpakref, щоб переглянути їх перед встановленням.\n"
+"\n"
+"Параметри:\n"
+"  -h, --help           Показати цю довідку\n"
+"  -V, --version        Показати версію\n"
+"      --show ID        Відкрити сторінку однієї програми\n"
+"      --install ID     Відкрити цю сторінку та встановити програму\n"
 
 msgid "Tasks"
-msgstr ""
+msgstr "Завдання"
 
 msgid "Loading catalogue"
-msgstr ""
+msgstr "Завантаження каталогу"
 
 msgid "The operation stopped unexpectedly."
-msgstr ""
+msgstr "Операцію було несподівано зупинено."
 
 msgid "Could not start the operation."
-msgstr ""
+msgstr "Не вдалося розпочати операцію."
 
 msgid "Install from File"
-msgstr ""
+msgstr "Встановити з файла"
 
 msgid "Review"
-msgstr ""
+msgstr "Перегляд"
 
 msgid "Alpine packages and Flatpak references"
-msgstr ""
+msgstr "Пакети Alpine та посилання Flatpak"
 
 msgid "This AppStream link does not identify an application."
-msgstr ""
+msgstr "Це посилання AppStream не вказує на програму."
 
 msgid "Choose a local installation file."
-msgstr ""
+msgstr "Оберіть локальний файл встановлення."
 
 msgid "File Could Not Be Opened"
-msgstr ""
+msgstr "Не вдалося відкрити файл"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Close"
@@ -63,7 +73,7 @@ msgstr "Закрити"
 
 #, rust-format
 msgid "Install {name}?"
-msgstr ""
+msgstr "Встановити {name}?"
 
 msgid "Cancel"
 msgstr "Скасувати"
@@ -73,115 +83,121 @@ msgid "Install"
 msgstr "Встановити"
 
 msgid "Unverified Package"
-msgstr ""
+msgstr "Неперевірений пакет"
 
 msgid ""
 "Alpine could not verify this signature. Installing gives the package system "
 "access. Continue only if you trust its origin. Any dependencies must already "
 "be installed."
 msgstr ""
+"Alpine не змогла перевірити цей підпис. Встановлення надає пакетній системі "
+"доступ. Продовжуйте лише тоді, коли довіряєте її джерелу. Усі залежності "
+"мають бути вже встановлені."
 
 msgid "Install Unverified Package"
-msgstr ""
+msgstr "Встановити неперевірений пакет"
 
 msgid "Another change is running. Try opening the file again when it finishes."
 msgstr ""
+"Виконується інша зміна. Спробуйте відкрити файл знову, коли вона "
+"завершиться."
 
 #, rust-format
 msgid "Installing {name}"
-msgstr ""
+msgstr "Встановлення {name}"
 
 #, rust-format
 msgid "{name} installed"
-msgstr ""
+msgstr "{name} встановлено"
 
 msgid "Refreshing installed apps"
-msgstr ""
+msgstr "Оновлення встановлених програм"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Toggle Sidebar"
 msgstr "Увімкнути або вимкнути бічну панель"
 
 msgid "Discover"
-msgstr ""
+msgstr "Виявлення"
 
 msgid "All Apps"
-msgstr ""
+msgstr "Усі програми"
 
 msgid "Installed"
-msgstr ""
+msgstr "Встановлено"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Updates"
 msgstr "Оновлення"
 
 msgid "Repositories"
-msgstr ""
+msgstr "Сховища"
 
 msgid "Preferences"
-msgstr ""
+msgstr "Параметри"
 
 msgid "Categories"
-msgstr ""
+msgstr "Категорії"
 
 msgid "Store"
-msgstr ""
+msgstr "Магазин"
 
 msgid "Retry"
-msgstr ""
+msgstr "Повторити"
 
 msgid ""
 "This app is already installed or unavailable from the configured sources."
 msgstr ""
+"Цю програму вже встановлено або її не можна отримати з налаштованих джерел."
 
 msgid "That application is not in the catalogue any more."
-msgstr ""
+msgstr "Цю програму більше немає в каталозі."
 
 msgid "Apps and Packages"
-msgstr ""
+msgstr "Програми та пакети"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Remove"
 msgstr "Вилучити"
 
 msgid "Another change is still running."
-msgstr ""
+msgstr "Інша зміна все ще виконується."
 
 msgid "Something else is still running."
-msgstr ""
+msgstr "Щось інше все ще виконується."
 
 msgid "Could not save preferences."
-msgstr ""
+msgstr "Не вдалося зберегти параметри."
 
 msgid "No launcher was found for this Alpine package."
-msgstr ""
+msgstr "Для цього пакета Alpine не знайдено засобу запуску."
 
 #, rust-format
 msgid "Catalog updated {date} at {time}"
-msgstr ""
+msgstr "Каталог оновлено {date} о {time}"
 
 msgid "Show Packages"
-msgstr ""
+msgstr "Показати пакети"
 
 msgid "Install from File…"
-msgstr ""
+msgstr "Встановити з файла…"
 
 msgid "About Store"
-msgstr ""
+msgstr "Про магазин"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Quit"
 msgstr "Вийти"
 
 msgid "Manage"
-msgstr ""
+msgstr "Керувати"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Main Menu"
 msgstr "Головне меню"
 
 msgid "Games"
-msgstr ""
+msgstr "Ігри"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Utilities"
@@ -196,7 +212,7 @@ msgid "System"
 msgstr "Система"
 
 msgid "Sound and video"
-msgstr ""
+msgstr "Звук і відео"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Application"
@@ -214,165 +230,174 @@ msgid "Screenshots"
 msgstr "Знімки екрана"
 
 msgid "About this app"
-msgstr ""
+msgstr "Про цю програму"
 
 msgid "Installed Copies"
-msgstr ""
+msgstr "Встановлені копії"
 
 msgid "Technical Details"
-msgstr ""
+msgstr "Технічні деталі"
 
 msgid "Screenshot unavailable"
-msgstr ""
+msgstr "Знімок екрана недоступний"
 
 msgid "Refresh Catalogue"
-msgstr ""
+msgstr "Оновити каталог"
 
 msgid "No apps available"
-msgstr ""
+msgstr "Програми недоступні"
 
 msgid "Refresh the catalogue or check your repositories in Manage."
-msgstr ""
+msgstr "Оновіть каталог або перевірте ваші сховища в Керуванні."
 
 msgid "No Results Found"
-msgstr ""
+msgstr "Результатів не знайдено"
 
 msgid "Try a different search."
-msgstr ""
+msgstr "Спробуйте інший пошук."
 
 msgid "The catalogue has not been built yet"
-msgstr ""
+msgstr "Каталог ще не побудовано"
 
 msgid "Build the catalogue now"
-msgstr ""
+msgstr "Побудувати каталог зараз"
 
 #, rust-format
 msgid "{count} result"
 msgid_plural "{count} results"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "{count} результат"
+msgstr[1] "{count} результати"
+msgstr[2] "{count} результатів"
 
 #, rust-format
 msgid "{count} installed app"
 msgid_plural "{count} installed apps"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "{count} встановлена програма"
+msgstr[1] "{count} встановлені програми"
+msgstr[2] "{count} встановлених програм"
 
 #, rust-format
 msgid "{count} update"
 msgid_plural "{count} updates"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "{count} оновлення"
+msgstr[1] "{count} оновлення"
+msgstr[2] "{count} оновлень"
 
 #, rust-format
 msgid "Showing {shown} of {total}"
-msgstr ""
+msgstr "Показано {shown} з {total}"
 
 msgid "Manage Alpine repositories and Flatpak remotes."
-msgstr ""
+msgstr "Керування репозиторіями Alpine та Flatpak віддаленими серверами."
 
 msgid "Add a Repository"
-msgstr ""
+msgstr "Додати репозиторій"
 
 msgid "Enter an Alpine repository URL or a .flatpakrepo URL."
-msgstr ""
+msgstr "Введіть адресу сховища Alpine або URL-адресу файлу .flatpakrepo."
 
 msgid "Repository URL"
-msgstr ""
+msgstr "URL репозиторію"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Add"
 msgstr "Додати"
 
 msgid "Catalogue"
-msgstr ""
+msgstr "Каталог"
 
 msgid "Local search index and application metadata."
-msgstr ""
+msgstr "Локальний індекс пошуку та метадані програм."
 
 msgid "Catalogue status"
-msgstr ""
+msgstr "Стан каталогу"
 
 msgid "Fetch repository indexes and rebuild the catalogue and search index"
 msgstr ""
+"Отримати індекси репозиторіїв і повторно побудувати каталог та індекс пошуку"
 
 msgid "Check for updates in the background"
-msgstr ""
+msgstr "Перевіряти наявність оновлень у фоновому режимі"
 
 msgid "At login, once you’re online. You can also refresh manually."
-msgstr ""
+msgstr "Під час входу, коли ви в мережі. Ви також можете оновити вручну."
 
 msgid "Flatpak installs"
-msgstr ""
+msgstr "Flatpak встановлень"
 
 msgid "Check for available updates"
-msgstr ""
+msgstr "Перевірити наявні оновлення"
 
 msgid "Check for updates"
-msgstr ""
+msgstr "Перевірити наявність оновлень"
 
 msgid "No updates confirmed"
-msgstr ""
+msgstr "Немає підтверджених оновлень"
 
 msgid "Nothing to update"
-msgstr ""
+msgstr "Немає нічого для оновлення"
 
 msgid "Search applications"
-msgstr ""
+msgstr "Пошук програм"
 
 msgid "App store"
-msgstr ""
+msgstr "Магазин програм"
 
 msgid "Find, install and update applications"
-msgstr ""
+msgstr "Знаходьте, встановлюйте та оновлюйте програми"
 
 msgid "app;store;install;update;upgrade;package;software;repository;"
 msgstr ""
+"програма;крамниця;встановлення;оновлення;нові версії;пакунок;програмне "
+"забезпечення;сховище;"
 
 msgid "Install applications and the packages they need"
-msgstr ""
+msgstr "Встановлюйте програми та пакунки, які їм потрібні"
 
 msgid "Authorization is required to install software"
-msgstr ""
+msgstr "Для встановлення програмного забезпечення потрібне авторизація"
 
 msgid "Install an application from the official UFlinux software sources"
 msgstr ""
+"Встановіть програму з офіційних джерел програмного забезпечення UFlinux"
 
 msgid "This installation requires an active local session"
-msgstr ""
+msgstr "Для цього встановлення потрібна активна локальна сесія"
 
 msgid "Remove applications and the packages that came with them"
-msgstr ""
+msgstr "Вилучайте програми та пакунки, які постачалися з ними"
 
 msgid "Authorization is required to remove software"
-msgstr ""
+msgstr "Для вилучення програмного забезпечення потрібна авторизація"
 
 msgid "Update installed packages"
-msgstr ""
+msgstr "Оновлюйте встановлені пакунки"
 
 msgid "Authorization is required to update the software on this machine"
 msgstr ""
+"Для оновлення програмного забезпечення на цьому комп’ютері потрібна "
+"авторизація"
 
 msgid "Add, switch off or remove a software repository"
-msgstr ""
+msgstr "Додайте, вимкніть або вилучіть сховище програмного забезпечення"
 
 msgid ""
 "Authentication is required to change which repositories this machine uses"
 msgstr ""
+"Для зміни сховищ, які використовує цей комп’ютер, потрібна автентифікація"
 
 msgid "Install an Alpine package with an unverified signature"
-msgstr ""
+msgstr "Встановіть пакунки Alpine з непідтвердженим підписом"
 
 msgid ""
 "Administrator authorization is required to install an unverified Alpine "
 "package"
 msgstr ""
+"Для встановлення непідтверджених пакунків Alpine потрібна авторизація "
+"адміністратора"
 
 msgid "Find, install and update applications on UFlinux"
-msgstr ""
+msgstr "Шукайте, встановлюйте та оновлюйте програми на UFlinux"
 
 msgid ""
 "One list of what can be put on this machine, whatever repository it comes "
@@ -380,6 +405,9 @@ msgid ""
 "choice of where to take it, and the entry says which source it would use and "
 "why."
 msgstr ""
+"Один список того, що можна встановити на цей комп’ютер, незалежно від "
+"сховища. Програма, запропонована кількома джерелами, є одним записом із "
+"вибором джерела, а запис вказує, яке джерело буде використано і чому."
 
 msgid ""
 "The store answers appstream:// links. A link naming a component id, from a "
@@ -388,46 +416,61 @@ msgid ""
 "reference; an id this machine's catalogue does not know is answered by saying"
 " so, on the page you were already looking at."
 msgstr ""
+"Магазин відповідає на посилання appstream://. Посилання з ідентифікатором "
+"компонента, з вебсайту або з іншої програми, відкриває сторінку цієї "
+"програми тут, а не передається браузеру, а командний рядок приймає той самий"
+" посилання; ідентифікатор, якого немає в каталозі цього комп’ютера, "
+"повідомляється про це на сторінці, яку ви вже переглядали."
 
 msgid ""
 "Search over the apk repositories in /etc/apk/repositories and over the "
 "configured flatpak remotes, with results as you type"
 msgstr ""
+"Пошук по сховищах apk у /etc/apk/repositories та налаштованих віддалених "
+"flatpak, з результатами під час введення"
 
 msgid ""
 "Install, remove and update apk and machine-wide flatpaks through a root "
 "helper that is asked for authorisation per operation"
 msgstr ""
+"Встановлюйте, вилучайте та оновлюйте apk та flatpak для всього комп’ютера "
+"через допоміжну програму root, яка запитує авторизацію для кожної операції"
 
 msgid ""
 "A flatpak application can instead be installed for the current user only, in "
 "that user's own installation, with no authorisation asked for"
 msgstr ""
+"Програму flatpak можна замість цього встановити лише для поточного "
+"користувача, у власній інсталяції цього користувача, без запиту авторизації"
 
 msgid "An updates page listing what has a newer version and where from"
-msgstr ""
+msgstr "Сторінка оновлень зі списком того, що має новішу версію і звідки"
 
 msgid ""
 "A per-application choice of source, and an ordered list of sources for "
 "everything else"
 msgstr ""
+"Вибір джерела для кожної програми та впорядкований список джерел для всього "
+"іншого"
 
 msgid ""
 "System tools and libraries kept out of the way, since neither is a thing a "
 "person picks"
 msgstr ""
+"Системні інструменти та бібліотеки, приховані від очей, оскільки жодне з них"
+" не є тим, що обирає людина"
 
 msgid "app store"
-msgstr ""
+msgstr "магазин програм"
 
 msgid "install"
-msgstr ""
+msgstr "встановити"
 
 msgid "update"
-msgstr ""
+msgstr "оновити"
 
 msgid "packages"
-msgstr ""
+msgstr "пакунки"
 
 msgid "repositories"
-msgstr ""
+msgstr "сховища"

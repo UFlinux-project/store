@@ -42,6 +42,7 @@ fn login_skips_disabled_busy_and_recent_checks() {
 
     let catalog = cache.join("catalog.bin");
     fs::write(&catalog, b"unchanged").unwrap();
+    fs::write(cache.join("catalog.locale"), ufstore_core::paths::message_locale()).unwrap();
     fs::write(cache.join("login-refresh-success.json"), b"true").unwrap();
     assert!(run().is_empty());
     assert_eq!(fs::read(catalog).unwrap(), b"unchanged");

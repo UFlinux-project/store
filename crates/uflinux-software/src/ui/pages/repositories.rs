@@ -106,7 +106,9 @@ impl Repositories {
             .subtitle(crate::tr("At login, once you’re online. You can also refresh manually."))
             .build();
         login.set_action_name(Some("win.login-check"));
-        preferences.add(&login);
+        if !ufstore_core::paths::live_session() {
+            preferences.add(&login);
+        }
         let settings = adw::PreferencesPage::builder().title(crate::tr("Preferences")).build();
         settings.add(&preferences);
         Self {

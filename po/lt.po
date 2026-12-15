@@ -12,7 +12,7 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=n % 10 == 1 && (n % 100 < 11 || n % 100 > 19) ? 0 : n % 10 >= 2 && n % 10 <= 9 && (n % 100 < 11 || n % 100 > 19) ? 1 : 2;\n"
 
 msgid "every repository answered"
-msgstr ""
+msgstr "visi saugyklos atsakė"
 
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
@@ -26,36 +26,46 @@ msgid ""
 "      --show ID        Open the page of one application\n"
 "      --install ID     Open that page and install the application\n"
 msgstr ""
+"Naudojimas: uflinux-software [PARINKTIS…] [appstream://COMPONENT | FAILAS…]\n"
+"\n"
+"Atidaro programinės įrangos parduotuvę. Komponento identifikatorius arba appstream:// nuoroda, nurodanti vieną, atidaro\n"
+"šios programos puslapį. Atidarykite „Alpine“ .apk ir .flatpakref failus, kad peržiūrėtumėte juos įdiegimui.\n"
+"\n"
+"Parinktys:\n"
+"  -h, --help           Rodyti šią pagalbą\n"
+"  -V, --version        Rodyti versiją\n"
+"      --show ID        Atidaryti vienos programos puslapį\n"
+"      --install ID     Atidaryti tą puslapį ir įdiegti programą\n"
 
 msgid "Tasks"
-msgstr ""
+msgstr "Užduotys"
 
 msgid "Loading catalogue"
-msgstr ""
+msgstr "Katalogas įkeliamas"
 
 msgid "The operation stopped unexpectedly."
-msgstr ""
+msgstr "Veiksmas netikėtai sustojo."
 
 msgid "Could not start the operation."
-msgstr ""
+msgstr "Nepavyko pradėti veiksmo."
 
 msgid "Install from File"
-msgstr ""
+msgstr "Įdiegti iš failo"
 
 msgid "Review"
-msgstr ""
+msgstr "Peržiūra"
 
 msgid "Alpine packages and Flatpak references"
-msgstr ""
+msgstr "„Alpine“ pakuotės ir Flatpak nuorodos"
 
 msgid "This AppStream link does not identify an application."
-msgstr ""
+msgstr "Ši AppStream nuoroda nenurodo programos."
 
 msgid "Choose a local installation file."
-msgstr ""
+msgstr "Pasirinkite vietinį diegimo failą."
 
 msgid "File Could Not Be Opened"
-msgstr ""
+msgstr "Nepavyko atverti failo"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Close"
@@ -63,7 +73,7 @@ msgstr "Užverti"
 
 #, rust-format
 msgid "Install {name}?"
-msgstr ""
+msgstr "Įdiegti {name}?"
 
 msgid "Cancel"
 msgstr "Atsisakyti"
@@ -73,115 +83,120 @@ msgid "Install"
 msgstr "Įdiegti"
 
 msgid "Unverified Package"
-msgstr ""
+msgstr "Nepatvirtinta pakuotė"
 
 msgid ""
 "Alpine could not verify this signature. Installing gives the package system "
 "access. Continue only if you trust its origin. Any dependencies must already "
 "be installed."
 msgstr ""
+"„Alpine“ nepavyko patvirtinti šio parašo. Įdiegus pakuotė gaus sistemos "
+"prieigą. Tęskite tik jei pasitikite jos kilmės šaltiniu. Visos "
+"priklausomybės turi būti jau įdiegtos."
 
 msgid "Install Unverified Package"
-msgstr ""
+msgstr "Įdiegti nepatvirtintą pakuotę"
 
 msgid "Another change is running. Try opening the file again when it finishes."
 msgstr ""
+"Vyksta kitas pakeitimas. Pabandykite atidaryti failą dar kartą, kai jis "
+"baigsis."
 
 #, rust-format
 msgid "Installing {name}"
-msgstr ""
+msgstr "Diegiama {name}"
 
 #, rust-format
 msgid "{name} installed"
-msgstr ""
+msgstr "{name} įdiegta"
 
 msgid "Refreshing installed apps"
-msgstr ""
+msgstr "Atnaujinami įdiegti programos"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Toggle Sidebar"
 msgstr "Perjungti šoninę juostą"
 
 msgid "Discover"
-msgstr ""
+msgstr "Atrasti"
 
 msgid "All Apps"
-msgstr ""
+msgstr "Visos programos"
 
 msgid "Installed"
-msgstr ""
+msgstr "Įdiegta"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Updates"
 msgstr "Atnaujinimai"
 
 msgid "Repositories"
-msgstr ""
+msgstr "Repositorijai"
 
 msgid "Preferences"
-msgstr ""
+msgstr "Nustatymai"
 
 msgid "Categories"
-msgstr ""
+msgstr "Kategorijos"
 
 msgid "Store"
-msgstr ""
+msgstr "Parduotuvė"
 
 msgid "Retry"
-msgstr ""
+msgstr "Pabandyti dar kartą"
 
 msgid ""
 "This app is already installed or unavailable from the configured sources."
-msgstr ""
+msgstr "Ši programa jau įdiegta arba nepasiekiama iš nustatytų šaltinių."
 
 msgid "That application is not in the catalogue any more."
-msgstr ""
+msgstr "Šios programos kataloge nebe."
 
 msgid "Apps and Packages"
-msgstr ""
+msgstr "Programos ir paketai"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Remove"
 msgstr "Pašalinti"
 
 msgid "Another change is still running."
-msgstr ""
+msgstr "Vis dar vykdomas kitas pakeitimas."
 
 msgid "Something else is still running."
-msgstr ""
+msgstr "Vis dar vyksta kita veikla."
 
 msgid "Could not save preferences."
-msgstr ""
+msgstr "Nepavyko išsaugoti nustatymų."
 
 msgid "No launcher was found for this Alpine package."
-msgstr ""
+msgstr "Šiam „Alpine“ paketui rasta paleidimo programėlė."
 
 #, rust-format
 msgid "Catalog updated {date} at {time}"
-msgstr ""
+msgstr "Katalogas atnaujintas {date} {time}"
 
 msgid "Show Packages"
-msgstr ""
+msgstr "Rodyti paketus"
 
 msgid "Install from File…"
-msgstr ""
+msgstr "Įdiegti iš failo…"
 
 msgid "About Store"
-msgstr ""
+msgstr "Apie parduotuvę"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Quit"
 msgstr "Užverti"
 
 msgid "Manage"
-msgstr ""
+msgstr "Valdyti"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Main Menu"
 msgstr "Pagrindinis meniu"
 
 msgid "Games"
-msgstr ""
+msgstr "Žaidimai"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Utilities"
@@ -196,7 +211,7 @@ msgid "System"
 msgstr "Sistema"
 
 msgid "Sound and video"
-msgstr ""
+msgstr "Garso ir vaizdo"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Application"
@@ -214,165 +229,175 @@ msgid "Screenshots"
 msgstr "Ekrano nuotraukos"
 
 msgid "About this app"
-msgstr ""
+msgstr "Apie šią programą"
 
 msgid "Installed Copies"
-msgstr ""
+msgstr "Įdiegtos kopijos"
 
 msgid "Technical Details"
-msgstr ""
+msgstr "Techninės detalės"
 
 msgid "Screenshot unavailable"
-msgstr ""
+msgstr "Ekrano nuotrauka negalima"
 
 msgid "Refresh Catalogue"
-msgstr ""
+msgstr "Atnaujinti katalogą"
 
 msgid "No apps available"
-msgstr ""
+msgstr "Programų nėra"
 
 msgid "Refresh the catalogue or check your repositories in Manage."
-msgstr ""
+msgstr "Atnaujinkite katalogą arba patikrinkite savo saugykles „Tvarkyti“."
 
 msgid "No Results Found"
-msgstr ""
+msgstr "Nerasta rezultatų"
 
 msgid "Try a different search."
-msgstr ""
+msgstr "Pabandykite kitą paiešką."
 
 msgid "The catalogue has not been built yet"
-msgstr ""
+msgstr "Katalogas dar nebuvo sukurtas"
 
 msgid "Build the catalogue now"
-msgstr ""
+msgstr "Sukurti katalogą dabar"
 
 #, rust-format
 msgid "{count} result"
 msgid_plural "{count} results"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "{count} rezultatas"
+msgstr[1] "{count} rezultatai"
+msgstr[2] "{count} rezultatų"
 
 #, rust-format
 msgid "{count} installed app"
 msgid_plural "{count} installed apps"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "{count} įdiegta programa"
+msgstr[1] "{count} įdiegtos programos"
+msgstr[2] "{count} įdiegtų programų"
 
 #, rust-format
 msgid "{count} update"
 msgid_plural "{count} updates"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "{count} atnaujinimas"
+msgstr[1] "{count} atnaujinimai"
+msgstr[2] "{count} atnaujinimų"
 
 #, rust-format
 msgid "Showing {shown} of {total}"
-msgstr ""
+msgstr "Rodomas {shown} iš {total}"
 
 msgid "Manage Alpine repositories and Flatpak remotes."
-msgstr ""
+msgstr "Tvarkykite „Alpine“ saugyklas ir Flatpak nuotolinius šaltinius."
 
 msgid "Add a Repository"
-msgstr ""
+msgstr "Pridėti saugyklą"
 
 msgid "Enter an Alpine repository URL or a .flatpakrepo URL."
-msgstr ""
+msgstr "Enter „Alpine“ saugyklos URL arba .flatpakrepo URL."
 
 msgid "Repository URL"
-msgstr ""
+msgstr "Saugyklos URL"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Add"
 msgstr "Pridėti"
 
 msgid "Catalogue"
-msgstr ""
+msgstr "Katalogas"
 
 msgid "Local search index and application metadata."
-msgstr ""
+msgstr "Vietinė paieškos indeksų ir programų metaduomenų bazė."
 
 msgid "Catalogue status"
-msgstr ""
+msgstr "Katalogo būsena"
 
 msgid "Fetch repository indexes and rebuild the catalogue and search index"
 msgstr ""
+"Atsisiųsti saugyklų indeksus ir iš naujo sukurti katalogą bei paieškos "
+"indeksą"
 
 msgid "Check for updates in the background"
-msgstr ""
+msgstr "Patikrinti atnaujinimus fone"
 
 msgid "At login, once you’re online. You can also refresh manually."
 msgstr ""
+"Prisijungus, kai esate prisijungę prie interneto. Taip pat galite atnaujinti"
+" rankiniu būdu."
 
 msgid "Flatpak installs"
-msgstr ""
+msgstr "Flatpak įdiegimų"
 
 msgid "Check for available updates"
-msgstr ""
+msgstr "Patikrinti, ar yra prieinamų atnaujinimų"
 
 msgid "Check for updates"
-msgstr ""
+msgstr "Patikrinti atnaujinimus"
 
 msgid "No updates confirmed"
-msgstr ""
+msgstr "Atnaujinimų nepatvirtinta"
 
 msgid "Nothing to update"
-msgstr ""
+msgstr "Nėra ką atnaujinti"
 
 msgid "Search applications"
-msgstr ""
+msgstr "Ieškoti programų"
 
 msgid "App store"
-msgstr ""
+msgstr "Programų parduotuvė"
 
 msgid "Find, install and update applications"
-msgstr ""
+msgstr "Rasti, įdiegti ir atnaujinti programas"
 
 msgid "app;store;install;update;upgrade;package;software;repository;"
 msgstr ""
+"programa;parduotuvė;įdiegti;atnaujinti;pakelti;paketas;programinė "
+"įranga;saugykla;"
 
 msgid "Install applications and the packages they need"
-msgstr ""
+msgstr "Įdiegti programas ir joms reikalingus paketus"
 
 msgid "Authorization is required to install software"
-msgstr ""
+msgstr "Norint įdiegti programinę įrangą, reikia autorizacijos"
 
 msgid "Install an application from the official UFlinux software sources"
-msgstr ""
+msgstr "Įdiegti programą iš oficialių UFlinux programinės įrangos šaltinių"
 
 msgid "This installation requires an active local session"
-msgstr ""
+msgstr "Šiam diegimui reikalinga aktyvi vietinė sesija"
 
 msgid "Remove applications and the packages that came with them"
-msgstr ""
+msgstr "Pašalinti programas ir su jomis atėjusius paketus"
 
 msgid "Authorization is required to remove software"
-msgstr ""
+msgstr "Programinės įrangos šalinimui reikalinga autorizacija"
 
 msgid "Update installed packages"
-msgstr ""
+msgstr "Atnaujinti įdiegtus paketus"
 
 msgid "Authorization is required to update the software on this machine"
-msgstr ""
+msgstr "Šios mašinos programinės įrangos atnaujinimui reikalinga autorizacija"
 
 msgid "Add, switch off or remove a software repository"
-msgstr ""
+msgstr "Pridėti, išjungti arba pašalinti programinės įrangos saugyklą"
 
 msgid ""
 "Authentication is required to change which repositories this machine uses"
 msgstr ""
+"Kai kurioje šios mašinos naudojamoje saugykloje pakeisti nustatymus "
+"reikalinga autentiškumo patvirtinimas"
 
 msgid "Install an Alpine package with an unverified signature"
-msgstr ""
+msgstr "Įdiegti „Alpine“ paketą su nepatvirtintu parašu"
 
 msgid ""
 "Administrator authorization is required to install an unverified Alpine "
 "package"
 msgstr ""
+"Nepatvirtinto „Alpine“ paketo įdiegimui reikalinga administratoriaus "
+"autorizacija"
 
 msgid "Find, install and update applications on UFlinux"
-msgstr ""
+msgstr "Rasti, įdiegti ir atnaujinti programas UFlinux"
 
 msgid ""
 "One list of what can be put on this machine, whatever repository it comes "
@@ -380,6 +405,10 @@ msgid ""
 "choice of where to take it, and the entry says which source it would use and "
 "why."
 msgstr ""
+"Vienas sąrašas to, kas gali būti įdiegta šioje mašinoje, nepriklausomai nuo "
+"saugyklos. Programą, kurią siūlo daugiau nei vienas šaltinis, sudaro viena "
+"įrašo eilutė su pasirinkimu, iš kurio ją gauti, o įraše nurodomas, kuris "
+"šaltinis būtų naudojamas ir kodėl."
 
 msgid ""
 "The store answers appstream:// links. A link naming a component id, from a "
@@ -388,46 +417,63 @@ msgid ""
 "reference; an id this machine's catalogue does not know is answered by saying"
 " so, on the page you were already looking at."
 msgstr ""
+"Parduotuvė atsako į appstream:// nuorodas. Nuoroda, nurodanti komponento "
+"identifikatorių, iš svetainės ar kitos programos, čia atidaro tos programos "
+"puslapį, o ne perduodama naršyklėje, o komandinė eilutė priima tą pačią "
+"nuorodą; identifikatorius, kurio šios mašinos katalogas nežino, yra "
+"atsakomas taip, kad tai būtų nurodyta puslapyje, kurį jau žiūrėjote."
 
 msgid ""
 "Search over the apk repositories in /etc/apk/repositories and over the "
 "configured flatpak remotes, with results as you type"
 msgstr ""
+"Ieškoti „apk“ saugyklose /etc/apk/repositories ir sukonfigūruotose „flatpak“"
+" nuotolinėse vietose, su rezultatais, kai rašote"
 
 msgid ""
 "Install, remove and update apk and machine-wide flatpaks through a root "
 "helper that is asked for authorisation per operation"
 msgstr ""
+"Įdiegti, pašalinti ir atnaujinti „apk“ bei visos mašinos „flatpak“ per "
+"šaknies pagalbininką, kuriam prašoma autorizacijos kiekvienai operacijai"
 
 msgid ""
 "A flatpak application can instead be installed for the current user only, in "
 "that user's own installation, with no authorisation asked for"
 msgstr ""
+"„Flatpak“ programą galima įdiegti tik dabartiniam vartotojui, to vartotojo "
+"įdiegime, neprašant autorizacijos"
 
 msgid "An updates page listing what has a newer version and where from"
 msgstr ""
+"Atnaujinimų puslapis, kuriame išvardijama, kas turi naujesnę versiją ir iš "
+"kur"
 
 msgid ""
 "A per-application choice of source, and an ordered list of sources for "
 "everything else"
 msgstr ""
+"Kiekvienos programos šaltinio pasirinkimas ir visko kito šaltinių sąrašas "
+"tvarka"
 
 msgid ""
 "System tools and libraries kept out of the way, since neither is a thing a "
 "person picks"
 msgstr ""
+"Sistemos įrankiai ir bibliotekos, laikomi atskirai, nes nė vienas jų nėra "
+"dalykas, kurį žmogus pasirenka"
 
 msgid "app store"
-msgstr ""
+msgstr "programų parduotuvė"
 
 msgid "install"
-msgstr ""
+msgstr "įdiegti"
 
 msgid "update"
-msgstr ""
+msgstr "atnaujinimas"
 
 msgid "packages"
-msgstr ""
+msgstr "paketai"
 
 msgid "repositories"
-msgstr ""
+msgstr "saugyklos"

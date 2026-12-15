@@ -175,6 +175,9 @@ fn run(args: &Arguments) -> Result<bool, String> {
             Ok(false)
         }
         Command::Refresh => {
+            if args.unattended && paths::live_session() {
+                return Ok(false);
+            }
             let (preferences, unreadable) = Preferences::load();
             if args.unattended {
                 match permission(&preferences, unreadable.is_some()) {

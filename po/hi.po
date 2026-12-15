@@ -12,7 +12,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
 msgid "every repository answered"
-msgstr ""
+msgstr "प्रत्येक रिपॉज़िटरी ने उत्तर दिया"
 
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
@@ -26,43 +26,53 @@ msgid ""
 "      --show ID        Open the page of one application\n"
 "      --install ID     Open that page and install the application\n"
 msgstr ""
+"उपयोग: uflinux-software [विकल्प…] [appstream://COMPONENT | फ़ाइल…]\n"
+"\n"
+"सॉफ़्टवेयर स्टोर खोलता है। किसी घटक का आईडी या उसका appstream:// लिंक देने पर\n"
+"संबंधित ऐप का पेज खुलता है। इंस्टॉल करने से पहले उसकी जानकारी देखने के लिए Alpine की .apk या .flatpakref फ़ाइल खोलें।\n"
+"\n"
+"विकल्प:\n"
+"  -h, --help           यह मदद दिखाएँ\n"
+"  -V, --version        संस्करण दिखाएँ\n"
+"      --show ID        एक ऐप का पेज खोलें\n"
+"      --install ID     ऐप का पेज खोलें और उसे इंस्टॉल करें\n"
 
 msgid "Tasks"
-msgstr ""
+msgstr "कार्य"
 
 msgid "Loading catalogue"
-msgstr ""
+msgstr "कैटलॉग लोड हो रहा है"
 
 msgid "The operation stopped unexpectedly."
-msgstr ""
+msgstr "संचालन अचानक रुक गया।"
 
 msgid "Could not start the operation."
-msgstr ""
+msgstr "संचालन शुरू नहीं किया जा सका।"
 
 msgid "Install from File"
-msgstr ""
+msgstr "फ़ाइल से संस्थापित करें"
 
 msgid "Review"
-msgstr ""
+msgstr "समीक्षा"
 
 msgid "Alpine packages and Flatpak references"
-msgstr ""
+msgstr "Alpine पैकेज और Flatpak संदर्भ"
 
 msgid "This AppStream link does not identify an application."
-msgstr ""
+msgstr "यह AppStream लिंक किसी अनुप्रयोग की पहचान नहीं करता है।"
 
 msgid "Choose a local installation file."
-msgstr ""
+msgstr "स्थानीय इंस्टॉलेशन फ़ाइल चुनें।"
 
 msgid "File Could Not Be Opened"
-msgstr ""
+msgstr "फ़ाइल खोली नहीं जा सकी"
 
 msgid "Close"
-msgstr ""
+msgstr "बंद करें"
 
 #, rust-format
 msgid "Install {name}?"
-msgstr ""
+msgstr "{name} संस्थापित करें?"
 
 msgid "Cancel"
 msgstr "रद्द करें"
@@ -72,128 +82,133 @@ msgid "Install"
 msgstr "संस्थापित करें"
 
 msgid "Unverified Package"
-msgstr ""
+msgstr "असत्यापित पैकेज"
 
 msgid ""
 "Alpine could not verify this signature. Installing gives the package system "
 "access. Continue only if you trust its origin. Any dependencies must already "
 "be installed."
 msgstr ""
+"Alpine इस हस्ताक्षर की सत्यापन नहीं कर सका। संस्थापन पैकेज सिस्टम को एक्सेस "
+"देता है। केवल तभी आगे बढ़ें यदि आप इसके स्रोत पर भरोसा करते हैं। किसी भी "
+"निर्भरताओं को पहले से ही संस्थापित होना चाहिए।"
 
 msgid "Install Unverified Package"
-msgstr ""
+msgstr "असत्यापित पैकेज संस्थापित करें"
 
 msgid "Another change is running. Try opening the file again when it finishes."
 msgstr ""
+"एक अन्य परिवर्तन चल रहा है। जब यह समाप्त हो जाए, तो फ़ाइल को फिर से खोलने का"
+" प्रयास करें।"
 
 #, rust-format
 msgid "Installing {name}"
-msgstr ""
+msgstr "{name} संस्थापित हो रहा है"
 
 #, rust-format
 msgid "{name} installed"
-msgstr ""
+msgstr "{name} संस्थापित"
 
 msgid "Refreshing installed apps"
-msgstr ""
+msgstr "संस्थापित ऐप्स को ताज़ा किया जा रहा है"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Toggle Sidebar"
 msgstr "पार्श्वपट्टी टॉगल करें"
 
 msgid "Discover"
-msgstr ""
+msgstr "खोजें"
 
 msgid "All Apps"
-msgstr ""
+msgstr "सभी ऐप्स"
 
 msgid "Installed"
-msgstr ""
+msgstr "संस्थापित"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Updates"
 msgstr "अद्यतनीकृत"
 
 msgid "Repositories"
-msgstr ""
+msgstr "रिपॉज़िटरी"
 
 msgid "Preferences"
-msgstr ""
+msgstr "प्राथमिकताएं"
 
 msgid "Categories"
-msgstr ""
+msgstr "श्रेणियां"
 
 msgid "Store"
-msgstr ""
+msgstr "स्टोर"
 
 msgid "Retry"
-msgstr ""
+msgstr "पुनः प्रयास करें"
 
 msgid ""
 "This app is already installed or unavailable from the configured sources."
-msgstr ""
+msgstr "यह ऐप पहले से ही संस्थापित है या विन्यस्त स्रोतों से उपलब्ध नहीं है।"
 
 msgid "That application is not in the catalogue any more."
-msgstr ""
+msgstr "वह अनुप्रयोग अब कैटलॉग में नहीं है।"
 
 msgid "Apps and Packages"
-msgstr ""
+msgstr "ऐप्स और पैकेज"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Remove"
 msgstr "हटाएं"
 
 msgid "Another change is still running."
-msgstr ""
+msgstr "एक अन्य परिवर्तन अभी भी चल रहा है।"
 
 msgid "Something else is still running."
-msgstr ""
+msgstr "कुछ और अभी भी चल रहा है।"
 
 msgid "Could not save preferences."
-msgstr ""
+msgstr "प्राथमिकताएं सहेजी नहीं जा सकीं।"
 
 msgid "No launcher was found for this Alpine package."
-msgstr ""
+msgstr "इस Alpine पैकेज के लिए कोई लॉन्चर नहीं मिला।"
 
 #, rust-format
 msgid "Catalog updated {date} at {time}"
-msgstr ""
+msgstr "कैटलॉग {date} पर {time} को अद्यतन किया गया"
 
 msgid "Show Packages"
-msgstr ""
+msgstr "पैकेज दिखाएं"
 
 msgid "Install from File…"
-msgstr ""
+msgstr "फ़ाइल से संस्थापित करें…"
 
 msgid "About Store"
-msgstr ""
+msgstr "स्टोर के बारे में"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Quit"
 msgstr "बंद करें"
 
 msgid "Manage"
-msgstr ""
+msgstr "प्रबंधन"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Main Menu"
 msgstr "मुख्य मेनू"
 
 msgid "Games"
-msgstr ""
+msgstr "खेल"
 
 msgid "Utilities"
-msgstr ""
+msgstr "उपयोगिता"
 
 msgid "Internet"
-msgstr ""
+msgstr "इंटरनेट"
 
 # Matched against installed GNOME translation catalogs.
 msgid "System"
 msgstr "सिस्टम"
 
 msgid "Sound and video"
-msgstr ""
+msgstr "ध्वनि और वीडियो"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Application"
@@ -211,164 +226,170 @@ msgid "Screenshots"
 msgstr "स्क्रीनशॉट"
 
 msgid "About this app"
-msgstr ""
+msgstr "इस ऐप के बारे में"
 
 msgid "Installed Copies"
-msgstr ""
+msgstr "संस्थापित प्रतियाँ"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Technical Details"
 msgstr "तकनीकी जानकारी"
 
 msgid "Screenshot unavailable"
-msgstr ""
+msgstr "स्क्रीनशॉट उपलब्ध नहीं"
 
 msgid "Refresh Catalogue"
-msgstr ""
+msgstr "कैटलॉग रीफ्रेश करें"
 
 msgid "No apps available"
-msgstr ""
+msgstr "कोई ऐप उपलब्ध नहीं"
 
 msgid "Refresh the catalogue or check your repositories in Manage."
-msgstr ""
+msgstr "कैटलॉग रीफ्रेश करें या प्रबंधन में अपने रिपॉज़िटरी की जाँच करें।"
 
 msgid "No Results Found"
-msgstr ""
+msgstr "कोई परिणाम नहीं मिला"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Try a different search."
 msgstr "भिन्न खोज का प्रयास करें।"
 
 msgid "The catalogue has not been built yet"
-msgstr ""
+msgstr "कैटलॉग अभी तक निर्मित नहीं हुआ है"
 
 msgid "Build the catalogue now"
-msgstr ""
+msgstr "अभी कैटलॉग बनाएं"
 
 #, rust-format
 msgid "{count} result"
 msgid_plural "{count} results"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{count} परिणाम"
+msgstr[1] "{count} परिणाम"
 
 #, rust-format
 msgid "{count} installed app"
 msgid_plural "{count} installed apps"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{count} संस्थापित ऐप"
+msgstr[1] "{count} संस्थापित ऐप"
 
 #, rust-format
 msgid "{count} update"
 msgid_plural "{count} updates"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{count} अद्यतन"
+msgstr[1] "{count} अद्यतन"
 
 #, rust-format
 msgid "Showing {shown} of {total}"
-msgstr ""
+msgstr "{total} में से {shown} दिखाया जा रहा है"
 
 msgid "Manage Alpine repositories and Flatpak remotes."
-msgstr ""
+msgstr "Alpine रिपॉज़िटरी और Flatpak रिमोट प्रबंधित करें।"
 
 msgid "Add a Repository"
-msgstr ""
+msgstr "एक रिपॉज़िटरी जोड़ें"
 
 msgid "Enter an Alpine repository URL or a .flatpakrepo URL."
-msgstr ""
+msgstr "Alpine रिपॉज़िटरी का URL या .flatpakrepo फ़ाइल का URL दर्ज करें।"
 
 msgid "Repository URL"
-msgstr ""
+msgstr "रिपॉज़िटरी URL"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Add"
 msgstr "जोड़ें"
 
 msgid "Catalogue"
-msgstr ""
+msgstr "कैटलॉग"
 
 msgid "Local search index and application metadata."
-msgstr ""
+msgstr "स्थानीय खोज सूचकांक और अनुप्रयोग मेटाडेटा।"
 
 msgid "Catalogue status"
-msgstr ""
+msgstr "कैटलॉग स्थिति"
 
 msgid "Fetch repository indexes and rebuild the catalogue and search index"
 msgstr ""
+"रिपॉज़िटरी सूचकांक प्राप्त करें और कैटलॉग और खोज सूचकांक पुनर्निर्मित करें"
 
 msgid "Check for updates in the background"
-msgstr ""
+msgstr "पृष्ठभूमि में अद्यतन की जाँच करें"
 
 msgid "At login, once you’re online. You can also refresh manually."
 msgstr ""
+"लॉगिन पर, एक बार आप ऑनलाइन हो जाएं। आप मैन्युअली भी रीफ्रेश कर सकते हैं।"
 
 msgid "Flatpak installs"
-msgstr ""
+msgstr "Flatpak इंस्टॉल करता है"
 
 msgid "Check for available updates"
-msgstr ""
+msgstr "उपलब्ध अद्यतनों की जाँच करें"
 
 msgid "Check for updates"
-msgstr ""
+msgstr "अद्यतनों की जाँच करें"
 
 msgid "No updates confirmed"
-msgstr ""
+msgstr "कोई अद्यतन पुष्टि नहीं हुआ"
 
 msgid "Nothing to update"
-msgstr ""
+msgstr "अद्यतन करने के लिए कुछ नहीं है"
 
 msgid "Search applications"
-msgstr ""
+msgstr "अनुप्रयोग खोजें"
 
 msgid "App store"
-msgstr ""
+msgstr "ऐप स्टोर"
 
 msgid "Find, install and update applications"
-msgstr ""
+msgstr "अनुप्रयोग खोजें, इंस्टॉल करें और अद्यतन करें"
 
 msgid "app;store;install;update;upgrade;package;software;repository;"
-msgstr ""
+msgstr "ऐप;स्टोर;इंस्टॉल;अपडेट;अपग्रेड;पैकेज;सॉफ़्टवेयर;रिपॉज़िटरी;"
 
 msgid "Install applications and the packages they need"
-msgstr ""
+msgstr "अनुप्रयोग और उनके आवश्यक पैकेज इंस्टॉल करें"
 
 msgid "Authorization is required to install software"
-msgstr ""
+msgstr "सॉफ्टवेयर संस्थापित करने के लिए अधिकारization आवश्यक है"
 
 msgid "Install an application from the official UFlinux software sources"
-msgstr ""
+msgstr "आधिकारिक UFlinux सॉफ्टवेयर स्रोतों से एक अनुप्रयोग संस्थापित करें"
 
 msgid "This installation requires an active local session"
-msgstr ""
+msgstr "इस संस्थापन के लिए एक सक्रिय स्थानीय सत्र आवश्यक है"
 
 msgid "Remove applications and the packages that came with them"
-msgstr ""
+msgstr "अनुप्रयोगों और उनके साथ आए पैकेजों को हटाएं"
 
 msgid "Authorization is required to remove software"
-msgstr ""
+msgstr "सॉफ्टवेयर हटाने के लिए अधिकारization आवश्यक है"
 
 msgid "Update installed packages"
-msgstr ""
+msgstr "संस्थापित पैकेजों को अद्यतनीकृत करें"
 
 msgid "Authorization is required to update the software on this machine"
 msgstr ""
+"इस मशीन पर सॉफ्टवेयर को अद्यतनीकृत करने के लिए अधिकारization आवश्यक है"
 
 msgid "Add, switch off or remove a software repository"
-msgstr ""
+msgstr "एक सॉफ्टवेयर रिपॉज़िटरी जोड़ें, बंद करें या हटाएं"
 
 msgid ""
 "Authentication is required to change which repositories this machine uses"
 msgstr ""
+"इस मशीन द्वारा उपयोग किए जाने वाले रिपॉज़िटरी बदलने के लिए प्रमाणीकरण आवश्यक"
+" है"
 
 msgid "Install an Alpine package with an unverified signature"
-msgstr ""
+msgstr "असत्यापित हस्ताक्षर वाले Alpine पैकेज संस्थापित करें"
 
 msgid ""
 "Administrator authorization is required to install an unverified Alpine "
 "package"
 msgstr ""
+"असत्यापित Alpine पैकेज संस्थापित करने के लिए प्रशासक अधिकारization आवश्यक है"
 
 msgid "Find, install and update applications on UFlinux"
-msgstr ""
+msgstr "UFlinux पर अनुप्रयोग खोजें, संस्थापित करें और अद्यतनीकृत करें"
 
 msgid ""
 "One list of what can be put on this machine, whatever repository it comes "
@@ -376,6 +397,10 @@ msgid ""
 "choice of where to take it, and the entry says which source it would use and "
 "why."
 msgstr ""
+"इस मशीन पर क्या रखा जा सकता है, चाहे वह किसी भी रिपॉज़िटरी से हो, इसकी एक "
+"सूची। यदि एक अनुप्रयोग एक से अधिक स्रोतों द्वारा प्रदान किया जाता है, तो यह "
+"एक प्रविष्टि होगी जिसमें इसे कहाँ से लेना है, उसका विकल्प होगा, और प्रविष्टि"
+" यह भी बताएगी कि वह कौन सा स्रोत उपयोग करेगा और क्यों।"
 
 msgid ""
 "The store answers appstream:// links. A link naming a component id, from a "
@@ -384,46 +409,63 @@ msgid ""
 "reference; an id this machine's catalogue does not know is answered by saying"
 " so, on the page you were already looking at."
 msgstr ""
+"स्टोर appstream:// लिंक का उत्तर देता है। एक लिंक जो एक घटक id का नाम रखता "
+"है, किसी वेबसाइट या किसी अन्य कार्यक्रम से, ब्राउज़र को सौंपे जाने के बजाय "
+"यहाँ उस अनुप्रयोग की पृष्ठ खोलता है, और कमांड लाइन भी उसी संदर्भ को लेती है;"
+" यदि इस मशीन का कैटलॉग किसी id को नहीं जानता है, तो इसका उत्तर यह कहकर दिया "
+"जाता है, जिस पृष्ठ पर आप पहले से देख रहे थे।"
 
 msgid ""
 "Search over the apk repositories in /etc/apk/repositories and over the "
 "configured flatpak remotes, with results as you type"
 msgstr ""
+"/etc/apk/repositories में apk रिपॉज़िटरी और कॉन्फ़िगर किए गए flatpak रिमोट "
+"पर खोज करें, टाइप करते ही परिणाम प्राप्त करें"
 
 msgid ""
 "Install, remove and update apk and machine-wide flatpaks through a root "
 "helper that is asked for authorisation per operation"
 msgstr ""
+"एक रूट हेल्पर के माध्यम से apk और मशीन-व्यापक flatpaks संस्थापित, हटाएं और "
+"अद्यतनीकृत करें, जिससे प्रत्येक कार्य के लिए अधिकारization मांगी जाती है"
 
 msgid ""
 "A flatpak application can instead be installed for the current user only, in "
 "that user's own installation, with no authorisation asked for"
 msgstr ""
+"एक flatpak अनुप्रयोग केवल वर्तमान उपयोगकर्ता के लिए, उस उपयोगकर्ता के अपने "
+"संस्थापन में, बिना किसी अधिकारization मांगे संस्थापित किया जा सकता है"
 
 msgid "An updates page listing what has a newer version and where from"
 msgstr ""
+"एक अद्यतनीकरण पृष्ठ जो सूचीबद्ध करता है कि किसका नया संस्करण उपलब्ध है और वह"
+" कहाँ से है"
 
 msgid ""
 "A per-application choice of source, and an ordered list of sources for "
 "everything else"
 msgstr ""
+"प्रत्येक अनुप्रयोग के लिए स्रोत का चयन, और बाकी सबके लिए स्रोतों की क्रमबद्ध"
+" सूची"
 
 msgid ""
 "System tools and libraries kept out of the way, since neither is a thing a "
 "person picks"
 msgstr ""
+"सिस्टम टूल्स और लाइब्रेरी, क्योंकि ये दोनों वस्तुएँ नहीं हैं जिन्हें कोई "
+"व्यक्ति चुनता है"
 
 msgid "app store"
-msgstr ""
+msgstr "ऐप स्टोर"
 
 msgid "install"
-msgstr ""
+msgstr "संस्थापित करें"
 
 msgid "update"
-msgstr ""
+msgstr "अद्यतनीकृत करें"
 
 msgid "packages"
-msgstr ""
+msgstr "पैकेज"
 
 msgid "repositories"
-msgstr ""
+msgstr "रिपॉज़िटरी"

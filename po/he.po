@@ -12,7 +12,7 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n == 2 ? 1 : 2);\n"
 
 msgid "every repository answered"
-msgstr ""
+msgstr "כל מאגר ענה"
 
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
@@ -26,36 +26,46 @@ msgid ""
 "      --show ID        Open the page of one application\n"
 "      --install ID     Open that page and install the application\n"
 msgstr ""
+"שימוש: uflinux-software [אפשרות…] [appstream://COMPONENT | קובץ…]\n"
+"\n"
+"פותח את חנות התוכנה. מזהה רכיב, או קישור appstream:// המציין רכיב אחד, פותח\n"
+"את דף היישום שלו. פתחו קבצי Alpine .apk ו-.flatpakref כדי לבחון אותם להתקנה.\n"
+"\n"
+"אפשרויות:\n"
+"  -h, --help           הצגת עזרה זו\n"
+"  -V, --version        הצגת הגרסה\n"
+"      --show מזהה        פתיחת דף של יישום אחד\n"
+"      --install מזהה     פתיחת הדף והתקנת היישום\n"
 
 msgid "Tasks"
-msgstr ""
+msgstr "משימות"
 
 msgid "Loading catalogue"
-msgstr ""
+msgstr "טעינת הקטלוג"
 
 msgid "The operation stopped unexpectedly."
-msgstr ""
+msgstr "הפעולה עצרה בצורה בלתי צפויה."
 
 msgid "Could not start the operation."
-msgstr ""
+msgstr "לא ניתן להפעיל את הפעולה."
 
 msgid "Install from File"
-msgstr ""
+msgstr "התקנה מקובץ"
 
 msgid "Review"
-msgstr ""
+msgstr "סקירה"
 
 msgid "Alpine packages and Flatpak references"
-msgstr ""
+msgstr "חבילות Alpine והפניות Flatpak"
 
 msgid "This AppStream link does not identify an application."
-msgstr ""
+msgstr "קישור הAppStream אינו מזהה יישום."
 
 msgid "Choose a local installation file."
-msgstr ""
+msgstr "יש לבחור קובץ התקנה מקומי."
 
 msgid "File Could Not Be Opened"
-msgstr ""
+msgstr "לא ניתן לפתוח את הקובץ"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Close"
@@ -63,7 +73,7 @@ msgstr "סגירה"
 
 #, rust-format
 msgid "Install {name}?"
-msgstr ""
+msgstr "להתקין את {name}?"
 
 msgid "Cancel"
 msgstr "ביטול"
@@ -73,116 +83,120 @@ msgid "Install"
 msgstr "התקנה"
 
 msgid "Unverified Package"
-msgstr ""
+msgstr "חבילה שלא אומתה"
 
 msgid ""
 "Alpine could not verify this signature. Installing gives the package system "
-"access. Continue only if you trust its origin. Any dependencies must already "
-"be installed."
+"access. Continue only if you trust its origin. Any dependencies must already"
+" be installed."
 msgstr ""
+"ל־Alpine לא הייתה אפשרות לאמת את החתימה הזאת. ההתקנה תעניק לחבילה גישה "
+"למערכת. יש להמשיך רק אם מקור החבילה מהימן בעיניך. יש להתקין מראש את כל "
+"החבילות שהיא תלויה בהן."
 
 msgid "Install Unverified Package"
-msgstr ""
+msgstr "התקנת חבילה שלא אומתה"
 
-msgid "Another change is running. Try opening the file again when it finishes."
-msgstr ""
+msgid ""
+"Another change is running. Try opening the file again when it finishes."
+msgstr "שינוי אחר מתבצע כעת. יש לנסות לפתוח שוב את הקובץ כשהוא יסתיים."
 
 #, rust-format
 msgid "Installing {name}"
-msgstr ""
+msgstr "{name} בהתקנה"
 
 #, rust-format
 msgid "{name} installed"
-msgstr ""
+msgstr "ההתקנה של {name} הושלמה"
 
 msgid "Refreshing installed apps"
-msgstr ""
+msgstr "מסנכר את היישומים המותקנים"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Toggle Sidebar"
 msgstr "הצגת סרגל צד"
 
 msgid "Discover"
-msgstr ""
+msgstr "גילוי"
 
 msgid "All Apps"
-msgstr ""
+msgstr "כל היישומים"
 
 msgid "Installed"
-msgstr ""
+msgstr "מותקן"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Updates"
 msgstr "עדכון"
 
 msgid "Repositories"
-msgstr ""
+msgstr "מאגרים"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Preferences"
 msgstr "העדפות"
 
 msgid "Categories"
-msgstr ""
+msgstr "קטגוריות"
 
 msgid "Store"
-msgstr ""
+msgstr "חנות"
 
 msgid "Retry"
-msgstr ""
+msgstr "ניסיון חוזר"
 
 msgid ""
 "This app is already installed or unavailable from the configured sources."
-msgstr ""
+msgstr "יישום זה כבר מותקן או שאינו זמין מהמקורות המוגדרים."
 
 msgid "That application is not in the catalogue any more."
-msgstr ""
+msgstr "היישום הזה אינו נמצא עוד בקטלוג."
 
 msgid "Apps and Packages"
-msgstr ""
+msgstr "יישומים וחבילות"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Remove"
 msgstr "הסרה"
 
 msgid "Another change is still running."
-msgstr ""
+msgstr "שינוי אחר עדיין רץ."
 
 msgid "Something else is still running."
-msgstr ""
+msgstr "משהו אחר עדיין רץ."
 
 msgid "Could not save preferences."
-msgstr ""
+msgstr "לא ניתן לשמור את ההעדפות."
 
 msgid "No launcher was found for this Alpine package."
-msgstr ""
+msgstr "לא נמצא מפעיל לחבילת Alpine זו."
 
 #, rust-format
 msgid "Catalog updated {date} at {time}"
-msgstr ""
+msgstr "הקטלוג עודכן ב{date} בשעה {time}"
 
 msgid "Show Packages"
-msgstr ""
+msgstr "הצגת חבילות"
 
 msgid "Install from File…"
-msgstr ""
+msgstr "התקנה מקובץ…"
 
 msgid "About Store"
-msgstr ""
+msgstr "אודות החנות"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Quit"
 msgstr "יציאה"
 
 msgid "Manage"
-msgstr ""
+msgstr "ניהול"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Main Menu"
 msgstr "תפריט ראשי"
 
 msgid "Games"
-msgstr ""
+msgstr "משחקים"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Utilities"
@@ -197,7 +211,7 @@ msgid "System"
 msgstr "מערכת"
 
 msgid "Sound and video"
-msgstr ""
+msgstr "צליל ווידאו"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Application"
@@ -215,166 +229,166 @@ msgid "Screenshots"
 msgstr "צילומי מסך"
 
 msgid "About this app"
-msgstr ""
+msgstr "אודות יישום זה"
 
 msgid "Installed Copies"
-msgstr ""
+msgstr "עותקים מותקנים"
 
 msgid "Technical Details"
-msgstr ""
+msgstr "פרטים טכניים"
 
 msgid "Screenshot unavailable"
-msgstr ""
+msgstr "צילום מסך אינו זמין"
 
 msgid "Refresh Catalogue"
-msgstr ""
+msgstr "רענון הקטלוג"
 
 msgid "No apps available"
-msgstr ""
+msgstr "אין יישומים זמינים"
 
 msgid "Refresh the catalogue or check your repositories in Manage."
-msgstr ""
+msgstr "רענן את הקטלוג או בדוק את המאגרים בניהול."
 
 # Matched against installed GNOME translation catalogs.
 msgid "No Results Found"
 msgstr "לא נמצאו תוצאות"
 
 msgid "Try a different search."
-msgstr ""
+msgstr "נסה חיפוש אחר."
 
 msgid "The catalogue has not been built yet"
-msgstr ""
+msgstr "הקטלוג עדיין לא נבנה"
 
 msgid "Build the catalogue now"
-msgstr ""
+msgstr "בנה את הקטלוג עכשיו"
 
 #, rust-format
 msgid "{count} result"
 msgid_plural "{count} results"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "{count} תוצאה"
+msgstr[1] "{count} תוצאות"
+msgstr[2] "{count} תוצאות"
 
 #, rust-format
 msgid "{count} installed app"
 msgid_plural "{count} installed apps"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "{count} יישום מותקן"
+msgstr[1] "{count} יישומים מותקנים"
+msgstr[2] "{count} יישומים מותקנים"
 
 #, rust-format
 msgid "{count} update"
 msgid_plural "{count} updates"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "{count} עדכון"
+msgstr[1] "{count} עדכונים"
+msgstr[2] "{count} עדכונים"
 
 #, rust-format
 msgid "Showing {shown} of {total}"
-msgstr ""
+msgstr "מציג {shown} מתוך {total}"
 
 msgid "Manage Alpine repositories and Flatpak remotes."
-msgstr ""
+msgstr "ניהול מאגרי Alpine ו-Flatpak מרוחקים."
 
 msgid "Add a Repository"
-msgstr ""
+msgstr "הוספת מאגר"
 
 msgid "Enter an Alpine repository URL or a .flatpakrepo URL."
-msgstr ""
+msgstr "Enter כתובת URL של מאגר Alpine או .flatpakrepo כתובת URL."
 
 msgid "Repository URL"
-msgstr ""
+msgstr "כתובת מאגר"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Add"
 msgstr "הוספה"
 
 msgid "Catalogue"
-msgstr ""
+msgstr "קטלוג"
 
 msgid "Local search index and application metadata."
-msgstr ""
+msgstr "אינדקס חיפוש מקומי ומטא־נתוני יישומים."
 
 msgid "Catalogue status"
-msgstr ""
+msgstr "סטטוס הקטלוג"
 
 msgid "Fetch repository indexes and rebuild the catalogue and search index"
-msgstr ""
+msgstr "שליפת אינדקסי המאגרים ושיקום הקטלוג ואינדקס החיפוש"
 
 msgid "Check for updates in the background"
-msgstr ""
+msgstr "בדיקת עדכונים ברקע"
 
 msgid "At login, once you’re online. You can also refresh manually."
-msgstr ""
+msgstr "בהתחברות, ברגע שאתה מחובר. ניתן גם לרענן ידנית."
 
 msgid "Flatpak installs"
-msgstr ""
+msgstr "Flatpak התקנות"
 
 msgid "Check for available updates"
-msgstr ""
+msgstr "בדיקת עדכונים זמינים"
 
 msgid "Check for updates"
-msgstr ""
+msgstr "בדיקת עדכונים"
 
 msgid "No updates confirmed"
-msgstr ""
+msgstr "לא אומתו עדכונים"
 
 msgid "Nothing to update"
-msgstr ""
+msgstr "אין מה לעדכן"
 
 msgid "Search applications"
-msgstr ""
+msgstr "חיפוש יישומים"
 
 msgid "App store"
-msgstr ""
+msgstr "חנות יישומים"
 
 msgid "Find, install and update applications"
-msgstr ""
+msgstr "מציאת, התקנת ועדכון יישומים"
 
 msgid "app;store;install;update;upgrade;package;software;repository;"
-msgstr ""
+msgstr "יישום;חנות;התקנה;עדכון;שדרוג;חבילה;תוכנה;מאגר;"
 
 msgid "Install applications and the packages they need"
-msgstr ""
+msgstr "התקנת יישומים והחבילות הנדרשות להם"
 
 msgid "Authorization is required to install software"
-msgstr ""
+msgstr "נדרשת הרשאה להתקנת תוכנה"
 
 msgid "Install an application from the official UFlinux software sources"
-msgstr ""
+msgstr "התקנת יישום ממקורות התוכנה הרשמיים של UFlinux"
 
 msgid "This installation requires an active local session"
-msgstr ""
+msgstr "התקנה זו דורשת סשן מקומי פעיל"
 
 msgid "Remove applications and the packages that came with them"
-msgstr ""
+msgstr "הסרת יישומים והחבילות שהגיעו איתם"
 
 msgid "Authorization is required to remove software"
-msgstr ""
+msgstr "נדרשת הרשאה להסרת תוכנה"
 
 msgid "Update installed packages"
-msgstr ""
+msgstr "עדכון החבילות המותקנות"
 
 msgid "Authorization is required to update the software on this machine"
-msgstr ""
+msgstr "נדרשת הרשאה לעדכון התוכנה במכשיר זה"
 
 msgid "Add, switch off or remove a software repository"
-msgstr ""
+msgstr "הוספת, כיבוי או הסרת מאגר תוכנה"
 
 msgid ""
 "Authentication is required to change which repositories this machine uses"
-msgstr ""
+msgstr "נדרשת אימות כדי לשנות אילו מאגרים מכשיר זה משתמש בהם"
 
 msgid "Install an Alpine package with an unverified signature"
-msgstr ""
+msgstr "התקנת חבילת Alpine עם חתימה לא מאומתת"
 
 msgid ""
 "Administrator authorization is required to install an unverified Alpine "
 "package"
-msgstr ""
+msgstr "נדרשת הרשאת מנהל מערכת להתקנת חבילת Alpine לא מאומתת"
 
 msgid "Find, install and update applications on UFlinux"
-msgstr ""
+msgstr "חיפוש, התקנה ועדכון יישומים בUFlinux"
 
 msgid ""
 "One list of what can be put on this machine, whatever repository it comes "
@@ -382,6 +396,9 @@ msgid ""
 "choice of where to take it, and the entry says which source it would use and "
 "why."
 msgstr ""
+"רשימה אחת של מה שניתן להציב במכשיר זה, בין אם ממאגר זה או אחר. יישום המוצע "
+"על ידי יותר ממקור אחד הוא רשומה אחת עם בחירה ממקום לקחת אותו, והרשומה מציינת"
+" איזה מקור הוא ישתמש בו ולמה."
 
 msgid ""
 "The store answers appstream:// links. A link naming a component id, from a "
@@ -390,46 +407,57 @@ msgid ""
 "reference; an id this machine's catalogue does not know is answered by saying"
 " so, on the page you were already looking at."
 msgstr ""
+"החנות עונה על קישורי appstream://. קישור המציין מזהה רכיב, מאתר אינטרנט או "
+"מתוכנה אחרת, פותח את דף היישום כאן במקום להועבר לדפדפן, ושורת הפקודה מקבלת "
+"את אותה הפניה; מזהה שאינו ידוע בקטלוג של מכשיר זה עונה עליו באומרו זאת, בדף "
+"שכבר היית מסתכל עליו."
 
 msgid ""
 "Search over the apk repositories in /etc/apk/repositories and over the "
 "configured flatpak remotes, with results as you type"
 msgstr ""
+"חיפוש במאגרי apk ב/etc/apk/repositories ובמאגרי flatpak המרוחקים המוגדרים, "
+"עם תוצאות בזמן הקלדה"
 
 msgid ""
 "Install, remove and update apk and machine-wide flatpaks through a root "
 "helper that is asked for authorisation per operation"
 msgstr ""
+"התקנה, הסרה ועדכון של חבילות apk ו-flatpaks לכל המכשיר דרך עוזר root שנשאל "
+"להרשאה לכל פעולה"
 
 msgid ""
 "A flatpak application can instead be installed for the current user only, in "
 "that user's own installation, with no authorisation asked for"
 msgstr ""
+"יישום flatpak יכול במקום זאת להתקין רק עבור המשתמש הנוכחי, בהתקנה האישית "
+"שלו, ללא בקשה להרשאה"
 
 msgid "An updates page listing what has a newer version and where from"
-msgstr ""
+msgstr "דף עדכונים המפרט מה יש לו גרסה חדשה יותר ומאיפה"
 
 msgid ""
 "A per-application choice of source, and an ordered list of sources for "
 "everything else"
-msgstr ""
+msgstr "בחירת מקור לכל יישום, ורשימה מסודרת של מקורות לכל השאר"
 
 msgid ""
 "System tools and libraries kept out of the way, since neither is a thing a "
 "person picks"
 msgstr ""
+"כלי מערכת וספריות שמוחזקים רחוק מהעין, שכן אף אחד מהם אינו דבר שאדם בוחר בו"
 
 msgid "app store"
-msgstr ""
+msgstr "חנות אפליקציות"
 
 msgid "install"
-msgstr ""
+msgstr "התקנה"
 
 msgid "update"
-msgstr ""
+msgstr "עדכון"
 
 msgid "packages"
-msgstr ""
+msgstr "חבילות"
 
 msgid "repositories"
-msgstr ""
+msgstr "מאגרים"

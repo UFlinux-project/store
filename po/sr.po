@@ -12,7 +12,7 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 1 : 2;\n"
 
 msgid "every repository answered"
-msgstr ""
+msgstr "сваки репозиторијум је одговорио"
 
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
@@ -26,36 +26,46 @@ msgid ""
 "      --show ID        Open the page of one application\n"
 "      --install ID     Open that page and install the application\n"
 msgstr ""
+"Употреба: uflinux-software [ОПЦИЈА…] [appstream://КОМПОНЕНТ | ДОКУМЕНТ…]\n"
+"\n"
+"Отвара продавницу софтвера. ИД компоненте или линк appstream:// који означава једну, отвара\n"
+"страницу те апликације. Отворите Alpine .apk и .flatpakref датотеке да бисте их прегледали ради инсталације.\n"
+"\n"
+"Опције:\n"
+"  -h, --help           Прикажи овај савет\n"
+"  -V, --version        Прикажи верзију\n"
+"      --show ИД        Отвори страницу једне апликације\n"
+"      --install ИД     Отвори ту страницу и инсталирај апликацију\n"
 
 msgid "Tasks"
-msgstr ""
+msgstr "Задаци"
 
 msgid "Loading catalogue"
-msgstr ""
+msgstr "Учитавање каталога"
 
 msgid "The operation stopped unexpectedly."
-msgstr ""
+msgstr "Операција је неочекивано заустављена."
 
 msgid "Could not start the operation."
-msgstr ""
+msgstr "Није било могуће покренти операцију."
 
 msgid "Install from File"
-msgstr ""
+msgstr "Инсталирај из датотеке"
 
 msgid "Review"
-msgstr ""
+msgstr "Преглед"
 
 msgid "Alpine packages and Flatpak references"
-msgstr ""
+msgstr "Alpine пакети и Flatpak референце"
 
 msgid "This AppStream link does not identify an application."
-msgstr ""
+msgstr "Овај линк AppStream не идентификује апликацију."
 
 msgid "Choose a local installation file."
-msgstr ""
+msgstr "Изаберите локалну датотеку за инсталацију."
 
 msgid "File Could Not Be Opened"
-msgstr ""
+msgstr "Датотека се није могла отворити"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Close"
@@ -63,7 +73,7 @@ msgstr "Затвори"
 
 #, rust-format
 msgid "Install {name}?"
-msgstr ""
+msgstr "Инсталирај {name}?"
 
 msgid "Cancel"
 msgstr "От_кажи"
@@ -73,116 +83,123 @@ msgid "Install"
 msgstr "Инсталирај"
 
 msgid "Unverified Package"
-msgstr ""
+msgstr "Непроверени пакет"
 
 msgid ""
 "Alpine could not verify this signature. Installing gives the package system "
 "access. Continue only if you trust its origin. Any dependencies must already "
 "be installed."
 msgstr ""
+"Алпајн није могао да верификује овај потпис. Инсталирање даје систему пакета"
+" приступ. Наставите само ако му верујете у порекло. Све зависности морају "
+"већ бити инсталиране."
 
 msgid "Install Unverified Package"
-msgstr ""
+msgstr "Инсталирај неверификовани пакет"
 
 msgid "Another change is running. Try opening the file again when it finishes."
 msgstr ""
+"Још једна промена се извршава. Покушајте да поново отворите датотеку када се"
+" заврши."
 
 #, rust-format
 msgid "Installing {name}"
-msgstr ""
+msgstr "Инсталирање {name}"
 
 #, rust-format
 msgid "{name} installed"
-msgstr ""
+msgstr "{name} инсталирано"
 
 msgid "Refreshing installed apps"
-msgstr ""
+msgstr "Ажурирање инсталираних апликација"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Toggle Sidebar"
 msgstr "Окини бочну површ"
 
 msgid "Discover"
-msgstr ""
+msgstr "Откриј"
 
 msgid "All Apps"
-msgstr ""
+msgstr "Све апликације"
 
 msgid "Installed"
-msgstr ""
+msgstr "Инсталирано"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Updates"
 msgstr "Ажурирања"
 
 msgid "Repositories"
-msgstr ""
+msgstr "Репозиторијуми"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Preferences"
 msgstr "Поставке"
 
 msgid "Categories"
-msgstr ""
+msgstr "Категорије"
 
 msgid "Store"
-msgstr ""
+msgstr "Продавница"
 
 msgid "Retry"
-msgstr ""
+msgstr "Покушај поново"
 
 msgid ""
 "This app is already installed or unavailable from the configured sources."
 msgstr ""
+"Ова апликација је већ инсталирана или није доступна из конфигурисаних "
+"извора."
 
 msgid "That application is not in the catalogue any more."
-msgstr ""
+msgstr "Та апликација више није у каталогу."
 
 msgid "Apps and Packages"
-msgstr ""
+msgstr "Апликације и пакети"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Remove"
 msgstr "Уклони"
 
 msgid "Another change is still running."
-msgstr ""
+msgstr "Још једна промена се изводи."
 
 msgid "Something else is still running."
-msgstr ""
+msgstr "Нешто друго се још увек изводи."
 
 msgid "Could not save preferences."
-msgstr ""
+msgstr "Није било могуће сачувати преференције."
 
 msgid "No launcher was found for this Alpine package."
-msgstr ""
+msgstr "Није пронађен ланчер за овај Alpine пакет."
 
 #, rust-format
 msgid "Catalog updated {date} at {time}"
-msgstr ""
+msgstr "Каталог ажуриран {date} у {time}"
 
 msgid "Show Packages"
-msgstr ""
+msgstr "Прикажи пакете"
 
 msgid "Install from File…"
-msgstr ""
+msgstr "Инсталирај из датотеке…"
 
 msgid "About Store"
-msgstr ""
+msgstr "О продавници"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Quit"
 msgstr "Изађи"
 
 msgid "Manage"
-msgstr ""
+msgstr "Управљај"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Main Menu"
 msgstr "Главни мени"
 
 msgid "Games"
-msgstr ""
+msgstr "Игре"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Utilities"
@@ -197,7 +214,7 @@ msgid "System"
 msgstr "Систем"
 
 msgid "Sound and video"
-msgstr ""
+msgstr "Звук и видео"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Application"
@@ -215,165 +232,171 @@ msgid "Screenshots"
 msgstr "Снимци екрана"
 
 msgid "About this app"
-msgstr ""
+msgstr "О овој апликацији"
 
 msgid "Installed Copies"
-msgstr ""
+msgstr "Инсталиране копије"
 
 msgid "Technical Details"
-msgstr ""
+msgstr "Технички детаљи"
 
 msgid "Screenshot unavailable"
-msgstr ""
+msgstr "Снимак екрана није доступан"
 
 msgid "Refresh Catalogue"
-msgstr ""
+msgstr "Обнови каталог"
 
 msgid "No apps available"
-msgstr ""
+msgstr "Нема доступних апликација"
 
 msgid "Refresh the catalogue or check your repositories in Manage."
-msgstr ""
+msgstr "Обнови каталог или провери своје репозиторијуме у Менаџменту."
 
 msgid "No Results Found"
-msgstr ""
+msgstr "Нема резултата"
 
 msgid "Try a different search."
-msgstr ""
+msgstr "Покушајте другачију претрагу."
 
 msgid "The catalogue has not been built yet"
-msgstr ""
+msgstr "Каталог још није изграђен"
 
 msgid "Build the catalogue now"
-msgstr ""
+msgstr "Изгради каталог сада"
 
 #, rust-format
 msgid "{count} result"
 msgid_plural "{count} results"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "{count} резултати"
+msgstr[1] "{count} резултати"
+msgstr[2] "{count} резултати"
 
 #, rust-format
 msgid "{count} installed app"
 msgid_plural "{count} installed apps"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "{count} инсталиране апликације"
+msgstr[1] "{count} инсталиране апликације"
+msgstr[2] "{count} инсталиране апликације"
 
 #, rust-format
 msgid "{count} update"
 msgid_plural "{count} updates"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "{count} ажурирања"
+msgstr[1] "{count} ажурирања"
+msgstr[2] "{count} ажурирања"
 
 #, rust-format
 msgid "Showing {shown} of {total}"
-msgstr ""
+msgstr "Приказује се {shown} од {total}"
 
 msgid "Manage Alpine repositories and Flatpak remotes."
-msgstr ""
+msgstr "Управљај Алпин репозиторијумима и Flatpak удаљеним репозиторијумима."
 
 msgid "Add a Repository"
-msgstr ""
+msgstr "Додај репозиторијум"
 
 msgid "Enter an Alpine repository URL or a .flatpakrepo URL."
-msgstr ""
+msgstr "Унеси URL Алпин репозиторијума или URL .flatpakrepo."
 
 msgid "Repository URL"
-msgstr ""
+msgstr "URL репозиторијума"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Add"
 msgstr "Додај"
 
 msgid "Catalogue"
-msgstr ""
+msgstr "Каталог"
 
 msgid "Local search index and application metadata."
-msgstr ""
+msgstr "Локални индекс претраге и метаподаци апликација."
 
 msgid "Catalogue status"
-msgstr ""
+msgstr "Статус каталога"
 
 msgid "Fetch repository indexes and rebuild the catalogue and search index"
 msgstr ""
+"Преузми индексе репозиторијума и поново изгради каталог и индекс претраге"
 
 msgid "Check for updates in the background"
-msgstr ""
+msgstr "Проверавај ажурирања у позадини"
 
 msgid "At login, once you’re online. You can also refresh manually."
-msgstr ""
+msgstr "Приликом пријављивања, када си на мрежи. Такође можеш ручно освежити."
 
 msgid "Flatpak installs"
-msgstr ""
+msgstr "Flatpak инсталације"
 
 msgid "Check for available updates"
-msgstr ""
+msgstr "Проверавај доступна ажурирања"
 
 msgid "Check for updates"
-msgstr ""
+msgstr "Провери за ажурирања"
 
 msgid "No updates confirmed"
-msgstr ""
+msgstr "Ниједно ажурирање није потврђено"
 
 msgid "Nothing to update"
-msgstr ""
+msgstr "Нема чега да се ажурира"
 
 msgid "Search applications"
-msgstr ""
+msgstr "Претражи апликације"
 
 msgid "App store"
-msgstr ""
+msgstr "Апликациона продавница"
 
 msgid "Find, install and update applications"
-msgstr ""
+msgstr "Пронађи, инсталирај и ажурирај апликације"
 
 msgid "app;store;install;update;upgrade;package;software;repository;"
 msgstr ""
+"ап;ликација;продавница;инсталирај;ажурирај;надогради;пакет;софтвер;репозиторијум;"
 
 msgid "Install applications and the packages they need"
-msgstr ""
+msgstr "Инсталирај апликације и пакете који су им потребни"
 
 msgid "Authorization is required to install software"
-msgstr ""
+msgstr "За инсталирање софтвера је потребна авторизација"
 
 msgid "Install an application from the official UFlinux software sources"
-msgstr ""
+msgstr "Инсталирај апликацију из званичних UFlinux извора софтвера"
 
 msgid "This installation requires an active local session"
-msgstr ""
+msgstr "Ова инсталација захтева активну локалну сесију"
 
 msgid "Remove applications and the packages that came with them"
-msgstr ""
+msgstr "Уклони апликације и пакете који су дошли са њима"
 
 msgid "Authorization is required to remove software"
-msgstr ""
+msgstr "Потребна је ауторизација за уклањање софтвера"
 
 msgid "Update installed packages"
-msgstr ""
+msgstr "Ажурирај инсталиране пакете"
 
 msgid "Authorization is required to update the software on this machine"
-msgstr ""
+msgstr "Потребна је ауторизација за ажурирање софтвера на овом рачунару"
 
 msgid "Add, switch off or remove a software repository"
-msgstr ""
+msgstr "Додај, искључи или уклони репозиторијум софтвера"
 
 msgid ""
 "Authentication is required to change which repositories this machine uses"
 msgstr ""
+"Потребна је аутентификација за промену тога које репозиторијуме овај рачунар"
+" користи"
 
 msgid "Install an Alpine package with an unverified signature"
-msgstr ""
+msgstr "Инсталирај Alpine пакет са непровереним потписом"
 
 msgid ""
 "Administrator authorization is required to install an unverified Alpine "
 "package"
 msgstr ""
+"Потребна је администраторска ауторизација за инсталирање непровереног Alpine"
+" пакета"
 
 msgid "Find, install and update applications on UFlinux"
-msgstr ""
+msgstr "Пронађи, инсталирај и ажурирај апликације на UFlinux"
 
 msgid ""
 "One list of what can be put on this machine, whatever repository it comes "
@@ -381,6 +404,10 @@ msgid ""
 "choice of where to take it, and the entry says which source it would use and "
 "why."
 msgstr ""
+"Једна листа ономе што се може ставити на овај рачунар, без обзира из којег "
+"репозиторијума потиче. Апликација коју нуди више од једног извора јесте "
+"један запис са избором где да се узме, а запис наводи који извор би користио"
+" и зашто."
 
 msgid ""
 "The store answers appstream:// links. A link naming a component id, from a "
@@ -389,46 +416,61 @@ msgid ""
 "reference; an id this machine's catalogue does not know is answered by saying"
 " so, on the page you were already looking at."
 msgstr ""
+"Продавница одговара на линкове appstream://. Линк који наводи идентификатор "
+"компоненте, са веб-сајта или из другог програма, отвара овде страницу те "
+"апликације уместо да се проследи прегледачу, а командна линија прима исти "
+"референцни идентификатор; на идентификатор који каталог ове машине не "
+"познаје одговара се тиме, на страници коју сте већ гледали."
 
 msgid ""
 "Search over the apk repositories in /etc/apk/repositories and over the "
 "configured flatpak remotes, with results as you type"
 msgstr ""
+"Претрага репозиторијума apk-а у /etc/apk/repositories и конфигурисаних "
+"флатпак удаљених сервера, са резултатима док куцате"
 
 msgid ""
 "Install, remove and update apk and machine-wide flatpaks through a root "
 "helper that is asked for authorisation per operation"
 msgstr ""
+"Инсталирање, уклањање и ажурирање apk-а и флатпак-ова за целу машину путем "
+"помоћног алата са правима root-а од кога се тражи овлашћење за сваку "
+"операцију"
 
 msgid ""
 "A flatpak application can instead be installed for the current user only, in "
 "that user's own installation, with no authorisation asked for"
 msgstr ""
+"Флатпак апликација се уместо тога може инсталирати само за тренутног "
+"корисника, у том корисниковом сопственом инсталационом окружењу, без тражења"
+" овлашћења"
 
 msgid "An updates page listing what has a newer version and where from"
-msgstr ""
+msgstr "Страница ажурирања која наводи шта има новију верзију и одакле"
 
 msgid ""
 "A per-application choice of source, and an ordered list of sources for "
 "everything else"
-msgstr ""
+msgstr "Избор извора по апликацији, и уређени списак извора за све остало"
 
 msgid ""
 "System tools and libraries kept out of the way, since neither is a thing a "
 "person picks"
 msgstr ""
+"Системски алати и библиотеке држани су ван пута, пошто ни једно ни друго "
+"није нешто што човек бира"
 
 msgid "app store"
-msgstr ""
+msgstr "апликациона продавница"
 
 msgid "install"
-msgstr ""
+msgstr "инсталирај"
 
 msgid "update"
-msgstr ""
+msgstr "ажурирај"
 
 msgid "packages"
-msgstr ""
+msgstr "пакети"
 
 msgid "repositories"
-msgstr ""
+msgstr "репозиторијуми"

@@ -12,6 +12,11 @@
 
 use std::path::PathBuf;
 
+/// OpenRC creates this before the live installer or desktop can start.
+pub fn live_session() -> bool {
+    std::path::Path::new("/run/uflinux-live").exists()
+}
+
 /// Configuration: preferences, the per-application source choice.
 pub fn config_dir() -> PathBuf {
     override_dir("UFLINUX_SOFTWARE_CONFIG_DIR", || {
