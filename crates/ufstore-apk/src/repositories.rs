@@ -206,7 +206,7 @@ pub fn parse_file(path: &Path, text: &str, managed: bool) -> Vec<RepoLine> {
         // A commented line can itself hold a tag prefix, and a person may have
         // written `# @edge https://...` or `@edge # https://...`; the first form is
         // the one the store writes, so it is the one it understands.
-        let (tag, url) = split_tag(body);
+        let (tag, url) = split_tag(repository_body(body));
         let Some(url) = url else { continue };
         if url.starts_with('#') {
             // A comment that is not a disabled repository line, such as a header.
@@ -239,6 +239,12 @@ pub fn parse_file(path: &Path, text: &str, managed: bool) -> Vec<RepoLine> {
 }
 
 /// Splits an optional `@tag ` prefix from a repository URL.
+fn repository_body(body: &str) -> &str {
+    body.strip_prefix("v3 ")
+        .filter(|url| crate::unified_repository(url))
+        .unwrap_or(body)
+}
+
 fn split_tag(body: &str) -> (Option<String>, Option<&str>) {
     if let Some(rest) = body.strip_prefix('@') {
         let (tag, url) = match rest.split_once(char::is_whitespace) {
@@ -296,6 +302,11 @@ impl EditableLine {
                 let prefix = tag
                     .as_deref()
                     .map_or_else(String::new, |tag| format!("{tag} "));
+                let prefix = if crate::unified_repository(url) {
+                    format!("v3 {prefix}")
+                } else {
+                    prefix
+                };
                 if *enabled {
                     format!("{prefix}{url}")
                 } else {
@@ -328,7 +339,7 @@ pub fn read_editable(path: &Path) -> Result<Vec<EditableLine>> {
                 Some(rest) => (false, rest.trim()),
                 None => (true, trimmed),
             };
-            let (tag, url) = split_tag(body);
+            let (tag, url) = split_tag(repository_body(body));
             match url {
                 Some(url) if url.contains("://") || url.starts_with('/') => EditableLine::Repo {
                     url: url.to_string(),
@@ -397,7 +408,7 @@ mod tests {
 
     const DISTRO_FILE: &str = "\
 # UFLinux system repositories
-https://repo.uflinux.org/apk/v3.25/uflinux
+v3 https://repo.uflinux.org/apk/v3.25/uflinux
 https://dl-cdn.alpinelinux.org/alpine/v3.25/main
 https://dl-cdn.alpinelinux.org/alpine/v3.25/community
 #https://dl-cdn.alpinelinux.org/alpine/v3.25/testing
@@ -407,6 +418,21 @@ https://repo.uflinux.org/apk/v3.25/uflinux/x86_64/Packages.adb
 
     fn parsed(text: &str) -> Vec<RepoLine> {
         parse_file(Path::new("/etc/apk/repositories"), text, false)
+    }
+
+    #[test]
+    fn unified_repository_preserves_explicit_format() {
+        let line = parsed(DISTRO_FILE).remove(0);
+        let editable = EditableLine::Repo {
+            url: line.url.clone(),
+            tag: None,
+            enabled: false,
+        };
+        assert_eq!(editable.render(), format!("#v3 {}", line.url));
+        assert_eq!(
+            crate::index_url(&line.url, "aarch64"),
+            format!("{}/aarch64/Packages.adb", line.url)
+        );
     }
 
     #[test]

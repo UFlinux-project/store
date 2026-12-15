@@ -21,7 +21,7 @@ use serde::Serialize;
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 #[serde(rename_all = "kebab-case")]
 pub enum Origin {
-    /// `apps-repo.uflinux.org`, the project's own applications.
+    /// Applications packaged by the project.
     UflinuxApps,
     /// `repo.uflinux.org`, the system itself.
     UflinuxDistro,
@@ -93,7 +93,6 @@ pub fn classify_url(url: &str) -> Origin {
     let path = rest[host_end.min(rest.len())..].to_ascii_lowercase();
 
     match host.as_str() {
-        "apps-repo.uflinux.org" => Origin::UflinuxApps,
         "repo.uflinux.org" => {
             if path.contains("/kernel") {
                 Origin::UflinuxKernel
@@ -255,10 +254,6 @@ mod tests {
     #[test]
     fn known_hosts_are_recognised() {
         assert_eq!(
-            classify_url("https://apps-repo.uflinux.org/apk/v3.25/uflinux-apps"),
-            Origin::UflinuxApps
-        );
-        assert_eq!(
             classify_url("https://repo.uflinux.org/apk/v3.25/uflinux"),
             Origin::UflinuxDistro
         );
@@ -289,7 +284,7 @@ mod tests {
         // The host decides: only the project's own host counts as the project's
         // own repository.
         assert_eq!(
-            classify_url("https://example.invalid/apps-repo.uflinux.org/apk/v3.25/uflinux-apps"),
+            classify_url("https://example.invalid/repo.uflinux.org/apk/v3.25/uflinux"),
             Origin::ThirdParty
         );
         assert_eq!(classify_url("not a url"), Origin::ThirdParty);
