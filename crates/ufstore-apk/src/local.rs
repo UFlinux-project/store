@@ -11,6 +11,10 @@ use openssl::sha::Sha256;
 use ufstore_core::{Error, Result};
 
 pub fn executable() -> Result<PathBuf> {
+    #[cfg(test)]
+    if let Some(binary) = std::env::var_os("UFLINUX_TEST_APK") {
+        return Ok(PathBuf::from(binary));
+    }
     ["/sbin/apk", "/usr/sbin/apk", "/usr/bin/apk"]
         .into_iter()
         .map(PathBuf::from)
@@ -205,6 +209,8 @@ mod tests {
         let built = command(&apk)
             .args([
                 "mkpkg",
+                "--compression",
+                "zstd:9",
                 "--info",
                 "name:test-review",
                 "--info",

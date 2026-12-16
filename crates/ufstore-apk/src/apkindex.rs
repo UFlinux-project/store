@@ -334,6 +334,8 @@ mod tests {
         };
         run(&[
             "mkpkg".as_ref(),
+            "--compression".as_ref(),
+            "zstd:9".as_ref(),
             "--info".as_ref(),
             "name:linux-test".as_ref(),
             "--info".as_ref(),
@@ -348,12 +350,17 @@ mod tests {
         run(&[
             "--allow-untrusted".as_ref(),
             "mkndx".as_ref(),
+            "--compression".as_ref(),
+            "zstd:9".as_ref(),
             "--sign-key".as_ref(),
             keyfile.as_os_str(),
             "--output".as_ref(),
             index.as_os_str(),
             package.as_os_str(),
         ]);
+        for file in [&package, &index] {
+            assert!(std::fs::read(file).unwrap().starts_with(b"ADBc\x02\x09"));
+        }
         assert!(ApkIndex::from_adb_with_keys(&index, &keys).is_err());
         std::fs::write(keys.join("test.pem.pub"), key.public_key_to_pem().unwrap()).unwrap();
         let decoded = ApkIndex::from_adb_with_keys(&index, &keys).unwrap();
