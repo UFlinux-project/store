@@ -2,6 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: uflinux-software\n"
+"Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: 2026-12-15 00:00+0000\n"
 "Last-Translator: UFLinux contributors\n"
 "Language-Team: Serbian\n"
@@ -9,7 +10,8 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 1 : 2;\n"
+"Plural-Forms: nplurals=3; plural=n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 "
+">= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 1 : 2;\n"
 
 msgid "every repository answered"
 msgstr "сваки репозиторијум је одговорио"
@@ -17,8 +19,10 @@ msgstr "сваки репозиторијум је одговорио"
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
 "\n"
-"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review them for installation.\n"
+"Opens the software store. A component id, or an appstream:// link naming "
+"one, opens\n"
+"that application's page. Open Alpine .apk and .flatpakref files to review "
+"them for installation.\n"
 "\n"
 "Options:\n"
 "  -h, --help           Show this help\n"
@@ -28,8 +32,10 @@ msgid ""
 msgstr ""
 "Употреба: uflinux-software [ОПЦИЈА…] [appstream://КОМПОНЕНТ | ДОКУМЕНТ…]\n"
 "\n"
-"Отвара продавницу софтвера. ИД компоненте или линк appstream:// који означава једну, отвара\n"
-"страницу те апликације. Отворите Alpine .apk и .flatpakref датотеке да бисте их прегледали ради инсталације.\n"
+"Отвара продавницу софтвера. ИД компоненте или линк appstream:// који "
+"означава једну, отвара\n"
+"страницу те апликације. Отворите Alpine .apk и .flatpakref датотеке да бисте "
+"их прегледали ради инсталације.\n"
 "\n"
 "Опције:\n"
 "  -h, --help           Прикажи овај савет\n"
@@ -37,17 +43,135 @@ msgstr ""
 "      --show ИД        Отвори страницу једне апликације\n"
 "      --install ИД     Отвори ту страницу и инсталирај апликацију\n"
 
+#, rust-format
+msgid "This store shows one application at a time, so {list} was left closed."
+msgstr ""
+"Ова продавница приказује по једну апликацију, па је {list} остао затворен."
+
+#, rust-format
+msgid "{word} is not an option this store has; --help lists the ones it does."
+msgstr ""
+"{word} није опција ове продавнице; доступне опције су наведене у --help."
+
+#, rust-format
+msgid ""
+"{flag} names an application and needs one after it, as in {flag} "
+"org.gimp.GIMP."
+msgstr ""
+"{flag} означава апликацију и захтева њено име после себе, као у {flag} "
+"org.gimp.GIMP."
+
+#, rust-format
+msgid "the server answered {status}"
+msgstr "сервер је одговорио {status}"
+
+#, rust-format
+msgid "said {type} rather than sending a picture"
+msgstr "навео је {type} уместо да пошаље слику"
+
 msgid "Tasks"
 msgstr "Задаци"
 
 msgid "Loading catalogue"
 msgstr "Учитавање каталога"
 
+#, rust-format
+msgid "Tasks · {title} · {percent}%"
+msgstr "Задаци · {title} · {percent}%"
+
+#, rust-format
+msgid "Tasks · {title}"
+msgstr "Задаци · {title}"
+
+msgid "Tasks · Loading catalogue"
+msgstr "Задаци · учитавање каталога"
+
+msgid "No operations in progress"
+msgstr "Нема операција у току"
+
 msgid "The operation stopped unexpectedly."
 msgstr "Операција је неочекивано заустављена."
 
 msgid "Could not start the operation."
 msgstr "Није било могуће покренти операцију."
+
+msgid "GNU Affero General Public License v3.0"
+msgstr "Генерална јавна лиценца GNU Affero v3.0"
+
+msgid "GNU Affero General Public License v3.0 or later"
+msgstr "Генерална јавна лиценца GNU Affero v3.0 или новија"
+
+msgid "Apache License 2.0"
+msgstr "Лиценца Apache 2.0"
+
+msgid "Artistic License 2.0"
+msgstr "Лиценца Artistic 2.0"
+
+msgid "BSD 2-Clause License"
+msgstr "Лиценца BSD са 2 условима"
+
+msgid "BSD 3-Clause License"
+msgstr "Лиценца BSD са 3 условима"
+
+msgid "Creative Commons Attribution 3.0"
+msgstr "Creative Commons Атрибуција 3.0"
+
+msgid "Creative Commons Attribution 4.0"
+msgstr "Creative Commons Атрибуција 4.0"
+
+msgid "Creative Commons Zero v1.0 Universal"
+msgstr "Creative Commons Zero v1.0 Универзална"
+
+msgid "Eclipse Public License 2.0"
+msgstr "Јавна лиценца Eclipse 2.0"
+
+msgid "European Union Public License 1.2"
+msgstr "Јавна лиценца European Union 1.2"
+
+msgid "GNU Free Documentation License 1.3 or later"
+msgstr "Лиценца за слободну документацију GNU 1.3 или новија"
+
+msgid "GNU General Public License v2.0"
+msgstr "Генерална јавна лиценца GNU v2.0"
+
+msgid "GNU General Public License v2.0 or later"
+msgstr "Генерална јавна лиценца GNU v2.0 или новија"
+
+msgid "GNU General Public License v3.0"
+msgstr "Генерална јавна лиценца GNU v3.0"
+
+msgid "GNU General Public License v3.0 or later"
+msgstr "Генерална јавна лиценца GNU v3.0 или новија"
+
+msgid "ISC License"
+msgstr "Лиценца ISC"
+
+msgid "GNU Lesser General Public License v2.1"
+msgstr "Мања генерална јавна лиценца GNU v2.1"
+
+msgid "GNU Lesser General Public License v2.1 or later"
+msgstr "Мања генерална јавна лиценца GNU v2.1 или новија"
+
+msgid "GNU Lesser General Public License v3.0"
+msgstr "Мања генерална јавна лиценца GNU v3.0"
+
+msgid "GNU Lesser General Public License v3.0 or later"
+msgstr "Мања генерална јавна лиценца GNU v3.0 или новија"
+
+msgid "MIT License"
+msgstr "Лиценца MIT"
+
+msgid "Mozilla Public License 2.0"
+msgstr "Јавна лиценца Mozilla 2.0"
+
+msgid "SIL Open Font License 1.1"
+msgstr "Отворена лиценца за фонтове SIL 1.1"
+
+msgid "Public Domain Unlicense"
+msgstr "Јавно достояние Unlicense"
+
+msgid "zlib License"
+msgstr "Лиценца zlib"
 
 msgid "Install from File"
 msgstr "Инсталирај из датотеке"
@@ -63,6 +187,9 @@ msgstr "Овај линк AppStream не идентификује апликац
 
 msgid "Choose a local installation file."
 msgstr "Изаберите локалну датотеку за инсталацију."
+
+msgid "The file inspection worker stopped."
+msgstr "Програм за проверу датотеке је заустављен."
 
 msgid "File Could Not Be Opened"
 msgstr "Датотека се није могла отворити"
@@ -90,21 +217,25 @@ msgid ""
 "access. Continue only if you trust its origin. Any dependencies must already "
 "be installed."
 msgstr ""
-"Алпајн није могао да верификује овај потпис. Инсталирање даје систему пакета"
-" приступ. Наставите само ако му верујете у порекло. Све зависности морају "
-"већ бити инсталиране."
+"Алпајн није могао да верификује овај потпис. Инсталирање даје систему пакета "
+"приступ. Наставите само ако му верујете у порекло. Све зависности морају већ "
+"бити инсталиране."
 
 msgid "Install Unverified Package"
 msgstr "Инсталирај неверификовани пакет"
 
 msgid "Another change is running. Try opening the file again when it finishes."
 msgstr ""
-"Још једна промена се извршава. Покушајте да поново отворите датотеку када се"
-" заврши."
+"Још једна промена се извршава. Покушајте да поново отворите датотеку када се "
+"заврши."
 
 #, rust-format
 msgid "Installing {name}"
 msgstr "Инсталирање {name}"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Installing"
+msgstr "Инсталирање"
 
 #, rust-format
 msgid "{name} installed"
@@ -112,6 +243,66 @@ msgstr "{name} инсталирано"
 
 msgid "Refreshing installed apps"
 msgstr "Ажурирање инсталираних апликација"
+
+msgid "Finishing…"
+msgstr "Завршавање…"
+
+#, rust-format
+msgid "This APK is built for {architecture}."
+msgstr "Овај APK је направљен за архитектуру {architecture}."
+
+#, rust-format
+msgid ""
+"Alpine package {version} ({architecture})\n"
+"Install for all users\n"
+"\n"
+"{summary}"
+msgstr ""
+"Alpine пакет {version} ({architecture})\n"
+"Инсталирај за све кориснике\n"
+"\n"
+"{summary}"
+
+#, rust-format
+msgid ""
+"Flatpak branch {branch}\n"
+"Install for {location}\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"Flatpak грана {branch}\n"
+"Инсталирај за {location}\n"
+"\n"
+"Инсталација може да дода ово спремиште:\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may also add this runtime repository:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Инсталација може да дода и ово спремиште окружења извршавања:\n"
+"{runtime}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The runtime repository could not be reviewed:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Није било могуће прегледати спремиште окружења извршавања:\n"
+"{runtime}"
+
+msgid "Choose an Alpine .apk or a .flatpakref file."
+msgstr "Изаберите датотеку Alpine .apk или .flatpakref."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Toggle Sidebar"
@@ -143,20 +334,63 @@ msgstr "Категорије"
 msgid "Store"
 msgstr "Продавница"
 
+msgid "App Overview"
+msgstr "Преглед програма"
+
+msgid "Some repositories could not be refreshed. Results may be out of date."
+msgstr "Неке репозиторијуме није могуће освежити. Резултати можда нису ажурни."
+
 msgid "Retry"
 msgstr "Покушај поново"
+
+#, rust-format
+msgid ""
+"The preferences file could not be read, so the defaults are in use: {reason}"
+msgstr ""
+"Датотека поставки није могла да се прочита, па се користе подразумеване "
+"вредности: {reason}"
+
+msgid "The system service is unavailable. System-wide changes are disabled."
+msgstr "Системски сервис није доступан. Промене на целом систему су искључене."
 
 msgid ""
 "This app is already installed or unavailable from the configured sources."
 msgstr ""
-"Ова апликација је већ инсталирана или није доступна из конфигурисаних "
-"извора."
+"Ова апликација је већ инсталирана или није доступна из конфигурисаних извора."
+
+#, rust-format
+msgid "No application named {name} is known to this catalogue."
+msgstr "Овај каталог не познаје апликацију под именом {name}."
 
 msgid "That application is not in the catalogue any more."
 msgstr "Та апликација више није у каталогу."
 
+msgid "Refresh to build the catalogue."
+msgstr "Освежите да би каталог био изграђен."
+
 msgid "Apps and Packages"
 msgstr "Апликације и пакети"
+
+msgid "Search installed software"
+msgstr "Претражи инсталиране програме"
+
+msgid "Search apps and packages"
+msgstr "Претражи програме и пакете"
+
+msgid "Search apps"
+msgstr "Претражи програме"
+
+msgid "Search Results"
+msgstr "Резултати претраге"
+
+# Matched against installed GNOME translation catalogs.
+#, rust-format
+msgid "Remove {name}?"
+msgstr "Уклонити {name}?"
+
+#, rust-format
+msgid "Remove {name} from {source}? Other installed copies will be kept."
+msgstr "Уклонити {name} из {source}? Остале инсталиране копије биће сачуване."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Remove"
@@ -165,14 +399,69 @@ msgstr "Уклони"
 msgid "Another change is still running."
 msgstr "Још једна промена се изводи."
 
+#, rust-format
+msgid "Packages: {reason}"
+msgstr "Пакети: {reason}"
+
+#, rust-format
+msgid "System Flatpak: {reason}"
+msgstr "Системски Flatpak: {reason}"
+
+msgid "no flatpak applications to update"
+msgstr "нема Flatpak апликација за ажурирање"
+
+#, rust-format
+msgid "{count} flatpak application updated"
+msgid_plural "{count} flatpak applications updated"
+msgstr[0] "Ажурирана је {count} Flatpak апликација"
+msgstr[1] "Ажуриране су {count} Flatpak апликације"
+msgstr[2] "Ажурирано је {count} Flatpak апликација"
+
+#, rust-format
+msgid "flatpak: {reason}"
+msgstr "flatpak: {reason}"
+
 msgid "Something else is still running."
 msgstr "Нешто друго се још увек изводи."
+
+#, rust-format
+msgid "Adding {url}"
+msgstr "Додавање {url}"
+
+#, rust-format
+msgid "{words} · refresh the catalogue to see what it offers"
+msgstr "{words} · освежите каталог да бисте видели шта нуди"
+
+#, rust-format
+msgid "{url} added to your own installation"
+msgstr "{url} је додат у вашу личну инсталацију"
+
+#, rust-format
+msgid "Removing {name}"
+msgstr "Уклањање {name}"
+
+#, rust-format
+msgid "{name} removed from your own installation"
+msgstr "{name} је уклоњен из ваше личне инсталације"
 
 msgid "Could not save preferences."
 msgstr "Није било могуће сачувати преференције."
 
+msgid "Link copied"
+msgstr "Линк је копиран"
+
 msgid "No launcher was found for this Alpine package."
 msgstr "Није пронађен ланчер за овај Alpine пакет."
+
+#, rust-format
+msgid ""
+"{apps} apps · {packages} packages · {installed} installed · {updates} "
+"updates\n"
+"{size} on disk"
+msgstr ""
+"Апликација: {apps} · пакета: {packages} · инсталирано: {installed} · "
+"ажурирања: {updates}\n"
+"На диску: {size}"
 
 #, rust-format
 msgid "Catalog updated {date} at {time}"
@@ -216,12 +505,24 @@ msgstr "Систем"
 msgid "Sound and video"
 msgstr "Звук и видео"
 
+#, rust-format
+msgid "The catalogue could not be updated. {reason}"
+msgstr "Каталог није могао да се ажурира. {reason}"
+
+msgid ""
+"One place for applications and system tools, whether they come from apk "
+"repositories or from flatpak."
+msgstr "Једно место за апликације и системске алате, било да долазе из репозиторијума apk или из flatpak."
+
 # Matched against installed GNOME translation catalogs.
 msgid "Application"
 msgstr "Програм"
 
 msgid "Open"
 msgstr "От_вори"
+
+msgid "Copy link"
+msgstr "Копирај линк"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Source"
@@ -231,8 +532,19 @@ msgstr "Извор"
 msgid "Screenshots"
 msgstr "Снимци екрана"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Previous screenshot"
+msgstr "Претходни снимак екрана"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Next screenshot"
+msgstr "Следећи снимак екрана"
+
 msgid "About this app"
 msgstr "О овој апликацији"
+
+msgid "Select a copy to manage it."
+msgstr "Изаберите примерак за управљање."
 
 msgid "Installed Copies"
 msgstr "Инсталиране копије"
@@ -240,17 +552,84 @@ msgstr "Инсталиране копије"
 msgid "Technical Details"
 msgstr "Технички детаљи"
 
+msgid "Already installed from another remote"
+msgstr "Већ инсталирано из другог удаљеног извора"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Update"
+msgstr "Ажурирај"
+
+msgid "Install Another Copy"
+msgstr "Инсталирај још једну копију"
+
 msgid "Screenshot unavailable"
 msgstr "Снимак екрана није доступан"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Update available"
+msgstr "Доступно је ажурирање"
+
+msgid "Kind"
+msgstr "Врста"
+
+msgid "Keywords"
+msgstr "Кључне речи"
+
+msgid "License"
+msgstr "Лиценца"
+
+msgid "Homepage"
+msgstr "Почетна страна"
+
+msgid "Commands"
+msgstr "Наредбе"
+
+msgid "Packages"
+msgstr "Пакети"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Application ID"
+msgstr "Идентификатор апликације"
+
+msgid "Find your next app for UFlinux."
+msgstr "Пронађите своју следећу апликацију за UFlinux."
+
+msgid "Featured Apps"
+msgstr "Издвојене апликације"
+
+msgid "Loading applications"
+msgstr "Учитавање апликација"
+
+msgid "The catalogue is being read."
+msgstr "Каталог се чита."
+
 msgid "Refresh Catalogue"
 msgstr "Обнови каталог"
+
+msgid "This is taking longer than usual. A mirror may be slow or offline."
+msgstr "Ово траје дуже него обично. Зеркало може бити споро или недоступно."
+
+msgid "No applications found"
+msgstr "Ниједна апликација није пронађена"
+
+msgid "Try a different search or category."
+msgstr "Покушајте другачију претрагу или категорију."
 
 msgid "No apps available"
 msgstr "Нема доступних апликација"
 
 msgid "Refresh the catalogue or check your repositories in Manage."
 msgstr "Обнови каталог или провери своје репозиторијуме у Менаџменту."
+
+msgid "Nothing installed yet"
+msgstr "Ништа још није инсталирано"
+
+msgid ""
+"Applications you install appear here, with the version that is on the "
+"machine."
+msgstr ""
+"Овде се појављују апликације које инсталирате, са верзијом која је на "
+"рачунару."
 
 msgid "No Results Found"
 msgstr "Нема резултата"
@@ -261,8 +640,19 @@ msgstr "Покушајте другачију претрагу."
 msgid "The catalogue has not been built yet"
 msgstr "Каталог још није изграђен"
 
+msgid ""
+"The store reads one file that a first refresh writes. Nothing has been "
+"downloaded and nothing has been installed yet."
+msgstr "Продавница чита једну датотеку коју пише прво освежавање. Ништа још није преузето ни инсталирано."
+
 msgid "Build the catalogue now"
 msgstr "Изгради каталог сада"
+
+msgid "Check for updates to build the catalogue."
+msgstr "Проверите ажурирања да изградите каталог."
+
+msgid "Press the button below to build it."
+msgstr "Притисните дугме испод да га изградите."
 
 #, rust-format
 msgid "{count} result"
@@ -324,8 +714,24 @@ msgstr "Проверавај ажурирања у позадини"
 msgid "At login, once you’re online. You can also refresh manually."
 msgstr "Приликом пријављивања, када си на мрежи. Такође можеш ручно освежити."
 
+msgid "Managed by UFlinux · enabled"
+msgstr "Управља UFlinux · укључено"
+
+msgid "Managed by UFlinux · off"
+msgstr "Управља UFlinux · искључено"
+
+#, rust-format
+msgid "{key} · {origin} · managed by the system"
+msgstr "{key} · {origin} · управља га систем"
+
 msgid "Flatpak installs"
 msgstr "Flatpak инсталације"
+
+msgid "All users"
+msgstr "Сви корисници"
+
+msgid "Only me"
+msgstr "Само ја"
 
 msgid "Check for available updates"
 msgstr "Проверавај доступна ажурирања"
@@ -333,14 +739,113 @@ msgstr "Проверавај доступна ажурирања"
 msgid "Check for updates"
 msgstr "Провери за ажурирања"
 
+msgid "Everything is up to date"
+msgstr "Све је ажурно"
+
+msgid "The next refresh will tell you if that stops being true."
+msgstr "Наредно освежавање ће вам рећи да ли је то и даље тачно."
+
+# Matched against installed GNOME translation catalogs.
+msgid "Update All"
+msgstr "Ажурирај све"
+
 msgid "No updates confirmed"
 msgstr "Ниједно ажурирање није потврђено"
 
 msgid "Nothing to update"
 msgstr "Нема чега да се ажурира"
 
+#, rust-format
+msgid "{updates} · {size} to download"
+msgstr "{updates} · {size} за преузимање"
+
+#, rust-format
+msgid "{base} · {sources} did not answer"
+msgstr "{base} · {sources} нису одговорили"
+
+#, rust-format
+msgid "{entries} entries · {updates} with an update · {size} read · {took}"
+msgstr ""
+"Уноса: {entries} · са ажурирањем: {updates} · прочитано: {size} · {took}"
+
+msgid "Refresh failed"
+msgstr "Освежавање није успело"
+
+#, rust-format
+msgid ""
+"the refresh helper is not installed at {path}, so the catalogue cannot be "
+"rebuilt"
+msgstr ""
+"помоћни програм за освежавање није инсталиран у {path}, па каталог не може "
+"поново да се изгради"
+
+#, rust-format
+msgid "the refresh helper exited with {status}"
+msgstr "помоћни програм за освежавање завршио је са статусом {status}"
+
+#, rust-format
+msgid "{error}; the first 200 bytes were: {bytes}"
+msgstr "{error}; првих 200 бајтова било је: {bytes}"
+
+#, rust-format
+msgid "version {version} · {size} to download · {origin}"
+msgstr "верзија {version} · за преузимање {size} · {origin}"
+
+#, rust-format
+msgid "version {version} · {size} to download · {origin} · {scope}"
+msgstr "верзија {version} · за преузимање {size} · {origin} · {scope}"
+
+#, rust-format
+msgid ""
+"version {installed} installed{installation} · {available} available · {size}"
+msgstr ""
+"верзија {installed} је инсталирана{installation} · доступна {available} · "
+"{size}"
+
+#, rust-format
+msgid "version {installed} installed{installation} · {size} on disk"
+msgstr "верзија {installed} је инсталирана{installation} · на диску {size}"
+
+# Matched against installed GNOME translation catalogs.
+msgid "System tool"
+msgstr "Системска алатка"
+
+msgid "Component"
+msgstr "Компонента"
+
 msgid "Search applications"
 msgstr "Претражи апликације"
+
+#, rust-format
+msgid ""
+"cannot reach the privileged helper ({reason}), so nothing can be installed"
+msgstr ""
+"није могуће приступити помоћном програму са повишеним привилегијама "
+"({reason}), па ништа не може да се инсталира"
+
+msgid "The system helper is unavailable."
+msgstr "Помоћни програм система није доступан."
+
+msgid "Invalid reply from the system helper."
+msgstr "Неважећи одговор од помоћног програма система."
+
+msgid "no system flatpak applications to update"
+msgstr "нема системских Flatpak апликација за ажурирање"
+
+#, rust-format
+msgid "{count} system flatpak application updated"
+msgid_plural "{count} system flatpak applications updated"
+msgstr[0] "Ажурирана је {count} системска Flatpak апликација"
+msgstr[1] "Ажуриране су {count} системске Flatpak апликације"
+msgstr[2] "Ажурирано је {count} системских Flatpak апликација"
+
+#, rust-format
+msgid ""
+"{bus} is not on the system bus: install uflinux-software-system to make "
+"changes"
+msgstr ""
+"{bus} није на системској магистрали: инсталирајте uflinux-software-system да "
+"бисте уносили измене"
 
 msgid "App store"
 msgstr "Апликациона продавница"
@@ -349,8 +854,7 @@ msgid "Find, install and update applications"
 msgstr "Пронађи, инсталирај и ажурирај апликације"
 
 msgid "app;store;install;update;upgrade;package;software;repository;"
-msgstr ""
-"ап;ликација;продавница;инсталирај;ажурирај;надогради;пакет;софтвер;репозиторијум;"
+msgstr "ап;ликација;продавница;инсталирај;ажурирај;надогради;пакет;софтвер;репозиторијум;"
 
 msgid "Install applications and the packages they need"
 msgstr "Инсталирај апликације и пакете који су им потребни"
@@ -382,8 +886,8 @@ msgstr "Додај, искључи или уклони репозиторију�
 msgid ""
 "Authentication is required to change which repositories this machine uses"
 msgstr ""
-"Потребна је аутентификација за промену тога које репозиторијуме овај рачунар"
-" користи"
+"Потребна је аутентификација за промену тога које репозиторијуме овај рачунар "
+"користи"
 
 msgid "Install an Alpine package with an unverified signature"
 msgstr "Инсталирај Alpine пакет са непровереним потписом"
@@ -392,8 +896,8 @@ msgid ""
 "Administrator authorization is required to install an unverified Alpine "
 "package"
 msgstr ""
-"Потребна је администраторска ауторизација за инсталирање непровереног Alpine"
-" пакета"
+"Потребна је администраторска ауторизација за инсталирање непровереног Alpine "
+"пакета"
 
 msgid "Find, install and update applications on UFlinux"
 msgstr "Пронађи, инсталирај и ажурирај апликације на UFlinux"
@@ -406,15 +910,15 @@ msgid ""
 msgstr ""
 "Једна листа ономе што се може ставити на овај рачунар, без обзира из којег "
 "репозиторијума потиче. Апликација коју нуди више од једног извора јесте "
-"један запис са избором где да се узме, а запис наводи који извор би користио"
-" и зашто."
+"један запис са избором где да се узме, а запис наводи који извор би користио "
+"и зашто."
 
 msgid ""
 "The store answers appstream:// links. A link naming a component id, from a "
 "website or from another program, opens that application's page here rather "
 "than being handed to a browser, and the command line takes the same "
-"reference; an id this machine's catalogue does not know is answered by saying"
-" so, on the page you were already looking at."
+"reference; an id this machine's catalogue does not know is answered by "
+"saying so, on the page you were already looking at."
 msgstr ""
 "Продавница одговара на линкове appstream://. Линк који наводи идентификатор "
 "компоненте, са веб-сајта или из другог програма, отвара овде страницу те "
@@ -442,8 +946,8 @@ msgid ""
 "that user's own installation, with no authorisation asked for"
 msgstr ""
 "Флатпак апликација се уместо тога може инсталирати само за тренутног "
-"корисника, у том корисниковом сопственом инсталационом окружењу, без тражења"
-" овлашћења"
+"корисника, у том корисниковом сопственом инсталационом окружењу, без тражења "
+"овлашћења"
 
 msgid "An updates page listing what has a newer version and where from"
 msgstr "Страница ажурирања која наводи шта има новију верзију и одакле"

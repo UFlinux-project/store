@@ -120,18 +120,21 @@ impl Report {
     /// The line the toast shows. Long on purpose: the person pressed Refresh to find out
     /// what was new, and "done" is not what they asked.
     pub fn summary(&self) -> String {
-        let base = format!(
-            "{} entries · {} with an update · {} read · {}",
-            self.entries,
-            self.updates,
-            ufstore_catalog::entry::human_bytes(self.downloaded_bytes),
-            human_duration(self.took),
-        );
+        let base = crate::tr("{entries} entries · {updates} with an update · {size} read · {took}")
+            .replace("{entries}", &self.entries.to_string())
+            .replace("{updates}", &self.updates.to_string())
+            .replace(
+                "{size}",
+                &ufstore_catalog::entry::human_bytes(self.downloaded_bytes),
+            )
+            .replace("{took}", &human_duration(self.took));
         let failed: Vec<&str> = self.failures().map(|source| source.key.as_str()).collect();
         if failed.is_empty() {
             base
         } else {
-            format!("{base} · {} did not answer", failed.join(", "))
+            crate::tr("{base} · {sources} did not answer")
+                .replace("{base}", &base)
+                .replace("{sources}", &failed.join(", "))
         }
     }
 
@@ -196,7 +199,10 @@ pub fn run_local() -> Result<Report> {
     if let Some(source) = report.failures().find(|source| source.key == "refresh") {
         return Err(Error::parse(
             "catalogue",
-            source.message.as_deref().unwrap_or("Refresh failed"),
+            source
+                .message
+                .as_deref()
+                .unwrap_or(crate::ui::mark("Refresh failed")),
         ));
     }
     Ok(report)
@@ -208,10 +214,12 @@ fn run_with(options: &[&str], mut progress: impl FnMut(String)) -> Result<Report
 
     let path = helper_path();
     if !path.is_file() {
-        return Err(Error::unsupported(format!(
-            "the refresh helper is not installed at {}, so the catalogue cannot be rebuilt",
-            path.display()
-        )));
+        return Err(Error::unsupported(
+            crate::tr(
+                "the refresh helper is not installed at {path}, so the catalogue cannot be rebuilt",
+            )
+            .replace("{path}", &path.display().to_string()),
+        ));
     }
     let mut child = Command::new(path)
         .arg("--json")
@@ -253,7 +261,8 @@ fn run_with(options: &[&str], mut progress: impl FnMut(String)) -> Result<Report
         // Non-zero with nothing named: the helper itself failed, and whatever it printed is
         // the best evidence of why.
         let reason = if stderr.trim().is_empty() {
-            format!("the refresh helper exited with {status}")
+            crate::tr("the refresh helper exited with {status}")
+                .replace("{status}", &status.to_string())
         } else {
             stderr
         };
@@ -303,10 +312,9 @@ pub fn parse(text: &str) -> Result<Report> {
     let json: Json = serde_json::from_str(text.trim()).map_err(|error| {
         Error::parse(
             "the refresh helper's report",
-            format!(
-                "{error}; the first 200 bytes were: {}",
-                text.chars().take(200).collect::<String>()
-            ),
+            crate::tr("{error}; the first 200 bytes were: {bytes}")
+                .replace("{error}", &error.to_string())
+                .replace("{bytes}", &text.chars().take(200).collect::<String>()),
         )
     })?;
     Ok(Report {

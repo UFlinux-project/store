@@ -60,6 +60,8 @@ fn main() -> ExitCode {
 }
 
 fn tr(message: &str) -> String {
-    if message.is_empty() { return String::new(); }
+    if message.is_empty() {
+        return String::new();
+    }
     gettextrs::dgettext("uflinux-software", message)
 }

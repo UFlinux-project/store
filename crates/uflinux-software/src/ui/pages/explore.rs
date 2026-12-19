@@ -1,4 +1,6 @@
+use std::cell::Cell;
 use std::cell::RefCell;
+use std::rc::Rc;
 use std::rc::Weak;
 
 use adw::prelude::*;
@@ -20,6 +22,9 @@ pub struct Explore {
     heading: gtk::Label,
     list: RowList,
     store: Weak<Store>,
+    /// Set until the first answer for this page arrives, which is what decides whether the
+    /// page shows its waiting state or its answer.
+    waiting: Rc<Cell<bool>>,
 }
 
 impl Explore {
@@ -30,8 +35,11 @@ impl Explore {
         let body = gtk::Box::new(gtk::Orientation::Vertical, 18);
         body.add_css_class("ufs-page");
         let intro = gtk::Box::new(gtk::Orientation::Vertical, 4);
-        intro.append(&heading("Discover", "title-1"));
-        intro.append(&heading("Find your next app for UFlinux.", "dim-label"));
+        intro.append(&heading(crate::ui::mark("Discover"), "title-1"));
+        intro.append(&heading(
+            crate::ui::mark("Find your next app for UFlinux."),
+            "dim-label",
+        ));
         body.append(&intro);
         let featured = gtk::Box::new(gtk::Orientation::Horizontal, 12);
         featured.set_homogeneous(true);
@@ -39,7 +47,9 @@ impl Explore {
         secondary.set_homogeneous(true);
         body.append(&featured);
         let section = gtk::Box::new(gtk::Orientation::Horizontal, 8);
-        let title = heading("Featured Apps", "title-2");
+        // Marked rather than passed as a bare literal: `heading` translates what it is
+        // given, and the extractor only sees a string it can find in the source.
+        let title = heading(crate::ui::mark("Featured Apps"), "title-2");
         title.set_hexpand(true);
         section.append(&title);
         body.append(&section);
@@ -93,12 +103,63 @@ impl Explore {
         }
         widget.add_named(&preview, Some("discover"));
 
+        // The first answer has not arrived yet, and a page that shows nothing reads as a shop
+        // with nothing in it. So the waiting page is what the stack opens on, and the slow
+        // sentence arrives under it if the mirror is slow: a spinner alone cannot tell a
+        // download in progress from a repository that will not answer.
+        let waiting = adw::StatusPage::new();
+        waiting.set_icon_name(Some("system-software-install-symbolic"));
+        waiting.set_title(&crate::tr(crate::ui::mark("Loading applications")));
+        waiting.set_description(Some(&crate::tr(crate::ui::mark(
+            "The catalogue is being read.",
+        ))));
+        let waiting_box = gtk::Box::new(gtk::Orientation::Vertical, 12);
+        waiting_box.set_halign(gtk::Align::Center);
+        let spinner = adw::Spinner::new();
+        spinner.set_halign(gtk::Align::Center);
+        spinner.set_size_request(28, 28);
+        waiting_box.append(&spinner);
+        let retry = gtk::Button::with_label(&crate::tr("Refresh Catalogue"));
+        retry.set_halign(gtk::Align::Center);
+        retry.add_css_class("suggested-action");
+        retry.add_css_class("pill");
+        retry.set_visible(false);
+        let waiting_store = store.clone();
+        retry.connect_clicked(move |_| {
+            if let Some(store) = waiting_store.upgrade() {
+                store.refresh_now();
+            }
+        });
+        waiting_box.append(&retry);
+        waiting.set_child(Some(&waiting_box));
+        let still_waiting = Rc::new(Cell::new(true));
+        {
+            let still_waiting = Rc::clone(&still_waiting);
+            let waiting = waiting.downgrade();
+            let retry = retry.downgrade();
+            glib::timeout_add_local_once(std::time::Duration::from_secs(30), move || {
+                if !still_waiting.get() {
+                    return;
+                }
+                let (Some(waiting), Some(retry)) = (waiting.upgrade(), retry.upgrade()) else {
+                    return;
+                };
+                waiting.set_description(Some(&crate::tr(crate::ui::mark(
+                    "This is taking longer than usual. A mirror may be slow or offline.",
+                ))));
+                retry.set_visible(true);
+            });
+        }
+        widget.add_named(&waiting, Some("waiting"));
+        widget.set_visible_child_name("waiting");
+
         let activate = store.clone();
         let refresh = store.clone();
         let more = store.clone();
-        let list = RowList::grid(
-            "No applications found",
-            "Try a different search or category.",
+        let wider = store.clone();
+        let mut list = RowList::grid(
+            crate::ui::mark("No applications found"),
+            crate::ui::mark("Try a different search or category."),
             move |id| {
                 if let Some(store) = activate.upgrade() {
                     store.open_entry(&id);
@@ -115,9 +176,17 @@ impl Explore {
                 }
             },
         );
+        // A search that found nothing among applications can still find the package
+        // underneath one, and turning that on is the only way out of this page that the
+        // store actually has.
+        list.on_widen(move || {
+            if let Some(store) = wider.upgrade() {
+                store.set_show_all(true);
+            }
+        });
         let catalogue = gtk::Box::new(gtk::Orientation::Vertical, 12);
         catalogue.add_css_class("ufs-page");
-        let heading = heading("All Apps", "title-1");
+        let heading = heading(crate::ui::mark("All Apps"), "title-1");
         catalogue.append(&heading);
         catalogue.append(list.widget());
         widget.add_named(&catalogue, Some("catalogue"));
@@ -132,6 +201,7 @@ impl Explore {
             heading,
             list,
             store,
+            waiting: still_waiting,
         }
     }
 
@@ -142,7 +212,13 @@ impl Explore {
         &self.list
     }
     pub fn show_discover(&self) {
-        self.widget.set_visible_child_name("discover");
+        // Before the first answer the waiting page is the true state of this one, whatever
+        // brought the person here.
+        self.widget.set_visible_child_name(if self.waiting.get() {
+            "waiting"
+        } else {
+            "discover"
+        });
     }
     pub fn show_catalogue(&self, title: &str) {
         self.heading.set_label(title);
@@ -150,6 +226,14 @@ impl Explore {
     }
 
     pub fn set_featured(&self, rows: &[FeaturedApp]) {
+        if self.waiting.get() {
+            self.waiting.set(false);
+            // Only from the waiting page: a person already reading a category list is not
+            // pulled back to the front of the shop because an answer arrived.
+            if self.widget.visible_child_name().as_deref() == Some("waiting") {
+                self.widget.set_visible_child_name("discover");
+            }
+        }
         if self.displayed.borrow().as_deref() == Some(rows) {
             return;
         }
@@ -177,9 +261,9 @@ impl Explore {
             let status = adw::StatusPage::new();
             status.set_icon_name(Some("system-software-install-symbolic"));
             status.set_title(&crate::tr("No apps available"));
-            status.set_description(Some(
-                &crate::tr("Refresh the catalogue or check your repositories in Manage."),
-            ));
+            status.set_description(Some(&crate::tr(
+                "Refresh the catalogue or check your repositories in Manage.",
+            )));
             refresh.add_css_class("suggested-action");
             refresh.add_css_class("pill");
             refresh.set_halign(gtk::Align::Center);
@@ -338,7 +422,7 @@ fn card_copy(row: &RowData, hero: bool, icon: bool) -> gtk::Box {
 }
 
 fn heading(title: &str, class: &str) -> gtk::Label {
-    let label = gtk::Label::new(Some(title));
+    let label = gtk::Label::new(Some(&crate::tr(title)));
     label.add_css_class(class);
     label.set_xalign(0.0);
     label.set_wrap(true);

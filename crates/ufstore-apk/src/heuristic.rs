@@ -542,6 +542,7 @@ mod tests {
             package: None,
             project_license: None,
             urls: Vec::new(),
+            l10n_domain: None,
             source: None,
         };
         let verdict = classify(&record, Some(&meta), None);

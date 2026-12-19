@@ -2,6 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: uflinux-software\n"
+"Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: 2026-12-15 00:00+0000\n"
 "Last-Translator: UFLinux contributors\n"
 "Language-Team: Urdu\n"
@@ -17,8 +18,10 @@ msgstr "ہر ریپوزٹری نے جواب دیا"
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
 "\n"
-"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review them for installation.\n"
+"Opens the software store. A component id, or an appstream:// link naming "
+"one, opens\n"
+"that application's page. Open Alpine .apk and .flatpakref files to review "
+"them for installation.\n"
 "\n"
 "Options:\n"
 "  -h, --help           Show this help\n"
@@ -28,8 +31,10 @@ msgid ""
 msgstr ""
 "استعمال: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
 "\n"
-" سافٹ ویئر اسٹور کھولتا ہے۔ کوئی کمپوننٹ آئی ڈی، یا appstream:// لنک جو کسی کمپوننٹ کا نام بتاتا ہو،\n"
-" اس ایپلیکیشن کا صفحہ کھولتا ہے۔ Alpine .apk اور .flatpakref فائلیں انسٹالیشن کے لیے جائزہ لینے کے لیے کھولیں۔\n"
+" سافٹ ویئر اسٹور کھولتا ہے۔ کوئی کمپوننٹ آئی ڈی، یا appstream:// لنک جو کسی "
+"کمپوننٹ کا نام بتاتا ہو،\n"
+" اس ایپلیکیشن کا صفحہ کھولتا ہے۔ Alpine .apk اور .flatpakref فائلیں "
+"انسٹالیشن کے لیے جائزہ لینے کے لیے کھولیں۔\n"
 "\n"
 " آپشنز:\n"
 "  -h, --help           یہ مدد دکھائیں\n"
@@ -37,17 +42,133 @@ msgstr ""
 "      --show ID        کسی ایک ایپلیکیشن کا صفحہ کھولیں\n"
 "      --install ID     وہ صفحہ کھولیں اور ایپلیکیشن انسٹال کریں\n"
 
+#, rust-format
+msgid "This store shows one application at a time, so {list} was left closed."
+msgstr "یہ اسٹور ایک وقت میں ایک ایپ دکھاتا ہے، اس لیے {list} بند ہی رہی۔"
+
+#, rust-format
+msgid "{word} is not an option this store has; --help lists the ones it does."
+msgstr "{word} اس اسٹور کا اختیار نہیں؛ دستیاب اختیارات --help میں درج ہیں۔"
+
+#, rust-format
+msgid ""
+"{flag} names an application and needs one after it, as in {flag} "
+"org.gimp.GIMP."
+msgstr ""
+"{flag} ایک ایپ کا نام بتاتا ہے اور اس کے بعد نام درکار ہے، جیسے {flag} "
+"org.gimp.GIMP۔"
+
+#, rust-format
+msgid "the server answered {status}"
+msgstr "سرور نے {status} جواب دیا"
+
+#, rust-format
+msgid "said {type} rather than sending a picture"
+msgstr "تصویر بھیجنے کے بجائے {type} کہا"
+
 msgid "Tasks"
 msgstr "کام"
 
 msgid "Loading catalogue"
 msgstr "کیٹلاگ لوڈ کرنا"
 
+#, rust-format
+msgid "Tasks · {title} · {percent}%"
+msgstr "کام · {title} · {percent}%"
+
+#, rust-format
+msgid "Tasks · {title}"
+msgstr "کام · {title}"
+
+msgid "Tasks · Loading catalogue"
+msgstr "کام · کیٹلاگ لوڈ ہو رہا ہے"
+
+msgid "No operations in progress"
+msgstr "کوئی آپریشن جاری نہیں"
+
 msgid "The operation stopped unexpectedly."
 msgstr "یہ آپریشن غیر متوقع طور پر رک گیا۔"
 
 msgid "Could not start the operation."
 msgstr "آپریشن شروع نہیں کیا جا سکا۔"
+
+msgid "GNU Affero General Public License v3.0"
+msgstr "GNU Affero عمومی پبلک لائسنس v3.0"
+
+msgid "GNU Affero General Public License v3.0 or later"
+msgstr "GNU Affero عمومی پبلک لائسنس v3.0 یا اس کے بعد"
+
+msgid "Apache License 2.0"
+msgstr "Apache لائسنس 2.0"
+
+msgid "Artistic License 2.0"
+msgstr "Artistic لائسنس 2.0"
+
+msgid "BSD 2-Clause License"
+msgstr "BSD 2 شقوں والا لائسنس"
+
+msgid "BSD 3-Clause License"
+msgstr "BSD 3 شقوں والا لائسنس"
+
+msgid "Creative Commons Attribution 3.0"
+msgstr "Creative Commons انتساب 3.0"
+
+msgid "Creative Commons Attribution 4.0"
+msgstr "Creative Commons انتساب 4.0"
+
+msgid "Creative Commons Zero v1.0 Universal"
+msgstr "Creative Commons Zero v1.0 عالمگیر"
+
+msgid "Eclipse Public License 2.0"
+msgstr "Eclipse پبلک لائسنس 2.0"
+
+msgid "European Union Public License 1.2"
+msgstr "European Union پبلک لائسنس 1.2"
+
+msgid "GNU Free Documentation License 1.3 or later"
+msgstr "GNU آزاد دستاویز لائسنس 1.3 یا اس کے بعد"
+
+msgid "GNU General Public License v2.0"
+msgstr "GNU عمومی پبلک لائسنس v2.0"
+
+msgid "GNU General Public License v2.0 or later"
+msgstr "GNU عمومی پبلک لائسنس v2.0 یا اس کے بعد"
+
+msgid "GNU General Public License v3.0"
+msgstr "GNU عمومی پبلک لائسنس v3.0"
+
+msgid "GNU General Public License v3.0 or later"
+msgstr "GNU عمومی پبلک لائسنس v3.0 یا اس کے بعد"
+
+msgid "ISC License"
+msgstr "ISC لائسنس"
+
+msgid "GNU Lesser General Public License v2.1"
+msgstr "GNU اقل عمومی پبلک لائسنس v2.1"
+
+msgid "GNU Lesser General Public License v2.1 or later"
+msgstr "GNU اقل عمومی پبلک لائسنس v2.1 یا اس کے بعد"
+
+msgid "GNU Lesser General Public License v3.0"
+msgstr "GNU اقل عمومی پبلک لائسنس v3.0"
+
+msgid "GNU Lesser General Public License v3.0 or later"
+msgstr "GNU اقل عمومی پبلک لائسنس v3.0 یا اس کے بعد"
+
+msgid "MIT License"
+msgstr "MIT لائسنس"
+
+msgid "Mozilla Public License 2.0"
+msgstr "Mozilla پبلک لائسنس 2.0"
+
+msgid "SIL Open Font License 1.1"
+msgstr "SIL کھلا فونٹ لائسنس 1.1"
+
+msgid "Public Domain Unlicense"
+msgstr "پبلک ڈومین Unlicense"
+
+msgid "zlib License"
+msgstr "zlib لائسنس"
 
 msgid "Install from File"
 msgstr "فائل سے انسٹال کریں"
@@ -63,6 +184,9 @@ msgstr "یہ AppStream لنک کسی ایپلیکیشن کی شناخت نہیں
 
 msgid "Choose a local installation file."
 msgstr "کوئی مقامی انسٹالیشن فائل منتخب کریں۔"
+
+msgid "The file inspection worker stopped."
+msgstr "فائل معائنہ کرنے والا عمل رُک گیا۔"
 
 msgid "File Could Not Be Opened"
 msgstr "فائل کھولی نہیں جا سکی"
@@ -104,12 +228,75 @@ msgstr ""
 msgid "Installing {name}"
 msgstr "انسٹال کر رہا ہے {name}"
 
+msgid "Installing"
+msgstr "انسٹال ہو رہا ہے"
+
 #, rust-format
 msgid "{name} installed"
 msgstr "{name} انسٹال ہو گیا"
 
 msgid "Refreshing installed apps"
 msgstr "انسٹال شدہ ایپس کو تازہ کر رہا ہے"
+
+msgid "Finishing…"
+msgstr "مکمل ہو رہا ہے…"
+
+#, rust-format
+msgid "This APK is built for {architecture}."
+msgstr "یہ APK ‏{architecture} کے لیے بنایا گیا ہے۔"
+
+#, rust-format
+msgid ""
+"Alpine package {version} ({architecture})\n"
+"Install for all users\n"
+"\n"
+"{summary}"
+msgstr ""
+"Alpine پیکیج {version} ({architecture})\n"
+"تمام صارفین کے لیے انسٹال کریں\n"
+"\n"
+"{summary}"
+
+#, rust-format
+msgid ""
+"Flatpak branch {branch}\n"
+"Install for {location}\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"Flatpak برانچ {branch}\n"
+"{location} کے لیے انسٹال کریں\n"
+"\n"
+"انسٹالیشن یہ ذخیرہ شامل کر سکتی ہے:\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may also add this runtime repository:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"انسٹالیشن یہ رن ٹائم ذخیرہ بھی شامل کر سکتی ہے:\n"
+"{runtime}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The runtime repository could not be reviewed:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"رن ٹائم ذخیرے کا جائزہ نہیں لیا جا سکا:\n"
+"{runtime}"
+
+msgid "Choose an Alpine .apk or a .flatpakref file."
+msgstr "Alpine .apk یا .flatpakref فائل منتخب کریں۔"
 
 msgid "Toggle Sidebar"
 msgstr "سائیڈ بار کو آن/آف کریں"
@@ -138,18 +325,61 @@ msgstr "زمروں"
 msgid "Store"
 msgstr "اسٹور"
 
+msgid "App Overview"
+msgstr "ایپ کا جائزہ"
+
+msgid "Some repositories could not be refreshed. Results may be out of date."
+msgstr "کچھ ریپوزٹریز تازہ نہیں ہو سکیں۔ نتائج پرانے ہو سکتے ہیں."
+
 msgid "Retry"
 msgstr "دوبارہ کوشش کریں"
+
+#, rust-format
+msgid ""
+"The preferences file could not be read, so the defaults are in use: {reason}"
+msgstr ""
+"ترجیحات کی فائل پڑھی نہیں جا سکی، اس لیے طے شدہ ترتیبات استعمال ہو رہی ہیں: "
+"{reason}"
+
+msgid "The system service is unavailable. System-wide changes are disabled."
+msgstr "سسٹم سروس دستیاب نہیں۔ پورے سسٹم کی تبدیلیاں غیر فعال ہیں."
 
 msgid ""
 "This app is already installed or unavailable from the configured sources."
 msgstr "یہ ایپ پہلے ہی انسٹال ہے یا کنفیگر شدہ سورسز سے دستیاب نہیں ہے۔"
 
+#, rust-format
+msgid "No application named {name} is known to this catalogue."
+msgstr "اس فہرست میں {name} نام کی کوئی ایپ نہیں ہے۔"
+
 msgid "That application is not in the catalogue any more."
 msgstr "وہ ایپلیکیشن اب کیٹلاگ میں موجود نہیں ہے۔"
 
+msgid "Refresh to build the catalogue."
+msgstr "کیٹلاگ بنانے کے لیے تازہ کریں."
+
 msgid "Apps and Packages"
 msgstr "ایپس اور پیکجز"
+
+msgid "Search installed software"
+msgstr "انسٹال شدہ سافٹ ویئر تلاش کریں"
+
+msgid "Search apps and packages"
+msgstr "ایپس اور پیکجز تلاش کریں"
+
+msgid "Search apps"
+msgstr "ایپس تلاش کریں"
+
+msgid "Search Results"
+msgstr "تلاش کے نتائج"
+
+#, rust-format
+msgid "Remove {name}?"
+msgstr "{name} ہٹا دیں؟"
+
+#, rust-format
+msgid "Remove {name} from {source}? Other installed copies will be kept."
+msgstr "{source} سے {name} ہٹا دیں؟ انسٹال شدہ دوسری نقول برقرار رہیں گی۔"
 
 msgid "Remove"
 msgstr "ہٹائیں"
@@ -157,14 +387,68 @@ msgstr "ہٹائیں"
 msgid "Another change is still running."
 msgstr "ایک اور تبدیلی اب بھی جاری ہے۔"
 
+#, rust-format
+msgid "Packages: {reason}"
+msgstr "پیکیجز: {reason}"
+
+#, rust-format
+msgid "System Flatpak: {reason}"
+msgstr "سسٹم Flatpak: {reason}"
+
+msgid "no flatpak applications to update"
+msgstr "اپ ڈیٹ کرنے کے لیے کوئی flatpak ایپ نہیں"
+
+#, rust-format
+msgid "{count} flatpak application updated"
+msgid_plural "{count} flatpak applications updated"
+msgstr[0] "{count} flatpak ایپ اپ ڈیٹ ہوئی"
+msgstr[1] "{count} flatpak ایپس اپ ڈیٹ ہوئیں"
+
+#, rust-format
+msgid "flatpak: {reason}"
+msgstr "flatpak: {reason}"
+
 msgid "Something else is still running."
 msgstr "کوئی اور چیز اب بھی جاری ہے۔"
+
+#, rust-format
+msgid "Adding {url}"
+msgstr "{url} شامل کیا جا رہا ہے"
+
+#, rust-format
+msgid "{words} · refresh the catalogue to see what it offers"
+msgstr "{words} · دستیاب چیزیں دیکھنے کے لیے فہرست تازہ کریں"
+
+#, rust-format
+msgid "{url} added to your own installation"
+msgstr "{url} آپ کی ذاتی انسٹالیشن میں شامل کیا گیا"
+
+#, rust-format
+msgid "Removing {name}"
+msgstr "{name} ہٹایا جا رہا ہے"
+
+#, rust-format
+msgid "{name} removed from your own installation"
+msgstr "{name} آپ کی ذاتی انسٹالیشن سے ہٹا دیا گیا"
 
 msgid "Could not save preferences."
 msgstr "ترجیحات محفوظ نہیں کی جا سکیں۔"
 
+msgid "Link copied"
+msgstr "لنک کاپی ہو گیا"
+
 msgid "No launcher was found for this Alpine package."
 msgstr "اس Alpine پیکج کے لیے کوئی لانچر نہیں ملا۔"
+
+#, rust-format
+msgid ""
+"{apps} apps · {packages} packages · {installed} installed · {updates} "
+"updates\n"
+"{size} on disk"
+msgstr ""
+"{apps} ایپس · {packages} پیکیجز · {installed} انسٹال شدہ · {updates} اپ "
+"ڈیٹس\n"
+"ڈسک پر {size}"
 
 #, rust-format
 msgid "Catalog updated {date} at {time}"
@@ -203,11 +487,23 @@ msgstr "سسٹم"
 msgid "Sound and video"
 msgstr "آواز اور ویڈیو"
 
+#, rust-format
+msgid "The catalogue could not be updated. {reason}"
+msgstr "فہرست اپ ڈیٹ نہیں ہو سکی۔ {reason}"
+
+msgid ""
+"One place for applications and system tools, whether they come from apk "
+"repositories or from flatpak."
+msgstr "ایپس اور سسٹم ٹولز کے لیے ایک جگہ، چاہہ وہ apk ریپوزٹریز سے آئیں یا flatpak سے."
+
 msgid "Application"
 msgstr "ایپلیکیشن"
 
 msgid "Open"
 msgstr "کھولیں"
+
+msgid "Copy link"
+msgstr "لنک کاپی کریں"
 
 msgid "Source"
 msgstr "ماخذ"
@@ -215,8 +511,17 @@ msgstr "ماخذ"
 msgid "Screenshots"
 msgstr "اسکرین شاٹس"
 
+msgid "Previous screenshot"
+msgstr "پچھلی سکرین شاٹ"
+
+msgid "Next screenshot"
+msgstr "اگلی سکرین شاٹ"
+
 msgid "About this app"
 msgstr "اس ایپ کے بارے میں"
+
+msgid "Select a copy to manage it."
+msgstr "انتظام کے لیے ایک نقل منتخب کریں۔"
 
 msgid "Installed Copies"
 msgstr "نصب شدہ کاپیاں"
@@ -224,17 +529,80 @@ msgstr "نصب شدہ کاپیاں"
 msgid "Technical Details"
 msgstr "تکنیکی تفصیلات"
 
+msgid "Already installed from another remote"
+msgstr "دوسرے ریموٹ سے پہلے ہی انسٹال ہے"
+
+msgid "Update"
+msgstr "اپ ڈیٹ کریں"
+
+msgid "Install Another Copy"
+msgstr "ایک اور کاپی انسٹال کریں"
+
 msgid "Screenshot unavailable"
 msgstr "اسکرین شاٹ دستیاب نہیں"
 
+msgid "Update available"
+msgstr "اپ ڈیٹ دستیاب ہے"
+
+msgid "Kind"
+msgstr "قسم"
+
+msgid "Keywords"
+msgstr "کلیدی الفاظ"
+
+msgid "License"
+msgstr "لائسنس"
+
+msgid "Homepage"
+msgstr "ہوم پیج"
+
+msgid "Commands"
+msgstr "کمانڈز"
+
+msgid "Packages"
+msgstr "پیکجز"
+
+msgid "Application ID"
+msgstr "ایپلیکیشن شناخت"
+
+msgid "Find your next app for UFlinux."
+msgstr "UFlinux کے لیے اپنی اگلی ایپ تلاش کریں۔"
+
+msgid "Featured Apps"
+msgstr "نمایاں ایپس"
+
+msgid "Loading applications"
+msgstr "ایپلیکیشنز لوڈ ہو رہی ہیں"
+
+msgid "The catalogue is being read."
+msgstr "کیٹلاگ پڑھا جا رہا ہے."
+
 msgid "Refresh Catalogue"
 msgstr "کیٹلاگ تازہ کریں"
+
+msgid "This is taking longer than usual. A mirror may be slow or offline."
+msgstr "اس میں معمول سے زیادہ وقت لگ رہا ہے. کوئی آئینہ سست یا آف لائن ہو سکتا ہے."
+
+msgid "No applications found"
+msgstr "کوئی ایپلیکیشن نہیں ملی"
+
+msgid "Try a different search or category."
+msgstr "متبادل تلاش یا زمرہ آزمائیں۔"
 
 msgid "No apps available"
 msgstr "کوئی ایپس دستیاب نہیں"
 
 msgid "Refresh the catalogue or check your repositories in Manage."
 msgstr "کیٹلاگ تازہ کریں یا مینج میں اپنے ریپوزٹریز چیک کریں۔"
+
+msgid "Nothing installed yet"
+msgstr "ابھی کچھ انسٹال نہیں ہوا"
+
+msgid ""
+"Applications you install appear here, with the version that is on the "
+"machine."
+msgstr ""
+"آپ جو ایپس انسٹال کرتے ہیں وہ یہاں نظر آئیں گی، مشین پر موجود ورژن کے ساتھ۔"
 
 msgid "No Results Found"
 msgstr "کوئی نتائج نہیں ملے"
@@ -245,8 +613,19 @@ msgstr "متبادل تلاش کریں۔"
 msgid "The catalogue has not been built yet"
 msgstr "کیٹلاگ ابھی تک بنایا نہیں گیا"
 
+msgid ""
+"The store reads one file that a first refresh writes. Nothing has been "
+"downloaded and nothing has been installed yet."
+msgstr "اسٹور ایک ہی فائل پڑھتا ہے جو پہلی تازہ کاری لکھتی ہے. ابھی تک کچھ ڈاؤن لوڈ نہیں ہوا اور نہ ہی کچھ انسٹال ہوا."
+
 msgid "Build the catalogue now"
 msgstr "ابھی کیٹلاگ بنائیں"
+
+msgid "Check for updates to build the catalogue."
+msgstr "کیٹلاگ بنانے کے لیے اپ ڈیٹس کی جانچ کریں."
+
+msgid "Press the button below to build it."
+msgstr "اسے بنانے کے لیے نیچے دیے بٹن کو دبائیں."
 
 #, rust-format
 msgid "{count} result"
@@ -304,8 +683,24 @@ msgid "At login, once you’re online. You can also refresh manually."
 msgstr ""
 "لاگ ان کے وقت، جب آپ آن لائن ہوں۔ آپ دستی طور پر بھی ریفریش کر سکتے ہیں۔"
 
+msgid "Managed by UFlinux · enabled"
+msgstr "UFlinux کے ذریعے منتظم · فعال"
+
+msgid "Managed by UFlinux · off"
+msgstr "UFlinux کے ذریعے منتظم · بند"
+
+#, rust-format
+msgid "{key} · {origin} · managed by the system"
+msgstr "{key} · {origin} · سسٹم کے ذریعے منتظم"
+
 msgid "Flatpak installs"
 msgstr "Flatpak انسٹال کرتا ہے"
+
+msgid "All users"
+msgstr "تمام صارفین"
+
+msgid "Only me"
+msgstr "صرف میں"
 
 msgid "Check for available updates"
 msgstr "دستیاب اپ ڈیٹس کی جانچ کریں"
@@ -313,14 +708,108 @@ msgstr "دستیاب اپ ڈیٹس کی جانچ کریں"
 msgid "Check for updates"
 msgstr "اپ ڈیٹس کی جانچ کریں"
 
+msgid "Everything is up to date"
+msgstr "سب کچھ تازہ ترین ہے"
+
+msgid "The next refresh will tell you if that stops being true."
+msgstr "اگلی ریفریش میں پتہ چلے گا کہ یہ بات اب بھی درست ہے یا نہیں۔"
+
+msgid "Update All"
+msgstr "سب اپ ڈیٹ کریں"
+
 msgid "No updates confirmed"
 msgstr "کوئی اپ ڈیٹ تصدیق نہیں ہوا"
 
 msgid "Nothing to update"
 msgstr "اپ ڈیٹ کرنے کے لیے کچھ نہیں"
 
+#, rust-format
+msgid "{updates} · {size} to download"
+msgstr "{updates} · ڈاؤن لوڈ کے لیے {size}"
+
+#, rust-format
+msgid "{base} · {sources} did not answer"
+msgstr "{base} · {sources} نے جواب نہیں دیا"
+
+#, rust-format
+msgid "{entries} entries · {updates} with an update · {size} read · {took}"
+msgstr ""
+"{entries} اندراجات · {updates} کے لیے اپ ڈیٹ ہے · {size} پڑھا گیا · {took}"
+
+msgid "Refresh failed"
+msgstr "تازہ کاری ناکام"
+
+#, rust-format
+msgid ""
+"the refresh helper is not installed at {path}, so the catalogue cannot be "
+"rebuilt"
+msgstr ""
+"تازہ کاری کا معاون {path} پر انسٹال نہیں، اس لیے فہرست دوبارہ نہیں بنائی جا "
+"سکتی"
+
+#, rust-format
+msgid "the refresh helper exited with {status}"
+msgstr "تازہ کاری کا معاون {status} کے ساتھ بند ہوا"
+
+#, rust-format
+msgid "{error}; the first 200 bytes were: {bytes}"
+msgstr "{error}؛ پہلے 200 بائٹس یہ تھے: {bytes}"
+
+#, rust-format
+msgid "version {version} · {size} to download · {origin}"
+msgstr "ورژن {version} · ڈاؤن لوڈ کے لیے {size} · {origin}"
+
+#, rust-format
+msgid "version {version} · {size} to download · {origin} · {scope}"
+msgstr "ورژن {version} · ڈاؤن لوڈ کے لیے {size} · {origin} · {scope}"
+
+#, rust-format
+msgid ""
+"version {installed} installed{installation} · {available} available · {size}"
+msgstr "ورژن {installed} انسٹال ہے{installation} · {available} دستیاب · {size}"
+
+#, rust-format
+msgid "version {installed} installed{installation} · {size} on disk"
+msgstr "ورژن {installed} انسٹال ہے{installation} · ڈسک پر {size}"
+
+msgid "System tool"
+msgstr "سسٹم اوزار"
+
+msgid "Component"
+msgstr "جزو"
+
 msgid "Search applications"
 msgstr "ایپلیکیشنز تلاش کریں"
+
+#, rust-format
+msgid ""
+"cannot reach the privileged helper ({reason}), so nothing can be installed"
+msgstr ""
+"مخصوص اختیارات والے معاون سے رابطہ نہیں ہو سکا ({reason})، اس لیے کچھ بھی "
+"انسٹال نہیں ہو سکتا"
+
+msgid "The system helper is unavailable."
+msgstr "سسٹم معاون دستیاب نہیں ہے۔"
+
+msgid "Invalid reply from the system helper."
+msgstr "سسٹم معاون کی طرف سے غلط جواب۔"
+
+msgid "no system flatpak applications to update"
+msgstr "اپ ڈیٹ کرنے کے لیے کوئی سسٹم flatpak ایپ نہیں"
+
+#, rust-format
+msgid "{count} system flatpak application updated"
+msgid_plural "{count} system flatpak applications updated"
+msgstr[0] "{count} سسٹم flatpak ایپ اپ ڈیٹ ہوئی"
+msgstr[1] "{count} سسٹم flatpak ایپس اپ ڈیٹ ہوئیں"
+
+#, rust-format
+msgid ""
+"{bus} is not on the system bus: install uflinux-software-system to make "
+"changes"
+msgstr ""
+"{bus} سسٹم بس پر موجود نہیں: تبدیلیاں کرنے کے لیے uflinux-software-system "
+"انسٹال کریں"
 
 msgid "App store"
 msgstr "ایپ اسٹور"
@@ -380,22 +869,22 @@ msgid ""
 "choice of where to take it, and the entry says which source it would use and "
 "why."
 msgstr ""
-"ایک فہرست جس میں بتایا گیا ہو کہ اس مشین پر کیا رکھا جا سکتا ہے، چاہے وہ کسی"
-" بھی ریپوزٹری سے آئے۔ ایک ایپلیکیشن جو ایک سے زیادہ ذرائع سے دستیاب ہو، وہ "
-"ایک اندراج ہوگی جس میں اسے کہاں لینا ہے، اس کا انتخاب ہوگا، اور اندراج بتائے"
-" گا کہ وہ کون سا ذریعہ استعمال کرے گی اور کیوں۔"
+"ایک فہرست جس میں بتایا گیا ہو کہ اس مشین پر کیا رکھا جا سکتا ہے، چاہے وہ کسی "
+"بھی ریپوزٹری سے آئے۔ ایک ایپلیکیشن جو ایک سے زیادہ ذرائع سے دستیاب ہو، وہ "
+"ایک اندراج ہوگی جس میں اسے کہاں لینا ہے، اس کا انتخاب ہوگا، اور اندراج بتائے "
+"گا کہ وہ کون سا ذریعہ استعمال کرے گی اور کیوں۔"
 
 msgid ""
 "The store answers appstream:// links. A link naming a component id, from a "
 "website or from another program, opens that application's page here rather "
 "than being handed to a browser, and the command line takes the same "
-"reference; an id this machine's catalogue does not know is answered by saying"
-" so, on the page you were already looking at."
+"reference; an id this machine's catalogue does not know is answered by "
+"saying so, on the page you were already looking at."
 msgstr ""
 "اسٹور appstream:// لنکس کا جواب دیتا ہے۔ کسی ویب سائٹ یا کسی دوسرے پروگرام "
-"سے آنے والا ایسا لنک جو کسی کمپوننٹ id کا نام رکھتا ہو، یہاں اس ایپلیکیشن کا"
-" صفحہ کھولتا ہے بجائے اس کے کہ براؤزر کو دے دیا جائے، اور کمانڈ لائن بھی وہی"
-" حوالہ لیتی ہے؛ ایسا id جسے اس مشین کی کیٹلاگ نہیں جانتی، اس کا جواب یہ بتا "
+"سے آنے والا ایسا لنک جو کسی کمپوننٹ id کا نام رکھتا ہو، یہاں اس ایپلیکیشن کا "
+"صفحہ کھولتا ہے بجائے اس کے کہ براؤزر کو دے دیا جائے، اور کمانڈ لائن بھی وہی "
+"حوالہ لیتی ہے؛ ایسا id جسے اس مشین کی کیٹلاگ نہیں جانتی، اس کا جواب یہ بتا "
 "کر دیا جاتا ہے کہ وہ نامعلوم ہے، اسی صفحے پر جسے آپ پہلے ہی دیکھ رہے تھے۔"
 
 msgid ""
@@ -409,20 +898,20 @@ msgid ""
 "Install, remove and update apk and machine-wide flatpaks through a root "
 "helper that is asked for authorisation per operation"
 msgstr ""
-"apk اور مشین بھر کے flatpaks کو ایک روٹ ہیلپر کے ذریعے انسٹال، ہٹائیں اور اپ"
-" ڈیٹ کریں، جس سے ہر آپریشن کے لیے اجازت مانگی جاتی ہے"
+"apk اور مشین بھر کے flatpaks کو ایک روٹ ہیلپر کے ذریعے انسٹال، ہٹائیں اور اپ "
+"ڈیٹ کریں، جس سے ہر آپریشن کے لیے اجازت مانگی جاتی ہے"
 
 msgid ""
 "A flatpak application can instead be installed for the current user only, in "
 "that user's own installation, with no authorisation asked for"
 msgstr ""
-"اس کے بجائے، کوئی flatpak ایپلیکیشن صرف موجودہ صارف کے لیے، اسی صارف کی اپنی"
-" انسٹالیشن میں انسٹال کی جا سکتی ہے، بغیر کسی اجازت کے مانگے جانے کے"
+"اس کے بجائے، کوئی flatpak ایپلیکیشن صرف موجودہ صارف کے لیے، اسی صارف کی اپنی "
+"انسٹالیشن میں انسٹال کی جا سکتی ہے، بغیر کسی اجازت کے مانگے جانے کے"
 
 msgid "An updates page listing what has a newer version and where from"
 msgstr ""
-"ایک اپ ڈیٹس صفحہ جو فہرست دیتا ہے کہ کس چیز کا نیا ورژن موجود ہے اور وہ کہاں"
-" سے"
+"ایک اپ ڈیٹس صفحہ جو فہرست دیتا ہے کہ کس چیز کا نیا ورژن موجود ہے اور وہ کہاں "
+"سے"
 
 msgid ""
 "A per-application choice of source, and an ordered list of sources for "

@@ -2,6 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: uflinux-software\n"
+"Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: 2026-12-15 00:00+0000\n"
 "Last-Translator: UFLinux contributors\n"
 "Language-Team: Lithuanian\n"
@@ -9,7 +10,9 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=n % 10 == 1 && (n % 100 < 11 || n % 100 > 19) ? 0 : n % 10 >= 2 && n % 10 <= 9 && (n % 100 < 11 || n % 100 > 19) ? 1 : 2;\n"
+"Plural-Forms: nplurals=3; plural=n % 10 == 1 && (n % 100 < 11 || n % 100 > "
+"19) ? 0 : n % 10 >= 2 && n % 10 <= 9 && (n % 100 < 11 || n % 100 > 19) ? 1 : "
+"2;\n"
 
 msgid "every repository answered"
 msgstr "visi saugyklos atsakė"
@@ -17,8 +20,10 @@ msgstr "visi saugyklos atsakė"
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
 "\n"
-"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review them for installation.\n"
+"Opens the software store. A component id, or an appstream:// link naming "
+"one, opens\n"
+"that application's page. Open Alpine .apk and .flatpakref files to review "
+"them for installation.\n"
 "\n"
 "Options:\n"
 "  -h, --help           Show this help\n"
@@ -28,8 +33,10 @@ msgid ""
 msgstr ""
 "Naudojimas: uflinux-software [PARINKTIS…] [appstream://COMPONENT | FAILAS…]\n"
 "\n"
-"Atidaro programinės įrangos parduotuvę. Komponento identifikatorius arba appstream:// nuoroda, nurodanti vieną, atidaro\n"
-"šios programos puslapį. Atidarykite „Alpine“ .apk ir .flatpakref failus, kad peržiūrėtumėte juos įdiegimui.\n"
+"Atidaro programinės įrangos parduotuvę. Komponento identifikatorius arba "
+"appstream:// nuoroda, nurodanti vieną, atidaro\n"
+"šios programos puslapį. Atidarykite „Alpine“ .apk ir .flatpakref failus, kad "
+"peržiūrėtumėte juos įdiegimui.\n"
 "\n"
 "Parinktys:\n"
 "  -h, --help           Rodyti šią pagalbą\n"
@@ -37,17 +44,136 @@ msgstr ""
 "      --show ID        Atidaryti vienos programos puslapį\n"
 "      --install ID     Atidaryti tą puslapį ir įdiegti programą\n"
 
+#, rust-format
+msgid "This store shows one application at a time, so {list} was left closed."
+msgstr ""
+"Šioje parduotuvėje vienu metu rodoma tik viena programa, todėl {list} liko "
+"uždaryta."
+
+#, rust-format
+msgid "{word} is not an option this store has; --help lists the ones it does."
+msgstr ""
+"{word} nėra šiai parduotuvei žinomas parametras; --help išvardija turimus."
+
+#, rust-format
+msgid ""
+"{flag} names an application and needs one after it, as in {flag} "
+"org.gimp.GIMP."
+msgstr ""
+"{flag} nurodo programą, todėl po jo turi būti programos pavadinimas, pvz., "
+"{flag} org.gimp.GIMP."
+
+#, rust-format
+msgid "the server answered {status}"
+msgstr "serveris atsakė {status}"
+
+#, rust-format
+msgid "said {type} rather than sending a picture"
+msgstr "nurodė {type} užuot atsiuntęs atvaizdą"
+
 msgid "Tasks"
 msgstr "Užduotys"
 
 msgid "Loading catalogue"
 msgstr "Katalogas įkeliamas"
 
+#, rust-format
+msgid "Tasks · {title} · {percent}%"
+msgstr "Užduotys · {title} · {percent}%"
+
+#, rust-format
+msgid "Tasks · {title}"
+msgstr "Užduotys · {title}"
+
+msgid "Tasks · Loading catalogue"
+msgstr "Užduotys · Įkeliamas katalogas"
+
+msgid "No operations in progress"
+msgstr "Nėra vykdomų operacijų"
+
 msgid "The operation stopped unexpectedly."
 msgstr "Veiksmas netikėtai sustojo."
 
 msgid "Could not start the operation."
 msgstr "Nepavyko pradėti veiksmo."
+
+msgid "GNU Affero General Public License v3.0"
+msgstr "GNU Affero bendroji viešoji licencija v3.0"
+
+msgid "GNU Affero General Public License v3.0 or later"
+msgstr "GNU Affero bendroji viešoji licencija v3.0 arba vangesnė"
+
+msgid "Apache License 2.0"
+msgstr "Apache licencija 2.0"
+
+msgid "Artistic License 2.0"
+msgstr "Artistic licencija 2.0"
+
+msgid "BSD 2-Clause License"
+msgstr "BSD licencija su 2 punktais"
+
+msgid "BSD 3-Clause License"
+msgstr "BSD licencija su 3 punktais"
+
+msgid "Creative Commons Attribution 3.0"
+msgstr "Creative Commons Autorystė 3.0"
+
+msgid "Creative Commons Attribution 4.0"
+msgstr "Creative Commons Autorystė 4.0"
+
+msgid "Creative Commons Zero v1.0 Universal"
+msgstr "Creative Commons Zero v1.0 visuotinis"
+
+msgid "Eclipse Public License 2.0"
+msgstr "Eclipse viešoji licencija 2.0"
+
+msgid "European Union Public License 1.2"
+msgstr "European Union viešoji licencija 1.2"
+
+msgid "GNU Free Documentation License 1.3 or later"
+msgstr "GNU laisvosios dokumentacijos licencija 1.3 arba vangesnė"
+
+msgid "GNU General Public License v2.0"
+msgstr "GNU bendroji viešoji licencija v2.0"
+
+msgid "GNU General Public License v2.0 or later"
+msgstr "GNU bendroji viešoji licencija v2.0 arba vangesnė"
+
+msgid "GNU General Public License v3.0"
+msgstr "GNU bendroji viešoji licencija v3.0"
+
+msgid "GNU General Public License v3.0 or later"
+msgstr "GNU bendroji viešoji licencija v3.0 arba vangesnė"
+
+msgid "ISC License"
+msgstr "ISC licencija"
+
+msgid "GNU Lesser General Public License v2.1"
+msgstr "GNU mažesnioji bendroji viešoji licencija v2.1"
+
+msgid "GNU Lesser General Public License v2.1 or later"
+msgstr "GNU mažesnioji bendroji viešoji licencija v2.1 arba vangesnė"
+
+msgid "GNU Lesser General Public License v3.0"
+msgstr "GNU mažesnioji bendroji viešoji licencija v3.0"
+
+msgid "GNU Lesser General Public License v3.0 or later"
+msgstr "GNU mažesnioji bendroji viešoji licencija v3.0 arba vangesnė"
+
+msgid "MIT License"
+msgstr "MIT licencija"
+
+msgid "Mozilla Public License 2.0"
+msgstr "Mozilla viešoji licencija 2.0"
+
+msgid "SIL Open Font License 1.1"
+msgstr "SIL atviro šrifto licencija 1.1"
+
+msgid "Public Domain Unlicense"
+msgstr "Vieša nuosavybė Unlicense"
+
+msgid "zlib License"
+msgstr "zlib licencija"
 
 msgid "Install from File"
 msgstr "Įdiegti iš failo"
@@ -63,6 +189,9 @@ msgstr "Ši AppStream nuoroda nenurodo programos."
 
 msgid "Choose a local installation file."
 msgstr "Pasirinkite vietinį diegimo failą."
+
+msgid "The file inspection worker stopped."
+msgstr "Failų tikrinimo procesas sustojo."
 
 msgid "File Could Not Be Opened"
 msgstr "Nepavyko atverti failo"
@@ -106,12 +235,76 @@ msgstr ""
 msgid "Installing {name}"
 msgstr "Diegiama {name}"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Installing"
+msgstr "Įdiegiama"
+
 #, rust-format
 msgid "{name} installed"
 msgstr "{name} įdiegta"
 
 msgid "Refreshing installed apps"
 msgstr "Atnaujinami įdiegti programos"
+
+msgid "Finishing…"
+msgstr "Baigiama…"
+
+#, rust-format
+msgid "This APK is built for {architecture}."
+msgstr "Šis APK sukurtas {architecture}."
+
+#, rust-format
+msgid ""
+"Alpine package {version} ({architecture})\n"
+"Install for all users\n"
+"\n"
+"{summary}"
+msgstr ""
+"Alpine paketas {version} ({architecture})\n"
+"Įdiegti visiems naudotojams\n"
+"\n"
+"{summary}"
+
+#, rust-format
+msgid ""
+"Flatpak branch {branch}\n"
+"Install for {location}\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"Flatpak šaka {branch}\n"
+"Įdiegti: {location}\n"
+"\n"
+"Diegimo metu gali būti pridėta ši saugykla:\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may also add this runtime repository:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Diegimo metu gali būti pridėta ir ši vykdymo aplinkos saugykla:\n"
+"{runtime}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The runtime repository could not be reviewed:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Nepavyko peržiūrėti vykdymo aplinkos saugyklos:\n"
+"{runtime}"
+
+msgid "Choose an Alpine .apk or a .flatpakref file."
+msgstr "Pasirinkite Alpine .apk arba .flatpakref failą."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Toggle Sidebar"
@@ -142,18 +335,62 @@ msgstr "Kategorijos"
 msgid "Store"
 msgstr "Parduotuvė"
 
+msgid "App Overview"
+msgstr "Programų apžvalga"
+
+msgid "Some repositories could not be refreshed. Results may be out of date."
+msgstr "Kai kurių saugyklų atnaujinti nepavyko. Rezultatai gali būti pasenę."
+
 msgid "Retry"
 msgstr "Pabandyti dar kartą"
+
+#, rust-format
+msgid ""
+"The preferences file could not be read, so the defaults are in use: {reason}"
+msgstr ""
+"Nepavyko nuskaityti nuostatų failo, todėl naudojami numatytieji parametrai: "
+"{reason}"
+
+msgid "The system service is unavailable. System-wide changes are disabled."
+msgstr "Sistemos tarnyba neprieinama. Sisteminiai pakeitimai išjungti."
 
 msgid ""
 "This app is already installed or unavailable from the configured sources."
 msgstr "Ši programa jau įdiegta arba nepasiekiama iš nustatytų šaltinių."
 
+#, rust-format
+msgid "No application named {name} is known to this catalogue."
+msgstr "Šiame kataloge programa {name} nežinoma."
+
 msgid "That application is not in the catalogue any more."
 msgstr "Šios programos kataloge nebe."
 
+msgid "Refresh to build the catalogue."
+msgstr "Atnaujinkite, kad katalogas būtų sukurtas."
+
 msgid "Apps and Packages"
 msgstr "Programos ir paketai"
+
+msgid "Search installed software"
+msgstr "Ieškoti įdiegtos programinės įrangos"
+
+msgid "Search apps and packages"
+msgstr "Ieškoti programų ir paketų"
+
+msgid "Search apps"
+msgstr "Ieškoti programų"
+
+msgid "Search Results"
+msgstr "Paieškos rezultatai"
+
+# Matched against installed GNOME translation catalogs.
+#, rust-format
+msgid "Remove {name}?"
+msgstr "Šalinti {name}?"
+
+#, rust-format
+msgid "Remove {name} from {source}? Other installed copies will be kept."
+msgstr "Šalinti {name} iš {source}? Kitos įdiegtos kopijos bus paliktos."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Remove"
@@ -162,14 +399,69 @@ msgstr "Pašalinti"
 msgid "Another change is still running."
 msgstr "Vis dar vykdomas kitas pakeitimas."
 
+#, rust-format
+msgid "Packages: {reason}"
+msgstr "Paketai: {reason}"
+
+#, rust-format
+msgid "System Flatpak: {reason}"
+msgstr "Sistemos Flatpak: {reason}"
+
+msgid "no flatpak applications to update"
+msgstr "nėra atnaujintinų flatpak programų"
+
+#, rust-format
+msgid "{count} flatpak application updated"
+msgid_plural "{count} flatpak applications updated"
+msgstr[0] "atnaujinta {count} flatpak programa"
+msgstr[1] "atnaujintos {count} flatpak programos"
+msgstr[2] "atnaujinta {count} flatpak programų"
+
+#, rust-format
+msgid "flatpak: {reason}"
+msgstr "flatpak: {reason}"
+
 msgid "Something else is still running."
 msgstr "Vis dar vyksta kita veikla."
+
+#, rust-format
+msgid "Adding {url}"
+msgstr "Pridedama {url}"
+
+#, rust-format
+msgid "{words} · refresh the catalogue to see what it offers"
+msgstr "{words} · atnaujinkite katalogą, kad matytumėte, ką jis siūlo"
+
+#, rust-format
+msgid "{url} added to your own installation"
+msgstr "{url} pridėta prie jūsų asmeninės diegties"
+
+#, rust-format
+msgid "Removing {name}"
+msgstr "Šalinama {name}"
+
+#, rust-format
+msgid "{name} removed from your own installation"
+msgstr "{name} pašalinta iš jūsų asmeninės diegties"
 
 msgid "Could not save preferences."
 msgstr "Nepavyko išsaugoti nustatymų."
 
+msgid "Link copied"
+msgstr "Nuoroda nukopijuota"
+
 msgid "No launcher was found for this Alpine package."
 msgstr "Šiam „Alpine“ paketui rasta paleidimo programėlė."
+
+#, rust-format
+msgid ""
+"{apps} apps · {packages} packages · {installed} installed · {updates} "
+"updates\n"
+"{size} on disk"
+msgstr ""
+"{apps} programos · {packages} paketai · {installed} įdiegta · {updates} "
+"atnaujinimai\n"
+"{size} diske"
 
 #, rust-format
 msgid "Catalog updated {date} at {time}"
@@ -213,12 +505,24 @@ msgstr "Sistema"
 msgid "Sound and video"
 msgstr "Garso ir vaizdo"
 
+#, rust-format
+msgid "The catalogue could not be updated. {reason}"
+msgstr "Nepavyko atnaujinti katalogo. {reason}"
+
+msgid ""
+"One place for applications and system tools, whether they come from apk "
+"repositories or from flatpak."
+msgstr "Viena vieta programėlėms ir sistemos įrankiams, nesvarbu, ar jie iš apk saugyklų, ar iš flatpak."
+
 # Matched against installed GNOME translation catalogs.
 msgid "Application"
 msgstr "Programa"
 
 msgid "Open"
 msgstr "_Atverti"
+
+msgid "Copy link"
+msgstr "Kopijuoti nuorodą"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Source"
@@ -228,8 +532,19 @@ msgstr "Šaltinis"
 msgid "Screenshots"
 msgstr "Ekrano nuotraukos"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Previous screenshot"
+msgstr "Ankstesnė ekrano nuotrauka"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Next screenshot"
+msgstr "Kita ekrano nuotrauka"
+
 msgid "About this app"
 msgstr "Apie šią programą"
+
+msgid "Select a copy to manage it."
+msgstr "Pasirinkite kopiją, kad ją tvarkytumėte."
 
 msgid "Installed Copies"
 msgstr "Įdiegtos kopijos"
@@ -237,17 +552,82 @@ msgstr "Įdiegtos kopijos"
 msgid "Technical Details"
 msgstr "Techninės detalės"
 
+msgid "Already installed from another remote"
+msgstr "Jau įdiegta iš kito nuotolinio šaltinio"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Update"
+msgstr "Atnaujinti"
+
+msgid "Install Another Copy"
+msgstr "Įdiegti kitą kopiją"
+
 msgid "Screenshot unavailable"
 msgstr "Ekrano nuotrauka negalima"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Update available"
+msgstr "Yra atnaujinimų"
+
+msgid "Kind"
+msgstr "Rūšis"
+
+msgid "Keywords"
+msgstr "Raktiniai žodžiai"
+
+msgid "License"
+msgstr "Licencija"
+
+msgid "Homepage"
+msgstr "Tinklalapis"
+
+msgid "Commands"
+msgstr "Komandos"
+
+msgid "Packages"
+msgstr "Paketai"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Application ID"
+msgstr "Programėlės ID"
+
+msgid "Find your next app for UFlinux."
+msgstr "Raskite savo kitą programą UFlinux."
+
+msgid "Featured Apps"
+msgstr "Siūlomos programos"
+
+msgid "Loading applications"
+msgstr "Įkeliamos programėlės"
+
+msgid "The catalogue is being read."
+msgstr "Skaitomas katalogas."
+
 msgid "Refresh Catalogue"
 msgstr "Atnaujinti katalogą"
+
+msgid "This is taking longer than usual. A mirror may be slow or offline."
+msgstr "Užtrunkama ilgiau nei įprastai. Veidrodis gali būti lėtas arba nepasiekiamas."
+
+msgid "No applications found"
+msgstr "Programų nerasta"
+
+msgid "Try a different search or category."
+msgstr "Ieškokite kitais raktažodžiais arba kategorijoje."
 
 msgid "No apps available"
 msgstr "Programų nėra"
 
 msgid "Refresh the catalogue or check your repositories in Manage."
 msgstr "Atnaujinkite katalogą arba patikrinkite savo saugykles „Tvarkyti“."
+
+msgid "Nothing installed yet"
+msgstr "Dar nieko neįdiegta"
+
+msgid ""
+"Applications you install appear here, with the version that is on the "
+"machine."
+msgstr "Čia matote savo įdiegtas programas su mašinoje esama versija."
 
 msgid "No Results Found"
 msgstr "Nerasta rezultatų"
@@ -258,8 +638,19 @@ msgstr "Pabandykite kitą paiešką."
 msgid "The catalogue has not been built yet"
 msgstr "Katalogas dar nebuvo sukurtas"
 
+msgid ""
+"The store reads one file that a first refresh writes. Nothing has been "
+"downloaded and nothing has been installed yet."
+msgstr "Parduotuvė skaito vieną failą, kurį sukuria pirmas atnaujinimas. Dar niekas neatsisiųsta ir neįdiegta."
+
 msgid "Build the catalogue now"
 msgstr "Sukurti katalogą dabar"
+
+msgid "Check for updates to build the catalogue."
+msgstr "Patikrinkite, ar yra atnaujinimų, kad katalogas būtų sukurtas."
+
+msgid "Press the button below to build it."
+msgstr "Spustelėkite toliau esantį mygtuką, kad jį sukurtumėte."
 
 #, rust-format
 msgid "{count} result"
@@ -321,11 +712,27 @@ msgstr "Patikrinti atnaujinimus fone"
 
 msgid "At login, once you’re online. You can also refresh manually."
 msgstr ""
-"Prisijungus, kai esate prisijungę prie interneto. Taip pat galite atnaujinti"
-" rankiniu būdu."
+"Prisijungus, kai esate prisijungę prie interneto. Taip pat galite atnaujinti "
+"rankiniu būdu."
+
+msgid "Managed by UFlinux · enabled"
+msgstr "Valdoma UFlinux · įjungta"
+
+msgid "Managed by UFlinux · off"
+msgstr "Valdoma UFlinux · išjungta"
+
+#, rust-format
+msgid "{key} · {origin} · managed by the system"
+msgstr "{key} · {origin} · valdoma sistemos"
 
 msgid "Flatpak installs"
 msgstr "Flatpak įdiegimų"
+
+msgid "All users"
+msgstr "Visi naudotojai"
+
+msgid "Only me"
+msgstr "Tik aš"
 
 msgid "Check for available updates"
 msgstr "Patikrinti, ar yra prieinamų atnaujinimų"
@@ -333,14 +740,112 @@ msgstr "Patikrinti, ar yra prieinamų atnaujinimų"
 msgid "Check for updates"
 msgstr "Patikrinti atnaujinimus"
 
+msgid "Everything is up to date"
+msgstr "Viskas atnaujinta"
+
+msgid "The next refresh will tell you if that stops being true."
+msgstr "Kitas atnaujinimas parodys, ar taip vis dar bus."
+
+# Matched against installed GNOME translation catalogs.
+msgid "Update All"
+msgstr "Atnaujinti viską"
+
 msgid "No updates confirmed"
 msgstr "Atnaujinimų nepatvirtinta"
 
 msgid "Nothing to update"
 msgstr "Nėra ką atnaujinti"
 
+#, rust-format
+msgid "{updates} · {size} to download"
+msgstr "{updates} · {size} atsisiųsti"
+
+#, rust-format
+msgid "{base} · {sources} did not answer"
+msgstr "{base} · {sources} neatsakė"
+
+#, rust-format
+msgid "{entries} entries · {updates} with an update · {size} read · {took}"
+msgstr ""
+"{entries} įrašai · {updates} su atnaujinimu · perskaityta {size} · {took}"
+
+msgid "Refresh failed"
+msgstr "Nepavyko atnaujinti"
+
+#, rust-format
+msgid ""
+"the refresh helper is not installed at {path}, so the catalogue cannot be "
+"rebuilt"
+msgstr ""
+"atnaujinimo pagalbinė programa neįdiegta į {path}, todėl katalogo negalima "
+"atkurti"
+
+#, rust-format
+msgid "the refresh helper exited with {status}"
+msgstr "atnaujinimo pagalbinė programa baigė darbą su {status}"
+
+#, rust-format
+msgid "{error}; the first 200 bytes were: {bytes}"
+msgstr "{error}; pirmi 200 baitų: {bytes}"
+
+#, rust-format
+msgid "version {version} · {size} to download · {origin}"
+msgstr "versija {version} · atsisiųsti {size} · {origin}"
+
+#, rust-format
+msgid "version {version} · {size} to download · {origin} · {scope}"
+msgstr "versija {version} · atsisiųsti {size} · {origin} · {scope}"
+
+#, rust-format
+msgid ""
+"version {installed} installed{installation} · {available} available · {size}"
+msgstr ""
+"versija {installed} įdiegta{installation} · galima {available} · {size}"
+
+#, rust-format
+msgid "version {installed} installed{installation} · {size} on disk"
+msgstr "versija {installed} įdiegta{installation} · {size} diske"
+
+# Matched against installed GNOME translation catalogs.
+msgid "System tool"
+msgstr "Sistemos įrankis"
+
+msgid "Component"
+msgstr "Komponentas"
+
 msgid "Search applications"
 msgstr "Ieškoti programų"
+
+#, rust-format
+msgid ""
+"cannot reach the privileged helper ({reason}), so nothing can be installed"
+msgstr ""
+"nepavyksta pasiekti privilegijuotosios pagalbinės programos ({reason}), "
+"todėl nieko įdiegti negalima"
+
+msgid "The system helper is unavailable."
+msgstr "Sistemos pagalbininkas nepasiekiamas."
+
+msgid "Invalid reply from the system helper."
+msgstr "Neteisingas atsakymas iš sistemos pagalbininko."
+
+msgid "no system flatpak applications to update"
+msgstr "nėra atnaujintinų sistemos flatpak programų"
+
+#, rust-format
+msgid "{count} system flatpak application updated"
+msgid_plural "{count} system flatpak applications updated"
+msgstr[0] "atnaujinta {count} sistemos flatpak programa"
+msgstr[1] "atnaujintos {count} sistemos flatpak programos"
+msgstr[2] "atnaujinta {count} sistemos flatpak programų"
+
+#, rust-format
+msgid ""
+"{bus} is not on the system bus: install uflinux-software-system to make "
+"changes"
+msgstr ""
+"{bus} nėra sistemos magistralėje: įdiekite uflinux-software-system, kad "
+"galėtumėte keisti"
 
 msgid "App store"
 msgstr "Programų parduotuvė"
@@ -414,8 +919,8 @@ msgid ""
 "The store answers appstream:// links. A link naming a component id, from a "
 "website or from another program, opens that application's page here rather "
 "than being handed to a browser, and the command line takes the same "
-"reference; an id this machine's catalogue does not know is answered by saying"
-" so, on the page you were already looking at."
+"reference; an id this machine's catalogue does not know is answered by "
+"saying so, on the page you were already looking at."
 msgstr ""
 "Parduotuvė atsako į appstream:// nuorodas. Nuoroda, nurodanti komponento "
 "identifikatorių, iš svetainės ar kitos programos, čia atidaro tos programos "
@@ -427,8 +932,8 @@ msgid ""
 "Search over the apk repositories in /etc/apk/repositories and over the "
 "configured flatpak remotes, with results as you type"
 msgstr ""
-"Ieškoti „apk“ saugyklose /etc/apk/repositories ir sukonfigūruotose „flatpak“"
-" nuotolinėse vietose, su rezultatais, kai rašote"
+"Ieškoti „apk“ saugyklose /etc/apk/repositories ir sukonfigūruotose „flatpak“ "
+"nuotolinėse vietose, su rezultatais, kai rašote"
 
 msgid ""
 "Install, remove and update apk and machine-wide flatpaks through a root "

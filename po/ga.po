@@ -2,6 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: uflinux-software\n"
+"Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: 2026-12-15 00:00+0000\n"
 "Last-Translator: UFLinux contributors\n"
 "Language-Team: Irish\n"
@@ -9,7 +10,8 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=5; plural=(n == 1 ? 0 : n == 2 ? 1 : n >= 3 && n <= 6 ? 2 : n >= 7 && n <= 10 ? 3 : 4);\n"
+"Plural-Forms: nplurals=5; plural=(n == 1 ? 0 : n == 2 ? 1 : n >= 3 && n <= "
+"6 ? 2 : n >= 7 && n <= 10 ? 3 : 4);\n"
 
 msgid "every repository answered"
 msgstr "freagair gach stóras"
@@ -17,8 +19,10 @@ msgstr "freagair gach stóras"
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
 "\n"
-"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review them for installation.\n"
+"Opens the software store. A component id, or an appstream:// link naming "
+"one, opens\n"
+"that application's page. Open Alpine .apk and .flatpakref files to review "
+"them for installation.\n"
 "\n"
 "Options:\n"
 "  -h, --help           Show this help\n"
@@ -28,14 +32,45 @@ msgid ""
 msgstr ""
 "Úsáid: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
 "\n"
-"Osclaíonn sé an siopa bogearraí. Osclaíonn aitheantas comhpháirte, nó nasc appstream://\n"
-"a ainmníonn í, leathanach an fheidhmchláir. Oscail comhaid Alpine .apk agus .flatpakref chun iad a athbhreithniú sula suiteálfar iad.\n"
+"Osclaíonn sé an siopa bogearraí. Osclaíonn aitheantas comhpháirte, nó nasc "
+"appstream://\n"
+"a ainmníonn í, leathanach an fheidhmchláir. Oscail comhaid Alpine .apk "
+"agus .flatpakref chun iad a athbhreithniú sula suiteálfar iad.\n"
 "\n"
 "Roghanna:\n"
 "  -h, --help           Taispeáin an chabhair seo\n"
 "  -V, --version        Taispeáin an leagan\n"
 "      --show ID        Oscail leathanach feidhmchláir amháin\n"
-"      --install ID     Oscail an leathanach sin agus suiteáil an feidhmchlár\n"
+"      --install ID     Oscail an leathanach sin agus suiteáil an "
+"feidhmchlár\n"
+
+#, rust-format
+msgid "This store shows one application at a time, so {list} was left closed."
+msgstr ""
+"Ní thaispeánann an siopa seo ach feidhmchlár amháin ag an am, mar sin fágadh "
+"{list} dúnta."
+
+#, rust-format
+msgid "{word} is not an option this store has; --help lists the ones it does."
+msgstr ""
+"Ní rogha atá ag an siopa seo é {word}; liostaíonn --help na roghanna atá ar "
+"fáil."
+
+#, rust-format
+msgid ""
+"{flag} names an application and needs one after it, as in {flag} "
+"org.gimp.GIMP."
+msgstr ""
+"Ainmníonn {flag} feidhmchlár agus ní mór ainm amháin a chur ina dhiaidh, mar "
+"atá in {flag} org.gimp.GIMP."
+
+#, rust-format
+msgid "the server answered {status}"
+msgstr "d'fhreagair an freastalaí {status}"
+
+#, rust-format
+msgid "said {type} rather than sending a picture"
+msgstr "dúirt sé {type} seachas pictiúr a sheoladh"
 
 msgid "Tasks"
 msgstr "Tascanna"
@@ -43,11 +78,103 @@ msgstr "Tascanna"
 msgid "Loading catalogue"
 msgstr "Catagóir á lódáil"
 
+#, rust-format
+msgid "Tasks · {title} · {percent}%"
+msgstr "Tasc · {title} · {percent}%"
+
+#, rust-format
+msgid "Tasks · {title}"
+msgstr "Tasc · {title}"
+
+msgid "Tasks · Loading catalogue"
+msgstr "Tasc · Catalóg á lódáil"
+
+msgid "No operations in progress"
+msgstr "Níl aon oibríochtaí ar siúl"
+
 msgid "The operation stopped unexpectedly."
 msgstr "Stad an oibríocht go hiondúil."
 
 msgid "Could not start the operation."
 msgstr "Níor bhí sé indéanta an oibríocht a thosú."
+
+msgid "GNU Affero General Public License v3.0"
+msgstr "Ceadúnas Poiblí Ginearálta GNU Affero v3.0"
+
+msgid "GNU Affero General Public License v3.0 or later"
+msgstr "Ceadúnas Poiblí Ginearálta GNU Affero v3.0 nó níos deireanaí"
+
+msgid "Apache License 2.0"
+msgstr "Ceadúnas Apache 2.0"
+
+msgid "Artistic License 2.0"
+msgstr "Ceadúnas Artistic 2.0"
+
+msgid "BSD 2-Clause License"
+msgstr "Ceadúnas BSD le 2 Chláusúl"
+
+msgid "BSD 3-Clause License"
+msgstr "Ceadúnas BSD le 3 Chláusúl"
+
+msgid "Creative Commons Attribution 3.0"
+msgstr "Creative Commons Aithint 3.0"
+
+msgid "Creative Commons Attribution 4.0"
+msgstr "Creative Commons Aithint 4.0"
+
+msgid "Creative Commons Zero v1.0 Universal"
+msgstr "Creative Commons Zero v1.0 Uilíoch"
+
+msgid "Eclipse Public License 2.0"
+msgstr "Ceadúnas Poiblí Eclipse 2.0"
+
+msgid "European Union Public License 1.2"
+msgstr "Ceadúnas Poiblí European Union 1.2"
+
+msgid "GNU Free Documentation License 1.3 or later"
+msgstr "Ceadúnas Doiciméadta Saor GNU 1.3 nó níos deireanaí"
+
+msgid "GNU General Public License v2.0"
+msgstr "Ceadúnas Poiblí Ginearálta GNU v2.0"
+
+msgid "GNU General Public License v2.0 or later"
+msgstr "Ceadúnas Poiblí Ginearálta GNU v2.0 nó níos deireanaí"
+
+msgid "GNU General Public License v3.0"
+msgstr "Ceadúnas Poiblí Ginearálta GNU v3.0"
+
+msgid "GNU General Public License v3.0 or later"
+msgstr "Ceadúnas Poiblí Ginearálta GNU v3.0 nó níos deireanaí"
+
+msgid "ISC License"
+msgstr "Ceadúnas ISC"
+
+msgid "GNU Lesser General Public License v2.1"
+msgstr "Ceadúnas Poiblí Ginearálta Laghdaithe GNU v2.1"
+
+msgid "GNU Lesser General Public License v2.1 or later"
+msgstr "Ceadúnas Poiblí Ginearálta Laghdaithe GNU v2.1 nó níos deireanaí"
+
+msgid "GNU Lesser General Public License v3.0"
+msgstr "Ceadúnas Poiblí Ginearálta Laghdaithe GNU v3.0"
+
+msgid "GNU Lesser General Public License v3.0 or later"
+msgstr "Ceadúnas Poiblí Ginearálta Laghdaithe GNU v3.0 nó níos deireanaí"
+
+msgid "MIT License"
+msgstr "Ceadúnas MIT"
+
+msgid "Mozilla Public License 2.0"
+msgstr "Ceadúnas Poiblí Mozilla 2.0"
+
+msgid "SIL Open Font License 1.1"
+msgstr "Ceadúnas Cló Fhaoite SIL 1.1"
+
+msgid "Public Domain Unlicense"
+msgstr "Fearann Poiblí Unlicense"
+
+msgid "zlib License"
+msgstr "Ceadúnas zlib"
 
 msgid "Install from File"
 msgstr "Suiteáil ó Chomhaid"
@@ -63,6 +190,9 @@ msgstr "Ní aithníonn an nasc AppStream seo feidhmchlár."
 
 msgid "Choose a local installation file."
 msgstr "Roghnaigh comhad suiteála áitiúil."
+
+msgid "The file inspection worker stopped."
+msgstr "Stop an próiseas a scrúdaíonn comhaid."
 
 msgid "File Could Not Be Opened"
 msgstr "Níor Bhí an Comhad Inoscailte"
@@ -92,8 +222,8 @@ msgid ""
 "be installed."
 msgstr ""
 "Níor bhí in ann do Alpine an comhartha seo a fhíorú. Cuirfidh suiteáil "
-"rochtain ar an gcóras cainníallach. Lean ar aghaidh amháin má mheasann tú go"
-" bhfuil a bhunús in iontas. Caithfidh gach spleáchas a bheith suiteáilte "
+"rochtain ar an gcóras cainníallach. Lean ar aghaidh amháin má mheasann tú go "
+"bhfuil a bhunús in iontas. Caithfidh gach spleáchas a bheith suiteáilte "
 "cheana féin."
 
 msgid "Install Unverified Package"
@@ -108,12 +238,76 @@ msgstr ""
 msgid "Installing {name}"
 msgstr "{name} á shuiteáil"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Installing"
+msgstr "Á shuiteáil"
+
 #, rust-format
 msgid "{name} installed"
 msgstr "{name} suiteáilte"
 
 msgid "Refreshing installed apps"
 msgstr "Ag nuashonrú na feidhmchlár suiteáilte"
+
+msgid "Finishing…"
+msgstr "Á chríochnú…"
+
+#, rust-format
+msgid "This APK is built for {architecture}."
+msgstr "Tógadh an APK seo le haghaidh {architecture}."
+
+#, rust-format
+msgid ""
+"Alpine package {version} ({architecture})\n"
+"Install for all users\n"
+"\n"
+"{summary}"
+msgstr ""
+"Pacáiste Alpine {version} ({architecture})\n"
+"Suiteáil do gach úsáideoir\n"
+"\n"
+"{summary}"
+
+#, rust-format
+msgid ""
+"Flatpak branch {branch}\n"
+"Install for {location}\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"Craobh Flatpak {branch}\n"
+"Suiteáil le haghaidh {location}\n"
+"\n"
+"Seans go gcuirfidh an tsuiteáil an stór seo leis:\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may also add this runtime repository:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Seans go gcuirfidh an tsuiteáil stór ama rite leis freisin:\n"
+"{runtime}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The runtime repository could not be reviewed:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Níorbh fhéidir stór an ama rite a athbhreithniú:\n"
+"{runtime}"
+
+msgid "Choose an Alpine .apk or a .flatpakref file."
+msgstr "Roghnaigh comhad Alpine .apk nó .flatpakref."
 
 msgid "Toggle Sidebar"
 msgstr "Athraigh an Barra Taoibh"
@@ -143,8 +337,24 @@ msgstr "Catagóirí"
 msgid "Store"
 msgstr "An Siopa"
 
+msgid "App Overview"
+msgstr "Forbhreathnú an aip"
+
+msgid "Some repositories could not be refreshed. Results may be out of date."
+msgstr "Níorbh fhéidir roinnt storlann a nuashonrú. B’fhéidir go bhfuil na torthaí as dáta."
+
 msgid "Retry"
 msgstr "Barr arís"
+
+#, rust-format
+msgid ""
+"The preferences file could not be read, so the defaults are in use: {reason}"
+msgstr ""
+"Níorbh fhéidir an comhad sainroghanna a léamh, mar sin tá na réamhshocruithe "
+"in úsáid: {reason}"
+
+msgid "The system service is unavailable. System-wide changes are disabled."
+msgstr "Níl an tseirbhís córais ar fáil. Cuireadh cosc ar athruithe ar fud an chórais."
 
 msgid ""
 "This app is already installed or unavailable from the configured sources."
@@ -152,11 +362,39 @@ msgstr ""
 "Tá an feidhmchlár seo suiteáilte cheana féin nó ar fáil ó na foinsí "
 "shonraithe."
 
+#, rust-format
+msgid "No application named {name} is known to this catalogue."
+msgstr "Níl an feidhmchlár darb ainm {name} ar eolas ag an gcatalóg seo."
+
 msgid "That application is not in the catalogue any more."
 msgstr "Níl an feidhmchlár sin sa chatalóg a thuilleadh."
 
+msgid "Refresh to build the catalogue."
+msgstr "Nuashonraigh chun an chatalóg a thógáil."
+
 msgid "Apps and Packages"
 msgstr "Feidhmchláir agus Pacáistí"
+
+msgid "Search installed software"
+msgstr "Cuardaigh bogearraí suiteáilte"
+
+msgid "Search apps and packages"
+msgstr "Cuardaigh feidhmchláir agus pacáistí"
+
+msgid "Search apps"
+msgstr "Cuardaigh feidhmchláir"
+
+msgid "Search Results"
+msgstr "Torthaí cuardaigh"
+
+# Matched against installed GNOME translation catalogs.
+#, rust-format
+msgid "Remove {name}?"
+msgstr "Bain {name}?"
+
+#, rust-format
+msgid "Remove {name} from {source}? Other installed copies will be kept."
+msgstr "Bain {name} de {source}? Coinneofar cóipeanna eile atá suiteáilte."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Remove"
@@ -165,14 +403,71 @@ msgstr "Bain"
 msgid "Another change is still running."
 msgstr "Tá athrú eile fós ag rith."
 
+#, rust-format
+msgid "Packages: {reason}"
+msgstr "Pacáistí: {reason}"
+
+#, rust-format
+msgid "System Flatpak: {reason}"
+msgstr "Flatpak córais: {reason}"
+
+msgid "no flatpak applications to update"
+msgstr "níl feidhmchláir Flatpak le nuashonrú"
+
+#, rust-format
+msgid "{count} flatpak application updated"
+msgid_plural "{count} flatpak applications updated"
+msgstr[0] "Nuashonraíodh feidhmchlár Flatpak amháin ({count})"
+msgstr[1] "Nuashonraíodh {count} fheidhmchlár Flatpak"
+msgstr[2] "Nuashonraíodh {count} fheidhmchlár Flatpak"
+msgstr[3] "Nuashonraíodh {count} bhfeidhmchlár Flatpak"
+msgstr[4] "Nuashonraíodh {count} feidhmchlár Flatpak"
+
+#, rust-format
+msgid "flatpak: {reason}"
+msgstr "flatpak: {reason}"
+
 msgid "Something else is still running."
 msgstr "Tá rud eile fós ag rith."
+
+#, rust-format
+msgid "Adding {url}"
+msgstr "{url} á chur leis"
+
+#, rust-format
+msgid "{words} · refresh the catalogue to see what it offers"
+msgstr "{words} · athnuaigh an chatalóg chun a bhfuil ar fáil inti a fheiceáil"
+
+#, rust-format
+msgid "{url} added to your own installation"
+msgstr "Cuireadh {url} le do shuiteáil féin"
+
+#, rust-format
+msgid "Removing {name}"
+msgstr "{name} á bhaint"
+
+#, rust-format
+msgid "{name} removed from your own installation"
+msgstr "Baineadh {name} de do shuiteáil féin"
 
 msgid "Could not save preferences."
 msgstr "Níor féidir na sainroghanna a shábháil."
 
+msgid "Link copied"
+msgstr "Cóipeáladh an nasc"
+
 msgid "No launcher was found for this Alpine package."
 msgstr "Níor aimsíodh túsóir ar bith don phacáiste Alpine seo."
+
+#, rust-format
+msgid ""
+"{apps} apps · {packages} packages · {installed} installed · {updates} "
+"updates\n"
+"{size} on disk"
+msgstr ""
+"{apps} aip · {packages} pacáiste · {installed} suiteáilte · {updates} "
+"nuashonrú\n"
+"{size} ar an diosca"
 
 #, rust-format
 msgid "Catalog updated {date} at {time}"
@@ -213,12 +508,24 @@ msgstr "Córas"
 msgid "Sound and video"
 msgstr "Fuaim agus físeán"
 
+#, rust-format
+msgid "The catalogue could not be updated. {reason}"
+msgstr "Níorbh fhéidir an chatalóg a nuashonrú. {reason}"
+
+msgid ""
+"One place for applications and system tools, whether they come from apk "
+"repositories or from flatpak."
+msgstr "Aon áit amháin d’fheidhmchláir agus d’uirlisí an chórais, is cuma ó stóras apk nó ó flatpak a thagann siad."
+
 # Matched against installed GNOME translation catalogs.
 msgid "Application"
 msgstr "Feidhmchlár"
 
 msgid "Open"
 msgstr "Oscail"
+
+msgid "Copy link"
+msgstr "Cóipeáil an nasc"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Source"
@@ -228,8 +535,19 @@ msgstr "Foinse"
 msgid "Screenshots"
 msgstr "Gabhálacha Scáileáin"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Previous screenshot"
+msgstr "Scáileánghabháil roimhe seo"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Next screenshot"
+msgstr "Chéad scáileánghabháil eile"
+
 msgid "About this app"
 msgstr "Maidir leis an bhfeidhmchlár seo"
+
+msgid "Select a copy to manage it."
+msgstr "Roghnaigh cóip chun í a bhainistiú."
 
 msgid "Installed Copies"
 msgstr "Cóipeanna Suiteáilte"
@@ -237,17 +555,82 @@ msgstr "Cóipeanna Suiteáilte"
 msgid "Technical Details"
 msgstr "Sonraí Teicniúla"
 
+msgid "Already installed from another remote"
+msgstr "Suiteáilte cheana ó chianstór eile"
+
+msgid "Update"
+msgstr "Nuashonraigh"
+
+msgid "Install Another Copy"
+msgstr "Suiteáil Cóip Eile"
+
 msgid "Screenshot unavailable"
 msgstr "Níl gabháil scáileáin ar fáil"
 
+msgid "Update available"
+msgstr "Nuashonrú ar fáil"
+
+msgid "Kind"
+msgstr "Cineál"
+
+msgid "Keywords"
+msgstr "Eochairfhocail"
+
+msgid "License"
+msgstr "Ceadúnas"
+
+msgid "Homepage"
+msgstr "Leathanach Baile"
+
+msgid "Commands"
+msgstr "Orduithe"
+
+msgid "Packages"
+msgstr "Pacáistí"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Application ID"
+msgstr "Aitheantóir an Fheidhmchláir"
+
+msgid "Find your next app for UFlinux."
+msgstr "Aimsigh do chéad aip eile le haghaidh UFlinux."
+
+msgid "Featured Apps"
+msgstr "Feidhmchláir Mholta"
+
+msgid "Loading applications"
+msgstr "Feidhmchláir á lódáil"
+
+msgid "The catalogue is being read."
+msgstr "Tá an chatalóg á léamh."
+
 msgid "Refresh Catalogue"
 msgstr "Nuashonraigh an Catalóg"
+
+msgid "This is taking longer than usual. A mirror may be slow or offline."
+msgstr "Tá sé seo ag tógáil níos mó ama ná mar is gnách. B’fhéidir go bhfuil scáthán mall nó as líne."
+
+msgid "No applications found"
+msgstr "Níor aimsíodh aon fheidhmchlár"
+
+msgid "Try a different search or category."
+msgstr "Bain triail as cuardach nó catagóir eile."
 
 msgid "No apps available"
 msgstr "Níl aon fheidhmchlár ar fáil"
 
 msgid "Refresh the catalogue or check your repositories in Manage."
 msgstr "Nuashonraigh an catalóg nó seiceáil do stórais i mBainistigh."
+
+msgid "Nothing installed yet"
+msgstr "Níl aon rud suiteáilte fós"
+
+msgid ""
+"Applications you install appear here, with the version that is on the "
+"machine."
+msgstr ""
+"Taispeánfar anseo na feidhmchláir a shuiteálann tú, leis an leagan atá ar an "
+"meaisín."
 
 msgid "No Results Found"
 msgstr "Níor aimsíodh aon toradh"
@@ -258,8 +641,19 @@ msgstr "Bain triail as cuardach eile."
 msgid "The catalogue has not been built yet"
 msgstr "Níor tógadh an catalóg fós"
 
+msgid ""
+"The store reads one file that a first refresh writes. Nothing has been "
+"downloaded and nothing has been installed yet."
+msgstr "Léann an anlann comhad amháin a scríobann an chéad nuashonrú. Níl aon rud íoslódáilte ná suiteáilte fós."
+
 msgid "Build the catalogue now"
 msgstr "Tóg an catalóg anois"
+
+msgid "Check for updates to build the catalogue."
+msgstr "Seiceáil le haghaidh nuashonruithe chun an chatalóg a thógáil."
+
+msgid "Press the button below to build it."
+msgstr "Brúigh an cnaipe thíos chun é a thógáil."
 
 #, rust-format
 msgid "{count} result"
@@ -329,8 +723,24 @@ msgstr ""
 "Ag logáil isteach, nuair atá tú ar líne. Is féidir leat athnuaigh láimhe "
 "freisin."
 
+msgid "Managed by UFlinux · enabled"
+msgstr "Bainistithe ag UFlinux · cumasaithe"
+
+msgid "Managed by UFlinux · off"
+msgstr "Bainistithe ag UFlinux · as"
+
+#, rust-format
+msgid "{key} · {origin} · managed by the system"
+msgstr "{key} · {origin} · bainistithe ag an gcóras"
+
 msgid "Flatpak installs"
 msgstr "Flatpak suiteálacha"
+
+msgid "All users"
+msgstr "Gach úsáideoir"
+
+msgid "Only me"
+msgstr "Mise amháin"
 
 msgid "Check for available updates"
 msgstr "Seiceáil le haghaidh nuashonruithe atá ar fáil"
@@ -338,14 +748,113 @@ msgstr "Seiceáil le haghaidh nuashonruithe atá ar fáil"
 msgid "Check for updates"
 msgstr "Seiceáil le haghaidh nuashonruithe"
 
+msgid "Everything is up to date"
+msgstr "Tá gach rud cothrom le dáta"
+
+msgid "The next refresh will tell you if that stops being true."
+msgstr ""
+"Inseoidh an chéad nuashonrú eile duit mura bhfuil sé sin fíor a thuilleadh."
+
+msgid "Update All"
+msgstr "Nuashonraigh Gach Rud"
+
 msgid "No updates confirmed"
 msgstr "Níor deimhníodh aon nuashonrú"
 
 msgid "Nothing to update"
 msgstr "Níl aon rud le nuashonrú"
 
+#, rust-format
+msgid "{updates} · {size} to download"
+msgstr "{updates} · {size} le híoslódáil"
+
+#, rust-format
+msgid "{base} · {sources} did not answer"
+msgstr "{base} · níor fhreagair {sources}"
+
+#, rust-format
+msgid "{entries} entries · {updates} with an update · {size} read · {took}"
+msgstr "{entries} iontráil · {updates} le nuashonrú · {size} léite · {took}"
+
+msgid "Refresh failed"
+msgstr "Theip ar an nuashonrú"
+
+#, rust-format
+msgid ""
+"the refresh helper is not installed at {path}, so the catalogue cannot be "
+"rebuilt"
+msgstr ""
+"níl an cúntóir athnuachana suiteáilte ag {path}, mar sin ní féidir an "
+"chatalóg a athchruthú"
+
+#, rust-format
+msgid "the refresh helper exited with {status}"
+msgstr "d'éirigh an cúntóir athnuachana as le {status}"
+
+#, rust-format
+msgid "{error}; the first 200 bytes were: {bytes}"
+msgstr "{error}; seo iad na chéad 200 beart: {bytes}"
+
+#, rust-format
+msgid "version {version} · {size} to download · {origin}"
+msgstr "leagan {version} · {size} le híoslódáil · {origin}"
+
+#, rust-format
+msgid "version {version} · {size} to download · {origin} · {scope}"
+msgstr "leagan {version} · {size} le híoslódáil · {origin} · {scope}"
+
+#, rust-format
+msgid ""
+"version {installed} installed{installation} · {available} available · {size}"
+msgstr ""
+"leagan {installed} suiteáilte{installation} · {available} ar fáil · {size}"
+
+#, rust-format
+msgid "version {installed} installed{installation} · {size} on disk"
+msgstr "leagan {installed} suiteáilte{installation} · {size} ar an diosca"
+
+# Matched against installed GNOME translation catalogs.
+msgid "System tool"
+msgstr "Uirlis córais"
+
+msgid "Component"
+msgstr "Comhpháirt"
+
 msgid "Search applications"
 msgstr "Cuardaigh feidhmchláir"
+
+#, rust-format
+msgid ""
+"cannot reach the privileged helper ({reason}), so nothing can be installed"
+msgstr ""
+"ní féidir teagmháil a dhéanamh leis an gcúntóir pribhléideach ({reason}), "
+"mar sin ní féidir aon rud a shuiteáil"
+
+msgid "The system helper is unavailable."
+msgstr "Níl cúntóir an chórais ar fáil."
+
+msgid "Invalid reply from the system helper."
+msgstr "Freagra neamhbhailí ó chúntóir an chórais."
+
+msgid "no system flatpak applications to update"
+msgstr "níl feidhmchláir Flatpak córais le nuashonrú"
+
+#, rust-format
+msgid "{count} system flatpak application updated"
+msgid_plural "{count} system flatpak applications updated"
+msgstr[0] "Nuashonraíodh feidhmchlár Flatpak córais amháin ({count})"
+msgstr[1] "Nuashonraíodh {count} fheidhmchlár Flatpak córais"
+msgstr[2] "Nuashonraíodh {count} fheidhmchlár Flatpak córais"
+msgstr[3] "Nuashonraíodh {count} bhfeidhmchlár Flatpak córais"
+msgstr[4] "Nuashonraíodh {count} feidhmchlár Flatpak córais"
+
+#, rust-format
+msgid ""
+"{bus} is not on the system bus: install uflinux-software-system to make "
+"changes"
+msgstr ""
+"Níl {bus} ar bhus an chórais: suiteáil uflinux-software-system chun "
+"athruithe a dhéanamh"
 
 msgid "App store"
 msgstr "Anlann feidhmchlár"
@@ -408,8 +917,8 @@ msgid ""
 "choice of where to take it, and the entry says which source it would use and "
 "why."
 msgstr ""
-"Aon liosta amháin denár an rud is féidir a chur ar an ngléas seo, beag beann"
-" ar an bhfoinse ón a thagann sé. Is iontráil amháin é feidhmchlár a "
+"Aon liosta amháin denár an rud is féidir a chur ar an ngléas seo, beag beann "
+"ar an bhfoinse ón a thagann sé. Is iontráil amháin é feidhmchlár a "
 "thairgeann níos mó ná foinse amháin, le rogha áit ón a bhaintear é, agus "
 "deir an t-iontráil cén foinse a úsáidfí agus cén fáth."
 
@@ -417,15 +926,15 @@ msgid ""
 "The store answers appstream:// links. A link naming a component id, from a "
 "website or from another program, opens that application's page here rather "
 "than being handed to a browser, and the command line takes the same "
-"reference; an id this machine's catalogue does not know is answered by saying"
-" so, on the page you were already looking at."
+"reference; an id this machine's catalogue does not know is answered by "
+"saying so, on the page you were already looking at."
 msgstr ""
 "Freagraíonn an siopa do naisc appstream://. Nuair a ainmníonn nasc id "
 "comhpháirte, ó láithreán gréasáin nó ó chláir eile, osclaíonn leathanach an "
 "fheidhmchláir seo anseo in ionad a bheith seolta chuig brabúsair, agus "
-"glacann líne an chomhanda an tagairt chéanna; freagraítear id nach aithníonn"
-" catálog an ghléis seo trí rá sin, ar an leathanach ar a raibh tú ag féachan"
-" cheana."
+"glacann líne an chomhanda an tagairt chéanna; freagraítear id nach aithníonn "
+"catálog an ghléis seo trí rá sin, ar an leathanach ar a raibh tú ag féachan "
+"cheana."
 
 msgid ""
 "Search over the apk repositories in /etc/apk/repositories and over the "
@@ -464,8 +973,8 @@ msgid ""
 "System tools and libraries kept out of the way, since neither is a thing a "
 "person picks"
 msgstr ""
-"Uirlisí córais agus leabharlanna a choinneáil amach as an mbealach, ós rud é"
-" nach rud é a roghnaíonn duine é"
+"Uirlisí córais agus leabharlanna a choinneáil amach as an mbealach, ós rud é "
+"nach rud é a roghnaíonn duine é"
 
 msgid "app store"
 msgstr "siopa feidhmchlár"

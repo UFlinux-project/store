@@ -2,6 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: uflinux-software\n"
+"Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: 2026-12-15 00:00+0000\n"
 "Last-Translator: UFLinux contributors\n"
 "Language-Team: Kirghiz\n"
@@ -17,8 +18,10 @@ msgstr "ар бир репозиторий жооп берди"
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
 "\n"
-"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review them for installation.\n"
+"Opens the software store. A component id, or an appstream:// link naming "
+"one, opens\n"
+"that application's page. Open Alpine .apk and .flatpakref files to review "
+"them for installation.\n"
 "\n"
 "Options:\n"
 "  -h, --help           Show this help\n"
@@ -28,8 +31,10 @@ msgid ""
 msgstr ""
 "Колдонулушу: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
 "\n"
-" Программалык китепкананы ачат. Компоненттин IDси же аны атаган appstream:// шилтемеси \n"
-" ошол колдонмонун баракчасын ачат. Орнотуу үчүн карап чыгуу максатында Alpine .apk жана .flatpakref файлдарын ачыңыз.\n"
+" Программалык китепкананы ачат. Компоненттин IDси же аны атаган appstream:// "
+"шилтемеси \n"
+" ошол колдонмонун баракчасын ачат. Орнотуу үчүн карап чыгуу максатында "
+"Alpine .apk жана .flatpakref файлдарын ачыңыз.\n"
 "\n"
 " Параметрлер:\n"
 "  -h, --help           Бул жардамды көрсөт\n"
@@ -37,17 +42,136 @@ msgstr ""
 "      --show ID        Бир колдонмонун баракчасын ачат\n"
 "      --install ID     Ошол баракчаны ачып, колдонмону орнотот\n"
 
+#, rust-format
+msgid "This store shows one application at a time, so {list} was left closed."
+msgstr ""
+"Бул дүкөн бир убакта бир гана колдонмо көрсөтөт, ошондуктан {list} жабык "
+"бойдон калды."
+
+#, rust-format
+msgid "{word} is not an option this store has; --help lists the ones it does."
+msgstr ""
+"Бул дүкөндө {word} деген параметр жок; бар параметрлерди --help көрсөтөт."
+
+#, rust-format
+msgid ""
+"{flag} names an application and needs one after it, as in {flag} "
+"org.gimp.GIMP."
+msgstr ""
+"{flag} колдонмонун атын көрсөтөт, андан кийин колдонмо жазуу керек, мисалы "
+"{flag} org.gimp.GIMP."
+
+#, rust-format
+msgid "the server answered {status}"
+msgstr "сервер {status} деп жооп берди"
+
+#, rust-format
+msgid "said {type} rather than sending a picture"
+msgstr "сүрөт жөнөтпөй, {type} деп жооп берди"
+
 msgid "Tasks"
 msgstr "Тапшырмалар"
 
 msgid "Loading catalogue"
 msgstr "Каталог жүктөлүүдө"
 
+#, rust-format
+msgid "Tasks · {title} · {percent}%"
+msgstr "Тапшырмалар · {title} · {percent}%"
+
+#, rust-format
+msgid "Tasks · {title}"
+msgstr "Тапшырмалар · {title}"
+
+msgid "Tasks · Loading catalogue"
+msgstr "Тапшырмалар · Каталог жүктөлүүдө"
+
+msgid "No operations in progress"
+msgstr "Жүрүп жаткан амалдар жок"
+
 msgid "The operation stopped unexpectedly."
 msgstr "Операция күтүлбөгөн жерден токтоду."
 
 msgid "Could not start the operation."
 msgstr "Операцияны баштоо мүмкүн болгон жок."
+
+msgid "GNU Affero General Public License v3.0"
+msgstr "GNU Affero Жалпы Коомдук Лицензиясы v3.0"
+
+msgid "GNU Affero General Public License v3.0 or later"
+msgstr "GNU Affero Жалпы Коомдук Лицензиясы v3.0 же андан кийинки"
+
+msgid "Apache License 2.0"
+msgstr "Apache Лицензиясы 2.0"
+
+msgid "Artistic License 2.0"
+msgstr "Artistic Лицензиясы 2.0"
+
+msgid "BSD 2-Clause License"
+msgstr "BSD 2 Беренчели Лицензиясы"
+
+msgid "BSD 3-Clause License"
+msgstr "BSD 3 Беренчели Лицензиясы"
+
+msgid "Creative Commons Attribution 3.0"
+msgstr "Creative Commons Атрибуция 3.0"
+
+msgid "Creative Commons Attribution 4.0"
+msgstr "Creative Commons Атрибуция 4.0"
+
+msgid "Creative Commons Zero v1.0 Universal"
+msgstr "Creative Commons Zero v1.0 Ааламдык"
+
+msgid "Eclipse Public License 2.0"
+msgstr "Eclipse Коомдук Лицензиясы 2.0"
+
+msgid "European Union Public License 1.2"
+msgstr "European Union Коомдук Лицензиясы 1.2"
+
+msgid "GNU Free Documentation License 1.3 or later"
+msgstr "GNU Эркин Документация Лицензиясы 1.3 же андан кийинки"
+
+msgid "GNU General Public License v2.0"
+msgstr "GNU Жалпы Коомдук Лицензиясы v2.0"
+
+msgid "GNU General Public License v2.0 or later"
+msgstr "GNU Жалпы Коомдук Лицензиясы v2.0 же андан кийинки"
+
+msgid "GNU General Public License v3.0"
+msgstr "GNU Жалпы Коомдук Лицензиясы v3.0"
+
+msgid "GNU General Public License v3.0 or later"
+msgstr "GNU Жалпы Коомдук Лицензиясы v3.0 же андан кийинки"
+
+msgid "ISC License"
+msgstr "ISC Лицензиясы"
+
+msgid "GNU Lesser General Public License v2.1"
+msgstr "GNU Кичи Жалпы Коомдук Лицензиясы v2.1"
+
+msgid "GNU Lesser General Public License v2.1 or later"
+msgstr "GNU Кичи Жалпы Коомдук Лицензиясы v2.1 же андан кийинки"
+
+msgid "GNU Lesser General Public License v3.0"
+msgstr "GNU Кичи Жалпы Коомдук Лицензиясы v3.0"
+
+msgid "GNU Lesser General Public License v3.0 or later"
+msgstr "GNU Кичи Жалпы Коомдук Лицензиясы v3.0 же андан кийинки"
+
+msgid "MIT License"
+msgstr "MIT Лицензиясы"
+
+msgid "Mozilla Public License 2.0"
+msgstr "Mozilla Коомдук Лицензиясы 2.0"
+
+msgid "SIL Open Font License 1.1"
+msgstr "SIL Ачык Шрифт Лицензиясы 1.1"
+
+msgid "Public Domain Unlicense"
+msgstr "Коомдук Менчик Unlicense"
+
+msgid "zlib License"
+msgstr "zlib Лицензиясы"
 
 msgid "Install from File"
 msgstr "Файлдан орнотуу"
@@ -63,6 +187,9 @@ msgstr "Бул AppStream шилтемеси колдонмону аныктаб�
 
 msgid "Choose a local installation file."
 msgstr "Жергиликтүү орнотуу файлын тандаңыз."
+
+msgid "The file inspection worker stopped."
+msgstr "Файл текшерүү процесси токтоду."
 
 msgid "File Could Not Be Opened"
 msgstr "Файл ачыла алган жок"
@@ -105,12 +232,76 @@ msgstr ""
 msgid "Installing {name}"
 msgstr "{name} орнотулууда"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Installing"
+msgstr "Орнотулууда"
+
 #, rust-format
 msgid "{name} installed"
 msgstr "{name} орнотулду"
 
 msgid "Refreshing installed apps"
 msgstr "Орнотулган колдонмолорду жаңыртуу"
+
+msgid "Finishing…"
+msgstr "Аяктоодо…"
+
+#, rust-format
+msgid "This APK is built for {architecture}."
+msgstr "Бул APK {architecture} үчүн түзүлгөн."
+
+#, rust-format
+msgid ""
+"Alpine package {version} ({architecture})\n"
+"Install for all users\n"
+"\n"
+"{summary}"
+msgstr ""
+"Alpine пакети {version} ({architecture})\n"
+"Бардык колдонуучуларга орнотуу\n"
+"\n"
+"{summary}"
+
+#, rust-format
+msgid ""
+"Flatpak branch {branch}\n"
+"Install for {location}\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"Flatpak бутагы {branch}\n"
+"{location} үчүн орнотуу\n"
+"\n"
+"Орнотуу бул репозиторийди кошушу мүмкүн:\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may also add this runtime repository:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Орнотуу бул аткаруу чөйрөсүнүн репозиторийин да кошушу мүмкүн:\n"
+"{runtime}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The runtime repository could not be reviewed:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Аткаруу чөйрөсүнүн репозиторийин текшерүү мүмкүн болгон жок:\n"
+"{runtime}"
+
+msgid "Choose an Alpine .apk or a .flatpakref file."
+msgstr "Alpine .apk же .flatpakref файлын тандаңыз."
 
 msgid "Toggle Sidebar"
 msgstr "Каптал панелди күйгүзүү/өчүрүү"
@@ -139,8 +330,22 @@ msgstr "Категориялар"
 msgid "Store"
 msgstr "Сактоо"
 
+msgid "App Overview"
+msgstr "Тиркемелерди көз чаптыруу"
+
+msgid "Some repositories could not be refreshed. Results may be out of date."
+msgstr "Кээ бир репозиторийлерди жаңыртуу мүмкүн болгон жок. Натыйжалар эскирген болушу мүмкүн."
+
 msgid "Retry"
 msgstr "Кайра аракет кылуу"
+
+#, rust-format
+msgid ""
+"The preferences file could not be read, so the defaults are in use: {reason}"
+msgstr "Тартиптөө файлы окулган жок, демейки маанилер колдонулууда: {reason}"
+
+msgid "The system service is unavailable. System-wide changes are disabled."
+msgstr "Системалык кызмат жеткиликтүү эмес. Системалык өзгөрүүлөр өчүрүлгөн."
 
 msgid ""
 "This app is already installed or unavailable from the configured sources."
@@ -148,11 +353,40 @@ msgstr ""
 "Бул колдонмо буга чейин эле орнотулган же конфигурацияланган булактардан "
 "жеткиликсиз."
 
+#, rust-format
+msgid "No application named {name} is known to this catalogue."
+msgstr "Бул каталогдо {name} аттуу колдонмо жок."
+
 msgid "That application is not in the catalogue any more."
 msgstr "Ошол колдонмо эми каталогдо жок."
 
+msgid "Refresh to build the catalogue."
+msgstr "Каталогду түзүү үчүн жаңыртыңыз."
+
 msgid "Apps and Packages"
 msgstr "Колдонмолор жана пакеттер"
+
+msgid "Search installed software"
+msgstr "Орнотулган программалардан издөө"
+
+msgid "Search apps and packages"
+msgstr "Тиркеме жана пакеттерден издөө"
+
+msgid "Search apps"
+msgstr "Тиркемелерден издөө"
+
+msgid "Search Results"
+msgstr "Издөө натыйжалары"
+
+# Matched against installed GNOME translation catalogs.
+#, rust-format
+msgid "Remove {name}?"
+msgstr "{name} өчүрүлсүнбү?"
+
+#, rust-format
+msgid "Remove {name} from {source}? Other installed copies will be kept."
+msgstr ""
+"{source} булагынан {name} өчүрүлсүнбү? Орнотулган башка көчүрмөлөр сакталат."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Remove"
@@ -161,14 +395,68 @@ msgstr "Өчүрүү"
 msgid "Another change is still running."
 msgstr "Дагы бир өзгөртүү дагы эле иштеп жатат."
 
+#, rust-format
+msgid "Packages: {reason}"
+msgstr "Пакеттер: {reason}"
+
+#, rust-format
+msgid "System Flatpak: {reason}"
+msgstr "Системалык Flatpak: {reason}"
+
+msgid "no flatpak applications to update"
+msgstr "жаңылануучу flatpak колдонмолору жок"
+
+#, rust-format
+msgid "{count} flatpak application updated"
+msgid_plural "{count} flatpak applications updated"
+msgstr[0] "{count} flatpak колдонмосу жаңыланды"
+msgstr[1] "{count} flatpak колдонмосу жаңыланды"
+
+#, rust-format
+msgid "flatpak: {reason}"
+msgstr "flatpak: {reason}"
+
 msgid "Something else is still running."
 msgstr "Башка бир нерсе дагы эле иштеп жатат."
+
+#, rust-format
+msgid "Adding {url}"
+msgstr "{url} кошулууда"
+
+#, rust-format
+msgid "{words} · refresh the catalogue to see what it offers"
+msgstr "{words} · каталогду жаңылап, анын эмне сунуштаганын көрүңүз"
+
+#, rust-format
+msgid "{url} added to your own installation"
+msgstr "{url} сиздин жеке орнотуңузга кошулду"
+
+#, rust-format
+msgid "Removing {name}"
+msgstr "{name} өчүрүлүүдө"
+
+#, rust-format
+msgid "{name} removed from your own installation"
+msgstr "{name} сиздин жеке орнотуңуздан өчүрүлдү"
 
 msgid "Could not save preferences."
 msgstr "Жеке жөндөөлөрдү сактоо мүмкүн болгон жок."
 
+msgid "Link copied"
+msgstr "Шилтеме көчүрүлдү"
+
 msgid "No launcher was found for this Alpine package."
 msgstr "Бул Alpine пакети үчүн лаунчер табылган жок."
+
+#, rust-format
+msgid ""
+"{apps} apps · {packages} packages · {installed} installed · {updates} "
+"updates\n"
+"{size} on disk"
+msgstr ""
+"{apps} колдонмо · {packages} пакет · {installed} орнотулган · {updates} "
+"жаңылык\n"
+"{size} дискте"
 
 #, rust-format
 msgid "Catalog updated {date} at {time}"
@@ -207,12 +495,24 @@ msgstr "Система"
 msgid "Sound and video"
 msgstr "Үн жана видео"
 
+#, rust-format
+msgid "The catalogue could not be updated. {reason}"
+msgstr "Каталог жаңыланган жок. {reason}"
+
+msgid ""
+"One place for applications and system tools, whether they come from apk "
+"repositories or from flatpak."
+msgstr "Тиркемелер менен система куралдары үчүн бир жер — apk репозиторийлеринен же flatpakтан келишинен көз карандысыз."
+
 msgid "Application"
 msgstr "Колдонмо"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Open"
 msgstr "Ачуу"
+
+msgid "Copy link"
+msgstr "Шилтемени көчүрүү"
 
 msgid "Source"
 msgstr "Булак"
@@ -221,8 +521,19 @@ msgstr "Булак"
 msgid "Screenshots"
 msgstr "Экран сүрөтү"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Previous screenshot"
+msgstr "Мурунку скриншот"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Next screenshot"
+msgstr "Кийинки скриншот"
+
 msgid "About this app"
 msgstr "Бул колдонмо тууралуу"
+
+msgid "Select a copy to manage it."
+msgstr "Башкаруу үчүн көчүрмөнү тандаңыз."
 
 msgid "Installed Copies"
 msgstr "Орнотулган көчүрмөлөр"
@@ -230,11 +541,65 @@ msgstr "Орнотулган көчүрмөлөр"
 msgid "Technical Details"
 msgstr "Техникалык маалыматтар"
 
+msgid "Already installed from another remote"
+msgstr "Башка алыскы репозиторийден орнотулган"
+
+msgid "Update"
+msgstr "Жаңыртуу"
+
+msgid "Install Another Copy"
+msgstr "Дагы бир көчүрмөсүн орнотуу"
+
 msgid "Screenshot unavailable"
 msgstr "Экран сүрөтү жеткиликсиз"
 
+msgid "Update available"
+msgstr "Жаңыртуу бар"
+
+msgid "Kind"
+msgstr "Түрү"
+
+msgid "Keywords"
+msgstr "Ачкыч сөздөр"
+
+msgid "License"
+msgstr "Лицензия"
+
+msgid "Homepage"
+msgstr "Негизги барак"
+
+msgid "Commands"
+msgstr "Буйруктар"
+
+msgid "Packages"
+msgstr "Пакеттер"
+
+msgid "Application ID"
+msgstr "Тиркеменин IDси"
+
+msgid "Find your next app for UFlinux."
+msgstr "UFlinux үчүн кийинки колдонмону табыңыз."
+
+msgid "Featured Apps"
+msgstr "Тандалма колдонмолор"
+
+msgid "Loading applications"
+msgstr "Тиркемелер жүктөлүүдө"
+
+msgid "The catalogue is being read."
+msgstr "Каталог окулууда."
+
 msgid "Refresh Catalogue"
 msgstr "Каталогду жаңыртуу"
+
+msgid "This is taking longer than usual. A mirror may be slow or offline."
+msgstr "Бул адаттагыдан узакка созулду. Зеркало жай же өчүк болушу мүмкүн."
+
+msgid "No applications found"
+msgstr "Колдонмолор табылган жок"
+
+msgid "Try a different search or category."
+msgstr "Башка издөөнү же категорияны сынап көрүңүз."
 
 msgid "No apps available"
 msgstr "Колдонмолор жок"
@@ -242,6 +607,15 @@ msgstr "Колдонмолор жок"
 msgid "Refresh the catalogue or check your repositories in Manage."
 msgstr ""
 "Каталогду жаңыртыңыз же Башкаруу бөлүмүндө репозиторийлериңизди текшериңиз."
+
+msgid "Nothing installed yet"
+msgstr "Азырынча эч нерсе орнотулган жок"
+
+msgid ""
+"Applications you install appear here, with the version that is on the "
+"machine."
+msgstr ""
+"Сиз орноткон колдонмолор ушул жерде, машинада бар нускасы менен көрсөтүлөт."
 
 msgid "No Results Found"
 msgstr "Жыйынтыктар табылган жок"
@@ -252,8 +626,19 @@ msgstr "Башка издөөнү сынап көрүңүз."
 msgid "The catalogue has not been built yet"
 msgstr "Каталог али түзүлгөн эмес"
 
+msgid ""
+"The store reads one file that a first refresh writes. Nothing has been "
+"downloaded and nothing has been installed yet."
+msgstr "Дүкөн алгачкы жаңыртуу жазган бир гана файлды окуйт. Азырынча эч нерсе жүктөлгөн жок жана эч нерсе орнотулган жок."
+
 msgid "Build the catalogue now"
 msgstr "Каталогду азыр түзүңүз"
+
+msgid "Check for updates to build the catalogue."
+msgstr "Каталогду түзүү үчүн жаңыртууларды текшериңиз."
+
+msgid "Press the button below to build it."
+msgstr "Аны түзүү үчүн төмөнкү баскычты басыңыз."
 
 #, rust-format
 msgid "{count} result"
@@ -314,8 +699,24 @@ msgstr ""
 "Киришкенде, интернетке туташкандан кийин. Ошондой эле кол менен жаңырта "
 "аласыз."
 
+msgid "Managed by UFlinux · enabled"
+msgstr "UFlinux тарабынан башкарылат · кошулган"
+
+msgid "Managed by UFlinux · off"
+msgstr "UFlinux тарабынан башкарылат · өчүрүлгөн"
+
+#, rust-format
+msgid "{key} · {origin} · managed by the system"
+msgstr "{key} · {origin} · система тарабынан башкарылат"
+
 msgid "Flatpak installs"
 msgstr "Flatpak орнотуулар"
+
+msgid "All users"
+msgstr "Бардык колдонуучулар"
+
+msgid "Only me"
+msgstr "Мен гана"
 
 msgid "Check for available updates"
 msgstr "Жеткиликтүү жаңыртууларды текшерүү"
@@ -323,14 +724,111 @@ msgstr "Жеткиликтүү жаңыртууларды текшерүү"
 msgid "Check for updates"
 msgstr "Жаңыртууларды текшерүү"
 
+msgid "Everything is up to date"
+msgstr "Баары жаңы"
+
+msgid "The next refresh will tell you if that stops being true."
+msgstr "Кийинки жаңыртуу мындай бойдон калабы же жокпу, ошону айтып берет."
+
+msgid "Update All"
+msgstr "Баарын жаңыртуу"
+
 msgid "No updates confirmed"
 msgstr "Жаңыртуулар ырасталган жок"
 
 msgid "Nothing to update"
 msgstr "Жаңыртууга эч нерсе жок"
 
+#, rust-format
+msgid "{updates} · {size} to download"
+msgstr "{updates} · жүктөлөчү көлөмү {size}"
+
+#, rust-format
+msgid "{base} · {sources} did not answer"
+msgstr "{base} · {sources} жооп бербеди"
+
+#, rust-format
+msgid "{entries} entries · {updates} with an update · {size} read · {took}"
+msgstr "{entries} жазуу · {updates} жаңылыгы бар · окулганы {size} · {took}"
+
+msgid "Refresh failed"
+msgstr "Жаңыртуу ийгиликсиз"
+
+#, rust-format
+msgid ""
+"the refresh helper is not installed at {path}, so the catalogue cannot be "
+"rebuilt"
+msgstr ""
+"жаңылоочу жардамчы {path} дарегинде орнотулган эмес, каталогду кайра түзүү "
+"мүмкүн эмес"
+
+#, rust-format
+msgid "the refresh helper exited with {status}"
+msgstr "жаңылоочу жардамчы {status} менен аяктады"
+
+#, rust-format
+msgid "{error}; the first 200 bytes were: {bytes}"
+msgstr "{error}; алгачкы 200 байт: {bytes}"
+
+#, rust-format
+msgid "version {version} · {size} to download · {origin}"
+msgstr "версиясы {version} · жүктөлөчү көлөмү {size} · булагы {origin}"
+
+#, rust-format
+msgid "version {version} · {size} to download · {origin} · {scope}"
+msgstr ""
+"версиясы {version} · жүктөлөчү көлөмү {size} · булагы {origin} · камтымы "
+"{scope}"
+
+#, rust-format
+msgid ""
+"version {installed} installed{installation} · {available} available · {size}"
+msgstr ""
+"версиясы {installed} орнотулган{installation} · {available} жеткиликтүү · "
+"{size}"
+
+#, rust-format
+msgid "version {installed} installed{installation} · {size} on disk"
+msgstr "версиясы {installed} орнотулган{installation} · дискте {size}"
+
+msgid "System tool"
+msgstr "Системалык курал"
+
+msgid "Component"
+msgstr "Компонент"
+
 msgid "Search applications"
 msgstr "Колдонмолорду издөө"
+
+#, rust-format
+msgid ""
+"cannot reach the privileged helper ({reason}), so nothing can be installed"
+msgstr ""
+"артыкчылыктуу жардамчыга ({reason}) жетүү мүмкүн эмес, эч нерсе орнотуу "
+"мүмкүн эмес"
+
+msgid "The system helper is unavailable."
+msgstr "Системдик жардамчы жеткиликсиз."
+
+msgid "Invalid reply from the system helper."
+msgstr "Системдик жардамчыдан жараксыз жооп алынды."
+
+msgid "no system flatpak applications to update"
+msgstr "жаңылануучу системалык flatpak колдонмолору жок"
+
+#, rust-format
+msgid "{count} system flatpak application updated"
+msgid_plural "{count} system flatpak applications updated"
+msgstr[0] "{count} системалык flatpak колдонмосу жаңыланды"
+msgstr[1] "{count} системалык flatpak колдонмосу жаңыланды"
+
+#, rust-format
+msgid ""
+"{bus} is not on the system bus: install uflinux-software-system to make "
+"changes"
+msgstr ""
+"{bus} системалык шоосунда жок: өзгөртүүлөрдү жасоо үчүн uflinux-software-"
+"system орнотуңуз"
 
 msgid "App store"
 msgstr "App дүкөнү"
@@ -339,8 +837,7 @@ msgid "Find, install and update applications"
 msgstr "Колдонмолорду табуу, орнотуу жана жаңыртуу"
 
 msgid "app;store;install;update;upgrade;package;software;repository;"
-msgstr ""
-"колдонмо;дүкөн;орнотуу;жаңыртуу;жогорулатуу;пакет;программа;репозиторий;"
+msgstr "колдонмо;дүкөн;орнотуу;жаңыртуу;жогорулатуу;пакет;программа;репозиторий;"
 
 msgid "Install applications and the packages they need"
 msgstr "Колдонмолорду жана аларга керектүү пакеттерди орнотуу"
@@ -404,14 +901,14 @@ msgid ""
 "The store answers appstream:// links. A link naming a component id, from a "
 "website or from another program, opens that application's page here rather "
 "than being handed to a browser, and the command line takes the same "
-"reference; an id this machine's catalogue does not know is answered by saying"
-" so, on the page you were already looking at."
+"reference; an id this machine's catalogue does not know is answered by "
+"saying so, on the page you were already looking at."
 msgstr ""
 "Стрейт аппстрем:// шилтемелерине жооп берет. Веб-сайттан же башка "
 "программадан келген, компоненттин иди атаган шилтеме ошол колдонмонун "
-"баракчасын ушул жерде ачат, браузерге берилбейт, жана командалык сап да ошол"
-" эле шилтемени алат; бул машинанын каталогу билбеген ид үчүн сиз мурун карап"
-" жаткан баракчада ушундай деп жооп берилет."
+"баракчасын ушул жерде ачат, браузерге берилбейт, жана командалык сап да ошол "
+"эле шилтемени алат; бул машинанын каталогу билбеген ид үчүн сиз мурун карап "
+"жаткан баракчада ушундай деп жооп берилет."
 
 msgid ""
 "Search over the apk repositories in /etc/apk/repositories and over the "

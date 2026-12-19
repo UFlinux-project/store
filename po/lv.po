@@ -2,6 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: uflinux-software\n"
+"Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: 2026-12-15 00:00+0000\n"
 "Last-Translator: UFLinux contributors\n"
 "Language-Team: Latvian\n"
@@ -9,7 +10,8 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n % 10 == 0 || n % 100 >= 11 && n % 100 <= 19 ? 0 : n % 10 == 1 && n % 100 != 11 ? 1 : 2);\n"
+"Plural-Forms: nplurals=3; plural=(n % 10 == 0 || n % 100 >= 11 && n % 100 <= "
+"19 ? 0 : n % 10 == 1 && n % 100 != 11 ? 1 : 2);\n"
 
 msgid "every repository answered"
 msgstr "katrs reposituārs atbildēja"
@@ -17,8 +19,10 @@ msgstr "katrs reposituārs atbildēja"
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
 "\n"
-"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review them for installation.\n"
+"Opens the software store. A component id, or an appstream:// link naming "
+"one, opens\n"
+"that application's page. Open Alpine .apk and .flatpakref files to review "
+"them for installation.\n"
 "\n"
 "Options:\n"
 "  -h, --help           Show this help\n"
@@ -28,8 +32,10 @@ msgid ""
 msgstr ""
 "Lietošana: uflinux-software [OPCIJA…] [appstream://COMPONENT | FAILA…]\n"
 "\n"
-"Atver programmatūras veikalu. Komponentes id vai appstream:// saite, kas nosauc vienu no tām,\n"
-"atver šīs lietotnes lapu. Atveriet Alpine .apk un .flatpakref failus, lai tos apskatītu instalēšanai.\n"
+"Atver programmatūras veikalu. Komponentes id vai appstream:// saite, kas "
+"nosauc vienu no tām,\n"
+"atver šīs lietotnes lapu. Atveriet Alpine .apk un .flatpakref failus, lai "
+"tos apskatītu instalēšanai.\n"
 "\n"
 "Opcijas:\n"
 "  -h, --help           Rādīt šo palīdzību\n"
@@ -37,17 +43,136 @@ msgstr ""
 "      --show ID        Atvērt vienas lietotnes lapu\n"
 "      --install ID     Atvērt šo lapu un instalēt lietotni\n"
 
+#, rust-format
+msgid "This store shows one application at a time, so {list} was left closed."
+msgstr ""
+"Šajā veikalā vienlaikus rāda tikai vienu lietotni, tāpēc {list} palika "
+"aizvērta."
+
+#, rust-format
+msgid "{word} is not an option this store has; --help lists the ones it does."
+msgstr ""
+"{word} nav šī veikala parametrs; pieejamos parametrus skatiet ar --help."
+
+#, rust-format
+msgid ""
+"{flag} names an application and needs one after it, as in {flag} "
+"org.gimp.GIMP."
+msgstr ""
+"{flag} norāda lietotni, un pēc tā jānorāda lietotne, piemēram, {flag} "
+"org.gimp.GIMP."
+
+#, rust-format
+msgid "the server answered {status}"
+msgstr "serveris atbildēja ar {status}"
+
+#, rust-format
+msgid "said {type} rather than sending a picture"
+msgstr "norādīja {type}, nesūtīja attēlu"
+
 msgid "Tasks"
 msgstr "Uzdevumi"
 
 msgid "Loading catalogue"
 msgstr "Kataloga ielāde"
 
+#, rust-format
+msgid "Tasks · {title} · {percent}%"
+msgstr "Uzdevumi · {title} · {percent}%"
+
+#, rust-format
+msgid "Tasks · {title}"
+msgstr "Uzdevumi · {title}"
+
+msgid "Tasks · Loading catalogue"
+msgstr "Uzdevumi · Ielādē katalogu"
+
+msgid "No operations in progress"
+msgstr "Nav notiekošu operāciju"
+
 msgid "The operation stopped unexpectedly."
 msgstr "Operācija negaidīti apstājās."
 
 msgid "Could not start the operation."
 msgstr "Nevarēja sākt operāciju."
+
+msgid "GNU Affero General Public License v3.0"
+msgstr "GNU Affero vispārējā publiskā licence v3.0"
+
+msgid "GNU Affero General Public License v3.0 or later"
+msgstr "GNU Affero vispārējā publiskā licence v3.0 vai jaunāka"
+
+msgid "Apache License 2.0"
+msgstr "Apache licence 2.0"
+
+msgid "Artistic License 2.0"
+msgstr "Artistic licence 2.0"
+
+msgid "BSD 2-Clause License"
+msgstr "BSD licence ar 2 paragrāfiem"
+
+msgid "BSD 3-Clause License"
+msgstr "BSD licence ar 3 paragrāfiem"
+
+msgid "Creative Commons Attribution 3.0"
+msgstr "Creative Commons Autorības norādīšana 3.0"
+
+msgid "Creative Commons Attribution 4.0"
+msgstr "Creative Commons Autorības norādīšana 4.0"
+
+msgid "Creative Commons Zero v1.0 Universal"
+msgstr "Creative Commons Zero v1.0 Universāla"
+
+msgid "Eclipse Public License 2.0"
+msgstr "Eclipse publiskā licence 2.0"
+
+msgid "European Union Public License 1.2"
+msgstr "European Union publiskā licence 1.2"
+
+msgid "GNU Free Documentation License 1.3 or later"
+msgstr "GNU Brīvās dokumentācijas licence 1.3 vai jaunāka"
+
+msgid "GNU General Public License v2.0"
+msgstr "GNU vispārējā publiskā licence v2.0"
+
+msgid "GNU General Public License v2.0 or later"
+msgstr "GNU vispārējā publiskā licence v2.0 vai jaunāka"
+
+msgid "GNU General Public License v3.0"
+msgstr "GNU vispārējā publiskā licence v3.0"
+
+msgid "GNU General Public License v3.0 or later"
+msgstr "GNU vispārējā publiskā licence v3.0 vai jaunāka"
+
+msgid "ISC License"
+msgstr "ISC licence"
+
+msgid "GNU Lesser General Public License v2.1"
+msgstr "GNU Mazākā vispārējā publiskā licence v2.1"
+
+msgid "GNU Lesser General Public License v2.1 or later"
+msgstr "GNU Mazākā vispārējā publiskā licence v2.1 vai jaunāka"
+
+msgid "GNU Lesser General Public License v3.0"
+msgstr "GNU Mazākā vispārējā publiskā licence v3.0"
+
+msgid "GNU Lesser General Public License v3.0 or later"
+msgstr "GNU Mazākā vispārējā publiskā licence v3.0 vai jaunāka"
+
+msgid "MIT License"
+msgstr "MIT licence"
+
+msgid "Mozilla Public License 2.0"
+msgstr "Mozilla publiskā licence 2.0"
+
+msgid "SIL Open Font License 1.1"
+msgstr "SIL Atvētā fonta licence 1.1"
+
+msgid "Public Domain Unlicense"
+msgstr "Publiskā īpašuma Unlicense"
+
+msgid "zlib License"
+msgstr "zlib licence"
 
 msgid "Install from File"
 msgstr "Instalēt no faila"
@@ -63,6 +188,9 @@ msgstr "Šī AppStream saite nenosaka lietotni."
 
 msgid "Choose a local installation file."
 msgstr "Izvēlieties lokālu instalācijas failu."
+
+msgid "The file inspection worker stopped."
+msgstr "Failu pārbaudes process apstājās."
 
 msgid "File Could Not Be Opened"
 msgstr "Failu nevarēja atvērt"
@@ -106,12 +234,76 @@ msgstr ""
 msgid "Installing {name}"
 msgstr "{name} instalēšana"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Installing"
+msgstr "Instalē"
+
 #, rust-format
 msgid "{name} installed"
 msgstr "{name} instalēts"
 
 msgid "Refreshing installed apps"
 msgstr "Atjauno instalētās lietotnes"
+
+msgid "Finishing…"
+msgstr "Pabeidz…"
+
+#, rust-format
+msgid "This APK is built for {architecture}."
+msgstr "Šis APK ir būvēts {architecture}."
+
+#, rust-format
+msgid ""
+"Alpine package {version} ({architecture})\n"
+"Install for all users\n"
+"\n"
+"{summary}"
+msgstr ""
+"Alpine pakotne {version} ({architecture})\n"
+"Instalēt visiem lietotājiem\n"
+"\n"
+"{summary}"
+
+#, rust-format
+msgid ""
+"Flatpak branch {branch}\n"
+"Install for {location}\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"Flatpak atzars {branch}\n"
+"Instalēt: {location}\n"
+"\n"
+"Instalēšana var pievienot šo repozitoriju:\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may also add this runtime repository:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Instalēšana var arī pievienot šo izpildlaika repozitoriju:\n"
+"{runtime}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The runtime repository could not be reviewed:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Izpildlaika repozitoriju nevarēja pārskatīt:\n"
+"{runtime}"
+
+msgid "Choose an Alpine .apk or a .flatpakref file."
+msgstr "Izvēlieties Alpine .apk vai .flatpakref failu."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Toggle Sidebar"
@@ -143,19 +335,63 @@ msgstr "Kategorijas"
 msgid "Store"
 msgstr "Veikals"
 
+msgid "App Overview"
+msgstr "Lietotņu pārskats"
+
+msgid "Some repositories could not be refreshed. Results may be out of date."
+msgstr "Dažus repozitorijas nevarēja atjaunināt. Rezultāti var būt novecojuši."
+
 msgid "Retry"
 msgstr "Mēģināt vēlreiz"
+
+#, rust-format
+msgid ""
+"The preferences file could not be read, so the defaults are in use: {reason}"
+msgstr ""
+"Nevarēja nolasīt iestatījumu failu, tāpēc tiek izmantotas noklusētās "
+"vērtības: {reason}"
+
+msgid "The system service is unavailable. System-wide changes are disabled."
+msgstr "Sistēmas serviss nav pieejams. Sistēmas mēroga izmaiņas ir atslēgtas."
 
 msgid ""
 "This app is already installed or unavailable from the configured sources."
 msgstr ""
 "Šī lietotne jau ir instalēta vai nav pieejama no konfigurētajiem avotiem."
 
+#, rust-format
+msgid "No application named {name} is known to this catalogue."
+msgstr "Šajā katalogā lietotne {name} nav zināma."
+
 msgid "That application is not in the catalogue any more."
 msgstr "Šī lietotne vairs nav katalogā."
 
+msgid "Refresh to build the catalogue."
+msgstr "Atjauniniet, lai izveidotu katalogu."
+
 msgid "Apps and Packages"
 msgstr "Lietotnes un pakotnes"
+
+msgid "Search installed software"
+msgstr "Meklēt instalēto programmatūru"
+
+msgid "Search apps and packages"
+msgstr "Meklēt lietotnes un pakotnes"
+
+msgid "Search apps"
+msgstr "Meklēt lietotnes"
+
+msgid "Search Results"
+msgstr "Meklēšanas rezultāti"
+
+# Matched against installed GNOME translation catalogs.
+#, rust-format
+msgid "Remove {name}?"
+msgstr "Noņemt {name}?"
+
+#, rust-format
+msgid "Remove {name} from {source}? Other installed copies will be kept."
+msgstr "Noņemt {name} no {source}? Pārējās instalētās kopijas tiks paturētas."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Remove"
@@ -164,14 +400,69 @@ msgstr "Izņemt"
 msgid "Another change is still running."
 msgstr "Vēl notiek cita izmaiņa."
 
+#, rust-format
+msgid "Packages: {reason}"
+msgstr "Pakotnes: {reason}"
+
+#, rust-format
+msgid "System Flatpak: {reason}"
+msgstr "Sistēmas Flatpak: {reason}"
+
+msgid "no flatpak applications to update"
+msgstr "nav atjaunināmu flatpak lietotņu"
+
+#, rust-format
+msgid "{count} flatpak application updated"
+msgid_plural "{count} flatpak applications updated"
+msgstr[0] "{count} flatpak lietotņu atjaunināts"
+msgstr[1] "{count} flatpak lietotne atjaunināta"
+msgstr[2] "{count} flatpak lietotnes atjauninātas"
+
+#, rust-format
+msgid "flatpak: {reason}"
+msgstr "flatpak: {reason}"
+
 msgid "Something else is still running."
 msgstr "Vēl notiek cits process."
+
+#, rust-format
+msgid "Adding {url}"
+msgstr "Pievieno {url}"
+
+#, rust-format
+msgid "{words} · refresh the catalogue to see what it offers"
+msgstr "{words} · atsvaidziniet katalogu, lai redzētu, ko tas piedāvā"
+
+#, rust-format
+msgid "{url} added to your own installation"
+msgstr "{url} pievienota jūsu personīgajai instalācijai"
+
+#, rust-format
+msgid "Removing {name}"
+msgstr "Noņem {name}"
+
+#, rust-format
+msgid "{name} removed from your own installation"
+msgstr "{name} noņemta no jūsu personīgās instalācijas"
 
 msgid "Could not save preferences."
 msgstr "Nevarēja saglabāt iestatījumus."
 
+msgid "Link copied"
+msgstr "Saite nokopēta"
+
 msgid "No launcher was found for this Alpine package."
 msgstr "Šai Alpine pakotnei netika atrasts palaišanas elements."
+
+#, rust-format
+msgid ""
+"{apps} apps · {packages} packages · {installed} installed · {updates} "
+"updates\n"
+"{size} on disk"
+msgstr ""
+"{apps} lietotnes · {packages} pakotnes · {installed} instalētas · {updates} "
+"atjauninājumi\n"
+"{size} diskā"
 
 #, rust-format
 msgid "Catalog updated {date} at {time}"
@@ -214,6 +505,15 @@ msgstr "Sistēma"
 msgid "Sound and video"
 msgstr "Skaņa un video"
 
+#, rust-format
+msgid "The catalogue could not be updated. {reason}"
+msgstr "Katalogu nevarēja atjaunināt. {reason}"
+
+msgid ""
+"One place for applications and system tools, whether they come from apk "
+"repositories or from flatpak."
+msgstr "Viena vieta lietotnēm un sistēmas rīkiem — neatkarīgi no tā, vai tie nāk no apk repozitorijiem vai flatpak."
+
 # Matched against installed GNOME translation catalogs.
 msgid "Application"
 msgstr "Lietotne"
@@ -221,6 +521,9 @@ msgstr "Lietotne"
 # Matched against installed GNOME translation catalogs.
 msgid "Open"
 msgstr "Atvērt"
+
+msgid "Copy link"
+msgstr "Kopēt saiti"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Source"
@@ -230,8 +533,19 @@ msgstr "Avots"
 msgid "Screenshots"
 msgstr "Ekrānattēli"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Previous screenshot"
+msgstr "Iepriekšējais ekrānuzņēmums"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Next screenshot"
+msgstr "Nākamais ekrānuzņēmums"
+
 msgid "About this app"
 msgstr "Par šo lietotni"
+
+msgid "Select a copy to manage it."
+msgstr "Atlasiet kopiju, lai to pārvaldītu."
 
 msgid "Installed Copies"
 msgstr "Instalētās kopijas"
@@ -240,11 +554,69 @@ msgstr "Instalētās kopijas"
 msgid "Technical Details"
 msgstr "Tehniskā informācija"
 
+msgid "Already installed from another remote"
+msgstr "Jau instalēts no cita attālinātā avota"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Update"
+msgstr "Atjaunināt"
+
+msgid "Install Another Copy"
+msgstr "Instalēt citu kopiju"
+
 msgid "Screenshot unavailable"
 msgstr "Ekrānuzņēmums nav pieejams"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Update available"
+msgstr "Pieejams atjauninājums"
+
+msgid "Kind"
+msgstr "Veids"
+
+msgid "Keywords"
+msgstr "Atslēgvārdi"
+
+msgid "License"
+msgstr "Licence"
+
+msgid "Homepage"
+msgstr "Mājas lapa"
+
+msgid "Commands"
+msgstr "Komandas"
+
+msgid "Packages"
+msgstr "Pakotnes"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Application ID"
+msgstr "Lietotnes ID"
+
+msgid "Find your next app for UFlinux."
+msgstr "Atrodiet savu nākamo lietotni UFlinux."
+
+msgid "Featured Apps"
+msgstr "Ieteicamās lietotnes"
+
+msgid "Loading applications"
+msgstr "Ielādē lietotnes"
+
+msgid "The catalogue is being read."
+msgstr "Katalogs tiek nolasīts."
+
 msgid "Refresh Catalogue"
 msgstr "Atsvaidzināt katalogu"
+
+msgid "This is taking longer than usual. A mirror may be slow or offline."
+msgstr "Tas aizņem ilgāk nekā parasti. Spogulis var būt lēns vai nepieejams."
+
+msgid "No applications found"
+msgstr "Lietotnes nav atrastas"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Try a different search or category."
+msgstr "Mēģiniet citu meklējumu vai kategoriju."
 
 msgid "No apps available"
 msgstr "Nav pieejamas lietotnes"
@@ -252,6 +624,14 @@ msgstr "Nav pieejamas lietotnes"
 msgid "Refresh the catalogue or check your repositories in Manage."
 msgstr ""
 "Atsvaidziniet katalogu vai pārbaudiet savus repozitorijus sadaļā Pārvaldīt."
+
+msgid "Nothing installed yet"
+msgstr "Vēl nekas nav instalēts"
+
+msgid ""
+"Applications you install appear here, with the version that is on the "
+"machine."
+msgstr "Šeit redzamas jūsu instalētās lietotnes ar datorā esošo versiju."
 
 # Matched against installed GNOME translation catalogs.
 msgid "No Results Found"
@@ -264,8 +644,19 @@ msgstr "Mēģiniet ar citu meklējamo vārdu."
 msgid "The catalogue has not been built yet"
 msgstr "Katalogs vēl nav izveidots"
 
+msgid ""
+"The store reads one file that a first refresh writes. Nothing has been "
+"downloaded and nothing has been installed yet."
+msgstr "Veikals nolasa vienu failu, ko izveido pirmā atsvaidzināšana. Vēl nekas nav lejupielādēts un nekas nav instalēts."
+
 msgid "Build the catalogue now"
 msgstr "Izveidot katalogu tagad"
+
+msgid "Check for updates to build the catalogue."
+msgstr "Pārbaudiet atjauninājumus, lai izveidotu katalogu."
+
+msgid "Press the button below to build it."
+msgstr "Nospiediet tālāk redzamo pogu, lai to izveidotu."
 
 #, rust-format
 msgid "{count} result"
@@ -327,8 +718,24 @@ msgid "At login, once you’re online. You can also refresh manually."
 msgstr ""
 "Pieteikšanās laikā, kad esat tiešsaistē. Varat arī atsvaidzināt manuāli."
 
+msgid "Managed by UFlinux · enabled"
+msgstr "Pārvalda UFlinux · iespējots"
+
+msgid "Managed by UFlinux · off"
+msgstr "Pārvalda UFlinux · izslēgts"
+
+#, rust-format
+msgid "{key} · {origin} · managed by the system"
+msgstr "{key} · {origin} · pārvalda sistēma"
+
 msgid "Flatpak installs"
 msgstr "Flatpak instalācijas"
+
+msgid "All users"
+msgstr "Visi lietotāji"
+
+msgid "Only me"
+msgstr "Tikai es"
 
 msgid "Check for available updates"
 msgstr "Pārbaudīt pieejamos atjauninājumus"
@@ -336,14 +743,111 @@ msgstr "Pārbaudīt pieejamos atjauninājumus"
 msgid "Check for updates"
 msgstr "Pārbaudīt atjauninājumus"
 
+msgid "Everything is up to date"
+msgstr "Viss ir atjaunināts"
+
+msgid "The next refresh will tell you if that stops being true."
+msgstr "Nākamā kataloga atsvaidzināšana parādīs, vai tas tā vairs ir."
+
+# Matched against installed GNOME translation catalogs.
+msgid "Update All"
+msgstr "Atjaunināt visu"
+
 msgid "No updates confirmed"
 msgstr "Atjauninājumi nav apstiprināti"
 
 msgid "Nothing to update"
 msgstr "Nav ko atjaunināt"
 
+#, rust-format
+msgid "{updates} · {size} to download"
+msgstr "{updates} · {size} lejupielādēt"
+
+#, rust-format
+msgid "{base} · {sources} did not answer"
+msgstr "{base} · {sources} neatbildēja"
+
+#, rust-format
+msgid "{entries} entries · {updates} with an update · {size} read · {took}"
+msgstr ""
+"{entries} ieraksti · {updates} ar atjauninājumu · nolasīts {size} · {took}"
+
+msgid "Refresh failed"
+msgstr "Atjaunināšana neizdevās"
+
+#, rust-format
+msgid ""
+"the refresh helper is not installed at {path}, so the catalogue cannot be "
+"rebuilt"
+msgstr ""
+"atsvaidzināšanas palīgs nav instalēts {path}, tāpēc katalogu nevar pārbūvēt"
+
+#, rust-format
+msgid "the refresh helper exited with {status}"
+msgstr "atsvaidzināšanas palīgs izstājās ar {status}"
+
+#, rust-format
+msgid "{error}; the first 200 bytes were: {bytes}"
+msgstr "{error}; pirmie 200 baiti bija: {bytes}"
+
+#, rust-format
+msgid "version {version} · {size} to download · {origin}"
+msgstr "versija {version} · lejupielādēt {size} · {origin}"
+
+#, rust-format
+msgid "version {version} · {size} to download · {origin} · {scope}"
+msgstr "versija {version} · lejupielādēt {size} · {origin} · {scope}"
+
+#, rust-format
+msgid ""
+"version {installed} installed{installation} · {available} available · {size}"
+msgstr ""
+"versija {installed} instalēta{installation} · pieejama {available} · {size}"
+
+#, rust-format
+msgid "version {installed} installed{installation} · {size} on disk"
+msgstr "versija {installed} instalēta{installation} · {size} diskā"
+
+# Matched against installed GNOME translation catalogs.
+msgid "System tool"
+msgstr "Sistēmas rīks"
+
+msgid "Component"
+msgstr "Komponente"
+
 msgid "Search applications"
 msgstr "Meklēt lietotnes"
+
+#, rust-format
+msgid ""
+"cannot reach the privileged helper ({reason}), so nothing can be installed"
+msgstr ""
+"nav iespējams piekļūt privilēģiju palīgam ({reason}), tāpēc neko nevar "
+"instalēt"
+
+msgid "The system helper is unavailable."
+msgstr "Sistēmas palīglietotne nav pieejama."
+
+msgid "Invalid reply from the system helper."
+msgstr "Nederīga atbilde no sistēmas palīglietotnes."
+
+msgid "no system flatpak applications to update"
+msgstr "nav atjaunināmu sistēmas flatpak lietotņu"
+
+#, rust-format
+msgid "{count} system flatpak application updated"
+msgid_plural "{count} system flatpak applications updated"
+msgstr[0] "{count} sistēmas flatpak lietotņu atjaunināts"
+msgstr[1] "{count} sistēmas flatpak lietotne atjaunināta"
+msgstr[2] "{count} sistēmas flatpak lietotnes atjauninātas"
+
+#, rust-format
+msgid ""
+"{bus} is not on the system bus: install uflinux-software-system to make "
+"changes"
+msgstr ""
+"{bus} nav sistēmas kopnē: instalējiet uflinux-software-system, lai veiktu "
+"izmaiņas"
 
 msgid "App store"
 msgstr "Lietotņu veikals"
@@ -352,8 +856,7 @@ msgid "Find, install and update applications"
 msgstr "Atrast, instalēt un atjaunināt lietotnes"
 
 msgid "app;store;install;update;upgrade;package;software;repository;"
-msgstr ""
-"lietotne;veikals;instalēt;atjaunināt;uzlabot;pakete;programmatūra;repositori;"
+msgstr "lietotne;veikals;instalēt;atjaunināt;uzlabot;pakete;programmatūra;repositori;"
 
 msgid "Install applications and the packages they need"
 msgstr "Instalēt lietotnes un tām nepieciešamās paketes"
@@ -409,20 +912,20 @@ msgid ""
 msgstr ""
 "Viena saraksta, kas var tikt uzstādīts šajā datorā, neatkarīgi no tā, no "
 "kura repositoāra tas nāk. Lietotne, ko piedāvā vairāki avoti, ir viena "
-"ieraksta ar izvēli, no kurienes to ņemt, un ierakstā ir norādīts, kuru avotu"
-" tas izmantos un kāpēc."
+"ieraksta ar izvēli, no kurienes to ņemt, un ierakstā ir norādīts, kuru avotu "
+"tas izmantos un kāpēc."
 
 msgid ""
 "The store answers appstream:// links. A link naming a component id, from a "
 "website or from another program, opens that application's page here rather "
 "than being handed to a browser, and the command line takes the same "
-"reference; an id this machine's catalogue does not know is answered by saying"
-" so, on the page you were already looking at."
+"reference; an id this machine's catalogue does not know is answered by "
+"saying so, on the page you were already looking at."
 msgstr ""
 "Veikals atbild uz appstream:// saitēm. Saite, kas nosauc komponentes ID, no "
 "tīmekļa vietnes vai no citas programmas, šeit atver šīs lietotnes lapu, "
-"nevis tiek nodota pārlūkam, un komandrinda pieņem to pašu atsauci; ID, ko šī"
-" datora katalogs nezin, tiek atbildēts, to norādot lapā, kuru jau skatījāt."
+"nevis tiek nodota pārlūkam, un komandrinda pieņem to pašu atsauci; ID, ko šī "
+"datora katalogs nezin, tiek atbildēts, to norādot lapā, kuru jau skatījāt."
 
 msgid ""
 "Search over the apk repositories in /etc/apk/repositories and over the "
@@ -435,8 +938,8 @@ msgid ""
 "Install, remove and update apk and machine-wide flatpaks through a root "
 "helper that is asked for authorisation per operation"
 msgstr ""
-"Instalēt, izņemt un atjaunināt apk un visam datoram paredzētās flatpaks caur"
-" root palīglietotni, kurai par katru darbību tiek pieprasīta autorizācija"
+"Instalēt, izņemt un atjaunināt apk un visam datoram paredzētās flatpaks caur "
+"root palīglietotni, kurai par katru darbību tiek pieprasīta autorizācija"
 
 msgid ""
 "A flatpak application can instead be installed for the current user only, in "

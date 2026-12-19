@@ -50,7 +50,9 @@ impl Repositories {
 
         let add_group = adw::PreferencesGroup::builder()
             .title(crate::tr("Add a Repository"))
-            .description(crate::tr("Enter an Alpine repository URL or a .flatpakrepo URL."))
+            .description(crate::tr(
+                "Enter an Alpine repository URL or a .flatpakrepo URL.",
+            ))
             .build();
         let add = adw::EntryRow::builder()
             .title(crate::tr("Repository URL"))
@@ -90,7 +92,9 @@ impl Repositories {
             .title(crate::tr("Refresh Catalogue"))
             .start_icon_name("view-refresh-symbolic")
             .action_name("win.refresh")
-            .tooltip_text(crate::tr("Fetch repository indexes and rebuild the catalogue and search index"))
+            .tooltip_text(crate::tr(
+                "Fetch repository indexes and rebuild the catalogue and search index",
+            ))
             .build();
         catalogue.add(&refresh_row);
         widget.add(&catalogue);
@@ -103,13 +107,17 @@ impl Repositories {
         preferences.add(&scope);
         let login = adw::SwitchRow::builder()
             .title(crate::tr("Check for updates in the background"))
-            .subtitle(crate::tr("At login, once you’re online. You can also refresh manually."))
+            .subtitle(crate::tr(
+                "At login, once you’re online. You can also refresh manually.",
+            ))
             .build();
         login.set_action_name(Some("win.login-check"));
         if !ufstore_core::paths::live_session() {
             preferences.add(&login);
         }
-        let settings = adw::PreferencesPage::builder().title(crate::tr("Preferences")).build();
+        let settings = adw::PreferencesPage::builder()
+            .title(crate::tr("Preferences"))
+            .build();
         settings.add(&preferences);
         Self {
             widget,
@@ -190,19 +198,20 @@ fn source_row(store: &Weak<Store>, row: &SourceRow) -> adw::ActionRow {
         .activatable(false)
         .build();
     if row.origin == ufstore_core::Origin::UflinuxKernel.label() && !row.managed {
-        action.set_subtitle(if row.enabled {
-            "Managed by UFlinux · enabled"
+        action.set_subtitle(&crate::tr(if row.enabled {
+            crate::ui::mark("Managed by UFlinux · enabled")
         } else {
-            "Managed by UFlinux · off"
-        });
+            crate::ui::mark("Managed by UFlinux · off")
+        }));
         action.set_tooltip_text(Some(&row.url));
         return action;
     }
     if !row.managed {
-        action.set_subtitle(&format!(
-            "{} · {} · managed by the system",
-            row.key, row.origin
-        ));
+        action.set_subtitle(
+            &crate::tr("{key} · {origin} · managed by the system")
+                .replace("{key}", &row.key)
+                .replace("{origin}", &row.origin.to_string()),
+        );
         return action;
     }
     if let Some(scope) = row.scope {
@@ -232,7 +241,13 @@ fn scope_row(store: Weak<Store>, settling: &std::rc::Rc<std::cell::Cell<bool>>) 
     let row = adw::ComboRow::new();
     row.set_title(&crate::tr("Flatpak installs"));
     row.set_use_subtitle(true);
-    row.set_model(Some(&gtk::StringList::new(&["All users", "Only me"])));
+    let scopes = [
+        crate::tr(crate::ui::mark("All users")),
+        crate::tr(crate::ui::mark("Only me")),
+    ];
+    row.set_model(Some(&gtk::StringList::new(
+        &scopes.iter().map(String::as_str).collect::<Vec<_>>(),
+    )));
     let settling = settling.clone();
     row.connect_selected_notify(move |row| {
         if settling.get() {

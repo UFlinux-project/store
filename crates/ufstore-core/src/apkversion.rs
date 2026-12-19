@@ -430,6 +430,18 @@ mod tests {
     }
 
     #[test]
+    fn a_version_written_in_another_alphabet_still_sorts() {
+        // Nothing promises ASCII in a repository's version field, and a panic in here
+        // would cost the machine every update it could have been told about.
+        assert_eq!(
+            ApkVersion::parse("1.0.0-Édition-r2"),
+            ApkVersion::parse("1.0.0-Édition-r2")
+        );
+        assert!(ApkVersion::is_upgrade("1.0-ß", "1.1-ß"));
+        assert_eq!(ApkVersion::parse("版本").as_str(), "版本");
+    }
+
+    #[test]
     fn a_version_no_rule_explains_still_sorts_somewhere() {
         // Garbage has to be comparable: an error here would hide an update.
         older("1.0", "1.0-nonsense-1");

@@ -2,6 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: uflinux-software\n"
+"Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: 2026-12-15 00:00+0000\n"
 "Last-Translator: UFLinux contributors\n"
 "Language-Team: Afrikaans\n"
@@ -17,8 +18,10 @@ msgstr "het elke repositorium geantwoord"
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
 "\n"
-"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review them for installation.\n"
+"Opens the software store. A component id, or an appstream:// link naming "
+"one, opens\n"
+"that application's page. Open Alpine .apk and .flatpakref files to review "
+"them for installation.\n"
 "\n"
 "Options:\n"
 "  -h, --help           Show this help\n"
@@ -28,8 +31,10 @@ msgid ""
 msgstr ""
 "Gebruik: uflinux-software [OPSIE…] [appstream://COMPONENT | LÊER…]\n"
 "\n"
-"Maak die sagtewarewinkel oop. 'n Komponent-id, of 'n appstream://-skakel wat een noem, maak\n"
-"daarvan die toepassing se bladsy oop. Maak Alpine .apk en .flatpakref lêers oop om hulle vir installasie te hersien.\n"
+"Maak die sagtewarewinkel oop. 'n Komponent-id, of 'n appstream://-skakel wat "
+"een noem, maak\n"
+"daarvan die toepassing se bladsy oop. Maak Alpine .apk en .flatpakref lêers "
+"oop om hulle vir installasie te hersien.\n"
 "\n"
 "Opsies:\n"
 "  -h, --help           Wys hierdie hulp\n"
@@ -37,17 +42,136 @@ msgstr ""
 "      --show ID        Maak die bladsy van een toepassing oop\n"
 "      --install ID     Maak daardie bladsy oop en installeer die toepassing\n"
 
+#, rust-format
+msgid "This store shows one application at a time, so {list} was left closed."
+msgstr ""
+"Hierdie winkel wys een toepassing op 'n slag, daarom is {list} toe gelaat."
+
+#, rust-format
+msgid "{word} is not an option this store has; --help lists the ones it does."
+msgstr ""
+"{word} is nie 'n opsie wat hierdie winkel bied nie; --help lys die "
+"beskikbare opsies."
+
+#, rust-format
+msgid ""
+"{flag} names an application and needs one after it, as in {flag} "
+"org.gimp.GIMP."
+msgstr ""
+"{flag} dui 'n toepassing aan en vereis een daarna, soos in {flag} "
+"org.gimp.GIMP."
+
+#, rust-format
+msgid "the server answered {status}"
+msgstr "die bediener het {status} geantwoord"
+
+#, rust-format
+msgid "said {type} rather than sending a picture"
+msgstr "het {type} gesê eerder as om 'n prent te stuur"
+
 msgid "Tasks"
 msgstr "Take"
 
 msgid "Loading catalogue"
 msgstr "Katalogus word gelaai"
 
+#, rust-format
+msgid "Tasks · {title} · {percent}%"
+msgstr "Take · {title} · {percent}%"
+
+#, rust-format
+msgid "Tasks · {title}"
+msgstr "Take · {title}"
+
+msgid "Tasks · Loading catalogue"
+msgstr "Take · Katalogus word gelaai"
+
+msgid "No operations in progress"
+msgstr "Geen bewerkings aan die gang nie"
+
 msgid "The operation stopped unexpectedly."
 msgstr "Die operasie het onverwags gestop."
 
 msgid "Could not start the operation."
 msgstr "Kon nie die operasie begin nie."
+
+msgid "GNU Affero General Public License v3.0"
+msgstr "GNU Affero Algemene Publieke Lisensie v3.0"
+
+msgid "GNU Affero General Public License v3.0 or later"
+msgstr "GNU Affero Algemene Publieke Lisensie v3.0 of later"
+
+msgid "Apache License 2.0"
+msgstr "Apache Lisensie 2.0"
+
+msgid "Artistic License 2.0"
+msgstr "Artistic Lisensie 2.0"
+
+msgid "BSD 2-Clause License"
+msgstr "BSD 2-Klousule Lisensie"
+
+msgid "BSD 3-Clause License"
+msgstr "BSD 3-Klousule Lisensie"
+
+msgid "Creative Commons Attribution 3.0"
+msgstr "Creative Commons Erkenning 3.0"
+
+msgid "Creative Commons Attribution 4.0"
+msgstr "Creative Commons Erkenning 4.0"
+
+msgid "Creative Commons Zero v1.0 Universal"
+msgstr "Creative Commons Zero v1.0 Universeel"
+
+msgid "Eclipse Public License 2.0"
+msgstr "Eclipse Publieke Lisensie 2.0"
+
+msgid "European Union Public License 1.2"
+msgstr "European Union Publieke Lisensie 1.2"
+
+msgid "GNU Free Documentation License 1.3 or later"
+msgstr "GNU Vrye Dokumentasie Lisensie 1.3 of later"
+
+msgid "GNU General Public License v2.0"
+msgstr "GNU Algemene Publieke Lisensie v2.0"
+
+msgid "GNU General Public License v2.0 or later"
+msgstr "GNU Algemene Publieke Lisensie v2.0 of later"
+
+msgid "GNU General Public License v3.0"
+msgstr "GNU Algemene Publieke Lisensie v3.0"
+
+msgid "GNU General Public License v3.0 or later"
+msgstr "GNU Algemene Publieke Lisensie v3.0 of later"
+
+msgid "ISC License"
+msgstr "ISC Lisensie"
+
+msgid "GNU Lesser General Public License v2.1"
+msgstr "GNU Kleiner Algemene Publieke Lisensie v2.1"
+
+msgid "GNU Lesser General Public License v2.1 or later"
+msgstr "GNU Kleiner Algemene Publieke Lisensie v2.1 of later"
+
+msgid "GNU Lesser General Public License v3.0"
+msgstr "GNU Kleiner Algemene Publieke Lisensie v3.0"
+
+msgid "GNU Lesser General Public License v3.0 or later"
+msgstr "GNU Kleiner Algemene Publieke Lisensie v3.0 of later"
+
+msgid "MIT License"
+msgstr "MIT Lisensie"
+
+msgid "Mozilla Public License 2.0"
+msgstr "Mozilla Publieke Lisensie 2.0"
+
+msgid "SIL Open Font License 1.1"
+msgstr "SIL Oop Lettertipe Lisensie 1.1"
+
+msgid "Public Domain Unlicense"
+msgstr "Publieke Domein Unlicense"
+
+msgid "zlib License"
+msgstr "zlib Lisensie"
 
 msgid "Install from File"
 msgstr "Installeer van Lêer"
@@ -63,6 +187,9 @@ msgstr "Hierdie AppStream-skakel identifiseer nie 'n toepassing nie."
 
 msgid "Choose a local installation file."
 msgstr "Kies 'n plaaslike installasie-lêer."
+
+msgid "The file inspection worker stopped."
+msgstr "Die lêerinspeksiewerker het gestop."
 
 msgid "File Could Not Be Opened"
 msgstr "Lêer kon nie oopgemaak word nie"
@@ -98,8 +225,7 @@ msgstr ""
 msgid "Install Unverified Package"
 msgstr "Installeer onbevestigde pakket"
 
-msgid ""
-"Another change is running. Try opening the file again when it finishes."
+msgid "Another change is running. Try opening the file again when it finishes."
 msgstr ""
 "Nog ’n verandering is aan die gang. Probeer die lêer weer oopmaak wanneer "
 "dit klaar is."
@@ -108,12 +234,76 @@ msgstr ""
 msgid "Installing {name}"
 msgstr "Besig om {name} te installeer"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Installing"
+msgstr "Installeer tans"
+
 #, rust-format
 msgid "{name} installed"
 msgstr "{name} is geïnstalleer"
 
 msgid "Refreshing installed apps"
 msgstr "Herlaai geïnstalleerde toepassings"
+
+msgid "Finishing…"
+msgstr "Maak klaar…"
+
+#, rust-format
+msgid "This APK is built for {architecture}."
+msgstr "Hierdie APK is vir {architecture} gebou."
+
+#, rust-format
+msgid ""
+"Alpine package {version} ({architecture})\n"
+"Install for all users\n"
+"\n"
+"{summary}"
+msgstr ""
+"Alpine-pakket {version} ({architecture})\n"
+"Installeer vir alle gebruikers\n"
+"\n"
+"{summary}"
+
+#, rust-format
+msgid ""
+"Flatpak branch {branch}\n"
+"Install for {location}\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"Flatpak-tak {branch}\n"
+"Installeer vir {location}\n"
+"\n"
+"Die installasie kan hierdie bewaarplek byvoeg:\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may also add this runtime repository:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Die installasie kan ook hierdie looptydbewaarplek byvoeg:\n"
+"{runtime}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The runtime repository could not be reviewed:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Die looptydbewaarplek kon nie nagegaan word nie:\n"
+"{runtime}"
+
+msgid "Choose an Alpine .apk or a .flatpakref file."
+msgstr "Kies 'n Alpine .apk- of .flatpakref-lêer."
 
 msgid "Toggle Sidebar"
 msgstr "Wissel sypane"
@@ -143,8 +333,24 @@ msgstr "Kategorieë"
 msgid "Store"
 msgstr "Winkel"
 
+msgid "App Overview"
+msgstr "Toepassingsoorsig"
+
+msgid "Some repositories could not be refreshed. Results may be out of date."
+msgstr "Sommige bewaarplekke kon nie verfris word nie. Resultate is dalk uitgedateer."
+
 msgid "Retry"
 msgstr "Probeer weer"
+
+#, rust-format
+msgid ""
+"The preferences file could not be read, so the defaults are in use: {reason}"
+msgstr ""
+"Die voorkeurlêer kon nie gelees word nie, daarom word die verstekwaardes "
+"gebruik: {reason}"
+
+msgid "The system service is unavailable. System-wide changes are disabled."
+msgstr "Die stelseldiens is nie beskikbaar nie. Stelselwye veranderinge is gedeaktiveer."
 
 msgid ""
 "This app is already installed or unavailable from the configured sources."
@@ -152,11 +358,41 @@ msgstr ""
 "Hierdie toepassing is reeds geïnstalleer of onbeskikbaar vanaf die "
 "gekonfigureerde bronne."
 
+#, rust-format
+msgid "No application named {name} is known to this catalogue."
+msgstr ""
+"Geen toepassing met die naam {name} is aan hierdie katalogus bekend nie."
+
 msgid "That application is not in the catalogue any more."
 msgstr "Daardie toepassing is nie meer in die katalogus nie."
 
+msgid "Refresh to build the catalogue."
+msgstr "Verfris om die katalogus te bou."
+
 msgid "Apps and Packages"
 msgstr "Toepassings en Pakkette"
+
+msgid "Search installed software"
+msgstr "Soek geïnstalleerde sagteware"
+
+msgid "Search apps and packages"
+msgstr "Soek programme en pakette"
+
+msgid "Search apps"
+msgstr "Soek programme"
+
+msgid "Search Results"
+msgstr "Soekresultate"
+
+# Matched against installed GNOME translation catalogs.
+#, rust-format
+msgid "Remove {name}?"
+msgstr "Verwyder {name}?"
+
+#, rust-format
+msgid "Remove {name} from {source}? Other installed copies will be kept."
+msgstr ""
+"Verwyder {name} uit {source}? Ander geïnstalleerde kopieë sal behoue bly."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Remove"
@@ -165,14 +401,68 @@ msgstr "Verwyder"
 msgid "Another change is still running."
 msgstr "Nog 'n verandering is besig om te loop."
 
+#, rust-format
+msgid "Packages: {reason}"
+msgstr "Pakkette: {reason}"
+
+#, rust-format
+msgid "System Flatpak: {reason}"
+msgstr "Stelsel-Flatpak: {reason}"
+
+msgid "no flatpak applications to update"
+msgstr "geen flatpak-toepassings om by te werk nie"
+
+#, rust-format
+msgid "{count} flatpak application updated"
+msgid_plural "{count} flatpak applications updated"
+msgstr[0] "{count} flatpak-toepassing bygewerk"
+msgstr[1] "{count} flatpak-toepassings bygewerk"
+
+#, rust-format
+msgid "flatpak: {reason}"
+msgstr "flatpak: {reason}"
+
 msgid "Something else is still running."
 msgstr "Iets anders is besig om te loop."
+
+#, rust-format
+msgid "Adding {url}"
+msgstr "Voeg {url} by"
+
+#, rust-format
+msgid "{words} · refresh the catalogue to see what it offers"
+msgstr "{words} · verfris die katalogus om te sien wat dit bied"
+
+#, rust-format
+msgid "{url} added to your own installation"
+msgstr "{url} by jou eie installasie gevoeg"
+
+#, rust-format
+msgid "Removing {name}"
+msgstr "Verwyder {name}"
+
+#, rust-format
+msgid "{name} removed from your own installation"
+msgstr "{name} uit jou eie installasie verwyder"
 
 msgid "Could not save preferences."
 msgstr "Kon nie voorkeure stoor nie."
 
+msgid "Link copied"
+msgstr "Skakel gekopieer"
+
 msgid "No launcher was found for this Alpine package."
 msgstr "Geen lanseerder vir hierdie Alpine-pakket gevind nie."
+
+#, rust-format
+msgid ""
+"{apps} apps · {packages} packages · {installed} installed · {updates} "
+"updates\n"
+"{size} on disk"
+msgstr ""
+"{apps} toepassings · {packages} pakkette · {installed} geïnstalleer · "
+"{updates} bywerkings\n"
+"{size} op skyf"
 
 #, rust-format
 msgid "Catalog updated {date} at {time}"
@@ -213,12 +503,24 @@ msgstr "Stelsel"
 msgid "Sound and video"
 msgstr "Klank en video"
 
+#, rust-format
+msgid "The catalogue could not be updated. {reason}"
+msgstr "Die katalogus kon nie bygewerk word nie. {reason}"
+
+msgid ""
+"One place for applications and system tools, whether they come from apk "
+"repositories or from flatpak."
+msgstr "Een plek vir toepassings en stelselgereedskap, of hulle nou uit apk-repositoriums of uit flatpak kom."
+
 # Matched against installed GNOME translation catalogs.
 msgid "Application"
 msgstr "Toepassing"
 
 msgid "Open"
 msgstr "Maak oop"
+
+msgid "Copy link"
+msgstr "Kopieer skakel"
 
 msgid "Source"
 msgstr "Bron"
@@ -227,8 +529,19 @@ msgstr "Bron"
 msgid "Screenshots"
 msgstr "Skermskote"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Previous screenshot"
+msgstr "Vorige skermskoot"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Next screenshot"
+msgstr "Volgende skermskoot"
+
 msgid "About this app"
 msgstr "Oor hierdie toepassing"
+
+msgid "Select a copy to manage it."
+msgstr "Kies 'n kopie om dit te bestuur."
 
 msgid "Installed Copies"
 msgstr "Geïnstalleerde kopieë"
@@ -236,17 +549,82 @@ msgstr "Geïnstalleerde kopieë"
 msgid "Technical Details"
 msgstr "Tegniese besonderhede"
 
+msgid "Already installed from another remote"
+msgstr "Reeds vanaf ’n ander afstandbron geïnstalleer"
+
+msgid "Update"
+msgstr "Dateer op"
+
+msgid "Install Another Copy"
+msgstr "Installeer nog 'n kopie"
+
 msgid "Screenshot unavailable"
 msgstr "Skermskoot nie beskikbaar nie"
 
+msgid "Update available"
+msgstr "Bywerking beskikbaar"
+
+msgid "Kind"
+msgstr "Soort"
+
+msgid "Keywords"
+msgstr "Sleutelwoorde"
+
+msgid "License"
+msgstr "Lisensie"
+
+msgid "Homepage"
+msgstr "Tuisblad"
+
+msgid "Commands"
+msgstr "Opdragte"
+
+msgid "Packages"
+msgstr "Pakkette"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Application ID"
+msgstr "Toepassings-ID"
+
+msgid "Find your next app for UFlinux."
+msgstr "Vind jou volgende toepassing vir UFlinux."
+
+msgid "Featured Apps"
+msgstr "Uitgesoekte toepassings"
+
+msgid "Loading applications"
+msgstr "Toepassings word gelaai"
+
+msgid "The catalogue is being read."
+msgstr "Die katalogus word gelees."
+
 msgid "Refresh Catalogue"
 msgstr "Vernuwe katalogus"
+
+msgid "This is taking longer than usual. A mirror may be slow or offline."
+msgstr "Dit vat langer as gewoonlik. 'n Spieël kan stadig of vanlyn wees."
+
+msgid "No applications found"
+msgstr "Geen toepassings gevind nie"
+
+msgid "Try a different search or category."
+msgstr "Probeer 'n ander soektog of kategorie."
 
 msgid "No apps available"
 msgstr "Geen toepassings beskikbaar nie"
 
 msgid "Refresh the catalogue or check your repositories in Manage."
 msgstr "Vernuwe die katalogus of kontroleer jou repositorieë in Beheer."
+
+msgid "Nothing installed yet"
+msgstr "Nog niks geïnstalleer nie"
+
+msgid ""
+"Applications you install appear here, with the version that is on the "
+"machine."
+msgstr ""
+"Toepassings wat jy installeer, verskyn hier met die weergawe wat op die "
+"masjien is."
 
 # Matched against installed GNOME translation catalogs.
 msgid "No Results Found"
@@ -258,8 +636,19 @@ msgstr "Probeer 'n ander soektog."
 msgid "The catalogue has not been built yet"
 msgstr "Die katalogus is nog nie gebou nie"
 
+msgid ""
+"The store reads one file that a first refresh writes. Nothing has been "
+"downloaded and nothing has been installed yet."
+msgstr "Die winkel lees een lêer wat deur die eerste verfrisingsloop geskryf word. Daar is nog niks afgelaai en nog niks geïnstalleer nie."
+
 msgid "Build the catalogue now"
 msgstr "Bou die katalogus nou"
+
+msgid "Check for updates to build the catalogue."
+msgstr "Kontroleer vir bywerkings om die katalogus te bou."
+
+msgid "Press the button below to build it."
+msgstr "Druk die knoppie hieronder om dit te bou."
 
 #, rust-format
 msgid "{count} result"
@@ -317,8 +706,24 @@ msgstr "Soek in die agtergrond na bywerkings"
 msgid "At login, once you’re online. You can also refresh manually."
 msgstr "By aanmelding, sodra jy aanlyn is. Jy kan dit ook handmatig verfris."
 
+msgid "Managed by UFlinux · enabled"
+msgstr "Bestuur deur UFlinux · geaktiveer"
+
+msgid "Managed by UFlinux · off"
+msgstr "Bestuur deur UFlinux · af"
+
+#, rust-format
+msgid "{key} · {origin} · managed by the system"
+msgstr "{key} · {origin} · deur die stelsel bestuur"
+
 msgid "Flatpak installs"
 msgstr "Flatpak installasies"
+
+msgid "All users"
+msgstr "Alle gebruikers"
+
+msgid "Only me"
+msgstr "Net ek"
 
 msgid "Check for available updates"
 msgstr "Soek na beskikbare bywerkings"
@@ -327,14 +732,111 @@ msgstr "Soek na beskikbare bywerkings"
 msgid "Check for updates"
 msgstr "Kontroleer vir bywerkings"
 
+msgid "Everything is up to date"
+msgstr "Alles is op datum"
+
+msgid "The next refresh will tell you if that stops being true."
+msgstr "Die volgende vernuwing sal wys of dit nie meer waar is nie."
+
+msgid "Update All"
+msgstr "Dateer alles op"
+
 msgid "No updates confirmed"
 msgstr "Geen bywerkings bevestig nie"
 
 msgid "Nothing to update"
 msgstr "Niks om op te dateer nie"
 
+#, rust-format
+msgid "{updates} · {size} to download"
+msgstr "{updates} · {size} om af te laai"
+
+#, rust-format
+msgid "{base} · {sources} did not answer"
+msgstr "{base} · {sources} het nie geantwoord nie"
+
+#, rust-format
+msgid "{entries} entries · {updates} with an update · {size} read · {took}"
+msgstr ""
+"{entries} inskrywings · {updates} met 'n bywerking · {size} gelees · {took}"
+
+msgid "Refresh failed"
+msgstr "Verfristing het misluk"
+
+#, rust-format
+msgid ""
+"the refresh helper is not installed at {path}, so the catalogue cannot be "
+"rebuilt"
+msgstr ""
+"die verfrissingshulpmiddel is nie by {path} geïnstalleer nie, dus kan die "
+"katalogus nie herbou word nie"
+
+#, rust-format
+msgid "the refresh helper exited with {status}"
+msgstr "die verfrissingshulpmiddel het met {status} geëindig"
+
+#, rust-format
+msgid "{error}; the first 200 bytes were: {bytes}"
+msgstr "{error}; die eerste 200 grepe was: {bytes}"
+
+#, rust-format
+msgid "version {version} · {size} to download · {origin}"
+msgstr "weergawe {version} · {size} om af te laai · {origin}"
+
+#, rust-format
+msgid "version {version} · {size} to download · {origin} · {scope}"
+msgstr "weergawe {version} · {size} om af te laai · {origin} · {scope}"
+
+#, rust-format
+msgid ""
+"version {installed} installed{installation} · {available} available · {size}"
+msgstr ""
+"weergawe {installed} geïnstalleer{installation} · {available} beskikbaar · "
+"{size}"
+
+#, rust-format
+msgid "version {installed} installed{installation} · {size} on disk"
+msgstr "weergawe {installed} geïnstalleer{installation} · {size} op skyf"
+
+# Matched against installed GNOME translation catalogs.
+msgid "System tool"
+msgstr "Stelselhulpmiddel"
+
+msgid "Component"
+msgstr "Komponent"
+
 msgid "Search applications"
 msgstr "Soek toepassings"
+
+#, rust-format
+msgid ""
+"cannot reach the privileged helper ({reason}), so nothing can be installed"
+msgstr ""
+"kan nie die bevoorregte helper bereik nie ({reason}), dus kan niks "
+"geïnstalleer word nie"
+
+msgid "The system helper is unavailable."
+msgstr "Die stelselhelper is nie beskikbaar nie."
+
+msgid "Invalid reply from the system helper."
+msgstr "Ongeldige antwoord van die stelselhelper."
+
+msgid "no system flatpak applications to update"
+msgstr "geen stelsel-flatpak-toepassings om by te werk nie"
+
+#, rust-format
+msgid "{count} system flatpak application updated"
+msgid_plural "{count} system flatpak applications updated"
+msgstr[0] "{count} stelsel-flatpak-toepassing bygewerk"
+msgstr[1] "{count} stelsel-flatpak-toepassings bygewerk"
+
+#, rust-format
+msgid ""
+"{bus} is not on the system bus: install uflinux-software-system to make "
+"changes"
+msgstr ""
+"{bus} is nie op die stelselbus nie: installeer uflinux-software-system om "
+"veranderinge aan te bring"
 
 msgid "App store"
 msgstr "Toepassingswinkel"
@@ -368,8 +870,7 @@ msgid "Update installed packages"
 msgstr "Werk geïnstalleerde pakke op"
 
 msgid "Authorization is required to update the software on this machine"
-msgstr ""
-"Otorisasie is nodig om die bedryfsisteem op hierdie masjien op te werk"
+msgstr "Otorisasie is nodig om die bedryfsisteem op hierdie masjien op te werk"
 
 msgid "Add, switch off or remove a software repository"
 msgstr "Voeg 'n bedryfsisteem-bron by, skakel dit af of verwyder dit"
@@ -407,8 +908,8 @@ msgid ""
 "The store answers appstream:// links. A link naming a component id, from a "
 "website or from another program, opens that application's page here rather "
 "than being handed to a browser, and the command line takes the same "
-"reference; an id this machine's catalogue does not know is answered by saying"
-" so, on the page you were already looking at."
+"reference; an id this machine's catalogue does not know is answered by "
+"saying so, on the page you were already looking at."
 msgstr ""
 "Die winkel antwoord op appstream:// skakels. 'n Skakel wat 'n komponent-id "
 "noem, van 'n webwerf of van 'n ander program, open daardie toepassing se "

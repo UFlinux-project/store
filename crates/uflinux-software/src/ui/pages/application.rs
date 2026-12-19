@@ -14,6 +14,8 @@ use ufstore_catalog::entry::human_bytes;
 use ufstore_core::SourceKind;
 
 use crate::ui::Store;
+use crate::ui::mark;
+use crate::ui::pages::NO_HEADING;
 use crate::ui::pages::group;
 use crate::ui::pages::refill;
 use crate::ui::row;
@@ -142,6 +144,18 @@ impl ApplicationPage {
             }
         });
         actions.append(&remove);
+        // The web store has one stable page per application, and a person reading a page in
+        // front of someone else's screen wants that page on their own clipboard. It is the one
+        // thing here that is worth taking out of the application.
+        let link = gtk::Button::with_label(&crate::tr("Copy link"));
+        link.add_css_class("flat");
+        let linking = store.clone();
+        link.connect_clicked(move |_| {
+            if let Some(store) = linking.upgrade() {
+                store.copy_link_current();
+            }
+        });
+        actions.append(&link);
         let install_state = gtk::Label::new(None);
         install_state.add_css_class("dim-label");
         actions.append(&install_state);
@@ -166,7 +180,7 @@ impl ApplicationPage {
         line.set_visible(false);
         body.append(&line);
 
-        let source_group = group("", "");
+        let source_group = group(NO_HEADING, "");
         source_group.set_margin_top(0);
         let sources = adw::ComboRow::new();
         sources.set_title(&crate::tr("Source"));
@@ -193,11 +207,11 @@ impl ApplicationPage {
         let navigation = gtk::Box::new(gtk::Orientation::Horizontal, 8);
         navigation.set_halign(gtk::Align::Center);
         for (icon, label, direction) in [
-            ("go-previous-symbolic", "Previous screenshot", -1_i32),
-            ("go-next-symbolic", "Next screenshot", 1_i32),
+            ("go-previous-symbolic", mark("Previous screenshot"), -1_i32),
+            ("go-next-symbolic", mark("Next screenshot"), 1_i32),
         ] {
             let button = gtk::Button::from_icon_name(icon);
-            button.set_tooltip_text(Some(label));
+            button.set_tooltip_text(Some(&crate::tr(label)));
             button.add_css_class("flat");
             let carousel = carousel.clone();
             button.connect_clicked(move |_| {
@@ -224,9 +238,12 @@ impl ApplicationPage {
         about_group.add(&about);
         body.append(&about_group);
 
-        let copies = group("Installed Copies", "Select a copy to manage it.");
+        let copies = group(
+            "Installed Copies",
+            crate::ui::mark("Select a copy to manage it."),
+        );
         body.append(&copies);
-        let details = group("", "");
+        let details = group(NO_HEADING, "");
         let facts = adw::ExpanderRow::new();
         facts.set_title(&crate::tr("Technical Details"));
         classified.set_margin_top(12);
@@ -415,12 +432,15 @@ impl ApplicationPage {
         for row in rows.drain(..) {
             self.facts.remove(&row);
         }
-        for (title, value) in facts(entry) {
+        for fact in facts(entry) {
             let row = adw::ActionRow::builder()
                 .use_markup(false)
-                .title(title)
-                .subtitle(value)
+                .title(crate::tr(fact.title))
+                .subtitle(fact.value)
+                .subtitle_selectable(true)
                 .build();
+            // Where the row names something that has an id, the id is on hover.
+            row.set_tooltip_text(fact.detail.as_deref());
             self.facts.add_row(&row);
             rows.push(row);
         }
@@ -444,7 +464,7 @@ impl ApplicationPage {
                 .iter()
                 .any(|o| o.is_installed() && o.package == offer.package && o.scope == offer.scope);
         let line = if other_remote {
-            "Already installed from another remote".into()
+            crate::tr("Already installed from another remote").into()
         } else {
             row::installed_line(offer)
         };
@@ -465,25 +485,32 @@ impl ApplicationPage {
                         .any(|offer| offer.package == *package)
                 })
         });
-        let caption = app_job.and_then(|job| job.verb).or_else(|| {
+        let caption = app_job.and_then(|job| job.verb.clone()).or_else(|| {
             (store.settling_app.borrow().as_deref() == Some(entry.id.as_str()))
-                .then_some("Finishing…")
+                .then(|| crate::tr("Finishing…"))
         });
-        self.install_state.set_text(caption.unwrap_or_default());
+        self.install_state
+            .set_text(caption.as_deref().unwrap_or_default());
         self.install_state.set_visible(caption.is_some());
-        let fraction = app_job.and_then(|job| job.fraction);
-        self.operation_progress.set_visible(fraction.is_some());
-        if let Some(fraction) = fraction {
-            self.operation_progress.set_fraction(fraction);
-        }
+        // The bar belongs to the operation, not to its first percentage. A Flatpak that
+        // spends ten seconds resolving runtimes has started, and a page that shows
+        // nothing for those ten seconds reads as a page that did nothing.
+        self.operation_progress.set_visible(app_job.is_some());
+        self.operation_progress
+            .set_fraction(app_job.and_then(|job| job.fraction).unwrap_or(0.0));
+        self.operation_progress.set_text(
+            app_job
+                .map(|job| job.step.as_str())
+                .filter(|step| !step.is_empty()),
+        );
         let caption = if installed {
-            "Update"
+            crate::ui::mark("Update")
         } else if entry.is_installed() {
-            "Install Another Copy"
+            crate::ui::mark("Install Another Copy")
         } else {
-            "Install"
+            crate::ui::mark("Install")
         };
-        self.action.set_label(caption);
+        self.action.set_label(&crate::tr(caption));
         self.action
             .set_visible((!installed || offer.is_update()) && !other_remote && app_job.is_none());
         self.action.set_sensitive(!busy);
@@ -534,6 +561,11 @@ impl ApplicationPage {
                 Some("unavailable"),
             );
             frame.set_visible_child_name("loading");
+            // A screenshot has no text beside it to read, and AppStream's caption is not
+            // something this store renders, so the section's own name is what a screen
+            // reader has to say about the page. Without it the carousel is a row of
+            // nothing at all.
+            frame.update_property(&[gtk::accessible::Property::Label(&crate::tr("Screenshots"))]);
             self.carousel.append(&frame);
         }
         let load = move |index: u32| {
@@ -600,10 +632,10 @@ impl ApplicationPage {
 /// The chooser's label for one offering: source, version, size, and whose machine it would land
 /// on, because "for this user only" is a thing a person on a shared machine should see first.
 pub(crate) fn source_label(offering: &Offering) -> String {
-    let source = offering
-        .source_key
-        .split_once(':')
-        .map_or(offering.source_key.as_str(), |(_, key)| key);
+    // The repository's own name, from the same rule the repositories page and the
+    // "packaged for flatpak by …" line use: a source with two names in one application
+    // reads as two sources.
+    let source = offering.source_name();
     let mut label = match offering.scope {
         Some(scope) => format!(
             "Flatpak · {source} · {} · {}",
@@ -618,40 +650,122 @@ pub(crate) fn source_label(offering: &Offering) -> String {
         ),
     };
     if offering.is_update() {
-        label.push_str(" · Update available");
+        label.push_str(&format!(" · {}", crate::tr(mark("Update available"))));
     } else if offering.is_installed() {
-        label.push_str(" · Installed");
+        label.push_str(&format!(" · {}", crate::tr(mark("Installed"))));
     } else if offering.download_size > 0 {
         label.push_str(&format!(" · {}", human_bytes(offering.download_size)));
     }
     label
 }
 
+/// One line under "Details". `detail` is what the row says on hover when the shown text is a
+/// name for something with an id, so the exact value is never lost by being readable.
+struct Fact {
+    title: &'static str,
+    value: String,
+    detail: Option<String>,
+}
+
 /// The rows under "Details": the things that are one line each, and only the ones that exist.
-fn facts(entry: &AppEntry) -> Vec<(&'static str, String)> {
-    let mut facts = vec![("Kind", row::kind_label(entry.kind).to_string())];
+///
+/// The titles are `mark`ed and translated by the caller, which is where the row is built: they
+/// are interface text, and the extractor only sees a string it can find in the source.
+fn facts(entry: &AppEntry) -> Vec<Fact> {
+    fn line(title: &'static str, value: String) -> Fact {
+        Fact {
+            title,
+            value,
+            detail: None,
+        }
+    }
+    let mut facts = vec![line(
+        mark("Kind"),
+        crate::tr(row::kind_label(entry.kind)).to_string(),
+    )];
     if !entry.categories.is_empty() {
-        facts.push(("Categories", entry.categories.join(", ")));
+        facts.push(line(mark("Categories"), entry.categories.join(", ")));
     }
     if !entry.keywords.is_empty() {
-        facts.push(("Keywords", entry.keywords.join(", ")));
+        facts.push(line(mark("Keywords"), entry.keywords.join(", ")));
     }
     if let Some(license) = &entry.license {
-        facts.push(("License", license.clone()));
+        // The SPDX id is the fact; the name is the sentence. Both are on the page, one in the
+        // row and one on it, so a licence is readable and still quotable.
+        let named = crate::ui::license::label(license);
+        facts.push(Fact {
+            title: mark("License"),
+            value: named.clone(),
+            detail: (named != *license).then(|| license.clone()),
+        });
     }
     if let Some(homepage) = &entry.homepage {
-        facts.push(("Homepage", homepage.clone()));
+        facts.push(line(mark("Homepage"), homepage.clone()));
     }
     if !entry.commands.is_empty() {
-        facts.push(("Commands", entry.commands.join(", ")));
+        facts.push(line(mark("Commands"), entry.commands.join(", ")));
     }
-    if !entry.offerings.is_empty() {
-        let packages: Vec<&str> = entry
-            .offerings
-            .iter()
-            .map(|offering| offering.package.as_str())
-            .collect();
-        facts.push(("Packages", packages.join(", ")));
+    // A flatpak has no package name: what it installs is its component id, and the branch the
+    // catalogue keeps in that field is the version flatpak is choosing between. So the two
+    // kinds are named apart rather than one row showing `stable` under a heading about packages.
+    let packages: Vec<&str> = entry
+        .offerings
+        .iter()
+        .filter(|offering| offering.kind == SourceKind::Apk)
+        .map(|offering| offering.package.as_str())
+        .collect();
+    if !packages.is_empty() {
+        facts.push(line(mark("Packages"), packages.join(", ")));
+    }
+    if entry
+        .offerings
+        .iter()
+        .any(|offering| offering.kind == SourceKind::Flatpak)
+    {
+        facts.push(line(mark("Application ID"), entry.id.as_str().to_string()));
     }
     facts
+}
+
+/// The web store's page for one component id.
+///
+/// The English route, whatever the store's own language: a copied link is usually for someone
+/// else, and the site offers its own language picker. The path rule is the one
+/// `web-store/shared/src/rows.rs` writes the pages out with, so this link is the file the
+/// generator actually made.
+pub(crate) fn web_store_link(id: &str) -> String {
+    let safe: String = id
+        .chars()
+        .map(|ch| {
+            if ch.is_ascii_alphanumeric() || matches!(ch, '.' | '-' | '_') {
+                ch
+            } else {
+                '-'
+            }
+        })
+        .collect();
+    format!("https://store.uflinux.org/app/{safe}/")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::web_store_link;
+
+    #[test]
+    fn a_component_id_becomes_the_generated_page() {
+        assert_eq!(
+            web_store_link("org.gnome.TextEditor"),
+            "https://store.uflinux.org/app/org.gnome.TextEditor/"
+        );
+    }
+
+    #[test]
+    fn an_id_the_generator_would_escape_is_escaped_the_same_way() {
+        // `page_path` in the web store's own builder maps anything outside `[A-Za-z0-9._-]`
+        // to `-`; a link that escaped differently would 404.
+        assert_eq!(
+            web_store_link("a b/c"),
+            "https://store.uflinux.org/app/a-b-c/"
+        );
+    }
 }

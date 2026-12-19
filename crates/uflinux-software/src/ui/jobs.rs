@@ -20,7 +20,7 @@ pub enum Event {
 pub struct Operation {
     pub component: Option<String>,
     pub package: Option<String>,
-    pub verb: Option<&'static str>,
+    pub verb: Option<String>,
     pub title: String,
     pub step: String,
     pub fraction: Option<f64>,
@@ -88,7 +88,9 @@ impl Jobs {
     }
 
     pub fn button(&self) -> gtk::MenuButton {
-        let button = gtk::MenuButton::builder().tooltip_text(crate::tr("Tasks")).build();
+        let button = gtk::MenuButton::builder()
+            .tooltip_text(crate::tr("Tasks"))
+            .build();
         button.update_property(&[gtk::accessible::Property::Label(&crate::tr("Tasks"))]);
         let icon = gtk::Image::from_icon_name("view-list-symbolic");
         let spinner = adw::Spinner::new();
@@ -176,10 +178,14 @@ impl Jobs {
                 bar.set_fraction(value);
             }
             let label = match (operation, percent) {
-                (Some(job), Some(f)) => format!("Tasks · {} · {:.0}%", job.title, f * 100.),
-                (Some(job), _) => format!("Tasks · {}", job.title),
-                _ if active => "Tasks · Loading catalogue".into(),
-                _ => "Tasks".into(),
+                (Some(job), Some(f)) => crate::tr(crate::ui::mark("Tasks · {title} · {percent}%"))
+                    .replace("{title}", &job.title)
+                    .replace("{percent}", &format!("{:.0}", f * 100.)),
+                (Some(job), _) => {
+                    crate::tr(crate::ui::mark("Tasks · {title}")).replace("{title}", &job.title)
+                }
+                _ if active => crate::tr(crate::ui::mark("Tasks · Loading catalogue")).to_string(),
+                _ => crate::tr(crate::ui::mark("Tasks")).to_string(),
             };
             if let Some(button) = weak_button.upgrade() {
                 button.set_tooltip_text(Some(&label));
@@ -187,7 +193,10 @@ impl Jobs {
             }
             bar.set_visible(percent.is_some());
             title.set_visible(!state.loading.get() || operation.is_some());
-            title.set_text(operation.map_or("No operations in progress", |job| &job.title));
+            title.set_text(&operation.map_or_else(
+                || crate::tr("No operations in progress"),
+                |job| job.title.clone(),
+            ));
             step.set_text(operation.map_or("", |job| &job.step));
             step.set_visible(!step.text().is_empty());
             loading.set_visible(state.loading.get());
@@ -238,7 +247,7 @@ impl Jobs {
         words: &str,
         component: Option<String>,
         package: Option<String>,
-        verb: Option<&'static str>,
+        verb: Option<String>,
         work: W,
         done: C,
     ) where
@@ -252,7 +261,7 @@ impl Jobs {
             component,
             package,
             verb,
-            title: words.to_string(),
+            title: crate::tr(words),
             step: String::new(),
             fraction: None,
         }));

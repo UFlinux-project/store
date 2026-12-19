@@ -134,6 +134,9 @@ pub struct RowData {
     /// saying out loud.
     pub badge: Option<&'static str>,
     pub icon: IconSpec,
+    /// Bytes this row would pull down, so a page can add its rows up and say what the whole
+    /// answer costs. Zero on a page that has no use for the number.
+    pub download_size: u64,
 }
 
 impl Default for RowData {
@@ -144,6 +147,7 @@ impl Default for RowData {
             subtitle: String::new(),
             badge: None,
             icon: IconSpec::Letter('?'),
+            download_size: 0,
         }
     }
 }
@@ -157,7 +161,14 @@ impl RowData {
             subtitle: entry.summary.clone(),
             badge: badge_for(entry),
             icon: widget_icon(entry),
+            download_size: 0,
         }
+    }
+
+    /// Says what this row would cost the connection. See [`RowData::download_size`].
+    pub fn with_size(mut self, bytes: u64) -> Self {
+        self.download_size = bytes;
+        self
     }
 
     /// Appends a clause to the subtitle: the installed version on the Installed page, the
@@ -195,17 +206,17 @@ fn badge_for(entry: &AppEntry) -> Option<&'static str> {
 pub fn version_line(offering: &Offering) -> String {
     let size = human_bytes(offering.download_size);
     match offering.kind {
-        SourceKind::Apk => format!(
-            "version {} · {size} to download · {}",
-            offering.version,
-            offering.origin_label()
-        ),
-        SourceKind::Flatpak => format!(
-            "version {} · {size} to download · {} · {}",
-            offering.version,
-            offering.origin_label(),
-            scope_label(offering.scope.unwrap_or_default())
-        ),
+        SourceKind::Apk => crate::tr("version {version} · {size} to download · {origin}")
+            .replace("{version}", &offering.version.to_string())
+            .replace("{size}", &size)
+            .replace("{origin}", &offering.origin_label()),
+        SourceKind::Flatpak => {
+            crate::tr("version {version} · {size} to download · {origin} · {scope}")
+                .replace("{version}", &offering.version.to_string())
+                .replace("{size}", &size)
+                .replace("{origin}", &offering.origin_label())
+                .replace("{scope}", &scope_label(offering.scope.unwrap_or_default()))
+        }
     }
 }
 
@@ -222,15 +233,17 @@ pub fn installed_line(offering: &Offering) -> String {
         .map(|scope| format!(" {}", scope_label(scope)))
         .unwrap_or_default();
     match &offering.installed_version {
-        Some(installed) if installed != &offering.version => format!(
-            "version {installed} installed{installation} · {} available · {}",
-            offering.version,
-            human_bytes(offering.download_size)
-        ),
-        Some(installed) => format!(
-            "version {installed} installed{installation} · {} on disk",
-            human_bytes(offering.installed_size)
-        ),
+        Some(what) if what != &offering.version => crate::tr(
+            "version {installed} installed{installation} · {available} available · {size}",
+        )
+        .replace("{installed}", what)
+        .replace("{installation}", &installation)
+        .replace("{available}", &offering.version.to_string())
+        .replace("{size}", &human_bytes(offering.download_size)),
+        Some(what) => crate::tr("version {installed} installed{installation} · {size} on disk")
+            .replace("{installed}", what)
+            .replace("{installation}", &installation)
+            .replace("{size}", &human_bytes(offering.installed_size)),
         None => version_line(offering),
     }
 }
@@ -238,9 +251,9 @@ pub fn installed_line(offering: &Offering) -> String {
 /// The label for a kind, in the words the store uses.
 pub fn kind_label(kind: EntryKind) -> &'static str {
     match kind {
-        EntryKind::Application => "Application",
-        EntryKind::Utility => "System tool",
-        EntryKind::Component => "Component",
+        EntryKind::Application => crate::ui::mark("Application"),
+        EntryKind::Utility => crate::ui::mark("System tool"),
+        EntryKind::Component => crate::ui::mark("Component"),
     }
 }
 
@@ -298,6 +311,13 @@ impl Row {
 
     pub fn data(&self) -> RowData {
         self.imp().data.borrow().clone()
+    }
+
+    /// Whether this row shows exactly what `other` would. A list being refilled compares
+    /// the data rather than the object, because every answer arrives with new objects:
+    /// to the person reading the list, a row that says the same thing is the same row.
+    pub fn same_as(&self, other: &RowData) -> bool {
+        &*self.imp().data.borrow() == other
     }
 }
 
@@ -528,7 +548,7 @@ mod tests {
     fn a_version_line_says_the_version_the_size_and_the_source_and_reaches_the_row() {
         let apk = version_line(&offering(SourceKind::Apk, "1.2.3", None));
         assert!(apk.starts_with("version 1.2.3 · "), "{apk}");
-        assert!(apk.contains("MiB"), "{apk}");
+        assert!(apk.contains("5.2 MB"), "{apk}");
         assert!(apk.contains("UFlinux"), "{apk}");
         let flatpak = version_line(&offering(SourceKind::Flatpak, "2.0", None));
         assert!(flatpak.contains("Flathub"), "{flatpak}");

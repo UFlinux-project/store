@@ -535,7 +535,7 @@ impl CatalogBuilder {
         if partial.classification.is_empty() {
             partial.classification = format!(
                 "packaged for flatpak by {}",
-                remote_label(offer.origin, &offer.remote_key)
+                crate::entry::remote_label(offer.origin, &offer.remote_key)
             );
         }
         extend(&mut partial.commands, offer.commands.clone());
@@ -680,14 +680,6 @@ fn homepage_of(urls: &[(String, String)]) -> Option<String> {
         .find(|(kind, _)| kind == "homepage")
         .or_else(|| urls.first())
         .map(|(_, url)| url.clone())
-}
-
-fn remote_label(origin: Origin, key: &str) -> String {
-    match origin {
-        Origin::Flathub => "Flathub".to_string(),
-        Origin::Flatpark => "FlatPark".to_string(),
-        _ => key.strip_prefix("flatpak:").unwrap_or(key).to_string(),
-    }
 }
 
 /// The version out of `org.x.Y/x86_64/stable`: the last part, which is what flatpak calls
@@ -858,6 +850,7 @@ mod tests {
             package: None,
             project_license: Some("GPL-3.0-or-later".to_string()),
             urls: vec![("homepage".to_string(), "https://calc.example".to_string())],
+            l10n_domain: None,
             source: Some("/usr/share/metainfo/org.gnome.Calculator.metainfo.xml".to_string()),
         };
         let meta = MetaIndex::build(&[component], &[]);

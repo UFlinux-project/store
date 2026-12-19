@@ -2,6 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: uflinux-software\n"
+"Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: 2026-12-15 00:00+0000\n"
 "Last-Translator: UFLinux contributors\n"
 "Language-Team: Catalan\n"
@@ -9,7 +10,8 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2);\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? "
+"1 : 2);\n"
 
 msgid "every repository answered"
 msgstr "tots els repositoris han respost"
@@ -17,8 +19,10 @@ msgstr "tots els repositoris han respost"
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
 "\n"
-"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review them for installation.\n"
+"Opens the software store. A component id, or an appstream:// link naming "
+"one, opens\n"
+"that application's page. Open Alpine .apk and .flatpakref files to review "
+"them for installation.\n"
 "\n"
 "Options:\n"
 "  -h, --help           Show this help\n"
@@ -28,8 +32,10 @@ msgid ""
 msgstr ""
 "Ús: uflinux-software [OPCIÓ…] [appstream://COMPONENT | FITXER…]\n"
 "\n"
-"Obre la botiga de programari. Un identificador de component, o un enllaç appstream:// que n'indiqui un, obre\n"
-"la pàgina d'aquesta aplicació. Obre els fitxers Alpine .apk i .flatpakref per revisar-los per a la instal·lació.\n"
+"Obre la botiga de programari. Un identificador de component, o un enllaç "
+"appstream:// que n'indiqui un, obre\n"
+"la pàgina d'aquesta aplicació. Obre els fitxers Alpine .apk i .flatpakref "
+"per revisar-los per a la instal·lació.\n"
 "\n"
 "Opcions:\n"
 "  -h, --help           Mostra aquesta ajuda\n"
@@ -37,17 +43,135 @@ msgstr ""
 "      --show ID        Obre la pàgina d'una aplicació\n"
 "      --install ID     Obre aquesta pàgina i instal·la l'aplicació\n"
 
+#, rust-format
+msgid "This store shows one application at a time, so {list} was left closed."
+msgstr ""
+"Aquesta botiga mostra una aplicació alhora, així que {list} ha quedat "
+"tancada."
+
+#, rust-format
+msgid "{word} is not an option this store has; --help lists the ones it does."
+msgstr "{word} no és una opció d'aquesta botiga; --help llista les que hi ha."
+
+#, rust-format
+msgid ""
+"{flag} names an application and needs one after it, as in {flag} "
+"org.gimp.GIMP."
+msgstr ""
+"{flag} anomena una aplicació i en necessita una darrere, com en {flag} "
+"org.gimp.GIMP."
+
+#, rust-format
+msgid "the server answered {status}"
+msgstr "el servidor ha respost {status}"
+
+#, rust-format
+msgid "said {type} rather than sending a picture"
+msgstr "ha dit {type} en lloc d'enviar una imatge"
+
 msgid "Tasks"
 msgstr "Tasques"
 
 msgid "Loading catalogue"
 msgstr "Carregant el catàleg"
 
+#, rust-format
+msgid "Tasks · {title} · {percent}%"
+msgstr "Tasques · {title} · {percent}%"
+
+#, rust-format
+msgid "Tasks · {title}"
+msgstr "Tasques · {title}"
+
+msgid "Tasks · Loading catalogue"
+msgstr "Tasques · S'està carregant el catàleg"
+
+msgid "No operations in progress"
+msgstr "No hi ha operacions en curs"
+
 msgid "The operation stopped unexpectedly."
 msgstr "L'operació s'ha aturat inesperadament."
 
 msgid "Could not start the operation."
 msgstr "No s'ha pogut iniciar l'operació."
+
+msgid "GNU Affero General Public License v3.0"
+msgstr "Llicència Pública General de GNU Affero v3.0"
+
+msgid "GNU Affero General Public License v3.0 or later"
+msgstr "Llicència Pública General de GNU Affero v3.0 o posterior"
+
+msgid "Apache License 2.0"
+msgstr "Llicència Apache 2.0"
+
+msgid "Artistic License 2.0"
+msgstr "Llicència Artistic 2.0"
+
+msgid "BSD 2-Clause License"
+msgstr "Llicència BSD de 2 Clàusules"
+
+msgid "BSD 3-Clause License"
+msgstr "Llicència BSD de 3 Clàusules"
+
+msgid "Creative Commons Attribution 3.0"
+msgstr "Creative Commons Reconeixement 3.0"
+
+msgid "Creative Commons Attribution 4.0"
+msgstr "Creative Commons Reconeixement 4.0"
+
+msgid "Creative Commons Zero v1.0 Universal"
+msgstr "Creative Commons Zero v1.0 Universal"
+
+msgid "Eclipse Public License 2.0"
+msgstr "Llicència Pública d’Eclipse 2.0"
+
+msgid "European Union Public License 1.2"
+msgstr "Llicència Pública de European Union 1.2"
+
+msgid "GNU Free Documentation License 1.3 or later"
+msgstr "Llicència de Documentació Lliure de GNU 1.3 o posterior"
+
+msgid "GNU General Public License v2.0"
+msgstr "Llicència Pública General de GNU v2.0"
+
+msgid "GNU General Public License v2.0 or later"
+msgstr "Llicència Pública General de GNU v2.0 o posterior"
+
+msgid "GNU General Public License v3.0"
+msgstr "Llicència Pública General de GNU v3.0"
+
+msgid "GNU General Public License v3.0 or later"
+msgstr "Llicència Pública General de GNU v3.0 o posterior"
+
+msgid "ISC License"
+msgstr "Llicència ISC"
+
+msgid "GNU Lesser General Public License v2.1"
+msgstr "Llicència Pública General Menor de GNU v2.1"
+
+msgid "GNU Lesser General Public License v2.1 or later"
+msgstr "Llicència Pública General Menor de GNU v2.1 o posterior"
+
+msgid "GNU Lesser General Public License v3.0"
+msgstr "Llicència Pública General Menor de GNU v3.0"
+
+msgid "GNU Lesser General Public License v3.0 or later"
+msgstr "Llicència Pública General Menor de GNU v3.0 o posterior"
+
+msgid "MIT License"
+msgstr "Llicència MIT"
+
+msgid "Mozilla Public License 2.0"
+msgstr "Llicència Pública de Mozilla 2.0"
+
+msgid "SIL Open Font License 1.1"
+msgstr "Llicència de Tipografia Oberta de SIL 1.1"
+
+msgid "Public Domain Unlicense"
+msgstr "Domini Públic Unlicense"
+
+msgid "zlib License"
+msgstr "Llicència zlib"
 
 msgid "Install from File"
 msgstr "Instal·la des d'un fitxer"
@@ -63,6 +187,9 @@ msgstr "Aquest enllaç AppStream no identifica cap aplicació."
 
 msgid "Choose a local installation file."
 msgstr "Trieu un fitxer d'instal·lació local."
+
+msgid "The file inspection worker stopped."
+msgstr "El procés d'inspecció de fitxers s'ha aturat."
 
 msgid "File Could Not Be Opened"
 msgstr "No s'ha pogut obrir el fitxer"
@@ -105,12 +232,76 @@ msgstr ""
 msgid "Installing {name}"
 msgstr "Instal·lant {name}"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Installing"
+msgstr "S'està instal·lant"
+
 #, rust-format
 msgid "{name} installed"
 msgstr "{name} instal·lat"
 
 msgid "Refreshing installed apps"
 msgstr "S'actualitzen les aplicacions instal·lades"
+
+msgid "Finishing…"
+msgstr "S'està acabant…"
+
+#, rust-format
+msgid "This APK is built for {architecture}."
+msgstr "Aquest APK està construït per a {architecture}."
+
+#, rust-format
+msgid ""
+"Alpine package {version} ({architecture})\n"
+"Install for all users\n"
+"\n"
+"{summary}"
+msgstr ""
+"Paquet d'Alpine {version} ({architecture})\n"
+"Instal·la per a tots els usuaris\n"
+"\n"
+"{summary}"
+
+#, rust-format
+msgid ""
+"Flatpak branch {branch}\n"
+"Install for {location}\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"Branca Flatpak {branch}\n"
+"Instal·la per a {location}\n"
+"\n"
+"La instal·lació pot afegir aquest repositori:\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may also add this runtime repository:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"La instal·lació també pot afegir aquest repositori d'entorn d'execució:\n"
+"{runtime}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The runtime repository could not be reviewed:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"No s'ha pogut revisar el repositori d'entorn d'execució:\n"
+"{runtime}"
+
+msgid "Choose an Alpine .apk or a .flatpakref file."
+msgstr "Trieu un fitxer Alpine .apk o .flatpakref."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Toggle Sidebar"
@@ -142,8 +333,24 @@ msgstr "Categories"
 msgid "Store"
 msgstr "Botiga"
 
+msgid "App Overview"
+msgstr "Resum de l'aplicació"
+
+msgid "Some repositories could not be refreshed. Results may be out of date."
+msgstr "No s'han pogut actualitzar alguns repositoris. Els resultats poden estar desactualitzats."
+
 msgid "Retry"
 msgstr "Torna-ho a provar"
+
+#, rust-format
+msgid ""
+"The preferences file could not be read, so the defaults are in use: {reason}"
+msgstr ""
+"No s'ha pogut llegir el fitxer de preferències, així que s'usen els valors "
+"predeterminats: {reason}"
+
+msgid "The system service is unavailable. System-wide changes are disabled."
+msgstr "El servei del sistema no és disponible. Els canvis a tot el sistema estan inhabilitats."
 
 msgid ""
 "This app is already installed or unavailable from the configured sources."
@@ -151,11 +358,41 @@ msgstr ""
 "Aquesta aplicació ja està instal·lada o no està disponible des de les fonts "
 "configurades."
 
+#, rust-format
+msgid "No application named {name} is known to this catalogue."
+msgstr "Aquest catàleg no coneix cap aplicació anomenada {name}."
+
 msgid "That application is not in the catalogue any more."
 msgstr "Aquesta aplicació ja no és al catàleg."
 
+msgid "Refresh to build the catalogue."
+msgstr "Actualitza per construir el catàleg."
+
 msgid "Apps and Packages"
 msgstr "Aplicacions i paquets"
+
+msgid "Search installed software"
+msgstr "Cerca programari instal·lat"
+
+msgid "Search apps and packages"
+msgstr "Cerca aplicacions i paquets"
+
+msgid "Search apps"
+msgstr "Cerca aplicacions"
+
+msgid "Search Results"
+msgstr "Resultats de la cerca"
+
+# Matched against installed GNOME translation catalogs.
+#, rust-format
+msgid "Remove {name}?"
+msgstr "Voleu suprimir {name}?"
+
+#, rust-format
+msgid "Remove {name} from {source}? Other installed copies will be kept."
+msgstr ""
+"Voleu suprimir {name} de {source}? Es conservaran les altres còpies "
+"instal·lades."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Remove"
@@ -164,14 +401,69 @@ msgstr "Suprimeix"
 msgid "Another change is still running."
 msgstr "Una altra modificació s'està executant encara."
 
+#, rust-format
+msgid "Packages: {reason}"
+msgstr "Paquets: {reason}"
+
+#, rust-format
+msgid "System Flatpak: {reason}"
+msgstr "Flatpak del sistema: {reason}"
+
+msgid "no flatpak applications to update"
+msgstr "no hi ha aplicacions flatpak per actualitzar"
+
+#, rust-format
+msgid "{count} flatpak application updated"
+msgid_plural "{count} flatpak applications updated"
+msgstr[0] "{count} aplicació flatpak actualitzada"
+msgstr[1] "{count} aplicacions flatpak actualitzades"
+msgstr[2] "{count} aplicacions flatpak actualitzades"
+
+#, rust-format
+msgid "flatpak: {reason}"
+msgstr "flatpak: {reason}"
+
 msgid "Something else is still running."
 msgstr "Una altra cosa s'està executant encara."
+
+#, rust-format
+msgid "Adding {url}"
+msgstr "S'està afegint {url}"
+
+#, rust-format
+msgid "{words} · refresh the catalogue to see what it offers"
+msgstr "{words} · actualitzeu el catàleg per veure què ofereix"
+
+#, rust-format
+msgid "{url} added to your own installation"
+msgstr "{url} s'ha afegit a la vostra pròpia instal·lació"
+
+#, rust-format
+msgid "Removing {name}"
+msgstr "S'està suprimint {name}"
+
+#, rust-format
+msgid "{name} removed from your own installation"
+msgstr "{name} s'ha suprimit de la vostra pròpia instal·lació"
 
 msgid "Could not save preferences."
 msgstr "No s'han pogut desar les preferències."
 
+msgid "Link copied"
+msgstr "S’ha copiat l’enllaç"
+
 msgid "No launcher was found for this Alpine package."
 msgstr "No s'ha trobat cap llançador per a aquest paquet d'Alpine."
+
+#, rust-format
+msgid ""
+"{apps} apps · {packages} packages · {installed} installed · {updates} "
+"updates\n"
+"{size} on disk"
+msgstr ""
+"{apps} aplicacions · {packages} paquets · {installed} instal·lades · "
+"{updates} actualitzacions\n"
+"{size} al disc"
 
 #, rust-format
 msgid "Catalog updated {date} at {time}"
@@ -214,12 +506,24 @@ msgstr "Sistema"
 msgid "Sound and video"
 msgstr "So i vídeo"
 
+#, rust-format
+msgid "The catalogue could not be updated. {reason}"
+msgstr "No s'ha pogut actualitzar el catàleg. {reason}"
+
+msgid ""
+"One place for applications and system tools, whether they come from apk "
+"repositories or from flatpak."
+msgstr "Un sol lloc per a aplicacions i eines del sistema, vinguin dels repositoris apk o de flatpak."
+
 # Matched against installed GNOME translation catalogs.
 msgid "Application"
 msgstr "Aplicació"
 
 msgid "Open"
 msgstr "_Obre"
+
+msgid "Copy link"
+msgstr "Copia l’enllaç"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Source"
@@ -229,8 +533,19 @@ msgstr "Font"
 msgid "Screenshots"
 msgstr "Captures de pantalla"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Previous screenshot"
+msgstr "Captura de pantalla anterior"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Next screenshot"
+msgstr "Captura de pantalla següent"
+
 msgid "About this app"
 msgstr "Quant a aquesta aplicació"
+
+msgid "Select a copy to manage it."
+msgstr "Seleccioneu una còpia per gestionar-la."
 
 msgid "Installed Copies"
 msgstr "Còpies instal·lades"
@@ -238,18 +553,84 @@ msgstr "Còpies instal·lades"
 msgid "Technical Details"
 msgstr "Detalls tècnics"
 
+msgid "Already installed from another remote"
+msgstr "Ja està instal·lada des d'un altre remot"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Update"
+msgstr "Actualitza"
+
+msgid "Install Another Copy"
+msgstr "Instal·la una altra còpia"
+
 msgid "Screenshot unavailable"
 msgstr "Captura de pantalla no disponible"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Update available"
+msgstr "Actualització disponible"
+
+msgid "Kind"
+msgstr "Tipus"
+
+msgid "Keywords"
+msgstr "Paraules clau"
+
+msgid "License"
+msgstr "Llicència"
+
+msgid "Homepage"
+msgstr "Pàgina d’inici"
+
+msgid "Commands"
+msgstr "Ordres"
+
+msgid "Packages"
+msgstr "Paquets"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Application ID"
+msgstr "ID de l’aplicació"
+
+msgid "Find your next app for UFlinux."
+msgstr "Troba la teva pròxima aplicació per a UFlinux."
+
+msgid "Featured Apps"
+msgstr "Aplicacions destacades"
+
+msgid "Loading applications"
+msgstr "Carregant les aplicacions"
+
+msgid "The catalogue is being read."
+msgstr "S’està llegint el catàleg."
+
 msgid "Refresh Catalogue"
 msgstr "Actualitza el catàleg"
+
+msgid "This is taking longer than usual. A mirror may be slow or offline."
+msgstr "Això està trigant més del que és habitual. Un mirall pot ser lent o estar fora de línia."
+
+msgid "No applications found"
+msgstr "No s'ha trobat cap aplicació"
+
+msgid "Try a different search or category."
+msgstr "Prova una cerca o categoria diferent."
 
 msgid "No apps available"
 msgstr "No hi ha aplicacions disponibles"
 
 msgid "Refresh the catalogue or check your repositories in Manage."
+msgstr "Actualitzeu el catàleg o comproveu els vostres repositoris a Gestiona."
+
+msgid "Nothing installed yet"
+msgstr "Encara no hi ha res instal·lat"
+
+msgid ""
+"Applications you install appear here, with the version that is on the "
+"machine."
 msgstr ""
-"Actualitzeu el catàleg o comproveu els vostres repositoris a Gestiona."
+"Les aplicacions que instal·leu apareixeran aquí amb la versió que hi ha a "
+"l'ordinador."
 
 # Matched against installed GNOME translation catalogs.
 msgid "No Results Found"
@@ -261,8 +642,19 @@ msgstr "Prova una cerca diferent."
 msgid "The catalogue has not been built yet"
 msgstr "El catàleg encara no s'ha construït"
 
+msgid ""
+"The store reads one file that a first refresh writes. Nothing has been "
+"downloaded and nothing has been installed yet."
+msgstr "La botiga llegeix un fitxer que escriu la primera actualització. Encara no s’ha descarregat ni instal·lat res."
+
 msgid "Build the catalogue now"
 msgstr "Construïu el catàleg ara"
+
+msgid "Check for updates to build the catalogue."
+msgstr "Comprova les actualitzacions per construir el catàleg."
+
+msgid "Press the button below to build it."
+msgstr "Premeu el botó de sota per construir-lo."
 
 #, rust-format
 msgid "{count} result"
@@ -326,8 +718,24 @@ msgstr ""
 "En iniciar la sessió, un cop estiguis en línia. També pots actualitzar "
 "manualment."
 
+msgid "Managed by UFlinux · enabled"
+msgstr "Gestionat per UFlinux · activat"
+
+msgid "Managed by UFlinux · off"
+msgstr "Gestionat per UFlinux · desactivat"
+
+#, rust-format
+msgid "{key} · {origin} · managed by the system"
+msgstr "{key} · {origin} · gestionat pel sistema"
+
 msgid "Flatpak installs"
 msgstr "Flatpak instal·lacions"
+
+msgid "All users"
+msgstr "Tots els usuaris"
+
+msgid "Only me"
+msgstr "Només jo"
 
 msgid "Check for available updates"
 msgstr "Comprova les actualitzacions disponibles"
@@ -335,14 +743,114 @@ msgstr "Comprova les actualitzacions disponibles"
 msgid "Check for updates"
 msgstr "Comprova les actualitzacions"
 
+msgid "Everything is up to date"
+msgstr "Tot és al dia"
+
+msgid "The next refresh will tell you if that stops being true."
+msgstr "La pròxima actualització t'indicarà si això deixa de ser cert."
+
+# Matched against installed GNOME translation catalogs.
+msgid "Update All"
+msgstr "Actualitza-ho tot"
+
 msgid "No updates confirmed"
 msgstr "No s'han confirmat actualitzacions"
 
 msgid "Nothing to update"
 msgstr "No hi ha res per actualitzar"
 
+#, rust-format
+msgid "{updates} · {size} to download"
+msgstr "{updates} · {size} per descarregar"
+
+#, rust-format
+msgid "{base} · {sources} did not answer"
+msgstr "{base} · {sources} no han respost"
+
+#, rust-format
+msgid "{entries} entries · {updates} with an update · {size} read · {took}"
+msgstr ""
+"{entries} entrades · {updates} amb una actualització · {size} llegits · "
+"{took}"
+
+msgid "Refresh failed"
+msgstr "No s'ha pogut actualitzar"
+
+#, rust-format
+msgid ""
+"the refresh helper is not installed at {path}, so the catalogue cannot be "
+"rebuilt"
+msgstr ""
+"l'ajudant d'actualització no està instal·lat a {path}, així que el catàleg "
+"no es pot reconstruir"
+
+#, rust-format
+msgid "the refresh helper exited with {status}"
+msgstr "l'ajudant d'actualització ha sortit amb {status}"
+
+#, rust-format
+msgid "{error}; the first 200 bytes were: {bytes}"
+msgstr "{error}; els primers 200 bytes eren: {bytes}"
+
+#, rust-format
+msgid "version {version} · {size} to download · {origin}"
+msgstr "versió {version} · {size} per descarregar · {origin}"
+
+#, rust-format
+msgid "version {version} · {size} to download · {origin} · {scope}"
+msgstr "versió {version} · {size} per descarregar · {origin} · {scope}"
+
+#, rust-format
+msgid ""
+"version {installed} installed{installation} · {available} available · {size}"
+msgstr ""
+"versió {installed} instal·lada{installation} · {available} disponible · "
+"{size}"
+
+#, rust-format
+msgid "version {installed} installed{installation} · {size} on disk"
+msgstr "versió {installed} instal·lada{installation} · {size} al disc"
+
+# Matched against installed GNOME translation catalogs.
+msgid "System tool"
+msgstr "Eina del sistema"
+
+msgid "Component"
+msgstr "Component"
+
 msgid "Search applications"
 msgstr "Cerca aplicacions"
+
+#, rust-format
+msgid ""
+"cannot reach the privileged helper ({reason}), so nothing can be installed"
+msgstr ""
+"no es pot accedir a l'ajudant privilegiat ({reason}), així que no es pot "
+"instal·lar res"
+
+msgid "The system helper is unavailable."
+msgstr "L'auxiliar del sistema no està disponible."
+
+msgid "Invalid reply from the system helper."
+msgstr "Resposta no vàlida de l'auxiliar del sistema."
+
+msgid "no system flatpak applications to update"
+msgstr "no hi ha aplicacions flatpak del sistema per actualitzar"
+
+#, rust-format
+msgid "{count} system flatpak application updated"
+msgid_plural "{count} system flatpak applications updated"
+msgstr[0] "{count} aplicació flatpak del sistema actualitzada"
+msgstr[1] "{count} aplicacions flatpak del sistema actualitzades"
+msgstr[2] "{count} aplicacions flatpak del sistema actualitzades"
+
+#, rust-format
+msgid ""
+"{bus} is not on the system bus: install uflinux-software-system to make "
+"changes"
+msgstr ""
+"{bus} no és al bus del sistema: instal·leu uflinux-software-system per fer "
+"canvis"
 
 msgid "App store"
 msgstr "Botiga d'aplicacions"
@@ -362,8 +870,7 @@ msgid "Authorization is required to install software"
 msgstr "Cal autorització per instal·lar programari"
 
 msgid "Install an application from the official UFlinux software sources"
-msgstr ""
-"Instal·la una aplicació de les fonts de programari oficials de UFlinux"
+msgstr "Instal·la una aplicació de les fonts de programari oficials de UFlinux"
 
 msgid "This installation requires an active local session"
 msgstr "Aquesta instal·lació requereix una sessió local activa"
@@ -408,20 +915,20 @@ msgid ""
 "why."
 msgstr ""
 "Una llista de tot el que es pot instal·lar en aquest ordinador, "
-"independentment del repositori d'origen. Una aplicació ofegida per més d'una"
-" font és una entrada amb l'opció d'on obtenir-la, i l'entrada indica quina "
+"independentment del repositori d'origen. Una aplicació ofegida per més d'una "
+"font és una entrada amb l'opció d'on obtenir-la, i l'entrada indica quina "
 "font s'utilitzaria i per què."
 
 msgid ""
 "The store answers appstream:// links. A link naming a component id, from a "
 "website or from another program, opens that application's page here rather "
 "than being handed to a browser, and the command line takes the same "
-"reference; an id this machine's catalogue does not know is answered by saying"
-" so, on the page you were already looking at."
+"reference; an id this machine's catalogue does not know is answered by "
+"saying so, on the page you were already looking at."
 msgstr ""
 "La botiga respon als enllaços appstream://. Un enllaç que nomena un "
-"identificador de component, des d'un lloc web o d'un altre programa, obre la"
-" pàgina d'aquesta aplicació aquí en lloc de passar-se a un navegador, i la "
+"identificador de component, des d'un lloc web o d'un altre programa, obre la "
+"pàgina d'aquesta aplicació aquí en lloc de passar-se a un navegador, i la "
 "línia d'ordres accepta la mateixa referència; un identificador que el "
 "catàleg d'aquest ordinador no coneix es respon dient-ho, a la pàgina que ja "
 "estaves mirant."

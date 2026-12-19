@@ -2,6 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: uflinux-software\n"
+"Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: 2026-12-15 00:00+0000\n"
 "Last-Translator: UFLinux contributors\n"
 "Language-Team: Faroese\n"
@@ -17,8 +18,10 @@ msgstr "allt í vørunum svaraði"
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
 "\n"
-"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review them for installation.\n"
+"Opens the software store. A component id, or an appstream:// link naming "
+"one, opens\n"
+"that application's page. Open Alpine .apk and .flatpakref files to review "
+"them for installation.\n"
 "\n"
 "Options:\n"
 "  -h, --help           Show this help\n"
@@ -28,8 +31,10 @@ msgid ""
 msgstr ""
 "Brúk: uflinux-software [VALMÓGULIKLEIKI…] [appstream://COMPONENT | FÍLA…]\n"
 "\n"
-"Opnar hugbúnaðsbúðina. Ein parta-ID, ella ein appstream://-tunna, sum nevnir eina, opnar\n"
-"síðuna hjá tí forritinum. Opna Alpine .apk og .flatpakref fílur at yvirfara tey til innleiðslu.\n"
+"Opnar hugbúnaðsbúðina. Ein parta-ID, ella ein appstream://-tunna, sum nevnir "
+"eina, opnar\n"
+"síðuna hjá tí forritinum. Opna Alpine .apk og .flatpakref fílur at yvirfara "
+"tey til innleiðslu.\n"
 "\n"
 "Valmøguleikar:\n"
 "  -h, --help           Vís hesa hjálp\n"
@@ -37,17 +42,135 @@ msgstr ""
 "      --show ID        Opna síðuna hjá einum forriti\n"
 "      --install ID     Opna tann síðu og leið forritið inn\n"
 
+#, rust-format
+msgid "This store shows one application at a time, so {list} was left closed."
+msgstr "Henda app-búðin vísir eitt forrit í senn, so {list} varð latið aftur."
+
+#, rust-format
+msgid "{word} is not an option this store has; --help lists the ones it does."
+msgstr ""
+"{word} er ikki ein møguleiki í hesi búðini; --help vísir teir møguleikarnar, "
+"sum eru tøkir."
+
+#, rust-format
+msgid ""
+"{flag} names an application and needs one after it, as in {flag} "
+"org.gimp.GIMP."
+msgstr ""
+"{flag} nevnir eitt forrit og krevur eitt eftir sær, sum í {flag} "
+"org.gimp.GIMP."
+
+#, rust-format
+msgid "the server answered {status}"
+msgstr "ambætarin svaraði {status}"
+
+#, rust-format
+msgid "said {type} rather than sending a picture"
+msgstr "segði {type} í staðin fyri at senda eina mynd"
+
 msgid "Tasks"
 msgstr "Uppgávur"
 
 msgid "Loading catalogue"
 msgstr "Lesur katalog"
 
+#, rust-format
+msgid "Tasks · {title} · {percent}%"
+msgstr "Uppgávur · {title} · {percent}%"
+
+#, rust-format
+msgid "Tasks · {title}"
+msgstr "Uppgávur · {title}"
+
+msgid "Tasks · Loading catalogue"
+msgstr "Uppgávur · Lesur katalogið"
+
+msgid "No operations in progress"
+msgstr "Engar atgerðir í gongd"
+
 msgid "The operation stopped unexpectedly."
 msgstr "Virkinin stóð óvæntandi."
 
 msgid "Could not start the operation."
 msgstr "Kundi ikki byrja virkin."
+
+msgid "GNU Affero General Public License v3.0"
+msgstr "GNU Affero Almenn Licens v3.0"
+
+msgid "GNU Affero General Public License v3.0 or later"
+msgstr "GNU Affero Almenn Licens v3.0 ella seinni"
+
+msgid "Apache License 2.0"
+msgstr "Apache Licens 2.0"
+
+msgid "Artistic License 2.0"
+msgstr "Artistic Licens 2.0"
+
+msgid "BSD 2-Clause License"
+msgstr "BSD 2-Punkt Licens"
+
+msgid "BSD 3-Clause License"
+msgstr "BSD 3-Punkt Licens"
+
+msgid "Creative Commons Attribution 3.0"
+msgstr "Creative Commons Tilnevning 3.0"
+
+msgid "Creative Commons Attribution 4.0"
+msgstr "Creative Commons Tilnevning 4.0"
+
+msgid "Creative Commons Zero v1.0 Universal"
+msgstr "Creative Commons Zero v1.0 Alheims"
+
+msgid "Eclipse Public License 2.0"
+msgstr "Eclipse Almenn Licens 2.0"
+
+msgid "European Union Public License 1.2"
+msgstr "European Union Almenn Licens 1.2"
+
+msgid "GNU Free Documentation License 1.3 or later"
+msgstr "GNU Fræls Skjaldan Licens 1.3 ella seinni"
+
+msgid "GNU General Public License v2.0"
+msgstr "GNU Almenn Licens v2.0"
+
+msgid "GNU General Public License v2.0 or later"
+msgstr "GNU Almenn Licens v2.0 ella seinni"
+
+msgid "GNU General Public License v3.0"
+msgstr "GNU Almenn Licens v3.0"
+
+msgid "GNU General Public License v3.0 or later"
+msgstr "GNU Almenn Licens v3.0 ella seinni"
+
+msgid "ISC License"
+msgstr "ISC Licens"
+
+msgid "GNU Lesser General Public License v2.1"
+msgstr "GNU Minni Almenn Licens v2.1"
+
+msgid "GNU Lesser General Public License v2.1 or later"
+msgstr "GNU Minni Almenn Licens v2.1 ella seinni"
+
+msgid "GNU Lesser General Public License v3.0"
+msgstr "GNU Minni Almenn Licens v3.0"
+
+msgid "GNU Lesser General Public License v3.0 or later"
+msgstr "GNU Minni Almenn Licens v3.0 ella seinni"
+
+msgid "MIT License"
+msgstr "MIT Licens"
+
+msgid "Mozilla Public License 2.0"
+msgstr "Mozilla Almenn Licens 2.0"
+
+msgid "SIL Open Font License 1.1"
+msgstr "SIL Opna Skrift Licens 1.1"
+
+msgid "Public Domain Unlicense"
+msgstr "Almenn Ogn Unlicense"
+
+msgid "zlib License"
+msgstr "zlib Licens"
 
 msgid "Install from File"
 msgstr "Leið inn frá fílu"
@@ -63,6 +186,9 @@ msgstr "Hesin AppStream tunnin kennir ikki eitt forrit."
 
 msgid "Choose a local installation file."
 msgstr "Vel eina lokala innleiðslufílu."
+
+msgid "The file inspection worker stopped."
+msgstr "Skráeftirlitsarbeiðarin steðgaði."
 
 msgid "File Could Not Be Opened"
 msgstr "Fílan kundi ikki opnast"
@@ -103,12 +229,76 @@ msgstr ""
 msgid "Installing {name}"
 msgstr "Seti {name}"
 
+msgid "Installing"
+msgstr "Leggur inn"
+
 #, rust-format
 msgid "{name} installed"
 msgstr "{name} sett"
 
 msgid "Refreshing installed apps"
 msgstr "Endurskoðaði sett forrit"
+
+msgid "Finishing…"
+msgstr "Liðugtger…"
+
+#, rust-format
+msgid "This APK is built for {architecture}."
+msgstr "Hetta APK er bygt til {architecture}."
+
+#, rust-format
+msgid ""
+"Alpine package {version} ({architecture})\n"
+"Install for all users\n"
+"\n"
+"{summary}"
+msgstr ""
+"Alpine-pakki {version} ({architecture})\n"
+"Legg inn fyri allar brúkarar\n"
+"\n"
+"{summary}"
+
+#, rust-format
+msgid ""
+"Flatpak branch {branch}\n"
+"Install for {location}\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"Flatpak-grein {branch}\n"
+"Legg inn fyri {location}\n"
+"\n"
+"Innleggingin kann leggja hetta goymslustaðið afturat:\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may also add this runtime repository:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Innleggingin kann eisini leggja hetta goymslustaðið hjá koyritíðini "
+"afturat:\n"
+"{runtime}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The runtime repository could not be reviewed:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Ikki bar til at kanna goymslustaðið hjá koyritíðini:\n"
+"{runtime}"
+
+msgid "Choose an Alpine .apk or a .flatpakref file."
+msgstr "Vel eina Alpine .apk ella .flatpakref skrá."
 
 msgid "Toggle Sidebar"
 msgstr "Skifta um hliðarlist"
@@ -138,19 +328,63 @@ msgstr "Flokkar"
 msgid "Store"
 msgstr "Handil"
 
+msgid "App Overview"
+msgstr "Yvirlit yvir app"
+
+msgid "Some repositories could not be refreshed. Results may be out of date."
+msgstr "Nøkur søvn kundu ikki endurnýggjast. Úrslitini kunnu vera gomul."
+
 msgid "Retry"
 msgstr "Royn aftur"
 
+#, rust-format
+msgid ""
+"The preferences file could not be read, so the defaults are in use: {reason}"
+msgstr ""
+"Ikki bar til at lesa stillingarskránna, so sjálvvirðini verða brúkt: {reason}"
+
+msgid "The system service is unavailable. System-wide changes are disabled."
+msgstr "Tænastan í kerinum er ikki tøkt. Broytingar í allum kerinum eru sløktar."
+
 msgid ""
 "This app is already installed or unavailable from the configured sources."
-msgstr ""
-"Hetta forrit er longu sett ella ikki til fáan frá innstøddu kjeldunum."
+msgstr "Hetta forrit er longu sett ella ikki til fáan frá innstøddu kjeldunum."
+
+#, rust-format
+msgid "No application named {name} is known to this catalogue."
+msgstr "Einki forrit við navninum {name} er kent í hesum kataloginum."
 
 msgid "That application is not in the catalogue any more."
 msgstr "Hetta forrit er ikki longur í kataloginum."
 
+msgid "Refresh to build the catalogue."
+msgstr "Endurnýggja fyri at gera katalogið."
+
 msgid "Apps and Packages"
 msgstr "Forrit og pakkar"
+
+msgid "Search installed software"
+msgstr "Leita eftir installeraðum forritum"
+
+msgid "Search apps and packages"
+msgstr "Leita eftir forritum og pakkum"
+
+msgid "Search apps"
+msgstr "Leita eftir forritum"
+
+msgid "Search Results"
+msgstr "Leitiúrslit"
+
+# Matched against installed GNOME translation catalogs.
+#, rust-format
+msgid "Remove {name}?"
+msgstr "Skal {name} takast burtur?"
+
+#, rust-format
+msgid "Remove {name} from {source}? Other installed copies will be kept."
+msgstr ""
+"Skal {name} takast burtur úr {source}? Aðrar innlagdar útgávur verða "
+"varðveittar."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Remove"
@@ -159,14 +393,68 @@ msgstr "Tak burtur"
 msgid "Another change is still running."
 msgstr "Eitt annað broyting er framvegis í gongd."
 
+#, rust-format
+msgid "Packages: {reason}"
+msgstr "Pakkar: {reason}"
+
+#, rust-format
+msgid "System Flatpak: {reason}"
+msgstr "Flatpak í skipanini: {reason}"
+
+msgid "no flatpak applications to update"
+msgstr "eingi Flatpak-forrit at dagføra"
+
+#, rust-format
+msgid "{count} flatpak application updated"
+msgid_plural "{count} flatpak applications updated"
+msgstr[0] "{count} Flatpak-forrit dagført"
+msgstr[1] "{count} Flatpak-forrit dagførd"
+
+#, rust-format
+msgid "flatpak: {reason}"
+msgstr "flatpak: {reason}"
+
 msgid "Something else is still running."
 msgstr "Nokk annað er framvegis í gongd."
+
+#, rust-format
+msgid "Adding {url}"
+msgstr "Leggur {url} afturat"
+
+#, rust-format
+msgid "{words} · refresh the catalogue to see what it offers"
+msgstr "{words} · endurnýggja katalogið fyri at síggja úrvalið"
+
+#, rust-format
+msgid "{url} added to your own installation"
+msgstr "{url} lagt afturat tíni egnu innlegging"
+
+#, rust-format
+msgid "Removing {name}"
+msgstr "Tekur {name} burtur"
+
+#, rust-format
+msgid "{name} removed from your own installation"
+msgstr "{name} tikið burtur úr tíni egnu innlegging"
 
 msgid "Could not save preferences."
 msgstr "Kundi ikki goyma stillingar."
 
+msgid "Link copied"
+msgstr "Leinkja avritað"
+
 msgid "No launcher was found for this Alpine package."
 msgstr "Einki startari var funnin fyri hesa Alpine pakka."
+
+#, rust-format
+msgid ""
+"{apps} apps · {packages} packages · {installed} installed · {updates} "
+"updates\n"
+"{size} on disk"
+msgstr ""
+"{apps} forrit · {packages} pakkar · {installed} innløgd · {updates} "
+"dagføringar\n"
+"{size} á diskinum"
 
 #, rust-format
 msgid "Catalog updated {date} at {time}"
@@ -206,6 +494,15 @@ msgstr "Kerfi"
 msgid "Sound and video"
 msgstr "Ljóð og mynd"
 
+#, rust-format
+msgid "The catalogue could not be updated. {reason}"
+msgstr "Ikki bar til at dagføra katalogið. {reason}"
+
+msgid ""
+"One place for applications and system tools, whether they come from apk "
+"repositories or from flatpak."
+msgstr "Ein staður til forrit og kerfisamboð, hvørt tey koma frá apk goymslum ella frá flatpak."
+
 msgid "Application"
 msgstr "Forrit"
 
@@ -213,14 +510,26 @@ msgstr "Forrit"
 msgid "Open"
 msgstr "Opna"
 
+msgid "Copy link"
+msgstr "Avrita leinkju"
+
 msgid "Source"
 msgstr "Kelda"
 
 msgid "Screenshots"
 msgstr "Skermmyndir"
 
+msgid "Previous screenshot"
+msgstr "Undanfarna skíggjamynd"
+
+msgid "Next screenshot"
+msgstr "Næsta skíggjamynd"
+
 msgid "About this app"
 msgstr "Um hesa forrit"
+
+msgid "Select a copy to manage it."
+msgstr "Vel eitt avrit at fyrisita tað."
 
 msgid "Installed Copies"
 msgstr "Innstøddar útgávur"
@@ -228,17 +537,80 @@ msgstr "Innstøddar útgávur"
 msgid "Technical Details"
 msgstr "Tøkniligar upplýsingar"
 
+msgid "Already installed from another remote"
+msgstr "Longu innsett frá einari aðrari fjarkeldu"
+
+msgid "Update"
+msgstr "Dagfør"
+
+msgid "Install Another Copy"
+msgstr "Set upp aðra útgávu"
+
 msgid "Screenshot unavailable"
 msgstr "Skermmynd ikki til rættis"
 
+msgid "Update available"
+msgstr "Nýggj uppfriðing tøk"
+
+msgid "Kind"
+msgstr "Slag"
+
+msgid "Keywords"
+msgstr "Lyklaorð"
+
+msgid "License"
+msgstr "Leyvi"
+
+msgid "Homepage"
+msgstr "Heimasíða"
+
+msgid "Commands"
+msgstr "Stýriboð"
+
+msgid "Packages"
+msgstr "Pakkar"
+
+msgid "Application ID"
+msgstr "Forrits-ID"
+
+msgid "Find your next app for UFlinux."
+msgstr "Finna næsta forritið til UFlinux."
+
+msgid "Featured Apps"
+msgstr "Utvald forrit"
+
+msgid "Loading applications"
+msgstr "Lesur forrit"
+
+msgid "The catalogue is being read."
+msgstr "Katalognin verður lisin."
+
 msgid "Refresh Catalogue"
 msgstr "Upprætta katalóg"
+
+msgid "This is taking longer than usual. A mirror may be slow or offline."
+msgstr "Hetta tekur longri tíð enn vanligt. Eitt spegil kann vera seint ella ótøkt."
+
+msgid "No applications found"
+msgstr "Ongi forrit funnið"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Try a different search or category."
+msgstr "Royn eina aðra leiting ella bólk."
 
 msgid "No apps available"
 msgstr "Onki forrit til rættis"
 
 msgid "Refresh the catalogue or check your repositories in Manage."
 msgstr "Upprætta katalóg ella kanna vørukjarnir í Stjórna."
+
+msgid "Nothing installed yet"
+msgstr "Einki er sett upp enn"
+
+msgid ""
+"Applications you install appear here, with the version that is on the "
+"machine."
+msgstr "Forritini, tú setur inn, síggjast her við útgávuni, sum er á telduni."
 
 msgid "No Results Found"
 msgstr "Einki avkomið funnið"
@@ -250,8 +622,19 @@ msgstr "Royn eina aðra leiting."
 msgid "The catalogue has not been built yet"
 msgstr "Katalognin er ikki bygd enn"
 
+msgid ""
+"The store reads one file that a first refresh writes. Nothing has been "
+"downloaded and nothing has been installed yet."
+msgstr "Búðin lesur eina fílu, sum fyrsta uppfriðingin skrivar. Einki er tikið niður og einki er sett inn enn."
+
 msgid "Build the catalogue now"
 msgstr "Bygg katalogn nú"
+
+msgid "Check for updates to build the catalogue."
+msgstr "Kanna eftir uppfriðingum at byggja katalogn."
+
+msgid "Press the button below to build it."
+msgstr "Trýst á knøttin niðanfyri at byggja hann."
 
 #, rust-format
 msgid "{count} result"
@@ -310,8 +693,24 @@ msgid "At login, once you’re online. You can also refresh manually."
 msgstr ""
 "Við innskráning, tá ið tú ert online. Tú kanst eisini endurskráa handaliga."
 
+msgid "Managed by UFlinux · enabled"
+msgstr "Stýrt av UFlinux · virkið"
+
+msgid "Managed by UFlinux · off"
+msgstr "Stýrt av UFlinux · sløkt"
+
+#, rust-format
+msgid "{key} · {origin} · managed by the system"
+msgstr "{key} · {origin} · stýrt av skipanini"
+
 msgid "Flatpak installs"
 msgstr "Flatpak uppskot"
+
+msgid "All users"
+msgstr "Allir brúkarar"
+
+msgid "Only me"
+msgstr "Bert eg"
 
 msgid "Check for available updates"
 msgstr "Kanna eftir tøku uppskotum"
@@ -319,14 +718,107 @@ msgstr "Kanna eftir tøku uppskotum"
 msgid "Check for updates"
 msgstr "Kanna eftir nýggjum uppfriðingum"
 
+msgid "Everything is up to date"
+msgstr "Alt er dagført"
+
+msgid "The next refresh will tell you if that stops being true."
+msgstr "Næsta dagføring sigur tær, um hetta ikki longur er galdandi."
+
+msgid "Update All"
+msgstr "Dagfør alt"
+
 msgid "No updates confirmed"
 msgstr "Ingar uppfriðingar staðfestar"
 
 msgid "Nothing to update"
 msgstr "Einki at uppfriða"
 
+#, rust-format
+msgid "{updates} · {size} to download"
+msgstr "{updates} · {size} at heinta"
+
+#, rust-format
+msgid "{base} · {sources} did not answer"
+msgstr "{base} · {sources} svaraðu ikki"
+
+#, rust-format
+msgid "{entries} entries · {updates} with an update · {size} read · {took}"
+msgstr "{entries} innsløg · {updates} við dagføring · {size} lisin · {took}"
+
+msgid "Refresh failed"
+msgstr "Endurnýggjanin miseydnaðist"
+
+#, rust-format
+msgid ""
+"the refresh helper is not installed at {path}, so the catalogue cannot be "
+"rebuilt"
+msgstr ""
+"endurnýggingarhjálpin er ikki innløgd á {path}, so katalogið kann ikki verða "
+"endurskapað"
+
+#, rust-format
+msgid "the refresh helper exited with {status}"
+msgstr "endurnýggingarhjálpin endaði við {status}"
+
+#, rust-format
+msgid "{error}; the first 200 bytes were: {bytes}"
+msgstr "{error}; fyrstu 200 bytini vóru: {bytes}"
+
+#, rust-format
+msgid "version {version} · {size} to download · {origin}"
+msgstr "útgáva {version} · {size} at heinta · {origin}"
+
+#, rust-format
+msgid "version {version} · {size} to download · {origin} · {scope}"
+msgstr "útgáva {version} · {size} at heinta · {origin} · {scope}"
+
+#, rust-format
+msgid ""
+"version {installed} installed{installation} · {available} available · {size}"
+msgstr "útgáva {installed} innløgd{installation} · {available} tøk · {size}"
+
+#, rust-format
+msgid "version {installed} installed{installation} · {size} on disk"
+msgstr "útgáva {installed} innløgd{installation} · {size} á diskinum"
+
+msgid "System tool"
+msgstr "Tól í kerinum"
+
+msgid "Component"
+msgstr "Partur"
+
 msgid "Search applications"
 msgstr "Leita eftir forritum"
+
+#, rust-format
+msgid ""
+"cannot reach the privileged helper ({reason}), so nothing can be installed"
+msgstr ""
+"ber ikki til at fáa samband við hjálpina við víðkaðum rættindum ({reason}), "
+"so einki kann verða innlagt"
+
+msgid "The system helper is unavailable."
+msgstr "Systemhjálparin er ikki tøkur."
+
+msgid "Invalid reply from the system helper."
+msgstr "Ógyldigt svar frá systemhjálparanum."
+
+msgid "no system flatpak applications to update"
+msgstr "eingin Flatpak-forrit í skipanini at dagføra"
+
+#, rust-format
+msgid "{count} system flatpak application updated"
+msgid_plural "{count} system flatpak applications updated"
+msgstr[0] "{count} Flatpak-forrit í skipanini dagført"
+msgstr[1] "{count} Flatpak-forrit í skipanini dagførd"
+
+#, rust-format
+msgid ""
+"{bus} is not on the system bus: install uflinux-software-system to make "
+"changes"
+msgstr ""
+"{bus} er ikki á skipanarrútuni: legg uflinux-software-system inn fyri at "
+"gera broytingar"
 
 msgid "App store"
 msgstr "Forritsbúð"
@@ -395,12 +887,12 @@ msgid ""
 "The store answers appstream:// links. A link naming a component id, from a "
 "website or from another program, opens that application's page here rather "
 "than being handed to a browser, and the command line takes the same "
-"reference; an id this machine's catalogue does not know is answered by saying"
-" so, on the page you were already looking at."
+"reference; an id this machine's catalogue does not know is answered by "
+"saying so, on the page you were already looking at."
 msgstr ""
 "Butikkurin svarað appstream://-tengjum. Eitt tengi, sum nevnir eina "
-"komponentu-ID, frá einari vevsíðu ella frá einum øðrum forriti, opnar síðuna"
-" hjá tí forritinum her í staðin fyri at verða handað til ein vevlesari, og "
+"komponentu-ID, frá einari vevsíðu ella frá einum øðrum forriti, opnar síðuna "
+"hjá tí forritinum her í staðin fyri at verða handað til ein vevlesari, og "
 "komandalinjan tekur sama vísing; ein ID, sum katalogurin á hesari maskin "
 "ikki kennur, verður svarað við at siga tað á tí síðuni, tú longu var á."
 

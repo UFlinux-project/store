@@ -2,6 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: uflinux-software\n"
+"Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: 2026-12-15 00:00+0000\n"
 "Last-Translator: UFLinux contributors\n"
 "Language-Team: Chinese (Taiwan)\n"
@@ -17,8 +18,10 @@ msgstr "所有套件庫皆已回應"
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
 "\n"
-"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review them for installation.\n"
+"Opens the software store. A component id, or an appstream:// link naming "
+"one, opens\n"
+"that application's page. Open Alpine .apk and .flatpakref files to review "
+"them for installation.\n"
 "\n"
 "Options:\n"
 "  -h, --help           Show this help\n"
@@ -37,17 +40,132 @@ msgstr ""
 "      --show ID        開啟指定應用程式的頁面\n"
 "      --install ID     開啟該頁面並安裝應用程式\n"
 
+#, rust-format
+msgid "This store shows one application at a time, so {list} was left closed."
+msgstr "此軟體商店一次只顯示一個應用程式，因此保持關閉 {list}。"
+
+#, rust-format
+msgid "{word} is not an option this store has; --help lists the ones it does."
+msgstr "此軟體商店沒有 {word} 選項；--help 列出可用的選項。"
+
+#, rust-format
+msgid ""
+"{flag} names an application and needs one after it, as in {flag} "
+"org.gimp.GIMP."
+msgstr ""
+"{flag} 用來指定應用程式，後面需要接一個名稱，例如 {flag} org.gimp.GIMP。"
+
+#, rust-format
+msgid "the server answered {status}"
+msgstr "伺服器回應 {status}"
+
+#, rust-format
+msgid "said {type} rather than sending a picture"
+msgstr "回傳了 {type}，而非傳送圖片"
+
 msgid "Tasks"
 msgstr "任務"
 
 msgid "Loading catalogue"
 msgstr "正在載入目錄"
 
+#, rust-format
+msgid "Tasks · {title} · {percent}%"
+msgstr "工作 · {title} · {percent}%"
+
+#, rust-format
+msgid "Tasks · {title}"
+msgstr "工作 · {title}"
+
+msgid "Tasks · Loading catalogue"
+msgstr "工作 · 正在載入目錄"
+
+msgid "No operations in progress"
+msgstr "沒有進行中的作業"
+
 msgid "The operation stopped unexpectedly."
 msgstr "操作意外停止。"
 
 msgid "Could not start the operation."
 msgstr "無法啟動操作。"
+
+msgid "GNU Affero General Public License v3.0"
+msgstr "GNU Affero 通用公共授權 v3.0"
+
+msgid "GNU Affero General Public License v3.0 or later"
+msgstr "GNU Affero 通用公共授權 v3.0 或較新版本"
+
+msgid "Apache License 2.0"
+msgstr "Apache 授權 2.0"
+
+msgid "Artistic License 2.0"
+msgstr "Artistic 授權 2.0"
+
+msgid "BSD 2-Clause License"
+msgstr "BSD 2 條款授權"
+
+msgid "BSD 3-Clause License"
+msgstr "BSD 3 條款授權"
+
+msgid "Creative Commons Attribution 3.0"
+msgstr "Creative Commons 姓名標示 3.0"
+
+msgid "Creative Commons Attribution 4.0"
+msgstr "Creative Commons 姓名標示 4.0"
+
+msgid "Creative Commons Zero v1.0 Universal"
+msgstr "Creative Commons Zero v1.0 通用"
+
+msgid "Eclipse Public License 2.0"
+msgstr "Eclipse 公共授權 2.0"
+
+msgid "European Union Public License 1.2"
+msgstr "European Union 公共授權 1.2"
+
+msgid "GNU Free Documentation License 1.3 or later"
+msgstr "GNU 自由文件授權 1.3 或較新版本"
+
+msgid "GNU General Public License v2.0"
+msgstr "GNU 通用公共授權 v2.0"
+
+msgid "GNU General Public License v2.0 or later"
+msgstr "GNU 通用公共授權 v2.0 或較新版本"
+
+msgid "GNU General Public License v3.0"
+msgstr "GNU 通用公共授權 v3.0"
+
+msgid "GNU General Public License v3.0 or later"
+msgstr "GNU 通用公共授權 v3.0 或較新版本"
+
+msgid "ISC License"
+msgstr "ISC 授權"
+
+msgid "GNU Lesser General Public License v2.1"
+msgstr "GNU 較寬鬆通用公共授權 v2.1"
+
+msgid "GNU Lesser General Public License v2.1 or later"
+msgstr "GNU 較寬鬆通用公共授權 v2.1 或較新版本"
+
+msgid "GNU Lesser General Public License v3.0"
+msgstr "GNU 較寬鬆通用公共授權 v3.0"
+
+msgid "GNU Lesser General Public License v3.0 or later"
+msgstr "GNU 較寬鬆通用公共授權 v3.0 或較新版本"
+
+msgid "MIT License"
+msgstr "MIT 授權"
+
+msgid "Mozilla Public License 2.0"
+msgstr "Mozilla 公共授權 2.0"
+
+msgid "SIL Open Font License 1.1"
+msgstr "SIL 開放字型授權 1.1"
+
+msgid "Public Domain Unlicense"
+msgstr "公域 Unlicense"
+
+msgid "zlib License"
+msgstr "zlib 授權"
 
 msgid "Install from File"
 msgstr "從檔案安裝"
@@ -63,6 +181,9 @@ msgstr "此 AppStream 連結未指定應用程式。"
 
 msgid "Choose a local installation file."
 msgstr "選擇本機安裝檔案。"
+
+msgid "The file inspection worker stopped."
+msgstr "檔案檢查工作程序已停止。"
 
 msgid "File Could Not Be Opened"
 msgstr "無法開啟檔案"
@@ -85,20 +206,24 @@ msgstr "未驗證的套件"
 
 msgid ""
 "Alpine could not verify this signature. Installing gives the package system "
-"access. Continue only if you trust its origin. Any dependencies must already"
-" be installed."
-msgstr "Alpine 無法驗證此簽章。安裝後，此套件便可存取系統。只有在您信任其來源時才繼續。此套件所需的相依套件必須事先安裝。"
+"access. Continue only if you trust its origin. Any dependencies must already "
+"be installed."
+msgstr ""
+"Alpine 無法驗證此簽章。安裝後，此套件便可存取系統。只有在您信任其來源時才繼"
+"續。此套件所需的相依套件必須事先安裝。"
 
 msgid "Install Unverified Package"
 msgstr "安裝未驗證的套件"
 
-msgid ""
-"Another change is running. Try opening the file again when it finishes."
+msgid "Another change is running. Try opening the file again when it finishes."
 msgstr "目前正在進行另一項變更。請在變更完成後重新開啟檔案。"
 
 #, rust-format
 msgid "Installing {name}"
 msgstr "正在安裝 {name}"
+
+msgid "Installing"
+msgstr "正在安裝"
 
 #, rust-format
 msgid "{name} installed"
@@ -106,6 +231,66 @@ msgstr "{name} 已安裝"
 
 msgid "Refreshing installed apps"
 msgstr "正在重新整理已安裝的應用程式"
+
+msgid "Finishing…"
+msgstr "正在完成…"
+
+#, rust-format
+msgid "This APK is built for {architecture}."
+msgstr "此 APK 是為 {architecture} 架構建置的。"
+
+#, rust-format
+msgid ""
+"Alpine package {version} ({architecture})\n"
+"Install for all users\n"
+"\n"
+"{summary}"
+msgstr ""
+"Alpine 套件 {version}（{architecture}）\n"
+"為所有使用者安裝\n"
+"\n"
+"{summary}"
+
+#, rust-format
+msgid ""
+"Flatpak branch {branch}\n"
+"Install for {location}\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"Flatpak 分支 {branch}\n"
+"為 {location} 安裝\n"
+"\n"
+"安裝可能會新增此軟體庫：\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may also add this runtime repository:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"安裝也可能新增此執行環境軟體庫：\n"
+"{runtime}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The runtime repository could not be reviewed:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"無法檢視此執行環境軟體庫：\n"
+"{runtime}"
+
+msgid "Choose an Alpine .apk or a .flatpakref file."
+msgstr "請選擇 Alpine .apk 或 .flatpakref 檔案。"
 
 msgid "Toggle Sidebar"
 msgstr "切換側邊欄"
@@ -134,18 +319,59 @@ msgstr "類別"
 msgid "Store"
 msgstr "商店"
 
+msgid "App Overview"
+msgstr "應用程式概觀"
+
+msgid "Some repositories could not be refreshed. Results may be out of date."
+msgstr "部分軟體來源無法重新整理，結果可能已過期."
+
 msgid "Retry"
 msgstr "重試"
+
+#, rust-format
+msgid ""
+"The preferences file could not be read, so the defaults are in use: {reason}"
+msgstr "無法讀取偏好設定檔，因此使用預設值：{reason}"
+
+msgid "The system service is unavailable. System-wide changes are disabled."
+msgstr "系統服務無法使用，全系統變更已停用."
 
 msgid ""
 "This app is already installed or unavailable from the configured sources."
 msgstr "此應用程式已安裝，或無法從已設定的來源取得。"
 
+#, rust-format
+msgid "No application named {name} is known to this catalogue."
+msgstr "此目錄中沒有名為 {name} 的應用程式。"
+
 msgid "That application is not in the catalogue any more."
 msgstr "目錄中已無此應用程式。"
 
+msgid "Refresh to build the catalogue."
+msgstr "重新整理以建立目錄."
+
 msgid "Apps and Packages"
 msgstr "應用程式和套件"
+
+msgid "Search installed software"
+msgstr "搜尋已安裝的軟體"
+
+msgid "Search apps and packages"
+msgstr "搜尋應用程式與軟體包"
+
+msgid "Search apps"
+msgstr "搜尋應用程式"
+
+msgid "Search Results"
+msgstr "搜尋結果"
+
+#, rust-format
+msgid "Remove {name}?"
+msgstr "要移除 {name} 嗎？"
+
+#, rust-format
+msgid "Remove {name} from {source}? Other installed copies will be kept."
+msgstr "要從 {source} 移除 {name} 嗎？其他已安裝的副本會保留。"
 
 msgid "Remove"
 msgstr "移除"
@@ -153,14 +379,67 @@ msgstr "移除"
 msgid "Another change is still running."
 msgstr "另一項變更仍在進行中。"
 
+#, rust-format
+msgid "Packages: {reason}"
+msgstr "套件：{reason}"
+
+#, rust-format
+msgid "System Flatpak: {reason}"
+msgstr "系統 Flatpak：{reason}"
+
+msgid "no flatpak applications to update"
+msgstr "沒有要更新的 flatpak 應用程式"
+
+#, rust-format
+msgid "{count} flatpak application updated"
+msgid_plural "{count} flatpak applications updated"
+msgstr[0] "已更新 {count} 個 flatpak 應用程式"
+
+#, rust-format
+msgid "flatpak: {reason}"
+msgstr "flatpak：{reason}"
+
 msgid "Something else is still running."
 msgstr "其他操作仍在執行中。"
+
+#, rust-format
+msgid "Adding {url}"
+msgstr "正在新增 {url}"
+
+#, rust-format
+msgid "{words} · refresh the catalogue to see what it offers"
+msgstr "{words} · 重新整理目錄以查看提供的內容"
+
+#, rust-format
+msgid "{url} added to your own installation"
+msgstr "已將 {url} 新增至你的個人安裝"
+
+#, rust-format
+msgid "Removing {name}"
+msgstr "正在移除 {name}"
+
+#, rust-format
+msgid "{name} removed from your own installation"
+msgstr "已從你的個人安裝移除 {name}"
 
 msgid "Could not save preferences."
 msgstr "無法儲存偏好設定。"
 
+msgid "Link copied"
+msgstr "已複製連結"
+
 msgid "No launcher was found for this Alpine package."
 msgstr "找不到此 Alpine 套件的啟動項目。"
+
+#, rust-format
+msgid ""
+"{apps} apps · {packages} packages · {installed} installed · {updates} "
+"updates\n"
+"{size} on disk"
+msgstr ""
+"{apps} 個應用程式 · {packages} 個套件 · {installed} 個已安裝 · {updates} 個更"
+"新\n"
+"磁碟占用 {size}"
 
 #, rust-format
 msgid "Catalog updated {date} at {time}"
@@ -199,11 +478,23 @@ msgstr "系統"
 msgid "Sound and video"
 msgstr "音效與視訊"
 
+#, rust-format
+msgid "The catalogue could not be updated. {reason}"
+msgstr "無法更新目錄。{reason}"
+
+msgid ""
+"One place for applications and system tools, whether they come from apk "
+"repositories or from flatpak."
+msgstr "應用程式與系統工具的單一場所，不論來自 apk 套件庫或 flatpak。"
+
 msgid "Application"
 msgstr "應用程式"
 
 msgid "Open"
 msgstr "開啟"
+
+msgid "Copy link"
+msgstr "複製連結"
 
 msgid "Source"
 msgstr "來源"
@@ -211,8 +502,17 @@ msgstr "來源"
 msgid "Screenshots"
 msgstr "螢幕快照"
 
+msgid "Previous screenshot"
+msgstr "上一張截圖"
+
+msgid "Next screenshot"
+msgstr "下一張截圖"
+
 msgid "About this app"
 msgstr "關於此應用程式"
+
+msgid "Select a copy to manage it."
+msgstr "請選取一個副本以進行管理。"
 
 msgid "Installed Copies"
 msgstr "已安裝的版本"
@@ -220,17 +520,79 @@ msgstr "已安裝的版本"
 msgid "Technical Details"
 msgstr "技術詳細資料"
 
+msgid "Already installed from another remote"
+msgstr "已從另一個遠端來源安裝"
+
+msgid "Update"
+msgstr "更新"
+
+msgid "Install Another Copy"
+msgstr "安裝另一個副本"
+
 msgid "Screenshot unavailable"
 msgstr "無法取得螢幕快照"
 
+msgid "Update available"
+msgstr "有可用的更新"
+
+msgid "Kind"
+msgstr "類型"
+
+msgid "Keywords"
+msgstr "關鍵字"
+
+msgid "License"
+msgstr "授權"
+
+msgid "Homepage"
+msgstr "首頁"
+
+msgid "Commands"
+msgstr "指令"
+
+msgid "Packages"
+msgstr "套件"
+
+msgid "Application ID"
+msgstr "應用程式 ID"
+
+msgid "Find your next app for UFlinux."
+msgstr "尋找您的下一個 UFlinux 應用程式。"
+
+msgid "Featured Apps"
+msgstr "精選應用程式"
+
+msgid "Loading applications"
+msgstr "正在載入應用程式"
+
+msgid "The catalogue is being read."
+msgstr "正在讀取目錄。"
+
 msgid "Refresh Catalogue"
 msgstr "重新整理目錄"
+
+msgid "This is taking longer than usual. A mirror may be slow or offline."
+msgstr "花費的時間比平常更久。某個鏡像站可能較慢或已離線。"
+
+msgid "No applications found"
+msgstr "找不到應用程式"
+
+msgid "Try a different search or category."
+msgstr "請試試其他搜尋字詞或類別。"
 
 msgid "No apps available"
 msgstr "沒有可用的應用程式"
 
 msgid "Refresh the catalogue or check your repositories in Manage."
 msgstr "請重新整理目錄，或在「管理」中檢查套件庫。"
+
+msgid "Nothing installed yet"
+msgstr "尚未安裝任何項目"
+
+msgid ""
+"Applications you install appear here, with the version that is on the "
+"machine."
+msgstr "您安裝的應用程式會顯示在這裡，並附上本機上的版本。"
 
 msgid "No Results Found"
 msgstr "找不到結果"
@@ -241,8 +603,19 @@ msgstr "請試試其他搜尋字詞。"
 msgid "The catalogue has not been built yet"
 msgstr "尚未建立目錄"
 
+msgid ""
+"The store reads one file that a first refresh writes. Nothing has been "
+"downloaded and nothing has been installed yet."
+msgstr "商店會讀取首次重新整理所寫入的單一檔案。目前尚未下載或安裝任何項目。"
+
 msgid "Build the catalogue now"
 msgstr "立即建立目錄"
+
+msgid "Check for updates to build the catalogue."
+msgstr "請檢查更新以建立目錄。"
+
+msgid "Press the button below to build it."
+msgstr "請按下下方按鈕以建立目錄。"
 
 #, rust-format
 msgid "{count} result"
@@ -296,8 +669,24 @@ msgstr "在背景檢查更新"
 msgid "At login, once you’re online. You can also refresh manually."
 msgstr "在登入並連上網路後檢查。您也可以手動重新整理。"
 
+msgid "Managed by UFlinux · enabled"
+msgstr "由 UFlinux 管理 · 已啟用"
+
+msgid "Managed by UFlinux · off"
+msgstr "由 UFlinux 管理 · 已關閉"
+
+#, rust-format
+msgid "{key} · {origin} · managed by the system"
+msgstr "{key} · {origin} · 由系統管理"
+
 msgid "Flatpak installs"
 msgstr "Flatpak 安裝"
+
+msgid "All users"
+msgstr "所有使用者"
+
+msgid "Only me"
+msgstr "只有我"
 
 msgid "Check for available updates"
 msgstr "檢查是否有可用更新"
@@ -305,14 +694,100 @@ msgstr "檢查是否有可用更新"
 msgid "Check for updates"
 msgstr "檢查更新"
 
+msgid "Everything is up to date"
+msgstr "全部已是最新"
+
+msgid "The next refresh will tell you if that stops being true."
+msgstr "下次重新整理時會告訴您情況是否有變。"
+
+msgid "Update All"
+msgstr "全部更新"
+
 msgid "No updates confirmed"
 msgstr "尚未確認是否有更新"
 
 msgid "Nothing to update"
 msgstr "沒有可更新的項目"
 
+#, rust-format
+msgid "{updates} · {size} to download"
+msgstr "{updates} · 需下載 {size}"
+
+#, rust-format
+msgid "{base} · {sources} did not answer"
+msgstr "{base} · {sources} 未回應"
+
+#, rust-format
+msgid "{entries} entries · {updates} with an update · {size} read · {took}"
+msgstr "{entries} 個項目 · {updates} 個有更新 · 已讀取 {size} · {took}"
+
+msgid "Refresh failed"
+msgstr "重新整理失敗"
+
+#, rust-format
+msgid ""
+"the refresh helper is not installed at {path}, so the catalogue cannot be "
+"rebuilt"
+msgstr "重新整理輔助程式未安裝於 {path}，因此無法重建目錄"
+
+#, rust-format
+msgid "the refresh helper exited with {status}"
+msgstr "重新整理輔助程式以狀態 {status} 結束"
+
+#, rust-format
+msgid "{error}; the first 200 bytes were: {bytes}"
+msgstr "{error}；前 200 位元組為：{bytes}"
+
+#, rust-format
+msgid "version {version} · {size} to download · {origin}"
+msgstr "版本 {version} · 需下載 {size} · {origin}"
+
+#, rust-format
+msgid "version {version} · {size} to download · {origin} · {scope}"
+msgstr "版本 {version} · 需下載 {size} · {origin} · {scope}"
+
+#, rust-format
+msgid ""
+"version {installed} installed{installation} · {available} available · {size}"
+msgstr "已安裝版本 {installed}{installation} · 可用版本 {available} · {size}"
+
+#, rust-format
+msgid "version {installed} installed{installation} · {size} on disk"
+msgstr "已安裝版本 {installed}{installation} · 磁碟占用 {size}"
+
+msgid "System tool"
+msgstr "系統工具"
+
+msgid "Component"
+msgstr "元件"
+
 msgid "Search applications"
 msgstr "搜尋應用程式"
+
+#, rust-format
+msgid ""
+"cannot reach the privileged helper ({reason}), so nothing can be installed"
+msgstr "無法連線至具特殊權限的輔助程式（{reason}），因此無法安裝任何項目"
+
+msgid "The system helper is unavailable."
+msgstr "系統輔助程式無法使用。"
+
+msgid "Invalid reply from the system helper."
+msgstr "來自系統輔助程式的無效回應。"
+
+msgid "no system flatpak applications to update"
+msgstr "沒有要更新的系統 flatpak 應用程式"
+
+#, rust-format
+msgid "{count} system flatpak application updated"
+msgid_plural "{count} system flatpak applications updated"
+msgstr[0] "已更新 {count} 個系統 flatpak 應用程式"
+
+#, rust-format
+msgid ""
+"{bus} is not on the system bus: install uflinux-software-system to make "
+"changes"
+msgstr "{bus} 不在 system bus 上：安裝 uflinux-software-system 以進行變更"
 
 msgid "App store"
 msgstr "應用程式商店"
@@ -368,10 +843,11 @@ msgstr "在 UFlinux 上尋找、安裝並更新應用程式"
 msgid ""
 "One list of what can be put on this machine, whatever repository it comes "
 "from. An application offered by more than one source is one entry with a "
-"choice of where to take it, and the entry says which source it would use and"
-" why."
+"choice of where to take it, and the entry says which source it would use and "
+"why."
 msgstr ""
-"將所有可在此電腦安裝的應用程式列在同一份清單中。如果同一應用程式有多個來源，清單只會顯示一個項目。您可選取安裝來源，也能查看商店預計使用哪個來源及原因。"
+"將所有可在此電腦安裝的應用程式列在同一份清單中。如果同一應用程式有多個來源，"
+"清單只會顯示一個項目。您可選取安裝來源，也能查看商店預計使用哪個來源及原因。"
 
 msgid ""
 "The store answers appstream:// links. A link naming a component id, from a "
@@ -380,23 +856,30 @@ msgid ""
 "reference; an id this machine's catalogue does not know is answered by "
 "saying so, on the page you were already looking at."
 msgstr ""
-"商店可處理 appstream:// 連結。網站或其他程式的連結若指定了元件 "
-"ID，商店就會直接開啟該應用程式的頁面。命令列也接受同樣的連結。目錄找不到該 ID 時，商店會在原本的頁面顯示提示。"
+"商店可處理 appstream:// 連結。網站或其他程式的連結若指定了元件 ID，商店就會直"
+"接開啟該應用程式的頁面。命令列也接受同樣的連結。目錄找不到該 ID 時，商店會在"
+"原本的頁面顯示提示。"
 
 msgid ""
 "Search over the apk repositories in /etc/apk/repositories and over the "
 "configured flatpak remotes, with results as you type"
-msgstr "搜尋 /etc/apk/repositories 所列的 APK 套件庫及已設定的 Flatpak 遠端來源，並在輸入時即時顯示結果"
+msgstr ""
+"搜尋 /etc/apk/repositories 所列的 APK 套件庫及已設定的 Flatpak 遠端來源，並在"
+"輸入時即時顯示結果"
 
 msgid ""
 "Install, remove and update apk and machine-wide flatpaks through a root "
 "helper that is asked for authorisation per operation"
-msgstr "透過以 root 權限執行的輔助程式來安裝、移除及更新 APK 套件與全系統的 Flatpak 應用程式，每次操作都會要求授權"
+msgstr ""
+"透過以 root 權限執行的輔助程式來安裝、移除及更新 APK 套件與全系統的 Flatpak "
+"應用程式，每次操作都會要求授權"
 
 msgid ""
-"A flatpak application can instead be installed for the current user only, in"
-" that user's own installation, with no authorisation asked for"
-msgstr "Flatpak 應用程式也可安裝在目前使用者的專用安裝位置，僅供該使用者使用，無須授權"
+"A flatpak application can instead be installed for the current user only, in "
+"that user's own installation, with no authorisation asked for"
+msgstr ""
+"Flatpak 應用程式也可安裝在目前使用者的專用安裝位置，僅供該使用者使用，無須授"
+"權"
 
 msgid "An updates page listing what has a newer version and where from"
 msgstr "更新頁面會列出有新版的項目及各項更新的來源"

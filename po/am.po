@@ -2,6 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: uflinux-software\n"
+"Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: 2026-12-15 00:00+0000\n"
 "Last-Translator: UFLinux contributors\n"
 "Language-Team: Amharic\n"
@@ -17,8 +18,10 @@ msgstr "እያንዳንዱ ሪፖዚቶሪ መለሰ"
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
 "\n"
-"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review them for installation.\n"
+"Opens the software store. A component id, or an appstream:// link naming "
+"one, opens\n"
+"that application's page. Open Alpine .apk and .flatpakref files to review "
+"them for installation.\n"
 "\n"
 "Options:\n"
 "  -h, --help           Show this help\n"
@@ -37,17 +40,131 @@ msgstr ""
 "      --show ID        የአንድ መተግበሪያ ገጽን ይከፍታል\n"
 "      --install ID     ያንን ገጽ ይከፍታ እና መተግበሪያውን ጫን\n"
 
+#, rust-format
+msgid "This store shows one application at a time, so {list} was left closed."
+msgstr "ይህ የመተግበሪያ ማዕከል በአንድ ጊዜ አንድ መተግበሪያ ብቻ ያሳያል፣ ስለዚህ {list} ሲዘጋ ቆይቷል።"
+
+#, rust-format
+msgid "{word} is not an option this store has; --help lists the ones it does."
+msgstr "{word} ይህ ማዕከል ያለው አማራጭ አይደለም፤ --help ያሉትን አማራጮች ያሳያል።"
+
+#, rust-format
+msgid ""
+"{flag} names an application and needs one after it, as in {flag} "
+"org.gimp.GIMP."
+msgstr "{flag} የመተግበሪያ ስም ይጠቅሳል፤ ከጎኑም አንዱ ያስፈልገዋል፣ እንደ {flag} org.gimp.GIMP።"
+
+#, rust-format
+msgid "the server answered {status}"
+msgstr "አገልጋዩ {status} ምላሽ ሰጥቷል"
+
+#, rust-format
+msgid "said {type} rather than sending a picture"
+msgstr "ምስል ከመላክ ይልቅ {type} ብሏል"
+
 msgid "Tasks"
 msgstr "ተግባራት"
 
 msgid "Loading catalogue"
 msgstr "ካታሎግን መጫን"
 
+#, rust-format
+msgid "Tasks · {title} · {percent}%"
+msgstr "ክንውኖች · {title} · {percent}%"
+
+#, rust-format
+msgid "Tasks · {title}"
+msgstr "ክንውኖች · {title}"
+
+msgid "Tasks · Loading catalogue"
+msgstr "ክንውኖች · ካታሎግ እየተጫነ ነው"
+
+msgid "No operations in progress"
+msgstr "በሂደት ላይ የሆነ ክንውን የለም"
+
 msgid "The operation stopped unexpectedly."
 msgstr "ሥራው በማይጠበቅ ሁኔታ ቆመ።"
 
 msgid "Could not start the operation."
 msgstr "ሥራውን መጀመር አልተቻለም።"
+
+msgid "GNU Affero General Public License v3.0"
+msgstr "GNU Affero አጠቃላይ ሕዝባዊ ፈቃድ v3.0"
+
+msgid "GNU Affero General Public License v3.0 or later"
+msgstr "GNU Affero አጠቃላይ ሕዝባዊ ፈቃድ v3.0 ወይ ከዚያ በላይ"
+
+msgid "Apache License 2.0"
+msgstr "Apache ፈቃድ 2.0"
+
+msgid "Artistic License 2.0"
+msgstr "Artistic ፈቃድ 2.0"
+
+msgid "BSD 2-Clause License"
+msgstr "BSD 2-አንቀጽ ፈቃድ"
+
+msgid "BSD 3-Clause License"
+msgstr "BSD 3-አንቀጽ ፈቃድ"
+
+msgid "Creative Commons Attribution 3.0"
+msgstr "Creative Commons ምስጋና 3.0"
+
+msgid "Creative Commons Attribution 4.0"
+msgstr "Creative Commons ምስጋና 4.0"
+
+msgid "Creative Commons Zero v1.0 Universal"
+msgstr "Creative Commons Zero v1.0 አጠቃላይ"
+
+msgid "Eclipse Public License 2.0"
+msgstr "Eclipse ሕዝባዊ ፈቃድ 2.0"
+
+msgid "European Union Public License 1.2"
+msgstr "European Union ሕዝባዊ ፈቃድ 1.2"
+
+msgid "GNU Free Documentation License 1.3 or later"
+msgstr "GNU ነጻ ሰነድ ፈቃድ 1.3 ወይ ከዚያ በላይ"
+
+msgid "GNU General Public License v2.0"
+msgstr "GNU አጠቃላይ ሕዝባዊ ፈቃድ v2.0"
+
+msgid "GNU General Public License v2.0 or later"
+msgstr "GNU አጠቃላይ ሕዝባዊ ፈቃድ v2.0 ወይ ከዚያ በላይ"
+
+msgid "GNU General Public License v3.0"
+msgstr "GNU አጠቃላይ ሕዝባዊ ፈቃድ v3.0"
+
+msgid "GNU General Public License v3.0 or later"
+msgstr "GNU አጠቃላይ ሕዝባዊ ፈቃድ v3.0 ወይ ከዚያ በላይ"
+
+msgid "ISC License"
+msgstr "ISC ፈቃድ"
+
+msgid "GNU Lesser General Public License v2.1"
+msgstr "GNU ትንሽ አጠቃላይ ሕዝባዊ ፈቃድ v2.1"
+
+msgid "GNU Lesser General Public License v2.1 or later"
+msgstr "GNU ትንሽ አጠቃላይ ሕዝባዊ ፈቃድ v2.1 ወይ ከዚያ በላይ"
+
+msgid "GNU Lesser General Public License v3.0"
+msgstr "GNU ትንሽ አጠቃላይ ሕዝባዊ ፈቃድ v3.0"
+
+msgid "GNU Lesser General Public License v3.0 or later"
+msgstr "GNU ትንሽ አጠቃላይ ሕዝባዊ ፈቃድ v3.0 ወይ ከዚያ በላይ"
+
+msgid "MIT License"
+msgstr "MIT ፈቃድ"
+
+msgid "Mozilla Public License 2.0"
+msgstr "Mozilla ሕዝባዊ ፈቃድ 2.0"
+
+msgid "SIL Open Font License 1.1"
+msgstr "SIL ክፍት ፊደል ገጽታ ፈቃድ 1.1"
+
+msgid "Public Domain Unlicense"
+msgstr "የሕዝብ ንብረት Unlicense"
+
+msgid "zlib License"
+msgstr "zlib ፈቃድ"
 
 msgid "Install from File"
 msgstr "ከፋይል መጫን"
@@ -63,6 +180,9 @@ msgstr "ይህ የAppStream አገናኝ መተግበሪያን አይለይም�
 
 msgid "Choose a local installation file."
 msgstr "የአካባቢ የመጫኛ ፋይል ይምረጡ።"
+
+msgid "The file inspection worker stopped."
+msgstr "የፋይል ማረጋገጫ ሂደቱ ቆሟል።"
 
 msgid "File Could Not Be Opened"
 msgstr "ፋይሉን መክፈት አልተቻለም"
@@ -102,12 +222,75 @@ msgstr "ሌላ ለውጥ እየተካሄደ ነው። እሱ ሲጠናቀቅ ፋ
 msgid "Installing {name}"
 msgstr "እየተጫነ {name}"
 
+msgid "Installing"
+msgstr "በመጫን ላይ"
+
 #, rust-format
 msgid "{name} installed"
 msgstr "{name} ተጫነ"
 
 msgid "Refreshing installed apps"
 msgstr "የተጫኑ መተግበሪያ"
+
+msgid "Finishing…"
+msgstr "በመጨረስ ላይ…"
+
+#, rust-format
+msgid "This APK is built for {architecture}."
+msgstr "ይህ APK ለ{architecture} የተገነባ ነው።"
+
+#, rust-format
+msgid ""
+"Alpine package {version} ({architecture})\n"
+"Install for all users\n"
+"\n"
+"{summary}"
+msgstr ""
+"የAlpine ጥቅል {version} ({architecture})\n"
+"ለሁሉም ተጠቃሚዎች ጫን\n"
+"\n"
+"{summary}"
+
+#, rust-format
+msgid ""
+"Flatpak branch {branch}\n"
+"Install for {location}\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"የFlatpak ቅርንጫፍ {branch}\n"
+"ለ{location} ጫን\n"
+"\n"
+"ጫኑ ይህን መጋዘን ሊጨምር ይችላል፦\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may also add this runtime repository:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"ጫኑ ይህን የማስኬጫ መጋዘንም ሊጨምር ይችላል፦\n"
+"{runtime}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The runtime repository could not be reviewed:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"የማስኬጫ መጋዘኑን ማየት አልተቻለም፦\n"
+"{runtime}"
+
+msgid "Choose an Alpine .apk or a .flatpakref file."
+msgstr "Alpine .apk ወይም .flatpakref ፋይል ይምረጡ።"
 
 msgid "Toggle Sidebar"
 msgstr "የጎን"
@@ -136,18 +319,60 @@ msgstr "ምድቦች"
 msgid "Store"
 msgstr "መጋዘን"
 
+msgid "App Overview"
+msgstr "የመተግበሪያ አጠቃላይ እይታ"
+
+msgid "Some repositories could not be refreshed. Results may be out of date."
+msgstr "አንዳንድ ሪፖዚቶሪዎችን እንደገና ማዘመን አልተቻለም። ውጤቶች ያለፈበት ሊሆኑ ይችላሉ."
+
 msgid "Retry"
 msgstr "እንደገና ሞክር"
+
+#, rust-format
+msgid ""
+"The preferences file could not be read, so the defaults are in use: {reason}"
+msgstr "የምርጫዎች ፋይል ማንበብ ስላልተቻለ ነባሪዎቹ እየተጠቀሙ ነው፦ {reason}"
+
+msgid "The system service is unavailable. System-wide changes are disabled."
+msgstr "የስርዓት አገልግሎቱ አይገኝም። በስርዓቱ ደረጃ የሚደረጉ ለውጦች ተከልክለዋል."
 
 msgid ""
 "This app is already installed or unavailable from the configured sources."
 msgstr "ይህ መተግበሪያ አስቀድሞ ተጭኗል ወይም ከተዋቀሩት ምንጮች አይገኝም።"
 
+#, rust-format
+msgid "No application named {name} is known to this catalogue."
+msgstr "በዚህ ካታሎግ ውስጥ በ{name} የሚታወቅ መተግበሪያ የለም።"
+
 msgid "That application is not in the catalogue any more."
 msgstr "ያ መተግበሪያ ከእንግዲህ በካታሎጁ ውስጥ የለም።"
 
+msgid "Refresh to build the catalogue."
+msgstr "ካታሎጉን ለመገንባት እንደገና አዘምን."
+
 msgid "Apps and Packages"
 msgstr "መተግበሪያዎች እና ጥቅሎች"
+
+msgid "Search installed software"
+msgstr "የተጫኑ ሶፍትዌሮችን ፈልግ"
+
+msgid "Search apps and packages"
+msgstr "መተግበሪያዎችንና ማሸጊያዎችን ፈልግ"
+
+msgid "Search apps"
+msgstr "መተግበሪያዎችን ፈልግ"
+
+msgid "Search Results"
+msgstr "የፍለጋ ውጤቶች"
+
+# Matched against installed GNOME translation catalogs.
+#, rust-format
+msgid "Remove {name}?"
+msgstr "{name} ይወገድ?"
+
+#, rust-format
+msgid "Remove {name} from {source}? Other installed copies will be kept."
+msgstr "{name} ከ{source} ይወገድ? ሌሎች የተጫኑ ቅጂዎች ይቆያሉ።"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Remove"
@@ -156,14 +381,67 @@ msgstr "አስወግድ (_R)"
 msgid "Another change is still running."
 msgstr "ሌላ ለውጥ አሁንም እየተካሄደ ነው።"
 
+#, rust-format
+msgid "Packages: {reason}"
+msgstr "ጥቅሎች: {reason}"
+
+#, rust-format
+msgid "System Flatpak: {reason}"
+msgstr "የስርዓት Flatpak: {reason}"
+
+msgid "no flatpak applications to update"
+msgstr "የሚሻሻሉ የflatpak መተግበሪያዎች የሉም"
+
+#, rust-format
+msgid "{count} flatpak application updated"
+msgid_plural "{count} flatpak applications updated"
+msgstr[0] "{count} የflatpak መተግበሪያ ተሻሽሏል"
+msgstr[1] "{count} የflatpak መተግበሪያዎች ተሻሽለዋል"
+
+#, rust-format
+msgid "flatpak: {reason}"
+msgstr "flatpak: {reason}"
+
 msgid "Something else is still running."
 msgstr "ሌላ ነገር አሁንም እየተካሄደ ነው።"
+
+#, rust-format
+msgid "Adding {url}"
+msgstr "{url} በመጨመር ላይ"
+
+#, rust-format
+msgid "{words} · refresh the catalogue to see what it offers"
+msgstr "{words} · የሚቀርቡትን ለማየት ካታሎጉን ያድሱ"
+
+#, rust-format
+msgid "{url} added to your own installation"
+msgstr "{url} በራስዎ ተከላ ላይ ታክሏል"
+
+#, rust-format
+msgid "Removing {name}"
+msgstr "{name} በማውጣት ላይ"
+
+#, rust-format
+msgid "{name} removed from your own installation"
+msgstr "{name} ከራስዎ ተከላ ላይ ተወግዷል"
 
 msgid "Could not save preferences."
 msgstr "ምርጫዎችን ማስቀመጥ አልተቻለም።"
 
+msgid "Link copied"
+msgstr "አገናኙ ተቀድቷል"
+
 msgid "No launcher was found for this Alpine package."
 msgstr "ለዚህ የAlpine"
+
+#, rust-format
+msgid ""
+"{apps} apps · {packages} packages · {installed} installed · {updates} "
+"updates\n"
+"{size} on disk"
+msgstr ""
+"{apps} መተግበሪያዎች · {packages} ጥቅሎች · {installed} የተጫኑ · {updates} ማሻሻያዎች\n"
+"{size} በዲስክ ላይ"
 
 #, rust-format
 msgid "Catalog updated {date} at {time}"
@@ -202,6 +480,15 @@ msgstr "ሲስተም"
 msgid "Sound and video"
 msgstr "ድምጽ እና ቪዲዮ"
 
+#, rust-format
+msgid "The catalogue could not be updated. {reason}"
+msgstr "ካታሎጉ ሊሻሻል አልተቻለም። {reason}"
+
+msgid ""
+"One place for applications and system tools, whether they come from apk "
+"repositories or from flatpak."
+msgstr "ከአፕክ ማጠራቀሚያዎች ወይም ከፍላትፓክ ሆነው የሚመጡ መተግበሪያዎችና የስርዓት መሳሪያዎች ሁሉ በአንድ ቦታ።"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Application"
 msgstr "መጠቀሚያ ፕሮግራም"
@@ -209,14 +496,26 @@ msgstr "መጠቀሚያ ፕሮግራም"
 msgid "Open"
 msgstr "ክፈት"
 
+msgid "Copy link"
+msgstr "አገናኝን ይቅዱ"
+
 msgid "Source"
 msgstr "ምንጭ"
 
 msgid "Screenshots"
 msgstr "የስክሪን ምስሎች"
 
+msgid "Previous screenshot"
+msgstr "ቀዳሚ የስክሪን ምስል"
+
+msgid "Next screenshot"
+msgstr "ቀጣይ የስክሪን ምስል"
+
 msgid "About this app"
 msgstr "ስለዚህ መተግበሪያ"
+
+msgid "Select a copy to manage it."
+msgstr "ለማስተዳደር ቅጂ ይምረጡ።"
 
 msgid "Installed Copies"
 msgstr "የተጫኑ ቅጂዎች"
@@ -224,17 +523,80 @@ msgstr "የተጫኑ ቅጂዎች"
 msgid "Technical Details"
 msgstr "ቴክኒካዊ ዝርዝሮች"
 
+msgid "Already installed from another remote"
+msgstr "ከሌላ የርቀት ምንጭ አስቀድሞ ተጭኗል"
+
+msgid "Update"
+msgstr "አዘምን"
+
+msgid "Install Another Copy"
+msgstr "ሌላ ቅጂ ጫን"
+
 msgid "Screenshot unavailable"
 msgstr "የስክሪን ምስል አልተገኘም"
 
+msgid "Update available"
+msgstr "ዝመና ተገኝቷል"
+
+msgid "Kind"
+msgstr "ዓይነት"
+
+msgid "Keywords"
+msgstr "ቁልፍ ቃላት"
+
+msgid "License"
+msgstr "ፈቃድ"
+
+msgid "Homepage"
+msgstr "ዋና ገጽ"
+
+msgid "Commands"
+msgstr "ትዕዛዞች"
+
+msgid "Packages"
+msgstr "ፓኬጆች"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Application ID"
+msgstr "የመተግበሪያ መለያ"
+
+msgid "Find your next app for UFlinux."
+msgstr "ለUFlinux የሚቀጥለውን መተግበሪያ ያግኙ።"
+
+msgid "Featured Apps"
+msgstr "የተመረጡ መተግበሪያዎች"
+
+msgid "Loading applications"
+msgstr "መተግበሪያዎች እየተጫኑ ነው"
+
+msgid "The catalogue is being read."
+msgstr "ካታሎጉ እየተነበበ ነው።"
+
 msgid "Refresh Catalogue"
 msgstr "ካታሎጁን እንደገና አዘምን"
+
+msgid "This is taking longer than usual. A mirror may be slow or offline."
+msgstr "ይህ ከተለመደው በላይ ጊዜ እየወሰደ ነው። አንድ መስታወት ቀርፋፋ ወይም ከመስመር ውጭ ሊሆን ይችላል።"
+
+msgid "No applications found"
+msgstr "ምንም መተግበሪያ አልተገኘም"
+
+msgid "Try a different search or category."
+msgstr "የተለየ ፍለጋ ወይም ምድብ ይሞክሩ።"
 
 msgid "No apps available"
 msgstr "ምንም መተግበሪያዎች አልተገኙም"
 
 msgid "Refresh the catalogue or check your repositories in Manage."
 msgstr "ካታሎጁን እንደገና አዘምን ወይም በማስተዳደር ውስጥ ሪፖዚቶሪዎችህን ያረጋግጥ።"
+
+msgid "Nothing installed yet"
+msgstr "እስካሁን የተጫነ ነገር የለም"
+
+msgid ""
+"Applications you install appear here, with the version that is on the "
+"machine."
+msgstr "የሚጭኗቸው መተግበሪያዎች በማሽኑ ላይ ካለው ስሪት ጋር እዚህ ይታያሉ።"
 
 msgid "No Results Found"
 msgstr "ምንም ውጤት አልተገኘም"
@@ -245,8 +607,19 @@ msgstr "የተለየ ፍለጋ ይሞክሩ።"
 msgid "The catalogue has not been built yet"
 msgstr "ካታሎጁ እስካሁን አልተገነባም"
 
+msgid ""
+"The store reads one file that a first refresh writes. Nothing has been "
+"downloaded and nothing has been installed yet."
+msgstr "ሱቁ የመጀመሪያው እንደገና ማዘመን የሚጽፈውን አንድ ፋይል ብቻ ያነባል። እስካሁን ምንም አልተወረደም ምንም አልተጫነም።"
+
 msgid "Build the catalogue now"
 msgstr "ካታሎጁን አሁን ግንባት አድርግ"
+
+msgid "Check for updates to build the catalogue."
+msgstr "ካታሎጁን ለግንባት ዝመናዎችን ይፈትኑ።"
+
+msgid "Press the button below to build it."
+msgstr "ለግንባቱ ከታች ያለውን ቁልፍ ይጫኑ።"
 
 #, rust-format
 msgid "{count} result"
@@ -303,8 +676,24 @@ msgstr "በጀርባ ፍሰት ላይ ለሚገኙ ዝመናዎች ይፈትኑ"
 msgid "At login, once you’re online. You can also refresh manually."
 msgstr "በመግባት ጊዜ፣ አንዴ በመስመር ላይ ከሆኑ። በእጅም ማደስ"
 
+msgid "Managed by UFlinux · enabled"
+msgstr "በUFlinux የሚመራ · ንቁ"
+
+msgid "Managed by UFlinux · off"
+msgstr "በUFlinux የሚመራ · ጠፍቷል"
+
+#, rust-format
+msgid "{key} · {origin} · managed by the system"
+msgstr "{key} · {origin} · በስርዓቱ የሚመራ"
+
 msgid "Flatpak installs"
 msgstr "Flatpak ይጫና"
+
+msgid "All users"
+msgstr "ሁሉም ተጠቃሚዎች"
+
+msgid "Only me"
+msgstr "እኔ ብቻ"
 
 msgid "Check for available updates"
 msgstr "የሚገኙ ዝመናዎችን ይፈትኑ"
@@ -312,14 +701,101 @@ msgstr "የሚገኙ ዝመናዎችን ይፈትኑ"
 msgid "Check for updates"
 msgstr "ዝመናዎችን ይፈትኑ"
 
+msgid "Everything is up to date"
+msgstr "ሁሉም ዘመናዊ ናቸው"
+
+msgid "The next refresh will tell you if that stops being true."
+msgstr "ቀጣዩ ማዘመን ይህ እውነት መሆኑ ከቀረ ያሳውቅዎታል።"
+
+msgid "Update All"
+msgstr "ሁሉንም አዘምን"
+
 msgid "No updates confirmed"
 msgstr "ዝመናዎች አልተረጋገጡም"
 
 msgid "Nothing to update"
 msgstr "ማዘመን የሚገባ ነገር የለም"
 
+#, rust-format
+msgid "{updates} · {size} to download"
+msgstr "{updates} · {size} የሚወርድ"
+
+#, rust-format
+msgid "{base} · {sources} did not answer"
+msgstr "{base} · {sources} መልስ አልሰጡም"
+
+#, rust-format
+msgid "{entries} entries · {updates} with an update · {size} read · {took}"
+msgstr "{entries} ዝርዝሮች · {updates} ማሻሻያ ያላቸው · {size} ተነቧል · {took}"
+
+msgid "Refresh failed"
+msgstr "እንደገና ማዘመን አልተሳካም"
+
+#, rust-format
+msgid ""
+"the refresh helper is not installed at {path}, so the catalogue cannot be "
+"rebuilt"
+msgstr "የማደሻው አጋዥ በ{path} ላይ ስላልተጫነ ካታሎጉን እንደገና ማዘጋጀት አልተቻለም"
+
+#, rust-format
+msgid "the refresh helper exited with {status}"
+msgstr "የማደሻው አጋዥ በ{status} ውጤት ዘግቷል"
+
+#, rust-format
+msgid "{error}; the first 200 bytes were: {bytes}"
+msgstr "{error}፤ የመጀመሪያዎቹ 200 ባይቶዎች፦ {bytes}"
+
+#, rust-format
+msgid "version {version} · {size} to download · {origin}"
+msgstr "እትው {version} · {size} የሚወርድ · {origin}"
+
+#, rust-format
+msgid "version {version} · {size} to download · {origin} · {scope}"
+msgstr "እትው {version} · {size} የሚወርድ · {origin} · {scope}"
+
+#, rust-format
+msgid ""
+"version {installed} installed{installation} · {available} available · {size}"
+msgstr "እትው {installed} የተጫነ{installation} · {available} የሚገኝ · {size}"
+
+#, rust-format
+msgid "version {installed} installed{installation} · {size} on disk"
+msgstr "እትው {installed} የተጫነ{installation} · {size} በዲስክ ላይ"
+
+msgid "System tool"
+msgstr "የስርዓት መገልገያ"
+
+msgid "Component"
+msgstr "አካል"
+
 msgid "Search applications"
 msgstr "መተግበሪያዎችን ፍለግ"
+
+#, rust-format
+msgid ""
+"cannot reach the privileged helper ({reason}), so nothing can be installed"
+msgstr "የስልጣን አጋዡ ሊደረስበት ስላልተቻለ ({reason}) ምንም ማስገባት አይቻልም"
+
+msgid "The system helper is unavailable."
+msgstr "የስርዓት አጋዡ አይገኝም።"
+
+msgid "Invalid reply from the system helper."
+msgstr "ከስርዓት አጋዡ የተላከ ምላሽ ልክ አይደለም።"
+
+msgid "no system flatpak applications to update"
+msgstr "የሚሻሻሉ የስርዓት flatpak መተግበሪያዎች የሉም"
+
+#, rust-format
+msgid "{count} system flatpak application updated"
+msgid_plural "{count} system flatpak applications updated"
+msgstr[0] "{count} የስርዓት flatpak መተግበሪያ ተሻሽሏል"
+msgstr[1] "{count} የስርዓት flatpak መተግበሪያዎች ተሻሽለዋል"
+
+#, rust-format
+msgid ""
+"{bus} is not on the system bus: install uflinux-software-system to make "
+"changes"
+msgstr "{bus} በስርዓቱ አውቶብስ ላይ የለም፤ ለውጦችን ለማድረግ uflinux-software-system ይጫኑ"
 
 msgid "App store"
 msgstr "የመተግበሪያ ሱቅ"
@@ -383,8 +859,8 @@ msgid ""
 "The store answers appstream:// links. A link naming a component id, from a "
 "website or from another program, opens that application's page here rather "
 "than being handed to a browser, and the command line takes the same "
-"reference; an id this machine's catalogue does not know is answered by saying"
-" so, on the page you were already looking at."
+"reference; an id this machine's catalogue does not know is answered by "
+"saying so, on the page you were already looking at."
 msgstr ""
 "መደብሩ የappstream:// አገናኞችን ይመልሳል። ከድረ-ገጽ ወይም ከሌላ ፕሮግራም የሚመጣ ኮምፖኔንት id የሚጠራ "
 "አገናኝ፣ ወደ ብራውዘር ከመሰጠቱ ይልቅ የዚያ አፕሊኬሽን ገጽን እዚህ ይከፍታል፣ የትዕዛዝ መስመሩም ተመሳሳይ ማጣቀሻን "
@@ -394,15 +870,15 @@ msgid ""
 "Search over the apk repositories in /etc/apk/repositories and over the "
 "configured flatpak remotes, with results as you type"
 msgstr ""
-"በ /etc/apk/repositories ውስጥ ባሉት የapk ሪፖዚቶሪዎች ላይና በተዋቀሩት የflatpak ሪሞቶች ላይ ፍለጋ"
-" ያድርጉ፣ ሲጽፉ ውጤቶቹም ይታያሉ።"
+"በ /etc/apk/repositories ውስጥ ባሉት የapk ሪፖዚቶሪዎች ላይና በተዋቀሩት የflatpak ሪሞቶች ላይ ፍለጋ "
+"ያድርጉ፣ ሲጽፉ ውጤቶቹም ይታያሉ።"
 
 msgid ""
 "Install, remove and update apk and machine-wide flatpaks through a root "
 "helper that is asked for authorisation per operation"
 msgstr ""
-"apk እና በማሽኑ ሁሉ የሚሰሩ flatpaksን በእያንዳንዱ ስራ ፈቃድ የሚጠየቅበት root helper በኩል ጫን፣ ሰርዝ"
-" እ"
+"apk እና በማሽኑ ሁሉ የሚሰሩ flatpaksን በእያንዳንዱ ስራ ፈቃድ የሚጠየቅበት root helper በኩል ጫን፣ ሰርዝ "
+"እ"
 
 msgid ""
 "A flatpak application can instead be installed for the current user only, in "

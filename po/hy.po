@@ -2,6 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: uflinux-software\n"
+"Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: 2026-12-15 00:00+0000\n"
 "Last-Translator: UFLinux contributors\n"
 "Language-Team: Armenian\n"
@@ -17,8 +18,10 @@ msgstr "յուրաքանչյուր պահոց պատասխանեց"
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
 "\n"
-"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review them for installation.\n"
+"Opens the software store. A component id, or an appstream:// link naming "
+"one, opens\n"
+"that application's page. Open Alpine .apk and .flatpakref files to review "
+"them for installation.\n"
 "\n"
 "Options:\n"
 "  -h, --help           Show this help\n"
@@ -28,8 +31,10 @@ msgid ""
 msgstr ""
 "Օգտագործում՝ uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
 "\n"
-" Բացում է ծրագրային խանութը։ Կոմպոնենտի ID-ն կամ appstream:// հղումը, որը նշում է դրանցից մեկը, բացում է\n"
-" այդ հավելվածի էջը։ Բացեք Alpine .apk և .flatpakref ֆայլերը՝ տեղադրման համար դրանք վերանայելու նպատակով։\n"
+" Բացում է ծրագրային խանութը։ Կոմպոնենտի ID-ն կամ appstream:// հղումը, որը "
+"նշում է դրանցից մեկը, բացում է\n"
+" այդ հավելվածի էջը։ Բացեք Alpine .apk և .flatpakref ֆայլերը՝ տեղադրման համար "
+"դրանք վերանայելու նպատակով։\n"
 "\n"
 " Օպցիաներ՝\n"
 "  -h, --help           Ցուցադրել այս օգնությունը\n"
@@ -37,17 +42,133 @@ msgstr ""
 "      --show ID        Բացել մեկ հավելվածի էջը\n"
 "      --install ID     Բացել այդ էջը և տեղադրել հավելվածը\n"
 
+#, rust-format
+msgid "This store shows one application at a time, so {list} was left closed."
+msgstr ""
+"Այս խանութը միաժամանակ ցույց է տալիս մեկ ծրագիր, ուստի {list}-ը փակ մնած։"
+
+#, rust-format
+msgid "{word} is not an option this store has; --help lists the ones it does."
+msgstr "{word}-ը այս խանութի տարբերակ չէ, --help-ը ցույց է տալիս եղացները։"
+
+#, rust-format
+msgid ""
+"{flag} names an application and needs one after it, as in {flag} "
+"org.gimp.GIMP."
+msgstr ""
+"{flag}-ը ծրագրի անուն է պահանջում դրանից հետո, օրինակ {flag} org.gimp.GIMP։"
+
+#, rust-format
+msgid "the server answered {status}"
+msgstr "սերվերը պատասխանեց {status}"
+
+#, rust-format
+msgid "said {type} rather than sending a picture"
+msgstr "{type} է ասել, նկար ուղարկելու փոխարեն"
+
 msgid "Tasks"
 msgstr "Առաջադրանքներ"
 
 msgid "Loading catalogue"
 msgstr "Կատալոգի բեռնում"
 
+#, rust-format
+msgid "Tasks · {title} · {percent}%"
+msgstr "Առաջադրանքներ · {title} · {percent}%"
+
+#, rust-format
+msgid "Tasks · {title}"
+msgstr "Առաջադրանքներ · {title}"
+
+msgid "Tasks · Loading catalogue"
+msgstr "Առաջադրանքներ · կատալոգ-ի բերնում"
+
+msgid "No operations in progress"
+msgstr "Ոdelays գdelays ընթdelays"
+
 msgid "The operation stopped unexpectedly."
 msgstr "Գործողությունը անսպասելիորեն դադարեցվեց։"
 
 msgid "Could not start the operation."
 msgstr "Հնարավոր չեղավ սկսել գործողությունը։"
+
+msgid "GNU Affero General Public License v3.0"
+msgstr "GNU Affero-ի ընդհանուր հանրային արտոնագիր v3.0"
+
+msgid "GNU Affero General Public License v3.0 or later"
+msgstr "GNU Affero-ի ընդհանուր հանրային արտոնագիր v3.0 կամ հետո"
+
+msgid "Apache License 2.0"
+msgstr "Apache արտոնագիր 2.0"
+
+msgid "Artistic License 2.0"
+msgstr "Artistic արտոնագիր 2.0"
+
+msgid "BSD 2-Clause License"
+msgstr "BSD արտոնագիր, 2 դրուամ"
+
+msgid "BSD 3-Clause License"
+msgstr "BSD արտոնագիր, 3 դրուամ"
+
+msgid "Creative Commons Attribution 3.0"
+msgstr "Creative Commons հեղինական նշում 3.0"
+
+msgid "Creative Commons Attribution 4.0"
+msgstr "Creative Commons հեղինական նշում 4.0"
+
+msgid "Creative Commons Zero v1.0 Universal"
+msgstr "Creative Commons Zero v1.0 տարածային"
+
+msgid "Eclipse Public License 2.0"
+msgstr "Eclipse հանրային արտոնագիր 2.0"
+
+msgid "European Union Public License 1.2"
+msgstr "European Union հանրային արտոնագիր 1.2"
+
+msgid "GNU Free Documentation License 1.3 or later"
+msgstr "GNU ազատ փաստաթղթային արտոնագիր 1.3 կամ հետո"
+
+msgid "GNU General Public License v2.0"
+msgstr "GNU-ի ընդհանուր հանրային արտոնագիր v2.0"
+
+msgid "GNU General Public License v2.0 or later"
+msgstr "GNU-ի ընդհանուր հանրային արտոնագիր v2.0 կամ հետո"
+
+msgid "GNU General Public License v3.0"
+msgstr "GNU-ի ընդհանուր հանրային արտոնագիր v3.0"
+
+msgid "GNU General Public License v3.0 or later"
+msgstr "GNU-ի ընդհանուր հանրային արտոնագիր v3.0 կամ հետո"
+
+msgid "ISC License"
+msgstr "ISC արտոնագիր"
+
+msgid "GNU Lesser General Public License v2.1"
+msgstr "GNU-ի նվազագույն ընդհանուր հանրային արտոնագիր v2.1"
+
+msgid "GNU Lesser General Public License v2.1 or later"
+msgstr "GNU-ի նվազագույն ընդհանուր հանրային արտոնագիր v2.1 կամ հետո"
+
+msgid "GNU Lesser General Public License v3.0"
+msgstr "GNU-ի նվազագույն ընդհանուր հանրային արտոնագիր v3.0"
+
+msgid "GNU Lesser General Public License v3.0 or later"
+msgstr "GNU-ի նվազագույն ընդհանուր հանրային արտոնագիր v3.0 կամ հետո"
+
+msgid "MIT License"
+msgstr "MIT արտոնագիր"
+
+msgid "Mozilla Public License 2.0"
+msgstr "Mozilla հանրային արտոնագիր 2.0"
+
+msgid "SIL Open Font License 1.1"
+msgstr "SIL բաց շարվածքի արտոնագիր 1.1"
+
+msgid "Public Domain Unlicense"
+msgstr "հանրային տիրապ Unlicense"
+
+msgid "zlib License"
+msgstr "zlib արտոնագիր"
 
 msgid "Install from File"
 msgstr "Տեղադրել ֆայլից"
@@ -63,6 +184,9 @@ msgstr "Այս AppStream հղումը չի նույնականացնում հավ
 
 msgid "Choose a local installation file."
 msgstr "Ընտրեք"
+
+msgid "The file inspection worker stopped."
+msgstr "Ֆայլի սթուգման գործակը դադարեցվեց։"
 
 msgid "File Could Not Be Opened"
 msgstr "Ֆայլը հնարավոր չեղավ բացել"
@@ -103,12 +227,75 @@ msgstr "Մեկ այլ փոփոխություն է ընթանում։ Փորձե�
 msgid "Installing {name}"
 msgstr "Տեղադրվում է {name}"
 
+msgid "Installing"
+msgstr "տեղադրում"
+
 #, rust-format
 msgid "{name} installed"
 msgstr "{name}-ը տեղադր"
 
 msgid "Refreshing installed apps"
 msgstr "Նորացվում են տեղադրված հավելվածները"
+
+msgid "Finishing…"
+msgstr "Ավարտվում է…"
+
+#, rust-format
+msgid "This APK is built for {architecture}."
+msgstr "Այս APK-ը նախատեսված է {architecture}-ի համար։"
+
+#, rust-format
+msgid ""
+"Alpine package {version} ({architecture})\n"
+"Install for all users\n"
+"\n"
+"{summary}"
+msgstr ""
+"Alpine փաթեթ {version} ({architecture})\n"
+"տեղադրել բոլօր օգտատերերի համար\n"
+"\n"
+"{summary}"
+
+#, rust-format
+msgid ""
+"Flatpak branch {branch}\n"
+"Install for {location}\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"Flatpak ճյուղ {branch}\n"
+"տեղադրել {location}\n"
+"\n"
+"տեղադրումը կարօգ է ավելացնել այս պահոցը։\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may also add this runtime repository:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"տեղադրումը կարօգ է ավելացնել նաև այս կատարման պահոցը։\n"
+"{runtime}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The runtime repository could not be reviewed:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Հնարավոր չեկադ ստուգել կատարման պահոցը։\n"
+"{runtime}"
+
+msgid "Choose an Alpine .apk or a .flatpakref file."
+msgstr "Յնտրեսել {Alpine .apk} կամ {.flatpakref} ֆաըլ."
 
 msgid "Toggle Sidebar"
 msgstr "Անջատել/միացնել կողային վահանակը"
@@ -138,18 +325,62 @@ msgstr "Կատեգորիաներ"
 msgid "Store"
 msgstr "Պահել"
 
+msgid "App Overview"
+msgstr "Հավելվածների ակնարկ"
+
+msgid "Some repositories could not be refreshed. Results may be out of date."
+msgstr "Վոս ռեպոզիտորիաներ չաջողվեծ թարմացնել. արդյունկները միավոր անջնանվել են."
+
 msgid "Retry"
 msgstr "Վերափորձ"
+
+#, rust-format
+msgid ""
+"The preferences file could not be read, so the defaults are in use: {reason}"
+msgstr ""
+"չհաջողվեց կարդալ կարգավորումների ֆայլը, օգտագործվում են նախնական արժեքները: "
+"{reason}"
+
+msgid "The system service is unavailable. System-wide changes are disabled."
+msgstr "Համակարգի շերճումը հասանելի վոը ե. համակարգի մաշտաբով պոկհումները անջածված են."
 
 msgid ""
 "This app is already installed or unavailable from the configured sources."
 msgstr "Այս հավելվածն արդեն տեղադր"
 
+#, rust-format
+msgid "No application named {name} is known to this catalogue."
+msgstr "Այս կատալոգում {name} անունով ծրագիր չկա։"
+
 msgid "That application is not in the catalogue any more."
 msgstr "Այդ հայտը այլևս կատալոգում չկա։"
 
+msgid "Refresh to build the catalogue."
+msgstr "Թարմացնել կատալոգը ստեղծել հավում."
+
 msgid "Apps and Packages"
 msgstr "Գործառույթներ և փաթեթներ"
+
+msgid "Search installed software"
+msgstr "Ոdelays տdelays ծdelays"
+
+msgid "Search apps and packages"
+msgstr "Ոdelays ծրdelays և փdelays"
+
+msgid "Search apps"
+msgstr "Ոdelays ծրագdelays"
+
+msgid "Search Results"
+msgstr "Փնտրում-ի արդյունկներ"
+
+# Matched against installed GNOME translation catalogs.
+#, rust-format
+msgid "Remove {name}?"
+msgstr "հեռացնել {name}-ը?"
+
+#, rust-format
+msgid "Remove {name} from {source}? Other installed copies will be kept."
+msgstr "հեռացնել {name}-ը {source}-ից։ Մյուս տեղադրված պատճենները կմնան։"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Remove"
@@ -158,14 +389,68 @@ msgstr "Հեռացնել"
 msgid "Another change is still running."
 msgstr "Մեկ այլ փոփոխություն դեռ ընթանում է։"
 
+#, rust-format
+msgid "Packages: {reason}"
+msgstr "փաթեթներ: {reason}"
+
+#, rust-format
+msgid "System Flatpak: {reason}"
+msgstr "Համակարգի Flatpak: {reason}"
+
+msgid "no flatpak applications to update"
+msgstr "թարմացնելիք flatpak ծրագրեր չկան"
+
+#, rust-format
+msgid "{count} flatpak application updated"
+msgid_plural "{count} flatpak applications updated"
+msgstr[0] "{count} flatpak ծրագիր թարմացվեց"
+msgstr[1] "{count} flatpak ծրագիր թարմացվեց"
+
+#, rust-format
+msgid "flatpak: {reason}"
+msgstr "flatpak: {reason}"
+
 msgid "Something else is still running."
 msgstr "Եվս մի բան դեռ ընթանում է։"
+
+#, rust-format
+msgid "Adding {url}"
+msgstr "{url}-ի ավելացում"
+
+#, rust-format
+msgid "{words} · refresh the catalogue to see what it offers"
+msgstr "{words} · թարմացրեք կատալոգը տեսնելու տե ինցհ է առաջարկում այն"
+
+#, rust-format
+msgid "{url} added to your own installation"
+msgstr "{url}-ը ավելացվեց ձեր անհատական տեղադրման մեջ"
+
+#, rust-format
+msgid "Removing {name}"
+msgstr "{name}-ի հեռացում"
+
+#, rust-format
+msgid "{name} removed from your own installation"
+msgstr "{name}-ը հեռացվեց ձեր անհատական տեղադրումից"
 
 msgid "Could not save preferences."
 msgstr "Հնարավոր չեղավ պահպանել նախընտրությունները։"
 
+msgid "Link copied"
+msgstr "հինքը պաթենցված է"
+
 msgid "No launcher was found for this Alpine package."
 msgstr "Այս Alpine փաթեթի համար գործարկիչ չի գտնվել։"
+
+#, rust-format
+msgid ""
+"{apps} apps · {packages} packages · {installed} installed · {updates} "
+"updates\n"
+"{size} on disk"
+msgstr ""
+"{apps} ծրագիր · {packages} փաթեթ · {installed} տեղադրված · {updates} "
+"թարմացում\n"
+"{size} սկավառակի վրա"
 
 #, rust-format
 msgid "Catalog updated {date} at {time}"
@@ -207,6 +492,15 @@ msgstr "Համակարգ"
 msgid "Sound and video"
 msgstr "Ձայն և տեսանյութ"
 
+#, rust-format
+msgid "The catalogue could not be updated. {reason}"
+msgstr "Հնարավոր չեկադ թարմացնել կատալոգը։ {reason}"
+
+msgid ""
+"One place for applications and system tools, whether they come from apk "
+"repositories or from flatpak."
+msgstr "Մեկ վայր ծրագիրների և համակարգի գորցիքների համար, անթես դա լինու apk հանդեսանքներից, թե ք flatpak-ից։"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Application"
 msgstr "Աշխատածրագիր"
@@ -214,14 +508,26 @@ msgstr "Աշխատածրագիր"
 msgid "Open"
 msgstr "Բացել"
 
+msgid "Copy link"
+msgstr "պաթենցնել հինքը"
+
 msgid "Source"
 msgstr "Աղբյուր"
 
 msgid "Screenshots"
 msgstr "Էկր"
 
+msgid "Previous screenshot"
+msgstr "Նախապածտական եկրանի նկար"
+
+msgid "Next screenshot"
+msgstr "Հաջորդական եկրանի նկար"
+
 msgid "About this app"
 msgstr "Այս հավելվածի մասին"
+
+msgid "Select a copy to manage it."
+msgstr "Ենտրենեցք պատեկանը կավարւմ համար."
 
 msgid "Installed Copies"
 msgstr "Տեղադրված պատճեններ"
@@ -229,17 +535,80 @@ msgstr "Տեղադրված պատճեններ"
 msgid "Technical Details"
 msgstr "Տեխնիկական մանրամասներ"
 
+msgid "Already installed from another remote"
+msgstr "Արդեն տեղադրված այլ հեռակա համակարգից"
+
+msgid "Update"
+msgstr "Տարմացնել"
+
+msgid "Install Another Copy"
+msgstr "Մի աըել պատւհանի տեգհադրղմ"
+
 msgid "Screenshot unavailable"
 msgstr "Էկրանի պատկերը հասանելի չէ"
 
+msgid "Update available"
+msgstr "թառամատսում կա"
+
+msgid "Kind"
+msgstr "տեսակ"
+
+msgid "Keywords"
+msgstr "բանային բաներ"
+
+msgid "License"
+msgstr "արտոնագիր"
+
+msgid "Homepage"
+msgstr "գլուխ կայք"
+
+msgid "Commands"
+msgstr "հրամանդներ"
+
+msgid "Packages"
+msgstr "փաթետներ"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Application ID"
+msgstr "հավելվածի ID-ը"
+
+msgid "Find your next app for UFlinux."
+msgstr "Գտիր ձեր հառորդական հավելվածը UFlinux-ի համան։"
+
+msgid "Featured Apps"
+msgstr "Հրավիրվատս հավելվատսներ"
+
+msgid "Loading applications"
+msgstr "հավելվածները բեռնում են"
+
+msgid "The catalogue is being read."
+msgstr "կատալոգը կառցվում է։"
+
 msgid "Refresh Catalogue"
 msgstr "Նորոգել կատալոգը"
+
+msgid "This is taking longer than usual. A mirror may be slow or offline."
+msgstr "Սա ավելի երկար է տեվ։ Միրորը դանձալ է կամ անմիացված է։"
+
+msgid "No applications found"
+msgstr "Հավելվատսներ ցհեն գտտնվել"
+
+msgid "Try a different search or category."
+msgstr "Պրտձեն մի աըել գարցղմ կամ կատեգորի."
 
 msgid "No apps available"
 msgstr "Հավելվածներ հասանելի չեն"
 
 msgid "Refresh the catalogue or check your repositories in Manage."
 msgstr "Նորոգեք կատալոգը կամ ստուգեք ձեր պահոցները «Կառավարել»-ում։"
+
+msgid "Nothing installed yet"
+msgstr "Վոցհինցհ բան եվ տեգհադրվաց"
+
+msgid ""
+"Applications you install appear here, with the version that is on the "
+"machine."
+msgstr "Ձեր տեղադրող հավելվածները այստեղ են, մեքենայում եղալ տարբերակներով։"
 
 msgid "No Results Found"
 msgstr "Արդյունքներ չեն գտնվել"
@@ -250,8 +619,19 @@ msgstr "Փորձեք այլ որոնում։"
 msgid "The catalogue has not been built yet"
 msgstr "Կատալո"
 
+msgid ""
+"The store reads one file that a first refresh writes. Nothing has been "
+"downloaded and nothing has been installed yet."
+msgstr "Խանութը կառքում է մեկ ֆայլը, որը գրվում է առաջին թառմանումը։ Մի ուչ է բեռվել եվ ուչ է տեղադրված։"
+
 msgid "Build the catalogue now"
 msgstr "Հիմա կազմիր կատալոգը"
+
+msgid "Check for updates to build the catalogue."
+msgstr "Ստուգեք թառմատսումներըք կատալոգը ստեղծելու համար։"
+
+msgid "Press the button below to build it."
+msgstr "Սեղմեք ուջ կոճակըք այն ստեղծելու համար։"
 
 #, rust-format
 msgid "{count} result"
@@ -308,8 +688,24 @@ msgstr "Ֆոնում ստուգել թարմացումները"
 msgid "At login, once you’re online. You can also refresh manually."
 msgstr "Մուտքի"
 
+msgid "Managed by UFlinux · enabled"
+msgstr "Կառավարվում է UFlinux-ի · միացված"
+
+msgid "Managed by UFlinux · off"
+msgstr "Կառավdelays UFlinux-ի · անջdelays"
+
+#, rust-format
+msgid "{key} · {origin} · managed by the system"
+msgstr "{key} · {origin} · կառdelays հdelays կdelays"
+
 msgid "Flatpak installs"
 msgstr "Flatpak տեղադրում"
+
+msgid "All users"
+msgstr "Բոլոր վորպեսումներ"
+
+msgid "Only me"
+msgstr "Վայլ ինկը"
 
 msgid "Check for available updates"
 msgstr "Ստուգեք հասանելի թարմացումները"
@@ -317,14 +713,109 @@ msgstr "Ստուգեք հասանելի թարմացումները"
 msgid "Check for updates"
 msgstr "Ստուգել թարմացումները"
 
+msgid "Everything is up to date"
+msgstr "Ամենաընը թարմացվաց է"
+
+msgid "The next refresh will tell you if that stops being true."
+msgstr "Հառորդական նորոգումը ձեզ աղեքում է, թե այդ չկա։"
+
+msgid "Update All"
+msgstr "Թdelays բdelays"
+
 msgid "No updates confirmed"
 msgstr "Թարմացումներ չեն հաստատվել"
 
 msgid "Nothing to update"
 msgstr "Թարմացնելու բան չկա"
 
+#, rust-format
+msgid "{updates} · {size} to download"
+msgstr "{updates} · {size} բերել է"
+
+#, rust-format
+msgid "{base} · {sources} did not answer"
+msgstr "{base} · {sources}-ը չպատասխանեց"
+
+#, rust-format
+msgid "{entries} entries · {updates} with an update · {size} read · {took}"
+msgstr ""
+"{entries} գրառում · {updates}-ը թարմացումով · կարդացված {size} · {took}"
+
+msgid "Refresh failed"
+msgstr "Տարմաերծումը չաջողվեծ"
+
+#, rust-format
+msgid ""
+"the refresh helper is not installed at {path}, so the catalogue cannot be "
+"rebuilt"
+msgstr ""
+"թարմացման օժանդակը {path}-ում չի տեղադրվել, ոուստի կատալոգը չի վերակառուցվի"
+
+#, rust-format
+msgid "the refresh helper exited with {status}"
+msgstr "թարմացման օժանդակը դուրս եկադ {status} կոդով"
+
+#, rust-format
+msgid "{error}; the first 200 bytes were: {bytes}"
+msgstr "{error}; առաջին 200 բայտերն էին: {bytes}"
+
+#, rust-format
+msgid "version {version} · {size} to download · {origin}"
+msgstr "տարբերակ {version} · բերնման {size} · {origin}"
+
+#, rust-format
+msgid "version {version} · {size} to download · {origin} · {scope}"
+msgstr "տարբերակ {version} · բերնման {size} · {origin} · {scope}"
+
+#, rust-format
+msgid ""
+"version {installed} installed{installation} · {available} available · {size}"
+msgstr ""
+"տարբերակ {installed} տեղադրված է{installation} · {available} հասանելի է · "
+"{size}"
+
+#, rust-format
+msgid "version {installed} installed{installation} · {size} on disk"
+msgstr "տարբերակ {installed} տեղադրված է{installation} · {size} սկավառակի վրա"
+
+# Matched against installed GNOME translation catalogs.
+msgid "System tool"
+msgstr "համակարգ-ի գրեվոր"
+
+msgid "Component"
+msgstr "Բաժմաշավոր"
+
 msgid "Search applications"
 msgstr "Որոնել հավելվածներ"
+
+#, rust-format
+msgid ""
+"cannot reach the privileged helper ({reason}), so nothing can be installed"
+msgstr ""
+"չհաջողվեց միանալ արտոնյալ օժանդակին ({reason}), ոուստի ոչինչ չի կարելի "
+"տեղադրել"
+
+msgid "The system helper is unavailable."
+msgstr "Համակարգի ուգնականը հասանելի չէ։"
+
+msgid "Invalid reply from the system helper."
+msgstr "Սխալ պատասխան համակարգի ուգնականից։"
+
+msgid "no system flatpak applications to update"
+msgstr "համակարգային flatpak ծրագրեր թարմացման կարիք չունեն"
+
+#, rust-format
+msgid "{count} system flatpak application updated"
+msgid_plural "{count} system flatpak applications updated"
+msgstr[0] "{count} համակարգային flatpak ծրագիր թարմացվեց"
+msgstr[1] "{count} համակարգային flatpak ծրագիր թարմացվեց"
+
+#, rust-format
+msgid ""
+"{bus} is not on the system bus: install uflinux-software-system to make "
+"changes"
+msgstr ""
+"{bus}-ը համակարգում չկա. փոփոխումների համար տեղադրեք uflinux-software-system"
 
 msgid "App store"
 msgstr "Հավելվածների խանութ"
@@ -399,8 +890,8 @@ msgid ""
 "The store answers appstream:// links. A link naming a component id, from a "
 "website or from another program, opens that application's page here rather "
 "than being handed to a browser, and the command line takes the same "
-"reference; an id this machine's catalogue does not know is answered by saying"
-" so, on the page you were already looking at."
+"reference; an id this machine's catalogue does not know is answered by "
+"saying so, on the page you were already looking at."
 msgstr ""
 "Խանութը պատասխանում է appstream:// հղումներին։ Կայքից կամ այլ ծրագրից եկող՝ "
 "բաղադրիչի id նշող հղումը բացում է այդ հավելվածի էջը հենց այստեղ, փոխանակ "
@@ -444,8 +935,8 @@ msgid ""
 "System tools and libraries kept out of the way, since neither is a thing a "
 "person picks"
 msgstr ""
-"Համակարգի գործիքները և գրադարանները հեռու պահված են, քանի որ դրանցից ոչ մեկը"
-" այն բանը չէ, որ մարդը ընտրում է"
+"Համակարգի գործիքները և գրադարանները հեռու պահված են, քանի որ դրանցից ոչ մեկը "
+"այն բանը չէ, որ մարդը ընտրում է"
 
 msgid "app store"
 msgstr "Ապլիկացիաների խանութ"

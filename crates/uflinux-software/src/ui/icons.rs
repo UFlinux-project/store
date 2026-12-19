@@ -34,15 +34,16 @@ pub fn store(url: &str, response: &ufstore_http::Response) -> Result<PathBuf> {
     if !response.is_ok() {
         return Err(Error::Http {
             url: url.to_string(),
-            message: format!("the server answered {}", response.status),
+            message: crate::tr("the server answered {status}")
+                .replace("{status}", &response.status.to_string()),
         });
     }
     if !response.looks_like_image() {
         return Err(Error::parse(
             url.to_string(),
-            format!(
-                "said {} rather than sending a picture",
-                response.content_type.as_deref().unwrap_or("nothing")
+            crate::tr("said {type} rather than sending a picture").replace(
+                "{type}",
+                response.content_type.as_deref().unwrap_or("nothing"),
             ),
         ));
     }

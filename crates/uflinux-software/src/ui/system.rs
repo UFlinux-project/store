@@ -331,11 +331,15 @@ impl System {
         let Some(connection) = self.connection.as_ref() else {
             return Err(Error::Bus {
                 name: paths::SYSTEM_BUS_NAME.to_string(),
-                message: format!(
-                    "cannot reach the privileged helper ({}), so nothing can be installed",
-                    self.problem
+                message: crate::tr(
+                    "cannot reach the privileged helper ({reason}), so nothing can be installed",
+                )
+                .replace(
+                    "{reason}",
+                    &self
+                        .problem
                         .clone()
-                        .unwrap_or_else(|| "no system bus".to_string())
+                        .unwrap_or_else(|| "no system bus".to_string()),
                 ),
             });
         };
@@ -386,7 +390,7 @@ impl System {
         let connection = self
             .connection
             .as_ref()
-            .ok_or_else(|| Error::unsupported("The system helper is unavailable."))?;
+            .ok_or_else(|| Error::unsupported(super::mark("The system helper is unavailable.")))?;
         let error = |error: glib::Error| Error::Bus {
             name: paths::SYSTEM_BUS_NAME.to_string(),
             message: helper_said(&error),
@@ -451,7 +455,7 @@ fn reply_type() -> &'static glib::VariantTy {
 fn decode_reply(reply: &glib::Variant) -> Result<Outcome> {
     let (text,) = reply
         .get::<(String,)>()
-        .ok_or_else(|| Error::unsupported("Invalid reply from the system helper."))?;
+        .ok_or_else(|| Error::unsupported(super::mark("Invalid reply from the system helper.")))?;
     Ok(outcome_from(&text))
 }
 
@@ -482,9 +486,17 @@ fn outcome_from(text: &str) -> Outcome {
                     },
                     |count| {
                         if count == 0 {
-                            "no system flatpak applications to update".to_string()
+                            crate::tr("no system flatpak applications to update")
                         } else {
-                            format!("{count} system flatpak applications updated")
+                            super::pages::trn(
+                                "{count} system flatpak application updated",
+                                "{count} system flatpak applications updated",
+                                u32::try_from(count).unwrap_or(u32::MAX),
+                            )
+                            .replace(
+                                "{count}",
+                                &ufstore_catalog::regional::number(count as f64, 0),
+                            )
                         }
                     },
                 )
@@ -499,10 +511,10 @@ fn outcome_from(text: &str) -> Outcome {
 fn helper_said(error: &glib::Error) -> String {
     let text = error.message().to_string();
     if text.contains("ServiceUnknown") || text.contains("Connection refused") {
-        return format!(
-            "{} is not on the system bus: install uflinux-software-system to make changes",
-            paths::SYSTEM_BUS_NAME
-        );
+        return crate::tr(
+            "{bus} is not on the system bus: install uflinux-software-system to make changes",
+        )
+        .replace("{bus}", paths::SYSTEM_BUS_NAME);
     }
     if text.contains("org.freedesktop.PolicyKit") || text.contains("not authorized") {
         return "the authentication was declined, so nothing was changed".to_string();

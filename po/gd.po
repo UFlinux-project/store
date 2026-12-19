@@ -2,6 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: uflinux-software\n"
+"Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: 2026-12-15 00:00+0000\n"
 "Last-Translator: UFLinux contributors\n"
 "Language-Team: Scottish Gaelic\n"
@@ -9,7 +10,8 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=4; plural=(n == 1 || n == 11) ? 0 : (n == 2 || n == 12) ? 1 : (n >= 3 && n <= 10 || n >= 13 && n <= 19) ? 2 : 3;\n"
+"Plural-Forms: nplurals=4; plural=(n == 1 || n == 11) ? 0 : (n == 2 || n == "
+"12) ? 1 : (n >= 3 && n <= 10 || n >= 13 && n <= 19) ? 2 : 3;\n"
 
 msgid "every repository answered"
 msgstr "fhreagair gach tasglann"
@@ -17,8 +19,10 @@ msgstr "fhreagair gach tasglann"
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
 "\n"
-"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review them for installation.\n"
+"Opens the software store. A component id, or an appstream:// link naming "
+"one, opens\n"
+"that application's page. Open Alpine .apk and .flatpakref files to review "
+"them for installation.\n"
 "\n"
 "Options:\n"
 "  -h, --help           Show this help\n"
@@ -28,8 +32,10 @@ msgid ""
 msgstr ""
 "Cleachdadh: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
 "\n"
-"Fosgail an stòr bathar-bog. Bidh aithnichear co-phàirt, no ceangal appstream:// a tha a' ainmeachadh fear, a' fosgladh\n"
-"duilleag na h-aplacaid sin. Fosgail faidhlichean Alpine .apk agus .flatpakref gus sgrùdadh a dhèanamh orra airson stàladh.\n"
+"Fosgail an stòr bathar-bog. Bidh aithnichear co-phàirt, no ceangal "
+"appstream:// a tha a' ainmeachadh fear, a' fosgladh\n"
+"duilleag na h-aplacaid sin. Fosgail faidhlichean Alpine .apk "
+"agus .flatpakref gus sgrùdadh a dhèanamh orra airson stàladh.\n"
 "\n"
 "Roghainnean:\n"
 "  -h, --help           Taisbean am fios cuideachaidh seo\n"
@@ -37,17 +43,137 @@ msgstr ""
 "      --show ID        Fosgail duilleag aon aplacaid\n"
 "      --install ID     Fosgail an duilleag sin agus stàlaich an t-aplacaid\n"
 
+#, rust-format
+msgid "This store shows one application at a time, so {list} was left closed."
+msgstr ""
+"Chan eil anns a’ bhùth seo ach aon aplacaid aig aon àm, mar sin chaidh "
+"{list} fhàgail dùinte."
+
+#, rust-format
+msgid "{word} is not an option this store has; --help lists the ones it does."
+msgstr ""
+"Chan eil roghainn {word} aig a’ bhùth seo; tha --help a’ sealltainn nan "
+"roghainnean a tha ann."
+
+#, rust-format
+msgid ""
+"{flag} names an application and needs one after it, as in {flag} "
+"org.gimp.GIMP."
+msgstr ""
+"Tha {flag} ag ainmeachadh aplacaid agus feumaidh ainm aplacaid tighinn às a "
+"dhèidh, mar ann an {flag} org.gimp.GIMP."
+
+#, rust-format
+msgid "the server answered {status}"
+msgstr "fhreagair am frithealaiche {status}"
+
+#, rust-format
+msgid "said {type} rather than sending a picture"
+msgstr "thuirt e {type} seach dealbh a chur"
+
 msgid "Tasks"
 msgstr "Gnìomhan"
 
 msgid "Loading catalogue"
 msgstr "A' luchdachadh a' chatalog"
 
+#, rust-format
+msgid "Tasks · {title} · {percent}%"
+msgstr "Gnìomhan · {title} · {percent}%"
+
+#, rust-format
+msgid "Tasks · {title}"
+msgstr "Gnìomhan · {title}"
+
+msgid "Tasks · Loading catalogue"
+msgstr "Gnìomhan · A’ luchdadh a’ chatalòg"
+
+msgid "No operations in progress"
+msgstr "Chan eil gnìomh sam bith 'nan dol"
+
 msgid "The operation stopped unexpectedly."
 msgstr "Stad an obair gu h-obann."
 
 msgid "Could not start the operation."
 msgstr "Cha b' urrainnear tòiseachadh air an obair."
+
+msgid "GNU Affero General Public License v3.0"
+msgstr "Ceadachas Coitcheann Phoblach GNU Affero v3.0"
+
+msgid "GNU Affero General Public License v3.0 or later"
+msgstr "Ceadachas Coitcheann Phoblach GNU Affero v3.0 no nas ùire"
+
+msgid "Apache License 2.0"
+msgstr "Ceadachas Apache 2.0"
+
+msgid "Artistic License 2.0"
+msgstr "Ceadachas Artistic 2.0"
+
+msgid "BSD 2-Clause License"
+msgstr "Ceadachas BSD le 2 Cùmhnantan"
+
+msgid "BSD 3-Clause License"
+msgstr "Ceadachas BSD le 3 Cùmhnantan"
+
+msgid "Creative Commons Attribution 3.0"
+msgstr "Creative Commons Aithneachadh 3.0"
+
+msgid "Creative Commons Attribution 4.0"
+msgstr "Creative Commons Aithneachadh 4.0"
+
+msgid "Creative Commons Zero v1.0 Universal"
+msgstr "Creative Commons Zero v1.0 Uile-ghnothach"
+
+msgid "Eclipse Public License 2.0"
+msgstr "Ceadachas Phoblach Eclipse 2.0"
+
+msgid "European Union Public License 1.2"
+msgstr "Ceadachas Phoblach European Union 1.2"
+
+msgid "GNU Free Documentation License 1.3 or later"
+msgstr "Ceadachas Sgrìobhainn Shaor GNU 1.3 no nas ùire"
+
+msgid "GNU General Public License v2.0"
+msgstr "Ceadachas Coitcheann Phoblach GNU v2.0"
+
+msgid "GNU General Public License v2.0 or later"
+msgstr "Ceadachas Coitcheann Phoblach GNU v2.0 no nas ùire"
+
+msgid "GNU General Public License v3.0"
+msgstr "Ceadachas Coitcheann Phoblach GNU v3.0"
+
+msgid "GNU General Public License v3.0 or later"
+msgstr "Ceadachas Coitcheann Phoblach GNU v3.0 no nas ùire"
+
+msgid "ISC License"
+msgstr "Ceadachas ISC"
+
+msgid "GNU Lesser General Public License v2.1"
+msgstr "Ceadachas Coitcheann Phoblach Lughdaichte GNU v2.1"
+
+msgid "GNU Lesser General Public License v2.1 or later"
+msgstr "Ceadachas Coitcheann Phoblach Lughdaichte GNU v2.1 no nas ùire"
+
+msgid "GNU Lesser General Public License v3.0"
+msgstr "Ceadachas Coitcheann Phoblach Lughdaichte GNU v3.0"
+
+msgid "GNU Lesser General Public License v3.0 or later"
+msgstr "Ceadachas Coitcheann Phoblach Lughdaichte GNU v3.0 no nas ùire"
+
+msgid "MIT License"
+msgstr "Ceadachas MIT"
+
+msgid "Mozilla Public License 2.0"
+msgstr "Ceadachas Phoblach Mozilla 2.0"
+
+msgid "SIL Open Font License 1.1"
+msgstr "Ceadachas Cruth-clò Fosgithe SIL 1.1"
+
+msgid "Public Domain Unlicense"
+msgstr "Fearann Phoblach Unlicense"
+
+msgid "zlib License"
+msgstr "Ceadachas zlib"
 
 msgid "Install from File"
 msgstr "Stàlaich bhon fhaidhle"
@@ -63,6 +189,9 @@ msgstr "Chan eil an ceangal AppStream seo a' comharrachadh aplacaid."
 
 msgid "Choose a local installation file."
 msgstr "Tagh faidhle stàlaidh ionadail."
+
+msgid "The file inspection worker stopped."
+msgstr "Sguir an t-obraiche a tha a’ sgrùdadh nam faidhlichean."
 
 msgid "File Could Not Be Opened"
 msgstr "Cha b' urrainnear am faidhle fhosgladh"
@@ -107,12 +236,76 @@ msgstr ""
 msgid "Installing {name}"
 msgstr "A' stàladh {name}"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Installing"
+msgstr "’Ga stàladh"
+
 #, rust-format
 msgid "{name} installed"
 msgstr "{name} air a stàladh"
 
 msgid "Refreshing installed apps"
 msgstr "A' ùrachadh aplacaidean a chaidh an stàladh"
+
+msgid "Finishing…"
+msgstr "’Ga crìochnachadh…"
+
+#, rust-format
+msgid "This APK is built for {architecture}."
+msgstr "Tha an APK seo air a thogail airson {architecture}."
+
+#, rust-format
+msgid ""
+"Alpine package {version} ({architecture})\n"
+"Install for all users\n"
+"\n"
+"{summary}"
+msgstr ""
+"Pasgan Alpine {version} ({architecture})\n"
+"Stàlaich airson gach cleachdaiche\n"
+"\n"
+"{summary}"
+
+#, rust-format
+msgid ""
+"Flatpak branch {branch}\n"
+"Install for {location}\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"Meur Flatpak {branch}\n"
+"Stàlaich airson {location}\n"
+"\n"
+"Dh’fhaoidte gun cuir an stàladh an tasgadh seo ris:\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may also add this runtime repository:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Dh’fhaoidte gun cuir an stàladh tasgadh an runtime seo ris cuideachd:\n"
+"{runtime}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The runtime repository could not be reviewed:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Cha b’ urrainn dhuinn tasgadh an runtime a sgrùdadh:\n"
+"{runtime}"
+
+msgid "Choose an Alpine .apk or a .flatpakref file."
+msgstr "Tagh faidhle Alpine .apk no .flatpakref."
 
 msgid "Toggle Sidebar"
 msgstr "Taobh-chlàr a Thionndadh Air is Dheth"
@@ -143,8 +336,24 @@ msgstr "Roinnean"
 msgid "Store"
 msgstr "Stòradh"
 
+msgid "App Overview"
+msgstr "Geàrr-chunntas na h-aplaid"
+
+msgid "Some repositories could not be refreshed. Results may be out of date."
+msgstr "Cha do chaidh cuid de na stòran an ùrachadh. Faodaidh nach eil na toraidhean gnàthach."
+
 msgid "Retry"
 msgstr "Ath-fheuchainn"
+
+#, rust-format
+msgid ""
+"The preferences file could not be read, so the defaults are in use: {reason}"
+msgstr ""
+"Cha b’ urrainn dhuinn faidhle nan roghainnean a leughadh, mar sin thathar a’ "
+"cleachdadh nan roghainnean bunaiteach: {reason}"
+
+msgid "The system service is unavailable. System-wide changes are disabled."
+msgstr "Chan eil an t-seirbheis siostaim ri fhaighinn. Chaidh atharrachaidhean air feadh an t-siostaim a chur à comas."
 
 msgid ""
 "This app is already installed or unavailable from the configured sources."
@@ -152,11 +361,41 @@ msgstr ""
 "Tha an aplacaid seo mar-thà air a stàladh no chan eil e ri fhaighinn bho na "
 "stòran a chaidh an rèiteachadh."
 
+#, rust-format
+msgid "No application named {name} is known to this catalogue."
+msgstr "Chan eil fios aig a’ chatalog seo air aplacaid leis an ainm {name}."
+
 msgid "That application is not in the catalogue any more."
 msgstr "Chan eil an t-aplacaid sin anns a' chatalog tuilleadh."
 
+msgid "Refresh to build the catalogue."
+msgstr "Ùraich gus an catalòg a thogail."
+
 msgid "Apps and Packages"
 msgstr "Aplacaidean agus Pacaidean"
+
+msgid "Search installed software"
+msgstr "Lorg bathar-bog air a stàladh"
+
+msgid "Search apps and packages"
+msgstr "Lorg aplacaidean is pacaidean"
+
+msgid "Search apps"
+msgstr "Lorg aplacaidean"
+
+msgid "Search Results"
+msgstr "Toraidhean na lorg"
+
+# Matched against installed GNOME translation catalogs.
+#, rust-format
+msgid "Remove {name}?"
+msgstr "A bheil thu airson {name} a thoirt air falbh?"
+
+#, rust-format
+msgid "Remove {name} from {source}? Other installed copies will be kept."
+msgstr ""
+"A bheil thu airson {name} a thoirt air falbh o {source}? Thèid lethbhreacan "
+"stàlaichte eile a chumail."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Remove"
@@ -165,14 +404,70 @@ msgstr "Thoir air falbh"
 msgid "Another change is still running."
 msgstr "Tha atharrachadh eile fhathast a' ruith."
 
+#, rust-format
+msgid "Packages: {reason}"
+msgstr "Pacaidean: {reason}"
+
+#, rust-format
+msgid "System Flatpak: {reason}"
+msgstr "Flatpak an t-siostaim: {reason}"
+
+msgid "no flatpak applications to update"
+msgstr "chan eil aplacaidean Flatpak ann airson ùrachadh"
+
+#, rust-format
+msgid "{count} flatpak application updated"
+msgid_plural "{count} flatpak applications updated"
+msgstr[0] "Chaidh {count} aplacaid Flatpak ùrachadh"
+msgstr[1] "Chaidh {count} aplacaid Flatpak ùrachadh"
+msgstr[2] "Chaidh {count} aplacaidean Flatpak ùrachadh"
+msgstr[3] "Chaidh {count} aplacaid Flatpak ùrachadh"
+
+#, rust-format
+msgid "flatpak: {reason}"
+msgstr "flatpak: {reason}"
+
 msgid "Something else is still running."
 msgstr "Tha rudeigin eile fhathast a' ruith."
+
+#, rust-format
+msgid "Adding {url}"
+msgstr "A’ cur {url} ris"
+
+#, rust-format
+msgid "{words} · refresh the catalogue to see what it offers"
+msgstr "{words} · ùraich an catalog gus faicinn na tha e a’ tabhann"
+
+#, rust-format
+msgid "{url} added to your own installation"
+msgstr "Chaidh {url} a chur ris an stàladh agad fhèin"
+
+#, rust-format
+msgid "Removing {name}"
+msgstr "A’ toirt {name} air falbh"
+
+#, rust-format
+msgid "{name} removed from your own installation"
+msgstr "Chaidh {name} a thoirt air falbh on stàladh agad fhèin"
 
 msgid "Could not save preferences."
 msgstr "Cha deach roghainnean a shàbhaladh."
 
+msgid "Link copied"
+msgstr "Chaidh an ceangal a chopaigeadh"
+
 msgid "No launcher was found for this Alpine package."
 msgstr "Cha deach tòisichear sam bith a lorg airson a' phacaid Alpine seo."
+
+#, rust-format
+msgid ""
+"{apps} apps · {packages} packages · {installed} installed · {updates} "
+"updates\n"
+"{size} on disk"
+msgstr ""
+"{apps} aplacaid · {packages} pasgan · {installed} stàlaichte · {updates} "
+"ùrachadh\n"
+"{size} air an diosg"
 
 #, rust-format
 msgid "Catalog updated {date} at {time}"
@@ -212,6 +507,15 @@ msgstr "Siostam"
 msgid "Sound and video"
 msgstr "Fuaim agus bhidio"
 
+#, rust-format
+msgid "The catalogue could not be updated. {reason}"
+msgstr "Cha b’ urrainn dhuinn an catalog ùrachadh. {reason}"
+
+msgid ""
+"One place for applications and system tools, whether they come from apk "
+"repositories or from flatpak."
+msgstr "Aon àite airson aplacaidean is innealan an t-siostaim, ge b’ e an tig iad bho stòrasan apk no bho flatpak."
+
 # Matched against installed GNOME translation catalogs.
 msgid "Application"
 msgstr "Aplacaid"
@@ -220,6 +524,9 @@ msgstr "Aplacaid"
 msgid "Open"
 msgstr "Fosgail"
 
+msgid "Copy link"
+msgstr "Copaich an ceangal"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Source"
 msgstr "Bun-tùs"
@@ -227,8 +534,17 @@ msgstr "Bun-tùs"
 msgid "Screenshots"
 msgstr "Dealbhan-sgrìn"
 
+msgid "Previous screenshot"
+msgstr "Dealbh-sgrìn roimhe"
+
+msgid "Next screenshot"
+msgstr "An ath dhealbh-sgrìn"
+
 msgid "About this app"
 msgstr "Mu dheidhinn an aplacaid seo"
+
+msgid "Select a copy to manage it."
+msgstr "Tagh lethbhreac gus a stiùireadh."
 
 msgid "Installed Copies"
 msgstr "Còipean Stàlaichte"
@@ -236,17 +552,84 @@ msgstr "Còipean Stàlaichte"
 msgid "Technical Details"
 msgstr "Mion-fhiosrachadh Teicnigeach"
 
+msgid "Already installed from another remote"
+msgstr "Air a stàladh mar-thà o thùs iomallach eile"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Update"
+msgstr "Nuadhaich"
+
+msgid "Install Another Copy"
+msgstr "Stàlaich Còipe Eile"
+
 msgid "Screenshot unavailable"
 msgstr "Chan eil dealbh-sgrìn ri fhaighinn"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Update available"
+msgstr "Ùrachadh ri fhaighinn"
+
+msgid "Kind"
+msgstr "Seòrsa"
+
+msgid "Keywords"
+msgstr "Faclan-luirg"
+
+msgid "License"
+msgstr "Ceadachas"
+
+msgid "Homepage"
+msgstr "Prìomh-duilleag"
+
+msgid "Commands"
+msgstr "Ordughaidhean"
+
+msgid "Packages"
+msgstr "Pasganan"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Application ID"
+msgstr "Aithnichear na h-aplacaid"
+
+msgid "Find your next app for UFlinux."
+msgstr "Lorg an ath aplacaid agad airson UFlinux."
+
+msgid "Featured Apps"
+msgstr "Aplacaidean Molta"
+
+msgid "Loading applications"
+msgstr "A’ luchdachadh aplacaidean"
+
+msgid "The catalogue is being read."
+msgstr "Tha an catalog ga leughadh."
+
 msgid "Refresh Catalogue"
 msgstr "Ùraich a' Chatalog"
+
+msgid "This is taking longer than usual. A mirror may be slow or offline."
+msgstr "Tha seo a’ toirt barrachd ùine na àbhaist. Dh’fhaoidte gu bheil sgàthan mall no dheth."
+
+msgid "No applications found"
+msgstr "Cha deach aplacaid a lorg"
+
+msgid "Try a different search or category."
+msgstr "Feuch ri rannsachadh no roinn eadar-dhealaichte."
 
 msgid "No apps available"
 msgstr "Chan eil aplacaidean sam bith rim faighinn"
 
 msgid "Refresh the catalogue or check your repositories in Manage."
 msgstr "Ùraich an catalog no thoir sùil air na stòran agad ann an Stiùireadh."
+
+msgid "Nothing installed yet"
+msgstr "Cha deach dad a stàladh fhathast"
+
+msgid ""
+"Applications you install appear here, with the version that is on the "
+"machine."
+msgstr ""
+"Nochdaidh na h-aplacaidean a stàlaicheas tu an-seo, leis an tionndadh a tha "
+"air an inneal."
 
 # Matched against installed GNOME translation catalogs.
 msgid "No Results Found"
@@ -258,8 +641,19 @@ msgstr "Feuch ri rannsachadh eadar-dhealaichte."
 msgid "The catalogue has not been built yet"
 msgstr "Cha deach an catalog a thogail fhathast"
 
+msgid ""
+"The store reads one file that a first refresh writes. Nothing has been "
+"downloaded and nothing has been installed yet."
+msgstr "Leugh a’ bhùth aon fhaidhle a sgrìobhas a’ chiad ùrachadh. Cha deach dad a luchdachadh a-nuas agus cha deach dad a stàladh fhathast."
+
 msgid "Build the catalogue now"
 msgstr "Tog an catalog a-nis"
+
+msgid "Check for updates to build the catalogue."
+msgstr "Thoir sùil air ùrachaidhean gus an catalog a thogail."
+
+msgid "Press the button below to build it."
+msgstr "Brùth air a’ phutan gu h-ìosal gus a thogail."
 
 #, rust-format
 msgid "{count} result"
@@ -327,8 +721,24 @@ msgstr ""
 "Aig logadh a-steach, aon uair 's a tha thu air-loidhne. Faodaidh tu "
 "cuideachd ùrachadh le làimh."
 
+msgid "Managed by UFlinux · enabled"
+msgstr "Air a stiùireadh le UFlinux · comasach"
+
+msgid "Managed by UFlinux · off"
+msgstr "Air a stiùireadh le UFlinux · dheth"
+
+#, rust-format
+msgid "{key} · {origin} · managed by the system"
+msgstr "{key} · {origin} · 'ga stiùireadh leis an t-siostam"
+
 msgid "Flatpak installs"
 msgstr "Flatpak stàlaich"
+
+msgid "All users"
+msgstr "Gach cleachdaiche"
+
+msgid "Only me"
+msgstr "Chan ann ach mise"
 
 msgid "Check for available updates"
 msgstr "Thoir sùil air ùrachaidhean rim faighinn"
@@ -336,14 +746,113 @@ msgstr "Thoir sùil air ùrachaidhean rim faighinn"
 msgid "Check for updates"
 msgstr "Thoir sùil air ùrachaidhean"
 
+msgid "Everything is up to date"
+msgstr "Tha a h-uile càil air ùrachadh"
+
+msgid "The next refresh will tell you if that stops being true."
+msgstr "Innsidh an t-ath-ùrachadh dhut mura bi sin fìor tuilleadh."
+
+# Matched against installed GNOME translation catalogs.
+msgid "Update All"
+msgstr "Nuadhaich a h-uile càil"
+
 msgid "No updates confirmed"
 msgstr "Chan eil ùrachaidhean dearbhte"
 
 msgid "Nothing to update"
 msgstr "Chan eil dad ri ùrachadh"
 
+#, rust-format
+msgid "{updates} · {size} to download"
+msgstr "{updates} · {size} ri luchdadh a-nuas"
+
+#, rust-format
+msgid "{base} · {sources} did not answer"
+msgstr "{base} · cha do fhreagair {sources}"
+
+#, rust-format
+msgid "{entries} entries · {updates} with an update · {size} read · {took}"
+msgstr ""
+"{entries} innteart · {updates} ri ùrachadh · {size} air an leughadh · {took}"
+
+msgid "Refresh failed"
+msgstr "Dh’fhàillig leis an ùrachadh"
+
+#, rust-format
+msgid ""
+"the refresh helper is not installed at {path}, so the catalogue cannot be "
+"rebuilt"
+msgstr ""
+"chan eil an t-inneal ùrachaidh stàlaichte aig {path}, mar sin chan urrainn "
+"dhuinn an catalog ath-thogail"
+
+#, rust-format
+msgid "the refresh helper exited with {status}"
+msgstr "sguir an t-inneal ùrachaidh le {status}"
+
+#, rust-format
+msgid "{error}; the first 200 bytes were: {bytes}"
+msgstr "{error}; seo na ciad 200 byte: {bytes}"
+
+#, rust-format
+msgid "version {version} · {size} to download · {origin}"
+msgstr "tionndadh {version} · {size} ri luchdadh a-nuas · {origin}"
+
+#, rust-format
+msgid "version {version} · {size} to download · {origin} · {scope}"
+msgstr "tionndadh {version} · {size} ri luchdadh a-nuas · {origin} · {scope}"
+
+#, rust-format
+msgid ""
+"version {installed} installed{installation} · {available} available · {size}"
+msgstr ""
+"tionndadh {installed} stàlaichte{installation} · {available} ri fhaighinn · "
+"{size}"
+
+#, rust-format
+msgid "version {installed} installed{installation} · {size} on disk"
+msgstr "tionndadh {installed} stàlaichte{installation} · {size} air an diosg"
+
+msgid "System tool"
+msgstr "Inneal-siostaim"
+
+msgid "Component"
+msgstr "Co-phàirt"
+
 msgid "Search applications"
 msgstr "Tagraidhean rannsachaidh"
+
+#, rust-format
+msgid ""
+"cannot reach the privileged helper ({reason}), so nothing can be installed"
+msgstr ""
+"chan urrainn dhuinn ruigsinn air an inneal-cuideachaidh le sochairean "
+"({reason}), mar sin chan urrainnear dad a stàladh"
+
+msgid "The system helper is unavailable."
+msgstr "Chan eil cobhair an t-siostaim ri fhaighinn."
+
+msgid "Invalid reply from the system helper."
+msgstr "Freagairt mhì-dhligheach o chobhair an t-siostaim."
+
+msgid "no system flatpak applications to update"
+msgstr "chan eil aplacaidean Flatpak an t-siostaim ann airson ùrachadh"
+
+#, rust-format
+msgid "{count} system flatpak application updated"
+msgid_plural "{count} system flatpak applications updated"
+msgstr[0] "Chaidh {count} aplacaid Flatpak siostaim ùrachadh"
+msgstr[1] "Chaidh {count} aplacaid Flatpak siostaim ùrachadh"
+msgstr[2] "Chaidh {count} aplacaidean Flatpak siostaim ùrachadh"
+msgstr[3] "Chaidh {count} aplacaid Flatpak siostaim ùrachadh"
+
+#, rust-format
+msgid ""
+"{bus} is not on the system bus: install uflinux-software-system to make "
+"changes"
+msgstr ""
+"Chan eil {bus} air bus an t-siostaim: stàlaich uflinux-software-system gus "
+"atharraichean a dhèanamh"
 
 msgid "App store"
 msgstr "Bùth aplacaidean"
@@ -376,8 +885,7 @@ msgid "Update installed packages"
 msgstr "Ùraich na pasganan a chaidh an stàladh"
 
 msgid "Authorization is required to update the software on this machine"
-msgstr ""
-"Tha ùghdarrachadh a dhìth gus am bathar-bog air an inneal seo ùrachadh"
+msgstr "Tha ùghdarrachadh a dhìth gus am bathar-bog air an inneal seo ùrachadh"
 
 msgid "Add, switch off or remove a software repository"
 msgstr "Cuir ris, cuir dheth no thoir air falbh stòr bathar-bog"
@@ -385,8 +893,8 @@ msgstr "Cuir ris, cuir dheth no thoir air falbh stòr bathar-bog"
 msgid ""
 "Authentication is required to change which repositories this machine uses"
 msgstr ""
-"Tha dearbhadh dearbh-aithne a dhìth gus atharrachadh dè na stòran a bhios an"
-" t-inneal seo a' cleachdadh"
+"Tha dearbhadh dearbh-aithne a dhìth gus atharrachadh dè na stòran a bhios an "
+"t-inneal seo a' cleachdadh"
 
 msgid "Install an Alpine package with an unverified signature"
 msgstr "Stàlaich pasgan Alpine le soidhne nach deach a dhearbhadh"
@@ -407,23 +915,23 @@ msgid ""
 "choice of where to take it, and the entry says which source it would use and "
 "why."
 msgstr ""
-"Aon liosta de na gabhas cur air an inneal seo, ge bith cò às a thig an stòr."
-" Tha aplacaid a tha air a tairgse le barrachd air aon stòr na aon "
-"inntrigeadh le roghainn càite an toir thu e, agus tha an inntrigeadh ag ràdh"
-" dè an stòr a chleachdaidh e agus carson."
+"Aon liosta de na gabhas cur air an inneal seo, ge bith cò às a thig an stòr. "
+"Tha aplacaid a tha air a tairgse le barrachd air aon stòr na aon inntrigeadh "
+"le roghainn càite an toir thu e, agus tha an inntrigeadh ag ràdh dè an stòr "
+"a chleachdaidh e agus carson."
 
 msgid ""
 "The store answers appstream:// links. A link naming a component id, from a "
 "website or from another program, opens that application's page here rather "
 "than being handed to a browser, and the command line takes the same "
-"reference; an id this machine's catalogue does not know is answered by saying"
-" so, on the page you were already looking at."
+"reference; an id this machine's catalogue does not know is answered by "
+"saying so, on the page you were already looking at."
 msgstr ""
 "Bidh an t-àite-stòraidh a' freagairt ceanglaichean appstream://. Bidh "
 "ceangal a tha a' ainmeachadh id co-phàirt, bho làrach-lìn no bho phrògram "
-"eile, a' fosgladh duilleag an aplacaid sin an seo seach a bhith air a thoirt"
-" do bhrabhsair, agus bidh an loidhne-àithne a' gabhail an aon iomradh; thèid"
-" freagairt do id nach eil catalog an inneil seo eòlach air le bhith ag ràdh "
+"eile, a' fosgladh duilleag an aplacaid sin an seo seach a bhith air a thoirt "
+"do bhrabhsair, agus bidh an loidhne-àithne a' gabhail an aon iomradh; thèid "
+"freagairt do id nach eil catalog an inneil seo eòlach air le bhith ag ràdh "
 "sin, air an duilleag a bha thu mar-thà a' coimhead oirre."
 
 msgid ""

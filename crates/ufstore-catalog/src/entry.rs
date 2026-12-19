@@ -120,6 +120,17 @@ impl Offering {
         self.origin.label()
     }
 
+    /// The repository's own name, for the line that says where this offer came from.
+    ///
+    /// A source key is a machine handle (`flatpak:https://dl.flathub.org/repo/` for a remote
+    /// someone added by URL), so the two hubs the project knows are named, and anything else
+    /// shows the tail of its key rather than the whole handle. The same words as the
+    /// repositories page and the "packaged for flatpak by …" line, because a source that has
+    /// two names in one application looks like two sources.
+    pub fn source_name(&self) -> String {
+        source_name(self.kind, self.origin, &self.source_key)
+    }
+
     /// The sentence the page shows when this offering is the one a button would act on.
     pub fn summary_line(&self) -> String {
         let size = human_bytes(self.download_size);
@@ -454,17 +465,46 @@ fn version_key(version: &str) -> u8 {
     digits.parse::<u32>().unwrap_or(0).min(255) as u8
 }
 
-/// A size in the form the interface uses. Kept here rather than in the UI so the refresh
-/// helper's log lines and the pages say the same thing.
+/// The name of the repository behind a source key, in the words every page uses.
+///
+/// One place parses a key. The store used to split it in three files, and each copy named the
+/// hubs differently: the chooser said `flathub`, the repositories page said `Flathub`, and a
+/// remote added by URL showed its whole handle.
+pub fn source_name(kind: SourceKind, origin: Origin, key: &str) -> String {
+    if kind == SourceKind::Flatpak {
+        return remote_label(origin, key);
+    }
+    key.rsplit(':').next().unwrap_or(key).to_string()
+}
+
+/// The two hubs the project names, and the tail of the key for anything a person added.
+pub fn remote_label(origin: Origin, key: &str) -> String {
+    match origin {
+        Origin::Flathub => "Flathub".to_string(),
+        Origin::Flatpark => "FlatPark".to_string(),
+        _ => key.strip_prefix("flatpak:").unwrap_or(key).to_string(),
+    }
+}
+
+/// A size in the form the interface uses: decimal SI units, so a `1 MB` download is a
+/// million bytes and the number agrees with the web store and with `apk`'s own totals.
+/// Kept here rather than in the UI so the refresh helper's log lines and the pages say
+/// the same thing.
 pub fn human_bytes(bytes: u64) -> String {
-    const UNITS: [&str; 5] = ["B", "KiB", "MiB", "GiB", "TiB"];
-    if bytes < 1024 {
+    const UNITS: [&str; 7] = ["B", "kB", "MB", "GB", "TB", "PB", "EB"];
+    if bytes < 1_000 {
         return format!("{bytes} B");
     }
     let mut value = bytes as f64;
     let mut unit = 0;
-    while value >= 1024.0 && unit + 1 < UNITS.len() {
-        value /= 1024.0;
+    while value >= 1_000.0 && unit + 1 < UNITS.len() {
+        value /= 1_000.0;
+        unit += 1;
+    }
+    // A number that rounds up to a thousand is the next unit over: 999 950 bytes is a
+    // megabyte, and "1,000 MB" reads as a slip rather than as a rounded figure.
+    if value >= 999.5 && unit + 1 < UNITS.len() {
+        value /= 1_000.0;
         unit += 1;
     }
     if value >= 10.0 {
@@ -759,9 +799,15 @@ mod tests {
     #[test]
     fn sizes_are_said_in_the_units_the_pages_use() {
         assert_eq!(human_bytes(512), "512 B");
-        assert_eq!(human_bytes(2048), "2.0 KiB");
-        assert_eq!(human_bytes(40 * 1024 * 1024), "40 MiB");
-        assert_eq!(human_bytes(1536 * 1024 * 1024), "1.5 GiB");
+        assert_eq!(human_bytes(2048), "2.0 kB");
+        assert_eq!(human_bytes(40 * 1000 * 1000), "40 MB");
+        assert_eq!(human_bytes(1_536_000_000), "1.5 GB");
+    }
+
+    #[test]
+    fn a_size_that_rounds_up_is_said_in_the_unit_above() {
+        assert_eq!(human_bytes(999_950), "1.0 MB");
+        assert_eq!(human_bytes(999_499), "999 kB");
     }
 
     #[test]

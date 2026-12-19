@@ -2,6 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: uflinux-software\n"
+"Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: 2026-12-15 00:00+0000\n"
 "Last-Translator: UFLinux contributors\n"
 "Language-Team: Tajik\n"
@@ -17,8 +18,10 @@ msgstr "ҳар як репозиторий ҷавоб дод"
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
 "\n"
-"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review them for installation.\n"
+"Opens the software store. A component id, or an appstream:// link naming "
+"one, opens\n"
+"that application's page. Open Alpine .apk and .flatpakref files to review "
+"them for installation.\n"
 "\n"
 "Options:\n"
 "  -h, --help           Show this help\n"
@@ -28,8 +31,10 @@ msgid ""
 msgstr ""
 "Истифода: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
 "\n"
-" Дӯкони нармафзорро мекушояд. ID-и компонент ё пайванди appstream://, ки як компонентро номбар мекунад, \n"
-" саҳифаи он барномаро мекушояд. Файлҳои Alpine .apk ва .flatpakref-ро кушоед, то онҳоро барои насб баррасӣ кунед.\n"
+" Дӯкони нармафзорро мекушояд. ID-и компонент ё пайванди appstream://, ки як "
+"компонентро номбар мекунад, \n"
+" саҳифаи он барномаро мекушояд. Файлҳои Alpine .apk ва .flatpakref-ро "
+"кушоед, то онҳоро барои насб баррасӣ кунед.\n"
 "\n"
 " Имконот:\n"
 "  -h, --help           Ин дастурро нишон диҳ\n"
@@ -37,17 +42,134 @@ msgstr ""
 "      --show ID        Саҳифаи як барномаро кушо\n"
 "      --install ID     Он саҳифаро кушо ва барномаро насб кун\n"
 
+#, rust-format
+msgid "This store shows one application at a time, so {list} was left closed."
+msgstr ""
+"Ин мағоза якбора як барномаро нишон медиҳад, бинобар ин {list} пӯшида монд."
+
+#, rust-format
+msgid "{word} is not an option this store has; --help lists the ones it does."
+msgstr "{word} имкони ин мағоза нест; имконоти мавҷударо --help нишон медиҳад."
+
+#, rust-format
+msgid ""
+"{flag} names an application and needs one after it, as in {flag} "
+"org.gimp.GIMP."
+msgstr ""
+"{flag} барномаро муайян мекунад ва пас аз он номи барнома лозим аст, масалан "
+"{flag} org.gimp.GIMP."
+
+#, rust-format
+msgid "the server answered {status}"
+msgstr "сервер бо {status} посух дод"
+
+#, rust-format
+msgid "said {type} rather than sending a picture"
+msgstr "ба ҷойи фиристодани тасвир {type}-ро гуфт"
+
 msgid "Tasks"
 msgstr "Вазифаҳо"
 
 msgid "Loading catalogue"
 msgstr "Бор кардани каталог"
 
+#, rust-format
+msgid "Tasks · {title} · {percent}%"
+msgstr "Вазифаҳо · {title} · {percent}%"
+
+#, rust-format
+msgid "Tasks · {title}"
+msgstr "Вазифаҳо · {title}"
+
+msgid "Tasks · Loading catalogue"
+msgstr "Вазифаҳо · Бор кардани каталог"
+
+msgid "No operations in progress"
+msgstr "Ягон амалиёт дар ҳоли иҷро нест"
+
 msgid "The operation stopped unexpectedly."
 msgstr "Амалиёт ба таври ғайричашмдошт қатъ шуд."
 
 msgid "Could not start the operation."
 msgstr "Оғоз кардани амалиёт имконнопазир буд."
+
+msgid "GNU Affero General Public License v3.0"
+msgstr "Иҷозатномаи умумии ҷамъиятии GNU Affero v3.0"
+
+msgid "GNU Affero General Public License v3.0 or later"
+msgstr "Иҷозатномаи умумии ҷамъиятии GNU Affero v3.0 ё навтар"
+
+msgid "Apache License 2.0"
+msgstr "Apache Иҷозатнома 2.0"
+
+msgid "Artistic License 2.0"
+msgstr "Artistic Иҷозатнома 2.0"
+
+msgid "BSD 2-Clause License"
+msgstr "Иҷозатномаи BSD бо 2 банд"
+
+msgid "BSD 3-Clause License"
+msgstr "Иҷозатномаи BSD бо 3 банд"
+
+msgid "Creative Commons Attribution 3.0"
+msgstr "Creative Commons Зикри муаллиф 3.0"
+
+msgid "Creative Commons Attribution 4.0"
+msgstr "Creative Commons Зикри муаллиф 4.0"
+
+msgid "Creative Commons Zero v1.0 Universal"
+msgstr "Creative Commons Zero v1.0 Универсалӣ"
+
+msgid "Eclipse Public License 2.0"
+msgstr "Иҷозатномаи умумии Eclipse 2.0"
+
+msgid "European Union Public License 1.2"
+msgstr "Иҷозатномаи умумии European Union 1.2"
+
+msgid "GNU Free Documentation License 1.3 or later"
+msgstr "Иҷозатномаи ҳуҷҷатгузории озоди GNU 1.3 ё навтар"
+
+msgid "GNU General Public License v2.0"
+msgstr "Иҷозатномаи умумии ҷамъиятии GNU v2.0"
+
+msgid "GNU General Public License v2.0 or later"
+msgstr "Иҷозатномаи умумии ҷамъиятии GNU v2.0 ё навтар"
+
+msgid "GNU General Public License v3.0"
+msgstr "Иҷозатномаи умумии ҷамъиятии GNU v3.0"
+
+msgid "GNU General Public License v3.0 or later"
+msgstr "Иҷозатномаи умумии ҷамъиятии GNU v3.0 ё навтар"
+
+msgid "ISC License"
+msgstr "ISC Иҷозатнома"
+
+msgid "GNU Lesser General Public License v2.1"
+msgstr "Иҷозатномаи умумии ҷамъиятии хурди GNU v2.1"
+
+msgid "GNU Lesser General Public License v2.1 or later"
+msgstr "Иҷозатномаи умумии ҷамъиятии хурди GNU v2.1 ё навтар"
+
+msgid "GNU Lesser General Public License v3.0"
+msgstr "Иҷозатномаи умумии ҷамъиятии хурди GNU v3.0"
+
+msgid "GNU Lesser General Public License v3.0 or later"
+msgstr "Иҷозатномаи умумии ҷамъиятии хурди GNU v3.0 ё навтар"
+
+msgid "MIT License"
+msgstr "MIT Иҷозатнома"
+
+msgid "Mozilla Public License 2.0"
+msgstr "Иҷозатномаи умумии Mozilla 2.0"
+
+msgid "SIL Open Font License 1.1"
+msgstr "Иҷозатномаи шрифти озоди SIL 1.1"
+
+msgid "Public Domain Unlicense"
+msgstr "Мулки умумӣ Unlicense"
+
+msgid "zlib License"
+msgstr "zlib Иҷозатнома"
 
 msgid "Install from File"
 msgstr "Насб аз файл"
@@ -63,6 +185,9 @@ msgstr "Ин пайванди AppStream барномаро муайян наме
 
 msgid "Choose a local installation file."
 msgstr "Файли маҳаллии насбро интихоб кунед."
+
+msgid "The file inspection worker stopped."
+msgstr "Раванди санҷиши файл қатъ шуд."
 
 msgid "File Could Not Be Opened"
 msgstr "Кушодани файл имконнопазир буд"
@@ -107,12 +232,76 @@ msgstr ""
 msgid "Installing {name}"
 msgstr "Насб {name}"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Installing"
+msgstr "Насбкунӣ"
+
 #, rust-format
 msgid "{name} installed"
 msgstr "{name} насб шуд"
 
 msgid "Refreshing installed apps"
 msgstr "Навсозии барномаҳои насбшуда"
+
+msgid "Finishing…"
+msgstr "Анҷомёбӣ…"
+
+#, rust-format
+msgid "This APK is built for {architecture}."
+msgstr "Ин APK барои {architecture} сохта шудааст."
+
+#, rust-format
+msgid ""
+"Alpine package {version} ({architecture})\n"
+"Install for all users\n"
+"\n"
+"{summary}"
+msgstr ""
+"Бастаи Alpine {version} ({architecture})\n"
+"Барои ҳамаи корбарон насб кунед\n"
+"\n"
+"{summary}"
+
+#, rust-format
+msgid ""
+"Flatpak branch {branch}\n"
+"Install for {location}\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"Шохаи Flatpak {branch}\n"
+"Барои {location} насб кунед\n"
+"\n"
+"Насб метавонад ин анборро илова кунад:\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may also add this runtime repository:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Насб метавонад инчунин ин анбори муҳити иҷроиро илова кунад:\n"
+"{runtime}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The runtime repository could not be reviewed:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Анбори муҳити иҷроиро санҷидан имкон надод:\n"
+"{runtime}"
+
+msgid "Choose an Alpine .apk or a .flatpakref file."
+msgstr "Файли Alpine .apk ё .flatpakref-ро интихоб кунед."
 
 msgid "Toggle Sidebar"
 msgstr "Калиди панели паҳлӯиро иваз кунед"
@@ -142,19 +331,65 @@ msgstr "Категорияҳо"
 msgid "Store"
 msgstr "Мағоза"
 
+msgid "App Overview"
+msgstr "Ҷамъбасти барнома"
+
+msgid "Some repositories could not be refreshed. Results may be out of date."
+msgstr "Баъзе репозиторияҳоро навсозӣ карда натавонист. Натиҷаҳо шояд кӯҳна бошанд."
+
 msgid "Retry"
 msgstr "Такрор кардан"
+
+#, rust-format
+msgid ""
+"The preferences file could not be read, so the defaults are in use: {reason}"
+msgstr ""
+"Файли танзимот хонда нашуд, бинобар ин қиматҳои пешфарз истифода мешаванд: "
+"{reason}"
+
+msgid "The system service is unavailable. System-wide changes are disabled."
+msgstr "Хадамоти система дастрас нест. Тағйирот дар сатҳи система ғайрифаъоланд."
 
 msgid ""
 "This app is already installed or unavailable from the configured sources."
 msgstr ""
 "Ин барнома аллакай насб шудааст ё аз манбаъҳои танзимшуда дастрас нест."
 
+#, rust-format
+msgid "No application named {name} is known to this catalogue."
+msgstr "Ин феҳрист барномаеро бо номи {name} намешиносад."
+
 msgid "That application is not in the catalogue any more."
 msgstr "Он барнома дигар дар каталог нест."
 
+msgid "Refresh to build the catalogue."
+msgstr "Барои сохтани каталог навсозӣ кунед."
+
 msgid "Apps and Packages"
 msgstr "Барномаҳо ва бастаҳо"
+
+msgid "Search installed software"
+msgstr "Ҷустуҷӯи нармафзори насбшуда"
+
+msgid "Search apps and packages"
+msgstr "Ҷустуҷӯи барномаҳо ва бастаҳо"
+
+msgid "Search apps"
+msgstr "Ҷустуҷӯи барномаҳо"
+
+msgid "Search Results"
+msgstr "Натиҷаҳои ҷустуҷӯ"
+
+# Matched against installed GNOME translation catalogs.
+#, rust-format
+msgid "Remove {name}?"
+msgstr "{name}-ро хориҷ мекунед?"
+
+#, rust-format
+msgid "Remove {name} from {source}? Other installed copies will be kept."
+msgstr ""
+"{name}-ро аз {source} хориҷ мекунед? Нусхаҳои дигари насбшуда нигоҳ дошта "
+"мешаванд."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Remove"
@@ -163,14 +398,68 @@ msgstr "Тоза кардан"
 msgid "Another change is still running."
 msgstr "Тағйироти дигар ҳанӯз идома дорад."
 
+#, rust-format
+msgid "Packages: {reason}"
+msgstr "Бастаҳо: {reason}"
+
+#, rust-format
+msgid "System Flatpak: {reason}"
+msgstr "Flatpak-и низом: {reason}"
+
+msgid "no flatpak applications to update"
+msgstr "барномаҳои Flatpak барои навсозӣ нестанд"
+
+#, rust-format
+msgid "{count} flatpak application updated"
+msgid_plural "{count} flatpak applications updated"
+msgstr[0] "{count} барномаи Flatpak нав шуд"
+msgstr[1] "{count} барномаи Flatpak нав шуданд"
+
+#, rust-format
+msgid "flatpak: {reason}"
+msgstr "flatpak: {reason}"
+
 msgid "Something else is still running."
 msgstr "Чизи дигар ҳанӯз идома дорад."
+
+#, rust-format
+msgid "Adding {url}"
+msgstr "Илова кардани {url}"
+
+#, rust-format
+msgid "{words} · refresh the catalogue to see what it offers"
+msgstr "{words} · феҳристро нав кунед, то пешниҳодҳояшро бинед"
+
+#, rust-format
+msgid "{url} added to your own installation"
+msgstr "{url} ба насби шахсии шумо илова шуд"
+
+#, rust-format
+msgid "Removing {name}"
+msgstr "Хориҷ кардани {name}"
+
+#, rust-format
+msgid "{name} removed from your own installation"
+msgstr "{name} аз насби шахсии шумо хориҷ шуд"
 
 msgid "Could not save preferences."
 msgstr "Тавонистани тағйироти танзимот имконнопазир буд."
 
+msgid "Link copied"
+msgstr "Пайванд нусхабардорӣ шуд"
+
 msgid "No launcher was found for this Alpine package."
 msgstr "Барои ин бастаи Alpine ҳеҷ оғозкунанда ёфт нашуд."
+
+#, rust-format
+msgid ""
+"{apps} apps · {packages} packages · {installed} installed · {updates} "
+"updates\n"
+"{size} on disk"
+msgstr ""
+"барномаҳо: {apps} · бастаҳо: {packages} · насбшуда: {installed} · навсозиҳо: "
+"{updates}\n"
+"дар диск {size}"
 
 #, rust-format
 msgid "Catalog updated {date} at {time}"
@@ -210,12 +499,24 @@ msgstr "Система"
 msgid "Sound and video"
 msgstr "Садо ва видео"
 
+#, rust-format
+msgid "The catalogue could not be updated. {reason}"
+msgstr "Феҳристро нав кардан имкон надод. {reason}"
+
+msgid ""
+"One place for applications and system tools, whether they come from apk "
+"repositories or from flatpak."
+msgstr "Ҷои ягона барои барномаҳо ва абзорҳои система, сарфаҳм аз он ки аз репозиторияҳои apk ё аз flatpak меоянд."
+
 # Matched against installed GNOME translation catalogs.
 msgid "Application"
 msgstr "Барнома"
 
 msgid "Open"
 msgstr "Кушодан"
+
+msgid "Copy link"
+msgstr "Нусхабардории пайванд"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Source"
@@ -225,8 +526,19 @@ msgstr "Манбаъ"
 msgid "Screenshots"
 msgstr "Суратҳои экран"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Previous screenshot"
+msgstr "Сурати экранҳои пешина"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Next screenshot"
+msgstr "Сурати экранҳои баъдӣ"
+
 msgid "About this app"
 msgstr "Дар бораи ин барнома"
+
+msgid "Select a copy to manage it."
+msgstr "Барои идора нусхаеро интихоб кунед."
 
 msgid "Installed Copies"
 msgstr "Нусхаҳои насбшуда"
@@ -235,11 +547,68 @@ msgstr "Нусхаҳои насбшуда"
 msgid "Technical Details"
 msgstr "Намоиш додани тафсилот"
 
+msgid "Already installed from another remote"
+msgstr "Аллақачон аз манбаи дигари масофагӣ насб шудааст"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Update"
+msgstr "Навсозӣ"
+
+msgid "Install Another Copy"
+msgstr "Нусхаи дигар насб кардан"
+
 msgid "Screenshot unavailable"
 msgstr "Скриншот дастрас нест"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Update available"
+msgstr "Навсозӣ дастрас аст"
+
+msgid "Kind"
+msgstr "Навъ"
+
+msgid "Keywords"
+msgstr "Калидвожаҳо"
+
+msgid "License"
+msgstr "Иҷозатнома"
+
+msgid "Homepage"
+msgstr "Саҳифаи хонагӣ"
+
+msgid "Commands"
+msgstr "Фармонҳо"
+
+msgid "Packages"
+msgstr "Бастаҳо"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Application ID"
+msgstr "Шиносаи барнома"
+
+msgid "Find your next app for UFlinux."
+msgstr "Барномаи навбатии худро барои UFlinux ёбед."
+
+msgid "Featured Apps"
+msgstr "Барномаҳои интихобшуда"
+
+msgid "Loading applications"
+msgstr "Бор кардани барномаҳо"
+
+msgid "The catalogue is being read."
+msgstr "Каталог хонда мешавад."
+
 msgid "Refresh Catalogue"
 msgstr "Каталогро навсозӣ кунед"
+
+msgid "This is taking longer than usual. A mirror may be slow or offline."
+msgstr "Ин дарозтар аз одат вақт мегирад. Шояд як оина суст ё ғайрифаъол бошад."
+
+msgid "No applications found"
+msgstr "Ҳеҷ барнома ёфт нашуд"
+
+msgid "Try a different search or category."
+msgstr "Ҷустуҷӯ ё категорияи дигарро санҷед."
 
 msgid "No apps available"
 msgstr "Барномаҳои дастрас нестанд"
@@ -247,6 +616,16 @@ msgstr "Барномаҳои дастрас нестанд"
 msgid "Refresh the catalogue or check your repositories in Manage."
 msgstr ""
 "Каталогро навсозӣ кунед ё захираҳои худро дар бахши «Идоракунӣ» санҷед."
+
+msgid "Nothing installed yet"
+msgstr "Ҳанӯз чизе насб нашудааст"
+
+msgid ""
+"Applications you install appear here, with the version that is on the "
+"machine."
+msgstr ""
+"Барномаҳое, ки насб мекунед, бо версияе, ки дар ин дастгоҳ мавҷуд аст, дар "
+"ин ҷо пайдо мешаванд."
 
 msgid "No Results Found"
 msgstr "Ҳеҷ натиҷа ёфт нашуд"
@@ -257,8 +636,19 @@ msgstr "Кӯшиши ҷустуҷӯи дигар."
 msgid "The catalogue has not been built yet"
 msgstr "Каталог ҳанӯз сохта нашудааст"
 
+msgid ""
+"The store reads one file that a first refresh writes. Nothing has been "
+"downloaded and nothing has been installed yet."
+msgstr "Мағоза як файлеро мехонад, ки навсозии аввал менависад. Ҳанӯз чизе боргирӣ ё насб нашудааст."
+
 msgid "Build the catalogue now"
 msgstr "Ҳоло каталогро сохтан"
+
+msgid "Check for updates to build the catalogue."
+msgstr "Барои сохтани каталог навсозиҳоро санҷед."
+
+msgid "Press the button below to build it."
+msgstr "Барои сохтани он тугмаи поёнро пахш кунед."
 
 #, rust-format
 msgid "{count} result"
@@ -316,11 +706,27 @@ msgstr "Санҷиши навсозиҳо дар замина"
 
 msgid "At login, once you’re online. You can also refresh manually."
 msgstr ""
-"Ҳангоми воридшавӣ, пас аз он ки шумо ба интернет пайваст шудед. Шумо инчунин"
-" метавонед дастӣ навсозӣ кунед."
+"Ҳангоми воридшавӣ, пас аз он ки шумо ба интернет пайваст шудед. Шумо инчунин "
+"метавонед дастӣ навсозӣ кунед."
+
+msgid "Managed by UFlinux · enabled"
+msgstr "Бо идоракунии UFlinux · фаъол"
+
+msgid "Managed by UFlinux · off"
+msgstr "Бо идоракунии UFlinux · ғайрифаъол"
+
+#, rust-format
+msgid "{key} · {origin} · managed by the system"
+msgstr "{key} · {origin} · бо идоракунии система"
 
 msgid "Flatpak installs"
 msgstr "Flatpak насб мекунад"
+
+msgid "All users"
+msgstr "Ҳамаи корбарон"
+
+msgid "Only me"
+msgstr "Танҳо ман"
 
 msgid "Check for available updates"
 msgstr "Барои навсозиҳои дастрас санҷед"
@@ -329,14 +735,110 @@ msgstr "Барои навсозиҳои дастрас санҷед"
 msgid "Check for updates"
 msgstr "Санҷиши навсозиҳо"
 
+msgid "Everything is up to date"
+msgstr "Ҳама чиз нав аст"
+
+msgid "The next refresh will tell you if that stops being true."
+msgstr "Навсозии оянда ба шумо мегӯяд, ки оё ин ҳамчунон дуруст аст."
+
+# Matched against installed GNOME translation catalogs.
+msgid "Update All"
+msgstr "Навсозии ҳама"
+
 msgid "No updates confirmed"
 msgstr "Навсозиҳо тасдиқ нашудаанд"
 
 msgid "Nothing to update"
 msgstr "Чизе барои навсозӣ нест"
 
+#, rust-format
+msgid "{updates} · {size} to download"
+msgstr "{updates} · барои боргирӣ {size}"
+
+#, rust-format
+msgid "{base} · {sources} did not answer"
+msgstr "{base} · {sources} ҷавоб надоданд"
+
+#, rust-format
+msgid "{entries} entries · {updates} with an update · {size} read · {took}"
+msgstr ""
+"сабтҳо: {entries} · навсозӣ доранд: {updates} · хондашуда: {size} · {took}"
+
+msgid "Refresh failed"
+msgstr "Навсозӣ ноком шуд"
+
+#, rust-format
+msgid ""
+"the refresh helper is not installed at {path}, so the catalogue cannot be "
+"rebuilt"
+msgstr ""
+"ёвари навсозӣ дар {path} насб нашудааст, бинобар ин феҳристро аз нав сохтан "
+"имкон надорад"
+
+#, rust-format
+msgid "the refresh helper exited with {status}"
+msgstr "ёвари навсозӣ бо ҳолати {status} анҷом ёфт"
+
+#, rust-format
+msgid "{error}; the first 200 bytes were: {bytes}"
+msgstr "{error}; 200 байти аввал чунин буд: {bytes}"
+
+#, rust-format
+msgid "version {version} · {size} to download · {origin}"
+msgstr "версияи {version} · барои боргирӣ {size} · {origin}"
+
+#, rust-format
+msgid "version {version} · {size} to download · {origin} · {scope}"
+msgstr "версияи {version} · барои боргирӣ {size} · {origin} · {scope}"
+
+#, rust-format
+msgid ""
+"version {installed} installed{installation} · {available} available · {size}"
+msgstr ""
+"версияи {installed} насбшуда{installation} · дастрас {available} · {size}"
+
+#, rust-format
+msgid "version {installed} installed{installation} · {size} on disk"
+msgstr "версияи {installed} насбшуда{installation} · дар диск {size}"
+
+msgid "System tool"
+msgstr "Абзори системавӣ"
+
+msgid "Component"
+msgstr "Қисм"
+
 msgid "Search applications"
 msgstr "Барномаҳоро ҷустуҷӯ кунед"
+
+#, rust-format
+msgid ""
+"cannot reach the privileged helper ({reason}), so nothing can be installed"
+msgstr ""
+"ба ёвари дорои имтиёзҳо дастрасӣ нест ({reason}), бинобар ин чизе насб "
+"намешавад"
+
+msgid "The system helper is unavailable."
+msgstr "Ёррасони системавӣ дастрас нест."
+
+msgid "Invalid reply from the system helper."
+msgstr "Ҷавоби нодуруст аз ёррасони системавӣ."
+
+msgid "no system flatpak applications to update"
+msgstr "барномаҳои Flatpak-и низом барои навсозӣ нестанд"
+
+#, rust-format
+msgid "{count} system flatpak application updated"
+msgid_plural "{count} system flatpak applications updated"
+msgstr[0] "{count} барномаи Flatpak-и низом нав шуд"
+msgstr[1] "{count} барномаи Flatpak-и низом нав шуданд"
+
+#, rust-format
+msgid ""
+"{bus} is not on the system bus: install uflinux-software-system to make "
+"changes"
+msgstr ""
+"{bus} дар шинаи низом нест: барои ворид кардани тағйирот uflinux-software-"
+"system-ро насб кунед"
 
 msgid "App store"
 msgstr "Мағозаи барномаҳо"
@@ -407,22 +909,22 @@ msgid ""
 "The store answers appstream:// links. A link naming a component id, from a "
 "website or from another program, opens that application's page here rather "
 "than being handed to a browser, and the command line takes the same "
-"reference; an id this machine's catalogue does not know is answered by saying"
-" so, on the page you were already looking at."
+"reference; an id this machine's catalogue does not know is answered by "
+"saying so, on the page you were already looking at."
 msgstr ""
 "Мағоза ба пайвандҳои appstream:// ҷавоб медиҳад. Пайванде, ки id-и "
 "компонентро номбар мекунад — аз вебсайт ё аз барномаи дигар — саҳифаи он "
 "барномаро дар ҳамин ҷо мекушояд, на ин ки ба браузер дода шавад, ва хатти "
-"фармон ҳамон истинодро мегирад; id-е, ки каталоги ин дастгоҳ онро намедонад,"
-" бо гуфтани ҳамин дар саҳифае, ки шумо аллакай тамошо мекардед, ҷавоб дода "
+"фармон ҳамон истинодро мегирад; id-е, ки каталоги ин дастгоҳ онро намедонад, "
+"бо гуфтани ҳамин дар саҳифае, ки шумо аллакай тамошо мекардед, ҷавоб дода "
 "мешавад."
 
 msgid ""
 "Search over the apk repositories in /etc/apk/repositories and over the "
 "configured flatpak remotes, with results as you type"
 msgstr ""
-"Ҷустуҷӯ дар ганҷинаҳои apk дар /etc/apk/repositories ва дар ремотҳои "
-"flatpak-и танзимшуда, бо натиҷаҳо ҳангоми тайп кардан"
+"Ҷустуҷӯ дар ганҷинаҳои apk дар /etc/apk/repositories ва дар ремотҳои flatpak-"
+"и танзимшуда, бо натиҷаҳо ҳангоми тайп кардан"
 
 msgid ""
 "Install, remove and update apk and machine-wide flatpaks through a root "
@@ -446,8 +948,8 @@ msgid ""
 "A per-application choice of source, and an ordered list of sources for "
 "everything else"
 msgstr ""
-"Интихоби манбаъ барои ҳар барнома, ва рӯйхати тартибдодашудаи манбаъҳо барои"
-" ҳамаи чизҳои дигар"
+"Интихоби манбаъ барои ҳар барнома, ва рӯйхати тартибдодашудаи манбаъҳо барои "
+"ҳамаи чизҳои дигар"
 
 msgid ""
 "System tools and libraries kept out of the way, since neither is a thing a "

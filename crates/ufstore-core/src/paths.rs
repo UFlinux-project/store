@@ -207,11 +207,20 @@ mod tests {
 pub fn message_locale() -> &'static str {
     static LOCALE: std::sync::OnceLock<String> = std::sync::OnceLock::new();
     LOCALE.get_or_init(|| {
-        let locale = ["LC_ALL", "LC_MESSAGES", "LANG"].into_iter()
-            .filter_map(|key| std::env::var(key).ok()).find(|v| !v.is_empty()).unwrap_or_default();
+        let locale = ["LC_ALL", "LC_MESSAGES", "LANG"]
+            .into_iter()
+            .filter_map(|key| std::env::var(key).ok())
+            .find(|v| !v.is_empty())
+            .unwrap_or_default();
         let base = locale.split(['.', '@']).next().unwrap_or_default();
-        if matches!(base, "C" | "POSIX" | "") { return String::from("C"); }
+        if matches!(base, "C" | "POSIX" | "") {
+            return String::from("C");
+        }
         let preferred = std::env::var("LANGUAGE").unwrap_or_default();
-        preferred.split(':').find(|s| !s.is_empty()).unwrap_or(base).replace('-', "_")
+        preferred
+            .split(':')
+            .find(|s| !s.is_empty())
+            .unwrap_or(base)
+            .replace('-', "_")
     })
 }

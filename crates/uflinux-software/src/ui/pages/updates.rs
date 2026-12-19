@@ -73,8 +73,8 @@ impl Updates {
         let deeper = store.clone();
         let refreshing = store;
         let mut list = RowList::new(
-            "Everything is up to date",
-            "The next refresh will tell you if that stops being true.",
+            crate::ui::mark("Everything is up to date"),
+            crate::ui::mark("The next refresh will tell you if that stops being true."),
             move |id| {
                 if let Some(store) = opening.upgrade() {
                     store.open_entry(&id);
@@ -115,14 +115,15 @@ impl Updates {
         self.action.set_sensitive(!busy);
     }
 
-    /// The line that says what Update All would do.
-    pub fn set_count(&self, updates: usize, failed_sources: &[String]) {
+    /// The line that says what Update All would do: how many, what they cost, and which
+    /// sources did not answer.
+    pub fn set_count(&self, updates: usize, bytes: u64, failed_sources: &[String]) {
         self.count.set(updates);
-        self.action.set_label(if updates == 0 {
-            "Check for updates"
+        self.action.set_label(&crate::tr(if updates == 0 {
+            crate::ui::mark("Check for updates")
         } else {
-            "Update All"
-        });
+            crate::ui::mark("Update All")
+        }));
         let base = match updates {
             0 if !failed_sources.is_empty() => crate::tr("No updates confirmed"),
             0 => crate::tr("Nothing to update"),
@@ -136,10 +137,22 @@ impl Updates {
                 &ufstore_catalog::regional::number(count as f64, 0),
             ),
         };
+        // The count alone is the sentence a person cannot act on: four minutes of downloading
+        // is a different decision at 40 MB than at 4 GB, and the page that starts the
+        // transaction is the right place to have said it.
+        let base = if bytes == 0 {
+            base
+        } else {
+            crate::tr("{updates} · {size} to download")
+                .replace("{updates}", &base)
+                .replace("{size}", &ufstore_catalog::entry::human_bytes(bytes))
+        };
         let text = if failed_sources.is_empty() {
             base
         } else {
-            format!("{base} · {} did not answer", failed_sources.join(", "))
+            crate::tr("{base} · {sources} did not answer")
+                .replace("{base}", &base)
+                .replace("{sources}", &failed_sources.join(", "))
         };
         self.summary.set_text(&text);
     }

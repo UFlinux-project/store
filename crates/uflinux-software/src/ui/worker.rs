@@ -676,7 +676,35 @@ fn rows_for(
 
 /// One row, with the subtitle the page asked for.
 fn row_for(entry: &AppEntry, which: Which) -> RowData {
-    RowData::for_entry(entry).with_detail(detail_for(entry, which))
+    RowData::for_entry(entry)
+        .with_detail(detail_for(entry, which))
+        .with_size(pending_bytes(entry, which))
+}
+
+/// What this row would fetch, which the Updates page adds up over its rows to say what
+/// Update All costs the connection.
+///
+/// The largest update on the entry, not the sum of its offerings: two remotes can both offer
+/// a newer version of one application and Update All takes one of them.
+fn pending_bytes(entry: &AppEntry, which: Which) -> u64 {
+    match which {
+        Which::Updates => entry
+            .offerings
+            .iter()
+            .filter(|offering| offering.is_update())
+            .map(|offering| offering.download_size)
+            .max()
+            .unwrap_or(0),
+        _ => 0,
+    }
+}
+
+/// One of the two "N copies" lines, with the count written the way the locale wants it.
+fn copies_words(one: &str, many: &str, count: usize) -> String {
+    super::pages::trn(one, many, count.min(u32::MAX as usize) as u32).replace(
+        "{count}",
+        &ufstore_catalog::regional::number(count as f64, 0),
+    )
 }
 
 /// The clause under the summary, which is different per page because each page asks a different
@@ -694,8 +722,16 @@ fn detail_for(entry: &AppEntry, which: Which) -> String {
             match relevant.as_slice() {
                 [] => String::new(),
                 [(_, offer)] => row::installed_line(offer),
-                _ if which == Which::Updates => format!("{} copies to update", relevant.len()),
-                _ => format!("{} installed copies", relevant.len()),
+                _ if which == Which::Updates => copies_words(
+                    "{count} copy to update",
+                    "{count} copies to update",
+                    relevant.len(),
+                ),
+                _ => copies_words(
+                    "{count} installed copy",
+                    "{count} installed copies",
+                    relevant.len(),
+                ),
             }
         }
     }

@@ -2,6 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: uflinux-software\n"
+"Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: 2026-12-15 00:00+0000\n"
 "Last-Translator: UFLinux contributors\n"
 "Language-Team: Nepali\n"
@@ -17,8 +18,10 @@ msgstr "सबै भण्डारणले जवाफ दिए"
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
 "\n"
-"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review them for installation.\n"
+"Opens the software store. A component id, or an appstream:// link naming "
+"one, opens\n"
+"that application's page. Open Alpine .apk and .flatpakref files to review "
+"them for installation.\n"
 "\n"
 "Options:\n"
 "  -h, --help           Show this help\n"
@@ -29,7 +32,8 @@ msgstr ""
 "प्रयोग: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
 "\n"
 " सफ्टवेयर स्टोर खोल्छ। एक कम्पोनेन्ट ID, वा त्यसलाई नाम दिने appstream:// लिङ्कले \n"
-" त्यो एप्लिकेसनको पृष्ठ खोल्छ। इन्स्टलेसनका लागि समीक्षा गर्न Alpine .apk र .flatpakref फाइलहरू खोल्नुहोस्।\n"
+" त्यो एप्लिकेसनको पृष्ठ खोल्छ। इन्स्टलेसनका लागि समीक्षा गर्न Alpine .apk र .flatpakref "
+"फाइलहरू खोल्नुहोस्।\n"
 "\n"
 " विकल्पहरू:\n"
 "  -h, --help           यो सहायता देखाउनुहोस्\n"
@@ -37,17 +41,131 @@ msgstr ""
 "      --show ID        एक एप्लिकेसनको पृष्ठ खोल्नुहोस्\n"
 "      --install ID     त्यो पृष्ठ खोल्नुहोस् र एप्लिकेसन इन्स्टल गर्नुहोस्\n"
 
+#, rust-format
+msgid "This store shows one application at a time, so {list} was left closed."
+msgstr "यो पसल एक समयमा एउटा एप देखाउँछ, त्यसैले {list} बन्दै रह्यो।"
+
+#, rust-format
+msgid "{word} is not an option this store has; --help lists the ones it does."
+msgstr "{word} यो पसलसँग भएको विकल्प होइन; भएकोहरू --help मा सूचीबद्ध छन्।"
+
+#, rust-format
+msgid ""
+"{flag} names an application and needs one after it, as in {flag} "
+"org.gimp.GIMP."
+msgstr "{flag} ले एपको नाम तोक्छ र पछि एउटा चाहिन्छ, जस्तै {flag} org.gimp.GIMP।"
+
+#, rust-format
+msgid "the server answered {status}"
+msgstr "सर्भरले {status} जवाफ दियो"
+
+#, rust-format
+msgid "said {type} rather than sending a picture"
+msgstr "तस्बिर पठाउनुको साटो {type} भन्यो"
+
 msgid "Tasks"
 msgstr "कार्यहरू"
 
 msgid "Loading catalogue"
 msgstr "क्याटालाग लोड हुँदैछ"
 
+#, rust-format
+msgid "Tasks · {title} · {percent}%"
+msgstr "कार्यहरू · {title} · {percent}%"
+
+#, rust-format
+msgid "Tasks · {title}"
+msgstr "कार्यहरू · {title}"
+
+msgid "Tasks · Loading catalogue"
+msgstr "कार्यहरू · क्याटलोग लोड हुँदैछ"
+
+msgid "No operations in progress"
+msgstr "कुनै कारबाही प्रगतिमा छैन"
+
 msgid "The operation stopped unexpectedly."
 msgstr "सञ्चालन अप्रत्याशित रूपमा रोकियो।"
 
 msgid "Could not start the operation."
 msgstr "सञ्चालन सुरु गर्न सकिएन।"
+
+msgid "GNU Affero General Public License v3.0"
+msgstr "GNU Affero सर्वोपरी सार्वजनिक इजाजत पत्र v3.0"
+
+msgid "GNU Affero General Public License v3.0 or later"
+msgstr "GNU Affero सर्वोपरी सार्वजनिक इजाजत पत्र v3.0 वा त्यसपछिको"
+
+msgid "Apache License 2.0"
+msgstr "Apache इजाजत पत्र 2.0"
+
+msgid "Artistic License 2.0"
+msgstr "Artistic इजाजत पत्र 2.0"
+
+msgid "BSD 2-Clause License"
+msgstr "BSD 2 बुँदा इजाजत पत्र"
+
+msgid "BSD 3-Clause License"
+msgstr "BSD 3 बुँदा इजाजत पत्र"
+
+msgid "Creative Commons Attribution 3.0"
+msgstr "Creative Commons स्वामित्व 3.0"
+
+msgid "Creative Commons Attribution 4.0"
+msgstr "Creative Commons स्वामित्व 4.0"
+
+msgid "Creative Commons Zero v1.0 Universal"
+msgstr "Creative Commons Zero v1.0 वैश्विक"
+
+msgid "Eclipse Public License 2.0"
+msgstr "Eclipse सार्वजनिक इजाजत पत्र 2.0"
+
+msgid "European Union Public License 1.2"
+msgstr "European Union सार्वजनिक इजाजत पत्र 1.2"
+
+msgid "GNU Free Documentation License 1.3 or later"
+msgstr "GNU स्वतन्त्र कागजात इजाजत पत्र 1.3 वा त्यसपछिको"
+
+msgid "GNU General Public License v2.0"
+msgstr "GNU सर्वोपरी सार्वजनिक इजाजत पत्र v2.0"
+
+msgid "GNU General Public License v2.0 or later"
+msgstr "GNU सर्वोपरी सार्वजनिक इजाजत पत्र v2.0 वा त्यसपछिको"
+
+msgid "GNU General Public License v3.0"
+msgstr "GNU सर्वोपरी सार्वजनिक इजाजत पत्र v3.0"
+
+msgid "GNU General Public License v3.0 or later"
+msgstr "GNU सर्वोपरी सार्वजनिक इजाजत पत्र v3.0 वा त्यसपछिको"
+
+msgid "ISC License"
+msgstr "ISC इजाजत पत्र"
+
+msgid "GNU Lesser General Public License v2.1"
+msgstr "GNU लघु सर्वोपरी सार्वजनिक इजाजत पत्र v2.1"
+
+msgid "GNU Lesser General Public License v2.1 or later"
+msgstr "GNU लघु सर्वोपरी सार्वजनिक इजाजत पत्र v2.1 वा त्यसपछिको"
+
+msgid "GNU Lesser General Public License v3.0"
+msgstr "GNU लघु सर्वोपरी सार्वजनिक इजाजत पत्र v3.0"
+
+msgid "GNU Lesser General Public License v3.0 or later"
+msgstr "GNU लघु सर्वोपरी सार्वजनिक इजाजत पत्र v3.0 वा त्यसपछिको"
+
+msgid "MIT License"
+msgstr "MIT इजाजत पत्र"
+
+msgid "Mozilla Public License 2.0"
+msgstr "Mozilla सार्वजनिक इजाजत पत्र 2.0"
+
+msgid "SIL Open Font License 1.1"
+msgstr "SIL खुला फन्ट इजाजत पत्र 1.1"
+
+msgid "Public Domain Unlicense"
+msgstr "सार्वजनिक क्षेत्र Unlicense"
+
+msgid "zlib License"
+msgstr "zlib इजाजत पत्र"
 
 msgid "Install from File"
 msgstr "फाइलबाट स्थापना गर्नुहोस्"
@@ -63,6 +181,9 @@ msgstr "यो AppStream लिङ्कले कुनै एप्लिक�
 
 msgid "Choose a local installation file."
 msgstr "स्थानीय इन्स्टलेसन फाइल छान्नुहोस्।"
+
+msgid "The file inspection worker stopped."
+msgstr "फाइल जाँच प्रक्रिया रोकियो।"
 
 msgid "File Could Not Be Opened"
 msgstr "फाइल खोल्न सकिएन"
@@ -89,20 +210,23 @@ msgid ""
 "access. Continue only if you trust its origin. Any dependencies must already "
 "be installed."
 msgstr ""
-"Alpine ले यो हस्ताक्षर प्रमाणित गर्न सकेन। इन्स्टल गर्दा प्याकेज प्रणालीलाई "
-"पहुँच मिल्छ। यसको उत्पत्ति विश्वास गर्नुहुन्छ भने मात्र जारी राख्नुहोस्। सबै"
-" निर्भरताहरू पहिले नै इन्स्टल भइसकेका हुनुपर्छ।"
+"Alpine ले यो हस्ताक्षर प्रमाणित गर्न सकेन। इन्स्टल गर्दा प्याकेज प्रणालीलाई पहुँच मिल्छ। "
+"यसको उत्पत्ति विश्वास गर्नुहुन्छ भने मात्र जारी राख्नुहोस्। सबै निर्भरताहरू पहिले नै इन्स्टल "
+"भइसकेका हुनुपर्छ।"
 
 msgid "Install Unverified Package"
 msgstr "अप्रमाणित प्याकेज इन्स्टल गर्नुहोस्"
 
 msgid "Another change is running. Try opening the file again when it finishes."
-msgstr ""
-"अर्को परिवर्तन चलिरहेको छ। यो सकिएपछि फाइल पुनः खोल्ने प्रयास गर्नुहोस्।"
+msgstr "अर्को परिवर्तन चलिरहेको छ। यो सकिएपछि फाइल पुनः खोल्ने प्रयास गर्नुहोस्।"
 
 #, rust-format
 msgid "Installing {name}"
 msgstr "{name} इन्स्टल हुँदैछ"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Installing"
+msgstr "स्थापना गर्दै"
 
 #, rust-format
 msgid "{name} installed"
@@ -110,6 +234,66 @@ msgstr "{name} इन्स्टल भयो"
 
 msgid "Refreshing installed apps"
 msgstr "स्थापित अनुप्रयोगहरू रिफ्रेस हुँदैछ"
+
+msgid "Finishing…"
+msgstr "सकिँदै…"
+
+#, rust-format
+msgid "This APK is built for {architecture}."
+msgstr "यो APK {architecture} का लागि निर्माण गरिएको छ।"
+
+#, rust-format
+msgid ""
+"Alpine package {version} ({architecture})\n"
+"Install for all users\n"
+"\n"
+"{summary}"
+msgstr ""
+"Alpine प्याकेज {version} ({architecture})\n"
+"सबै प्रयोगकर्ताका लागि स्थापना गर्नुहोस्\n"
+"\n"
+"{summary}"
+
+#, rust-format
+msgid ""
+"Flatpak branch {branch}\n"
+"Install for {location}\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"Flatpak हाँगा {branch}\n"
+"{location} का लागि स्थापना गर्नुहोस्\n"
+"\n"
+"स्थापनाले यो भण्डार थप्न सक्छ:\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may also add this runtime repository:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"स्थापनाले यो रनटाइम भण्डार पनि थप्न सक्छ:\n"
+"{runtime}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The runtime repository could not be reviewed:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"रनटाइम भण्डार जाँच्न सकिएन:\n"
+"{runtime}"
+
+msgid "Choose an Alpine .apk or a .flatpakref file."
+msgstr "Alpine .apk वा .flatpakref फाइल छान्नुहोस्।"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Toggle Sidebar"
@@ -140,18 +324,59 @@ msgstr "श्रेणीहरू"
 msgid "Store"
 msgstr "स्टोर"
 
+msgid "App Overview"
+msgstr "एप अवलोकन"
+
+msgid "Some repositories could not be refreshed. Results may be out of date."
+msgstr "केही भण्डारहरू ताजा पार्न सकिएन। नतिजा पुरानो हुन सक्छ।"
+
 msgid "Retry"
 msgstr "फेरि प्रयास गर्नुहोस्"
+
+#, rust-format
+msgid ""
+"The preferences file could not be read, so the defaults are in use: {reason}"
+msgstr "मनपर्ने फाइल पढ्न सकिएन, त्यसैले पूर्वनिर्धारित मान प्रयोगमा छ: {reason}"
+
+msgid "The system service is unavailable. System-wide changes are disabled."
+msgstr "प्रणाली सेवा उपलब्ध छैन। प्रणालीव्यापी परिवर्तन निष्क्रिय छ।"
 
 msgid ""
 "This app is already installed or unavailable from the configured sources."
 msgstr "यो अनुप्रयोग पहिले नै स्थापित छ वा सेट गरिएका स्रोतहरूबाट उपलब्ध छैन।"
 
+#, rust-format
+msgid "No application named {name} is known to this catalogue."
+msgstr "यो सूचीपत्रमा {name} नामको एप छैन।"
+
 msgid "That application is not in the catalogue any more."
 msgstr "त्यो अनुप्रयोग अब क्याटलोगमा छैन।"
 
+msgid "Refresh to build the catalogue."
+msgstr "क्याटलोग बनाउन ताजा पार्नुहोस्।"
+
 msgid "Apps and Packages"
 msgstr "अनुप्रयोगहरू र प्याकेजहरू"
+
+msgid "Search installed software"
+msgstr "स्थापित सफ्टवेयर खोज्नुहोस्"
+
+msgid "Search apps and packages"
+msgstr "एपहरू र प्याकेजहरू खोज्नुहोस्"
+
+msgid "Search apps"
+msgstr "एपहरू खोज्नुहोस्"
+
+msgid "Search Results"
+msgstr "खोज नतिजा"
+
+#, rust-format
+msgid "Remove {name}?"
+msgstr "{name} हटाउने?"
+
+#, rust-format
+msgid "Remove {name} from {source}? Other installed copies will be kept."
+msgstr "{source} बाट {name} हटाउने? स्थापित अन्य प्रतिहरू राखिनेछन्।"
 
 msgid "Remove"
 msgstr "हटाउनुहोस्"
@@ -159,14 +384,68 @@ msgstr "हटाउनुहोस्"
 msgid "Another change is still running."
 msgstr "अर्को परिवर्तन अझै चल्दैछ।"
 
+#, rust-format
+msgid "Packages: {reason}"
+msgstr "प्याकेजहरू: {reason}"
+
+#, rust-format
+msgid "System Flatpak: {reason}"
+msgstr "प्रणाली Flatpak: {reason}"
+
+msgid "no flatpak applications to update"
+msgstr "अद्यावधिक गर्ने flatpak एपहरू छैनन्"
+
+#, rust-format
+msgid "{count} flatpak application updated"
+msgid_plural "{count} flatpak applications updated"
+msgstr[0] "{count} flatpak एप अद्यावधिक भयो"
+msgstr[1] "{count} flatpak एपहरू अद्यावधिक भए"
+
+#, rust-format
+msgid "flatpak: {reason}"
+msgstr "flatpak: {reason}"
+
 msgid "Something else is still running."
 msgstr "कुनै अर्को कुरा अझै चल्दैछ।"
+
+#, rust-format
+msgid "Adding {url}"
+msgstr "{url} थप्दै"
+
+#, rust-format
+msgid "{words} · refresh the catalogue to see what it offers"
+msgstr "{words} · के छ हेर्न सूचीपत्र रिफ्रेस गर्नुहोस्"
+
+#, rust-format
+msgid "{url} added to your own installation"
+msgstr "तपाईंको आफ्नै स्थापनामा {url} थपियो"
+
+#, rust-format
+msgid "Removing {name}"
+msgstr "{name} हटाउँदै"
+
+#, rust-format
+msgid "{name} removed from your own installation"
+msgstr "तपाईंको आफ्नै स्थापनाबाट {name} हटाइयो"
 
 msgid "Could not save preferences."
 msgstr "अभिरुचीहरू सुरक्षित गर्न सकिएन।"
 
+msgid "Link copied"
+msgstr "लिङ्क प्रतिलिपि गरियो"
+
 msgid "No launcher was found for this Alpine package."
 msgstr "यो Alpine प्याकेजको लागि कुनै लन्चर भेटिएन।"
+
+#, rust-format
+msgid ""
+"{apps} apps · {packages} packages · {installed} installed · {updates} "
+"updates\n"
+"{size} on disk"
+msgstr ""
+"{apps} एपहरू · {packages} प्याकेजहरू · {installed} स्थापित · {updates} "
+"अद्यावधिकहरू\n"
+"{size} डिस्कमा"
 
 #, rust-format
 msgid "Catalog updated {date} at {time}"
@@ -208,6 +487,15 @@ msgstr "प्रणाली"
 msgid "Sound and video"
 msgstr "ध्वनि र भिडियो"
 
+#, rust-format
+msgid "The catalogue could not be updated. {reason}"
+msgstr "सूचीपत्र अद्यावधिक गर्न सकिएन। {reason}"
+
+msgid ""
+"One place for applications and system tools, whether they come from apk "
+"repositories or from flatpak."
+msgstr "अनुप्रयोगहरू र प्रणाली उपकरणहरूका लागि एकै ठाउँ — apk भण्डारबाट होस् वा flatpak बाट।"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Application"
 msgstr "अनुप्रयोग"
@@ -215,6 +503,9 @@ msgstr "अनुप्रयोग"
 # Matched against installed GNOME translation catalogs.
 msgid "Open"
 msgstr "खोल्नुहोस्"
+
+msgid "Copy link"
+msgstr "लिङ्क प्रतिलिपि गर्नुहोस्"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Source"
@@ -224,8 +515,19 @@ msgstr "स्रोत"
 msgid "Screenshots"
 msgstr "स्क्रिनसट"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Previous screenshot"
+msgstr "अघिल्लो स्क्रिनसट"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Next screenshot"
+msgstr "अर्को स्क्रिनसट"
+
 msgid "About this app"
 msgstr "यस अनुप्रयोगबारे"
+
+msgid "Select a copy to manage it."
+msgstr "व्यवस्थापन गर्न एउटा प्रति छान्नुहोस्।"
 
 msgid "Installed Copies"
 msgstr "स्थापित प्रतिलिपिहरू"
@@ -234,18 +536,83 @@ msgstr "स्थापित प्रतिलिपिहरू"
 msgid "Technical Details"
 msgstr "प्राविधिक विवरण"
 
+msgid "Already installed from another remote"
+msgstr "अन्य रिमोटबाट पहिले नै स्थापित"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Update"
+msgstr "अपडेट गर्नुहोस्"
+
+msgid "Install Another Copy"
+msgstr "अर्को प्रत स्थापना गर्नुहोस्"
+
 msgid "Screenshot unavailable"
 msgstr "स्क्रिनसट उपलब्ध छैन"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Update available"
+msgstr "अपडेट उपलब्ध छ"
+
+msgid "Kind"
+msgstr "प्रकार"
+
+msgid "Keywords"
+msgstr "कीवर्डहरू"
+
+msgid "License"
+msgstr "इजाजत पत्र"
+
+msgid "Homepage"
+msgstr "गृह पृष्ठ"
+
+msgid "Commands"
+msgstr "आदेशहरू"
+
+msgid "Packages"
+msgstr "प्याकेजहरू"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Application ID"
+msgstr "अनुप्रयोग ID"
+
+msgid "Find your next app for UFlinux."
+msgstr "UFlinux का लागि तपाईंको अर्को एप खोज्नुहोस्।"
+
+msgid "Featured Apps"
+msgstr "विशेष अनुप्रयोगहरू"
+
+msgid "Loading applications"
+msgstr "अनुप्रयोगहरू लोड हुँदैछन्"
+
+msgid "The catalogue is being read."
+msgstr "सूची पढिँदैछ।"
+
 msgid "Refresh Catalogue"
 msgstr "क्याटलोग रिफ्रेश गर्नुहोस्"
+
+msgid "This is taking longer than usual. A mirror may be slow or offline."
+msgstr "यसमा सामान्यभन्दा बढी समय लाग्दैछ। एउटा ऐना ढिलो वा अफलाइन हुन सक्छ।"
+
+msgid "No applications found"
+msgstr "कुनै अनुप्रयोग भेटिएन"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Try a different search or category."
+msgstr "अर्को खोज वा श्रेणी प्रयास गर्नुहोस्।"
 
 msgid "No apps available"
 msgstr "कुनै अनुप्रयोग उपलब्ध छैन"
 
 msgid "Refresh the catalogue or check your repositories in Manage."
-msgstr ""
-"क्याटलोग रिफ्रेश गर्नुहोस् वा प्रबन्धनमा आफ्नो रिपोजिटरीहरू जाँच गर्नुहोस्।"
+msgstr "क्याटलोग रिफ्रेश गर्नुहोस् वा प्रबन्धनमा आफ्नो रिपोजिटरीहरू जाँच गर्नुहोस्।"
+
+msgid "Nothing installed yet"
+msgstr "अहिलेसम्म केही पनि स्थापना गरिएको छैन"
+
+msgid ""
+"Applications you install appear here, with the version that is on the "
+"machine."
+msgstr "तपाईंले स्थापना गरेका एपहरू यहाँ देखिन्छन्, मेसिनमा रहेको संस्करणसहित।"
 
 # Matched against installed GNOME translation catalogs.
 msgid "No Results Found"
@@ -258,8 +625,19 @@ msgstr "फरक खोज कोशिश गर्नुहोस् ।."
 msgid "The catalogue has not been built yet"
 msgstr "क्याटलोग अझै निर्माण गरिएको छैन"
 
+msgid ""
+"The store reads one file that a first refresh writes. Nothing has been "
+"downloaded and nothing has been installed yet."
+msgstr "पसलले एउटै फाइल पढ्छ जुन पहिलो ताजाइले लेख्छ। अहिलेसम्म केही पनि डाउनलोड भएको छैन र केही पनि स्थापना भएको छैन।"
+
 msgid "Build the catalogue now"
 msgstr "अहिले क्याटलोग निर्माण गर्नुहोस्"
+
+msgid "Check for updates to build the catalogue."
+msgstr "सूची निर्माण गर्न अपडेट जाँच्नुहोस्।"
+
+msgid "Press the button below to build it."
+msgstr "त्यसलाई निर्माण गर्न तलको बटन थिच्नुहोस्।"
 
 #, rust-format
 msgid "{count} result"
@@ -309,20 +687,33 @@ msgid "Catalogue status"
 msgstr "क्याटलग अवस्था"
 
 msgid "Fetch repository indexes and rebuild the catalogue and search index"
-msgstr ""
-"रिपोजिटरी इन्डेक्सहरू प्राप्त गर्नु र क्याटलग तथा खोज इन्डेक्स पुनः निर्माण "
-"गर्नु"
+msgstr "रिपोजिटरी इन्डेक्सहरू प्राप्त गर्नु र क्याटलग तथा खोज इन्डेक्स पुनः निर्माण गर्नु"
 
 msgid "Check for updates in the background"
 msgstr "पृष्ठभूमिमा अपडेटहरूको जाँच गर्नु"
 
 msgid "At login, once you’re online. You can also refresh manually."
 msgstr ""
-"लगइन गर्दा, एकपटक तपाईं अनलाइन हुनुभयो भने। तपाईं म्यानुअल रूपमा पनि रिफ्रेस"
-" गर्न सक्नुहुन्छ।"
+"लगइन गर्दा, एकपटक तपाईं अनलाइन हुनुभयो भने। तपाईं म्यानुअल रूपमा पनि रिफ्रेस गर्न सक्नुहुन्छ।"
+
+msgid "Managed by UFlinux · enabled"
+msgstr "UFlinux द्वारा प्रबन्धित · सक्रिय"
+
+msgid "Managed by UFlinux · off"
+msgstr "UFlinux द्वारा प्रबन्धित · बन्द"
+
+#, rust-format
+msgid "{key} · {origin} · managed by the system"
+msgstr "{key} · {origin} · प्रणाली द्वारा प्रबन्धित"
 
 msgid "Flatpak installs"
 msgstr "Flatpak इन्स्टल गर्दछ"
+
+msgid "All users"
+msgstr "सबै प्रयोगकर्ताहरू"
+
+msgid "Only me"
+msgstr "म मात्र"
 
 msgid "Check for available updates"
 msgstr "उपलब्ध अपडेटहरूको जाँच गर्नु"
@@ -330,14 +721,105 @@ msgstr "उपलब्ध अपडेटहरूको जाँच गर्
 msgid "Check for updates"
 msgstr "अपडेटहरूको जाँच गर्नु"
 
+msgid "Everything is up to date"
+msgstr "सबै कुरा अद्यावधिक छ"
+
+msgid "The next refresh will tell you if that stops being true."
+msgstr "अर्को रिफ्रेशमा यो अझै सत्य छ कि छैन थाहा पाउनुहुनेछ।"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Update All"
+msgstr "सबै अद्यावधिक गर्नुहोस्"
+
 msgid "No updates confirmed"
 msgstr "कुनै अपडेट पुष्टि भएको छैन"
 
 msgid "Nothing to update"
 msgstr "अपडेट गर्ने केही छैन"
 
+#, rust-format
+msgid "{updates} · {size} to download"
+msgstr "{updates} · {size} डाउनलोड गर्न"
+
+#, rust-format
+msgid "{base} · {sources} did not answer"
+msgstr "{base} · {sources} ले जवाफ दिएन"
+
+#, rust-format
+msgid "{entries} entries · {updates} with an update · {size} read · {took}"
+msgstr "{entries} प्रविष्टिहरू · {updates} मा अद्यावधिक छ · {size} पढियो · {took}"
+
+msgid "Refresh failed"
+msgstr "ताजा पार्न असफल"
+
+#, rust-format
+msgid ""
+"the refresh helper is not installed at {path}, so the catalogue cannot be "
+"rebuilt"
+msgstr "रिफ्रेस सहायक {path} मा स्थापित छैन, त्यसैले सूचीपत्र पुनर्निर्माण गर्न मिल्दैन"
+
+#, rust-format
+msgid "the refresh helper exited with {status}"
+msgstr "रिफ्रेस सहायक {status} सहित बाहिरियो"
+
+#, rust-format
+msgid "{error}; the first 200 bytes were: {bytes}"
+msgstr "{error}; पहिला 200 बाइटहरू यी थिए: {bytes}"
+
+#, rust-format
+msgid "version {version} · {size} to download · {origin}"
+msgstr "संस्करण {version} · डाउनलोड {size} · {origin}"
+
+#, rust-format
+msgid "version {version} · {size} to download · {origin} · {scope}"
+msgstr "संस्करण {version} · डाउनलोड {size} · {origin} · {scope}"
+
+#, rust-format
+msgid ""
+"version {installed} installed{installation} · {available} available · {size}"
+msgstr "संस्करण {installed} स्थापित{installation} · {available} उपलब्ध · {size}"
+
+#, rust-format
+msgid "version {installed} installed{installation} · {size} on disk"
+msgstr "संस्करण {installed} स्थापित{installation} · {size} डिस्कमा"
+
+# Matched against installed GNOME translation catalogs.
+msgid "System tool"
+msgstr "प्रणाली उपकरण"
+
+msgid "Component"
+msgstr "कम्पोनेन्ट"
+
 msgid "Search applications"
 msgstr "एप्लिकेसनहर"
+
+#, rust-format
+msgid ""
+"cannot reach the privileged helper ({reason}), so nothing can be installed"
+msgstr ""
+"विशेषाधिकार सहायकसम्म पुग्न सकिएन ({reason}), त्यसैले केही पनि स्थापना गर्न मिल्दैन"
+
+msgid "The system helper is unavailable."
+msgstr "प्रणाली हेल्पर उपलब्ध छैन।"
+
+msgid "Invalid reply from the system helper."
+msgstr "प्रणाली हेल्परबाट अमान्य जवाफ।"
+
+msgid "no system flatpak applications to update"
+msgstr "अद्यावधिक गर्ने प्रणाली flatpak एपहरू छैनन्"
+
+#, rust-format
+msgid "{count} system flatpak application updated"
+msgid_plural "{count} system flatpak applications updated"
+msgstr[0] "{count} प्रणाली flatpak एप अद्यावधिक भयो"
+msgstr[1] "{count} प्रणाली flatpak एपहरू अद्यावधिक भए"
+
+#, rust-format
+msgid ""
+"{bus} is not on the system bus: install uflinux-software-system to make "
+"changes"
+msgstr ""
+"{bus} प्रणाली बसमा छैन: परिवर्तन गर्न uflinux-software-system स्थापना गर्नुहोस्"
 
 msgid "App store"
 msgstr "एप स्टोर"
@@ -377,9 +859,7 @@ msgstr "सफ्टवेयर भण्डार थप्नुहोस्,
 
 msgid ""
 "Authentication is required to change which repositories this machine uses"
-msgstr ""
-"यस मेसिनले कुन भण्डारहरू प्रयोग गर्छ भन्ने कुरा परिवर्तन गर्न प्रमाणीकरण "
-"आवश्यक छ"
+msgstr "यस मेसिनले कुन भण्डारहरू प्रयोग गर्छ भन्ने कुरा परिवर्तन गर्न प्रमाणीकरण आवश्यक छ"
 
 msgid "Install an Alpine package with an unverified signature"
 msgstr "अप्रमाणित हस्ताक्षर भएको Alpine प्याकेज स्थापना गर्नुहोस्"
@@ -390,8 +870,7 @@ msgid ""
 msgstr "अप्रमाणित Alpine प्याकेज स्थापना गर्न प्रशासक अधिकृतिकरण आवश्यक छ"
 
 msgid "Find, install and update applications on UFlinux"
-msgstr ""
-"UFlinux मा अनुप्रयोगहरू खोज्नुहोस्, स्थापना गर्नुहोस् र अपडेट गर्नुहोस्"
+msgstr "UFlinux मा अनुप्रयोगहरू खोज्नुहोस्, स्थापना गर्नुहोस् र अपडेट गर्नुहोस्"
 
 msgid ""
 "One list of what can be put on this machine, whatever repository it comes "
@@ -399,62 +878,57 @@ msgid ""
 "choice of where to take it, and the entry says which source it would use and "
 "why."
 msgstr ""
-"यो मेसिनमा के राख्न सकिन्छ भन्ने एउटा सूची, जुन कुनै पनि भण्डारबाट आउँछ। "
-"एकभन्दा बढी स्रोतद्वारा प्रस्ताव गरिएको अनुप्रयोग एउटा प्रविष्टि हो जसमा "
-"त्यसलाई कहाँबाट लिने भन्ने छनोट छ, र प्रविष्टिले कुन स्रोत प्रयोग हुनेछ र "
-"किन भन्ने कुरा भन्छ।"
+"यो मेसिनमा के राख्न सकिन्छ भन्ने एउटा सूची, जुन कुनै पनि भण्डारबाट आउँछ। एकभन्दा बढी "
+"स्रोतद्वारा प्रस्ताव गरिएको अनुप्रयोग एउटा प्रविष्टि हो जसमा त्यसलाई कहाँबाट लिने भन्ने "
+"छनोट छ, र प्रविष्टिले कुन स्रोत प्रयोग हुनेछ र किन भन्ने कुरा भन्छ।"
 
 msgid ""
 "The store answers appstream:// links. A link naming a component id, from a "
 "website or from another program, opens that application's page here rather "
 "than being handed to a browser, and the command line takes the same "
-"reference; an id this machine's catalogue does not know is answered by saying"
-" so, on the page you were already looking at."
+"reference; an id this machine's catalogue does not know is answered by "
+"saying so, on the page you were already looking at."
 msgstr ""
-"स्टोरले appstream:// लिंकहरूको जवाफ दिन्छ। वेबसाइट वा अर्को कार्यक्रमबाट "
-"आएको, एउटा कम्पोनेन्ट आईडीको नाम राख्ने लिंकले ब्राउजरमा हस्तान्तरण हुनुको "
-"सट्टा यहाँ त्यो अनुप्रयोगको पृष्ठ खोल्छ, र कमांड लाइनले समान संदर्भ लिन्छ; "
-"यो मेसिनको क्याटलोगले नजाने आईडीको जवाफ दिने गर्दा, तपाईंले पहिले हेरिरहेको "
-"पृष्ठमा त्यसबारे भनिन्छ।"
+"स्टोरले appstream:// लिंकहरूको जवाफ दिन्छ। वेबसाइट वा अर्को कार्यक्रमबाट आएको, एउटा "
+"कम्पोनेन्ट आईडीको नाम राख्ने लिंकले ब्राउजरमा हस्तान्तरण हुनुको सट्टा यहाँ त्यो अनुप्रयोगको "
+"पृष्ठ खोल्छ, र कमांड लाइनले समान संदर्भ लिन्छ; यो मेसिनको क्याटलोगले नजाने आईडीको जवाफ "
+"दिने गर्दा, तपाईंले पहिले हेरिरहेको पृष्ठमा त्यसबारे भनिन्छ।"
 
 msgid ""
 "Search over the apk repositories in /etc/apk/repositories and over the "
 "configured flatpak remotes, with results as you type"
 msgstr ""
-"/etc/apk/repositories मा रहेका apk भण्डारहरू र सेट गरिएका flatpak रिमोटहरूमा"
-" खोजी गर्नुहोस्, टाइप गर्दा नतिजाहरू देखिन्छन्"
+"/etc/apk/repositories मा रहेका apk भण्डारहरू र सेट गरिएका flatpak रिमोटहरूमा खोजी "
+"गर्नुहोस्, टाइप गर्दा नतिजाहरू देखिन्छन्"
 
 msgid ""
 "Install, remove and update apk and machine-wide flatpaks through a root "
 "helper that is asked for authorisation per operation"
 msgstr ""
-"प्रत्येक कार्यको लागि अधिकृतिको लागि सोध्ने root हेल्पर मार्फत apk र "
-"मेसिन-व्यापी flatpaks स्थापना, हटाउने र अपडेट गर्नुहोस्"
+"प्रत्येक कार्यको लागि अधिकृतिको लागि सोध्ने root हेल्पर मार्फत apk र मेसिन-व्यापी "
+"flatpaks स्थापना, हटाउने र अपडेट गर्नुहोस्"
 
 msgid ""
 "A flatpak application can instead be installed for the current user only, in "
 "that user's own installation, with no authorisation asked for"
 msgstr ""
-"flatpak अनुप्रयोगलाई चालु प्रयोगकर्ताका लागि मात्र, त्यो प्रयोगकर्ताको आफ्नै"
-" स्थापनामा, कुनै अधिकृतिको लागि सोधिएन भनेर स्थापना गर्न सकिन्छ"
+"flatpak अनुप्रयोगलाई चालु प्रयोगकर्ताका लागि मात्र, त्यो प्रयोगकर्ताको आफ्नै स्थापनामा, "
+"कुनै अधिकृतिको लागि सोधिएन भनेर स्थापना गर्न सकिन्छ"
 
 msgid "An updates page listing what has a newer version and where from"
-msgstr ""
-"कुनै नयाँ संस्करण छ भन्ने र त्यो कहाँबाट छ भन्ने सूची राख्ने अपडेट पृष्ठ"
+msgstr "कुनै नयाँ संस्करण छ भन्ने र त्यो कहाँबाट छ भन्ने सूची राख्ने अपडेट पृष्ठ"
 
 msgid ""
 "A per-application choice of source, and an ordered list of sources for "
 "everything else"
-msgstr ""
-"प्रत्येक अनुप्रयोगको लागि स्रोतको छनोट, र बाँकी सबैको लागि स्रोतहरूको "
-"क्रमबद्ध सूची"
+msgstr "प्रत्येक अनुप्रयोगको लागि स्रोतको छनोट, र बाँकी सबैको लागि स्रोतहरूको क्रमबद्ध सूची"
 
 msgid ""
 "System tools and libraries kept out of the way, since neither is a thing a "
 "person picks"
 msgstr ""
-"सिस्टम उपकरणहरू र लाइब्रेरीहरू, किनकि कुनै पनि कुरा मानिसले छनोट गर्ने कुरा "
-"होइन भन्ने कारणले टाढा राखिएको"
+"सिस्टम उपकरणहरू र लाइब्रेरीहरू, किनकि कुनै पनि कुरा मानिसले छनोट गर्ने कुरा होइन भन्ने "
+"कारणले टाढा राखिएको"
 
 msgid "app store"
 msgstr "एप स्टोर"

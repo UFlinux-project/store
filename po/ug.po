@@ -2,6 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: uflinux-software\n"
+"Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: 2026-12-15 00:00+0000\n"
 "Last-Translator: UFLinux contributors\n"
 "Language-Team: Uighur\n"
@@ -17,8 +18,10 @@ msgstr "ھەر بىر رېپوزىتورىيە جاۋاب بەردى"
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
 "\n"
-"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review them for installation.\n"
+"Opens the software store. A component id, or an appstream:// link naming "
+"one, opens\n"
+"that application's page. Open Alpine .apk and .flatpakref files to review "
+"them for installation.\n"
 "\n"
 "Options:\n"
 "  -h, --help           Show this help\n"
@@ -28,8 +31,10 @@ msgid ""
 msgstr ""
 "ئىشلىتىلىشى: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
 "\n"
-" يۇمشاق دېتال دۇكىنىنى ئاچىدۇ. بىر كومپونېنت ID ياكى ئۇنى ئاتايدىغان appstream:// ئۇلىنىشى \n"
-" شۇ ئەپنىڭ بېتىنى ئاچىدۇ. ئورنىتىش ئۈچۈن تەكشۈرۈش مەقسىتىدە Alpine .apk ۋە .flatpakref فايللىرىنى ئاچىڭ.\n"
+" يۇمشاق دېتال دۇكىنىنى ئاچىدۇ. بىر كومپونېنت ID ياكى ئۇنى ئاتايدىغان "
+"appstream:// ئۇلىنىشى \n"
+" شۇ ئەپنىڭ بېتىنى ئاچىدۇ. ئورنىتىش ئۈچۈن تەكشۈرۈش مەقسىتىدە Alpine .apk "
+"ۋە .flatpakref فايللىرىنى ئاچىڭ.\n"
 "\n"
 " تاللاشلار:\n"
 "  -h, --help           بۇ ياردەمنى كۆرسىتىدۇ\n"
@@ -37,17 +42,134 @@ msgstr ""
 "      --show ID        بىر ئەپنىڭ بېتىنى ئاچىدۇ\n"
 "      --install ID     شۇ بېتىنى ئاچىدۇ ۋە ئەپنى ئورنىتىدۇ\n"
 
+#, rust-format
+msgid "This store shows one application at a time, so {list} was left closed."
+msgstr ""
+"بۇ دۇكان بىرلا ۋاقىتتا بىر ئەپنىلا كۆرسىتىدۇ، شۇڭا {list} تاقاق قالدۇرۇلدى."
+
+#, rust-format
+msgid "{word} is not an option this store has; --help lists the ones it does."
+msgstr "{word} بۇ دۇكاندىكى تاللاش ئەمەس؛ بار تاللاشلار --help دا كۆرسىتىلگەن."
+
+#, rust-format
+msgid ""
+"{flag} names an application and needs one after it, as in {flag} "
+"org.gimp.GIMP."
+msgstr ""
+"{flag} ئەپنى كۆرسىتىدۇ، ئۇنىڭدىن كېيىن بىر ئىسىم كېلىشى كېرەك؛ مەسىلەن "
+"{flag} org.gimp.GIMP."
+
+#, rust-format
+msgid "the server answered {status}"
+msgstr "مۇلازىمېتىرنىڭ جاۋابى {status}"
+
+#, rust-format
+msgid "said {type} rather than sending a picture"
+msgstr "رەسىم ئەۋەتىشنىڭ ئورنىغا {type} دېدى"
+
 msgid "Tasks"
 msgstr "ۋەزىپىلەر"
 
 msgid "Loading catalogue"
 msgstr "كاتالوگ يۈكلىنىۋاتىدۇ"
 
+#, rust-format
+msgid "Tasks · {title} · {percent}%"
+msgstr "ۋەزىپىلەر · {title} · {percent}%"
+
+#, rust-format
+msgid "Tasks · {title}"
+msgstr "ۋەزىپىلەر · {title}"
+
+msgid "Tasks · Loading catalogue"
+msgstr "ۋەزىپىلەر · كاتالوگ يۈكلىنىۋاتىدۇ"
+
+msgid "No operations in progress"
+msgstr "داۋاملىشىۋاتقان مەشغۇلات يوق"
+
 msgid "The operation stopped unexpectedly."
 msgstr "ئەمەليەت كۈتۈلمىگەن ھالدا توختىدى."
 
 msgid "Could not start the operation."
 msgstr "ئەمەليەتنى باشلاش مۇمكىن بولمىدى."
+
+msgid "GNU Affero General Public License v3.0"
+msgstr "ئومۇمىي جامەئىيىۋەت ئىجازەتنامىسى GNU Affero v3.0"
+
+msgid "GNU Affero General Public License v3.0 or later"
+msgstr "ئومۇمىي جامەئىيىۋەت ئىجازەتنامىسى GNU Affero v3.0 ياكى كېيىنكى"
+
+msgid "Apache License 2.0"
+msgstr "Apache LICENSE 2.0"
+
+msgid "Artistic License 2.0"
+msgstr "Artistic LICENSE 2.0"
+
+msgid "BSD 2-Clause License"
+msgstr "BSD 2 شەرتلىك ئىجازەتنامە"
+
+msgid "BSD 3-Clause License"
+msgstr "BSD 3 شەرتلىك ئىجازەتنامە"
+
+msgid "Creative Commons Attribution 3.0"
+msgstr "Creative Commons مۇئەللىپنى كۆرسىتىش 3.0"
+
+msgid "Creative Commons Attribution 4.0"
+msgstr "Creative Commons مۇئەللىپنى كۆرسىتىش 4.0"
+
+msgid "Creative Commons Zero v1.0 Universal"
+msgstr "Creative Commons Zero v1.0 ئالەمشارى"
+
+msgid "Eclipse Public License 2.0"
+msgstr "جامەئىيىۋەت ئىجازەتنامىسى Eclipse 2.0"
+
+msgid "European Union Public License 1.2"
+msgstr "جامەئىيىۋەت ئىجازەتنامىسى European Union 1.2"
+
+msgid "GNU Free Documentation License 1.3 or later"
+msgstr "ئەركىن ھۆججەت ئىجازەتنامىسى GNU 1.3 ياكى كېيىنكى"
+
+msgid "GNU General Public License v2.0"
+msgstr "ئومۇمىي جامەئىيىۋەت ئىجازەتنامىسى GNU v2.0"
+
+msgid "GNU General Public License v2.0 or later"
+msgstr "ئومۇمىي جامەئىيىۋەت ئىجازەتنامىسى GNU v2.0 ياكى كېيىنكى"
+
+msgid "GNU General Public License v3.0"
+msgstr "ئومۇمىي جامەئىيىۋەت ئىجازەتنامىسى GNU v3.0"
+
+msgid "GNU General Public License v3.0 or later"
+msgstr "ئومۇمىي جامەئىيىۋەت ئىجازەتنامىسى GNU v3.0 ياكى كېيىنكى"
+
+msgid "ISC License"
+msgstr "ISC LICENSE"
+
+msgid "GNU Lesser General Public License v2.1"
+msgstr "كىچىك ئومۇمىي جامەئىيىۋەت ئىجازەتنامىسى GNU v2.1"
+
+msgid "GNU Lesser General Public License v2.1 or later"
+msgstr "كىچىك ئومۇمىي جامەئىيىۋەت ئىجازەتنامىسى GNU v2.1 ياكى كېيىنكى"
+
+msgid "GNU Lesser General Public License v3.0"
+msgstr "كىچىك ئومۇمىي جامەئىيىۋەت ئىجازەتنامىسى GNU v3.0"
+
+msgid "GNU Lesser General Public License v3.0 or later"
+msgstr "كىچىك ئومۇمىي جامەئىيىۋەت ئىجازەتنامىسى GNU v3.0 ياكى كېيىنكى"
+
+msgid "MIT License"
+msgstr "MIT LICENSE"
+
+msgid "Mozilla Public License 2.0"
+msgstr "جامەئىيىۋەت ئىجازەتنامىسى Mozilla 2.0"
+
+msgid "SIL Open Font License 1.1"
+msgstr "ئوچۇق خەت نۇسخىسى ئىجازەتنامىسى SIL 1.1"
+
+msgid "Public Domain Unlicense"
+msgstr "ئاممىۋىي ئىگىلىكى Unlicense"
+
+msgid "zlib License"
+msgstr "zlib LICENSE"
 
 msgid "Install from File"
 msgstr "فايلدىن ئورنىتىش"
@@ -63,6 +185,9 @@ msgstr "بۇ AppStream ئۇلىنىشى بىر دېتالنى ئېنىقلىما
 
 msgid "Choose a local installation file."
 msgstr "يەرلىك ئورنىتىش فايللىرىدىن بىرنى تاللاڭ."
+
+msgid "The file inspection worker stopped."
+msgstr "ھۆججەت تەكشۈرگۈچ توختاپ قالدى."
 
 msgid "File Could Not Be Opened"
 msgstr "فايل ئېچىلالمىدى"
@@ -107,12 +232,76 @@ msgstr ""
 msgid "Installing {name}"
 msgstr "{name} نى ئورنىتىش"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Installing"
+msgstr "قاچىلىنىۋاتىدۇ"
+
 #, rust-format
 msgid "{name} installed"
 msgstr "{name} ئورنىتىلدى"
 
 msgid "Refreshing installed apps"
 msgstr "ئورنىتىلغان ئەپلەرنى يېڭىلاش"
+
+msgid "Finishing…"
+msgstr "تاماملىنىۋاتىدۇ…"
+
+#, rust-format
+msgid "This APK is built for {architecture}."
+msgstr "بۇ APK {architecture} ئۈچۈن قۇرۇلغان."
+
+#, rust-format
+msgid ""
+"Alpine package {version} ({architecture})\n"
+"Install for all users\n"
+"\n"
+"{summary}"
+msgstr ""
+"Alpine بوغچىسى {version} ({architecture})\n"
+"بارلىق ئىشلەتكۈچىلەرگە قاچىلاش\n"
+"\n"
+"{summary}"
+
+#, rust-format
+msgid ""
+"Flatpak branch {branch}\n"
+"Install for {location}\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"Flatpak تارمىقى {branch}\n"
+"{location} ئۈچۈن قاچىلاش\n"
+"\n"
+"قاچىلاش بۇ ئامبارنى قوشۇشى مۇمكىن:\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may also add this runtime repository:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"قاچىلاش بۇ ئىجرا مۇھىتى ئامبىرىنىمۇ قوشۇشى مۇمكىن:\n"
+"{runtime}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The runtime repository could not be reviewed:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"ئىجرا مۇھىتى ئامبىرىنى تەكشۈرگىلى بولمىدى:\n"
+"{runtime}"
+
+msgid "Choose an Alpine .apk or a .flatpakref file."
+msgstr "Alpine .apk ياكى .flatpakref ھۆججىتىنى تاللاڭ."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Toggle Sidebar"
@@ -144,8 +333,24 @@ msgstr "تۈرلەر"
 msgid "Store"
 msgstr "ساقلاش"
 
+msgid "App Overview"
+msgstr "پروگرامما قىسقىچە تونۇشتۇرۇش"
+
+msgid "Some repositories could not be refreshed. Results may be out of date."
+msgstr "بەزى ئامبارلارنى يېڭىلىغىلى بولمىدى. نەتىجىلە كونا بولۇشى مۇمكىن."
+
 msgid "Retry"
 msgstr "قايتا ئۇرۇنداش"
+
+#, rust-format
+msgid ""
+"The preferences file could not be read, so the defaults are in use: {reason}"
+msgstr ""
+"مايىللىق ھۆججىتىنى ئوقۇغىلى بولمىدى، شۇڭا كۆڭۈلدىكى تەڭشەكلەر "
+"ئىشلىتىلىۋاتىدۇ: {reason}"
+
+msgid "The system service is unavailable. System-wide changes are disabled."
+msgstr "سىستېما مۇلازىمىتى ئىشلەتكىلى بولمايدۇ. سىستېما دەرىجىلىك ئۆزگەرتىشلەر چەكلەنگەن."
 
 msgid ""
 "This app is already installed or unavailable from the configured sources."
@@ -153,11 +358,40 @@ msgstr ""
 "بۇ ئەپ ئاللىقاچان ئورنىتىلغان ياكى كونفىگۇراتسىيە قىلىنغان مەنبەلەردىن "
 "ئېرىشىش مۇمكىن ئەمەس."
 
+#, rust-format
+msgid "No application named {name} is known to this catalogue."
+msgstr "بۇ مۇندەرىجىدە {name} ناملىق ئەپ يوق."
+
 msgid "That application is not in the catalogue any more."
 msgstr "ئۇ ئەپ دېگۈدەك كاتالوگتا يوق."
 
+msgid "Refresh to build the catalogue."
+msgstr "كاتالوگ قۇرۇش ئۈچۈن يېڭىلاڭ."
+
 msgid "Apps and Packages"
 msgstr "ئەپلەر ۋە پاكېتلار"
+
+msgid "Search installed software"
+msgstr "ئورنىتىلغان يۇمشاق دېتال ئىزدەش"
+
+msgid "Search apps and packages"
+msgstr "ئەپ ۋە بوغچا ئىزدەش"
+
+msgid "Search apps"
+msgstr "ئەپ ئىزدەش"
+
+msgid "Search Results"
+msgstr "ئىزدەش نەتىجىلىرى"
+
+# Matched against installed GNOME translation catalogs.
+#, rust-format
+msgid "Remove {name}?"
+msgstr "{name} چىقىرىۋېتىلسۇنمۇ؟"
+
+#, rust-format
+msgid "Remove {name} from {source}? Other installed copies will be kept."
+msgstr ""
+"{name} {source} دىن چىقىرىۋېتىلسۇنمۇ؟ باشقا قاچىلانغان نۇسخىلار ساقلىنىدۇ."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Remove"
@@ -166,14 +400,67 @@ msgstr "چىقىرىۋەت"
 msgid "Another change is still running."
 msgstr "يەنە بىر ئۆزگەرتىش تېخىچە ئىجرا قىلىنىۋاتىدۇ."
 
+#, rust-format
+msgid "Packages: {reason}"
+msgstr "بوغچىلار: {reason}"
+
+#, rust-format
+msgid "System Flatpak: {reason}"
+msgstr "سىستېما Flatpak: {reason}"
+
+msgid "no flatpak applications to update"
+msgstr "يېڭىلايدىغان flatpak ئەپى يوق"
+
+#, rust-format
+msgid "{count} flatpak application updated"
+msgid_plural "{count} flatpak applications updated"
+msgstr[0] "{count} flatpak ئەپ يېڭىلاندى"
+msgstr[1] "{count} flatpak ئەپ يېڭىلاندى"
+
+#, rust-format
+msgid "flatpak: {reason}"
+msgstr "flatpak: {reason}"
+
 msgid "Something else is still running."
 msgstr "باشقا بىر نەرسە تېخىچە ئىجرا قىلىنىۋاتىدۇ."
+
+#, rust-format
+msgid "Adding {url}"
+msgstr "{url} قوشۇلىۋاتىدۇ"
+
+#, rust-format
+msgid "{words} · refresh the catalogue to see what it offers"
+msgstr "{words} · تەمىنلىگەنلىرىنى كۆرۈش ئۈچۈن مۇندەرىجىنى يېڭىلاڭ"
+
+#, rust-format
+msgid "{url} added to your own installation"
+msgstr "{url} شەخسىي قاچىلاشقا قوشۇلدى"
+
+#, rust-format
+msgid "Removing {name}"
+msgstr "{name} چىقىرىۋېتىلىۋاتىدۇ"
+
+#, rust-format
+msgid "{name} removed from your own installation"
+msgstr "{name} شەخسىي قاچىلاشتىن چىقىرىۋېتىلدى"
 
 msgid "Could not save preferences."
 msgstr "ئەۋزەللىكلەرنى ساقلاش مۇمكىن بولمىدى."
 
+msgid "Link copied"
+msgstr "ئۇلانما كۆچۈرۈلدى"
+
 msgid "No launcher was found for this Alpine package."
 msgstr "بۇ Alpine پاكېتى ئۈچۈن ھېچقانداق لانچېر تېپىلمىدى."
+
+#, rust-format
+msgid ""
+"{apps} apps · {packages} packages · {installed} installed · {updates} "
+"updates\n"
+"{size} on disk"
+msgstr ""
+"{apps} ئەپ · {packages} بوغچا · {installed} قاچىلانغان · {updates} يېڭىلاش\n"
+"دىسكىدا {size}"
 
 #, rust-format
 msgid "Catalog updated {date} at {time}"
@@ -217,6 +504,15 @@ msgstr "سىستېما"
 msgid "Sound and video"
 msgstr "ئاۋاز ۋە سىن"
 
+#, rust-format
+msgid "The catalogue could not be updated. {reason}"
+msgstr "مۇندەرىجىنى يېڭىلىغىلى بولمىدى. {reason}"
+
+msgid ""
+"One place for applications and system tools, whether they come from apk "
+"repositories or from flatpak."
+msgstr "ئەپلەر ۋە سىستېما قوراللىرى ئۈچۈن بىر ئورۇن، ئۇ apk رېپوزىتورىيەسىدىن ياكى flatpak تىن كەلسىمۇ ئوخشاش."
+
 # Matched against installed GNOME translation catalogs.
 msgid "Application"
 msgstr "پىروگرامما"
@@ -224,6 +520,9 @@ msgstr "پىروگرامما"
 # Matched against installed GNOME translation catalogs.
 msgid "Open"
 msgstr "ئاچ"
+
+msgid "Copy link"
+msgstr "ئۇلانمىنى كۆچۈر"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Source"
@@ -233,8 +532,19 @@ msgstr "مەنبە"
 msgid "Screenshots"
 msgstr "ئېكران كۆرۈنۈشى"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Previous screenshot"
+msgstr "ئالدىنقى ئېكران كۆچۈرمىسى"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Next screenshot"
+msgstr "كېيىنكى ئېكران كۆچۈرمىسى"
+
 msgid "About this app"
 msgstr "بۇ ئەپ توغرىسىدا"
+
+msgid "Select a copy to manage it."
+msgstr "باشقۇرۇش ئۈچۈن بىر كۆچۈرمە تاللاڭ."
 
 msgid "Installed Copies"
 msgstr "ئورنىتىلغان نۇسخىلار"
@@ -242,11 +552,68 @@ msgstr "ئورنىتىلغان نۇسخىلار"
 msgid "Technical Details"
 msgstr "تېخنىكىلىق تەپسىلاتلار"
 
+msgid "Already installed from another remote"
+msgstr "يەنە بىر يىراقتىكى مەنبەدىن ئاللىبۇرۇن ئورنىتىلغان"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Update"
+msgstr "يېڭىلاش"
+
+msgid "Install Another Copy"
+msgstr "يەنە بىر كۆچۈرمىنى ئورنىتىش"
+
 msgid "Screenshot unavailable"
 msgstr "ئېكران سۈرىتى مۇمكىن ئەمەس"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Update available"
+msgstr "يېڭىلاش بار"
+
+msgid "Kind"
+msgstr "تۈرى"
+
+msgid "Keywords"
+msgstr "ئاچقۇچلۇق سۆزلەر"
+
+msgid "License"
+msgstr "ئىجازەتنامە"
+
+msgid "Homepage"
+msgstr "باش بەت"
+
+msgid "Commands"
+msgstr "بۇيرۇقلار"
+
+msgid "Packages"
+msgstr "پاكېتلار"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Application ID"
+msgstr "ئەپ كىملىكى"
+
+msgid "Find your next app for UFlinux."
+msgstr "UFlinux ئۈچۈن كېيىنكى ئەپىڭىزنى تېپىڭ."
+
+msgid "Featured Apps"
+msgstr "تاللانما ئەپلەر"
+
+msgid "Loading applications"
+msgstr "ئەپلەر يۈكلىنىۋاتىدۇ"
+
+msgid "The catalogue is being read."
+msgstr "كاتالوگ ئوقۇلۇۋاتىدۇ."
+
 msgid "Refresh Catalogue"
 msgstr "كاتالوگنى يېڭىلاڭ"
+
+msgid "This is taking longer than usual. A mirror may be slow or offline."
+msgstr "بۇ ئادەتتىكىدىن كۆپرەك ۋاقىت ئالدى. بىر كۆزگە ئاستا ياكى سۆنگەن بولۇشى مۇمكىن."
+
+msgid "No applications found"
+msgstr "ھېچقانداق ئەپ تېپىلمىدى"
+
+msgid "Try a different search or category."
+msgstr "باشقىچە ئىزدەشنى ياكى تۈرنى سىناپ بېقىڭ."
 
 msgid "No apps available"
 msgstr "ھېچقانداق ئەپ مۇمكىن ئەمەس"
@@ -254,6 +621,15 @@ msgstr "ھېچقانداق ئەپ مۇمكىن ئەمەس"
 msgid "Refresh the catalogue or check your repositories in Manage."
 msgstr ""
 "كاتالوگنى يېڭىلاڭ ياكى باشقۇرۇش بۆلۈمىدىكى رېپوزىتورىيەلىرىڭىزنى تەكشۈرۈڭ."
+
+msgid "Nothing installed yet"
+msgstr "ھازىرچە ھېچنەرسە ئورنىتىلمىدى"
+
+msgid ""
+"Applications you install appear here, with the version that is on the "
+"machine."
+msgstr ""
+"سىز ئورنىتقان ئەپلەر، بۇ ئۈسكۈنىدە بار بولغان نەشرى بىلەن بۇ يەردە كۆرىنىدۇ."
 
 # Matched against installed GNOME translation catalogs.
 msgid "No Results Found"
@@ -265,8 +641,19 @@ msgstr "باشقىچە ئىزدەشنى سىناپ بېقىڭ."
 msgid "The catalogue has not been built yet"
 msgstr "كاتالوگ تېخى قۇرۇلمىدى"
 
+msgid ""
+"The store reads one file that a first refresh writes. Nothing has been "
+"downloaded and nothing has been installed yet."
+msgstr "دۇكان تۇنجى يېڭىلاش يازغان بىر ھۆججەتنى ئوقۇيدۇ. ھازىرچە ھېچنەرسە چۈشۈرۈلمىدى ۋە ئورنىتىلمىدى."
+
 msgid "Build the catalogue now"
 msgstr "كاتالوگنى ھازىر قۇرۇڭ"
+
+msgid "Check for updates to build the catalogue."
+msgstr "كاتالوگ قۇرۇش ئۈچۈن يېڭىلاشلارنى تەكشۈرۈڭ."
+
+msgid "Press the button below to build it."
+msgstr "قۇرۇش ئۈچۈن ئاستىدىكى كۇنۇپكىنى بېسىڭ."
 
 #, rust-format
 msgid "{count} result"
@@ -327,8 +714,24 @@ msgstr ""
 "كىرگەندە، تورغا چىققاندىن كېيىن. سىز يەنە قولدا يېڭىلاشنى ئېلىپ بارسىڭىز "
 "بولىدۇ."
 
+msgid "Managed by UFlinux · enabled"
+msgstr "UFlinux تەرىپىدىن باشقۇرۇلىدۇ · قوزغىتىلغان"
+
+msgid "Managed by UFlinux · off"
+msgstr "UFlinux تەرىپىدىن باشقۇرۇلىدۇ · ئۆچۈرۈلگەن"
+
+#, rust-format
+msgid "{key} · {origin} · managed by the system"
+msgstr "{key} · {origin} · سىستېما تەرىپىدىن باشقۇرۇلىدۇ"
+
 msgid "Flatpak installs"
 msgstr "Flatpak ئورنىتىش"
+
+msgid "All users"
+msgstr "بارلىق ئىشلەتكۈچىلەر"
+
+msgid "Only me"
+msgstr "پەقەت مەن"
 
 msgid "Check for available updates"
 msgstr "مەۋجۇت يېڭىلاشلارنى تەكشۈرۈڭ"
@@ -336,14 +739,109 @@ msgstr "مەۋجۇت يېڭىلاشلارنى تەكشۈرۈڭ"
 msgid "Check for updates"
 msgstr "يېڭىلاشلارنى تەكشۈرۈڭ"
 
+msgid "Everything is up to date"
+msgstr "ھەممىسى يېڭىلاندى"
+
+msgid "The next refresh will tell you if that stops being true."
+msgstr "كېيىنكى يېڭىلاشتا بۇنىڭ ئۆزگىرىپ-ئۆزگىرمىگىنى بىلەلەيسىز."
+
+# Matched against installed GNOME translation catalogs.
+msgid "Update All"
+msgstr "ھەممىنى يېڭىلاش"
+
 msgid "No updates confirmed"
 msgstr "يېڭىلاش ئىسپاتلانمىدى"
 
 msgid "Nothing to update"
 msgstr "يېڭىلىنىدىغان ھېچنەرسە يوق"
 
+#, rust-format
+msgid "{updates} · {size} to download"
+msgstr "{updates} · چۈشۈرۈشكە {size}"
+
+#, rust-format
+msgid "{base} · {sources} did not answer"
+msgstr "{base} · {sources} جاۋاب بەرمىدى"
+
+#, rust-format
+msgid "{entries} entries · {updates} with an update · {size} read · {took}"
+msgstr "{entries} تۈر · {updates} يېڭىلاش بار · {size} ئوقۇلدى · {took}"
+
+msgid "Refresh failed"
+msgstr "يېڭىلاش مەغلۇپ بولدى"
+
+#, rust-format
+msgid ""
+"the refresh helper is not installed at {path}, so the catalogue cannot be "
+"rebuilt"
+msgstr ""
+"يېڭىلاش ياردەمچىسى {path} دا قاچىلانمىغان، شۇڭا مۇندەرىجىنى قايتا قۇرغىلى "
+"بولمايدۇ"
+
+#, rust-format
+msgid "the refresh helper exited with {status}"
+msgstr "يېڭىلاش ياردەمچىسى {status} بىلەن ئاخىرلاشتى"
+
+#, rust-format
+msgid "{error}; the first 200 bytes were: {bytes}"
+msgstr "{error}؛ دەسلەپكى 200 بايت: {bytes}"
+
+#, rust-format
+msgid "version {version} · {size} to download · {origin}"
+msgstr "{version} نەشرى · چۈشۈرۈشكە {size} · {origin}"
+
+#, rust-format
+msgid "version {version} · {size} to download · {origin} · {scope}"
+msgstr "{version} نەشرى · چۈشۈرۈشكە {size} · {origin} · {scope}"
+
+#, rust-format
+msgid ""
+"version {installed} installed{installation} · {available} available · {size}"
+msgstr "{installed} نەشرى قاچىلانغان{installation} · {available} بار · {size}"
+
+#, rust-format
+msgid "version {installed} installed{installation} · {size} on disk"
+msgstr "{installed} نەشرى قاچىلانغان{installation} · دىسكىدا {size}"
+
+# Matched against installed GNOME translation catalogs.
+msgid "System tool"
+msgstr "سىستېما قورالى"
+
+msgid "Component"
+msgstr "تەركىبىي قىسىم"
+
 msgid "Search applications"
 msgstr "ئەپلەرنى ئىزدەڭ"
+
+#, rust-format
+msgid ""
+"cannot reach the privileged helper ({reason}), so nothing can be installed"
+msgstr ""
+"ئىمتىيازلىق ياردەمچىگە ({reason}) ئۇلىنالمىدى، شۇڭا ھېچنېمە قاچىلىغىلى "
+"بولمايدۇ"
+
+msgid "The system helper is unavailable."
+msgstr "سىستېما ياردەمچىسى ئىشلەتكىلى بولمايدۇ."
+
+msgid "Invalid reply from the system helper."
+msgstr "سىستېما ياردەمچىسىدىن كەلگەن ئىناۋەتسىز جاۋاب."
+
+msgid "no system flatpak applications to update"
+msgstr "يېڭىلايدىغان سىستېما flatpak ئەپى يوق"
+
+#, rust-format
+msgid "{count} system flatpak application updated"
+msgid_plural "{count} system flatpak applications updated"
+msgstr[0] "{count} سىستېما flatpak ئەپى يېڭىلاندى"
+msgstr[1] "{count} سىستېما flatpak ئەپى يېڭىلاندى"
+
+#, rust-format
+msgid ""
+"{bus} is not on the system bus: install uflinux-software-system to make "
+"changes"
+msgstr ""
+"{bus} سىستېما ئاپتوبۇسىدا ئەمەس: ئۆزگەرتىش ئۈچۈن uflinux-software-system نى "
+"قاچىلاڭ"
 
 msgid "App store"
 msgstr "ئەپ دۇكىنى"
@@ -409,15 +907,15 @@ msgid ""
 msgstr ""
 "بۇ ماشىناغا نېمىلەرنى قويغىلى بولىدىغانلىقىنىڭ بىر تىزىملىكى، ئۇ قايسى "
 "رېپوزىتوردىن كەلگەن بولسىمۇ. بىردىن كۆپ مەنبە تەرىپىدىن تەكلىپ قىلىنغان ئەپ "
-"بىر يېزىق بولۇپ، ئۇنى قەيەرگە ئېلىش تاللاشلىرى بار؛ يېزىقتا ئۇ قايسى مەنبەنى"
-" ئىشلىتىدىغانلىقى ۋە نېمە ئۈچۈن ئىشلىتىدىغانلىق"
+"بىر يېزىق بولۇپ، ئۇنى قەيەرگە ئېلىش تاللاشلىرى بار؛ يېزىقتا ئۇ قايسى مەنبەنى "
+"ئىشلىتىدىغانلىقى ۋە نېمە ئۈچۈن ئىشلىتىدىغانلىق"
 
 msgid ""
 "The store answers appstream:// links. A link naming a component id, from a "
 "website or from another program, opens that application's page here rather "
 "than being handed to a browser, and the command line takes the same "
-"reference; an id this machine's catalogue does not know is answered by saying"
-" so, on the page you were already looking at."
+"reference; an id this machine's catalogue does not know is answered by "
+"saying so, on the page you were already looking at."
 msgstr ""
 "دۇكان appstream:// ئۇلانمىلىرىغا جاۋاب بېرىدۇ. توربېكەتتىن ياكى باشقا "
 "پروگراممىدىن كەلگەن، component id نامىنى كۆرسىتىدىغان ئۇلانما شۇ دەستۇرنىڭ "
@@ -443,8 +941,8 @@ msgid ""
 "A flatpak application can instead be installed for the current user only, in "
 "that user's own installation, with no authorisation asked for"
 msgstr ""
-"flatpak دەستۇرى ئورنىغا پەقەت نۆۋەتتىكى ئىشلەتكۈچى ئۈچۈنلا، شۇ ئىشلەتكۈچىنىڭ"
-" ئۆز ئورنىتىلىشىدا ئورنىتىلسا بولىدۇ، رۇخسەت سورالمايدۇ."
+"flatpak دەستۇرى ئورنىغا پەقەت نۆۋەتتىكى ئىشلەتكۈچى ئۈچۈنلا، شۇ ئىشلەتكۈچىنىڭ "
+"ئۆز ئورنىتىلىشىدا ئورنىتىلسا بولىدۇ، رۇخسەت سورالمايدۇ."
 
 msgid "An updates page listing what has a newer version and where from"
 msgstr ""

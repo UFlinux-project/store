@@ -4,7 +4,7 @@ POS := $(sort $(wildcard *.po))
 .PHONY: pot update check install $(DOMAIN).pot
 pot: $(DOMAIN).pot
 $(DOMAIN).pot:
-	xgettext --from-code=UTF-8 --package-name=$(DOMAIN) --add-comments=Translators: --no-location -L Rust -ktr -kmark -kgroup:1 -kgroup:2 -ktranslate -ktrn:1,2 -ktrc:1c,2 -o $@ $$(find ../crates/uflinux-software/src ../crates/uflinux-software-refresh/src -name "*.rs" | LC_ALL=C sort)
+	xgettext --from-code=UTF-8 --package-name=$(DOMAIN) --add-comments=Translators: --no-location -L Rust -ktr -kmark -kgroup:1 -ktranslate -ktrn:1,2 -ktrc:1c,2 -o $@ $$(find ../crates/uflinux-software/src ../crates/uflinux-software-refresh/src -name "*.rs" | LC_ALL=C sort)
 	xgettext --from-code=UTF-8 --package-name=$(DOMAIN) --add-comments=Translators: --no-location -j -L Desktop -o $@ ../data/org.uflinux.Software.desktop
 	xgettext --its=its/metadata.its --from-code=UTF-8 --no-location -j -o $@ ../data/org.uflinux.software.policy
 	xgettext --its=its/metadata.its --from-code=UTF-8 --no-location -j -o $@ ../data/org.uflinux.Software.metainfo.xml

@@ -2,6 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: uflinux-software\n"
+"Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: 2026-12-15 00:00+0000\n"
 "Last-Translator: UFLinux contributors\n"
 "Language-Team: Estonian\n"
@@ -17,8 +18,10 @@ msgstr "kõik hoidlad vastas"
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
 "\n"
-"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review them for installation.\n"
+"Opens the software store. A component id, or an appstream:// link naming "
+"one, opens\n"
+"that application's page. Open Alpine .apk and .flatpakref files to review "
+"them for installation.\n"
 "\n"
 "Options:\n"
 "  -h, --help           Show this help\n"
@@ -28,8 +31,10 @@ msgid ""
 msgstr ""
 "Kasutus: uflinux-software [VALIK…] [appstream://COMPONENT | FAIL…]\n"
 "\n"
-"Ava tarkvara pood. Komponendi id või appstream://-link, mis seda nimetab, avab\n"
-"selle rakenduse lehe. Ava Alpine .apk ja .flatpakref failid, et neid paigaldamiseks läbi vaadata.\n"
+"Ava tarkvara pood. Komponendi id või appstream://-link, mis seda nimetab, "
+"avab\n"
+"selle rakenduse lehe. Ava Alpine .apk ja .flatpakref failid, et neid "
+"paigaldamiseks läbi vaadata.\n"
 "\n"
 "Valikud:\n"
 "  -h, --help           Näita seda abi\n"
@@ -37,17 +42,136 @@ msgstr ""
 "      --show ID        Ava ühe rakenduse leht\n"
 "      --install ID     Ava see leht ja paigalda rakendus\n"
 
+#, rust-format
+msgid "This store shows one application at a time, so {list} was left closed."
+msgstr ""
+"See tarkvara pood kuvab korraga ühe rakenduse, seega jäi {list} suletuks."
+
+#, rust-format
+msgid "{word} is not an option this store has; --help lists the ones it does."
+msgstr ""
+"{word} pole selles poes saadaval valik; saadaolevad valikud on loetletud "
+"käsuga --help."
+
+#, rust-format
+msgid ""
+"{flag} names an application and needs one after it, as in {flag} "
+"org.gimp.GIMP."
+msgstr ""
+"{flag} määrab rakenduse ja sellele peab järgnema rakendus, nagu käsus {flag} "
+"org.gimp.GIMP."
+
+#, rust-format
+msgid "the server answered {status}"
+msgstr "server vastas: {status}"
+
+#, rust-format
+msgid "said {type} rather than sending a picture"
+msgstr "saatis pildi asemel {type}"
+
 msgid "Tasks"
 msgstr "Ülesanded"
 
 msgid "Loading catalogue"
 msgstr "Kataloogi laadimine"
 
+#, rust-format
+msgid "Tasks · {title} · {percent}%"
+msgstr "Tööd · {title} · {percent}%"
+
+#, rust-format
+msgid "Tasks · {title}"
+msgstr "Tööd · {title}"
+
+msgid "Tasks · Loading catalogue"
+msgstr "Tööd · Kataloogi laadimine"
+
+msgid "No operations in progress"
+msgstr "Ühtegi toimingut pole pooleli"
+
 msgid "The operation stopped unexpectedly."
 msgstr "Toiming peatus ootamatult."
 
 msgid "Could not start the operation."
 msgstr "Toimingut ei saanud käivitada."
+
+msgid "GNU Affero General Public License v3.0"
+msgstr "GNU Affero Üldine Avalik Litsents v3.0"
+
+msgid "GNU Affero General Public License v3.0 or later"
+msgstr "GNU Affero Üldine Avalik Litsents v3.0 või uuem"
+
+msgid "Apache License 2.0"
+msgstr "Apache’i litsents 2.0"
+
+msgid "Artistic License 2.0"
+msgstr "Artisticu litsents 2.0"
+
+msgid "BSD 2-Clause License"
+msgstr "BSD 2 klausliga litsents"
+
+msgid "BSD 3-Clause License"
+msgstr "BSD 3 klausliga litsents"
+
+msgid "Creative Commons Attribution 3.0"
+msgstr "Creative Commonsi nimetamine 3.0"
+
+msgid "Creative Commons Attribution 4.0"
+msgstr "Creative Commonsi nimetamine 4.0"
+
+msgid "Creative Commons Zero v1.0 Universal"
+msgstr "Creative Commons Zero v1.0 universaalne"
+
+msgid "Eclipse Public License 2.0"
+msgstr "Eclipse’i avalik litsents 2.0"
+
+msgid "European Union Public License 1.2"
+msgstr "European Unioni avalik litsents 1.2"
+
+msgid "GNU Free Documentation License 1.3 or later"
+msgstr "GNU vaba dokumentatsiooni litsents 1.3 või uuem"
+
+msgid "GNU General Public License v2.0"
+msgstr "GNU Üldine Avalik Litsents v2.0"
+
+msgid "GNU General Public License v2.0 or later"
+msgstr "GNU Üldine Avalik Litsents v2.0 või uuem"
+
+msgid "GNU General Public License v3.0"
+msgstr "GNU Üldine Avalik Litsents v3.0"
+
+msgid "GNU General Public License v3.0 or later"
+msgstr "GNU Üldine Avalik Litsents v3.0 või uuem"
+
+msgid "ISC License"
+msgstr "ISC litsents"
+
+msgid "GNU Lesser General Public License v2.1"
+msgstr "GNU väiksem üldine avalik litsents v2.1"
+
+msgid "GNU Lesser General Public License v2.1 or later"
+msgstr "GNU väiksem üldine avalik litsents v2.1 või uuem"
+
+msgid "GNU Lesser General Public License v3.0"
+msgstr "GNU väiksem üldine avalik litsents v3.0"
+
+msgid "GNU Lesser General Public License v3.0 or later"
+msgstr "GNU väiksem üldine avalik litsents v3.0 või uuem"
+
+msgid "MIT License"
+msgstr "MIT-i litsents"
+
+msgid "Mozilla Public License 2.0"
+msgstr "Mozilla avalik litsents 2.0"
+
+msgid "SIL Open Font License 1.1"
+msgstr "SIL-i avatud fondi litsents 1.1"
+
+msgid "Public Domain Unlicense"
+msgstr "Paldvaldis Unlicense"
+
+msgid "zlib License"
+msgstr "zlibi litsents"
 
 msgid "Install from File"
 msgstr "Paigalda failist"
@@ -63,6 +187,9 @@ msgstr "See AppStream link ei tuvasta rakendust."
 
 msgid "Choose a local installation file."
 msgstr "Vali kohalik paigaldusfail."
+
+msgid "The file inspection worker stopped."
+msgstr "Faili kontrollimise tööline peatus."
 
 msgid "File Could Not Be Opened"
 msgstr "Faili ei saanud avada"
@@ -104,12 +231,76 @@ msgstr "Teine muudatus on käimas. Proovi faili uuesti avada, kui see lõpeb."
 msgid "Installing {name}"
 msgstr "Paigaldatakse {name}"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Installing"
+msgstr "Paigaldamine"
+
 #, rust-format
 msgid "{name} installed"
 msgstr "{name} paigaldatud"
 
 msgid "Refreshing installed apps"
 msgstr "Paigaldatud rakenduste värskendamine"
+
+msgid "Finishing…"
+msgstr "Lõpetamine…"
+
+#, rust-format
+msgid "This APK is built for {architecture}."
+msgstr "See APK on loodud arhitektuuri {architecture} jaoks."
+
+#, rust-format
+msgid ""
+"Alpine package {version} ({architecture})\n"
+"Install for all users\n"
+"\n"
+"{summary}"
+msgstr ""
+"Alpine'i pakett {version} ({architecture})\n"
+"Paigalda kõigile kasutajatele\n"
+"\n"
+"{summary}"
+
+#, rust-format
+msgid ""
+"Flatpak branch {branch}\n"
+"Install for {location}\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"Flatpaki haru {branch}\n"
+"Paigalda asukohta {location}\n"
+"\n"
+"Paigaldamine võib lisada selle hoidla:\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may also add this runtime repository:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Paigaldamine võib lisada ka selle käituskeskkonna hoidla:\n"
+"{runtime}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The runtime repository could not be reviewed:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Käitusaja hoidlat ei saanud üle vaadata:\n"
+"{runtime}"
+
+msgid "Choose an Alpine .apk or a .flatpakref file."
+msgstr "Vali Alpine .apk või .flatpakref fail."
 
 msgid "Toggle Sidebar"
 msgstr "Küljepaneeli lülitamine"
@@ -139,8 +330,23 @@ msgstr "Kategooriad"
 msgid "Store"
 msgstr "Pood"
 
+msgid "App Overview"
+msgstr "Rakenduse ülevaade"
+
+msgid "Some repositories could not be refreshed. Results may be out of date."
+msgstr "Mõnda pakettide hoidlat ei õnnestunud värskendada. Tulemused võivad olla vananenud."
+
 msgid "Retry"
 msgstr "Proovi uuesti"
+
+#, rust-format
+msgid ""
+"The preferences file could not be read, so the defaults are in use: {reason}"
+msgstr ""
+"Eelistuste faili ei saanud lugeda, seega kasutatakse vaikeväärtusi: {reason}"
+
+msgid "The system service is unavailable. System-wide changes are disabled."
+msgstr "Süsteemiteenus pole saadaval. Süsteemiülesed muudatused on keelatud."
 
 msgid ""
 "This app is already installed or unavailable from the configured sources."
@@ -148,11 +354,40 @@ msgstr ""
 "See rakendus on juba paigaldatud või pole konfigureeritud allikatest "
 "saadaval."
 
+#, rust-format
+msgid "No application named {name} is known to this catalogue."
+msgstr "See kataloog ei tunne rakendust nimega {name}."
+
 msgid "That application is not in the catalogue any more."
 msgstr "See rakendus ei ole enam kataloogis."
 
+msgid "Refresh to build the catalogue."
+msgstr "Värskenda kataloogi koostamiseks."
+
 msgid "Apps and Packages"
 msgstr "Rakendused ja paketid"
+
+msgid "Search installed software"
+msgstr "Otsi installitud tarkvara"
+
+msgid "Search apps and packages"
+msgstr "Otsi rakendusi ja pakette"
+
+msgid "Search apps"
+msgstr "Otsi rakendusi"
+
+msgid "Search Results"
+msgstr "Otsingutulemused"
+
+# Matched against installed GNOME translation catalogs.
+#, rust-format
+msgid "Remove {name}?"
+msgstr "Kas eemaldada {name}?"
+
+#, rust-format
+msgid "Remove {name} from {source}? Other installed copies will be kept."
+msgstr ""
+"Kas eemaldada {name} allikast {source}? Muud paigaldatud koopiad säilivad."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Remove"
@@ -161,14 +396,68 @@ msgstr "Eemalda"
 msgid "Another change is still running."
 msgstr "Teine muudatus on endiselt käiv."
 
+#, rust-format
+msgid "Packages: {reason}"
+msgstr "Paketid: {reason}"
+
+#, rust-format
+msgid "System Flatpak: {reason}"
+msgstr "Süsteemi Flatpak: {reason}"
+
+msgid "no flatpak applications to update"
+msgstr "uuendamist vajavaid Flatpaki rakendusi pole"
+
+#, rust-format
+msgid "{count} flatpak application updated"
+msgid_plural "{count} flatpak applications updated"
+msgstr[0] "uuendati {count} Flatpaki rakendus"
+msgstr[1] "uuendati {count} Flatpaki rakendust"
+
+#, rust-format
+msgid "flatpak: {reason}"
+msgstr "flatpak: {reason}"
+
 msgid "Something else is still running."
 msgstr "Mõni muu protsess on endiselt käiv."
+
+#, rust-format
+msgid "Adding {url}"
+msgstr "Lisatakse {url}"
+
+#, rust-format
+msgid "{words} · refresh the catalogue to see what it offers"
+msgstr "{words} · värskenda kataloogi, et näha selle pakutavat"
+
+#, rust-format
+msgid "{url} added to your own installation"
+msgstr "{url} lisati sinu isiklikku paigaldusse"
+
+#, rust-format
+msgid "Removing {name}"
+msgstr "Eemaldatakse {name}"
+
+#, rust-format
+msgid "{name} removed from your own installation"
+msgstr "{name} eemaldati sinu isiklikust paigaldusest"
 
 msgid "Could not save preferences."
 msgstr "Eelistusi ei saanud salvestada."
 
+msgid "Link copied"
+msgstr "Link kopeeritud"
+
 msgid "No launcher was found for this Alpine package."
 msgstr "Selle Alpine paketi käivitajat ei leitud."
+
+#, rust-format
+msgid ""
+"{apps} apps · {packages} packages · {installed} installed · {updates} "
+"updates\n"
+"{size} on disk"
+msgstr ""
+"{apps} rakendust · {packages} paketti · {installed} paigaldatud · {updates} "
+"uuendust\n"
+"{size} kettal"
 
 #, rust-format
 msgid "Catalog updated {date} at {time}"
@@ -207,12 +496,24 @@ msgstr "Süsteem"
 msgid "Sound and video"
 msgstr "Heli ja video"
 
+#, rust-format
+msgid "The catalogue could not be updated. {reason}"
+msgstr "Kataloogi ei saanud uuendada. {reason}"
+
+msgid ""
+"One place for applications and system tools, whether they come from apk "
+"repositories or from flatpak."
+msgstr "Üks koht rakendustele ja süsteemitööriistadele, olenemata sellest, kas need pärinevad apk hoidlatest või flatpakist."
+
 # Matched against installed GNOME translation catalogs.
 msgid "Application"
 msgstr "Rakendus"
 
 msgid "Open"
 msgstr "Ava"
+
+msgid "Copy link"
+msgstr "Kopeeri link"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Source"
@@ -222,8 +523,19 @@ msgstr "Allikas"
 msgid "Screenshots"
 msgstr "Ekraanipildid"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Previous screenshot"
+msgstr "Eelmine ekraanipilt"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Next screenshot"
+msgstr "Järgmine ekraanipilt"
+
 msgid "About this app"
 msgstr "Selle rakenduse teave"
+
+msgid "Select a copy to manage it."
+msgstr "Haldamiseks vali koopia."
 
 msgid "Installed Copies"
 msgstr "Paigaldatud koopia"
@@ -232,17 +544,80 @@ msgstr "Paigaldatud koopia"
 msgid "Technical Details"
 msgstr "Tehnilised üksikasjad"
 
+msgid "Already installed from another remote"
+msgstr "Juba paigaldatud teisest kaughoidlast"
+
+msgid "Update"
+msgstr "Värskenda"
+
+msgid "Install Another Copy"
+msgstr "Paigalda veel üks koopia"
+
 msgid "Screenshot unavailable"
 msgstr "Ekraanipilt pole saadaval"
 
+msgid "Update available"
+msgstr "Uuendus on saadaval"
+
+msgid "Kind"
+msgstr "Liik"
+
+msgid "Keywords"
+msgstr "Märksõnad"
+
+msgid "License"
+msgstr "Litsents"
+
+msgid "Homepage"
+msgstr "Koduleht"
+
+msgid "Commands"
+msgstr "Käsud"
+
+msgid "Packages"
+msgstr "Paketid"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Application ID"
+msgstr "Rakenduse ID"
+
+msgid "Find your next app for UFlinux."
+msgstr "Leia oma järgmine rakendus UFlinuxile."
+
+msgid "Featured Apps"
+msgstr "Soovitatud rakendused"
+
+msgid "Loading applications"
+msgstr "Rakenduste laadimine"
+
+msgid "The catalogue is being read."
+msgstr "Kataloogi loetakse."
+
 msgid "Refresh Catalogue"
 msgstr "Kataloogi värskendamine"
+
+msgid "This is taking longer than usual. A mirror may be slow or offline."
+msgstr "See võtab tavapärasest rohkem aega. Peegel võib olla aeglane või võrguta."
+
+msgid "No applications found"
+msgstr "Rakendusi ei leitud"
+
+msgid "Try a different search or category."
+msgstr "Proovi teist otsingut või kategooriat."
 
 msgid "No apps available"
 msgstr "Rakendused pole saadaval"
 
 msgid "Refresh the catalogue or check your repositories in Manage."
 msgstr "Värskenda kataloogi või kontrolli haldusvaates oma hoidlaid."
+
+msgid "Nothing installed yet"
+msgstr "Pole veel midagi paigaldatud"
+
+msgid ""
+"Applications you install appear here, with the version that is on the "
+"machine."
+msgstr "Paigaldatud rakendused kuvatakse siin koos masinas oleva versiooniga."
 
 msgid "No Results Found"
 msgstr "Tulemusi ei leitud"
@@ -253,8 +628,19 @@ msgstr "Proovi teist otsingut."
 msgid "The catalogue has not been built yet"
 msgstr "Kataloogi pole veel loodud"
 
+msgid ""
+"The store reads one file that a first refresh writes. Nothing has been "
+"downloaded and nothing has been installed yet."
+msgstr "Pood loeb ühte faili, mille kirjutab esimene värskendus. Midagi pole veel allalaaditud ega paigaldatud."
+
 msgid "Build the catalogue now"
 msgstr "Koosta kataloog kohe"
+
+msgid "Check for updates to build the catalogue."
+msgstr "Kataloogi koostamiseks küsi uuendusi."
+
+msgid "Press the button below to build it."
+msgstr "Selle koostamiseks vajuta allpool olevat nuppu."
 
 #, rust-format
 msgid "{count} result"
@@ -314,8 +700,24 @@ msgstr "Küsi uuendustest taustal"
 msgid "At login, once you’re online. You can also refresh manually."
 msgstr "Sisselogimisel, kui olete veebis. Saate värskendada ka käsitsi."
 
+msgid "Managed by UFlinux · enabled"
+msgstr "UFlinuxi hallatav · lubatud"
+
+msgid "Managed by UFlinux · off"
+msgstr "UFlinuxi hallatav · välja lülitatud"
+
+#, rust-format
+msgid "{key} · {origin} · managed by the system"
+msgstr "{key} · {origin} · süsteemi hallatav"
+
 msgid "Flatpak installs"
 msgstr "Flatpak paigaldust"
+
+msgid "All users"
+msgstr "Kõik kasutajad"
+
+msgid "Only me"
+msgstr "Ainult mina"
 
 msgid "Check for available updates"
 msgstr "Küsi saadavate uuenduste järele"
@@ -324,14 +726,109 @@ msgstr "Küsi saadavate uuenduste järele"
 msgid "Check for updates"
 msgstr "Uuenduste küsimine"
 
+msgid "Everything is up to date"
+msgstr "Kõik on ajakohane"
+
+msgid "The next refresh will tell you if that stops being true."
+msgstr "Järgmine värskendus annab teada, kui see enam nii pole."
+
+msgid "Update All"
+msgstr "Värskenda kõik"
+
 msgid "No updates confirmed"
 msgstr "Uuendusi ei kinnitatud"
 
 msgid "Nothing to update"
 msgstr "Uuendada pole midagi"
 
+#, rust-format
+msgid "{updates} · {size} to download"
+msgstr "{updates} · allalaadimiseks {size}"
+
+#, rust-format
+msgid "{base} · {sources} did not answer"
+msgstr "{base} · {sources} ei vastanud"
+
+#, rust-format
+msgid "{entries} entries · {updates} with an update · {size} read · {took}"
+msgstr "{entries} kirjet · {updates} uuendusega · loeti {size} · {took}"
+
+msgid "Refresh failed"
+msgstr "Värskendamine ebaõnnestus"
+
+#, rust-format
+msgid ""
+"the refresh helper is not installed at {path}, so the catalogue cannot be "
+"rebuilt"
+msgstr ""
+"värskendustööriist pole asukohta {path} paigaldatud, seega ei saa kataloogi "
+"uuesti luua"
+
+#, rust-format
+msgid "the refresh helper exited with {status}"
+msgstr "värskendustööriist lõpetas olekuga {status}"
+
+#, rust-format
+msgid "{error}; the first 200 bytes were: {bytes}"
+msgstr "{error}; esimesed 200 baiti olid: {bytes}"
+
+#, rust-format
+msgid "version {version} · {size} to download · {origin}"
+msgstr "versioon {version} · allalaadimiseks {size} · {origin}"
+
+#, rust-format
+msgid "version {version} · {size} to download · {origin} · {scope}"
+msgstr "versioon {version} · allalaadimiseks {size} · {origin} · {scope}"
+
+#, rust-format
+msgid ""
+"version {installed} installed{installation} · {available} available · {size}"
+msgstr ""
+"versioon {installed} paigaldatud{installation} · {available} saadaval · "
+"{size}"
+
+#, rust-format
+msgid "version {installed} installed{installation} · {size} on disk"
+msgstr "versioon {installed} paigaldatud{installation} · {size} kettal"
+
+msgid "System tool"
+msgstr "Süsteemi tööriist"
+
+msgid "Component"
+msgstr "Komponent"
+
 msgid "Search applications"
 msgstr "Otsi rakendusi"
+
+#, rust-format
+msgid ""
+"cannot reach the privileged helper ({reason}), so nothing can be installed"
+msgstr ""
+"ei saa ühendust õigustega abiprogrammiga ({reason}), seega ei saa midagi "
+"paigaldada"
+
+msgid "The system helper is unavailable."
+msgstr "Süsteemi abiprogramm pole saadaval."
+
+msgid "Invalid reply from the system helper."
+msgstr "Süsteemi abiprogrammilt saadi vigane vastus."
+
+msgid "no system flatpak applications to update"
+msgstr "uuendamist vajavaid süsteemi Flatpaki rakendusi pole"
+
+#, rust-format
+msgid "{count} system flatpak application updated"
+msgid_plural "{count} system flatpak applications updated"
+msgstr[0] "uuendati {count} süsteemi Flatpaki rakendus"
+msgstr[1] "uuendati {count} süsteemi Flatpaki rakendust"
+
+#, rust-format
+msgid ""
+"{bus} is not on the system bus: install uflinux-software-system to make "
+"changes"
+msgstr ""
+"{bus} pole süsteemsiinil: muudatuste tegemiseks paigalda uflinux-software-"
+"system"
 
 msgid "App store"
 msgstr "Rakenduste pood"
@@ -401,13 +898,13 @@ msgid ""
 "The store answers appstream:// links. A link naming a component id, from a "
 "website or from another program, opens that application's page here rather "
 "than being handed to a browser, and the command line takes the same "
-"reference; an id this machine's catalogue does not know is answered by saying"
-" so, on the page you were already looking at."
+"reference; an id this machine's catalogue does not know is answered by "
+"saying so, on the page you were already looking at."
 msgstr ""
 "Pood vastab appstream://-lingidele. Link, mis nimetab komponenti ID-d, kas "
 "veebisaidilt või teisest programmist, avab selle rakenduse lehe siin, mitte "
-"edastab selle brauserile, ja käsurea võtab sama viide; ID, mida selle masina"
-" kataloog ei tunne, vastatakse öeldes seda, lehel, mida juba vaatasite."
+"edastab selle brauserile, ja käsurea võtab sama viide; ID, mida selle masina "
+"kataloog ei tunne, vastatakse öeldes seda, lehel, mida juba vaatasite."
 
 msgid ""
 "Search over the apk repositories in /etc/apk/repositories and over the "

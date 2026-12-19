@@ -2,6 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: uflinux-software\n"
+"Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: 2026-12-15 00:00+0000\n"
 "Last-Translator: UFLinux contributors\n"
 "Language-Team: Thai\n"
@@ -17,8 +18,10 @@ msgstr "ทุกแหล่งเก็บข้อมูลตอบกลั
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
 "\n"
-"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review them for installation.\n"
+"Opens the software store. A component id, or an appstream:// link naming "
+"one, opens\n"
+"that application's page. Open Alpine .apk and .flatpakref files to review "
+"them for installation.\n"
 "\n"
 "Options:\n"
 "  -h, --help           Show this help\n"
@@ -37,17 +40,131 @@ msgstr ""
 "      --show ID        เปิดหน้าของแอปพลิเคชันหนึ่ง\n"
 "      --install ID     เปิดหน้านั้นและติดตั้งแอปพลิเคชัน\n"
 
+#, rust-format
+msgid "This store shows one application at a time, so {list} was left closed."
+msgstr "ร้านค้านี้แสดงแอปพลิเคชันครั้งละหนึ่งรายการ จึงปิด {list} ไว้"
+
+#, rust-format
+msgid "{word} is not an option this store has; --help lists the ones it does."
+msgstr "ร้านค้านี้ไม่มีตัวเลือก {word}; ดูตัวเลือกที่มีได้จาก --help"
+
+#, rust-format
+msgid ""
+"{flag} names an application and needs one after it, as in {flag} "
+"org.gimp.GIMP."
+msgstr "{flag} ใช้ระบุแอปพลิเคชันและต้องตามด้วยชื่อ เช่น {flag} org.gimp.GIMP"
+
+#, rust-format
+msgid "the server answered {status}"
+msgstr "เซิร์ฟเวอร์ตอบกลับ {status}"
+
+#, rust-format
+msgid "said {type} rather than sending a picture"
+msgstr "ระบุ {type} แทนการส่งรูปภาพ"
+
 msgid "Tasks"
 msgstr "งาน"
 
 msgid "Loading catalogue"
 msgstr "กำลังโหลดแคตตาล็อก"
 
+#, rust-format
+msgid "Tasks · {title} · {percent}%"
+msgstr "งาน · {title} · {percent}%"
+
+#, rust-format
+msgid "Tasks · {title}"
+msgstr "งาน · {title}"
+
+msgid "Tasks · Loading catalogue"
+msgstr "งาน · กำลังโหลดแคตตาล็อก"
+
+msgid "No operations in progress"
+msgstr "ไม่มีงานที่กำลังดำเนินการ"
+
 msgid "The operation stopped unexpectedly."
 msgstr "การดำเนินการหยุดลงโดยไม่คาดคิด"
 
 msgid "Could not start the operation."
 msgstr "ไม่สามารถเริ่มการดำเนินการได้"
+
+msgid "GNU Affero General Public License v3.0"
+msgstr "สัญญาอนุญาตสาธารณะทั่วไป GNU Affero v3.0"
+
+msgid "GNU Affero General Public License v3.0 or later"
+msgstr "สัญญาอนุญาตสาธารณะทั่วไป GNU Affero v3.0 หรือใหม่กว่า"
+
+msgid "Apache License 2.0"
+msgstr "Apache สัญญาอนุญาต 2.0"
+
+msgid "Artistic License 2.0"
+msgstr "Artistic สัญญาอนุญาต 2.0"
+
+msgid "BSD 2-Clause License"
+msgstr "สัญญาอนุญาต BSD แบบ 2 เงื่อนไข"
+
+msgid "BSD 3-Clause License"
+msgstr "สัญญาอนุญาต BSD แบบ 3 เงื่อนไข"
+
+msgid "Creative Commons Attribution 3.0"
+msgstr "Creative Commons แสดงที่มา 3.0"
+
+msgid "Creative Commons Attribution 4.0"
+msgstr "Creative Commons แสดงที่มา 4.0"
+
+msgid "Creative Commons Zero v1.0 Universal"
+msgstr "Creative Commons Zero v1.0 สากล"
+
+msgid "Eclipse Public License 2.0"
+msgstr "สัญญาอนุญาตสาธารณะ Eclipse 2.0"
+
+msgid "European Union Public License 1.2"
+msgstr "สัญญาอนุญาตสาธารณะ European Union 1.2"
+
+msgid "GNU Free Documentation License 1.3 or later"
+msgstr "สัญญาอนุญาตเอกสารเสรี GNU 1.3 หรือใหม่กว่า"
+
+msgid "GNU General Public License v2.0"
+msgstr "สัญญาอนุญาตสาธารณะทั่วไป GNU v2.0"
+
+msgid "GNU General Public License v2.0 or later"
+msgstr "สัญญาอนุญาตสาธารณะทั่วไป GNU v2.0 หรือใหม่กว่า"
+
+msgid "GNU General Public License v3.0"
+msgstr "สัญญาอนุญาตสาธารณะทั่วไป GNU v3.0"
+
+msgid "GNU General Public License v3.0 or later"
+msgstr "สัญญาอนุญาตสาธารณะทั่วไป GNU v3.0 หรือใหม่กว่า"
+
+msgid "ISC License"
+msgstr "ISC สัญญาอนุญาต"
+
+msgid "GNU Lesser General Public License v2.1"
+msgstr "สัญญาอนุญาตสาธารณะทั่วไปขนาดย่อม GNU v2.1"
+
+msgid "GNU Lesser General Public License v2.1 or later"
+msgstr "สัญญาอนุญาตสาธารณะทั่วไปขนาดย่อม GNU v2.1 หรือใหม่กว่า"
+
+msgid "GNU Lesser General Public License v3.0"
+msgstr "สัญญาอนุญาตสาธารณะทั่วไปขนาดย่อม GNU v3.0"
+
+msgid "GNU Lesser General Public License v3.0 or later"
+msgstr "สัญญาอนุญาตสาธารณะทั่วไปขนาดย่อม GNU v3.0 หรือใหม่กว่า"
+
+msgid "MIT License"
+msgstr "MIT สัญญาอนุญาต"
+
+msgid "Mozilla Public License 2.0"
+msgstr "สัญญาอนุญาตสาธารณะ Mozilla 2.0"
+
+msgid "SIL Open Font License 1.1"
+msgstr "สัญญาอนุญาตแบบอักษรเปิด SIL 1.1"
+
+msgid "Public Domain Unlicense"
+msgstr "สาธารณทาน Unlicense"
+
+msgid "zlib License"
+msgstr "zlib สัญญาอนุญาต"
 
 msgid "Install from File"
 msgstr "ติดตั้งจากไฟล์"
@@ -63,6 +180,9 @@ msgstr "ลิงก์ AppStream นี้ไม่ระบุแอปพล�
 
 msgid "Choose a local installation file."
 msgstr "เลือกไฟล์ติดตั้งในเครื่อง"
+
+msgid "The file inspection worker stopped."
+msgstr "ตัวตรวจสอบไฟล์ได้หยุดทำงานลง"
 
 msgid "File Could Not Be Opened"
 msgstr "ไม่สามารถเปิดไฟล์ได้"
@@ -92,8 +212,7 @@ msgid ""
 "be installed."
 msgstr ""
 "Alpine ไม่สามารถตรวจสอบลายเซ็นนี้ได้ การติดตั้งจะให้ระบบแพ็กเกจเข้าถึงได้ "
-"ดำเนินการต่อเฉพาะเมื่อคุณไว้วางใจแหล่งที่มาของมันเท่านั้น "
-"ไลบรารีที่ต้องพึ่งพาทั้งหมดต้องติดตั้งไว้แล้ว"
+"ดำเนินการต่อเฉพาะเมื่อคุณไว้วางใจแหล่งที่มาของมันเท่านั้น ไลบรารีที่ต้องพึ่งพาทั้งหมดต้องติดตั้งไว้แล้ว"
 
 msgid "Install Unverified Package"
 msgstr "ติดตั้งแพ็กเกจที่ยังไม่ได้รับการตรวจสอบ"
@@ -105,12 +224,76 @@ msgstr "มีการเปลี่ยนแปลงอื่นกำลั
 msgid "Installing {name}"
 msgstr "กำลังติดตั้ง {name}"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Installing"
+msgstr "กำลังติดตั้ง"
+
 #, rust-format
 msgid "{name} installed"
 msgstr "{name} ติดตั้งเสร็จแล้ว"
 
 msgid "Refreshing installed apps"
 msgstr "กำลังรีเฟรชแอปที่ติดตั้งไว้"
+
+msgid "Finishing…"
+msgstr "กำลังดำเนินการให้เสร็จ…"
+
+#, rust-format
+msgid "This APK is built for {architecture}."
+msgstr "APK นี้สร้างมาสำหรับ {architecture}"
+
+#, rust-format
+msgid ""
+"Alpine package {version} ({architecture})\n"
+"Install for all users\n"
+"\n"
+"{summary}"
+msgstr ""
+"แพ็กเกจ Alpine {version} ({architecture})\n"
+"ติดตั้งสำหรับผู้ใช้ทั้งหมด\n"
+"\n"
+"{summary}"
+
+#, rust-format
+msgid ""
+"Flatpak branch {branch}\n"
+"Install for {location}\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"สาขา Flatpak {branch}\n"
+"ติดตั้งสำหรับ {location}\n"
+"\n"
+"การติดตั้งอาจเพิ่มที่เก็บนี้:\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may also add this runtime repository:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"การติดตั้งอาจเพิ่มที่เก็บ runtime นี้ด้วย:\n"
+"{runtime}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The runtime repository could not be reviewed:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"ไม่สามารถตรวจสอบที่เก็บ runtime ได้:\n"
+"{runtime}"
+
+msgid "Choose an Alpine .apk or a .flatpakref file."
+msgstr "เลือกไฟล์ Alpine .apk หรือ .flatpakref."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Toggle Sidebar"
@@ -141,18 +324,60 @@ msgstr "หมวดหมู่"
 msgid "Store"
 msgstr "สโตร์"
 
+msgid "App Overview"
+msgstr "ภาพรวมของแอป"
+
+msgid "Some repositories could not be refreshed. Results may be out of date."
+msgstr "ไม่สามารถรีเฟรชบางเรโพซิทอรีได้ ผลลัพธ์อาจล้าสมัย."
+
 msgid "Retry"
 msgstr "ลองใหม่"
+
+#, rust-format
+msgid ""
+"The preferences file could not be read, so the defaults are in use: {reason}"
+msgstr "อ่านไฟล์ค่ากำหนดไม่ได้ จึงใช้ค่าเริ่มต้น: {reason}"
+
+msgid "The system service is unavailable. System-wide changes are disabled."
+msgstr "ไม่พบบริการของระบบ การเปลี่ยนแปลงทั้งระบบถูกปิดใช้งาน."
 
 msgid ""
 "This app is already installed or unavailable from the configured sources."
 msgstr "แอปนี้ติดตั้งอยู่แล้ว หรือไม่พร้อมใช้งานจากแหล่งข้อมูลที่กำหนดค่าไว้"
 
+#, rust-format
+msgid "No application named {name} is known to this catalogue."
+msgstr "ไม่มีแอปพลิเคชันชื่อ {name} ในแค็ตตาล็อกนี้"
+
 msgid "That application is not in the catalogue any more."
 msgstr "แอปพลิเคชันนั้นไม่มีอยู่ในแคตตาล็อกอีกต่อไปแล้ว"
 
+msgid "Refresh to build the catalogue."
+msgstr "รีเฟรชเพื่อสร้างแคตตาล็อก."
+
 msgid "Apps and Packages"
 msgstr "แอปและแพ็กเกจ"
+
+msgid "Search installed software"
+msgstr "ค้นหาซอฟต์แวร์ที่ติดตั้งแล้ว"
+
+msgid "Search apps and packages"
+msgstr "ค้นหาแอปและแพ็กเกจ"
+
+msgid "Search apps"
+msgstr "ค้นหาแอป"
+
+msgid "Search Results"
+msgstr "ผลการค้นหา"
+
+# Matched against installed GNOME translation catalogs.
+#, rust-format
+msgid "Remove {name}?"
+msgstr "นำ {name} ออกหรือไม่"
+
+#, rust-format
+msgid "Remove {name} from {source}? Other installed copies will be kept."
+msgstr "นำ {name} ออกจาก {source} หรือไม่ สำเนาอื่นที่ติดตั้งไว้จะยังคงอยู่"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Remove"
@@ -161,14 +386,67 @@ msgstr "ลบออก"
 msgid "Another change is still running."
 msgstr "การเปลี่ยนแปลงอื่นยังคงดำเนินอยู่"
 
+#, rust-format
+msgid "Packages: {reason}"
+msgstr "แพ็กเกจ: {reason}"
+
+#, rust-format
+msgid "System Flatpak: {reason}"
+msgstr "Flatpak ของระบบ: {reason}"
+
+msgid "no flatpak applications to update"
+msgstr "ไม่มีแอปพลิเคชัน Flatpak ให้ปรับปรุง"
+
+#, rust-format
+msgid "{count} flatpak application updated"
+msgid_plural "{count} flatpak applications updated"
+msgstr[0] "ปรับปรุงแอปพลิเคชัน Flatpak {count} รายการแล้ว"
+
+#, rust-format
+msgid "flatpak: {reason}"
+msgstr "flatpak: {reason}"
+
 msgid "Something else is still running."
 msgstr "สิ่งอื่นยังคงดำเนินอยู่"
+
+#, rust-format
+msgid "Adding {url}"
+msgstr "กำลังเพิ่ม {url}"
+
+#, rust-format
+msgid "{words} · refresh the catalogue to see what it offers"
+msgstr "{words} · รีเฟรชแค็ตตาล็อกเพื่อดูรายการที่มี"
+
+#, rust-format
+msgid "{url} added to your own installation"
+msgstr "เพิ่ม {url} ในการติดตั้งส่วนตัวของคุณแล้ว"
+
+#, rust-format
+msgid "Removing {name}"
+msgstr "กำลังนำ {name} ออก"
+
+#, rust-format
+msgid "{name} removed from your own installation"
+msgstr "นำ {name} ออกจากการติดตั้งส่วนตัวของคุณแล้ว"
 
 msgid "Could not save preferences."
 msgstr "ไม่สามารถบันทึกการตั้งค่าโปรไฟล์ได้"
 
+msgid "Link copied"
+msgstr "คัดลอกลิงก์แล้ว"
+
 msgid "No launcher was found for this Alpine package."
 msgstr "ไม่พบตัวเริ่มต้นสำหรับแพ็กเกจ Alpine นี้"
+
+#, rust-format
+msgid ""
+"{apps} apps · {packages} packages · {installed} installed · {updates} "
+"updates\n"
+"{size} on disk"
+msgstr ""
+"แอป {apps} รายการ · แพ็กเกจ {packages} รายการ · ติดตั้งแล้ว {installed} รายการ · "
+"รายการปรับปรุง {updates}\n"
+"ใช้พื้นที่ดิสก์ {size}"
 
 #, rust-format
 msgid "Catalog updated {date} at {time}"
@@ -212,12 +490,24 @@ msgstr "ระบบ"
 msgid "Sound and video"
 msgstr "เสียงและวิดีโอ"
 
+#, rust-format
+msgid "The catalogue could not be updated. {reason}"
+msgstr "ปรับปรุงแค็ตตาล็อกไม่ได้ {reason}"
+
+msgid ""
+"One place for applications and system tools, whether they come from apk "
+"repositories or from flatpak."
+msgstr "ที่เดียวสำหรับแอปและเครื่องมือระบบ ไม่ว่าจะมาจากเรโพซิทอรี apk หรือจาก flatpak."
+
 msgid "Application"
 msgstr "แอปพลิเคชัน"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Open"
 msgstr "เปิด"
+
+msgid "Copy link"
+msgstr "คัดลอกลิงก์"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Source"
@@ -227,8 +517,19 @@ msgstr "ต้นทาง"
 msgid "Screenshots"
 msgstr "ภาพหน้าจอ"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Previous screenshot"
+msgstr "ภาพหน้าจอก่อนหน้า"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Next screenshot"
+msgstr "ภาพหน้าจอถัดไป"
+
 msgid "About this app"
 msgstr "เกี่ยวกับแอปนี้"
+
+msgid "Select a copy to manage it."
+msgstr "เลือกสำเนาเพื่อจัดการ"
 
 msgid "Installed Copies"
 msgstr "สำเนาที่ติดตั้ง"
@@ -236,17 +537,82 @@ msgstr "สำเนาที่ติดตั้ง"
 msgid "Technical Details"
 msgstr "รายละเอียดทางเทคนิค"
 
+msgid "Already installed from another remote"
+msgstr "ติดตั้งไปแล้วจากแหล่งที่มาทางไกลอื่น"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Update"
+msgstr "อัปเดต"
+
+msgid "Install Another Copy"
+msgstr "ติดตั้งสำเนาอื่น"
+
 msgid "Screenshot unavailable"
 msgstr "ไม่สามารถดึงภาพหน้าจอได้"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Update available"
+msgstr "มีการอัปเดต"
+
+msgid "Kind"
+msgstr "ประเภท"
+
+msgid "Keywords"
+msgstr "คำค้น"
+
+msgid "License"
+msgstr "สัญญาอนุญาต"
+
+msgid "Homepage"
+msgstr "หน้าเว็บหลัก"
+
+msgid "Commands"
+msgstr "คำสั่ง"
+
+msgid "Packages"
+msgstr "แพ็กเกจ"
+
+msgid "Application ID"
+msgstr "รหัสแอปพลิเคชัน"
+
+msgid "Find your next app for UFlinux."
+msgstr "ค้นหาแอปถัดไปของคุณสำหรับ UFlinux"
+
+msgid "Featured Apps"
+msgstr "แอปแนะนำ"
+
+msgid "Loading applications"
+msgstr "กำลังโหลดแอปพลิเคชัน"
+
+msgid "The catalogue is being read."
+msgstr "กำลังอ่านแคตตาล็อก."
+
 msgid "Refresh Catalogue"
 msgstr "รีเฟรชแคตตาล็อก"
+
+msgid "This is taking longer than usual. A mirror may be slow or offline."
+msgstr "ใช้เวลามากกว่าปกติ อาจมีมิเรอร์ที่ทำงานช้าหรือออฟไลน์อยู่."
+
+msgid "No applications found"
+msgstr "ไม่พบแอปพลิเคชัน"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Try a different search or category."
+msgstr "ลองค้นหาด้วยคำอื่นหรือหมวดหมู่อื่น"
 
 msgid "No apps available"
 msgstr "ไม่มีแอปให้ใช้งาน"
 
 msgid "Refresh the catalogue or check your repositories in Manage."
 msgstr "รีเฟรชแคตตาล็อก หรือตรวจสอบที่เก็บของคุณในส่วนจัดการ"
+
+msgid "Nothing installed yet"
+msgstr "ยังไม่ได้ติดตั้งอะไรเลย"
+
+msgid ""
+"Applications you install appear here, with the version that is on the "
+"machine."
+msgstr "แอปที่คุณติดตั้งจะปรากฏที่นี่ พร้อมเวอร์ชันที่อยู่ในเครื่องนี้"
 
 msgid "No Results Found"
 msgstr "ไม่พบผลลัพธ์"
@@ -258,8 +624,19 @@ msgstr "ลองค้นหาด้วยคำอื่น"
 msgid "The catalogue has not been built yet"
 msgstr "ยังไม่ได้สร้างแคตตาล็อก"
 
+msgid ""
+"The store reads one file that a first refresh writes. Nothing has been "
+"downloaded and nothing has been installed yet."
+msgstr "ร้านค้าอ่านไฟล์เดียวที่การรีเฟรชครั้งแรกเขียนขึ้น ยังไม่ได้ดาวน์โหลดและยังไม่ได้ติดตั้งสิ่งใด."
+
 msgid "Build the catalogue now"
 msgstr "สร้างแคตตาล็อกตอนนี้"
+
+msgid "Check for updates to build the catalogue."
+msgstr "ตรวจสอบการอัปเดตเพื่อสร้างแคตตาล็อก."
+
+msgid "Press the button below to build it."
+msgstr "กดปุ่มด้านล่างเพื่อสร้าง."
 
 #, rust-format
 msgid "{count} result"
@@ -313,8 +690,24 @@ msgstr "ตรวจสอบการอัปเดตในพื้นหล
 msgid "At login, once you’re online. You can also refresh manually."
 msgstr "เมื่อเข้าสู่ระบบ เมื่อคุณออนไลน์แล้ว คุณยังสามารถรีเฟรชด้วยตนเองได้"
 
+msgid "Managed by UFlinux · enabled"
+msgstr "จัดการโดย UFlinux · เปิดใช้งาน"
+
+msgid "Managed by UFlinux · off"
+msgstr "จัดการโดย UFlinux · ปิด"
+
+#, rust-format
+msgid "{key} · {origin} · managed by the system"
+msgstr "{key} · {origin} · ระบบจัดการ"
+
 msgid "Flatpak installs"
 msgstr "Flatpak ติดตั้ง"
+
+msgid "All users"
+msgstr "ทุกผู้ใช้"
+
+msgid "Only me"
+msgstr "เฉพาะฉัน"
 
 msgid "Check for available updates"
 msgstr "ตรวจสอบการอัปเดตที่มีอยู่"
@@ -322,14 +715,106 @@ msgstr "ตรวจสอบการอัปเดตที่มีอยู
 msgid "Check for updates"
 msgstr "ตรวจสอบการอัปเดต"
 
+msgid "Everything is up to date"
+msgstr "ทุกอย่างเป็นข้อมูลล่าสุดแล้ว"
+
+msgid "The next refresh will tell you if that stops being true."
+msgstr "การรีเฟรชครั้งถัดไปจะแจ้งให้คุณทราบว่าสิ่งนั้นยังถูกต้องอยู่หรือไม่"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Update All"
+msgstr "ปรับปรุงทั้งหมด"
+
 msgid "No updates confirmed"
 msgstr "ยังไม่พบการอัปเดตที่ยืนยันแล้ว"
 
 msgid "Nothing to update"
 msgstr "ไม่มีอะไรให้อัปเดต"
 
+#, rust-format
+msgid "{updates} · {size} to download"
+msgstr "{updates} · ขนาดดาวน์โหลด {size}"
+
+#, rust-format
+msgid "{base} · {sources} did not answer"
+msgstr "{base} · {sources} ไม่ตอบกลับ"
+
+#, rust-format
+msgid "{entries} entries · {updates} with an update · {size} read · {took}"
+msgstr ""
+"รายการ {entries} รายการ · มีรายการปรับปรุง {updates} รายการ · อ่านแล้ว {size} · "
+"{took}"
+
+msgid "Refresh failed"
+msgstr "รีเฟรชล้มเหลว"
+
+#, rust-format
+msgid ""
+"the refresh helper is not installed at {path}, so the catalogue cannot be "
+"rebuilt"
+msgstr "ไม่ได้ติดตั้งตัวช่วยรีเฟรชไว้ที่ {path} จึงสร้างแค็ตตาล็อกใหม่ไม่ได้"
+
+#, rust-format
+msgid "the refresh helper exited with {status}"
+msgstr "ตัวช่วยรีเฟรชออกด้วยสถานะ {status}"
+
+#, rust-format
+msgid "{error}; the first 200 bytes were: {bytes}"
+msgstr "{error}; 200 ไบต์แรกคือ: {bytes}"
+
+#, rust-format
+msgid "version {version} · {size} to download · {origin}"
+msgstr "เวอร์ชัน {version} · ขนาดดาวน์โหลด {size} · {origin}"
+
+#, rust-format
+msgid "version {version} · {size} to download · {origin} · {scope}"
+msgstr "เวอร์ชัน {version} · ขนาดดาวน์โหลด {size} · {origin} · {scope}"
+
+#, rust-format
+msgid ""
+"version {installed} installed{installation} · {available} available · {size}"
+msgstr ""
+"ติดตั้งเวอร์ชัน {installed} แล้ว{installation} · มีเวอร์ชัน {available} · {size}"
+
+#, rust-format
+msgid "version {installed} installed{installation} · {size} on disk"
+msgstr "ติดตั้งเวอร์ชัน {installed} แล้ว{installation} · ใช้พื้นที่ดิสก์ {size}"
+
+# Matched against installed GNOME translation catalogs.
+msgid "System tool"
+msgstr "เครื่องมือของระบบ"
+
+msgid "Component"
+msgstr "องค์ประกอบ"
+
 msgid "Search applications"
 msgstr "ค้นหาแอปพลิเคชัน"
+
+#, rust-format
+msgid ""
+"cannot reach the privileged helper ({reason}), so nothing can be installed"
+msgstr "ติดต่อเครื่องมือช่วยที่มีสิทธิ์สูงไม่ได้ ({reason}) จึงติดตั้งอะไรไม่ได้"
+
+msgid "The system helper is unavailable."
+msgstr "ตัวช่วยของระบบไม่พร้อมใช้งาน"
+
+msgid "Invalid reply from the system helper."
+msgstr "ได้รับคำตอบไม่ถูกต้องจากตัวช่วยของระบบ"
+
+msgid "no system flatpak applications to update"
+msgstr "ไม่มีแอปพลิเคชัน Flatpak ของระบบให้ปรับปรุง"
+
+#, rust-format
+msgid "{count} system flatpak application updated"
+msgid_plural "{count} system flatpak applications updated"
+msgstr[0] "ปรับปรุงแอปพลิเคชัน Flatpak ของระบบ {count} รายการแล้ว"
+
+#, rust-format
+msgid ""
+"{bus} is not on the system bus: install uflinux-software-system to make "
+"changes"
+msgstr ""
+"ไม่พบ {bus} บน system bus: ติดตั้ง uflinux-software-system เพื่อเปลี่ยนแปลงระบบ"
 
 msgid "App store"
 msgstr "ร้านแอป"
@@ -377,9 +862,7 @@ msgstr "ติดตั้งแพ็กเกจ Alpine ที่มีลา�
 msgid ""
 "Administrator authorization is required to install an unverified Alpine "
 "package"
-msgstr ""
-"ต้องมีการอนุญาตจากผู้ดูแลระบบเพื่อติดตั้งแพ็กเกจ Alpine "
-"ที่ยังไม่ได้รับการตรวจสอบ"
+msgstr "ต้องมีการอนุญาตจากผู้ดูแลระบบเพื่อติดตั้งแพ็กเกจ Alpine ที่ยังไม่ได้รับการตรวจสอบ"
 
 msgid "Find, install and update applications on UFlinux"
 msgstr "ค้นหา ติดตั้ง และอัปเดตแอปพลิเคชันบน UFlinux"
@@ -391,28 +874,27 @@ msgid ""
 "why."
 msgstr ""
 "รายการเดียวของสิ่งที่สามารถใส่ลงบนเครื่องนี้ได้ ไม่ว่าจะมาจากที่เก็บใดก็ตาม "
-"แอปพลิเคชันที่มีให้จากแหล่งมากกว่าหนึ่งแหล่งจะเป็นรายการเดียวพร้อมตัวเลือกว่าจะนำไปไว้ที่ใด"
-" และรายการนั้นจะระบุว่าจะใช้แหล่งใดและเหตุผล"
+"แอปพลิเคชันที่มีให้จากแหล่งมากกว่าหนึ่งแหล่งจะเป็นรายการเดียวพร้อมตัวเลือกว่าจะนำไปไว้ที่ใด "
+"และรายการนั้นจะระบุว่าจะใช้แหล่งใดและเหตุผล"
 
 msgid ""
 "The store answers appstream:// links. A link naming a component id, from a "
 "website or from another program, opens that application's page here rather "
 "than being handed to a browser, and the command line takes the same "
-"reference; an id this machine's catalogue does not know is answered by saying"
-" so, on the page you were already looking at."
+"reference; an id this machine's catalogue does not know is answered by "
+"saying so, on the page you were already looking at."
 msgstr ""
 "ร้านค้าตอบกลับลิงก์ appstream:// ลิงก์ที่ระบุ id ของคอมโพเนนต์ "
 "ไม่ว่าจะมาจากเว็บไซต์หรือจากโปรแกรมอื่น จะเปิดหน้าของแอปพลิเคชันนั้นที่นี่ "
-"แทนที่จะถูกส่งต่อไปยังเบราว์เซอร์ และบรรทัดคำสั่งก็ใช้การอ้างอิงเดียวกัน; id"
-" ที่แคตตาล็อกของเครื่องนี้ไม่รู้จัก จะมีการตอบกลับโดยระบุไว้เช่นนั้น "
-"บนหน้าที่คุณกำลังดูอยู่แล้ว"
+"แทนที่จะถูกส่งต่อไปยังเบราว์เซอร์ และบรรทัดคำสั่งก็ใช้การอ้างอิงเดียวกัน; id "
+"ที่แคตตาล็อกของเครื่องนี้ไม่รู้จัก จะมีการตอบกลับโดยระบุไว้เช่นนั้น บนหน้าที่คุณกำลังดูอยู่แล้ว"
 
 msgid ""
 "Search over the apk repositories in /etc/apk/repositories and over the "
 "configured flatpak remotes, with results as you type"
 msgstr ""
-"ค้นหาในที่เก็บ apk ภายใต้ /etc/apk/repositories และในรีโมต flatpak "
-"ที่กำหนดค่าไว้ โดยแสดงผลลัพธ์ขณะคุณพิมพ์"
+"ค้นหาในที่เก็บ apk ภายใต้ /etc/apk/repositories และในรีโมต flatpak ที่กำหนดค่าไว้ "
+"โดยแสดงผลลัพธ์ขณะคุณพิมพ์"
 
 msgid ""
 "Install, remove and update apk and machine-wide flatpaks through a root "
@@ -425,8 +907,8 @@ msgid ""
 "A flatpak application can instead be installed for the current user only, in "
 "that user's own installation, with no authorisation asked for"
 msgstr ""
-"แอปพลิเคชัน flatpak สามารถติดตั้งให้กับผู้ใช้ปัจจุบันเท่านั้นแทนได้ "
-"ในการติดตั้งของผู้ใช้คนนั้นเอง โดยไม่มีการขออนุญาต"
+"แอปพลิเคชัน flatpak สามารถติดตั้งให้กับผู้ใช้ปัจจุบันเท่านั้นแทนได้ ในการติดตั้งของผู้ใช้คนนั้นเอง "
+"โดยไม่มีการขออนุญาต"
 
 msgid "An updates page listing what has a newer version and where from"
 msgstr "หน้าอัปเดตที่แสดงรายการสิ่งที่มีเวอร์ชันใหม่กว่าและมาจากที่ใด"
@@ -435,15 +917,12 @@ msgid ""
 "A per-application choice of source, and an ordered list of sources for "
 "everything else"
 msgstr ""
-"ตัวเลือกแหล่งที่มาสำหรับแต่ละแอปพลิเคชัน "
-"และรายการแหล่งที่มาที่เรียงลำดับสำหรับสิ่งอื่นๆ ทั้งหมด"
+"ตัวเลือกแหล่งที่มาสำหรับแต่ละแอปพลิเคชัน และรายการแหล่งที่มาที่เรียงลำดับสำหรับสิ่งอื่นๆ ทั้งหมด"
 
 msgid ""
 "System tools and libraries kept out of the way, since neither is a thing a "
 "person picks"
-msgstr ""
-"เครื่องมือและไลบรารีของระบบถูกเก็บให้อยู่ห่างจากทาง "
-"โดยทั้งสองอย่างไม่ใช่สิ่งที่คนเลือก"
+msgstr "เครื่องมือและไลบรารีของระบบถูกเก็บให้อยู่ห่างจากทาง โดยทั้งสองอย่างไม่ใช่สิ่งที่คนเลือก"
 
 msgid "app store"
 msgstr "แอปสโตร์"

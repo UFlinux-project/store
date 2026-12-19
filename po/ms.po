@@ -2,6 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: uflinux-software\n"
+"Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: 2026-12-15 00:00+0000\n"
 "Last-Translator: UFLinux contributors\n"
 "Language-Team: Malay\n"
@@ -17,8 +18,10 @@ msgstr "setiap repositori menjawab"
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
 "\n"
-"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review them for installation.\n"
+"Opens the software store. A component id, or an appstream:// link naming "
+"one, opens\n"
+"that application's page. Open Alpine .apk and .flatpakref files to review "
+"them for installation.\n"
 "\n"
 "Options:\n"
 "  -h, --help           Show this help\n"
@@ -28,8 +31,10 @@ msgid ""
 msgstr ""
 "Guna: uflinux-software [PILIHAN…] [appstream://COMPONENT | FAIL…]\n"
 "\n"
-"Membuka kedai perisian. ID komponen, atau pautan appstream:// yang menamakan satu, membuka\n"
-"halaman aplikasi tersebut. Buka fail Alpine .apk dan .flatpakref untuk meninjaunya untuk pemasangan.\n"
+"Membuka kedai perisian. ID komponen, atau pautan appstream:// yang menamakan "
+"satu, membuka\n"
+"halaman aplikasi tersebut. Buka fail Alpine .apk dan .flatpakref untuk "
+"meninjaunya untuk pemasangan.\n"
 "\n"
 "Pilihan:\n"
 "  -h, --help           Paparkan bantuan ini\n"
@@ -37,17 +42,137 @@ msgstr ""
 "      --show ID        Buka halaman satu aplikasi\n"
 "      --install ID     Buka halaman tersebut dan pasang aplikasi\n"
 
+#, rust-format
+msgid "This store shows one application at a time, so {list} was left closed."
+msgstr ""
+"Kedai ini memaparkan satu aplikasi pada satu masa, maka {list} dibiarkan "
+"tertutup."
+
+#, rust-format
+msgid "{word} is not an option this store has; --help lists the ones it does."
+msgstr ""
+"{word} bukan pilihan yang ada dalam kedai ini; --help menyenaraikan pilihan "
+"yang ada."
+
+#, rust-format
+msgid ""
+"{flag} names an application and needs one after it, as in {flag} "
+"org.gimp.GIMP."
+msgstr ""
+"{flag} menamakan aplikasi dan memerlukan satu selepasnya, contohnya {flag} "
+"org.gimp.GIMP."
+
+#, rust-format
+msgid "the server answered {status}"
+msgstr "pelayan menjawab {status}"
+
+#, rust-format
+msgid "said {type} rather than sending a picture"
+msgstr "menyatakan {type} dan bukan menghantar gambar"
+
 msgid "Tasks"
 msgstr "Tugasan"
 
 msgid "Loading catalogue"
 msgstr "Memuatkan katalog"
 
+#, rust-format
+msgid "Tasks · {title} · {percent}%"
+msgstr "Tugas · {title} · {percent}%"
+
+#, rust-format
+msgid "Tasks · {title}"
+msgstr "Tugas · {title}"
+
+msgid "Tasks · Loading catalogue"
+msgstr "Tugas · Memuatkan katalog"
+
+msgid "No operations in progress"
+msgstr "Tiada operasi sedang berjalan"
+
 msgid "The operation stopped unexpectedly."
 msgstr "Operasi berhenti secara tidak dijangka."
 
 msgid "Could not start the operation."
 msgstr "Tidak dapat memulakan operasi."
+
+msgid "GNU Affero General Public License v3.0"
+msgstr "Lesen Awam Am GNU Affero v3.0"
+
+msgid "GNU Affero General Public License v3.0 or later"
+msgstr "Lesen Awam Am GNU Affero v3.0 atau selepasnya"
+
+msgid "Apache License 2.0"
+msgstr "Lesen Apache 2.0"
+
+msgid "Artistic License 2.0"
+msgstr "Lesen Artistic 2.0"
+
+msgid "BSD 2-Clause License"
+msgstr "Lesen BSD 2 Klausa"
+
+msgid "BSD 3-Clause License"
+msgstr "Lesen BSD 3 Klausa"
+
+msgid "Creative Commons Attribution 3.0"
+msgstr "Creative Commons Atribusi 3.0"
+
+msgid "Creative Commons Attribution 4.0"
+msgstr "Creative Commons Atribusi 4.0"
+
+msgid "Creative Commons Zero v1.0 Universal"
+msgstr "Creative Commons Zero v1.0 Universal"
+
+msgid "Eclipse Public License 2.0"
+msgstr "Lesen Awam Eclipse 2.0"
+
+msgid "European Union Public License 1.2"
+msgstr "Lesen Awam European Union 1.2"
+
+msgid "GNU Free Documentation License 1.3 or later"
+msgstr "Lesen Dokumentasi Bebas GNU 1.3 atau selepasnya"
+
+msgid "GNU General Public License v2.0"
+msgstr "Lesen Awam Am GNU v2.0"
+
+msgid "GNU General Public License v2.0 or later"
+msgstr "Lesen Awam Am GNU v2.0 atau selepasnya"
+
+msgid "GNU General Public License v3.0"
+msgstr "Lesen Awam Am GNU v3.0"
+
+msgid "GNU General Public License v3.0 or later"
+msgstr "Lesen Awam Am GNU v3.0 atau selepasnya"
+
+msgid "ISC License"
+msgstr "Lesen ISC"
+
+msgid "GNU Lesser General Public License v2.1"
+msgstr "Lesen Awam Am GNU Lebih Rendah v2.1"
+
+msgid "GNU Lesser General Public License v2.1 or later"
+msgstr "Lesen Awam Am GNU Lebih Rendah v2.1 atau selepasnya"
+
+msgid "GNU Lesser General Public License v3.0"
+msgstr "Lesen Awam Am GNU Lebih Rendah v3.0"
+
+msgid "GNU Lesser General Public License v3.0 or later"
+msgstr "Lesen Awam Am GNU Lebih Rendah v3.0 atau selepasnya"
+
+msgid "MIT License"
+msgstr "Lesen MIT"
+
+msgid "Mozilla Public License 2.0"
+msgstr "Lesen Awam Mozilla 2.0"
+
+msgid "SIL Open Font License 1.1"
+msgstr "Lesen Fon Terbuka SIL 1.1"
+
+msgid "Public Domain Unlicense"
+msgstr "Unlicense Domain Awam"
+
+msgid "zlib License"
+msgstr "Lesen zlib"
 
 msgid "Install from File"
 msgstr "Pasang dari Fail"
@@ -63,6 +188,9 @@ msgstr "Pautan AppStream ini tidak mengenal pasti aplikasi."
 
 msgid "Choose a local installation file."
 msgstr "Pilih fail pemasangan tempatan."
+
+msgid "The file inspection worker stopped."
+msgstr "Proses pemeriksaan fail berhenti."
 
 msgid "File Could Not Be Opened"
 msgstr "Fail Tidak Dapat Dibuka"
@@ -91,9 +219,9 @@ msgid ""
 "access. Continue only if you trust its origin. Any dependencies must already "
 "be installed."
 msgstr ""
-"Alpine tidak dapat mengesahkan tanda tangan ini. Pemasangan memberikan akses"
-" kepada sistem pakej. Teruskan hanya jika anda mempercayai asalnya. Sebarang"
-" kebergantungan mesti sudah dipasang."
+"Alpine tidak dapat mengesahkan tanda tangan ini. Pemasangan memberikan akses "
+"kepada sistem pakej. Teruskan hanya jika anda mempercayai asalnya. Sebarang "
+"kebergantungan mesti sudah dipasang."
 
 msgid "Install Unverified Package"
 msgstr "Pasang Pakej Tidak Disahkan"
@@ -106,12 +234,76 @@ msgstr ""
 msgid "Installing {name}"
 msgstr "Memasang {name}"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Installing"
+msgstr "Memasang"
+
 #, rust-format
 msgid "{name} installed"
 msgstr "{name} dipasang"
 
 msgid "Refreshing installed apps"
 msgstr "Menyegarkan aplikasi yang dipasang"
+
+msgid "Finishing…"
+msgstr "Menyiapkan…"
+
+#, rust-format
+msgid "This APK is built for {architecture}."
+msgstr "APK ini dibina untuk {architecture}."
+
+#, rust-format
+msgid ""
+"Alpine package {version} ({architecture})\n"
+"Install for all users\n"
+"\n"
+"{summary}"
+msgstr ""
+"Pakej Alpine {version} ({architecture})\n"
+"Pasang untuk semua pengguna\n"
+"\n"
+"{summary}"
+
+#, rust-format
+msgid ""
+"Flatpak branch {branch}\n"
+"Install for {location}\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"Cawangan Flatpak {branch}\n"
+"Pasang untuk {location}\n"
+"\n"
+"Pemasangan ini mungkin menambah repositori ini:\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may also add this runtime repository:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Pemasangan ini mungkin juga menambah repositori runtime ini:\n"
+"{runtime}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The runtime repository could not be reviewed:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Repositori runtime tidak dapat disemak:\n"
+"{runtime}"
+
+msgid "Choose an Alpine .apk or a .flatpakref file."
+msgstr "Pilih fail Alpine .apk atau .flatpakref."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Toggle Sidebar"
@@ -143,8 +335,23 @@ msgstr "Kategori"
 msgid "Store"
 msgstr "Kedai"
 
+msgid "App Overview"
+msgstr "Ringkasan Aplikasi"
+
+msgid "Some repositories could not be refreshed. Results may be out of date."
+msgstr "Sesetengah repositori tidak dapat disegarkan. Keputusan mungkin sudah lapuk."
+
 msgid "Retry"
 msgstr "Cuba lagi"
+
+#, rust-format
+msgid ""
+"The preferences file could not be read, so the defaults are in use: {reason}"
+msgstr ""
+"Fail keutamaan tidak dapat dibaca, jadi nilai lalai digunakan: {reason}"
+
+msgid "The system service is unavailable. System-wide changes are disabled."
+msgstr "Perkhidmatan sistem tidak tersedia. Perubahan seluruh sistem dimatikan."
 
 msgid ""
 "This app is already installed or unavailable from the configured sources."
@@ -152,11 +359,40 @@ msgstr ""
 "Aplikasi ini sudah dipasang atau tidak tersedia daripada sumber yang "
 "dikonfigurasi."
 
+#, rust-format
+msgid "No application named {name} is known to this catalogue."
+msgstr "Tiada aplikasi bernama {name} dalam katalog ini."
+
 msgid "That application is not in the catalogue any more."
 msgstr "Aplikasi itu tidak lagi dalam katalog."
 
+msgid "Refresh to build the catalogue."
+msgstr "Segarkan untuk membina katalog."
+
 msgid "Apps and Packages"
 msgstr "Aplikasi dan Pakej"
+
+msgid "Search installed software"
+msgstr "Cari perisian yang dipasang"
+
+msgid "Search apps and packages"
+msgstr "Cari apl dan pakej"
+
+msgid "Search apps"
+msgstr "Cari apl"
+
+msgid "Search Results"
+msgstr "Hasil Carian"
+
+# Matched against installed GNOME translation catalogs.
+#, rust-format
+msgid "Remove {name}?"
+msgstr "Buang {name}?"
+
+#, rust-format
+msgid "Remove {name} from {source}? Other installed copies will be kept."
+msgstr ""
+"Buang {name} daripada {source}? Salinan terpasang lain akan dikekalkan."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Remove"
@@ -165,14 +401,67 @@ msgstr "Buang"
 msgid "Another change is still running."
 msgstr "Tukaran lain masih berjalan."
 
+#, rust-format
+msgid "Packages: {reason}"
+msgstr "Pakej: {reason}"
+
+#, rust-format
+msgid "System Flatpak: {reason}"
+msgstr "Flatpak sistem: {reason}"
+
+msgid "no flatpak applications to update"
+msgstr "tiada aplikasi flatpak untuk dikemas kini"
+
+#, rust-format
+msgid "{count} flatpak application updated"
+msgid_plural "{count} flatpak applications updated"
+msgstr[0] "{count} aplikasi flatpak dikemas kini"
+
+#, rust-format
+msgid "flatpak: {reason}"
+msgstr "flatpak: {reason}"
+
 msgid "Something else is still running."
 msgstr "Sesuatu yang lain masih berjalan."
+
+#, rust-format
+msgid "Adding {url}"
+msgstr "Menambah {url}"
+
+#, rust-format
+msgid "{words} · refresh the catalogue to see what it offers"
+msgstr "{words} · segarkan katalog untuk melihat apa yang ditawarkannya"
+
+#, rust-format
+msgid "{url} added to your own installation"
+msgstr "{url} ditambah ke pemasangan anda sendiri"
+
+#, rust-format
+msgid "Removing {name}"
+msgstr "Membuang {name}"
+
+#, rust-format
+msgid "{name} removed from your own installation"
+msgstr "{name} dibuang daripada pemasangan anda sendiri"
 
 msgid "Could not save preferences."
 msgstr "Gagal menyimpan keutamaan."
 
+msgid "Link copied"
+msgstr "Pautan disalin"
+
 msgid "No launcher was found for this Alpine package."
 msgstr "Tiada pelancar ditemui untuk pakej Alpine ini."
+
+#, rust-format
+msgid ""
+"{apps} apps · {packages} packages · {installed} installed · {updates} "
+"updates\n"
+"{size} on disk"
+msgstr ""
+"{apps} apl · {packages} pakej · {installed} terpasang · {updates} kemas "
+"kini\n"
+"{size} pada cakera"
 
 #, rust-format
 msgid "Catalog updated {date} at {time}"
@@ -213,6 +502,15 @@ msgstr "Sistem"
 msgid "Sound and video"
 msgstr "Bunyi dan video"
 
+#, rust-format
+msgid "The catalogue could not be updated. {reason}"
+msgstr "Katalog tidak dapat dikemas kini. {reason}"
+
+msgid ""
+"One place for applications and system tools, whether they come from apk "
+"repositories or from flatpak."
+msgstr "Satu tempat untuk aplikasi dan alatan sistem, sama ada ia berasal daripada repositori apk atau flatpak."
+
 # Matched against installed GNOME translation catalogs.
 msgid "Application"
 msgstr "Aplikasi"
@@ -220,6 +518,9 @@ msgstr "Aplikasi"
 # Matched against installed GNOME translation catalogs.
 msgid "Open"
 msgstr "Buka"
+
+msgid "Copy link"
+msgstr "Salin pautan"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Source"
@@ -229,8 +530,19 @@ msgstr "Sumber"
 msgid "Screenshots"
 msgstr "Tangkap Layar"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Previous screenshot"
+msgstr "Tangkap layar sebelumnya"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Next screenshot"
+msgstr "Tangkap layar seterusnya"
+
 msgid "About this app"
 msgstr "Mengenai aplikasi ini"
+
+msgid "Select a copy to manage it."
+msgstr "Pilih satu salinan untuk uruskannya."
 
 msgid "Installed Copies"
 msgstr "Salinan Dipasang"
@@ -239,17 +551,84 @@ msgstr "Salinan Dipasang"
 msgid "Technical Details"
 msgstr "Perincian Teknikal"
 
+msgid "Already installed from another remote"
+msgstr "Sudah dipasang daripada jarak jauh lain"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Update"
+msgstr "Kemas kini"
+
+msgid "Install Another Copy"
+msgstr "Pasang Salinan Lain"
+
 msgid "Screenshot unavailable"
 msgstr "Tangkap layar tidak tersedia"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Update available"
+msgstr "Kemas kini tersedia"
+
+msgid "Kind"
+msgstr "Jenis"
+
+msgid "Keywords"
+msgstr "Kata kunci"
+
+msgid "License"
+msgstr "Lesen"
+
+msgid "Homepage"
+msgstr "Laman utama"
+
+msgid "Commands"
+msgstr "Perintah"
+
+msgid "Packages"
+msgstr "Pakej"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Application ID"
+msgstr "ID Aplikasi"
+
+msgid "Find your next app for UFlinux."
+msgstr "Cari apl seterusnya untuk UFlinux."
+
+msgid "Featured Apps"
+msgstr "Aplikasi Pilihan"
+
+msgid "Loading applications"
+msgstr "Memuatkan aplikasi"
+
+msgid "The catalogue is being read."
+msgstr "Katalog sedang dibaca."
+
 msgid "Refresh Catalogue"
 msgstr "Muat semula katalog"
+
+msgid "This is taking longer than usual. A mirror may be slow or offline."
+msgstr "Ia mengambil masa lebih lama daripada biasa. Sebuah cermin mungkin perlahan atau luar talian."
+
+msgid "No applications found"
+msgstr "Tiada aplikasi ditemui"
+
+msgid "Try a different search or category."
+msgstr "Cuba carian atau kategori lain."
 
 msgid "No apps available"
 msgstr "Tiada aplikasi tersedia"
 
 msgid "Refresh the catalogue or check your repositories in Manage."
 msgstr "Muat semula katalog atau semak repositori anda dalam Urus."
+
+msgid "Nothing installed yet"
+msgstr "Belum ada yang dipasang"
+
+msgid ""
+"Applications you install appear here, with the version that is on the "
+"machine."
+msgstr ""
+"Aplikasi yang anda pasang akan muncul di sini, bersama versi yang ada pada "
+"mesin."
 
 # Matched against installed GNOME translation catalogs.
 msgid "No Results Found"
@@ -261,8 +640,19 @@ msgstr "Cuba carian berbeza."
 msgid "The catalogue has not been built yet"
 msgstr "Katalog belum dibina lagi"
 
+msgid ""
+"The store reads one file that a first refresh writes. Nothing has been "
+"downloaded and nothing has been installed yet."
+msgstr "Kedai membaca satu fail yang ditulis oleh penyegaran pertama. Belum ada yang dimuat turun dan belum ada yang dipasang."
+
 msgid "Build the catalogue now"
 msgstr "Bina katalog sekarang"
+
+msgid "Check for updates to build the catalogue."
+msgstr "Periksa kemas kini untuk membina katalog."
+
+msgid "Press the button below to build it."
+msgstr "Tekan butang di bawah untuk membina katalog."
 
 #, rust-format
 msgid "{count} result"
@@ -319,8 +709,24 @@ msgstr ""
 "Semasa log masuk, apabila anda dalam talian. Anda juga boleh menyegarkan "
 "secara manual."
 
+msgid "Managed by UFlinux · enabled"
+msgstr "Diuruskan oleh UFlinux · didayakan"
+
+msgid "Managed by UFlinux · off"
+msgstr "Diuruskan oleh UFlinux · dimatikan"
+
+#, rust-format
+msgid "{key} · {origin} · managed by the system"
+msgstr "{key} · {origin} · diuruskan oleh sistem"
+
 msgid "Flatpak installs"
 msgstr "Flatpak pemasangan"
+
+msgid "All users"
+msgstr "Semua pengguna"
+
+msgid "Only me"
+msgstr "Hanya saya"
 
 msgid "Check for available updates"
 msgstr "Semak kemas kini yang tersedia"
@@ -328,14 +734,111 @@ msgstr "Semak kemas kini yang tersedia"
 msgid "Check for updates"
 msgstr "Semak kemas kini"
 
+msgid "Everything is up to date"
+msgstr "Semua sudah dikemas kini"
+
+msgid "The next refresh will tell you if that stops being true."
+msgstr ""
+"Muat semula seterusnya akan memaklumkan anda jika itu tidak lagi benar."
+
+# Matched against installed GNOME translation catalogs.
+msgid "Update All"
+msgstr "Kemas Kini Semua"
+
 msgid "No updates confirmed"
 msgstr "Tiada kemas kini disahkan"
 
 msgid "Nothing to update"
 msgstr "Tiada apa-apa untuk dikemas kini"
 
+#, rust-format
+msgid "{updates} · {size} to download"
+msgstr "{updates} · {size} untuk dimuat turun"
+
+#, rust-format
+msgid "{base} · {sources} did not answer"
+msgstr "{base} · {sources} tidak menjawab"
+
+#, rust-format
+msgid "{entries} entries · {updates} with an update · {size} read · {took}"
+msgstr ""
+"{entries} entri · {updates} mempunyai kemas kini · {size} dibaca · {took}"
+
+msgid "Refresh failed"
+msgstr "Penyegaran gagal"
+
+#, rust-format
+msgid ""
+"the refresh helper is not installed at {path}, so the catalogue cannot be "
+"rebuilt"
+msgstr ""
+"pembantu penyegaran tidak dipasang pada {path}, jadi katalog tidak dapat "
+"dibina semula"
+
+#, rust-format
+msgid "the refresh helper exited with {status}"
+msgstr "pembantu penyegaran keluar dengan {status}"
+
+#, rust-format
+msgid "{error}; the first 200 bytes were: {bytes}"
+msgstr "{error}; 200 bait pertama ialah: {bytes}"
+
+#, rust-format
+msgid "version {version} · {size} to download · {origin}"
+msgstr "versi {version} · {size} untuk dimuat turun · {origin}"
+
+#, rust-format
+msgid "version {version} · {size} to download · {origin} · {scope}"
+msgstr "versi {version} · {size} untuk dimuat turun · {origin} · {scope}"
+
+#, rust-format
+msgid ""
+"version {installed} installed{installation} · {available} available · {size}"
+msgstr ""
+"versi {installed} terpasang{installation} · {available} tersedia · {size}"
+
+#, rust-format
+msgid "version {installed} installed{installation} · {size} on disk"
+msgstr "versi {installed} terpasang{installation} · {size} pada cakera"
+
+# Matched against installed GNOME translation catalogs.
+msgid "System tool"
+msgstr "Alat sistem"
+
+msgid "Component"
+msgstr "Komponen"
+
 msgid "Search applications"
 msgstr "Cari aplikasi"
+
+#, rust-format
+msgid ""
+"cannot reach the privileged helper ({reason}), so nothing can be installed"
+msgstr ""
+"tidak dapat menghubungi pembantu istimewa ({reason}), jadi tiada apa dapat "
+"dipasang"
+
+msgid "The system helper is unavailable."
+msgstr "Pembantu sistem tidak tersedia."
+
+msgid "Invalid reply from the system helper."
+msgstr "Respons tidak sah daripada pembantu sistem."
+
+msgid "no system flatpak applications to update"
+msgstr "tiada aplikasi flatpak sistem untuk dikemas kini"
+
+#, rust-format
+msgid "{count} system flatpak application updated"
+msgid_plural "{count} system flatpak applications updated"
+msgstr[0] "{count} aplikasi flatpak sistem dikemas kini"
+
+#, rust-format
+msgid ""
+"{bus} is not on the system bus: install uflinux-software-system to make "
+"changes"
+msgstr ""
+"{bus} tiada pada bas sistem: pasang uflinux-software-system untuk membuat "
+"perubahan"
 
 msgid "App store"
 msgstr "Kedai aplikasi"
@@ -344,8 +847,7 @@ msgid "Find, install and update applications"
 msgstr "Cari, pasang dan kemas kini aplikasi"
 
 msgid "app;store;install;update;upgrade;package;software;repository;"
-msgstr ""
-"aplikasi;kedai;pasang;kemas kini;naik taraf;pakej;perisian;repositori;"
+msgstr "aplikasi;kedai;pasang;kemas kini;naik taraf;pakej;perisian;repositori;"
 
 msgid "Install applications and the packages they need"
 msgstr "Pasang aplikasi dan pakej yang diperlukan"
@@ -377,8 +879,7 @@ msgstr "Tambah, matikan atau buang repositori perisian"
 msgid ""
 "Authentication is required to change which repositories this machine uses"
 msgstr ""
-"Pengesahan diperlukan untuk mengubah repositori yang digunakan oleh mesin "
-"ini"
+"Pengesahan diperlukan untuk mengubah repositori yang digunakan oleh mesin ini"
 
 msgid "Install an Alpine package with an unverified signature"
 msgstr "Pasang pakej Alpine dengan tanda tangan tidak disahkan"
@@ -408,21 +909,21 @@ msgid ""
 "The store answers appstream:// links. A link naming a component id, from a "
 "website or from another program, opens that application's page here rather "
 "than being handed to a browser, and the command line takes the same "
-"reference; an id this machine's catalogue does not know is answered by saying"
-" so, on the page you were already looking at."
+"reference; an id this machine's catalogue does not know is answered by "
+"saying so, on the page you were already looking at."
 msgstr ""
 "Toko menjawab pautan appstream://. Pautan yang menamakan id komponen, dari "
 "laman web atau dari program lain, membuka halaman aplikasi tersebut di sini "
-"dan bukan diserahkan kepada pelayar, dan baris arahan mengambil rujukan yang"
-" sama; id yang tidak diketahui oleh katalog mesin ini dijawab dengan "
+"dan bukan diserahkan kepada pelayar, dan baris arahan mengambil rujukan yang "
+"sama; id yang tidak diketahui oleh katalog mesin ini dijawab dengan "
 "menyatakan demikian, pada halaman yang sedang anda lihat."
 
 msgid ""
 "Search over the apk repositories in /etc/apk/repositories and over the "
 "configured flatpak remotes, with results as you type"
 msgstr ""
-"Cari di repositori apk dalam /etc/apk/repositories dan di jarak jauh flatpak"
-" yang dikonfigurasi, dengan hasil semasa anda menaip"
+"Cari di repositori apk dalam /etc/apk/repositories dan di jarak jauh flatpak "
+"yang dikonfigurasi, dengan hasil semasa anda menaip"
 
 msgid ""
 "Install, remove and update apk and machine-wide flatpaks through a root "

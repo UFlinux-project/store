@@ -154,7 +154,12 @@ impl<'a> CatalogWriter<'a> {
                     key: offering.source_key.clone(),
                     // The offering knows where it came from; the title is derived rather
                     // than duplicated, so a source cannot be listed twice under two names.
-                    title: source_title(&offering.source_key),
+                    // Same words as the row that names the source under an application.
+                    title: crate::entry::source_name(
+                        offering.kind,
+                        offering.origin,
+                        &offering.source_key,
+                    ),
                     url: None,
                     index,
                     kind: offering.kind,
@@ -940,11 +945,8 @@ fn scope_from_code(code: u32) -> Option<Scope> {
     }
 }
 
-/// `apk:community` becomes "community". A catalog stores keys, and the interface wants
-/// the short name a person recognises.
-fn source_title(key: &str) -> String {
-    key.rsplit(':').next().unwrap_or(key).to_string()
-}
+/// The name of the repository behind a key lives in `entry::source_name`, so the writer's
+/// source table and the row under an application cannot drift apart.
 
 #[cfg(test)]
 mod tests {
@@ -1258,7 +1260,10 @@ mod tests {
         assert_eq!(view.len(), 0);
         assert_eq!(
             view.stats(),
-            CatalogStats { built_at: view.built_at(), ..Default::default() }
+            CatalogStats {
+                built_at: view.built_at(),
+                ..Default::default()
+            }
         );
         assert_eq!(view.sources(), [] as [ufstore_core::Source; 0]);
     }

@@ -2,6 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: uflinux-software\n"
+"Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: 2026-12-15 00:00+0000\n"
 "Last-Translator: UFLinux contributors\n"
 "Language-Team: Central Kurdish\n"
@@ -17,8 +18,10 @@ msgstr "هەموو کۆگایەک وەڵامی دایەوە"
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
 "\n"
-"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review them for installation.\n"
+"Opens the software store. A component id, or an appstream:// link naming "
+"one, opens\n"
+"that application's page. Open Alpine .apk and .flatpakref files to review "
+"them for installation.\n"
 "\n"
 "Options:\n"
 "  -h, --help           Show this help\n"
@@ -28,8 +31,10 @@ msgid ""
 msgstr ""
 "بەکارهێنان: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
 "\n"
-" فرۆشگای سۆفتوێر دەکاتەوە. ئایدییەکی پێکهاتە، یان بەستەرێکی appstream:// کە ناوی پێکهاتەیەک دیاری دەکات، \n"
-" لاپەڕەی ئەو ئەپلیکەیشنە دەکاتەوە. فایلەکانی Alpine .apk و .flatpakref بکەرەوە بۆ پێداچوونەوەیان بۆ دامەزراندن.\n"
+" فرۆشگای سۆفتوێر دەکاتەوە. ئایدییەکی پێکهاتە، یان بەستەرێکی appstream:// کە "
+"ناوی پێکهاتەیەک دیاری دەکات، \n"
+" لاپەڕەی ئەو ئەپلیکەیشنە دەکاتەوە. فایلەکانی Alpine .apk و .flatpakref "
+"بکەرەوە بۆ پێداچوونەوەیان بۆ دامەزراندن.\n"
 "\n"
 " هەڵبژاردنەکان:\n"
 "  -h, --help           ئەم یارمەتییە پیشان بدە\n"
@@ -37,17 +42,135 @@ msgstr ""
 "      --show ID        لاپەڕەی ئەپلیکەیشنێک بکەرەوە\n"
 "      --install ID     ئەو لاپەڕەیە بکەرەوە و ئەپلیکەیشنەکە دامەزرێنە\n"
 
+#, rust-format
+msgid "This store shows one application at a time, so {list} was left closed."
+msgstr "ئەم فرۆشگایە تەنها یەک بەرنامە پیشان دەکات، بۆیە {list} داخراو مایەوە."
+
+#, rust-format
+msgid "{word} is not an option this store has; --help lists the ones it does."
+msgstr ""
+"{word} ئەو هەڵبژاردنە نییە کە ئەم فرۆشگایەی هەبێت؛ --help ئەوانەی هەیە "
+"ڕادەگرێت."
+
+#, rust-format
+msgid ""
+"{flag} names an application and needs one after it, as in {flag} "
+"org.gimp.GIMP."
+msgstr ""
+"{flag} ناوی بەرنامەیەک دەبات و دوای خۆی یەکێکی دەوێت، وەک {flag} "
+"org.gimp.GIMP."
+
+#, rust-format
+msgid "the server answered {status}"
+msgstr "ڕاژەکار بە {status} وەڵامەوە"
+
+#, rust-format
+msgid "said {type} rather than sending a picture"
+msgstr "لەبری ناردنی وێنە، {type}ی گوت"
+
 msgid "Tasks"
 msgstr "ئەرکەکان"
 
 msgid "Loading catalogue"
 msgstr "بارکردنی کاتالۆگ"
 
+#, rust-format
+msgid "Tasks · {title} · {percent}%"
+msgstr "ئەرکەکان · {title} · {percent}%"
+
+#, rust-format
+msgid "Tasks · {title}"
+msgstr "ئەرکەکان · {title}"
+
+msgid "Tasks · Loading catalogue"
+msgstr "ئەرکەکان · بارکردنی کەتەلۆگ"
+
+msgid "No operations in progress"
+msgstr "هیچ کردارێک بەڕێوەناچێت"
+
 msgid "The operation stopped unexpectedly."
 msgstr "کردارەکە بە شێوەیەکی چاوەڕواننەکراو وەستا."
 
 msgid "Could not start the operation."
 msgstr "نەتوانرا کردارەکە دەست پێبکرێت."
+
+msgid "GNU Affero General Public License v3.0"
+msgstr "مۆڵەتی گشتیی GNU Affero v3.0"
+
+msgid "GNU Affero General Public License v3.0 or later"
+msgstr "مۆڵەتی گشتیی GNU Affero v3.0 یان دواتر"
+
+msgid "Apache License 2.0"
+msgstr "مۆڵەتی Apache 2.0"
+
+msgid "Artistic License 2.0"
+msgstr "مۆڵەتی Artistic 2.0"
+
+msgid "BSD 2-Clause License"
+msgstr "مۆڵەتی BSD 2-بەش"
+
+msgid "BSD 3-Clause License"
+msgstr "مۆڵەتی BSD 3-بەش"
+
+msgid "Creative Commons Attribution 3.0"
+msgstr "Creative Commons ناساندن 3.0"
+
+msgid "Creative Commons Attribution 4.0"
+msgstr "Creative Commons ناساندن 4.0"
+
+msgid "Creative Commons Zero v1.0 Universal"
+msgstr "Creative Commons Zero v1.0 گشتی"
+
+msgid "Eclipse Public License 2.0"
+msgstr "مۆڵەتی گشتیی Eclipse 2.0"
+
+msgid "European Union Public License 1.2"
+msgstr "مۆڵەتی گشتیی European Union 1.2"
+
+msgid "GNU Free Documentation License 1.3 or later"
+msgstr "مۆڵەتی بەڵگەنامەی ئازادی GNU 1.3 یان دواتر"
+
+msgid "GNU General Public License v2.0"
+msgstr "مۆڵەتی گشتیی GNU v2.0"
+
+msgid "GNU General Public License v2.0 or later"
+msgstr "مۆڵەتی گشتیی GNU v2.0 یان دواتر"
+
+msgid "GNU General Public License v3.0"
+msgstr "مۆڵەتی گشتیی GNU v3.0"
+
+msgid "GNU General Public License v3.0 or later"
+msgstr "مۆڵەتی گشتیی GNU v3.0 یان دواتر"
+
+msgid "ISC License"
+msgstr "مۆڵەتی ISC"
+
+msgid "GNU Lesser General Public License v2.1"
+msgstr "مۆڵەتی گشتیی بچووکی GNU v2.1"
+
+msgid "GNU Lesser General Public License v2.1 or later"
+msgstr "مۆڵەتی گشتیی بچووکی GNU v2.1 یان دواتر"
+
+msgid "GNU Lesser General Public License v3.0"
+msgstr "مۆڵەتی گشتیی بچووکی GNU v3.0"
+
+msgid "GNU Lesser General Public License v3.0 or later"
+msgstr "مۆڵەتی گشتیی بچووکی GNU v3.0 یان دواتر"
+
+msgid "MIT License"
+msgstr "مۆڵەتی MIT"
+
+msgid "Mozilla Public License 2.0"
+msgstr "مۆڵەتی گشتیی Mozilla 2.0"
+
+msgid "SIL Open Font License 1.1"
+msgstr "مۆڵەتی فۆنتی کراوەی SIL 1.1"
+
+msgid "Public Domain Unlicense"
+msgstr "بۆشایی گشتی Unlicense"
+
+msgid "zlib License"
+msgstr "مۆڵەتی zlib"
 
 msgid "Install from File"
 msgstr "لە فایلەوە دامەزرێنە"
@@ -63,6 +186,9 @@ msgstr "ئەم بەستەرەی AppStream ئەپلیکەیشنێک ناساند�
 
 msgid "Choose a local installation file."
 msgstr "فایلێکی دامەزراندنی ناوخۆیی هەڵبژێرە."
+
+msgid "The file inspection worker stopped."
+msgstr "کارمەندی پشکنینی پەڕگە وەستا."
 
 msgid "File Could Not Be Opened"
 msgstr "نەتوانرا فایلەکە بکرێتەوە"
@@ -106,12 +232,76 @@ msgstr ""
 msgid "Installing {name}"
 msgstr "دامەزراندنی {name}"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Installing"
+msgstr "دامەزراندن"
+
 #, rust-format
 msgid "{name} installed"
 msgstr "{name} دامەزراوە"
 
 msgid "Refreshing installed apps"
 msgstr "نوێکردنەوەی ئەپە دامەزراوەکان"
+
+msgid "Finishing…"
+msgstr "تەواوبوون…"
+
+#, rust-format
+msgid "This APK is built for {architecture}."
+msgstr "ئەم APK بۆ {architecture} دروستکراوە."
+
+#, rust-format
+msgid ""
+"Alpine package {version} ({architecture})\n"
+"Install for all users\n"
+"\n"
+"{summary}"
+msgstr ""
+"پاکێژی Alpine {version} ({architecture})\n"
+"دامەزراندن بۆ هەموو بەکارهێنەران\n"
+"\n"
+"{summary}"
+
+#, rust-format
+msgid ""
+"Flatpak branch {branch}\n"
+"Install for {location}\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"لقی Flatpak {branch}\n"
+"دامەزراندن بۆ {location}\n"
+"\n"
+"دامەزراندن لەوانەیە ئەم کۆگایە زیاد بکات:\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may also add this runtime repository:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"دامەزراندن لەوانەیە ئەم کۆگای کاتی جێبەجێکردنەش زیاد بکات:\n"
+"{runtime}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The runtime repository could not be reviewed:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"نەتوانرا کۆگای کاتی جێبەجێکردن پشکنرێت:\n"
+"{runtime}"
+
+msgid "Choose an Alpine .apk or a .flatpakref file."
+msgstr "فایلێکی Alpine .apk یان .flatpakref هەڵبژێرە."
 
 msgid "Toggle Sidebar"
 msgstr "گۆڕینی لایەنی لاتەنیشت"
@@ -140,18 +330,61 @@ msgstr "پۆلەکان"
 msgid "Store"
 msgstr "هەڵگرتن"
 
+msgid "App Overview"
+msgstr "پێشەکیی ئەپ"
+
+msgid "Some repositories could not be refreshed. Results may be out of date."
+msgstr "هەندێک ڕیپۆزیتۆری نەکرا بە نوێ کرایەوە. ئەنجامەکان لەوانەیە کۆن بن."
+
 msgid "Retry"
 msgstr "هەوڵ بدەرەوە"
+
+#, rust-format
+msgid ""
+"The preferences file could not be read, so the defaults are in use: {reason}"
+msgstr ""
+"پەڕگەی دڵخوازەکان نەخوێندرایەوە، بۆیە بنەڕەتەکان بەکاردەهێنرێن: {reason}"
+
+msgid "The system service is unavailable. System-wide changes are disabled."
+msgstr "خزمەتگوزاری سیستەم بەردەست نییە. گۆڕانکارییەکانی سیستەم ناچالاک کراون."
 
 msgid ""
 "This app is already installed or unavailable from the configured sources."
 msgstr "ئەم ئەپە پێشتر دامەزراوە یان لە سەرچاوە ڕێکخراوەکانەوە بەردەست نییە."
 
+#, rust-format
+msgid "No application named {name} is known to this catalogue."
+msgstr "هیچ بەرنامەیەک بە ناوی {name} لەم پێڕستەدا ناسراو نییە."
+
 msgid "That application is not in the catalogue any more."
 msgstr "ئەو ئەپلیکەیشنە چیتر لە کاتالۆگدا نییە."
 
+msgid "Refresh to build the catalogue."
+msgstr "نوێ بکەوە بۆ دروستکردنی کەتەلۆگ."
+
 msgid "Apps and Packages"
 msgstr "ئەپەکان و پاکێجەکان"
+
+msgid "Search installed software"
+msgstr "گەڕان بۆ نەرمەکاڵای دامەزراو"
+
+msgid "Search apps and packages"
+msgstr "گەڕان بۆ ئەپەکان و پاکێجەکان"
+
+msgid "Search apps"
+msgstr "گەڕان بۆ ئەپەکان"
+
+msgid "Search Results"
+msgstr "ئەنجامەکانی گەڕان"
+
+# Matched against installed GNOME translation catalogs.
+#, rust-format
+msgid "Remove {name}?"
+msgstr "{name} لاببرێت?"
+
+#, rust-format
+msgid "Remove {name} from {source}? Other installed copies will be kept."
+msgstr "{name} لە {source} لاببرێت؟ وەرگرتنە دامەزراوەکانی تر هەڵدەگیرێن."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Remove"
@@ -160,14 +393,68 @@ msgstr "سڕینەوە"
 msgid "Another change is still running."
 msgstr "گۆڕانکارییەکی تر هێشتا لە کاردایە."
 
+#, rust-format
+msgid "Packages: {reason}"
+msgstr "پاکێجەکان: {reason}"
+
+#, rust-format
+msgid "System Flatpak: {reason}"
+msgstr "Flatpakی سیستەم: {reason}"
+
+msgid "no flatpak applications to update"
+msgstr "هیچ بەرنامەی flatpak بۆ نوێکردنەوە نییە"
+
+#, rust-format
+msgid "{count} flatpak application updated"
+msgid_plural "{count} flatpak applications updated"
+msgstr[0] "{count} بەرنامەی flatpak نوێ کرایەوە"
+msgstr[1] "{count} بەرنامەی flatpak نوێ کرانەوە"
+
+#, rust-format
+msgid "flatpak: {reason}"
+msgstr "flatpak: {reason}"
+
 msgid "Something else is still running."
 msgstr "شتێکی تر هێشتا لە کاردایە."
+
+#, rust-format
+msgid "Adding {url}"
+msgstr "{url} زیاد دەکرێت"
+
+#, rust-format
+msgid "{words} · refresh the catalogue to see what it offers"
+msgstr "{words} · پێڕستەکە نوێ بکەرەوە بۆ ئەوەی بزانیت چی پێشکەش دەکات"
+
+#, rust-format
+msgid "{url} added to your own installation"
+msgstr "{url} بۆ دامەزراندنی کەسی خۆت زیاد کرا"
+
+#, rust-format
+msgid "Removing {name}"
+msgstr "{name} لادەبرێت"
+
+#, rust-format
+msgid "{name} removed from your own installation"
+msgstr "{name} لە دامەزراندنی کەسی خۆت لابرا"
 
 msgid "Could not save preferences."
 msgstr "نەتوانرا پرەفێرەنسەکان پاشەکەوت بکرێن."
 
+msgid "Link copied"
+msgstr "بەستەر کۆپی کرا"
+
 msgid "No launcher was found for this Alpine package."
 msgstr "هیچ لانچەرێک بۆ ئەم پاکێجی ئالپاین نەدۆزرایەوە."
+
+#, rust-format
+msgid ""
+"{apps} apps · {packages} packages · {installed} installed · {updates} "
+"updates\n"
+"{size} on disk"
+msgstr ""
+"{apps} بەرنامە · {packages} پاکێج · {installed} دامەزراوە · {updates} "
+"نوێکردنەوە\n"
+"{size} لە دیسک"
 
 #, rust-format
 msgid "Catalog updated {date} at {time}"
@@ -208,12 +495,24 @@ msgstr "سیسته‌م"
 msgid "Sound and video"
 msgstr "دەنگ و ڤیدیۆ"
 
+#, rust-format
+msgid "The catalogue could not be updated. {reason}"
+msgstr "پێڕستەکە نەتوانرا نوێ بکرێتەوە. {reason}"
+
+msgid ""
+"One place for applications and system tools, whether they come from apk "
+"repositories or from flatpak."
+msgstr "شوێنێکی یەکگرتوو بۆ بەرنامەکان و کەرەستەکانی سیستەم، ئەگەر لە کۆگاکانی apk یان لە flatpak-ەوە بن."
+
 msgid "Application"
 msgstr "ئەپلیکەیشن"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Open"
 msgstr "کردنەوە"
+
+msgid "Copy link"
+msgstr "کۆپی کردنی بەستەر"
 
 msgid "Source"
 msgstr "سەرچاوە"
@@ -222,8 +521,19 @@ msgstr "سەرچاوە"
 msgid "Screenshots"
 msgstr "وێنەکانی شاشە"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Previous screenshot"
+msgstr "وێنەی شاشەی پێشوو"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Next screenshot"
+msgstr "وێنەی شاشەی دواتر"
+
 msgid "About this app"
 msgstr "دەربارەی ئەم ئەپە"
+
+msgid "Select a copy to manage it."
+msgstr "لەبەرگێڤراوێک هەڵبژێرە بۆ ڕێکخستنەکەی."
 
 msgid "Installed Copies"
 msgstr "کۆپییە دامەزراوەکان"
@@ -232,17 +542,80 @@ msgstr "کۆپییە دامەزراوەکان"
 msgid "Technical Details"
 msgstr "زانیاری تەکنیکی"
 
+msgid "Already installed from another remote"
+msgstr "پێشتر لە سەرچاوەیەکی دووری تر دامەزراوە"
+
+msgid "Update"
+msgstr "نوێکردنەوە"
+
+msgid "Install Another Copy"
+msgstr "کۆپیەیەکی تر دابمەزرێنە"
+
 msgid "Screenshot unavailable"
 msgstr "وێنەی شاشە بەردەست نییە"
 
+msgid "Update available"
+msgstr "نوێکردنەوە بەردەستە"
+
+msgid "Kind"
+msgstr "جۆر"
+
+msgid "Keywords"
+msgstr "وشەی کلیلی"
+
+msgid "License"
+msgstr "مۆڵه‌ت"
+
+msgid "Homepage"
+msgstr "پەڕەی سەرەتا"
+
+msgid "Commands"
+msgstr "فەرمانەکان"
+
+msgid "Packages"
+msgstr "پاکێجەکان"
+
+msgid "Application ID"
+msgstr "ناسێنەری بەرنامە"
+
+msgid "Find your next app for UFlinux."
+msgstr "ئەپەکەی داهاتووت بۆ UFlinux بدۆزەرەوە."
+
+msgid "Featured Apps"
+msgstr "ئەپە تایبەتکراوەکان"
+
+msgid "Loading applications"
+msgstr "بارکردنی بەرنامەکان"
+
+msgid "The catalogue is being read."
+msgstr "کاتالۆگ دەخوێندرێتەوە."
+
 msgid "Refresh Catalogue"
 msgstr "کاتالۆگ نوێبکەرەوە"
+
+msgid "This is taking longer than usual. A mirror may be slow or offline."
+msgstr "ئەمە کاتێکی زیاتر لە ئاسایش دەگرێت. ڕەنگە ئاوێنەیەک هێواش بێت یان ئۆفلاین بێت."
+
+msgid "No applications found"
+msgstr "هیچ بەرنامەیەک نەدۆزرایەوە"
+
+msgid "Try a different search or category."
+msgstr "گەڕانێکی جیاواز یان پۆلێک تاقی بکەرەوە."
 
 msgid "No apps available"
 msgstr "هیچ ئەپێک بەردەست نییە"
 
 msgid "Refresh the catalogue or check your repositories in Manage."
 msgstr "کاتالۆگەکە نوێ بکەرەوە یان کۆگەکانت لە بەڕێوەبردن پشکنین بکە."
+
+msgid "Nothing installed yet"
+msgstr "هێشتا هیچ دامەزراوە"
+
+msgid ""
+"Applications you install appear here, with the version that is on the "
+"machine."
+msgstr ""
+"ئەو ئەپانەی دادەمەزرێنیت لێرە لەگەڵ ئەو وەشانەی لەسەر ئامێرەکەیە دەردەکەون."
 
 # Matched against installed GNOME translation catalogs.
 msgid "No Results Found"
@@ -254,8 +627,19 @@ msgstr "گەڕانێکی جیاواز تاقی بکەرەوە."
 msgid "The catalogue has not been built yet"
 msgstr "هێشتا کاتالۆگ دروست نەکراوە"
 
+msgid ""
+"The store reads one file that a first refresh writes. Nothing has been "
+"downloaded and nothing has been installed yet."
+msgstr "فرۆشگا پەڕگەیەک دەخوێنێتەوە کە یەکەم نوێکردنەوە دروستی دەکات. هێشتا هیچ داونلۆد نەکراوە و هیچ دامەزراوە."
+
 msgid "Build the catalogue now"
 msgstr "ئێستا کاتالۆگ دروست بکە"
+
+msgid "Check for updates to build the catalogue."
+msgstr "بۆ دروستکردنی کاتالۆگ، نوێکردنەوەکان بپشکنە."
+
+msgid "Press the button below to build it."
+msgstr "دکمەی خوارەوە دابگرە بۆ دروستکردنی."
 
 #, rust-format
 msgid "{count} result"
@@ -315,8 +699,24 @@ msgid "At login, once you’re online. You can also refresh manually."
 msgstr ""
 "لە کاتی چوونەژوورەوە، کاتێک ئۆنلاین بوویت. دەتوانیت بە دەستیش نوێ بکەیتەوە."
 
+msgid "Managed by UFlinux · enabled"
+msgstr "لەلایەن UFlinuxەوە بەڕێوەدەچێت · چالاک"
+
+msgid "Managed by UFlinux · off"
+msgstr "لەلایەن UFlinuxەوە بەڕێوەدەچێت · ناچالاک"
+
+#, rust-format
+msgid "{key} · {origin} · managed by the system"
+msgstr "{key} · {origin} · لەلایەن سیستەمەوە بەڕێوەدەچێت"
+
 msgid "Flatpak installs"
 msgstr "Flatpak دامەزراندن"
+
+msgid "All users"
+msgstr "هەموو بەکارهێنەران"
+
+msgid "Only me"
+msgstr "تەنها من"
 
 msgid "Check for available updates"
 msgstr "بگەڕێ بۆ نوێکردنەوە بەردەستەکان"
@@ -324,14 +724,109 @@ msgstr "بگەڕێ بۆ نوێکردنەوە بەردەستەکان"
 msgid "Check for updates"
 msgstr "بگەڕێ بۆ نوێکردنەوەکان"
 
+msgid "Everything is up to date"
+msgstr "هەموو شتێک نوێیە"
+
+msgid "The next refresh will tell you if that stops being true."
+msgstr "نوێکردنەوەی داهاتوو پێت دەڵێت ئەگەر ئەمە چیتر وا نەبوو."
+
+msgid "Update All"
+msgstr "نوێکردنەوەی هەموو"
+
 msgid "No updates confirmed"
 msgstr "هیچ نوێکردنەوەیەک پشتڕاست نەکراوەتەوە"
 
 msgid "Nothing to update"
 msgstr "هیچ شتێک نییە بۆ نوێکردنەوە"
 
+#, rust-format
+msgid "{updates} · {size} to download"
+msgstr "{updates} · {size} بۆ داگرتن"
+
+#, rust-format
+msgid "{base} · {sources} did not answer"
+msgstr "{base} · {sources} وەڵام نەدانەوە"
+
+#, rust-format
+msgid "{entries} entries · {updates} with an update · {size} read · {took}"
+msgstr ""
+"{entries} بابەت · {updates} نوێکردنەوەی هەیە · {size} خوێندرایەوە · {took}"
+
+msgid "Refresh failed"
+msgstr "نوێکردنەوە سەرکەوتوو نەبوو"
+
+#, rust-format
+msgid ""
+"the refresh helper is not installed at {path}, so the catalogue cannot be "
+"rebuilt"
+msgstr ""
+"یارمەتیدەری نوێکردنەوە لە {path} دامەزراو نییە، بۆیە پێڕستەکە دووبارە دروست "
+"ناکرێتەوە"
+
+#, rust-format
+msgid "the refresh helper exited with {status}"
+msgstr "یارمەتیدەری نوێکردنەوە بە {status} دەرچوو"
+
+#, rust-format
+msgid "{error}; the first 200 bytes were: {bytes}"
+msgstr "{error}; یەکەم 200 بایت ئەمە بوو: {bytes}"
+
+#, rust-format
+msgid "version {version} · {size} to download · {origin}"
+msgstr "وەشانی {version} · {size} بۆ داگرتن · {origin}"
+
+#, rust-format
+msgid "version {version} · {size} to download · {origin} · {scope}"
+msgstr "وەشانی {version} · {size} بۆ داگرتن · {origin} · {scope}"
+
+#, rust-format
+msgid ""
+"version {installed} installed{installation} · {available} available · {size}"
+msgstr ""
+"وەشانی {installed} دامەزراوە{installation} · {available} بەردەستە · {size}"
+
+#, rust-format
+msgid "version {installed} installed{installation} · {size} on disk"
+msgstr "وەشانی {installed} دامەزراوە{installation} · {size} لە دیسک"
+
+# Matched against installed GNOME translation catalogs.
+msgid "System tool"
+msgstr "ئامێری سیستەم"
+
+msgid "Component"
+msgstr "پێکهاتە"
+
 msgid "Search applications"
 msgstr "گەڕان لە بەرنامەکاندا"
+
+#, rust-format
+msgid ""
+"cannot reach the privileged helper ({reason}), so nothing can be installed"
+msgstr ""
+"ناتوانرێت بگەیتە یارمەتیدەری تایبەتمەند ({reason})، بۆیە هیچ شتێک ناتوانرێت "
+"دابمەزرێنرێت"
+
+msgid "The system helper is unavailable."
+msgstr "یارمەتیدەری سیستەم بەردەست نییە."
+
+msgid "Invalid reply from the system helper."
+msgstr "وەڵامی یارمەتیدەری سیستەم دروست نییە."
+
+msgid "no system flatpak applications to update"
+msgstr "هیچ بەرنامەیەکی flatpakی سیستەم بۆ نوێکردنەوە نییە"
+
+#, rust-format
+msgid "{count} system flatpak application updated"
+msgid_plural "{count} system flatpak applications updated"
+msgstr[0] "{count} بەرنامەی flatpakی سیستەم نوێ کرایەوە"
+msgstr[1] "{count} بەرنامەی flatpakی سیستەم نوێ کرانەوە"
+
+#, rust-format
+msgid ""
+"{bus} is not on the system bus: install uflinux-software-system to make "
+"changes"
+msgstr ""
+"{bus} لە باسی سیستەمدا نییە: uflinux-software-system دابمەزرێنە بۆ گۆڕانکاری"
 
 msgid "App store"
 msgstr "فرۆشگای بەرنامە"
@@ -393,8 +888,8 @@ msgid ""
 "choice of where to take it, and the entry says which source it would use and "
 "why."
 msgstr ""
-"لیستێک لەو شتانەی کە دەتوانرێن لەسەر ئەم ئامێرە دابنرێن، بێ گوێدانە ئەوەی لە"
-" کام کۆگاوە هاتووە. ئەپلیکەیشنێک کە لەلایەن زیاتر لە سەرچاوەیەکەوە پێشکەش "
+"لیستێک لەو شتانەی کە دەتوانرێن لەسەر ئەم ئامێرە دابنرێن، بێ گوێدانە ئەوەی لە "
+"کام کۆگاوە هاتووە. ئەپلیکەیشنێک کە لەلایەن زیاتر لە سەرچاوەیەکەوە پێشکەش "
 "کراوە، یەک تۆمارە لەگەڵ هەڵبژاردنێک بۆ ئەوەی بۆ کوێ ببرێت، و تۆمارەکە دەڵێت "
 "کام سەرچاوە بەکاردەهێنێت و بۆچی."
 
@@ -402,8 +897,8 @@ msgid ""
 "The store answers appstream:// links. A link naming a component id, from a "
 "website or from another program, opens that application's page here rather "
 "than being handed to a browser, and the command line takes the same "
-"reference; an id this machine's catalogue does not know is answered by saying"
-" so, on the page you were already looking at."
+"reference; an id this machine's catalogue does not know is answered by "
+"saying so, on the page you were already looking at."
 msgstr ""
 "ئەم ئامێرە وەڵامی بەستەرەکانی appstream:// دەداتەوە. بەستەرێک کە ناوی ئایدی "
 "پێکهاتەیەک دەنووسێت، لە ماڵپەڕێکەوە یان لە پرۆگرامێکی ترەوە، لاپەڕەی ئەو "
@@ -448,8 +943,8 @@ msgid ""
 "System tools and libraries kept out of the way, since neither is a thing a "
 "person picks"
 msgstr ""
-"ئامرازەکان و کتێبخانەکانی سیستەم لە ڕێگادا دەهێڵرێنەوە، چونکە هیچ کامیان ئەو"
-" شتە نییە کە کەسێک هەڵیبژێرێت"
+"ئامرازەکان و کتێبخانەکانی سیستەم لە ڕێگادا دەهێڵرێنەوە، چونکە هیچ کامیان ئەو "
+"شتە نییە کە کەسێک هەڵیبژێرێت"
 
 msgid "app store"
 msgstr "فرۆشگای ئەپلیکەیشن"

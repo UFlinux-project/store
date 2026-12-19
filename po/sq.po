@@ -2,6 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: uflinux-software\n"
+"Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: 2026-12-15 00:00+0000\n"
 "Last-Translator: UFLinux contributors\n"
 "Language-Team: Albanian\n"
@@ -17,8 +18,10 @@ msgstr "përgjigjet çdo depozitë"
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
 "\n"
-"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review them for installation.\n"
+"Opens the software store. A component id, or an appstream:// link naming "
+"one, opens\n"
+"that application's page. Open Alpine .apk and .flatpakref files to review "
+"them for installation.\n"
 "\n"
 "Options:\n"
 "  -h, --help           Show this help\n"
@@ -28,8 +31,10 @@ msgid ""
 msgstr ""
 "Përdorimi: uflinux-software [OPSION…] [appstream://COMPONENT | SKEDAR…]\n"
 "\n"
-"Hap dyqanin e programeve. Identifikuesi i një komponenti ose një lidhje appstream:// që e përcakton\n"
-"hap faqen e aplikacionit përkatës. Hapni skedarët Alpine .apk dhe skedarët .flatpakref për t’i shqyrtuar para instalimit.\n"
+"Hap dyqanin e programeve. Identifikuesi i një komponenti ose një lidhje "
+"appstream:// që e përcakton\n"
+"hap faqen e aplikacionit përkatës. Hapni skedarët Alpine .apk dhe "
+"skedarët .flatpakref për t’i shqyrtuar para instalimit.\n"
 "\n"
 "Opsionet:\n"
 "  -h, --help           Shfaq këtë ndihmë\n"
@@ -37,17 +42,135 @@ msgstr ""
 "      --show ID        Hap faqen e një aplikacioni\n"
 "      --install ID     Hap faqen dhe instalo aplikacionin\n"
 
+#, rust-format
+msgid "This store shows one application at a time, so {list} was left closed."
+msgstr "Ky dyqan shfaq një aplikacion në herë, ndaj {list} u la i mbyllur."
+
+#, rust-format
+msgid "{word} is not an option this store has; --help lists the ones it does."
+msgstr ""
+"{word} nuk është opsion i këtij dyqani; --help rendit opsionet e "
+"disponueshme."
+
+#, rust-format
+msgid ""
+"{flag} names an application and needs one after it, as in {flag} "
+"org.gimp.GIMP."
+msgstr ""
+"{flag} përcakton një aplikacion dhe kërkon emrin pas tij, si te {flag} "
+"org.gimp.GIMP."
+
+#, rust-format
+msgid "the server answered {status}"
+msgstr "serveri u përgjigj {status}"
+
+#, rust-format
+msgid "said {type} rather than sending a picture"
+msgstr "tha {type} në vend që të dërgonte një figurë"
+
 msgid "Tasks"
 msgstr "Detyrat"
 
 msgid "Loading catalogue"
 msgstr "Duke ngarkuar katalogun"
 
+#, rust-format
+msgid "Tasks · {title} · {percent}%"
+msgstr "Detyrat · {title} · {percent}%"
+
+#, rust-format
+msgid "Tasks · {title}"
+msgstr "Detyrat · {title}"
+
+msgid "Tasks · Loading catalogue"
+msgstr "Detyrat · Ngarkimi i katalogut"
+
+msgid "No operations in progress"
+msgstr "Asnjë veprim në ecim e sipër"
+
 msgid "The operation stopped unexpectedly."
 msgstr "Veprimi u ndal papritur."
 
 msgid "Could not start the operation."
 msgstr "Veprimi nuk mund të fillojë."
+
+msgid "GNU Affero General Public License v3.0"
+msgstr "Licenca Publike e Përgjithshme GNU Affero v3.0"
+
+msgid "GNU Affero General Public License v3.0 or later"
+msgstr "Licenca Publike e Përgjithshme GNU Affero v3.0 ose më e re"
+
+msgid "Apache License 2.0"
+msgstr "Licenca Apache 2.0"
+
+msgid "Artistic License 2.0"
+msgstr "Licenca Artistic 2.0"
+
+msgid "BSD 2-Clause License"
+msgstr "Licenca BSD me 2 Klauzola"
+
+msgid "BSD 3-Clause License"
+msgstr "Licenca BSD me 3 Klauzola"
+
+msgid "Creative Commons Attribution 3.0"
+msgstr "Creative Commons Atributim 3.0"
+
+msgid "Creative Commons Attribution 4.0"
+msgstr "Creative Commons Atributim 4.0"
+
+msgid "Creative Commons Zero v1.0 Universal"
+msgstr "Creative Commons Zero v1.0 Universale"
+
+msgid "Eclipse Public License 2.0"
+msgstr "Licenca Publike Eclipse 2.0"
+
+msgid "European Union Public License 1.2"
+msgstr "Licenca Publike European Union 1.2"
+
+msgid "GNU Free Documentation License 1.3 or later"
+msgstr "Licenca e Dokumentimit të Lirë GNU 1.3 ose më e re"
+
+msgid "GNU General Public License v2.0"
+msgstr "Licenca Publike e Përgjithshme GNU v2.0"
+
+msgid "GNU General Public License v2.0 or later"
+msgstr "Licenca Publike e Përgjithshme GNU v2.0 ose më e re"
+
+msgid "GNU General Public License v3.0"
+msgstr "Licenca Publike e Përgjithshme GNU v3.0"
+
+msgid "GNU General Public License v3.0 or later"
+msgstr "Licenca Publike e Përgjithshme GNU v3.0 ose më e re"
+
+msgid "ISC License"
+msgstr "Licenca ISC"
+
+msgid "GNU Lesser General Public License v2.1"
+msgstr "Licenca Publike e Përgjithshme Më e Ulët GNU v2.1"
+
+msgid "GNU Lesser General Public License v2.1 or later"
+msgstr "Licenca Publike e Përgjithshme Më e Ulët GNU v2.1 ose më e re"
+
+msgid "GNU Lesser General Public License v3.0"
+msgstr "Licenca Publike e Përgjithshme Më e Ulët GNU v3.0"
+
+msgid "GNU Lesser General Public License v3.0 or later"
+msgstr "Licenca Publike e Përgjithshme Më e Ulët GNU v3.0 ose më e re"
+
+msgid "MIT License"
+msgstr "Licenca MIT"
+
+msgid "Mozilla Public License 2.0"
+msgstr "Licenca Publike Mozilla 2.0"
+
+msgid "SIL Open Font License 1.1"
+msgstr "Licenca e Fonteve të Hapura SIL 1.1"
+
+msgid "Public Domain Unlicense"
+msgstr "Domen Publik Unlicense"
+
+msgid "zlib License"
+msgstr "Licenca zlib"
 
 msgid "Install from File"
 msgstr "Instalo nga Skedari"
@@ -63,6 +186,9 @@ msgstr "Kjo lidhje AppStream nuk identifikon një aplikativ."
 
 msgid "Choose a local installation file."
 msgstr "Zgjidh një skedar lokal instalimi."
+
+msgid "The file inspection worker stopped."
+msgstr "Punuesi i kontrollit të skedarit u ndal."
 
 msgid "File Could Not Be Opened"
 msgstr "Skedari nuk mund të hapet"
@@ -91,8 +217,8 @@ msgid ""
 "be installed."
 msgstr ""
 "Alpine nuk mund ta verifikojë këtë nënshkrim. Instalimi i jep paketës akses "
-"në sistemin. Vazhdo vetëm nëse i beson origjinës së saj. Çdo varësi duhet të"
-" jetë tashmë e instaluar."
+"në sistemin. Vazhdo vetëm nëse i beson origjinës së saj. Çdo varësi duhet të "
+"jetë tashmë e instaluar."
 
 msgid "Install Unverified Package"
 msgstr "Instalo Paketën e Pa Verifikuar"
@@ -106,12 +232,76 @@ msgstr ""
 msgid "Installing {name}"
 msgstr "Duke instaluar {name}"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Installing"
+msgstr "Po instalohet"
+
 #, rust-format
 msgid "{name} installed"
 msgstr "{name} u instalua"
 
 msgid "Refreshing installed apps"
 msgstr "Duke rifreskuar aplikativët e instaluar"
+
+msgid "Finishing…"
+msgstr "Po përfundon…"
+
+#, rust-format
+msgid "This APK is built for {architecture}."
+msgstr "Ky APK është ndërtuar për {architecture}."
+
+#, rust-format
+msgid ""
+"Alpine package {version} ({architecture})\n"
+"Install for all users\n"
+"\n"
+"{summary}"
+msgstr ""
+"Paketa Alpine {version} ({architecture})\n"
+"Instalo për të gjithë përdoruesit\n"
+"\n"
+"{summary}"
+
+#, rust-format
+msgid ""
+"Flatpak branch {branch}\n"
+"Install for {location}\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"Dega Flatpak {branch}\n"
+"Instalo për {location}\n"
+"\n"
+"Instalimi mund të shtojë këtë depo:\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may also add this runtime repository:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Instalimi mund të shtojë gjithashtu këtë depo të mjedisit të ekzekutimit:\n"
+"{runtime}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The runtime repository could not be reviewed:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Depoja e mjedisit të ekzekutimit nuk mund të shqyrtohej:\n"
+"{runtime}"
+
+msgid "Choose an Alpine .apk or a .flatpakref file."
+msgstr "Zgjidh një skedar Alpine .apk ose .flatpakref."
 
 msgid "Toggle Sidebar"
 msgstr "Ndrysho Anashoren"
@@ -140,8 +330,24 @@ msgstr "Kategoritë"
 msgid "Store"
 msgstr "Dyqani"
 
+msgid "App Overview"
+msgstr "Përmbledhje e Zbatimit"
+
+msgid "Some repositories could not be refreshed. Results may be out of date."
+msgstr "Disa depozita nuk u rifreskuan dot. Rezultatet mund të jenë të vjetruara."
+
 msgid "Retry"
 msgstr "Ripërpito"
+
+#, rust-format
+msgid ""
+"The preferences file could not be read, so the defaults are in use: {reason}"
+msgstr ""
+"Skedari i parapëlqimeve nuk mund të lexohej, prandaj po përdoren vlerat "
+"parazgjedhje: {reason}"
+
+msgid "The system service is unavailable. System-wide changes are disabled."
+msgstr "Shërbimi i sistemit nuk është i disponueshëm. Ndryshimet në gjithë sistemin janë çaktivizuar."
 
 msgid ""
 "This app is already installed or unavailable from the configured sources."
@@ -149,11 +355,40 @@ msgstr ""
 "Ky aplikativ është tashmë i instaluar ose i padisponueshëm nga burimet e "
 "konfiguruar."
 
+#, rust-format
+msgid "No application named {name} is known to this catalogue."
+msgstr "Ky katalog nuk njeh aplikacion me emrin {name}."
+
 msgid "That application is not in the catalogue any more."
 msgstr "Ai aplikativ nuk është më në katalog."
 
+msgid "Refresh to build the catalogue."
+msgstr "Rifresko që katalogu të ndërtohet."
+
 msgid "Apps and Packages"
 msgstr "Aplikativet dhe Paketat"
+
+msgid "Search installed software"
+msgstr "Kërko software të instaluar"
+
+msgid "Search apps and packages"
+msgstr "Kërko zbatime dhe paketa"
+
+msgid "Search apps"
+msgstr "Kërko zbatime"
+
+msgid "Search Results"
+msgstr "Rezultatet e Kërkimit"
+
+# Matched against installed GNOME translation catalogs.
+#, rust-format
+msgid "Remove {name}?"
+msgstr "Të hiqet {name}?"
+
+#, rust-format
+msgid "Remove {name} from {source}? Other installed copies will be kept."
+msgstr ""
+"Të hiqet {name} nga {source}? Kopjet e tjera të instaluara do të ruhen."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Remove"
@@ -162,14 +397,68 @@ msgstr "Hiq"
 msgid "Another change is still running."
 msgstr "Një ndryshim tjetër është ende duke ekzekutuar."
 
+#, rust-format
+msgid "Packages: {reason}"
+msgstr "Paketat: {reason}"
+
+#, rust-format
+msgid "System Flatpak: {reason}"
+msgstr "Flatpak i sistemit: {reason}"
+
+msgid "no flatpak applications to update"
+msgstr "nuk ka aplikacione Flatpak për përditësim"
+
+#, rust-format
+msgid "{count} flatpak application updated"
+msgid_plural "{count} flatpak applications updated"
+msgstr[0] "U përditësua {count} aplikacion Flatpak"
+msgstr[1] "U përditësuan {count} aplikacione Flatpak"
+
+#, rust-format
+msgid "flatpak: {reason}"
+msgstr "flatpak: {reason}"
+
 msgid "Something else is still running."
 msgstr "Diçka tjetër është ende duke ekzekutuar."
+
+#, rust-format
+msgid "Adding {url}"
+msgstr "Po shtohet {url}"
+
+#, rust-format
+msgid "{words} · refresh the catalogue to see what it offers"
+msgstr "{words} · rifresko katalogun për të parë çfarë ofron"
+
+#, rust-format
+msgid "{url} added to your own installation"
+msgstr "{url} u shtua në instalimin tënd personal"
+
+#, rust-format
+msgid "Removing {name}"
+msgstr "Po hiqet {name}"
+
+#, rust-format
+msgid "{name} removed from your own installation"
+msgstr "{name} u hoq nga instalimi yt personal"
 
 msgid "Could not save preferences."
 msgstr "Parapëlqimet nuk mund të ruhen."
 
+msgid "Link copied"
+msgstr "Lidhja u kopjua"
+
 msgid "No launcher was found for this Alpine package."
 msgstr "Nuk u gjet asnjë lançues për këtë paketë Alpine."
+
+#, rust-format
+msgid ""
+"{apps} apps · {packages} packages · {installed} installed · {updates} "
+"updates\n"
+"{size} on disk"
+msgstr ""
+"{apps} aplikacione · {packages} paketa · {installed} të instaluara · "
+"{updates} përditësime\n"
+"{size} në disk"
 
 #, rust-format
 msgid "Catalog updated {date} at {time}"
@@ -209,6 +498,15 @@ msgstr "Sistemi"
 msgid "Sound and video"
 msgstr "Zëri dhe videoja"
 
+#, rust-format
+msgid "The catalogue could not be updated. {reason}"
+msgstr "Katalogu nuk mund të përditësohej. {reason}"
+
+msgid ""
+"One place for applications and system tools, whether they come from apk "
+"repositories or from flatpak."
+msgstr "Një vend i vetëm për aplikativet dhe mjetet e sistemit, pa marrë parasysh në vijnë nga depozitat apk ose nga flatpak."
+
 # Matched against installed GNOME translation catalogs.
 msgid "Application"
 msgstr "Aplikativi"
@@ -216,14 +514,26 @@ msgstr "Aplikativi"
 msgid "Open"
 msgstr "Hap"
 
+msgid "Copy link"
+msgstr "Kopjo lidhjen"
+
 msgid "Source"
 msgstr "Burimi"
 
 msgid "Screenshots"
 msgstr "Pamje e ekranit"
 
+msgid "Previous screenshot"
+msgstr "Pamja e mëparshme e ekranit"
+
+msgid "Next screenshot"
+msgstr "Pamja tjetër e ekranit"
+
 msgid "About this app"
 msgstr "Rreth këtij aplikativi"
+
+msgid "Select a copy to manage it."
+msgstr "Përzgjidhni një kopje për ta menaxhuar."
 
 msgid "Installed Copies"
 msgstr "Kopjet e Instaluara"
@@ -231,17 +541,81 @@ msgstr "Kopjet e Instaluara"
 msgid "Technical Details"
 msgstr "Detajet Teknike"
 
+msgid "Already installed from another remote"
+msgstr "Tashmë i instaluar nga një burim tjetër largësor"
+
+msgid "Update"
+msgstr "Përditëso"
+
+msgid "Install Another Copy"
+msgstr "Instalo një Kopje Tjetër"
+
 msgid "Screenshot unavailable"
 msgstr "Pamja e ekranit nuk është e disponueshme"
 
+msgid "Update available"
+msgstr "Përditësim i disponueshëm"
+
+msgid "Kind"
+msgstr "Lloji"
+
+msgid "Keywords"
+msgstr "Fjalët kyçe"
+
+msgid "License"
+msgstr "Licenca"
+
+msgid "Homepage"
+msgstr "Faqja hyrëse"
+
+msgid "Commands"
+msgstr "Urdhrat"
+
+msgid "Packages"
+msgstr "Paketat"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Application ID"
+msgstr "ID e aplikativit"
+
+msgid "Find your next app for UFlinux."
+msgstr "Gjej aplikacionin tënd tjetër për UFlinux."
+
+msgid "Featured Apps"
+msgstr "Aplikativet e Përzgjedhura"
+
+msgid "Loading applications"
+msgstr "Duke ngarkuar aplikativet"
+
+msgid "The catalogue is being read."
+msgstr "Katalogu po lexohet."
+
 msgid "Refresh Catalogue"
 msgstr "Rifresko Katalogun"
+
+msgid "This is taking longer than usual. A mirror may be slow or offline."
+msgstr "Kjo po merr më shumë kohë se zakonisht. Një pasqyrë mund të jetë e ngadaltë ose pa lidhje."
+
+msgid "No applications found"
+msgstr "Nuk u gjet asnjë aplikativ"
+
+msgid "Try a different search or category."
+msgstr "Provo një kërkim ose kategori tjetër."
 
 msgid "No apps available"
 msgstr "Nuk ka aplikative të disponueshme"
 
 msgid "Refresh the catalogue or check your repositories in Manage."
 msgstr "Rifresko katalogun ose kontrollo depozitat në Menaxho."
+
+msgid "Nothing installed yet"
+msgstr "Asgjë nuk është instaluar ende"
+
+msgid ""
+"Applications you install appear here, with the version that is on the "
+"machine."
+msgstr ""
+"Aplikacionet që instaloni shfaqen këtu, me versionin që ndodhet në makinë."
 
 msgid "No Results Found"
 msgstr "Nuk u Gjet Asnjë Rezultat"
@@ -252,8 +626,19 @@ msgstr "Provo një kërkim tjetër."
 msgid "The catalogue has not been built yet"
 msgstr "Katalogu ende nuk është ndërtuar"
 
+msgid ""
+"The store reads one file that a first refresh writes. Nothing has been "
+"downloaded and nothing has been installed yet."
+msgstr "Dyqani lexon një skedar të vetëm që shkruhet nga rifreskimi i parë. Asgjë nuk është shkarkuar ose instaluar ende."
+
 msgid "Build the catalogue now"
 msgstr "Ndërto katalogun tani"
+
+msgid "Check for updates to build the catalogue."
+msgstr "Kontrollo për përditësime për të ndërtuar katalogun."
+
+msgid "Press the button below to build it."
+msgstr "Shtyp butonin më poshtë për ta ndërtuar."
 
 #, rust-format
 msgid "{count} result"
@@ -311,8 +696,24 @@ msgstr "Kontrollo përditësimet në sfond"
 msgid "At login, once you’re online. You can also refresh manually."
 msgstr "Në hyrje, sapo të jeni online. Mund ta rifreskoni edhe manualisht."
 
+msgid "Managed by UFlinux · enabled"
+msgstr "I menaxhuar nga UFlinux · i aktivizuar"
+
+msgid "Managed by UFlinux · off"
+msgstr "I menaxhuar nga UFlinux · i çaktivizuar"
+
+#, rust-format
+msgid "{key} · {origin} · managed by the system"
+msgstr "{key} · {origin} · i menaxhuar nga sistemi"
+
 msgid "Flatpak installs"
 msgstr "Flatpak instalime"
+
+msgid "All users"
+msgstr "Të gjithë përdoruesit"
+
+msgid "Only me"
+msgstr "Vetëm unë"
 
 msgid "Check for available updates"
 msgstr "Kontrollo përditësimet e disponueshme"
@@ -320,14 +721,110 @@ msgstr "Kontrollo përditësimet e disponueshme"
 msgid "Check for updates"
 msgstr "Kontrollo për përditësime"
 
+msgid "Everything is up to date"
+msgstr "Gjithçka është e përditësuar"
+
+msgid "The next refresh will tell you if that stops being true."
+msgstr "Rifreskimi tjetër do t'ju thotë nëse kjo ndryshon."
+
+msgid "Update All"
+msgstr "Përditëso të gjitha"
+
 msgid "No updates confirmed"
 msgstr "Nuk u konfirmuan përditësime"
 
 msgid "Nothing to update"
 msgstr "Nuk ka asgjë për t'u përditësuar"
 
+#, rust-format
+msgid "{updates} · {size} to download"
+msgstr "{updates} · {size} për shkarkim"
+
+#, rust-format
+msgid "{base} · {sources} did not answer"
+msgstr "{base} · {sources} nuk u përgjigjën"
+
+#, rust-format
+msgid "{entries} entries · {updates} with an update · {size} read · {took}"
+msgstr "{entries} zëra · {updates} me përditësim · {size} të lexuara · {took}"
+
+msgid "Refresh failed"
+msgstr "Rifreskimi dështoi"
+
+#, rust-format
+msgid ""
+"the refresh helper is not installed at {path}, so the catalogue cannot be "
+"rebuilt"
+msgstr ""
+"ndihmësi i rifreskimit nuk është instaluar te {path}, ndaj katalogu nuk mund "
+"të rindërtohet"
+
+#, rust-format
+msgid "the refresh helper exited with {status}"
+msgstr "ndihmësi i rifreskimit doli me gjendjen {status}"
+
+#, rust-format
+msgid "{error}; the first 200 bytes were: {bytes}"
+msgstr "{error}; 200 bajtet e para ishin: {bytes}"
+
+#, rust-format
+msgid "version {version} · {size} to download · {origin}"
+msgstr "versioni {version} · {size} për shkarkim · {origin}"
+
+#, rust-format
+msgid "version {version} · {size} to download · {origin} · {scope}"
+msgstr "versioni {version} · {size} për shkarkim · {origin} · {scope}"
+
+#, rust-format
+msgid ""
+"version {installed} installed{installation} · {available} available · {size}"
+msgstr ""
+"versioni {installed} i instaluar{installation} · {available} i disponueshëm "
+"· {size}"
+
+#, rust-format
+msgid "version {installed} installed{installation} · {size} on disk"
+msgstr "versioni {installed} i instaluar{installation} · {size} në disk"
+
+# Matched against installed GNOME translation catalogs.
+msgid "System tool"
+msgstr "Mjet sistemi"
+
+msgid "Component"
+msgstr "Përbërës"
+
 msgid "Search applications"
 msgstr "Kërko aplikacione"
+
+#, rust-format
+msgid ""
+"cannot reach the privileged helper ({reason}), so nothing can be installed"
+msgstr ""
+"nuk mund të lidhet me ndihmësin me privilegje ({reason}), ndaj nuk mund të "
+"instalohet asgjë"
+
+msgid "The system helper is unavailable."
+msgstr "Ndihmësi i sistemit nuk është i disponueshëm."
+
+msgid "Invalid reply from the system helper."
+msgstr "Përgjigje e pavlefshme nga ndihmësi i sistemit."
+
+msgid "no system flatpak applications to update"
+msgstr "nuk ka aplikacione Flatpak të sistemit për përditësim"
+
+#, rust-format
+msgid "{count} system flatpak application updated"
+msgid_plural "{count} system flatpak applications updated"
+msgstr[0] "U përditësua {count} aplikacion Flatpak i sistemit"
+msgstr[1] "U përditësuan {count} aplikacione Flatpak të sistemit"
+
+#, rust-format
+msgid ""
+"{bus} is not on the system bus: install uflinux-software-system to make "
+"changes"
+msgstr ""
+"{bus} nuk është në bus-in e sistemit: instalo uflinux-software-system për të "
+"bërë ndryshime"
 
 msgid "App store"
 msgstr "Dyqani i aplikacioneve"
@@ -390,16 +887,16 @@ msgid ""
 "why."
 msgstr ""
 "Një listë e atyre që mund të vendosen në këtë makinë, pavarësisht se nga "
-"cila depozitë vijnë. Një aplikacion i ofruar nga më shumë se një burim është"
-" një hyrje me zgjedhje se nga ku të merret, dhe hyrja tregon se cilin burim "
+"cila depozitë vijnë. Një aplikacion i ofruar nga më shumë se një burim është "
+"një hyrje me zgjedhje se nga ku të merret, dhe hyrja tregon se cilin burim "
 "do të përdorë dhe pse."
 
 msgid ""
 "The store answers appstream:// links. A link naming a component id, from a "
 "website or from another program, opens that application's page here rather "
 "than being handed to a browser, and the command line takes the same "
-"reference; an id this machine's catalogue does not know is answered by saying"
-" so, on the page you were already looking at."
+"reference; an id this machine's catalogue does not know is answered by "
+"saying so, on the page you were already looking at."
 msgstr ""
 "Dyqani përgjigjet lidhjeve appstream://. Një lidhje që emëron një id "
 "komponenti, nga një faqe interneti ose nga një program tjetër, hap faqen e "

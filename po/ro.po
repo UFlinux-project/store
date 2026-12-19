@@ -2,6 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: uflinux-software\n"
+"Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: 2026-12-15 00:00+0000\n"
 "Last-Translator: UFLinux contributors\n"
 "Language-Team: Romanian\n"
@@ -9,7 +10,8 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n == 0 || n != 1 && n % 100 >= 1 && n % 100 <= 19 ? 1 : 2);\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n == 0 || n != 1 && n % 100 "
+">= 1 && n % 100 <= 19 ? 1 : 2);\n"
 
 msgid "every repository answered"
 msgstr "toate depozitele au răspuns"
@@ -17,8 +19,10 @@ msgstr "toate depozitele au răspuns"
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
 "\n"
-"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review them for installation.\n"
+"Opens the software store. A component id, or an appstream:// link naming "
+"one, opens\n"
+"that application's page. Open Alpine .apk and .flatpakref files to review "
+"them for installation.\n"
 "\n"
 "Options:\n"
 "  -h, --help           Show this help\n"
@@ -28,8 +32,10 @@ msgid ""
 msgstr ""
 "Utilizare: uflinux-software [OPȚIUNE…] [appstream://COMPONENT | FIȘIER…]\n"
 "\n"
-"Deschide magazinul de software. Un ID de componentă sau un link appstream:// care îl numește deschide\n"
-"pagina acelei aplicații. Deschide fișierele Alpine .apk și .flatpakref pentru a le verifica pentru instalare.\n"
+"Deschide magazinul de software. Un ID de componentă sau un link appstream:// "
+"care îl numește deschide\n"
+"pagina acelei aplicații. Deschide fișierele Alpine .apk și .flatpakref "
+"pentru a le verifica pentru instalare.\n"
 "\n"
 "Opțiuni:\n"
 "  -h, --help           Afișează acest ajutor\n"
@@ -37,17 +43,136 @@ msgstr ""
 "      --show ID        Deschide pagina unei aplicații\n"
 "      --install ID     Deschide pagina respectivă și instalează aplicația\n"
 
+#, rust-format
+msgid "This store shows one application at a time, so {list} was left closed."
+msgstr ""
+"Acest magazin afișează câte o aplicație, așa că {list} a rămas închisă."
+
+#, rust-format
+msgid "{word} is not an option this store has; --help lists the ones it does."
+msgstr ""
+"{word} nu este o opțiune disponibilă în acest magazin; --help le enumeră pe "
+"cele disponibile."
+
+#, rust-format
+msgid ""
+"{flag} names an application and needs one after it, as in {flag} "
+"org.gimp.GIMP."
+msgstr ""
+"{flag} indică o aplicație și necesită numele acesteia după el, ca în {flag} "
+"org.gimp.GIMP."
+
+#, rust-format
+msgid "the server answered {status}"
+msgstr "serverul a răspuns {status}"
+
+#, rust-format
+msgid "said {type} rather than sending a picture"
+msgstr "a indicat {type} în loc să trimită o imagine"
+
 msgid "Tasks"
 msgstr "Sarcini"
 
 msgid "Loading catalogue"
 msgstr "Se încarcă catalogul"
 
+#, rust-format
+msgid "Tasks · {title} · {percent}%"
+msgstr "Sarcini · {title} · {percent}%"
+
+#, rust-format
+msgid "Tasks · {title}"
+msgstr "Sarcini · {title}"
+
+msgid "Tasks · Loading catalogue"
+msgstr "Sarcini · Se încarcă catalogul"
+
+msgid "No operations in progress"
+msgstr "Nicio operație în desfășurare"
+
 msgid "The operation stopped unexpectedly."
 msgstr "Operația s-a oprit neașteptat."
 
 msgid "Could not start the operation."
 msgstr "Nu s-a putut începe operația."
+
+msgid "GNU Affero General Public License v3.0"
+msgstr "Licența Publică Generală GNU Affero v3.0"
+
+msgid "GNU Affero General Public License v3.0 or later"
+msgstr "Licența Publică Generală GNU Affero v3.0 sau ulterioară"
+
+msgid "Apache License 2.0"
+msgstr "Licență Apache 2.0"
+
+msgid "Artistic License 2.0"
+msgstr "Licență Artistic 2.0"
+
+msgid "BSD 2-Clause License"
+msgstr "Licența BSD cu 2 clauze"
+
+msgid "BSD 3-Clause License"
+msgstr "Licența BSD cu 3 clauze"
+
+msgid "Creative Commons Attribution 3.0"
+msgstr "Creative Commons Atribuire 3.0"
+
+msgid "Creative Commons Attribution 4.0"
+msgstr "Creative Commons Atribuire 4.0"
+
+msgid "Creative Commons Zero v1.0 Universal"
+msgstr "Creative Commons Zero v1.0 Universală"
+
+msgid "Eclipse Public License 2.0"
+msgstr "Licența Publică Eclipse 2.0"
+
+msgid "European Union Public License 1.2"
+msgstr "Licența Publică European Union 1.2"
+
+msgid "GNU Free Documentation License 1.3 or later"
+msgstr "Licența GNU de Documentare Liberă GNU 1.3 sau ulterioară"
+
+msgid "GNU General Public License v2.0"
+msgstr "Licența Publică Generală GNU v2.0"
+
+msgid "GNU General Public License v2.0 or later"
+msgstr "Licența Publică Generală GNU v2.0 sau ulterioară"
+
+msgid "GNU General Public License v3.0"
+msgstr "Licența Publică Generală GNU v3.0"
+
+msgid "GNU General Public License v3.0 or later"
+msgstr "Licența Publică Generală GNU v3.0 sau ulterioară"
+
+msgid "ISC License"
+msgstr "Licență ISC"
+
+msgid "GNU Lesser General Public License v2.1"
+msgstr "Licența Publică Generală Redusă GNU v2.1"
+
+msgid "GNU Lesser General Public License v2.1 or later"
+msgstr "Licența Publică Generală Redusă GNU v2.1 sau ulterioară"
+
+msgid "GNU Lesser General Public License v3.0"
+msgstr "Licența Publică Generală Redusă GNU v3.0"
+
+msgid "GNU Lesser General Public License v3.0 or later"
+msgstr "Licența Publică Generală Redusă GNU v3.0 sau ulterioară"
+
+msgid "MIT License"
+msgstr "Licență MIT"
+
+msgid "Mozilla Public License 2.0"
+msgstr "Licența Publică Mozilla 2.0"
+
+msgid "SIL Open Font License 1.1"
+msgstr "Licența pentru Fonturi Libere SIL 1.1"
+
+msgid "Public Domain Unlicense"
+msgstr "Domeniu Public Unlicense"
+
+msgid "zlib License"
+msgstr "Licență zlib"
 
 msgid "Install from File"
 msgstr "Instalare din fișier"
@@ -63,6 +188,9 @@ msgstr "Acest link AppStream nu identifică o aplicație."
 
 msgid "Choose a local installation file."
 msgstr "Alegeți un fișier de instalare local."
+
+msgid "The file inspection worker stopped."
+msgstr "Procesul de inspecție a fișierelor s-a oprit."
 
 msgid "File Could Not Be Opened"
 msgstr "Fișierul nu a putut fi deschis"
@@ -91,8 +219,8 @@ msgid ""
 "be installed."
 msgstr ""
 "Alpine nu a putut verifica această semnătură. Instalarea acordă sistemului "
-"de pachete acces. Continuați doar dacă aveți încredere în originea sa. Orice"
-" dependențe trebuie să fie deja instalate."
+"de pachete acces. Continuați doar dacă aveți încredere în originea sa. Orice "
+"dependențe trebuie să fie deja instalate."
 
 msgid "Install Unverified Package"
 msgstr "Instalare pachet neverificat"
@@ -106,12 +234,76 @@ msgstr ""
 msgid "Installing {name}"
 msgstr "Se instalează {name}"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Installing"
+msgstr "Se instalează"
+
 #, rust-format
 msgid "{name} installed"
 msgstr "{name} instalat"
 
 msgid "Refreshing installed apps"
 msgstr "Se reîmprospătează aplicațiile instalate"
+
+msgid "Finishing…"
+msgstr "Se finalizează…"
+
+#, rust-format
+msgid "This APK is built for {architecture}."
+msgstr "Acest APK este creat pentru {architecture}."
+
+#, rust-format
+msgid ""
+"Alpine package {version} ({architecture})\n"
+"Install for all users\n"
+"\n"
+"{summary}"
+msgstr ""
+"Pachet Alpine {version} ({architecture})\n"
+"Instalează pentru toți utilizatorii\n"
+"\n"
+"{summary}"
+
+#, rust-format
+msgid ""
+"Flatpak branch {branch}\n"
+"Install for {location}\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"Ramura Flatpak {branch}\n"
+"Instalează pentru {location}\n"
+"\n"
+"Instalarea poate adăuga acest depozit:\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may also add this runtime repository:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Instalarea poate adăuga și acest depozit pentru mediul de execuție:\n"
+"{runtime}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The runtime repository could not be reviewed:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Depozitul pentru mediul de execuție nu a putut fi verificat:\n"
+"{runtime}"
+
+msgid "Choose an Alpine .apk or a .flatpakref file."
+msgstr "Alegeți un fișier Alpine .apk sau .flatpakref."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Toggle Sidebar"
@@ -143,8 +335,24 @@ msgstr "Categorii"
 msgid "Store"
 msgstr "Magazin"
 
+msgid "App Overview"
+msgstr "Prezentarea aplicației"
+
+msgid "Some repositories could not be refreshed. Results may be out of date."
+msgstr "Unele depozite nu au putut fi reîmprospătate. Rezultatele pot fi depășite."
+
 msgid "Retry"
 msgstr "Reîncearcă"
+
+#, rust-format
+msgid ""
+"The preferences file could not be read, so the defaults are in use: {reason}"
+msgstr ""
+"Fișierul de preferințe nu a putut fi citit, așa că sunt folosite valorile "
+"implicite: {reason}"
+
+msgid "The system service is unavailable. System-wide changes are disabled."
+msgstr "Serviciul de sistem nu este disponibil. Modificările la nivel de sistem sunt dezactivate."
 
 msgid ""
 "This app is already installed or unavailable from the configured sources."
@@ -152,11 +360,40 @@ msgstr ""
 "Această aplicație este deja instalată sau nu este disponibilă din sursele "
 "configurate."
 
+#, rust-format
+msgid "No application named {name} is known to this catalogue."
+msgstr "Acest catalog nu cunoaște nicio aplicație cu numele {name}."
+
 msgid "That application is not in the catalogue any more."
 msgstr "Această aplicație nu mai este în catalog."
 
+msgid "Refresh to build the catalogue."
+msgstr "Reîmprospătează pentru a construi catalogul."
+
 msgid "Apps and Packages"
 msgstr "Aplicații și pachete"
+
+msgid "Search installed software"
+msgstr "Caută programe instalate"
+
+msgid "Search apps and packages"
+msgstr "Caută aplicații și pachete"
+
+msgid "Search apps"
+msgstr "Caută aplicații"
+
+msgid "Search Results"
+msgstr "Rezultatele căutării"
+
+# Matched against installed GNOME translation catalogs.
+#, rust-format
+msgid "Remove {name}?"
+msgstr "Elimină {name}?"
+
+#, rust-format
+msgid "Remove {name} from {source}? Other installed copies will be kept."
+msgstr ""
+"Elimini {name} din {source}? Celelalte copii instalate vor fi păstrate."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Remove"
@@ -165,14 +402,69 @@ msgstr "Elimină"
 msgid "Another change is still running."
 msgstr "O altă modificare este încă în curs de execuție."
 
+#, rust-format
+msgid "Packages: {reason}"
+msgstr "Pachete: {reason}"
+
+#, rust-format
+msgid "System Flatpak: {reason}"
+msgstr "Flatpak de sistem: {reason}"
+
+msgid "no flatpak applications to update"
+msgstr "nu există aplicații Flatpak de actualizat"
+
+#, rust-format
+msgid "{count} flatpak application updated"
+msgid_plural "{count} flatpak applications updated"
+msgstr[0] "{count} aplicație Flatpak actualizată"
+msgstr[1] "{count} aplicații Flatpak actualizate"
+msgstr[2] "{count} de aplicații Flatpak actualizate"
+
+#, rust-format
+msgid "flatpak: {reason}"
+msgstr "flatpak: {reason}"
+
 msgid "Something else is still running."
 msgstr "Altceva este încă în curs de execuție."
+
+#, rust-format
+msgid "Adding {url}"
+msgstr "Se adaugă {url}"
+
+#, rust-format
+msgid "{words} · refresh the catalogue to see what it offers"
+msgstr "{words} · reîmprospătează catalogul pentru a vedea ce oferă"
+
+#, rust-format
+msgid "{url} added to your own installation"
+msgstr "{url} a fost adăugat la instalarea ta personală"
+
+#, rust-format
+msgid "Removing {name}"
+msgstr "Se elimină {name}"
+
+#, rust-format
+msgid "{name} removed from your own installation"
+msgstr "{name} a fost eliminat din instalarea ta personală"
 
 msgid "Could not save preferences."
 msgstr "Nu s-au putut salva preferințele."
 
+msgid "Link copied"
+msgstr "Legătură copiată"
+
 msgid "No launcher was found for this Alpine package."
 msgstr "Nu s-a găsit nicio lansare pentru acest pachet Alpine."
+
+#, rust-format
+msgid ""
+"{apps} apps · {packages} packages · {installed} installed · {updates} "
+"updates\n"
+"{size} on disk"
+msgstr ""
+"{apps} aplicații · {packages} pachete · {installed} instalate · {updates} "
+"actualizări\n"
+"{size} pe disc"
 
 #, rust-format
 msgid "Catalog updated {date} at {time}"
@@ -214,12 +506,24 @@ msgstr "Sistem"
 msgid "Sound and video"
 msgstr "Sunet și video"
 
+#, rust-format
+msgid "The catalogue could not be updated. {reason}"
+msgstr "Catalogul nu a putut fi actualizat. {reason}"
+
+msgid ""
+"One place for applications and system tools, whether they come from apk "
+"repositories or from flatpak."
+msgstr "Un singur loc pentru aplicații și unelte de sistem, indiferent dacă vin din depozite apk sau din flatpak."
+
 # Matched against installed GNOME translation catalogs.
 msgid "Application"
 msgstr "Aplicație"
 
 msgid "Open"
 msgstr "_Deschide"
+
+msgid "Copy link"
+msgstr "Copiază legătura"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Source"
@@ -229,8 +533,19 @@ msgstr "Sursă"
 msgid "Screenshots"
 msgstr "Instantanee de ecran"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Previous screenshot"
+msgstr "Instantaneul anterior"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Next screenshot"
+msgstr "Instantaneul următor"
+
 msgid "About this app"
 msgstr "Despre această aplicație"
+
+msgid "Select a copy to manage it."
+msgstr "Alege o copie pentru a o gestiona."
 
 msgid "Installed Copies"
 msgstr "Copii instalate"
@@ -238,17 +553,84 @@ msgstr "Copii instalate"
 msgid "Technical Details"
 msgstr "Detalii tehnice"
 
+msgid "Already installed from another remote"
+msgstr "Deja instalat din altă sursă la distanță"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Update"
+msgstr "Actualizează"
+
+msgid "Install Another Copy"
+msgstr "Instalează altă copie"
+
 msgid "Screenshot unavailable"
 msgstr "Instantaneu de ecran indisponibil"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Update available"
+msgstr "Actualizare disponibilă"
+
+msgid "Kind"
+msgstr "Tip"
+
+msgid "Keywords"
+msgstr "Cuvinte cheie"
+
+msgid "License"
+msgstr "Licență"
+
+msgid "Homepage"
+msgstr "Pagină principală"
+
+msgid "Commands"
+msgstr "Comenzi"
+
+msgid "Packages"
+msgstr "Pachete"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Application ID"
+msgstr "ID-ul aplicației"
+
+msgid "Find your next app for UFlinux."
+msgstr "Găsește următoarea aplicație pentru UFlinux."
+
+msgid "Featured Apps"
+msgstr "Aplicații recomandate"
+
+msgid "Loading applications"
+msgstr "Se încarcă aplicațiile"
+
+msgid "The catalogue is being read."
+msgstr "Catalogul este citit."
+
 msgid "Refresh Catalogue"
 msgstr "Reîmprospătează Catalogul"
+
+msgid "This is taking longer than usual. A mirror may be slow or offline."
+msgstr "Durează mai mult decât de obicei. O oglindă poate fi lentă sau offline."
+
+msgid "No applications found"
+msgstr "Nicio aplicație găsită"
+
+msgid "Try a different search or category."
+msgstr "Încearcă o căutare sau o categorie diferită."
 
 msgid "No apps available"
 msgstr "Nicio aplicație disponibilă"
 
 msgid "Refresh the catalogue or check your repositories in Manage."
 msgstr "Reîmprospătează catalogul sau verifică depozitele în Gestionare."
+
+msgid "Nothing installed yet"
+msgstr "Nu este instalat nimic încă"
+
+msgid ""
+"Applications you install appear here, with the version that is on the "
+"machine."
+msgstr ""
+"Aplicațiile pe care le instalați apar aici, cu versiunea care se află pe "
+"calculator."
 
 msgid "No Results Found"
 msgstr "Nu s-au găsit rezultate"
@@ -259,8 +641,19 @@ msgstr "Încearcă o căutare diferită."
 msgid "The catalogue has not been built yet"
 msgstr "Catalogul nu a fost încă construit"
 
+msgid ""
+"The store reads one file that a first refresh writes. Nothing has been "
+"downloaded and nothing has been installed yet."
+msgstr "Magazinul citește un singur fișier, scris la prima reîmprospătare. Nimic nu a fost descărcat sau instalat deocamdată."
+
 msgid "Build the catalogue now"
 msgstr "Construiește catalogul acum"
+
+msgid "Check for updates to build the catalogue."
+msgstr "Verifică actualizările pentru a construi catalogul."
+
+msgid "Press the button below to build it."
+msgstr "Apasă butonul de mai jos pentru a-l construi."
 
 #, rust-format
 msgid "{count} result"
@@ -324,8 +717,24 @@ msgstr "Verifică actualizările în fundal"
 msgid "At login, once you’re online. You can also refresh manually."
 msgstr "La autentificare, odată ce ești online. Poți reîmprospăta și manual."
 
+msgid "Managed by UFlinux · enabled"
+msgstr "Gestionat de UFlinux · activat"
+
+msgid "Managed by UFlinux · off"
+msgstr "Gestionat de UFlinux · dezactivat"
+
+#, rust-format
+msgid "{key} · {origin} · managed by the system"
+msgstr "{key} · {origin} · gestionat de sistem"
+
 msgid "Flatpak installs"
 msgstr "Flatpak instalări"
+
+msgid "All users"
+msgstr "Toți utilizatorii"
+
+msgid "Only me"
+msgstr "Doar eu"
 
 msgid "Check for available updates"
 msgstr "Verifică actualizările disponibile"
@@ -333,14 +742,112 @@ msgstr "Verifică actualizările disponibile"
 msgid "Check for updates"
 msgstr "Verifică actualizările"
 
+msgid "Everything is up to date"
+msgstr "Totul este actualizat"
+
+msgid "The next refresh will tell you if that stops being true."
+msgstr "Reîmprospătarea următoare vă va spune dacă acest lucru se schimbă."
+
+# Matched against installed GNOME translation catalogs.
+msgid "Update All"
+msgstr "Actualizează tot"
+
 msgid "No updates confirmed"
 msgstr "Nicio actualizare confirmată"
 
 msgid "Nothing to update"
 msgstr "Nimic de actualizat"
 
+#, rust-format
+msgid "{updates} · {size} to download"
+msgstr "{updates} · {size} de descărcat"
+
+#, rust-format
+msgid "{base} · {sources} did not answer"
+msgstr "{base} · {sources} nu au răspuns"
+
+#, rust-format
+msgid "{entries} entries · {updates} with an update · {size} read · {took}"
+msgstr "{entries} intrări · {updates} cu actualizări · {size} citite · {took}"
+
+msgid "Refresh failed"
+msgstr "Reîmprospătare eșuată"
+
+#, rust-format
+msgid ""
+"the refresh helper is not installed at {path}, so the catalogue cannot be "
+"rebuilt"
+msgstr ""
+"utilitarul de reîmprospătare nu este instalat în {path}, așa că catalogul nu "
+"poate fi recreat"
+
+#, rust-format
+msgid "the refresh helper exited with {status}"
+msgstr "utilitarul de reîmprospătare s-a încheiat cu starea {status}"
+
+#, rust-format
+msgid "{error}; the first 200 bytes were: {bytes}"
+msgstr "{error}; primii 200 de octeți au fost: {bytes}"
+
+#, rust-format
+msgid "version {version} · {size} to download · {origin}"
+msgstr "versiunea {version} · {size} de descărcat · {origin}"
+
+#, rust-format
+msgid "version {version} · {size} to download · {origin} · {scope}"
+msgstr "versiunea {version} · {size} de descărcat · {origin} · {scope}"
+
+#, rust-format
+msgid ""
+"version {installed} installed{installation} · {available} available · {size}"
+msgstr ""
+"versiunea {installed} instalată{installation} · {available} disponibilă · "
+"{size}"
+
+#, rust-format
+msgid "version {installed} installed{installation} · {size} on disk"
+msgstr "versiunea {installed} instalată{installation} · {size} pe disc"
+
+# Matched against installed GNOME translation catalogs.
+msgid "System tool"
+msgstr "Utilitar de sistem"
+
+msgid "Component"
+msgstr "Componentă"
+
 msgid "Search applications"
 msgstr "Caută aplicații"
+
+#, rust-format
+msgid ""
+"cannot reach the privileged helper ({reason}), so nothing can be installed"
+msgstr ""
+"utilitarul cu privilegii nu poate fi accesat ({reason}), așa că nu se poate "
+"instala nimic"
+
+msgid "The system helper is unavailable."
+msgstr "Utilitarul de sistem nu este disponibil."
+
+msgid "Invalid reply from the system helper."
+msgstr "Răspuns nevalid de la utilitarul de sistem."
+
+msgid "no system flatpak applications to update"
+msgstr "nu există aplicații Flatpak de sistem de actualizat"
+
+#, rust-format
+msgid "{count} system flatpak application updated"
+msgid_plural "{count} system flatpak applications updated"
+msgstr[0] "{count} aplicație Flatpak de sistem actualizată"
+msgstr[1] "{count} aplicații Flatpak de sistem actualizate"
+msgstr[2] "{count} de aplicații Flatpak de sistem actualizate"
+
+#, rust-format
+msgid ""
+"{bus} is not on the system bus: install uflinux-software-system to make "
+"changes"
+msgstr ""
+"{bus} nu este pe magistrala de sistem: instalează uflinux-software-system "
+"pentru a face modificări"
 
 msgid "App store"
 msgstr "Magazin de aplicații"
@@ -349,8 +856,7 @@ msgid "Find, install and update applications"
 msgstr "Găsește, instalează și actualizează aplicații"
 
 msgid "app;store;install;update;upgrade;package;software;repository;"
-msgstr ""
-"aplicație;magazin;instalare;actualizare;upgrade;pachet;software;depozit;"
+msgstr "aplicație;magazin;instalare;actualizare;upgrade;pachet;software;depozit;"
 
 msgid "Install applications and the packages they need"
 msgstr "Instalează aplicații și pachetele de care au nevoie"
@@ -408,29 +914,29 @@ msgid ""
 msgstr ""
 "O singură listă cu ceea ce poate fi pus pe acest calculator, indiferent de "
 "depozitul din care provine. O aplicație oferită de mai multe surse este o "
-"singură intrare cu opțiunea de a o lua de oriunde, iar intrarea indică sursa"
-" pe care ar folosi-o și de ce."
+"singură intrare cu opțiunea de a o lua de oriunde, iar intrarea indică sursa "
+"pe care ar folosi-o și de ce."
 
 msgid ""
 "The store answers appstream:// links. A link naming a component id, from a "
 "website or from another program, opens that application's page here rather "
 "than being handed to a browser, and the command line takes the same "
-"reference; an id this machine's catalogue does not know is answered by saying"
-" so, on the page you were already looking at."
+"reference; an id this machine's catalogue does not know is answered by "
+"saying so, on the page you were already looking at."
 msgstr ""
-"Magazinul răspunde la legăturile appstream://. O legătură care numește un ID"
-" de componentă, de pe un site web sau din alt program, deschide pagina "
-"acelei aplicații aici, în loc să fie preluată de un browser, iar linia de "
-"comandă acceptă aceeași referință; un ID pe care catalogul acestui "
-"calculator nu îl cunoaște este răspuns prin menționarea acestui fapt, pe "
-"pagina pe care o priveai deja."
+"Magazinul răspunde la legăturile appstream://. O legătură care numește un ID "
+"de componentă, de pe un site web sau din alt program, deschide pagina acelei "
+"aplicații aici, în loc să fie preluată de un browser, iar linia de comandă "
+"acceptă aceeași referință; un ID pe care catalogul acestui calculator nu îl "
+"cunoaște este răspuns prin menționarea acestui fapt, pe pagina pe care o "
+"priveai deja."
 
 msgid ""
 "Search over the apk repositories in /etc/apk/repositories and over the "
 "configured flatpak remotes, with results as you type"
 msgstr ""
-"Caută în depozitele apk din /etc/apk/repositories și în remote-urile flatpak"
-" configurate, cu rezultate pe măsură ce tastezi"
+"Caută în depozitele apk din /etc/apk/repositories și în remote-urile flatpak "
+"configurate, cu rezultate pe măsură ce tastezi"
 
 msgid ""
 "Install, remove and update apk and machine-wide flatpaks through a root "
@@ -445,8 +951,7 @@ msgid ""
 "that user's own installation, with no authorisation asked for"
 msgstr ""
 "O aplicație flatpak poate fi instalată în schimb doar pentru utilizatorul "
-"curent, în propria instalare a acelui utilizator, fără a fi cerută "
-"autorizare"
+"curent, în propria instalare a acelui utilizator, fără a fi cerută autorizare"
 
 msgid "An updates page listing what has a newer version and where from"
 msgstr ""

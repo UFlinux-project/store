@@ -2,6 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: uflinux-software\n"
+"Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: 2026-12-15 00:00+0000\n"
 "Last-Translator: UFLinux contributors\n"
 "Language-Team: Tibetan\n"
@@ -17,8 +18,10 @@ msgstr "གསོག་ཉར་ཁང་ཚང་མས་དྲིས་ལན
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
 "\n"
-"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review them for installation.\n"
+"Opens the software store. A component id, or an appstream:// link naming "
+"one, opens\n"
+"that application's page. Open Alpine .apk and .flatpakref files to review "
+"them for installation.\n"
 "\n"
 "Options:\n"
 "  -h, --help           Show this help\n"
@@ -28,7 +31,8 @@ msgid ""
 msgstr ""
 "བཀོལ་སྤྱོད། uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
 "\n"
-" དྲ་རྒྱའི་མཉེན་ཆས་ཚོང་ཁང་ཕྱེ་བ། component id ���ንድ ወይም appstream:// link አንዱን የሚጠራው የዚያ application ገጽ\n"
+" དྲ་རྒྱའི་མཉེན་ཆས་ཚོང་ཁང་ཕྱེ་བ། component id ���ንድ ወይም appstream:// link አንዱን የሚጠራው "
+"የዚያ application ገጽ\n"
 "ཕྱེ་བ། Alpine .apk ���ና .flatpakref ଁሎችን ክፍት ያድርጉ፣ መጫኑን ለመገምገም።\n"
 "\n"
 " སናቶች།\n"
@@ -37,17 +41,132 @@ msgstr ""
 "      --show ID        የapplication አንዱ ገጽ ይክፈቱ\n"
 "      --install ID     ያንን ገጽ ይክፈቱ እና application ይጫኑ\n"
 
+#, rust-format
+msgid "This store shows one application at a time, so {list} was left closed."
+msgstr "ཉོ་ཁང་འདིས་ཐེངས་གཅིག་ལ་ཉེར་སྤྱོད་གཅིག་མཚོན། དེའི་ཕྱིར་{list} ཁ་རྒྱགས་སུ་བཞག"
+
+#, rust-format
+msgid "{word} is not an option this store has; --help lists the ones it does."
+msgstr "{word} ནི་ཉོ་ཁང་འདིར་མེད་པའི་སྒྲིག་ལྟ་ཡིན། --help ཡིས་ཡོད་པ་རྣམས་ཐོ་འགོད་བྱེད།"
+
+#, rust-format
+msgid ""
+"{flag} names an application and needs one after it, as in {flag} "
+"org.gimp.GIMP."
+msgstr ""
+"{flag} ཡིས་ཉེར་སྤྱོད་ཀྱི་མིང་བཀོད་ཅིང་དེའི་རྗེས་སུ་གཅིག་དགོས། དཔེར་ན {flag} org.gimp.GIMP ལྟ་བུ།"
+
+#, rust-format
+msgid "the server answered {status}"
+msgstr "མཁོ་མཁན་གྱིས་{status} ལན་སྤྲད"
+
+#, rust-format
+msgid "said {type} rather than sending a picture"
+msgstr "པར་འབུལ་མིན་པར་{type} ཅེས་བརྗོད"
+
 msgid "Tasks"
 msgstr "ལས་འགན་"
 
 msgid "Loading catalogue"
 msgstr "ཀཱταλོག་བསྐུར་འདོན་བྱེད་བཞིན།"
 
+#, rust-format
+msgid "Tasks · {title} · {percent}%"
+msgstr "བྱ་འགུལ · {title} · {percent}%"
+
+#, rust-format
+msgid "Tasks · {title}"
+msgstr "བྱ་འགུལ · {title}"
+
+msgid "Tasks · Loading catalogue"
+msgstr "བྱ་འགུལ · དཀར་ཆག་མཛུབ་འདོན་བྱེད་བཞིན་པ"
+
+msgid "No operations in progress"
+msgstr "སྒྲུབ་བཞིན་པའི་ལས་འགུལ་གང་ཡང་མེད"
+
 msgid "The operation stopped unexpectedly."
 msgstr "བྱ་སྤྱོད་དེ་ནང་མ་འདོད་པར་བསྡད་སོང་།"
 
 msgid "Could not start the operation."
 msgstr "བྱ་སྤྱོད་དེ་འགོ་ཚུགས་མི་ཐུབ།"
+
+msgid "GNU Affero General Public License v3.0"
+msgstr "GNU Affero སྤྱི་ཚོགས་ཆོག་འཛིན་ཡིག v3.0"
+
+msgid "GNU Affero General Public License v3.0 or later"
+msgstr "GNU Affero སྤྱི་ཚོགས་ཆོག་འཛིན་ཡིག v3.0 ཡང་ན་དེའི་རྗེས་མ"
+
+msgid "Apache License 2.0"
+msgstr "Apache ཆོག་འཛིན་ཡིག 2.0"
+
+msgid "Artistic License 2.0"
+msgstr "Artistic ཆོག་འཛིན་ཡིག 2.0"
+
+msgid "BSD 2-Clause License"
+msgstr "BSD 2-དོན་ཚན་ཆོག་འཛིན་ཡིག"
+
+msgid "BSD 3-Clause License"
+msgstr "BSD 3-དོན་ཚན་ཆོག་འཛིན་ཡིག"
+
+msgid "Creative Commons Attribution 3.0"
+msgstr "Creative Commons ཁུངས་སྟོན 3.0"
+
+msgid "Creative Commons Attribution 4.0"
+msgstr "Creative Commons ཁུངས་སྟོན 4.0"
+
+msgid "Creative Commons Zero v1.0 Universal"
+msgstr "Creative Commons Zero v1.0 ཀུན་ཁྱབ"
+
+msgid "Eclipse Public License 2.0"
+msgstr "Eclipse སྤྱི་ཚོགས་ཆོག་འཛིན་ཡིག 2.0"
+
+msgid "European Union Public License 1.2"
+msgstr "European Union སྤྱི་ཚོགས་ཆོག་འཛིན་ཡིག 1.2"
+
+msgid "GNU Free Documentation License 1.3 or later"
+msgstr "GNU རང་དབང་ཡིག་ཆའི་ཆོག་འཛིན་ཡིག 1.3 ཡང་ན་དེའི་རྗེས་མ"
+
+msgid "GNU General Public License v2.0"
+msgstr "GNU སྤྱི་ཚོགས་ཆོག་འཛིན་ཡིག v2.0"
+
+msgid "GNU General Public License v2.0 or later"
+msgstr "GNU སྤྱི་ཚོགས་ཆོག་འཛིན་ཡིག v2.0 ཡང་ན་དེའི་རྗེས་མ"
+
+msgid "GNU General Public License v3.0"
+msgstr "GNU སྤྱི་ཚོགས་ཆོག་འཛིན་ཡིག v3.0"
+
+msgid "GNU General Public License v3.0 or later"
+msgstr "GNU སྤྱི་ཚོགས་ཆོག་འཛིན་ཡིག v3.0 ཡང་ན་དེའི་རྗེས་མ"
+
+msgid "ISC License"
+msgstr "ISC ཆོག་འཛིན་ཡིག"
+
+msgid "GNU Lesser General Public License v2.1"
+msgstr "GNU ཆུང་བའི་སྤྱི་ཚོགས་ཆོག་འཛིན་ཡིག v2.1"
+
+msgid "GNU Lesser General Public License v2.1 or later"
+msgstr "GNU ཆུང་བའི་སྤྱི་ཚོགས་ཆོག་འཛིན་ཡིག v2.1 ཡང་ན་དེའི་རྗེས་མ"
+
+msgid "GNU Lesser General Public License v3.0"
+msgstr "GNU ཆུང་བའི་སྤྱི་ཚོགས་ཆོག་འཛིན་ཡིག v3.0"
+
+msgid "GNU Lesser General Public License v3.0 or later"
+msgstr "GNU ཆུང་བའི་སྤྱི་ཚོགས་ཆོག་འཛིན་ཡིག v3.0 ཡང་ན་དེའི་རྗེས་མ"
+
+msgid "MIT License"
+msgstr "MIT ཆོག་འཛིན་ཡིག"
+
+msgid "Mozilla Public License 2.0"
+msgstr "Mozilla སྤྱི་ཚོགས་ཆོག་འཛིན་ཡིག 2.0"
+
+msgid "SIL Open Font License 1.1"
+msgstr "SIL ཕྱེ་བའི་ཡིག་གཟུགས་ཆོག་འཛིན་ཡིག 1.1"
+
+msgid "Public Domain Unlicense"
+msgstr "སྤྱི་པོའི་ཁོངས་གཏོགས Unlicense"
+
+msgid "zlib License"
+msgstr "zlib ཆོག་འཛིན་ཡིག"
 
 msgid "Install from File"
 msgstr "ཡིག་ཆ་ནས་སྒྲིག་སྦྱོར་བྱེད་"
@@ -63,6 +182,9 @@ msgstr "AppStream་ཟིན་ཐོ་འབྲེལ་གཞུགས་འ
 
 msgid "Choose a local installation file."
 msgstr "ས་གནས་སྒྲིག་སྦྱོར་ཡིག་ཆ་ཞིག་འདེམས་པ།"
+
+msgid "The file inspection worker stopped."
+msgstr "ཡིག་ཆ་ཞིབ་བཤེར་ལས་བྱེད་པ་དེ་བཀག་སོང་།"
 
 msgid "File Could Not Be Opened"
 msgstr "ཡིག་ཆ་ཕྱེ་མི་ཐུབ།"
@@ -89,22 +211,21 @@ msgid ""
 "access. Continue only if you trust its origin. Any dependencies must already "
 "be installed."
 msgstr ""
-"Alpine ཀྱིས་མིང་རྟགས་འདི་ངོས་འཛིན་བྱེད་མ་ཐུབ། "
-"ངོས་འཛིན་བྱས་པ་ལས་ཨར་ཁུག་མ་ལག་ལ་གྲོལ་ཆ་ཐོབ། "
-"དེའི་འབྱུང་ཁུངས་ལ་ཡིད་ཆེས་ཡོད་ན་མ་གཏོགས་མུ་མཐུད་མ་བྱེད། "
-"ཨར་བརྟེན་གང་རུང་སྔོན་ལ་བསྡད་ཟིན་དགོས།"
+"Alpine ཀྱིས་མིང་རྟགས་འདི་ངོས་འཛིན་བྱེད་མ་ཐུབ། ངོས་འཛིན་བྱས་པ་ལས་ཨར་ཁུག་མ་ལག་ལ་གྲོལ་ཆ་ཐོབ། དེའི་"
+"འབྱུང་ཁུངས་ལ་ཡིད་ཆེས་ཡོད་ན་མ་གཏོགས་མུ་མཐུད་མ་བྱེད། ཨར་བརྟེན་གང་རུང་སྔོན་ལ་བསྡད་ཟིན་དགོས།"
 
 msgid "Install Unverified Package"
 msgstr "ངོས་འཛིན་མ་བྱས་པའི་ཨར་ཁུག་བསྡད་དང་"
 
 msgid "Another change is running. Try opening the file again when it finishes."
-msgstr ""
-"གཞན་པའི་འགྱུར་ལྡོག་ཞིག་འཁོར་བཞིན་ཡོད། "
-"ཡོད་ཚར་རྗེས་ཡིག་ཆ་ཡང་བསྐྱར་ཕྱེ་རྒྱུར་ཚོད་ལྟ་བྱོས།"
+msgstr "གཞན་པའི་འགྱུར་ལྡོག་ཞིག་འཁོར་བཞིན་ཡོད། ཡོད་ཚར་རྗེས་ཡིག་ཆ་ཡང་བསྐྱར་ཕྱེ་རྒྱུར་ཚོད་ལྟ་བྱོས།"
 
 #, rust-format
 msgid "Installing {name}"
 msgstr "ངོས་འཛིན་བྱེད་བཞིན་{name}"
+
+msgid "Installing"
+msgstr "སྒྲིག་འགོད་བྱེད་བཞིན་པ"
 
 #, rust-format
 msgid "{name} installed"
@@ -112,6 +233,66 @@ msgstr "{name} སྡད་ཟིན།"
 
 msgid "Refreshing installed apps"
 msgstr "སྡད་ཟིན་པའི་ཉེར་ཆས་གསར་སྒྱུར་བཞིན་ཡོད།"
+
+msgid "Finishing…"
+msgstr "རྫོགས་བཞིན་པ…"
+
+#, rust-format
+msgid "This APK is built for {architecture}."
+msgstr "APK འདི་{architecture} ལ་བཟོས་ཡོད།"
+
+#, rust-format
+msgid ""
+"Alpine package {version} ({architecture})\n"
+"Install for all users\n"
+"\n"
+"{summary}"
+msgstr ""
+"Alpine ཐུམ་བུ {version} ({architecture})\n"
+"ཉེར་མཁན་ཀུན་གྱི་ཆེད་དུ་སྒྲིག་འགོད\n"
+"\n"
+"{summary}"
+
+#, rust-format
+msgid ""
+"Flatpak branch {branch}\n"
+"Install for {location}\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"Flatpak ཡན་ལག {branch}\n"
+"{location} ལ་སྒྲིག་འགོད\n"
+"\n"
+"སྒྲིག་འགོད་ཀྱིས་མཛོད་འདི་ཁ་སྣོན་བྱེད་སྲིད།\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may also add this runtime repository:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"སྒྲིག་འགོད་ཀྱིས་རྒྱུན་འཁོར་མཛོད་འདིའང་ཁ་སྣོན་བྱེད་སྲིད།\n"
+"{runtime}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The runtime repository could not be reviewed:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"རྒྱུན་འཁོར་མཛོད་འདི་ལྟ་བཤེར་བྱེད་ཐུབ་མེད།\n"
+"{runtime}"
+
+msgid "Choose an Alpine .apk or a .flatpakref file."
+msgstr "Alpine .apk ཡང་ན་ .flatpakref ཡིག་ཆ་ཞིག་འདེམས་རོགས།"
 
 msgid "Toggle Sidebar"
 msgstr "ཕྱོག"
@@ -140,19 +321,60 @@ msgstr "སྣ་ཁག"
 msgid "Store"
 msgstr "���ོམ་སྦྱོར།"
 
+msgid "App Overview"
+msgstr "ཉེར་སྤྱོད་ཀྱི་སྤྱི་མཐོང"
+
+msgid "Some repositories could not be refreshed. Results may be out of date."
+msgstr "མཁོ་སྒྲུབ་ཁང་ཁག་ཅིག་གསར་བསྒྱུར་མི་ཐུབ། འབྲས་བུ་རྙིང་པ་ཡིན་སྲིད."
+
 msgid "Retry"
 msgstr "ཡང་བསྐྱར་ཚོད་ལྟ་བྱོས"
 
+#, rust-format
+msgid ""
+"The preferences file could not be read, so the defaults are in use: {reason}"
+msgstr "སྔོན་འདེམས་ཡིག་ཆ་ཀློག་ཐུབ་མེད་པས། སྔོན་སྒྲིག་བེད་སྤྱོད་བཞིན་པ། {reason}"
+
+msgid "The system service is unavailable. System-wide changes are disabled."
+msgstr "མ་ལག་གི་ཞབས་ཞུ་མི་རྙེད། མ་ལག་ཡོངས་ཀྱི་བཅོས་སྒྱུར་རྒྱབ་མི་ཆོག."
+
 msgid ""
 "This app is already installed or unavailable from the configured sources."
-msgstr ""
-"འཕྲུལ་ཆས་འདི་སྔར་ནས་སྒྲིག་སྦྱོར་བྱས་ཟིན་པའམ་ཡང་ན་སྒྲིག་སྦྱོར་བྱས་པའི་འབྱུང་ཁུངས་ནས་བླངས་མི་ཐུབ།"
+msgstr "འཕྲུལ་ཆས་འདི་སྔར་ནས་སྒྲིག་སྦྱོར་བྱས་ཟིན་པའམ་ཡང་ན་སྒྲིག་སྦྱོར་བྱས་པའི་འབྱུང་ཁུངས་ནས་བླངས་མི་ཐུབ།"
+
+#, rust-format
+msgid "No application named {name} is known to this catalogue."
+msgstr "ཚོགས་ཐོ་འདིར་{name} ཞེས་པའི་ཉེར་སྤྱོད་མི་སྣང་།"
 
 msgid "That application is not in the catalogue any more."
 msgstr "འཕྲུལ་ཆས་དེ་ད་ལྟ་དཀར་ཆག་ནང་མེད།"
 
+msgid "Refresh to build the catalogue."
+msgstr "དཀར་ཆག་བསྐྲུན་ཆེད་གསར་བསྒྱུར་བྱོས."
+
 msgid "Apps and Packages"
 msgstr "���ཉེན་ཆས་དང་ཐུམ་གྲབས།"
+
+msgid "Search installed software"
+msgstr "སྒྲིག་འཇུག་བྱས་ཟིན་པའི་མཉེན་འགྱུར་འཚོལ"
+
+msgid "Search apps and packages"
+msgstr "ཉེར་སྣོན་དང་ཐུམ་བུ་འཚོལ"
+
+msgid "Search apps"
+msgstr "ཉེར་སྣོན་འཚོལ"
+
+msgid "Search Results"
+msgstr "འཚོལ་བཤེར་གྱི་འབྲས་བུ"
+
+# Matched against installed GNOME translation catalogs.
+#, rust-format
+msgid "Remove {name}?"
+msgstr "{name} ཕྱིར་འཐེན་ཞུ་བཞིན་པ?"
+
+#, rust-format
+msgid "Remove {name} from {source}? Other installed copies will be kept."
+msgstr "{source} ལས་{name} ཕྱིར་འཐེན་ཞུ་བཞིན་པ? སྒྲིག་ཟིན་པའི་ཤོག་གཞན་བསྡམས་ནས་བཞག"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Remove"
@@ -161,14 +383,66 @@ msgstr "འདོར་བ"
 msgid "Another change is still running."
 msgstr "གྱུར་བ་གཞན་པ་ད་དུང་འཁོར་བཞིན་ཡོད།"
 
+#, rust-format
+msgid "Packages: {reason}"
+msgstr "ཐུམ་བུ་རྣམས། {reason}"
+
+#, rust-format
+msgid "System Flatpak: {reason}"
+msgstr "རིམ་པའི་Flatpak: {reason}"
+
+msgid "no flatpak applications to update"
+msgstr "བསྐྱར་བཅོས་བྱ་རྒྱུའི་flatpak ཉེར་སྤྱོད་མེད"
+
+#, rust-format
+msgid "{count} flatpak application updated"
+msgid_plural "{count} flatpak applications updated"
+msgstr[0] "{count} གྲངས་ཀྱི་flatpak ཉེར་སྤྱོད་བསྐྱར་བཅོས་ཟིན"
+
+#, rust-format
+msgid "flatpak: {reason}"
+msgstr "flatpak: {reason}"
+
 msgid "Something else is still running."
 msgstr "སྙིང་པ་གཞན་པ་ད་དུང་འཁོར་བཞིན་ཡོད།"
+
+#, rust-format
+msgid "Adding {url}"
+msgstr "{url} ཁ་སྣོན་བཞིན་པ"
+
+#, rust-format
+msgid "{words} · refresh the catalogue to see what it offers"
+msgstr "{words} · ག་ཅི་འབུལ་མིན་ལྟ་བའི་ཆེད་དུ་ཚོགས་ཐོ་བསྐྱར་གསོ་བྱོས"
+
+#, rust-format
+msgid "{url} added to your own installation"
+msgstr "{url} ཁྱེད་རང་གི་སྒྲིག་འགོད་དུ་ཁ་སྣོན་ཟིན"
+
+#, rust-format
+msgid "Removing {name}"
+msgstr "{name} ཕྱིར་འཐེན་བཞིན་པ"
+
+#, rust-format
+msgid "{name} removed from your own installation"
+msgstr "{name} ཁྱེད་རང་གི་སྒྲིག་འགོད་ལས་ཕྱིར་འཐེན་ཟིན"
 
 msgid "Could not save preferences."
 msgstr "སྔོན་འདེམས་གཞི་གྲངས་ཉར་མ་ཐུབ།"
 
+msgid "Link copied"
+msgstr "མཐུད་ལམ་འདྲ་བཤུས་བྱས་ཟིན།"
+
 msgid "No launcher was found for this Alpine package."
 msgstr "Alpine ཐུམ་གྲབས་འདིའི་ལན་ཆར་གཅིག་ཀྱང་མ་རྙེད།"
+
+#, rust-format
+msgid ""
+"{apps} apps · {packages} packages · {installed} installed · {updates} "
+"updates\n"
+"{size} on disk"
+msgstr ""
+"{apps} ཉེར་སྤྱོད · {packages} ཐུམ་བུ · {installed} སྒྲིག་ཟིན · {updates} བསྐྱར་བཅོས\n"
+"{size} ཏིས་ཀི་སྟེང་"
 
 #, rust-format
 msgid "Catalog updated {date} at {time}"
@@ -207,11 +481,23 @@ msgstr "�མ་ལག"
 msgid "Sound and video"
 msgstr "ສຽງ་དང་བརྙན"
 
+#, rust-format
+msgid "The catalogue could not be updated. {reason}"
+msgstr "ཚོགས་ཐོ་བསྐྱར་བཅོས་བྱེད་ཐུབ་མེད། {reason}"
+
+msgid ""
+"One place for applications and system tools, whether they come from apk "
+"repositories or from flatpak."
+msgstr "ཉེར་སྣོན་དང་རིམ་པའི་ལག་ཆ་ཚང་མ་ས་གནས་གཅིག་ཏུ། apk མཛོད་ནས་ཡང་ན flatpak ནས་འབྱུང་ཡང་།"
+
 msgid "Application"
 msgstr "འཆར་ལྡན་བྱ་ཐབས།"
 
 msgid "Open"
 msgstr "འབྱེད།"
+
+msgid "Copy link"
+msgstr "མཐུད་ལམ་འདྲ་བཤུས་བྱོས།"
 
 msgid "Source"
 msgstr "�ུ་བོ།"
@@ -219,8 +505,17 @@ msgstr "�ུ་བོ།"
 msgid "Screenshots"
 msgstr "ཡོངས་བརྒྱུད་པར།"
 
+msgid "Previous screenshot"
+msgstr "སྔོན་གྱི་བརྙན་ངོས་པར"
+
+msgid "Next screenshot"
+msgstr "རྗེས་མའི་བརྙན་ངོས་པར"
+
 msgid "About this app"
 msgstr "ອེན་ཐི་འདི་སྐོར།"
+
+msgid "Select a copy to manage it."
+msgstr "འཛིན་སྐྱོང་ཆེད་པེ་ཆ་ཞིག་འདེམས།"
 
 msgid "Installed Copies"
 msgstr "སྒྲིག་སྦྱོར་བྱས་པའི་པར་གཞི།"
@@ -228,18 +523,79 @@ msgstr "སྒྲིག་སྦྱོར་བྱས་པའི་པར་ག
 msgid "Technical Details"
 msgstr "པାର୍ତ୍ତିକ ସୂକ୍ଷ୍ମ ବିବରଣୀ"
 
+msgid "Already installed from another remote"
+msgstr "རྒྱང་རིང་གཞན་ཞིག་ནས་སྔོན་ནས་སྒྲིག་ཟིན།"
+
+msgid "Update"
+msgstr "གསར་བཅོས།"
+
+msgid "Install Another Copy"
+msgstr "པར་གཞི་གཞན་ཞིག་སྒྲིག་སྦྱོར་བྱེད།"
+
 msgid "Screenshot unavailable"
 msgstr "ཡིག་རིས་བླངས་ནས་མི་ཐུབ།"
 
+msgid "Update available"
+msgstr "གསར་བཅོས་ཞིག་ཡོད།"
+
+msgid "Kind"
+msgstr "རིགས།"
+
+msgid "Keywords"
+msgstr "ཚིག་གཙོ།"
+
+msgid "License"
+msgstr "ཆོག་འཛིན་ཡིག"
+
+msgid "Homepage"
+msgstr "གཙོ་ངོས།"
+
+msgid "Commands"
+msgstr "བརྡ་འཁྲིད།"
+
+msgid "Packages"
+msgstr "སྨུག་ཆས།"
+
+msgid "Application ID"
+msgstr "ཉེར་སྣོན་ཨང་གྲངས།"
+
+msgid "Find your next app for UFlinux."
+msgstr "UFlinux ཆེད་དུ་ཁྱེད་ཀྱི་མ་འོངས་པའི་ཉེར་ཆས་འཚོལ།"
+
+msgid "Featured Apps"
+msgstr "འདེམས་སྟོན་ཉེར་སྣོན།"
+
+msgid "Loading applications"
+msgstr "ཉེར་སྣོན་བསྐུར་འདོན་བྱེད་བཞིན།"
+
+msgid "The catalogue is being read."
+msgstr "ཀཐ་ཀོལ་ཀློག་བཞིན།"
+
 msgid "Refresh Catalogue"
 msgstr "ཀཐ་ཀོལ་གསར་སྒྱུར་བྱེད་པ།"
+
+msgid "This is taking longer than usual. A mirror may be slow or offline."
+msgstr "འདིས་སྔར་ལས་དུས་ཡུན་རིང་པོ་འགོར་བཞིན། མེ་ལོང་གཅིག་དལ་བའམ་སྦྲེལ་མེད་ཆིངས།"
+
+msgid "No applications found"
+msgstr "ཉེར་སྣོན་གང་ཡང་མ་རྙེད།"
+
+msgid "Try a different search or category."
+msgstr "འཚོལ་བཤེར་ཡང་ན་སྣ་ཁག་གཞན་ཞིག་ཚོད་ལྟ་བྱོས།"
 
 msgid "No apps available"
 msgstr "འཕྲུལ་ཆས་གང་ཡང་མེད།"
 
 msgid "Refresh the catalogue or check your repositories in Manage."
-msgstr ""
-"ཀཐ་ཀོལ་གསར་སྒྱུར་བྱེད་པའམ་དོ་དམ་ནང་ཁྱོད་ཀྱི་རེཕොཙི་ཏོ་ཞིབ་བཤེར་བྱེད་པ།"
+msgstr "ཀཐ་ཀོལ་གསར་སྒྱུར་བྱེད་པའམ་དོ་དམ་ནང་ཁྱོད་ཀྱི་རེཕොཙི་ཏོ་ཞིབ་བཤེར་བྱེད་པ།"
+
+msgid "Nothing installed yet"
+msgstr "ད་བར་ཅི་ཡང་སྒྲིག་སྦྱོར་བྱས་མེད།"
+
+msgid ""
+"Applications you install appear here, with the version that is on the "
+"machine."
+msgstr "ཁྱེད་ཀྱིས་སྒྲིག་པའི་ཉེར་ཆས་དག་འཕྲུལ་ཆས་སྟེང་ཡོད་པའི་ཐོན་རིམ་དང་བཅས་འདིར་འཆར།"
 
 msgid "No Results Found"
 msgstr "���ඟོག་གང་ཡང་མ་རྙེད།"
@@ -250,8 +606,19 @@ msgstr "���ልጊያ་གཞན་ཞིག་ཚོད་ལྟ་བྱ
 msgid "The catalogue has not been built yet"
 msgstr "ཀཐ་ཀོལ་ད་དུང་བསྐྲུན་མེད།"
 
+msgid ""
+"The store reads one file that a first refresh writes. Nothing has been "
+"downloaded and nothing has been installed yet."
+msgstr "ཚོང་ཁང་གིས་དང་པོའི་གསར་བསྒྱུར་གྱིས་འབྲི་བའི་ཡིག་ཆ་གཅིག་ཀློག་གི། ད་ལྟ་ཅི་ཡང་མངག་ལེན་མ་བྱས་པ་དང་སྒྲིག་སྦྱོར་མ་བྱས།"
+
 msgid "Build the catalogue now"
 msgstr "ཀཐ་ཀོལ་ད་ལྟ་བསྐྲུན་པ།"
+
+msgid "Check for updates to build the catalogue."
+msgstr "ཀཐ་ཀོལ་བསྐྲུན་ཆེད་གསར་བཅོས་ཡོད་མིན་བརྟག་དཔྱད་གནང་།"
+
+msgid "Press the button below to build it."
+msgstr "དེ་བསྐྲུན་ཆེད་འོག་གི་མནན་མདུད་མནན།"
 
 #, rust-format
 msgid "{count} result"
@@ -303,11 +670,26 @@ msgid "Check for updates in the background"
 msgstr "ཕྱི་རྒྱབ་ནས་གསར་སྒ"
 
 msgid "At login, once you’re online. You can also refresh manually."
-msgstr ""
-"ཨུང་ལོག་བྱེད་སྐབས།ཁྱེད་དྲ་ཐོག་ཏུ་ཡོད་རྗེས།ཁྱེད་ཀྱིས་ལག་པས་ཀྱང་གསར་སྒྱུར་བྱས་ཆོག"
+msgstr "ཨུང་ལོག་བྱེད་སྐབས།ཁྱེད་དྲ་ཐོག་ཏུ་ཡོད་རྗེས།ཁྱེད་ཀྱིས་ལག་པས་ཀྱང་གསར་སྒྱུར་བྱས་ཆོག"
+
+msgid "Managed by UFlinux · enabled"
+msgstr "UFlinux ཡིས་འཛིན་སྐྱོང་བྱེད · ཁ་ཕྱེ་ཟིན"
+
+msgid "Managed by UFlinux · off"
+msgstr "UFlinux ཡིས་འཛིན་སྐྱོང་བྱེད · ཁ་བཙུམས"
+
+#, rust-format
+msgid "{key} · {origin} · managed by the system"
+msgstr "{key} · {origin} · མ་ལག་ཡིས་འཛིན་སྐྱོང་བྱེད"
 
 msgid "Flatpak installs"
 msgstr "Flatpak ���སྒྲིག་སྦྱོར་བྱེད།"
+
+msgid "All users"
+msgstr "སྤྱོད་མཁན་ཀུན"
+
+msgid "Only me"
+msgstr "ང་ཁོ་ན"
 
 msgid "Check for available updates"
 msgstr "ཉར་ཆོག་པའི་གསར་སྒྱུར་ཡོད་མེད་ཞིབ་བཤེར་བྱེད།"
@@ -315,14 +697,101 @@ msgstr "ཉར་ཆོག་པའི་གསར་སྒྱུར་ཡོད
 msgid "Check for updates"
 msgstr "གསར་སྒྱུར་ཡོད་"
 
+msgid "Everything is up to date"
+msgstr "ཡོངས་རྫོགས་གསར་བཅོས་ཟིན།"
+
+msgid "The next refresh will tell you if that stops being true."
+msgstr "བསྐྱར་གསོ་རྗེས་མས་དེ་ད་དུང་དེ་ལྟར་མིན་པ་ཤེས་སུ་འཇུག"
+
+msgid "Update All"
+msgstr "ཡོངས་རྫོགས་གསར་བཅོས"
+
 msgid "No updates confirmed"
 msgstr "གསར་བསྒྱུར་གཏན་འཁེལ་བྱུང་མེད།"
 
 msgid "Nothing to update"
 msgstr "རྒྱུན་བཟོ་བྱ་རྒྱུ་གང་ཡང་མེད།"
 
+#, rust-format
+msgid "{updates} · {size} to download"
+msgstr "{updates} · {size} མངག་ལེན"
+
+#, rust-format
+msgid "{base} · {sources} did not answer"
+msgstr "{base} · {sources} ཀྱིས་ལན་མ་སྤྲད"
+
+#, rust-format
+msgid "{entries} entries · {updates} with an update · {size} read · {took}"
+msgstr "{entries} ཐོ་བཀོད · {updates} ལ་བསྐྱར་བཅོས་ཡོད · {size} ཀློག་ཟིན · {took}"
+
+msgid "Refresh failed"
+msgstr "གསར་བསྒྱུར་ཕམ་པ"
+
+#, rust-format
+msgid ""
+"the refresh helper is not installed at {path}, so the catalogue cannot be "
+"rebuilt"
+msgstr "བསྐྱར་གསོ་རོགས་ཟླ་{path} དུ་མ་སྒྲིགས་པས། ཚོགས་ཐོ་སླར་བསྐྲུན་བྱེད་ཐུབ་མེད"
+
+#, rust-format
+msgid "the refresh helper exited with {status}"
+msgstr "བསྐྱར་གསོ་རོགས་ཟླ་{status} ཡིས་ཕྱིར་ཐོན"
+
+#, rust-format
+msgid "{error}; the first 200 bytes were: {bytes}"
+msgstr "{error}; དང་པོའི་byte 200 ནི། {bytes}"
+
+#, rust-format
+msgid "version {version} · {size} to download · {origin}"
+msgstr "པར་གཞི {version} · {size} མངག་ལེན · {origin}"
+
+#, rust-format
+msgid "version {version} · {size} to download · {origin} · {scope}"
+msgstr "པར་གཞི {version} · {size} མངག་ལེན · {origin} · {scope}"
+
+#, rust-format
+msgid ""
+"version {installed} installed{installation} · {available} available · {size}"
+msgstr "པར་གཞི {installed} སྒྲིག་ཟིན{installation} · {available} འཐོབ་རུང · {size}"
+
+#, rust-format
+msgid "version {installed} installed{installation} · {size} on disk"
+msgstr "པར་གཞི {installed} སྒྲིག་ཟིན{installation} · {size} ཏིས་ཀི་སྟེང་"
+
+msgid "System tool"
+msgstr "མ་ལག་གི་རོགས་ཆས"
+
+msgid "Component"
+msgstr "ཆ་ཤས"
+
 msgid "Search applications"
 msgstr "���ཉེན་ཆས་འཚོལ་བའི་བཀོལ་མཁན་རྣམ་གྲངས།"
+
+#, rust-format
+msgid ""
+"cannot reach the privileged helper ({reason}), so nothing can be installed"
+msgstr "ཐོབ་ཐང་ཅན་གྱི་རོགས་ཟླར་འགྲོ་ཐུབ་མེད ({reason})། ཅི་ཡང་སྒྲིག་ཐུབ་མེད"
+
+msgid "The system helper is unavailable."
+msgstr "མ་ལག་རོགས་ཟླ་མི་ཐོབ།"
+
+msgid "Invalid reply from the system helper."
+msgstr "མ་ལག་རོགས་ཟླ་ནས་ལན་མི་འོས་པ།"
+
+msgid "no system flatpak applications to update"
+msgstr "བསྐྱར་བཅོས་བྱ་རྒྱུའི་རིམ་པའི་flatpak ཉེར་སྤྱོད་མེད"
+
+#, rust-format
+msgid "{count} system flatpak application updated"
+msgid_plural "{count} system flatpak applications updated"
+msgstr[0] "{count} གྲངས་ཀྱི་རིམ་པའི་flatpak ཉེར་སྤྱོད་བསྐྱར་བཅོས་ཟིན"
+
+#, rust-format
+msgid ""
+"{bus} is not on the system bus: install uflinux-software-system to make "
+"changes"
+msgstr ""
+"{bus} ནི་རིམ་པའི་bus སྟེང་མེད། འགྱུར་བཅོས་ཀྱི་ཆེད་དུ་uflinux-software-system སྒྲིག་འགོད་བྱོས"
 
 msgid "App store"
 msgstr "���ཉེན་ཆས་ཚོང་ཁང"
@@ -331,8 +800,7 @@ msgid "Find, install and update applications"
 msgstr "���ཉེན་ཆས་འཚོལ་བ་དང་། ���ཌ�་བ། ཕར་གསེས་བ།"
 
 msgid "app;store;install;update;upgrade;package;software;repository;"
-msgstr ""
-"���ཉེན་ཆས།ཚོང་ཁང།ཉར་བ།ཕར་གསེས་བ།རིམ་སྤོར་བ།ཐུམ་སྒྲིལ།མཉེན་ཆས།གསོག་ཉར་ཁང།;"
+msgstr "���ཉེན་ཆས།ཚོང་ཁང།ཉར་བ།ཕར་གསེས་བ།རིམ་སྤོར་བ།ཐུམ་སྒྲིལ།མཉེན་ཆས།གསོག་ཉར་ཁང།;"
 
 msgid "Install applications and the packages they need"
 msgstr "���ཉེན་ཆས་དང་དེ་དག་ལ་དགོས་པའི་ཐུམ་སྒྲིལ་ཉར་བ།"
@@ -363,23 +831,18 @@ msgstr "ཆོས་ཟིག་མཛོད་ཞིག་འཇོག་པ།
 
 msgid ""
 "Authentication is required to change which repositories this machine uses"
-msgstr ""
-"འཕྲུལ་ཆས་འདིས་གསོག་ཁང་གང་དག་བཀོལ་བར་བསྒྱུར་བའི་ཆེད་དུ་དཔང་དཔོག་བྱ་དགོས།"
+msgstr "འཕྲུལ་ཆས་འདིས་གསོག་ཁང་གང་དག་བཀོལ་བར་བསྒྱུར་བའི་ཆེད་དུ་དཔང་དཔོག་བྱ་དགོས།"
 
 msgid "Install an Alpine package with an unverified signature"
-msgstr ""
-"ར་སྤྲོད་མ་བྱས་པའི་མིང་རྟགས་ཡོད་པའི Alpine ཕགེ་ཅ་ཞིག་སྒྲིག་སྦྱོར་བྱེད་དགོས"
+msgstr "ར་སྤྲོད་མ་བྱས་པའི་མིང་རྟགས་ཡོད་པའི Alpine ཕགེ་ཅ་ཞིག་སྒྲིག་སྦྱོར་བྱེད་དགོས"
 
 msgid ""
 "Administrator authorization is required to install an unverified Alpine "
 "package"
-msgstr ""
-"རྟོག་ཞིབ་མ་བྱས་པའི Alpine 패키지་སྒྲིག་སྦྱོར་བྱེད་པར་དོ་དམ་པའི་དབང་ཆ་དགོས།"
+msgstr "རྟོག་ཞིབ་མ་བྱས་པའི Alpine 패키지་སྒྲིག་སྦྱོར་བྱེད་པར་དོ་དམ་པའི་དབང་ཆ་དགོས།"
 
 msgid "Find, install and update applications on UFlinux"
-msgstr ""
-"UFlinux "
-"���་ཉེར་སྤྱོད་བྱ་ཆ་འཚོལ་བ་དང་།སྒྲིག་སྦྱོར་བ།རྒྱུན་བསྒྱུར་བ་བཅས་བྱ་རྒྱུ།"
+msgstr "UFlinux ���་ཉེར་སྤྱོད་བྱ་ཆ་འཚོལ་བ་དང་།སྒྲིག་སྦྱོར་བ།རྒྱུན་བསྒྱུར་བ་བཅས་བྱ་རྒྱུ།"
 
 msgid ""
 "One list of what can be put on this machine, whatever repository it comes "
@@ -387,68 +850,62 @@ msgid ""
 "choice of where to take it, and the entry says which source it would use and "
 "why."
 msgstr ""
-"ངའི་འཕྲུལ་ཆས་འདིའི་སྟེང་བཞག་ཆོག་པའི་དངོས་པོའི་གསལ་ཐོ་གཅིག། "
-"ཡང་ན་དེ་གང་ནས་ཡོང་རུང་། "
-"���ུང་བུ་གཅིག་ལྷག་ཙམ་གྱིས་འདོན་པའི་ཉེར་སྤྱོད་ནི་ཉེར་སྤྱོད་ཞིག་ཡིན་པ་དང་། "
-"དེ་གང་དུ་ཁྱེར་རྒྱུའི་གདམ་ག་ཡོད་པའི་རྩོམ་ཐོ་གཅིག་ཡིན། "
-"རྩོམ་ཐོ་དེས་དེས་ཡང་བསྐྱར་ཡང་བསྐྱར་ཡང་བསྐྱར་ཡང་བསྐྱར་ཡང་བསྐྱར་ཡང་བསྐྱར་ཡང་བསྐྱར་ཡང་བསྐྱར་ཡང་བསྐྱར་ཡང་བསྐྱར་ཡང་བསྐྱར་ཡང་བསྐྱར་ཡང་བསྐྱར་ཡང་བསྐྱར་ཡང་བསྐྱར་ཡང་བསྐྱར་ཡང་བསྐྱར་ཡང་བསྐྱར་ཡང་བསྐྱར་ཡང་བསྐྱར་ཡང་བསྐྱར་ཡང་བསྐྱར་ཡང་བསྐྱར་ཡང་བསྐྱར་ཡང་བསྐྱར་ཡང་བསྐྱར་ཡང་བསྐྱར་ཡང་བསྐྱར་ཡང་བསྐ"
+"ངའི་འཕྲུལ་ཆས་འདིའི་སྟེང་བཞག་ཆོག་པའི་དངོས་པོའི་གསལ་ཐོ་གཅིག། ཡང་ན་དེ་གང་ནས་ཡོང་རུང་། ���ུང་བུ་གཅིག་"
+"ལྷག་ཙམ་གྱིས་འདོན་པའི་ཉེར་སྤྱོད་ནི་ཉེར་སྤྱོད་ཞིག་ཡིན་པ་དང་། དེ་གང་དུ་ཁྱེར་རྒྱུའི་གདམ་ག་ཡོད་པའི་རྩོམ་ཐོ་གཅིག་"
+"ཡིན། རྩོམ་ཐོ་དེས་དེས་ཡང་བསྐྱར་ཡང་བསྐྱར་ཡང་བསྐྱར་ཡང་བསྐྱར་ཡང་བསྐྱར་ཡང་བསྐྱར་ཡང་བསྐྱར་ཡང་བསྐྱར་ཡང་"
+"བསྐྱར་ཡང་བསྐྱར་ཡང་བསྐྱར་ཡང་བསྐྱར་ཡང་བསྐྱར་ཡང་བསྐྱར་ཡང་བསྐྱར་ཡང་བསྐྱར་ཡང་བསྐྱར་ཡང་བསྐྱར་ཡང་བསྐྱར་ཡང་"
+"བསྐྱར་ཡང་བསྐྱར་ཡང་བསྐྱར་ཡང་བསྐྱར་ཡང་བསྐྱར་ཡང་བསྐྱར་ཡང་བསྐྱར་ཡང་བསྐྱར་ཡང་བསྐྱར་ཡང་བསྐ"
 
 msgid ""
 "The store answers appstream:// links. A link naming a component id, from a "
 "website or from another program, opens that application's page here rather "
 "than being handed to a browser, and the command line takes the same "
-"reference; an id this machine's catalogue does not know is answered by saying"
-" so, on the page you were already looking at."
+"reference; an id this machine's catalogue does not know is answered by "
+"saying so, on the page you were already looking at."
 msgstr ""
-"ཚོང་ཁང་གིས appstream:// མཐུད་རྒྱུ་ལ་ལན་འདེབས། "
-"ཝེ་པ་སའི་དྲ་ཚིགས་ནས་བམ་ལམ་ཡང་ན་ལག་རྩལ་གཞན་ཞིག་ནས་ཡོང་བ་དང་ component id "
-"མིང་འདོགས་པའི་མཐུད་རྒྱུ་ཞིག་གིས་མཉེན་ཆས་དེའི་ཤོག་ངོས་འདིར་ཕྱེ་བ་ལས་པིརའོ་ལ་བརྒྱུད་མི་དགོས་པ་རེད།"
-" ངེས་འཁྲུལ་སྟེགས་ཀྱང་དྲིས་གཞི་གཅིག་པ་བླངས་པ་རེད། "
-"མའི་འཕྲུལ་ཆས་འདིའི་དཀར་ཆག་གིས་མི་ཤེས་པའི id "
-"མཚན་ལ་ཁྱོད་ཀྱིས་དེ་སྔ་བལྟ་བཞིན་ཡོད་པའི་ཤོག་ངོས་སུ་དེ་ལྟར་བཤད་པ་བརྒྱུད་ལན་འདེབས་པ་རེད།"
+"ཚོང་ཁང་གིས appstream:// མཐུད་རྒྱུ་ལ་ལན་འདེབས། ཝེ་པ་སའི་དྲ་ཚིགས་ནས་བམ་ལམ་ཡང་ན་ལག་རྩལ་གཞན་"
+"ཞིག་ནས་ཡོང་བ་དང་ component id མིང་འདོགས་པའི་མཐུད་རྒྱུ་ཞིག་གིས་མཉེན་ཆས་དེའི་ཤོག་ངོས་འདིར་ཕྱེ་བ་"
+"ལས་པིརའོ་ལ་བརྒྱུད་མི་དགོས་པ་རེད། ངེས་འཁྲུལ་སྟེགས་ཀྱང་དྲིས་གཞི་གཅིག་པ་བླངས་པ་རེད། མའི་འཕྲུལ་ཆས་འདིའི་"
+"དཀར་ཆག་གིས་མི་ཤེས་པའི id མཚན་ལ་ཁྱོད་ཀྱིས་དེ་སྔ་བལྟ་བཞིན་ཡོད་པའི་ཤོག་ངོས་སུ་དེ་ལྟར་བཤད་པ་བརྒྱུད་ལན་"
+"འདེབས་པ་རེད།"
 
 msgid ""
 "Search over the apk repositories in /etc/apk/repositories and over the "
 "configured flatpak remotes, with results as you type"
 msgstr ""
-"/etc/apk/repositories ངི་གནས་པའི apk repository དག་ཡོངས་ལ་འཚོལ་བ་དང་། "
-"ཕྲེགས་སྒྲིག་བྱས་པའི flatpak remote དག་ཡོངས་ལའང་འཚོལ་བ། "
-"སྟགས་འགོད་བྱེད་པའི་རིང་མཇུག་འབྲས་མངོན་པ།"
+"/etc/apk/repositories ངི་གནས་པའི apk repository དག་ཡོངས་ལ་འཚོལ་བ་དང་། ཕྲེགས་སྒྲིག་བྱས་"
+"པའི flatpak remote དག་ཡོངས་ལའང་འཚོལ་བ། སྟགས་འགོད་བྱེད་པའི་རིང་མཇུག་འབྲས་མངོན་པ།"
 
 msgid ""
 "Install, remove and update apk and machine-wide flatpaks through a root "
 "helper that is asked for authorisation per operation"
 msgstr ""
-"apk སྟེང་གི flatpak དང་ machine-wide flatpak དག་སྒྲིག་སྦྱོར་བ། "
-"བཀོད་སྤྲོད་བྱེད་པ། བསུབ་བ། རྒྱུན་འཕེལ་བ། "
-"པེ་ཙིག་རེར་ཁག་ཐེག་འཇོག་རྒྱུའི་རེ་བ་བཏོན་པའི root helper དེ་བརྒྱུད།"
+"apk སྟེང་གི flatpak དང་ machine-wide flatpak དག་སྒྲིག་སྦྱོར་བ། བཀོད་སྤྲོད་བྱེད་པ། བསུབ་བ། རྒྱུན་"
+"འཕེལ་བ། པེ་ཙིག་རེར་ཁག་ཐེག་འཇོག་རྒྱུའི་རེ་བ་བཏོན་པའི root helper དེ་བརྒྱུད།"
 
 msgid ""
 "A flatpak application can instead be installed for the current user only, in "
 "that user's own installation, with no authorisation asked for"
 msgstr ""
-"flatpak "
-"འ플ི་ཁེ་ཞིག་དེ་མ་གཏོགས་མི་དེང་གི་ཆེད་དུ་མ་གཏོགས་སྒྲིག་སྦྱོར་བྱེད་མི་ཆོག་པ་དང་།"
-" ཐོག་མི་དེའི་རང་གི་སྒྲིག་སྦྱོར་ནང་དུ་སྒྲིག་སྦྱོར་བྱེད་པ་དང་། "
-"ཁག་ཐེག་འཇོག་རྒྱུའི་རེ་བ་གང་ཡང་མི་བཏོན།"
+"flatpak འ플ི་ཁེ་ཞིག་དེ་མ་གཏོགས་མི་དེང་གི་ཆེད་དུ་མ་གཏོགས་སྒྲིག་སྦྱོར་བྱེད་མི་ཆོག་པ་དང་། ཐོག་མི་དེའི་རང་"
+"གི་སྒྲིག་སྦྱོར་ནང་དུ་སྒྲིག་སྦྱོར་བྱེད་པ་དང་། ཁག་ཐེག་འཇོག་རྒྱུའི་རེ་བ་གང་ཡང་མི་བཏོན།"
 
 msgid "An updates page listing what has a newer version and where from"
-msgstr ""
-"ཆེས་གསར་བའི་པར་གཞི་ཡོད་པ་དང་གང་ནས་ཡོད་པ་གསལ་བཤད་པའི རྒྱུན་འཕེལ་གྱི་དྲིལ་ཤོག"
+msgstr "ཆེས་གསར་བའི་པར་གཞི་ཡོད་པ་དང་གང་ནས་ཡོད་པ་གསལ་བཤད་པའི རྒྱུན་འཕེལ་གྱི་དྲིལ་ཤོག"
 
 msgid ""
 "A per-application choice of source, and an ordered list of sources for "
 "everything else"
 msgstr ""
-"ཨེ་ཙིག་རེར་ཁག་གཅིག་པའི་འབྱུང་ཁུངས་འདེམས་པའི་བྱེད་ཐབས། "
-"འདི་མ་གཏོགས་པའི་ཡོད་ཚད་ལ་འབྱུང་ཁུངས་ཀྱི་སྒྲིག་ལྡན་"
+"ཨེ་ཙིག་རེར་ཁག་གཅིག་པའི་འབྱུང་ཁུངས་འདེམས་པའི་བྱེད་ཐབས། འདི་མ་གཏོགས་པའི་ཡོད་ཚད་ལ་འབྱུང་ཁུངས་ཀྱི་སྒྲིག་"
+"ལྡན་"
 
 msgid ""
 "System tools and libraries kept out of the way, since neither is a thing a "
 "person picks"
 msgstr ""
-"མ་ལག་ཡོ་བྱད་དང་དཔེ་མཛོད་དག་འགོག་སར་བཞག་ཡོད། ཉོན་ཅིང་། "
-"དེ་གཉིས་ཀྱང་མི་ཞིག་གིས་འདེམས་པའི་དངོས་པོ་མ་རེད།"
+"མ་ལག་ཡོ་བྱད་དང་དཔེ་མཛོད་དག་འགོག་སར་བཞག་ཡོད། ཉོན་ཅིང་། དེ་གཉིས་ཀྱང་མི་ཞིག་གིས་འདེམས་པའི་དངོས་པོ་"
+"མ་རེད།"
 
 msgid "app store"
 msgstr "ཨ་ཕི་སྲོག་ཆགས"

@@ -2,6 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: uflinux-software\n"
+"Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: 2026-12-15 00:00+0000\n"
 "Last-Translator: UFLinux contributors\n"
 "Language-Team: Yiddish\n"
@@ -17,8 +18,10 @@ msgstr "יעדער רעפּאָזיטאָרי האָט געענטפֿערט"
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
 "\n"
-"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review them for installation.\n"
+"Opens the software store. A component id, or an appstream:// link naming "
+"one, opens\n"
+"that application's page. Open Alpine .apk and .flatpakref files to review "
+"them for installation.\n"
 "\n"
 "Options:\n"
 "  -h, --help           Show this help\n"
@@ -28,8 +31,10 @@ msgid ""
 msgstr ""
 "באַניץ: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
 "\n"
-"עפֿנט דעם סאָפֿטווער־שטאָר. אַ קאָמפּאָנענט־ID, אָדער אַ appstream:// לינק וואָס באַצייכנט איינעם, עפֿנט\n"
-"די זײַט פֿון יענער אַפּליקאַציע. עפֿן Alpine .apk און .flatpakref טעקעס כּדי זיי דורכצוקוקן פֿאַר אינסטאַלאַציע.\n"
+"עפֿנט דעם סאָפֿטווער־שטאָר. אַ קאָמפּאָנענט־ID, אָדער אַ appstream:// לינק וואָס "
+"באַצייכנט איינעם, עפֿנט\n"
+"די זײַט פֿון יענער אַפּליקאַציע. עפֿן Alpine .apk און .flatpakref טעקעס כּדי זיי "
+"דורכצוקוקן פֿאַר אינסטאַלאַציע.\n"
 "\n"
 "אָפּציעס:\n"
 "  -h, --help           ווײַזן די דאָזיקע הילף\n"
@@ -37,17 +42,134 @@ msgstr ""
 "      --show ID        עפֿן די זײַט פֿון איין אַפּליקאַציע\n"
 "      --install ID     עפֿן יענע זײַט און אינסטאַלירן די אַפּליקאַציע\n"
 
+#, rust-format
+msgid "This store shows one application at a time, so {list} was left closed."
+msgstr ""
+"דער קראָם ווײַזט איין אַפּליקאַציע אויפֿאַמאָל, דעריבער איז {list} געבליבן פֿאַרמאַכט."
+
+#, rust-format
+msgid "{word} is not an option this store has; --help lists the ones it does."
+msgstr "{word} איז נישט קיין אָפּציע פֿון דעם קראָם; --help ליסטעט די פֿאַראַנענע."
+
+#, rust-format
+msgid ""
+"{flag} names an application and needs one after it, as in {flag} "
+"org.gimp.GIMP."
+msgstr ""
+"{flag} באַצייכנט אַן אַפּליקאַציע און דאַרף נאָכגעפֿאָלגט ווערן פֿון אַ נאָמען, ווי "
+"{flag} org.gimp.GIMP."
+
+#, rust-format
+msgid "the server answered {status}"
+msgstr "דער סערווער האָט געענטפֿערט {status}"
+
+#, rust-format
+msgid "said {type} rather than sending a picture"
+msgstr "האָט געזאָגט {type} אַנשטאָט צו שיקן אַ בילד"
+
 msgid "Tasks"
 msgstr "אויפגאַבן"
 
 msgid "Loading catalogue"
 msgstr "לאָדן קאַטאַלאָג"
 
+#, rust-format
+msgid "Tasks · {title} · {percent}%"
+msgstr "אַרבעיטן · {title} · {percent}%"
+
+#, rust-format
+msgid "Tasks · {title}"
+msgstr "אַרבעיטן · {title}"
+
+msgid "Tasks · Loading catalogue"
+msgstr "אַרבעיטן · קאַטאַלאָג טראָגט זיך אַרײַן"
+
+msgid "No operations in progress"
+msgstr "קײנע אָפּעראַציעס אין גאַנג"
+
 msgid "The operation stopped unexpectedly."
 msgstr "די אָפּעראַציע איז אומערוואַרט אָפּגעשטעלט געוואָרן."
 
 msgid "Could not start the operation."
 msgstr "האָט נישט געקענט אָנהייבן די אָפּעראַציע."
+
+msgid "GNU Affero General Public License v3.0"
+msgstr "GNU Affero אַלגעמײנע עפנטלעכע ליצענץ v3.0"
+
+msgid "GNU Affero General Public License v3.0 or later"
+msgstr "GNU Affero אַלגעמײנע עפנטלעכע ליצענץ v3.0 אָדער נייער"
+
+msgid "Apache License 2.0"
+msgstr "Apache ליצענץ 2.0"
+
+msgid "Artistic License 2.0"
+msgstr "Artistic ליצענץ 2.0"
+
+msgid "BSD 2-Clause License"
+msgstr "BSD 2־קלויזול ליצענץ"
+
+msgid "BSD 3-Clause License"
+msgstr "BSD 3־קלויזול ליצענץ"
+
+msgid "Creative Commons Attribution 3.0"
+msgstr "Creative Commons אַטריביציע 3.0"
+
+msgid "Creative Commons Attribution 4.0"
+msgstr "Creative Commons אַטריביציע 4.0"
+
+msgid "Creative Commons Zero v1.0 Universal"
+msgstr "Creative Commons Zero v1.0 אוניווערסאַל"
+
+msgid "Eclipse Public License 2.0"
+msgstr "Eclipse עפנטלעכע ליצענץ 2.0"
+
+msgid "European Union Public License 1.2"
+msgstr "European Union עפנטלעכע ליצענץ 1.2"
+
+msgid "GNU Free Documentation License 1.3 or later"
+msgstr "GNU פֿרײע דאָקומענטאַציע־ליצענץ 1.3 אָדער נייער"
+
+msgid "GNU General Public License v2.0"
+msgstr "GNU אַלגעמײנע עפנטלעכע ליצענץ v2.0"
+
+msgid "GNU General Public License v2.0 or later"
+msgstr "GNU אַלגעמײנע עפנטלעכע ליצענץ v2.0 אָדער נייער"
+
+msgid "GNU General Public License v3.0"
+msgstr "GNU אַלגעמײנע עפנטלעכע ליצענץ v3.0"
+
+msgid "GNU General Public License v3.0 or later"
+msgstr "GNU אַלגעמײנע עפנטלעכע ליצענץ v3.0 אָדער נייער"
+
+msgid "ISC License"
+msgstr "ISC ליצענץ"
+
+msgid "GNU Lesser General Public License v2.1"
+msgstr "GNU קלײנע אַלגעמײנע עפנטלעכע ליצענץ v2.1"
+
+msgid "GNU Lesser General Public License v2.1 or later"
+msgstr "GNU קלײנע אַלגעמײנע עפנטלעכע ליצענץ v2.1 אָדער נייער"
+
+msgid "GNU Lesser General Public License v3.0"
+msgstr "GNU קלײנע אַלגעמײנע עפנטלעכע ליצענץ v3.0"
+
+msgid "GNU Lesser General Public License v3.0 or later"
+msgstr "GNU קלײנע אַלגעמײנע עפנטלעכע ליצענץ v3.0 אָדער נייער"
+
+msgid "MIT License"
+msgstr "MIT ליצענץ"
+
+msgid "Mozilla Public License 2.0"
+msgstr "Mozilla עפנטלעכע ליצענץ 2.0"
+
+msgid "SIL Open Font License 1.1"
+msgstr "SIL אָפֿענער פֿאָנט־ליצענץ 1.1"
+
+msgid "Public Domain Unlicense"
+msgstr "עפנטלעכע דאָמען Unlicense"
+
+msgid "zlib License"
+msgstr "zlib ליצענץ"
 
 msgid "Install from File"
 msgstr "אינסטאַלירן פֿון טעקע"
@@ -63,6 +185,9 @@ msgstr "דער דאָזיקער AppStream לינק באַשטימט נישט ק�
 
 msgid "Choose a local installation file."
 msgstr "קלייַב אויס אַ לאָקאַלע אינסטאַלאַציע-טעקע."
+
+msgid "The file inspection worker stopped."
+msgstr "דער טעקע־פֿראַגער איז אָפּגעשטעלט געוואָרן."
 
 msgid "File Could Not Be Opened"
 msgstr "די טעקע האָט זיך נישט געקענט עפ"
@@ -89,21 +214,23 @@ msgid ""
 "access. Continue only if you trust its origin. Any dependencies must already "
 "be installed."
 msgstr ""
-"Alpine האָט נישט געקענט באַשטעטיקן די דאָזיקע חתימה. אינסטאַלירן גיט דעם "
-"פּאַקעט־סיסטעם צוטריט. פֿאָרזעץ נאָר אויב דו פֿאַרטרויסט זיין אָריגין. אַלע "
-"דעפּענדענצן מוזן שוין זיין אינסטאַלירט."
+"Alpine האָט נישט געקענט באַשטעטיקן די דאָזיקע חתימה. אינסטאַלירן גיט דעם פּאַקעט־"
+"סיסטעם צוטריט. פֿאָרזעץ נאָר אויב דו פֿאַרטרויסט זיין אָריגין. אַלע דעפּענדענצן מוזן "
+"שוין זיין אינסטאַלירט."
 
 msgid "Install Unverified Package"
 msgstr "אינסטאַלירן אומבאַשטעטיקטער פּאַקעט"
 
 msgid "Another change is running. Try opening the file again when it finishes."
 msgstr ""
-"נאָך אַ ענדערונג לויפֿט. פּרוּוו צו עפֿענען די טעקע ווידער ווען עס וועט "
-"פֿאַרענדיקן."
+"נאָך אַ ענדערונג לויפֿט. פּרוּוו צו עפֿענען די טעקע ווידער ווען עס וועט פֿאַרענדיקן."
 
 #, rust-format
 msgid "Installing {name}"
 msgstr "אינסטאַלירן {name}"
+
+msgid "Installing"
+msgstr "ינסטאַלירט זיך"
 
 #, rust-format
 msgid "{name} installed"
@@ -111,6 +238,66 @@ msgstr "{name} אינסטאַלירט"
 
 msgid "Refreshing installed apps"
 msgstr "דערנײַערן אינסטאַלירט"
+
+msgid "Finishing…"
+msgstr "פֿאַרענדיקט זיך…"
+
+#, rust-format
+msgid "This APK is built for {architecture}."
+msgstr "דער APK איז געבויט פֿאַר {architecture}."
+
+#, rust-format
+msgid ""
+"Alpine package {version} ({architecture})\n"
+"Install for all users\n"
+"\n"
+"{summary}"
+msgstr ""
+"Alpine פּעקל {version} ({architecture})\n"
+"ינסטאַלירן פֿאַר אַלע באַניצער\n"
+"\n"
+"{summary}"
+
+#, rust-format
+msgid ""
+"Flatpak branch {branch}\n"
+"Install for {location}\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"Flatpak צווייג {branch}\n"
+"ינסטאַלירן פֿאַר {location}\n"
+"\n"
+"די אינסטאַלאַציע קען צולייגן דעם ריפּאַזיטאָרי:\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may also add this runtime repository:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"די אינסטאַלאַציע קען אויך צולייגן דעם רונטיים־ריפּאַזיטאָרי:\n"
+"{runtime}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The runtime repository could not be reviewed:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"מע האָט נישט געקענט איבערקוקן דעם רונטיים־ריפּאַזיטאָרי:\n"
+"{runtime}"
+
+msgid "Choose an Alpine .apk or a .flatpakref file."
+msgstr "קלײַב אויס אַ Alpine .apk אָדער .flatpakref טעקע."
 
 msgid "Toggle Sidebar"
 msgstr "איינשאַלטן/אויסשאַלטן זייט־באַר"
@@ -139,20 +326,62 @@ msgstr "קאַטעגאָריעס"
 msgid "Store"
 msgstr "שטאָר"
 
+msgid "App Overview"
+msgstr "איבערבליק פֿון דער אַפּ"
+
+msgid "Some repositories could not be refreshed. Results may be out of date."
+msgstr "מען קען נישט דערנײַטן אייניקע רעפּאָזיטאָריעס. רעזולטאַטן קענען זײַן אַלט."
+
 msgid "Retry"
 msgstr "פּרוּוון ווידער"
+
+#, rust-format
+msgid ""
+"The preferences file could not be read, so the defaults are in use: {reason}"
+msgstr ""
+"מע האָט נישט געקענט לייענען דעם פּרעפֿערענצן־טעקע, דעריבער ווערן גענוצט די "
+"סטאַנדאַרטע באַשטימונגען: {reason}"
+
+msgid "The system service is unavailable. System-wide changes are disabled."
+msgstr "די סיסטעם־דינסט איז נישט פֿאַראַן. סיסטעם־ברייטע ענדערונגען זענען אַוועקגעשטעלט."
 
 msgid ""
 "This app is already installed or unavailable from the configured sources."
 msgstr ""
-"די אַפּ איז שוין אינסטאַלירט אָדער איז נישט פֿאַראַן פֿון די קאָנפֿיגורירטע "
-"מקורים."
+"די אַפּ איז שוין אינסטאַלירט אָדער איז נישט פֿאַראַן פֿון די קאָנפֿיגורירטע מקורים."
+
+#, rust-format
+msgid "No application named {name} is known to this catalogue."
+msgstr "אין דעם קאַטאַלאָג איז נישט באַקאַנט קיין אַפּליקאַציע מיטן נאָמען {name}."
 
 msgid "That application is not in the catalogue any more."
 msgstr "יענע אַפּליקאַציע איז מער נישט אין דעם קאַטאַלאָג."
 
+msgid "Refresh to build the catalogue."
+msgstr "דערנײַטן צו שאַפֿן דעם קאַטאַלאָג."
+
 msgid "Apps and Packages"
 msgstr "אַפּס און פּאַקעטן"
+
+msgid "Search installed software"
+msgstr "זוכן אינגעריכטע ווייכוואַרע"
+
+msgid "Search apps and packages"
+msgstr "זוכן אַפּלאַקאַציעס און פּאַקעטן"
+
+msgid "Search apps"
+msgstr "זוכן אַפּלאַקאַציעס"
+
+msgid "Search Results"
+msgstr "זוכ־רעזולטאַטן"
+
+#, rust-format
+msgid "Remove {name}?"
+msgstr "אַראָפּנעמען {name}?"
+
+#, rust-format
+msgid "Remove {name} from {source}? Other installed copies will be kept."
+msgstr "אַראָפּנעמען {name} פֿון {source}? אַנדערע אינסטאַלירטע קאָפּיעס וועלן בלײַבן."
 
 msgid "Remove"
 msgstr "אַוועקנעמען"
@@ -160,14 +389,68 @@ msgstr "אַוועקנעמען"
 msgid "Another change is still running."
 msgstr "נאָך אַ ענדערונג לויפֿט נאָך."
 
+#, rust-format
+msgid "Packages: {reason}"
+msgstr "פּעקלעך: {reason}"
+
+#, rust-format
+msgid "System Flatpak: {reason}"
+msgstr "סיסטעם Flatpak: {reason}"
+
+msgid "no flatpak applications to update"
+msgstr "קיין flatpak אַפּליקאַציעס נישט צו דערהײַנטיקן"
+
+#, rust-format
+msgid "{count} flatpak application updated"
+msgid_plural "{count} flatpak applications updated"
+msgstr[0] "{count} flatpak אַפּליקאַציע דערהײַנטיקט"
+msgstr[1] "{count} flatpak אַפּליקאַציעס דערהײַנטיקט"
+
+#, rust-format
+msgid "flatpak: {reason}"
+msgstr "flatpak: {reason}"
+
 msgid "Something else is still running."
 msgstr "עפּעס אַנדערש לויפֿט נאָך."
+
+#, rust-format
+msgid "Adding {url}"
+msgstr "צולייגן {url}"
+
+#, rust-format
+msgid "{words} · refresh the catalogue to see what it offers"
+msgstr "{words} · דערפרישן דעם קאַטאַלאָג כּדי צו זען וואָס ער אָפֿערט"
+
+#, rust-format
+msgid "{url} added to your own installation"
+msgstr "{url} צוגעלייגט צו אײַער אייגענער אינסטאַלאַציע"
+
+#, rust-format
+msgid "Removing {name}"
+msgstr "אַראָפּנעמען {name}"
+
+#, rust-format
+msgid "{name} removed from your own installation"
+msgstr "{name} אַראָפּגענומען פֿון אײַער אייגענער אינסטאַלאַציע"
 
 msgid "Could not save preferences."
 msgstr "האָב נישט געקענט שפּאַרן פּרעפֿערענצן."
 
+msgid "Link copied"
+msgstr "לינק איז קאָפּירט"
+
 msgid "No launcher was found for this Alpine package."
 msgstr "קיין לאָנטשער איז נישט געפֿונען געוואָרן פֿאַר דעם Alpine פּאַקע"
+
+#, rust-format
+msgid ""
+"{apps} apps · {packages} packages · {installed} installed · {updates} "
+"updates\n"
+"{size} on disk"
+msgstr ""
+"{apps} אַפּליקאַציעס · {packages} פּעקלעך · {installed} אינסטאַלירט · {updates} "
+"דערהײַנטיקונגען\n"
+"{size} אויפֿן דיסק"
 
 #, rust-format
 msgid "Catalog updated {date} at {time}"
@@ -206,11 +489,23 @@ msgstr "סיסטעם"
 msgid "Sound and video"
 msgstr "קלאַנג און ווידעאָ"
 
+#, rust-format
+msgid "The catalogue could not be updated. {reason}"
+msgstr "מע האָט נישט געקענט דערהײַנטיקן דעם קאַטאַלאָג. {reason}"
+
+msgid ""
+"One place for applications and system tools, whether they come from apk "
+"repositories or from flatpak."
+msgstr "אײן אָרט פֿאַר אַפּליקאַציעס און סיסטעם־געצייג, אָב זיי קומען פֿון apk רעפּאָזיטאָריעס אָדער פֿון flatpak."
+
 msgid "Application"
 msgstr "אַפּליקאַציע"
 
 msgid "Open"
 msgstr "אָפּענען"
+
+msgid "Copy link"
+msgstr "קאָפּיר לינק"
 
 msgid "Source"
 msgstr "מקור"
@@ -218,8 +513,17 @@ msgstr "מקור"
 msgid "Screenshots"
 msgstr "סקרין־שאָטס"
 
+msgid "Previous screenshot"
+msgstr "פֿריערדיקער סקרינשאָט"
+
+msgid "Next screenshot"
+msgstr "קומענדיקער סקרינשאָט"
+
 msgid "About this app"
 msgstr "וועגן דער דאָזיקער אַפּ"
+
+msgid "Select a copy to manage it."
+msgstr "קלײַב אַ קאָפּיע צו פֿאַרוואַלטן זי."
 
 msgid "Installed Copies"
 msgstr "אינסטאַלירטע קאָפּיעס"
@@ -227,18 +531,81 @@ msgstr "אינסטאַלירטע קאָפּיעס"
 msgid "Technical Details"
 msgstr "טעכנישע פּרטים"
 
+msgid "Already installed from another remote"
+msgstr "שוינס אינסטאַלירט פֿון אַן אַנדערע רימאָט"
+
+msgid "Update"
+msgstr "דערהיינטיקן"
+
+msgid "Install Another Copy"
+msgstr "אינסטאַלירן נאָך אַ קאָפּיע"
+
 msgid "Screenshot unavailable"
 msgstr "סקרינשאָט איז נישט פֿאַראַן"
 
+msgid "Update available"
+msgstr "פֿאַראַן אַ דערהײַנטיקונג"
+
+msgid "Kind"
+msgstr "אָרט"
+
+msgid "Keywords"
+msgstr "שליסלעוועטער"
+
+msgid "License"
+msgstr "ליצענץ"
+
+msgid "Homepage"
+msgstr "הויפּט־זייט"
+
+msgid "Commands"
+msgstr "קאָמאַנדעס"
+
+msgid "Packages"
+msgstr "פּאַקעטן"
+
+msgid "Application ID"
+msgstr "אַפּליקאַציע־אַידענטיפֿיצירער"
+
+msgid "Find your next app for UFlinux."
+msgstr "פֿינט אײַער נעקסטע אַפּ פֿאַר UFlinux."
+
+msgid "Featured Apps"
+msgstr "אויסגעקליבענע אַפּס"
+
+msgid "Loading applications"
+msgstr "לאָדן אַפּליקאַציעס"
+
+msgid "The catalogue is being read."
+msgstr "דער קאַטאַלאָג ווערט געלייענט."
+
 msgid "Refresh Catalogue"
 msgstr "דערנײַערן קאַטאַלאָג"
+
+msgid "This is taking longer than usual. A mirror may be slow or offline."
+msgstr "דאָס נעמט מער צייט ווי געוויינטלעך. אַ שפּיגל קען זײַן לאַנגזאַם אָדער אַוועק."
+
+msgid "No applications found"
+msgstr "קיין אַפּליקאַציעס נישט געפֿונען"
+
+msgid "Try a different search or category."
+msgstr "פּרוּוו נאָך אַן אַנדער זוך אָדער קאַטעגאָריע."
 
 msgid "No apps available"
 msgstr "קיין אַפּס זענען נישט פֿאַראַן"
 
 msgid "Refresh the catalogue or check your repositories in Manage."
+msgstr "דערנײַערן דעם קאַטאַלאָג אָדער קוק דיינע רעפּאָזיטאָריעס אין מאַנאַדזש."
+
+msgid "Nothing installed yet"
+msgstr "גאָרנישט איז נאָך נישט אינסטאַלירט"
+
+msgid ""
+"Applications you install appear here, with the version that is on the "
+"machine."
 msgstr ""
-"דערנײַערן דעם קאַטאַלאָג אָדער קוק דיינע רעפּאָזיטאָריעס אין מאַנאַדזש."
+"אַפּן וואָס איר אינסטאַלירט ווערן דאָ געוויזן, מיט דער ווערסיע וואָס איז אויפֿן "
+"מאַשין."
 
 msgid "No Results Found"
 msgstr "קיין רעזולטאַטן געפֿונען"
@@ -249,8 +616,19 @@ msgstr "פּרוּוו נאָך אַן אַנדער זוך."
 msgid "The catalogue has not been built yet"
 msgstr "דער קאַטאַלאָג איז נאָך נישט געבויט געוואָרן"
 
+msgid ""
+"The store reads one file that a first refresh writes. Nothing has been "
+"downloaded and nothing has been installed yet."
+msgstr "דער סטאָר לייענט אײן טעקע וואָס דער ערשטער דערפרישונג שרייבט. נאָך איז גאָרנישט נישט אַראָפּגעלאָדן און נישט אינסטאַלירט."
+
 msgid "Build the catalogue now"
 msgstr "בוי דעם קאַטאַלאָג איצט"
+
+msgid "Check for updates to build the catalogue."
+msgstr "קוק נאָך דערהיינטיקונגען צו בויען דעם קאַטאַלאָג."
+
+msgid "Press the button below to build it."
+msgstr "דרוק דעם קנעפּל אונטן צו אים בויען."
 
 #, rust-format
 msgid "{count} result"
@@ -300,19 +678,33 @@ msgstr "קאַטאַלאָג־סטאַטוס"
 
 msgid "Fetch repository indexes and rebuild the catalogue and search index"
 msgstr ""
-"אָפּהויבן רעפּאָזיטאָרי־אינדעקסן און איבערבויען דעם קאַטאַלאָג און דעם "
-"זוך־אינדעקס"
+"אָפּהויבן רעפּאָזיטאָרי־אינדעקסן און איבערבויען דעם קאַטאַלאָג און דעם זוך־אינדעקס"
 
 msgid "Check for updates in the background"
 msgstr "פּרובירן נאָך דערהיינטיקונגען אין הינטערגרונט"
 
 msgid "At login, once you’re online. You can also refresh manually."
 msgstr ""
-"ביים אַרייַנגאַנג, ווי נאָר דו ביסט אָנליין. דו קענסט אויך מאַנועל "
-"דערהיינטיקן."
+"ביים אַרייַנגאַנג, ווי נאָר דו ביסט אָנליין. דו קענסט אויך מאַנועל דערהיינטיקן."
+
+msgid "Managed by UFlinux · enabled"
+msgstr "פֿאַרוואַלטט דורך UFlinux · אָנגעשאַלטן"
+
+msgid "Managed by UFlinux · off"
+msgstr "פֿאַרוואַלטט דורך UFlinux · אויסגעשאַלטן"
+
+#, rust-format
+msgid "{key} · {origin} · managed by the system"
+msgstr "{key} · {origin} · פֿאַרוואַלטט דורכן סיסטעם"
 
 msgid "Flatpak installs"
 msgstr "Flatpak אינסטאַלירט"
+
+msgid "All users"
+msgstr "אַלע באַניצער"
+
+msgid "Only me"
+msgstr "בלויז איך"
 
 msgid "Check for available updates"
 msgstr "פּרובירן נאָך פֿאַראַנענע דערהיינטיקונגע"
@@ -320,14 +712,110 @@ msgstr "פּרובירן נאָך פֿאַראַנענע דערהיינטיקו�
 msgid "Check for updates"
 msgstr "קוק נאָך דערהיינטיקונגען"
 
+msgid "Everything is up to date"
+msgstr "אלץ איז דערהיינטיקט"
+
+msgid "The next refresh will tell you if that stops being true."
+msgstr "בעם נעקסטן דערנײַען וועט איר וויסן צו דאָס איז נאָך ריכטיק."
+
+msgid "Update All"
+msgstr "דערנײַט אלץ"
+
 msgid "No updates confirmed"
 msgstr "קיין דערהיינטיקונגען זענען נישט באַשטעטיקט"
 
 msgid "Nothing to update"
 msgstr "עס איז גאָרנישט צו דערהיינטיקן"
 
+#, rust-format
+msgid "{updates} · {size} to download"
+msgstr "{updates} · {size} צו דאַונלאָודן"
+
+#, rust-format
+msgid "{base} · {sources} did not answer"
+msgstr "{base} · {sources} האָבן נישט געענטפֿערט"
+
+#, rust-format
+msgid "{entries} entries · {updates} with an update · {size} read · {took}"
+msgstr ""
+"{entries} איינטראגעס · {updates} מיט אַ דערהײַנטיקונג · {size} געלייענט · "
+"{took}"
+
+msgid "Refresh failed"
+msgstr "דערנײַטונג נישט געלונגען"
+
+#, rust-format
+msgid ""
+"the refresh helper is not installed at {path}, so the catalogue cannot be "
+"rebuilt"
+msgstr ""
+"דער דערפריש־העלפֿער איז נישט אינסטאַלירט בײַ {path}, דעריבער קען מען נישט "
+"אויפֿבויען דעם קאַטאַלאָג ווידער"
+
+#, rust-format
+msgid "the refresh helper exited with {status}"
+msgstr "דער דערפריש־העלפֿער האָט זיך פֿאַרענדיקט מיט {status}"
+
+#, rust-format
+msgid "{error}; the first 200 bytes were: {bytes}"
+msgstr "{error}; די ערשטע 200 ביטעס זענען געווען: {bytes}"
+
+#, rust-format
+msgid "version {version} · {size} to download · {origin}"
+msgstr "ווערסיע {version} · {size} צו דאַונלאָודן · {origin}"
+
+#, rust-format
+msgid "version {version} · {size} to download · {origin} · {scope}"
+msgstr "ווערסיע {version} · {size} צו דאַונלאָודן · {origin} · {scope}"
+
+#, rust-format
+msgid ""
+"version {installed} installed{installation} · {available} available · {size}"
+msgstr ""
+"ווערסיע {installed} אינסטאַלירט{installation} · {available} פֿאַראַן · {size}"
+
+#, rust-format
+msgid "version {installed} installed{installation} · {size} on disk"
+msgstr "ווערסיע {installed} אינסטאַלירט{installation} · {size} אויפֿן דיסק"
+
+msgid "System tool"
+msgstr "סיסטעם־הילפֿסמיטל"
+
+msgid "Component"
+msgstr "באַשטאַנדטייל"
+
 msgid "Search applications"
 msgstr "זוכן אַפּליקאַציעס"
+
+#, rust-format
+msgid ""
+"cannot reach the privileged helper ({reason}), so nothing can be installed"
+msgstr ""
+"מע קען נישט דערגרייכן דעם פּריווילעגירטן העלפֿער ({reason}), דעריבער קען מען "
+"גאָרנישט אינסטאַלירן"
+
+msgid "The system helper is unavailable."
+msgstr "דער סיסטעם־הילפֿסמענשט איז נישט פֿאַראַן."
+
+msgid "Invalid reply from the system helper."
+msgstr "אומגילטיקע ענטפֿער פֿון סיסטעם־הילפֿסמענשט."
+
+msgid "no system flatpak applications to update"
+msgstr "קיין סיסטעם flatpak אַפּליקאַציעס נישט צו דערהײַנטיקן"
+
+#, rust-format
+msgid "{count} system flatpak application updated"
+msgid_plural "{count} system flatpak applications updated"
+msgstr[0] "{count} סיסטעם flatpak אַפּליקאַציע דערהײַנטיקט"
+msgstr[1] "{count} סיסטעם flatpak אַפּליקאַציעס דערהײַנטיקט"
+
+#, rust-format
+msgid ""
+"{bus} is not on the system bus: install uflinux-software-system to make "
+"changes"
+msgstr ""
+"{bus} געפֿינט זיך נישט אויפֿן סיסטעם־בוס: אינסטאַלירט uflinux-software-system "
+"כּדי צו מאַכן ענדערונגען"
 
 msgid "App store"
 msgstr "אַפּ־שטאָר"
@@ -336,8 +824,7 @@ msgid "Find, install and update applications"
 msgstr "געפֿינען, אינסטאַלירן און דערהיינטיקן אַפּליקאַציעס"
 
 msgid "app;store;install;update;upgrade;package;software;repository;"
-msgstr ""
-"אַפּ;שטאָר;אינסטאַלירן;דערהיינטיקן;אַפּגריידן;פּאַקעט;סאָפֿטווער;רעפּאָזיטאָרי;"
+msgstr "אַפּ;שטאָר;אינסטאַלירן;דערהיינטיקן;אַפּגריידן;פּאַקעט;סאָפֿטווער;רעפּאָזיטאָרי;"
 
 msgid "Install applications and the packages they need"
 msgstr "אינסטאַלירן אַפּליקאַציעס און די פּאַקעטן וואָס זיי דאַרפֿן"
@@ -346,8 +833,7 @@ msgid "Authorization is required to install software"
 msgstr "מען דאַרף אויטאָריזאַציע צו אינסטאַלירן סאָפֿטווער"
 
 msgid "Install an application from the official UFlinux software sources"
-msgstr ""
-"אינסטאַלירן אַן אַפּליקאַציע פֿון די אָפֿיציעלע UFlinux סאָפֿטווער־מקורים"
+msgstr "אינסטאַלירן אַן אַפּליקאַציע פֿון די אָפֿיציעלע UFlinux סאָפֿטווער־מקורים"
 
 msgid "This installation requires an active local session"
 msgstr "די דאָזיקע אינסטאַלאַציע פֿאָדערט אַן אַקטיווע לאָקאַלע סעסיע"
@@ -362,8 +848,7 @@ msgid "Update installed packages"
 msgstr "דערהיינטיקן אינסטאַלירטע פּאַקעטן"
 
 msgid "Authorization is required to update the software on this machine"
-msgstr ""
-"מען דאַרף אויטאָריזאַציע כּדי צו דערהיינטיקן די סאָפֿטווער אויף דעם מאַשין"
+msgstr "מען דאַרף אויטאָריזאַציע כּדי צו דערהיינטיקן די סאָפֿטווער אויף דעם מאַשין"
 
 msgid "Add, switch off or remove a software repository"
 msgstr "צולייגן, אויסשאַלטן אָדער אַוועקנעמען אַ סאָפֿטווער־רעפּאָזיטאָרי"
@@ -371,8 +856,7 @@ msgstr "צולייגן, אויסשאַלטן אָדער אַוועקנעמען �
 msgid ""
 "Authentication is required to change which repositories this machine uses"
 msgstr ""
-"מען דאַרף אויטענטיפֿיקאַציע כּדי צו ענדערן וועלכע רעפּאָזיטאָריעס די מאַשין "
-"ניצט"
+"מען דאַרף אויטענטיפֿיקאַציע כּדי צו ענדערן וועלכע רעפּאָזיטאָריעס די מאַשין ניצט"
 
 msgid "Install an Alpine package with an unverified signature"
 msgstr "אינסטאַלירן אַן Alpine־פּאַקעט מיט אַן אומבאַשטעטיקטער חתימה"
@@ -381,8 +865,8 @@ msgid ""
 "Administrator authorization is required to install an unverified Alpine "
 "package"
 msgstr ""
-"מען דאַרף אַדמיניסטראַטאָר־אויטאָריזאַציע כּדי צו אינסטאַלירן אַן "
-"אומבאַשטעטיקט Alpine־פּאַקעט"
+"מען דאַרף אַדמיניסטראַטאָר־אויטאָריזאַציע כּדי צו אינסטאַלירן אַן אומבאַשטעטיקט Alpine־"
+"פּאַקעט"
 
 msgid "Find, install and update applications on UFlinux"
 msgstr "געפֿינען, אינסטאַלירן און דערהיינטיקן אַפּליקאַציעס אויף UFlinux"
@@ -393,24 +877,23 @@ msgid ""
 "choice of where to take it, and the entry says which source it would use and "
 "why."
 msgstr ""
-"איין ליסטע פֿון וואָס מען קען אַרײַנלייגן אויף דער דאָזיקער מאַשין, פֿון "
-"וועלכן רעפּאָזיטאָרי עס קומט. אַן אַפּליקאַציע וואָס ווערט געשטעלט פֿון מער "
-"ווי איין מקור איז איין ענטרי מיט אַ ברירה וואו צו נעמען עס, און דער ענטרי "
-"זאָגט וועלכן מקור עס וואָלט ניצן און פֿאַרוואָס."
+"איין ליסטע פֿון וואָס מען קען אַרײַנלייגן אויף דער דאָזיקער מאַשין, פֿון וועלכן "
+"רעפּאָזיטאָרי עס קומט. אַן אַפּליקאַציע וואָס ווערט געשטעלט פֿון מער ווי איין מקור "
+"איז איין ענטרי מיט אַ ברירה וואו צו נעמען עס, און דער ענטרי זאָגט וועלכן מקור "
+"עס וואָלט ניצן און פֿאַרוואָס."
 
 msgid ""
 "The store answers appstream:// links. A link naming a component id, from a "
 "website or from another program, opens that application's page here rather "
 "than being handed to a browser, and the command line takes the same "
-"reference; an id this machine's catalogue does not know is answered by saying"
-" so, on the page you were already looking at."
+"reference; an id this machine's catalogue does not know is answered by "
+"saying so, on the page you were already looking at."
 msgstr ""
 "דער סטאָר ענטפֿערט אויף appstream:// לינקען. אַ לינק וואָס נעמט אָן אַ "
-"קאָמפּאָנענט־id, פֿון אַ וועבזייטל אָדער פֿון אַן אַנדער פּראָגראַם, עפֿנט "
-"דאָ די זייט פֿון יענער אַפּליקאַציע אַנשטאָט ווערן איבערגעגעבן צו אַ "
-"בלעטערער, און די קאָמאַנד־ליניע נעמט די זעלבע רעפֿערענץ; אויף אַן id וואָס "
-"דער קאַטאַלאָג פֿון דעם מאַשין קען נישט, ענטפֿערט מען דורך דאָס צו זאָגן, "
-"אויף דער זייט וואָס דו האָסט שוין אָנגעקוקט."
+"קאָמפּאָנענט־id, פֿון אַ וועבזייטל אָדער פֿון אַן אַנדער פּראָגראַם, עפֿנט דאָ די זייט פֿון "
+"יענער אַפּליקאַציע אַנשטאָט ווערן איבערגעגעבן צו אַ בלעטערער, און די קאָמאַנד־ליניע "
+"נעמט די זעלבע רעפֿערענץ; אויף אַן id וואָס דער קאַטאַלאָג פֿון דעם מאַשין קען נישט, "
+"ענטפֿערט מען דורך דאָס צו זאָגן, אויף דער זייט וואָס דו האָסט שוין אָנגעקוקט."
 
 msgid ""
 "Search over the apk repositories in /etc/apk/repositories and over the "
@@ -423,36 +906,34 @@ msgid ""
 "Install, remove and update apk and machine-wide flatpaks through a root "
 "helper that is asked for authorisation per operation"
 msgstr ""
-"אינסטאַלירן, אַוועקנעמען און דערהיינטיקן apk און מאַשין-ווייט flatpaks דורך "
-"אַ root העלפּער, וואָס מען בעט אים פֿאַר אויטאָריזאַציע פֿאַר יעדער "
-"אָפּעראַציע"
+"אינסטאַלירן, אַוועקנעמען און דערהיינטיקן apk און מאַשין-ווייט flatpaks דורך אַ "
+"root העלפּער, וואָס מען בעט אים פֿאַר אויטאָריזאַציע פֿאַר יעדער אָפּעראַציע"
 
 msgid ""
 "A flatpak application can instead be installed for the current user only, in "
 "that user's own installation, with no authorisation asked for"
 msgstr ""
-"אַ flatpak אַפּליקאַציע קען אַנשטאָט דעם ווערן אינסטאַלירט בלויז פֿאַר דעם "
-"איצטיקן באַניצער, אין יענעם באַניצערס אייגענער אינסטאַלאַציע, אָן אַז מען "
-"פֿרעגט פֿאַר אויטאָריזאַציע"
+"אַ flatpak אַפּליקאַציע קען אַנשטאָט דעם ווערן אינסטאַלירט בלויז פֿאַר דעם איצטיקן "
+"באַניצער, אין יענעם באַניצערס אייגענער אינסטאַלאַציע, אָן אַז מען פֿרעגט פֿאַר "
+"אויטאָריזאַציע"
 
 msgid "An updates page listing what has a newer version and where from"
 msgstr ""
-"אַ דערהיינטיקונגען-בלאַט וואָס ליסטעט וואָס האָט אַ נײַערע ווערסיע און פֿון "
-"וואַנען"
+"אַ דערהיינטיקונגען-בלאַט וואָס ליסטעט וואָס האָט אַ נײַערע ווערסיע און פֿון וואַנען"
 
 msgid ""
 "A per-application choice of source, and an ordered list of sources for "
 "everything else"
 msgstr ""
-"אַ ברירה פֿון מקור פֿאַר יעדער אַפּליקאַציע, און אַ סדרלעכע ליסטע פֿון "
-"מקורים פֿאַר אַלץ אַנדערש"
+"אַ ברירה פֿון מקור פֿאַר יעדער אַפּליקאַציע, און אַ סדרלעכע ליסטע פֿון מקורים פֿאַר אַלץ "
+"אַנדערש"
 
 msgid ""
 "System tools and libraries kept out of the way, since neither is a thing a "
 "person picks"
 msgstr ""
-"סיסטעם־געצייג און ביבליאָטעקן זאָלן ווערן אַוועקגעהאַלטן פֿון דעם וועג, "
-"ווײַל קיין איינער פֿון זיי איז נישט"
+"סיסטעם־געצייג און ביבליאָטעקן זאָלן ווערן אַוועקגעהאַלטן פֿון דעם וועג, ווײַל קיין "
+"איינער פֿון זיי איז נישט"
 
 msgid "app store"
 msgstr "אַפּ סטאָר"

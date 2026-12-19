@@ -3,6 +3,7 @@
 pub mod css;
 pub mod icons;
 pub mod jobs;
+mod license;
 mod local;
 pub mod pages;
 pub mod queue;
@@ -121,6 +122,12 @@ pub struct Store {
     /// The last refresh report, which is the only thing the repository page can say about the
     /// catalogue besides "not built yet".
     last_refresh: RefCell<Option<refresh::Report>>,
+    /// The update count the updates page actually listed, once it has listed one. The catalogue's
+    /// own estimate is what the pill shows before then, and the two disagree whenever a source
+    /// fails to answer; a pill that contradicts the page it is the pill for is worse than one
+    /// that waits. Cleared whenever the pages go stale, so a refresh or an install cannot leave
+    /// the pill holding an old answer.
+    updates_listed: Cell<Option<usize>>,
     /// Every callback holds this rather than a strong reference: the store owns the pages, the
     /// pages' callbacks own the store, and the cycle would keep a closed window alive.
     weak: Weak<Store>,
@@ -211,7 +218,10 @@ impl Store {
         let content = adw::ToolbarView::new();
         content.set_content(Some(&stack));
         let split = adw::NavigationSplitView::builder()
-            .sidebar(&adw::NavigationPage::new(&sidebar_body, &crate::tr("Store")))
+            .sidebar(&adw::NavigationPage::new(
+                &sidebar_body,
+                &crate::tr("Store"),
+            ))
             .content(&adw::NavigationPage::new(&content, &crate::tr("Store")))
             .min_sidebar_width(220.0)
             .max_sidebar_width(280.0)
@@ -219,16 +229,17 @@ impl Store {
             .build();
 
         let detail = adw::ToolbarView::new();
-        let details = adw::NavigationPage::new(&detail, "App Overview");
+        let details =
+            adw::NavigationPage::new(&detail, &crate::tr(crate::ui::mark("App Overview")));
         let navigation = adw::NavigationView::new();
         let shell = adw::ToolbarView::new();
         let toolbar = gtk::Box::new(gtk::Orientation::Vertical, 0);
         toolbar.append(&header);
         let mobile_search = gtk::Box::new(gtk::Orientation::Vertical, 0);
         toolbar.append(&mobile_search);
-        let refresh_notice = adw::Banner::new(
+        let refresh_notice = adw::Banner::new(&crate::tr(crate::ui::mark(
             "Some repositories could not be refreshed. Results may be out of date.",
-        );
+        )));
         refresh_notice.set_button_label(Some(&crate::tr("Retry")));
         refresh_notice.set_action_name(Some("win.refresh"));
         toolbar.append(&refresh_notice);
@@ -326,6 +337,7 @@ impl Store {
             worker,
             system,
             ready: Cell::new(false),
+            updates_listed: Cell::new(None),
             prefs: RefCell::new(Preferences::default()),
             edits: Default::default(),
             saving: Cell::new(false),
@@ -369,15 +381,17 @@ impl Store {
     fn report_problem(&self, problem: Option<&Error>) {
         let mut lines = Vec::new();
         if let Some(error) = problem {
-            lines.push(format!(
-                "The preferences file could not be read, so the defaults are in use: {}",
-                error.message()
-            ));
+            lines.push(
+                crate::tr(
+                    "The preferences file could not be read, so the defaults are in use: {reason}",
+                )
+                .replace("{reason}", &error.message()),
+            );
         }
         if !self.system.borrow().available() {
-            lines.push(
-                "The system service is unavailable. System-wide changes are disabled.".into(),
-            );
+            lines.push(crate::tr(
+                "The system service is unavailable. System-wide changes are disabled.",
+            ));
         }
         let words = (!lines.is_empty()).then(|| lines.join(" "));
         if let Some(page) = self.repositories.get() {
@@ -562,12 +576,24 @@ impl Store {
                     return;
                 }
                 match which {
-                    Which::Explore => self.explore.list().set_rows(&reply),
+                    Which::Explore => {
+                        let list = self.explore.list();
+                        // Only worth offering while the search was over applications: a
+                        // list that already shows packages has nowhere wider to go.
+                        list.set_widening(!self.prefs.borrow().show_all_packages);
+                        list.set_rows(&reply);
+                    }
                     Which::Installed => self.installed().list().set_rows(&reply),
                     Which::Updates => {
                         self.updates().list().set_rows(&reply);
-                        self.updates()
-                            .set_count(matches_in(&reply), &self.failed_source_keys());
+                        let listed = matches_in(&reply);
+                        self.updates_listed.set(Some(listed));
+                        self.updates().set_count(
+                            listed,
+                            pending_bytes(&reply),
+                            &self.failed_source_keys(),
+                        );
+                        self.set_updates_badge(listed);
                     }
                 }
                 if let Some(problem) = problem {
@@ -586,7 +612,8 @@ impl Store {
                 {
                     return;
                 }
-                if !paths::live_session() && (*missing_catalog || entry.is_none())
+                if !paths::live_session()
+                    && (*missing_catalog || entry.is_none())
                     && self
                         .named
                         .borrow()
@@ -630,10 +657,9 @@ impl Store {
                         // The id came from somewhere else and this catalogue has no such entry,
                         // which is a fact about the catalogue rather than a mistake by the person
                         // who followed the link, so it is a toast on the page they are on.
-                        let mut notice = format!(
-                            "No application named {} is known to this catalogue.",
-                            named.id
-                        );
+                        let mut notice =
+                            crate::tr("No application named {name} is known to this catalogue.")
+                                .replace("{name}", &named.id.to_string());
                         if let Some(rest) = cli::one_at_a_time(&named.also) {
                             notice.push(' ');
                             notice.push_str(&rest);
@@ -641,7 +667,9 @@ impl Store {
                         self.toast(&notice);
                     }
                     (None, None) => {
-                        self.toast(&crate::tr("That application is not in the catalogue any more."));
+                        self.toast(&crate::tr(
+                            "That application is not in the catalogue any more.",
+                        ));
                     }
                 }
             }
@@ -660,16 +688,19 @@ impl Store {
                 problem,
             } => {
                 self.set_categories(categories);
-                let count = stats.as_ref().map_or(0, |stats| stats.updates);
-                self.updates_badge.set_label(&count.to_string());
-                self.updates_badge.set_visible(count > 0);
+                let listed = self
+                    .updates_listed
+                    .get()
+                    .or_else(|| stats.as_ref().map(|stats| stats.updates))
+                    .unwrap_or(0);
+                self.set_updates_badge(listed);
                 let line = stats
                     .as_ref()
                     .map(|stats| {
                         catalogue_line(stats, *mapped, self.last_refresh.borrow().as_ref())
                     })
                     .or_else(|| problem.clone())
-                    .unwrap_or_else(|| "Refresh to build the catalogue.".into());
+                    .unwrap_or_else(|| crate::tr("Refresh to build the catalogue."));
                 if let Some(page) = self.repositories.get() {
                     page.set_catalogue_line(&line);
                 }
@@ -838,13 +869,13 @@ impl Store {
 
     fn update_search_hint(&self) {
         if let Some(entry) = self.search_box.borrow().as_ref() {
-            entry.set_placeholder_text(Some(if self.mode.active() == 1 {
-                "Search installed software"
+            entry.set_placeholder_text(Some(&crate::tr(if self.mode.active() == 1 {
+                mark("Search installed software")
             } else if self.prefs.borrow().show_all_packages {
-                "Search apps and packages"
+                mark("Search apps and packages")
             } else {
-                "Search apps"
-            }));
+                mark("Search apps")
+            })));
         }
     }
 
@@ -951,7 +982,7 @@ impl Store {
             self.show_destination(self.sidebar.selected());
         } else {
             self.stack.set_visible_child_name("explore");
-            self.explore.show_catalogue("Search Results");
+            self.explore.show_catalogue(&crate::tr("Search Results"));
             self.ask(Which::Explore, query, None, self.next(Which::Explore));
         }
         self.split.set_show_content(true);
@@ -993,9 +1024,19 @@ impl Store {
         cell.get()
     }
 
+    /// The pill beside "Updates" in the sidebar. One place writes it, because the catalogue's
+    /// estimate and the page's own list are two numbers and the person sees one of them.
+    fn set_updates_badge(&self, count: usize) {
+        self.updates_badge.set_label(&count.to_string());
+        self.updates_badge.set_visible(count > 0);
+    }
+
     /// Keep Store results ready across mode changes. Hidden management lists can wait
     /// until their next visit, when show_management will request a fresh first page.
     fn reload_pages(&self) {
+        // Nothing listed against the old state is worth holding the pill to: the
+        // catalogue's estimate takes over until a page answers again.
+        self.updates_listed.set(None);
         let visible = self.stack.visible_child_name();
         for (which, name) in [
             (Which::Explore, "explore"),
@@ -1036,12 +1077,12 @@ impl Store {
             return;
         }
         let dialog = adw::AlertDialog::new(
-            Some(&format!("Remove {}?", entry.name)),
-            Some(&format!(
-                "Remove {} from {}? Other installed copies will be kept.",
-                offer.package,
-                pages::application::source_label(&offer)
-            )),
+            Some(&crate::tr("Remove {name}?").replace("{name}", &entry.name)),
+            Some(
+                &crate::tr("Remove {name} from {source}? Other installed copies will be kept.")
+                    .replace("{name}", &offer.package.to_string())
+                    .replace("{source}", &pages::application::source_label(&offer)),
+            ),
         );
         dialog.add_response("cancel", &crate::tr("Cancel"));
         dialog.add_response("remove", &crate::tr("Remove"));
@@ -1068,8 +1109,6 @@ impl Store {
         }
         let name = entry.name.clone();
         let id = entry.id.clone();
-        let verb = action.gerund();
-        let past = action.past();
         // apk has one installation, the machine's; a flatpak's is the offering's unless the page
         // said otherwise. What the job says about itself names the installation too, because a
         // person who chose "for this user only" should see that choice in the sentence that
@@ -1079,11 +1118,8 @@ impl Store {
             ufstore_core::SourceKind::Flatpak => offering.scope.unwrap_or(Scope::System),
         };
         let (words, done) = match scope {
-            Scope::System => (format!("{verb} {name}"), format!("{name} {past}")),
-            Scope::User => (
-                format!("{verb} {name} for this user only"),
-                format!("{name} {past} for this user only"),
-            ),
+            Scope::System => (action.title(&name, false), action.finished(&name, false)),
+            Scope::User => (action.title(&name, true), action.finished(&name, true)),
         };
         let remote = remote_of(offering);
         let triple =
@@ -1100,7 +1136,7 @@ impl Store {
             &words,
             Some(change.id.to_string()),
             None,
-            Some(verb),
+            Some(action.caption()),
             move |sink| {
                 if let Some(call) = call {
                     helper_said(system.call(&call))?;
@@ -1144,20 +1180,32 @@ impl Store {
             move |sink| {
                 let mut words = Vec::new();
                 let apk = helper_said(system.call(&Call::UpdateAll { kind: "apk" }));
-                words.push(apk.unwrap_or_else(|error| format!("Packages: {}", error.message())));
+                words.push(apk.unwrap_or_else(|error| {
+                    crate::tr("Packages: {reason}").replace("{reason}", &error.message())
+                }));
                 let flatpak = helper_said(system.call(&Call::UpdateAll { kind: "flatpak" }));
-                words.push(
-                    flatpak.unwrap_or_else(|error| format!("System Flatpak: {}", error.message())),
-                );
+                words.push(flatpak.unwrap_or_else(|error| {
+                    crate::tr("System Flatpak: {reason}").replace("{reason}", &error.message())
+                }));
                 // The flatpak half's own words go to the strip as steps; what is left to say is
                 // how many applications it moved.
                 let count = forward_flatpak(&sink, |progress| {
                     ufstore_flatpak::transaction::update_all(Scope::User, progress)
                 });
                 words.push(match count {
-                    Ok(0) => "no flatpak applications to update".to_string(),
-                    Ok(count) => format!("{count} flatpak applications updated"),
-                    Err(error) => format!("flatpak: {}", error.message()),
+                    Ok(0) => crate::tr("no flatpak applications to update"),
+                    Ok(count) => pages::trn(
+                        "{count} flatpak application updated",
+                        "{count} flatpak applications updated",
+                        u32::try_from(count).unwrap_or(u32::MAX),
+                    )
+                    .replace(
+                        "{count}",
+                        &ufstore_catalog::regional::number(count as f64, 0),
+                    ),
+                    Err(error) => {
+                        crate::tr("flatpak: {reason}").replace("{reason}", &error.message())
+                    }
                 });
                 let mut status = sink.clone();
                 status.send(Event::Words("Refreshing installed apps".into()));
@@ -1247,15 +1295,19 @@ impl Store {
         let scope = self.prefs.borrow().flatpak_scope;
         let is_flatpak = is_flatpak_repository(&url);
         let submitted = url.clone();
+        let adding = crate::tr("Adding {url}").replace("{url}", &url);
         self.jobs.run(
-            &format!("Adding {url}"),
+            &adding,
             move |_| {
                 if !is_flatpak {
                     return helper_said(system.call(&Call::SetRepository {
                         url,
                         operation: Repository::Add,
                     }))
-                    .map(|words| format!("{words} · refresh the catalogue to see what it offers"));
+                    .map(|words| {
+                        crate::tr("{words} · refresh the catalogue to see what it offers")
+                            .replace("{words}", &words)
+                    });
                 }
                 if scope == Scope::System {
                     let name = remote_name(&url);
@@ -1263,8 +1315,9 @@ impl Store {
                 }
                 // A remote in `~/.local/share` is the person's own file, so libflatpak writes
                 // it and no polkit prompt appears for something they already own.
-                ufstore_flatpak::installs::add_remote(&new_remote(&url, scope))
-                    .map(|()| format!("{url} added to your own installation"))
+                ufstore_flatpak::installs::add_remote(&new_remote(&url, scope)).map(|()| {
+                    crate::tr("{url} added to your own installation").replace("{url}", &url)
+                })
             },
             move |ok, words| {
                 if let Some(store) = weak.upgrade() {
@@ -1289,15 +1342,17 @@ impl Store {
         let weak = self.weak.clone();
         let system = self.system.borrow().clone();
         let name = name.to_string();
+        let removing = crate::tr("Removing {name}").replace("{name}", &name);
         self.jobs.run(
-            &format!("Removing {name}"),
+            &removing,
             move |_| {
                 if scope == Scope::System {
                     return helper_said(system.call(&Call::RemoveRemote { name }));
                 }
                 // The helper only writes the system installation; this one is the person's.
-                ufstore_flatpak::installs::remove_remote(Scope::User, &name)
-                    .map(|()| format!("{name} removed from your own installation"))
+                ufstore_flatpak::installs::remove_remote(Scope::User, &name).map(|()| {
+                    crate::tr("{name} removed from your own installation").replace("{name}", &name)
+                })
             },
             move |ok, words| {
                 if let Some(store) = weak.upgrade() {
@@ -1330,8 +1385,10 @@ impl Store {
                 } else {
                     Repository::Disable
                 };
-                helper_said(system.call(&Call::SetRepository { url, operation }))
-                    .map(|words| format!("{words} · refresh the catalogue to see what it offers"))
+                helper_said(system.call(&Call::SetRepository { url, operation })).map(|words| {
+                    crate::tr("{words} · refresh the catalogue to see what it offers")
+                        .replace("{words}", &words)
+                })
             },
             move |_, words| {
                 if let Some(store) = weak.upgrade() {
@@ -1426,10 +1483,26 @@ impl Store {
         self.toasts.add_toast(adw::Toast::new(words));
     }
 
+    /// The web store's page for the application on screen, onto the clipboard.
+    ///
+    /// The link is the store's own address rather than the application's homepage: what a
+    /// person here is sharing is the thing they are looking at, in the shop it came from.
+    pub fn copy_link_current(&self) {
+        let Some(entry) = self.application().current() else {
+            return;
+        };
+        let url = pages::application::web_store_link(entry.id.as_str());
+        let Some(display) = gtk::gdk::Display::default() else {
+            return;
+        };
+        display.clipboard().set_text(&url);
+        self.toast(&crate::tr("Link copied"));
+    }
+
     /// An error, in the words the error was built with. Every variant of `Error` already carries a
     /// sentence about what to do, so nothing is added here.
     pub fn fail(&self, error: &Error) {
-        let toast = adw::Toast::new(&error.message());
+        let toast = adw::Toast::new(&crate::tr(&error.message()));
         toast.set_priority(adw::ToastPriority::High);
         self.toasts.add_toast(toast);
     }
@@ -1500,14 +1573,14 @@ impl Store {
 /// counts came from, and, once a refresh has run in this window, what the helper said it did to
 /// make it.
 fn catalogue_line(stats: &CatalogStats, mapped: u64, report: Option<&refresh::Report>) -> String {
-    let mut line = format!(
-        "{} apps · {} packages · {} installed · {} updates\n{} on disk",
-        ufstore_catalog::regional::number(stats.applications as f64, 0),
-        ufstore_catalog::regional::number(stats.total as f64, 0),
-        ufstore_catalog::regional::number(stats.installed as f64, 0),
-        ufstore_catalog::regional::number(stats.updates as f64, 0),
-        entry::human_bytes(mapped)
-    );
+    let mut line = crate::tr(
+        "{apps} apps · {packages} packages · {installed} installed · {updates} updates\n{size} on disk",
+    )
+    .replace("{apps}", &ufstore_catalog::regional::number(stats.applications as f64, 0))
+    .replace("{packages}", &ufstore_catalog::regional::number(stats.total as f64, 0))
+    .replace("{installed}", &ufstore_catalog::regional::number(stats.installed as f64, 0))
+    .replace("{updates}", &ufstore_catalog::regional::number(stats.updates as f64, 0))
+    .replace("{size}", &entry::human_bytes(mapped));
     if stats.built_at > 0
         && let Some(date) = ufstore_catalog::regional::render(1, stats.built_at as f64)
         && let Some(time) = ufstore_catalog::regional::render(0, stats.built_at as f64)
@@ -1544,7 +1617,10 @@ pub fn menu_model() -> gio::Menu {
     let menu = gio::Menu::new();
     let browsing = gio::Menu::new();
     browsing.append(Some(&crate::tr("Show Packages")), Some("win.show-all"));
-    browsing.append(Some(&crate::tr("Install from File…")), Some("win.install-file"));
+    browsing.append(
+        Some(&crate::tr("Install from File…")),
+        Some("win.install-file"),
+    );
     menu.append_section(None, &browsing);
 
     let about = gio::Menu::new();
@@ -1741,20 +1817,40 @@ enum Action {
 }
 
 impl Action {
-    fn gerund(self) -> &'static str {
-        match self {
+    /// The one word the application page shows while this change runs.
+    fn caption(self) -> String {
+        crate::tr(match self {
             Self::Install => "Installing",
             Self::Update => "Updating",
             Self::Remove => "Removing",
-        }
+        })
     }
 
-    fn past(self) -> &'static str {
-        match self {
-            Self::Install => "installed",
-            Self::Update => "updated",
-            Self::Remove => "removed",
-        }
+    /// What the job strip says while this change runs. The whole sentence is the
+    /// message, so a language that puts the application's name first can.
+    fn title(self, name: &str, user_only: bool) -> String {
+        let frame = match (self, user_only) {
+            (Self::Install, false) => "Installing {name}",
+            (Self::Install, true) => "Installing {name} for this user only",
+            (Self::Update, false) => "Updating {name}",
+            (Self::Update, true) => "Updating {name} for this user only",
+            (Self::Remove, false) => "Removing {name}",
+            (Self::Remove, true) => "Removing {name} for this user only",
+        };
+        crate::tr(frame).replace("{name}", name)
+    }
+
+    /// The same sentence once the change is done, which is what the confirmation says.
+    fn finished(self, name: &str, user_only: bool) -> String {
+        let frame = match (self, user_only) {
+            (Self::Install, false) => "{name} installed",
+            (Self::Install, true) => "{name} installed for this user only",
+            (Self::Update, false) => "{name} updated",
+            (Self::Update, true) => "{name} updated for this user only",
+            (Self::Remove, false) => "{name} removed",
+            (Self::Remove, true) => "{name} removed for this user only",
+        };
+        crate::tr(frame).replace("{name}", name)
     }
 }
 
@@ -1970,7 +2066,10 @@ fn after(store: &Weak<Store>, ok: bool, words: &str, change: AppChange) {
                 store.reload_pages();
             } else {
                 store.settling_app.take();
-                store.toast(&format!("The catalogue could not be updated. {message}"));
+                store.toast(
+                    &crate::tr("The catalogue could not be updated. {reason}")
+                        .replace("{reason}", &message),
+                );
             }
         },
     );
@@ -2042,6 +2141,14 @@ struct Named {
 fn matches_in(reply: &Reply) -> usize {
     match reply {
         Reply::Rows { total, .. } => *total,
+        _ => 0,
+    }
+}
+
+/// What the rows of an answer would cost the connection, added up by the page that says so.
+fn pending_bytes(reply: &Reply) -> u64 {
+    match reply {
+        Reply::Rows { rows, .. } => rows.iter().map(|row| row.download_size).sum(),
         _ => 0,
     }
 }
@@ -2180,11 +2287,13 @@ fn show_about(app: &gtk::Application) {
     about.set_license_type(gtk::License::Gpl30Only);
     about.set_website("https://github.com/UFlinux-project/store");
     about.set_issue_url("https://github.com/UFlinux-project/store/issues");
-    about.set_comments(
+    about.set_comments(&crate::tr(crate::ui::mark(
         "One place for applications and system tools, whether they come from apk \
          repositories or from flatpak.",
-    );
+    )));
     about.present(app.active_window().as_ref());
 }
 
-const fn mark(text: &str) -> &str { text }
+const fn mark(text: &str) -> &str {
+    text
+}

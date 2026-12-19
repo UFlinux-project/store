@@ -2,6 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: uflinux-software\n"
+"Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: 2026-12-15 00:00+0000\n"
 "Last-Translator: UFLinux contributors\n"
 "Language-Team: Vietnamese\n"
@@ -17,8 +18,10 @@ msgstr "mọi kho đã phản hồi"
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
 "\n"
-"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review them for installation.\n"
+"Opens the software store. A component id, or an appstream:// link naming "
+"one, opens\n"
+"that application's page. Open Alpine .apk and .flatpakref files to review "
+"them for installation.\n"
 "\n"
 "Options:\n"
 "  -h, --help           Show this help\n"
@@ -28,8 +31,10 @@ msgid ""
 msgstr ""
 "Cách dùng: uflinux-software [TUỠN CHỌN…] [appstream://COMPONENT | TẬP TIN…]\n"
 "\n"
-"Mở cửa hàng phần mềm. Một id thành phần, hoặc một liên kết appstream:// chỉ định một thành phần, sẽ mở\n"
-"trang của ứng dụng đó. Mở các tệp Alpine .apk và .flatpakref để xem xét chúng trước khi cài đặt.\n"
+"Mở cửa hàng phần mềm. Một id thành phần, hoặc một liên kết appstream:// chỉ "
+"định một thành phần, sẽ mở\n"
+"trang của ứng dụng đó. Mở các tệp Alpine .apk và .flatpakref để xem xét "
+"chúng trước khi cài đặt.\n"
 "\n"
 "Các tùy chọn:\n"
 "  -h, --help           Hiển thị trợ giúp này\n"
@@ -37,17 +42,134 @@ msgstr ""
 "      --show ID        Mở trang của một ứng dụng\n"
 "      --install ID     Mở trang đó và cài đặt ứng dụng\n"
 
+#, rust-format
+msgid "This store shows one application at a time, so {list} was left closed."
+msgstr "Cửa hàng này chỉ hiển thị một ứng dụng mỗi lần, nên {list} vẫn đóng."
+
+#, rust-format
+msgid "{word} is not an option this store has; --help lists the ones it does."
+msgstr ""
+"Cửa hàng này không có tùy chọn {word}; --help liệt kê các tùy chọn hiện có."
+
+#, rust-format
+msgid ""
+"{flag} names an application and needs one after it, as in {flag} "
+"org.gimp.GIMP."
+msgstr ""
+"{flag} chỉ định tên ứng dụng và cần một tên theo sau, chẳng hạn {flag} "
+"org.gimp.GIMP."
+
+#, rust-format
+msgid "the server answered {status}"
+msgstr "máy chủ trả lời {status}"
+
+#, rust-format
+msgid "said {type} rather than sending a picture"
+msgstr "trả về {type} thay vì gửi hình ảnh"
+
 msgid "Tasks"
 msgstr "Nhiệm vụ"
 
 msgid "Loading catalogue"
 msgstr "Đang tải danh mục"
 
+#, rust-format
+msgid "Tasks · {title} · {percent}%"
+msgstr "Công việc · {title} · {percent}%"
+
+#, rust-format
+msgid "Tasks · {title}"
+msgstr "Công việc · {title}"
+
+msgid "Tasks · Loading catalogue"
+msgstr "Công việc · Đang nạp bộ sưu tập"
+
+msgid "No operations in progress"
+msgstr "Không có thao tác nào đang diễn ra"
+
 msgid "The operation stopped unexpectedly."
 msgstr "Thao tác đã dừng lại một cách bất ngờ."
 
 msgid "Could not start the operation."
 msgstr "Không thể bắt đầu thao tác."
+
+msgid "GNU Affero General Public License v3.0"
+msgstr "Giấy phép Công lập Chung GNU Affero v3.0"
+
+msgid "GNU Affero General Public License v3.0 or later"
+msgstr "Giấy phép Công lập Chung GNU Affero v3.0 hoặc mới hơn"
+
+msgid "Apache License 2.0"
+msgstr "Giấy phép Apache 2.0"
+
+msgid "Artistic License 2.0"
+msgstr "Giấy phép Artistic 2.0"
+
+msgid "BSD 2-Clause License"
+msgstr "Giấy phép BSD 2 Điều khoản"
+
+msgid "BSD 3-Clause License"
+msgstr "Giấy phép BSD 3 Điều khoản"
+
+msgid "Creative Commons Attribution 3.0"
+msgstr "Creative Commons Ghi công 3.0"
+
+msgid "Creative Commons Attribution 4.0"
+msgstr "Creative Commons Ghi công 4.0"
+
+msgid "Creative Commons Zero v1.0 Universal"
+msgstr "Creative Commons Zero v1.0 Toàn cầu"
+
+msgid "Eclipse Public License 2.0"
+msgstr "Giấy phép Công lập Eclipse 2.0"
+
+msgid "European Union Public License 1.2"
+msgstr "Giấy phép Công lập European Union 1.2"
+
+msgid "GNU Free Documentation License 1.3 or later"
+msgstr "Giấy phép Tài liệu Tự do GNU 1.3 hoặc mới hơn"
+
+msgid "GNU General Public License v2.0"
+msgstr "Giấy phép Công lập Chung GNU v2.0"
+
+msgid "GNU General Public License v2.0 or later"
+msgstr "Giấy phép Công lập Chung GNU v2.0 hoặc mới hơn"
+
+msgid "GNU General Public License v3.0"
+msgstr "Giấy phép Công lập Chung GNU v3.0"
+
+msgid "GNU General Public License v3.0 or later"
+msgstr "Giấy phép Công lập Chung GNU v3.0 hoặc mới hơn"
+
+msgid "ISC License"
+msgstr "Giấy phép ISC"
+
+msgid "GNU Lesser General Public License v2.1"
+msgstr "Giấy phép Công lập Chung Nhỏ hơn GNU v2.1"
+
+msgid "GNU Lesser General Public License v2.1 or later"
+msgstr "Giấy phép Công lập Chung Nhỏ hơn GNU v2.1 hoặc mới hơn"
+
+msgid "GNU Lesser General Public License v3.0"
+msgstr "Giấy phép Công lập Chung Nhỏ hơn GNU v3.0"
+
+msgid "GNU Lesser General Public License v3.0 or later"
+msgstr "Giấy phép Công lập Chung Nhỏ hơn GNU v3.0 hoặc mới hơn"
+
+msgid "MIT License"
+msgstr "Giấy phép MIT"
+
+msgid "Mozilla Public License 2.0"
+msgstr "Giấy phép Công lập Mozilla 2.0"
+
+msgid "SIL Open Font License 1.1"
+msgstr "Giấy phép Phông chữ Mở SIL 1.1"
+
+msgid "Public Domain Unlicense"
+msgstr "Thuộc về công chúng Unlicense"
+
+msgid "zlib License"
+msgstr "Giấy phép zlib"
 
 msgid "Install from File"
 msgstr "Cài đặt từ tệp"
@@ -63,6 +185,9 @@ msgstr "Liên kết AppStream này không xác định một ứng dụng."
 
 msgid "Choose a local installation file."
 msgstr "Chọn một tệp cài đặt cục bộ."
+
+msgid "The file inspection worker stopped."
+msgstr "Tiến trình kiểm tra tập tin đã dừng."
 
 msgid "File Could Not Be Opened"
 msgstr "Không thể mở tệp"
@@ -90,8 +215,8 @@ msgid ""
 "access. Continue only if you trust its origin. Any dependencies must already "
 "be installed."
 msgstr ""
-"Alpine không thể xác minh chữ ký này. Cài đặt sẽ cấp quyền truy cập hệ thống"
-" gói cho gói này. Chỉ tiếp tục nếu bạn tin tưởng nguồn gốc của nó. Mọi phụ "
+"Alpine không thể xác minh chữ ký này. Cài đặt sẽ cấp quyền truy cập hệ thống "
+"gói cho gói này. Chỉ tiếp tục nếu bạn tin tưởng nguồn gốc của nó. Mọi phụ "
 "thuộc phải đã được cài đặt."
 
 msgid "Install Unverified Package"
@@ -104,12 +229,76 @@ msgstr "Một thay đổi khác đang chạy. Hãy thử mở tệp lại khi n�
 msgid "Installing {name}"
 msgstr "Đang cài đặt {name}"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Installing"
+msgstr "Đang cài đặt"
+
 #, rust-format
 msgid "{name} installed"
 msgstr "Đã cài đặt {name}"
 
 msgid "Refreshing installed apps"
 msgstr "Đang làm mới các ứng dụng đã cài đặt"
+
+msgid "Finishing…"
+msgstr "Đang hoàn tất…"
+
+#, rust-format
+msgid "This APK is built for {architecture}."
+msgstr "APK này được xây dựng cho {architecture}."
+
+#, rust-format
+msgid ""
+"Alpine package {version} ({architecture})\n"
+"Install for all users\n"
+"\n"
+"{summary}"
+msgstr ""
+"Gói Alpine {version} ({architecture})\n"
+"Cài đặt cho tất cả người dùng\n"
+"\n"
+"{summary}"
+
+#, rust-format
+msgid ""
+"Flatpak branch {branch}\n"
+"Install for {location}\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"Nhánh Flatpak {branch}\n"
+"Cài đặt cho {location}\n"
+"\n"
+"Quá trình cài đặt có thể thêm kho này:\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may also add this runtime repository:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Quá trình cài đặt cũng có thể thêm kho runtime này:\n"
+"{runtime}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The runtime repository could not be reviewed:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Không thể xem xét kho runtime này:\n"
+"{runtime}"
+
+msgid "Choose an Alpine .apk or a .flatpakref file."
+msgstr "Chọn một tệp Alpine .apk hoặc .flatpakref."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Toggle Sidebar"
@@ -140,19 +329,62 @@ msgstr "Danh mục"
 msgid "Store"
 msgstr "Cửa hàng"
 
+msgid "App Overview"
+msgstr "Tổng quan ứng dụng"
+
+msgid "Some repositories could not be refreshed. Results may be out of date."
+msgstr "Không thể làm mới một số kho. Kết quả có thể đã cũ."
+
 msgid "Retry"
 msgstr "Thử lại"
+
+#, rust-format
+msgid ""
+"The preferences file could not be read, so the defaults are in use: {reason}"
+msgstr ""
+"Không thể đọc tệp tùy chọn nên đang dùng các giá trị mặc định: {reason}"
+
+msgid "The system service is unavailable. System-wide changes are disabled."
+msgstr "Dịch vụ hệ thống không khả dụng. Các thay đổi toàn hệ thống đã bị tắt."
 
 msgid ""
 "This app is already installed or unavailable from the configured sources."
 msgstr ""
 "Ứng dụng này đã được cài đặt hoặc không khả dụng từ các nguồn đã cấu hình."
 
+#, rust-format
+msgid "No application named {name} is known to this catalogue."
+msgstr "Không có ứng dụng tên {name} trong danh mục này."
+
 msgid "That application is not in the catalogue any more."
 msgstr "Ứng dụng đó không còn trong danh mục nữa."
 
+msgid "Refresh to build the catalogue."
+msgstr "Làm mới để dựng bộ sưu tập."
+
 msgid "Apps and Packages"
 msgstr "Ứng dụng và Gói"
+
+msgid "Search installed software"
+msgstr "Tìm phần mềm đã cài đặt"
+
+msgid "Search apps and packages"
+msgstr "Tìm ứng dụng và gói"
+
+msgid "Search apps"
+msgstr "Tìm ứng dụng"
+
+msgid "Search Results"
+msgstr "Kết quả tìm kiếm"
+
+# Matched against installed GNOME translation catalogs.
+#, rust-format
+msgid "Remove {name}?"
+msgstr "Gỡ {name}?"
+
+#, rust-format
+msgid "Remove {name} from {source}? Other installed copies will be kept."
+msgstr "Gỡ {name} khỏi {source}? Các bản sao đã cài khác sẽ được giữ lại."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Remove"
@@ -161,14 +393,67 @@ msgstr "Xóa"
 msgid "Another change is still running."
 msgstr "Một thay đổi khác vẫn đang chạy."
 
+#, rust-format
+msgid "Packages: {reason}"
+msgstr "Gói: {reason}"
+
+#, rust-format
+msgid "System Flatpak: {reason}"
+msgstr "Flatpak hệ thống: {reason}"
+
+msgid "no flatpak applications to update"
+msgstr "không có ứng dụng flatpak nào cần cập nhật"
+
+#, rust-format
+msgid "{count} flatpak application updated"
+msgid_plural "{count} flatpak applications updated"
+msgstr[0] "Đã cập nhật {count} ứng dụng flatpak"
+
+#, rust-format
+msgid "flatpak: {reason}"
+msgstr "flatpak: {reason}"
+
 msgid "Something else is still running."
 msgstr "Một tác vụ khác vẫn đang chạy."
+
+#, rust-format
+msgid "Adding {url}"
+msgstr "Đang thêm {url}"
+
+#, rust-format
+msgid "{words} · refresh the catalogue to see what it offers"
+msgstr "{words} · làm mới danh mục để xem các mục được cung cấp"
+
+#, rust-format
+msgid "{url} added to your own installation"
+msgstr "Đã thêm {url} vào bản cài đặt riêng của bạn"
+
+#, rust-format
+msgid "Removing {name}"
+msgstr "Đang gỡ {name}"
+
+#, rust-format
+msgid "{name} removed from your own installation"
+msgstr "Đã gỡ {name} khỏi bản cài đặt riêng của bạn"
 
 msgid "Could not save preferences."
 msgstr "Không thể lưu tùy chọn."
 
+msgid "Link copied"
+msgstr "Đã sao chép liên kết"
+
 msgid "No launcher was found for this Alpine package."
 msgstr "Không tìm thấy trình khởi chạy cho gói Alpine này."
+
+#, rust-format
+msgid ""
+"{apps} apps · {packages} packages · {installed} installed · {updates} "
+"updates\n"
+"{size} on disk"
+msgstr ""
+"{apps} ứng dụng · {packages} gói · {installed} đã cài · {updates} bản cập "
+"nhật\n"
+"{size} trên đĩa"
 
 #, rust-format
 msgid "Catalog updated {date} at {time}"
@@ -210,6 +495,15 @@ msgstr "Hệ thống"
 msgid "Sound and video"
 msgstr "Âm thanh và video"
 
+#, rust-format
+msgid "The catalogue could not be updated. {reason}"
+msgstr "Không thể cập nhật danh mục. {reason}"
+
+msgid ""
+"One place for applications and system tools, whether they come from apk "
+"repositories or from flatpak."
+msgstr "Một chỗ duy nhất cho ứng dụng và công cụ hệ thống, dù đến từ kho apk hay từ flatpak."
+
 # Matched against installed GNOME translation catalogs.
 msgid "Application"
 msgstr "Ứng dụng"
@@ -217,6 +511,9 @@ msgstr "Ứng dụng"
 # Matched against installed GNOME translation catalogs.
 msgid "Open"
 msgstr "Mở"
+
+msgid "Copy link"
+msgstr "Sao chép liên kết"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Source"
@@ -226,8 +523,19 @@ msgstr "Nguồn"
 msgid "Screenshots"
 msgstr "Chụp Màn hình"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Previous screenshot"
+msgstr "Ảnh chụp màn hình trước"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Next screenshot"
+msgstr "Ảnh chụp màn hình tiếp theo"
+
 msgid "About this app"
 msgstr "Giới thiệu ứng dụng này"
+
+msgid "Select a copy to manage it."
+msgstr "Chọn một bản sao để quản lý."
 
 msgid "Installed Copies"
 msgstr "Bản sao đã cài đặt"
@@ -235,17 +543,84 @@ msgstr "Bản sao đã cài đặt"
 msgid "Technical Details"
 msgstr "Chi tiết kỹ thuật"
 
+msgid "Already installed from another remote"
+msgstr "Đã được cài đặt từ nguồn từ xa khác"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Update"
+msgstr "Cập nhật"
+
+msgid "Install Another Copy"
+msgstr "Cài đặt thêm bản sao"
+
 msgid "Screenshot unavailable"
 msgstr "Không có ảnh chụp màn hình"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Update available"
+msgstr "Có bản cập nhật"
+
+msgid "Kind"
+msgstr "Loại"
+
+msgid "Keywords"
+msgstr "Từ khóa"
+
+msgid "License"
+msgstr "Giấy phép"
+
+msgid "Homepage"
+msgstr "Trang chủ"
+
+msgid "Commands"
+msgstr "Lệnh"
+
+msgid "Packages"
+msgstr "Gói"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Application ID"
+msgstr "ID ứng dụng"
+
+msgid "Find your next app for UFlinux."
+msgstr "Tìm ứng dụng tiếp theo dành cho UFlinux."
+
+msgid "Featured Apps"
+msgstr "Ứng dụng nổi bật"
+
+msgid "Loading applications"
+msgstr "Đang tải ứng dụng"
+
+msgid "The catalogue is being read."
+msgstr "Danh mục đang được đọc."
+
 msgid "Refresh Catalogue"
 msgstr "Làm mới danh mục"
+
+msgid "This is taking longer than usual. A mirror may be slow or offline."
+msgstr "Việc này mất nhiều thời gian hơn thường lệ. Một mirror nào đó có thể chậm hoặc ngoại tuyến."
+
+msgid "No applications found"
+msgstr "Không tìm thấy ứng dụng nào"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Try a different search or category."
+msgstr "Hãy thử tìm kiếm hoặc danh mục khác."
 
 msgid "No apps available"
 msgstr "Không có ứng dụng khả dụng"
 
 msgid "Refresh the catalogue or check your repositories in Manage."
 msgstr "Làm mới danh mục hoặc kiểm tra kho của bạn trong Quản lý."
+
+msgid "Nothing installed yet"
+msgstr "Chưa cài đặt gì"
+
+msgid ""
+"Applications you install appear here, with the version that is on the "
+"machine."
+msgstr ""
+"Ứng dụng bạn cài đặt sẽ xuất hiện ở đây, kèm phiên bản đang có trên máy."
 
 msgid "No Results Found"
 msgstr "Không tìm thấy kết quả"
@@ -257,8 +632,19 @@ msgstr "Hãy thử tìm kiếm khác."
 msgid "The catalogue has not been built yet"
 msgstr "Danh mục chưa được xây dựng"
 
+msgid ""
+"The store reads one file that a first refresh writes. Nothing has been "
+"downloaded and nothing has been installed yet."
+msgstr "Cửa hàng đọc một tệp do lần làm mới đầu tiên ghi ra. Chưa tải về và chưa cài đặt gì."
+
 msgid "Build the catalogue now"
 msgstr "Xây dựng danh mục ngay bây giờ"
+
+msgid "Check for updates to build the catalogue."
+msgstr "Kiểm tra bản cập nhật để xây dựng danh mục."
+
+msgid "Press the button below to build it."
+msgstr "Nhấn nút bên dưới để xây dựng danh mục."
 
 #, rust-format
 msgid "{count} result"
@@ -312,11 +698,26 @@ msgstr "Kiểm tra bản cập nhật ở chế độ nền"
 
 msgid "At login, once you’re online. You can also refresh manually."
 msgstr ""
-"Khi đăng nhập, một khi bạn đã kết nối mạng. Bạn cũng có thể làm mới thủ "
-"công."
+"Khi đăng nhập, một khi bạn đã kết nối mạng. Bạn cũng có thể làm mới thủ công."
+
+msgid "Managed by UFlinux · enabled"
+msgstr "UFlinux quản lý · đã bật"
+
+msgid "Managed by UFlinux · off"
+msgstr "UFlinux quản lý · đã tắt"
+
+#, rust-format
+msgid "{key} · {origin} · managed by the system"
+msgstr "{key} · {origin} · do hệ thống quản lý"
 
 msgid "Flatpak installs"
 msgstr "Flatpak lượt cài đặt"
+
+msgid "All users"
+msgstr "Mọi người dùng"
+
+msgid "Only me"
+msgstr "Chỉ tôi"
 
 msgid "Check for available updates"
 msgstr "Kiểm tra các bản cập nhật khả dụng"
@@ -324,14 +725,108 @@ msgstr "Kiểm tra các bản cập nhật khả dụng"
 msgid "Check for updates"
 msgstr "Kiểm tra bản cập nhật"
 
+msgid "Everything is up to date"
+msgstr "Mọi thứ đều đã cập nhật"
+
+msgid "The next refresh will tell you if that stops being true."
+msgstr "Lần làm mới tiếp theo sẽ cho bạn biết điều đó còn đúng hay không."
+
+# Matched against installed GNOME translation catalogs.
+msgid "Update All"
+msgstr "Cập nhật tất cả"
+
 msgid "No updates confirmed"
 msgstr "Chưa xác nhận bản cập nhật nào"
 
 msgid "Nothing to update"
 msgstr "Không có gì để cập nhật"
 
+#, rust-format
+msgid "{updates} · {size} to download"
+msgstr "{updates} · cần tải {size}"
+
+#, rust-format
+msgid "{base} · {sources} did not answer"
+msgstr "{base} · {sources} không phản hồi"
+
+#, rust-format
+msgid "{entries} entries · {updates} with an update · {size} read · {took}"
+msgstr "{entries} mục · {updates} có bản cập nhật · đã đọc {size} · {took}"
+
+msgid "Refresh failed"
+msgstr "Làm mới thất bại"
+
+#, rust-format
+msgid ""
+"the refresh helper is not installed at {path}, so the catalogue cannot be "
+"rebuilt"
+msgstr ""
+"công cụ làm mới chưa được cài tại {path}, vì vậy không thể dựng lại danh mục"
+
+#, rust-format
+msgid "the refresh helper exited with {status}"
+msgstr "công cụ làm mới kết thúc với mã {status}"
+
+#, rust-format
+msgid "{error}; the first 200 bytes were: {bytes}"
+msgstr "{error}; 200 byte đầu tiên là: {bytes}"
+
+#, rust-format
+msgid "version {version} · {size} to download · {origin}"
+msgstr "phiên bản {version} · cần tải {size} · {origin}"
+
+#, rust-format
+msgid "version {version} · {size} to download · {origin} · {scope}"
+msgstr "phiên bản {version} · cần tải {size} · {origin} · {scope}"
+
+#, rust-format
+msgid ""
+"version {installed} installed{installation} · {available} available · {size}"
+msgstr ""
+"đã cài phiên bản {installed}{installation} · có sẵn {available} · {size}"
+
+#, rust-format
+msgid "version {installed} installed{installation} · {size} on disk"
+msgstr "đã cài phiên bản {installed}{installation} · {size} trên đĩa"
+
+# Matched against installed GNOME translation catalogs.
+msgid "System tool"
+msgstr "Tiện ích hệ thống"
+
+msgid "Component"
+msgstr "Thành phần"
+
 msgid "Search applications"
 msgstr "Tìm kiếm ứng dụng"
+
+#, rust-format
+msgid ""
+"cannot reach the privileged helper ({reason}), so nothing can be installed"
+msgstr ""
+"không thể kết nối với trình trợ giúp có đặc quyền ({reason}), nên không thể "
+"cài đặt gì"
+
+msgid "The system helper is unavailable."
+msgstr "Trợ giúp hệ thống không khả dụng."
+
+msgid "Invalid reply from the system helper."
+msgstr "Phản hồi không hợp lệ từ trợ giúp hệ thống."
+
+msgid "no system flatpak applications to update"
+msgstr "không có ứng dụng flatpak hệ thống nào cần cập nhật"
+
+#, rust-format
+msgid "{count} system flatpak application updated"
+msgid_plural "{count} system flatpak applications updated"
+msgstr[0] "Đã cập nhật {count} ứng dụng flatpak hệ thống"
+
+#, rust-format
+msgid ""
+"{bus} is not on the system bus: install uflinux-software-system to make "
+"changes"
+msgstr ""
+"{bus} không có trên system bus: cài đặt uflinux-software-system để thực hiện "
+"thay đổi"
 
 msgid "App store"
 msgstr "Cửa hàng ứng dụng"
@@ -399,8 +894,8 @@ msgid ""
 "The store answers appstream:// links. A link naming a component id, from a "
 "website or from another program, opens that application's page here rather "
 "than being handed to a browser, and the command line takes the same "
-"reference; an id this machine's catalogue does not know is answered by saying"
-" so, on the page you were already looking at."
+"reference; an id this machine's catalogue does not know is answered by "
+"saying so, on the page you were already looking at."
 msgstr ""
 "Cửa hàng trả lời các liên kết appstream://. Một liên kết chỉ định id thành "
 "phần, từ trang web hoặc từ chương trình khác, sẽ mở trang của ứng dụng đó "
@@ -419,8 +914,8 @@ msgid ""
 "Install, remove and update apk and machine-wide flatpaks through a root "
 "helper that is asked for authorisation per operation"
 msgstr ""
-"Cài đặt, xóa và cập nhật apk và flatpak toàn máy thông qua trình trợ lý root"
-" được yêu cầu ủy quyền cho từng thao tác"
+"Cài đặt, xóa và cập nhật apk và flatpak toàn máy thông qua trình trợ lý root "
+"được yêu cầu ủy quyền cho từng thao tác"
 
 msgid ""
 "A flatpak application can instead be installed for the current user only, in "

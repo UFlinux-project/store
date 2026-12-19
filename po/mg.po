@@ -2,6 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: uflinux-software\n"
+"Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: 2026-12-15 00:00+0000\n"
 "Last-Translator: UFLinux contributors\n"
 "Language-Team: Malagasy\n"
@@ -17,8 +18,10 @@ msgstr "Nisy tahiry rehetra namaly"
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
 "\n"
-"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review them for installation.\n"
+"Opens the software store. A component id, or an appstream:// link naming "
+"one, opens\n"
+"that application's page. Open Alpine .apk and .flatpakref files to review "
+"them for installation.\n"
 "\n"
 "Options:\n"
 "  -h, --help           Show this help\n"
@@ -28,8 +31,10 @@ msgid ""
 msgstr ""
 "Fampiasana: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
 "\n"
-"Manokatra ny fivarotana rindranasa. Ny ID an'ny singa iray, na rohy appstream:// manondro singa iray, dia manokatra\n"
-"ny pejin'io rindranasa io. Sokafy ny rakitra Alpine .apk sy .flatpakref mba handinihana azy ireo ho an'ny fametrahana.\n"
+"Manokatra ny fivarotana rindranasa. Ny ID an'ny singa iray, na rohy "
+"appstream:// manondro singa iray, dia manokatra\n"
+"ny pejin'io rindranasa io. Sokafy ny rakitra Alpine .apk sy .flatpakref mba "
+"handinihana azy ireo ho an'ny fametrahana.\n"
 "\n"
 "Safidy:\n"
 "  -h, --help           Aseho ity torolalana ity\n"
@@ -37,17 +42,137 @@ msgstr ""
 "      --show ID        Manokatra ny pejin'ny rindranasa iray\n"
 "      --install ID     Manokatra io pejy io ary mametraka ny rindranasa\n"
 
+#, rust-format
+msgid "This store shows one application at a time, so {list} was left closed."
+msgstr ""
+"Ity fivarotana ity mampiseho fampiharana iray ihany miaraka, ka navela "
+"hisokatra ny {list}."
+
+#, rust-format
+msgid "{word} is not an option this store has; --help lists the ones it does."
+msgstr ""
+"Tsy safidy ananin'ity fivarotana ity ny {word}; ny --help no mampiseho ny "
+"misy."
+
+#, rust-format
+msgid ""
+"{flag} names an application and needs one after it, as in {flag} "
+"org.gimp.GIMP."
+msgstr ""
+"Anaran'ny fampiharana ny {flag} ka mila iray manaraka azy, toy ny hoe {flag} "
+"org.gimp.GIMP."
+
+#, rust-format
+msgid "the server answered {status}"
+msgstr "namaly {status} ny servera"
+
+#, rust-format
+msgid "said {type} rather than sending a picture"
+msgstr "nanao hoe {type} fa tsy sary no nalefa"
+
 msgid "Tasks"
 msgstr "Asa"
 
 msgid "Loading catalogue"
 msgstr "Fampidirana katalaogy"
 
+#, rust-format
+msgid "Tasks · {title} · {percent}%"
+msgstr "Asa · {title} · {percent}%"
+
+#, rust-format
+msgid "Tasks · {title}"
+msgstr "Asa · {title}"
+
+msgid "Tasks · Loading catalogue"
+msgstr "Asa · Ampidina ny katalaogy"
+
+msgid "No operations in progress"
+msgstr "Tsy misy fiasa mandeha"
+
 msgid "The operation stopped unexpectedly."
 msgstr "Nijanona tampoka ny asa."
 
 msgid "Could not start the operation."
 msgstr "Tsy afaka nanomboka ny asa."
+
+msgid "GNU Affero General Public License v3.0"
+msgstr "GNU Affero Lisensa Iombonana ho An'ny Vahoaka v3.0"
+
+msgid "GNU Affero General Public License v3.0 or later"
+msgstr "GNU Affero Lisensa Iombonana ho An'ny Vahoaka v3.0 na manaraka"
+
+msgid "Apache License 2.0"
+msgstr "Lisensa Apache 2.0"
+
+msgid "Artistic License 2.0"
+msgstr "Lisensa Artistic 2.0"
+
+msgid "BSD 2-Clause License"
+msgstr "Lisensa BSD misy fizaràna 2"
+
+msgid "BSD 3-Clause License"
+msgstr "Lisensa BSD misy fizaràna 3"
+
+msgid "Creative Commons Attribution 3.0"
+msgstr "Creative Commons Fanolorana 3.0"
+
+msgid "Creative Commons Attribution 4.0"
+msgstr "Creative Commons Fanolorana 4.0"
+
+msgid "Creative Commons Zero v1.0 Universal"
+msgstr "Creative Commons Zero v1.0 Manerany"
+
+msgid "Eclipse Public License 2.0"
+msgstr "Eclipse Lisensa Ho An'ny Vahoaka 2.0"
+
+msgid "European Union Public License 1.2"
+msgstr "European Union Lisensa Ho An'ny Vahoaka 1.2"
+
+msgid "GNU Free Documentation License 1.3 or later"
+msgstr "Lisensa ny Takela Malalaka GNU 1.3 na manaraka"
+
+msgid "GNU General Public License v2.0"
+msgstr "GNU Lisensa Iombonana ho An'ny Vahoaka v2.0"
+
+msgid "GNU General Public License v2.0 or later"
+msgstr "GNU Lisensa Iombonana ho An'ny Vahoaka v2.0 na manaraka"
+
+msgid "GNU General Public License v3.0"
+msgstr "GNU Lisensa Iombonana ho An'ny Vahoaka v3.0"
+
+msgid "GNU General Public License v3.0 or later"
+msgstr "GNU Lisensa Iombonana ho An'ny Vahoaka v3.0 na manaraka"
+
+msgid "ISC License"
+msgstr "Lisensa ISC"
+
+msgid "GNU Lesser General Public License v2.1"
+msgstr "GNU Kely Lisensa Iombonana ho An'ny Vahoaka v2.1"
+
+msgid "GNU Lesser General Public License v2.1 or later"
+msgstr "GNU Kely Lisensa Iombonana ho An'ny Vahoaka v2.1 na manaraka"
+
+msgid "GNU Lesser General Public License v3.0"
+msgstr "GNU Kely Lisensa Iombonana ho An'ny Vahoaka v3.0"
+
+msgid "GNU Lesser General Public License v3.0 or later"
+msgstr "GNU Kely Lisensa Iombonana ho An'ny Vahoaka v3.0 na manaraka"
+
+msgid "MIT License"
+msgstr "Lisensa MIT"
+
+msgid "Mozilla Public License 2.0"
+msgstr "Mozilla Lisensa Ho An'ny Vahoaka 2.0"
+
+msgid "SIL Open Font License 1.1"
+msgstr "Lisensa Sora Misokatra SIL 1.1"
+
+msgid "Public Domain Unlicense"
+msgstr "Unlicense Fananana Iombonana"
+
+msgid "zlib License"
+msgstr "Lisensa zlib"
 
 msgid "Install from File"
 msgstr "Ampidiro avy amin'ny Rakitra"
@@ -63,6 +188,9 @@ msgstr "Tsy manondro rindranasa ity rohy AppStream ity."
 
 msgid "Choose a local installation file."
 msgstr "Safidio ny rakitra fametrahana eo an-toerana."
+
+msgid "The file inspection worker stopped."
+msgstr "Nijanona ny mpanampy fanamarinana rakitra."
 
 msgid "File Could Not Be Opened"
 msgstr "Tsy azo nosokafana ny rakitra"
@@ -90,8 +218,8 @@ msgid ""
 "be installed."
 msgstr ""
 "Tsy afaka nanamarina ity sonia ity i Alpine. Ny fametrahana dia manome "
-"fidirana amin'ny rafitra pakety. Tohizo ihany raha matoky ny fiaviany ianao."
-" Tsy maintsy efa napetraka avokoa ny fiankinan-doha rehetra."
+"fidirana amin'ny rafitra pakety. Tohizo ihany raha matoky ny fiaviany ianao. "
+"Tsy maintsy efa napetraka avokoa ny fiankinan-doha rehetra."
 
 msgid "Install Unverified Package"
 msgstr "Apetraho ny Pakety tsy voamarina"
@@ -105,12 +233,75 @@ msgstr ""
 msgid "Installing {name}"
 msgstr "Mametraka {name}"
 
+msgid "Installing"
+msgstr "Mametraka"
+
 #, rust-format
 msgid "{name} installed"
 msgstr "{name} efa napetraka"
 
 msgid "Refreshing installed apps"
 msgstr "Manavao ny rindranasa efa napetraka"
+
+msgid "Finishing…"
+msgstr "Manfarany…"
+
+#, rust-format
+msgid "This APK is built for {architecture}."
+msgstr "Vita ho an'ny {architecture} ity APK ity."
+
+#, rust-format
+msgid ""
+"Alpine package {version} ({architecture})\n"
+"Install for all users\n"
+"\n"
+"{summary}"
+msgstr ""
+"Pakety Alpine {version} ({architecture})\n"
+"Hametraka ho an'ny mpampiasa rehetra\n"
+"\n"
+"{summary}"
+
+#, rust-format
+msgid ""
+"Flatpak branch {branch}\n"
+"Install for {location}\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"Sampan'ny Flatpak {branch}\n"
+"Hametraka ho an'ny {location}\n"
+"\n"
+"Azo ampiana amin'ny fametrahana ity depô ity:\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may also add this runtime repository:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Azo ampiana koa ity depô ho an'ny runtime ity:\n"
+"{runtime}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The runtime repository could not be reviewed:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Tsy azo jereka ilay depô ho an'ny runtime:\n"
+"{runtime}"
+
+msgid "Choose an Alpine .apk or a .flatpakref file."
+msgstr "Safidio rakitra Alpine .apk na .flatpakref."
 
 msgid "Toggle Sidebar"
 msgstr "Avereno ny sisiny"
@@ -139,19 +330,61 @@ msgstr "Sokajy"
 msgid "Store"
 msgstr "Fitahirizana"
 
+msgid "App Overview"
+msgstr "Fijery ny fampiharana"
+
+msgid "Some repositories could not be refreshed. Results may be out of date."
+msgstr "Tsy azo havaozina ny sasany amin'ny fitehirizana. Mety efa ela ny vokatra."
+
 msgid "Retry"
 msgstr "Andramo indray"
 
+#, rust-format
+msgid ""
+"The preferences file could not be read, so the defaults are in use: {reason}"
+msgstr ""
+"Tsy azo vakina ny rakitra safidy, ka ny safidy saha no ampiasaina: {reason}"
+
+msgid "The system service is unavailable. System-wide changes are disabled."
+msgstr "Tsy azo ny serivisy rafitra. Voafatotra ny fanovana manerana ny rafitra."
+
 msgid ""
 "This app is already installed or unavailable from the configured sources."
-msgstr ""
-"Efa napetraka ity app ity na tsy hita ao amin'ireo loharano voarindra."
+msgstr "Efa napetraka ity app ity na tsy hita ao amin'ireo loharano voarindra."
+
+#, rust-format
+msgid "No application named {name} is known to this catalogue."
+msgstr "Tsy fantatra amin'ity catalogue ity ny fampiharana atao hoe {name}."
 
 msgid "That application is not in the catalogue any more."
 msgstr "Tsy ao amin'ny katalaogy intsony io fampiharana io."
 
+msgid "Refresh to build the catalogue."
+msgstr "Havaozina mba hamoronana ny katalaogy."
+
 msgid "Apps and Packages"
 msgstr "Apps sy Packages"
+
+msgid "Search installed software"
+msgstr "Hikaroka rindrambaiko voadina"
+
+msgid "Search apps and packages"
+msgstr "Hikaroka fampiharana sy pakà"
+
+msgid "Search apps"
+msgstr "Hikaroka fampiharana"
+
+msgid "Search Results"
+msgstr "Vokatr'ny fikarohana"
+
+# Matched against installed GNOME translation catalogs.
+#, rust-format
+msgid "Remove {name}?"
+msgstr "Esotra ny {name}?"
+
+#, rust-format
+msgid "Remove {name} from {source}? Other installed copies will be kept."
+msgstr "Esotra amin'ny {source} ny {name}? Hitoa ny kopaka hafa efa napetraka."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Remove"
@@ -160,14 +393,68 @@ msgstr "Esory"
 msgid "Another change is still running."
 msgstr "Mbola mandeha ny fanovana hafa iray."
 
+#, rust-format
+msgid "Packages: {reason}"
+msgstr "Pakety: {reason}"
+
+#, rust-format
+msgid "System Flatpak: {reason}"
+msgstr "Flatpak raikitra: {reason}"
+
+msgid "no flatpak applications to update"
+msgstr "tsy misy fampiharana flatpak ho ovaina"
+
+#, rust-format
+msgid "{count} flatpak application updated"
+msgid_plural "{count} flatpak applications updated"
+msgstr[0] "fampiharana flatpak {count} no novaina"
+msgstr[1] "fampiharana flatpak {count} no novaina"
+
+#, rust-format
+msgid "flatpak: {reason}"
+msgstr "flatpak: {reason}"
+
 msgid "Something else is still running."
 msgstr "Mbola mandeha zavatra hafa iray."
+
+#, rust-format
+msgid "Adding {url}"
+msgstr "Ampidina ny {url}"
+
+#, rust-format
+msgid "{words} · refresh the catalogue to see what it offers"
+msgstr "{words} · avereno ny catalogue mba ho hitanao ny zavatra ao"
+
+#, rust-format
+msgid "{url} added to your own installation"
+msgstr "{url} voampiditra tao amin'ny fametrahana anao manokana"
+
+#, rust-format
+msgid "Removing {name}"
+msgstr "Esorina ny {name}"
+
+#, rust-format
+msgid "{name} removed from your own installation"
+msgstr "{name} voaesotra tao amin'ny fametrahana anao manokana"
 
 msgid "Could not save preferences."
 msgstr "Tsy afaka nitehirizana ny preferences."
 
+msgid "Link copied"
+msgstr "Vofarana ny rohy"
+
 msgid "No launcher was found for this Alpine package."
 msgstr "Tsy hita ny launcher ho an'ity Alpine package ity."
+
+#, rust-format
+msgid ""
+"{apps} apps · {packages} packages · {installed} installed · {updates} "
+"updates\n"
+"{size} on disk"
+msgstr ""
+"{apps} fampiharana · {packages} pakety · {installed} efa napetraka · "
+"{updates} fanovana\n"
+"{size} eo amin'ny diska"
 
 #, rust-format
 msgid "Catalog updated {date} at {time}"
@@ -207,11 +494,23 @@ msgstr "Rafitra"
 msgid "Sound and video"
 msgstr "Feo sy video"
 
+#, rust-format
+msgid "The catalogue could not be updated. {reason}"
+msgstr "Tsy azo havaozina ny catalogue. {reason}"
+
+msgid ""
+"One place for applications and system tools, whether they come from apk "
+"repositories or from flatpak."
+msgstr "Toerana tokana ho an'ny rindranasa sy ny fitaovanan'ny rafitra, na avy amin'ny repository apk na avy amin'ny flatpak."
+
 msgid "Application"
 msgstr "Rindranasa"
 
 msgid "Open"
 msgstr "Sokafy"
+
+msgid "Copy link"
+msgstr "Vofarano ny rohy"
 
 msgid "Source"
 msgstr "Loharano"
@@ -219,8 +518,17 @@ msgstr "Loharano"
 msgid "Screenshots"
 msgstr "Sary efijery"
 
+msgid "Previous screenshot"
+msgstr "Sary efijery teo aloha"
+
+msgid "Next screenshot"
+msgstr "Sary efijery manaraka"
+
 msgid "About this app"
 msgstr "Momba ity fampiharana ity"
+
+msgid "Select a copy to manage it."
+msgstr "Misafidiana kopia iray hitantanana azy."
 
 msgid "Installed Copies"
 msgstr "Dika efa napetraka"
@@ -228,17 +536,80 @@ msgstr "Dika efa napetraka"
 msgid "Technical Details"
 msgstr "antsipiriany ara-teknika"
 
+msgid "Already installed from another remote"
+msgstr "Efa napetraka avy amin'ny remote hafa"
+
+msgid "Update"
+msgstr "Havaozy"
+
+msgid "Install Another Copy"
+msgstr "Apetraho kopi iray hafa"
+
 msgid "Screenshot unavailable"
 msgstr "Tsy misy sary efijery"
 
+msgid "Update available"
+msgstr "Misy fanavaozana"
+
+msgid "Kind"
+msgstr "Karazana"
+
+msgid "Keywords"
+msgstr "Teny fototra"
+
+msgid "License"
+msgstr "Lisensa"
+
+msgid "Homepage"
+msgstr "Pejo fandraisana"
+
+msgid "Commands"
+msgstr "Baiko"
+
+msgid "Packages"
+msgstr "Fonosana"
+
+msgid "Application ID"
+msgstr "Marikan'ny rindranasa"
+
+msgid "Find your next app for UFlinux."
+msgstr "Tadiavo ny rindranasa ho anao manaraka ho an'ny UFlinux."
+
+msgid "Featured Apps"
+msgstr "Rindranasa voafidy"
+
+msgid "Loading applications"
+msgstr "Mampiditra ny rindranasa"
+
+msgid "The catalogue is being read."
+msgstr "Vakiana ny katalaogy."
+
 msgid "Refresh Catalogue"
 msgstr "Havaozina ny katalaogy"
+
+msgid "This is taking longer than usual. A mirror may be slow or offline."
+msgstr "Mihamitaka noho ny mahazatra. Mety ho mihamitaka na tsy mifandray ny spegy."
+
+msgid "No applications found"
+msgstr "Tsy nisy rindranasa hita"
+
+msgid "Try a different search or category."
+msgstr "Andano fikarohana na sokajy hafa."
 
 msgid "No apps available"
 msgstr "Tsy misy fampiharana azo ampiasaina"
 
 msgid "Refresh the catalogue or check your repositories in Manage."
 msgstr "Havaozy ny katalaogy na jereo ny tahiry ao aminao ao amin'ny Manage."
+
+msgid "Nothing installed yet"
+msgstr "Tsy mbola nisy napetraka"
+
+msgid ""
+"Applications you install appear here, with the version that is on the "
+"machine."
+msgstr ""
+"Eto no miseho ny rindranasa apetranao, ary ny kinova eo amin'ny milina."
 
 msgid "No Results Found"
 msgstr "Tsy nisy valiny hita"
@@ -249,8 +620,19 @@ msgstr "Andramo fikarohana hafa."
 msgid "The catalogue has not been built yet"
 msgstr "Tsy mbola naorina ny katalaogy"
 
+msgid ""
+"The store reads one file that a first refresh writes. Nothing has been "
+"downloaded and nothing has been installed yet."
+msgstr "Mamaky rakitra iray ny fampiharana izay soratin'ny fanavaozana voalohany. Tsy mbola nalaina na nampidirina na inona na inona."
+
 msgid "Build the catalogue now"
 msgstr "Naorina ny katalaogy izao"
+
+msgid "Check for updates to build the catalogue."
+msgstr "Hodinoina ny fanavaozana mba hananganana ny katalaogy."
+
+msgid "Press the button below to build it."
+msgstr "Tsindrio ny bokotra eo ambany hananganana azy."
 
 #, rust-format
 msgid "{count} result"
@@ -300,8 +682,8 @@ msgstr "Sata katalaogy"
 
 msgid "Fetch repository indexes and rebuild the catalogue and search index"
 msgstr ""
-"Alao ny index ao amin'ny repository ary avereno manangana ny katalaogy sy ny"
-" index fikarohana"
+"Alao ny index ao amin'ny repository ary avereno manangana ny katalaogy sy ny "
+"index fikarohana"
 
 msgid "Check for updates in the background"
 msgstr "Jereo ny fanavaozana ao ambadika"
@@ -311,8 +693,24 @@ msgstr ""
 "Rehefa miditra ianao, rehefa mifandray amin'ny aterineto ianao. Afaka "
 "manavao amin'ny tanana koa ianao."
 
+msgid "Managed by UFlinux · enabled"
+msgstr "Zarivan'ny UFlinux · mavitika"
+
+msgid "Managed by UFlinux · off"
+msgstr "Zarivan'ny UFlinux · voafato"
+
+#, rust-format
+msgid "{key} · {origin} · managed by the system"
+msgstr "{key} · {origin} · zarivan'ny rafitra"
+
 msgid "Flatpak installs"
 msgstr "Flatpak mametraka"
+
+msgid "All users"
+msgstr "Mpampiasa rehetra"
+
+msgid "Only me"
+msgstr "Izaho ihany"
 
 msgid "Check for available updates"
 msgstr "Jereo ny fanavaozana misy"
@@ -320,14 +718,111 @@ msgstr "Jereo ny fanavaozana misy"
 msgid "Check for updates"
 msgstr "Jereo ny fanavaozana"
 
+msgid "Everything is up to date"
+msgstr "Samy vaovao daholo"
+
+msgid "The next refresh will tell you if that stops being true."
+msgstr "Holazain'ny fanavaozana manaraka raha mbola mety izany."
+
+msgid "Update All"
+msgstr "Havaozoa daholo"
+
 msgid "No updates confirmed"
 msgstr "Tsy voamarina fa misy fanavaozana"
 
 msgid "Nothing to update"
 msgstr "Tsy misy zavatra tokony havaozina"
 
+#, rust-format
+msgid "{updates} · {size} to download"
+msgstr "{updates} · {size} ho entina"
+
+#, rust-format
+msgid "{base} · {sources} did not answer"
+msgstr "{base} · tsy namaly ny {sources}"
+
+#, rust-format
+msgid "{entries} entries · {updates} with an update · {size} read · {took}"
+msgstr ""
+"{entries} antsipiriany · {updates} misy fanovana · {size} novakiana · {took}"
+
+msgid "Refresh failed"
+msgstr "Tsy nahomby ny fanavaozana"
+
+#, rust-format
+msgid ""
+"the refresh helper is not installed at {path}, so the catalogue cannot be "
+"rebuilt"
+msgstr ""
+"tsy voampetraka ao amin'ny {path} ny mpamonjy fanavaozana, ka tsy azo "
+"averina ny catalogue"
+
+#, rust-format
+msgid "the refresh helper exited with {status}"
+msgstr "niala tamin'ny {status} ny mpamonjy fanavaozana"
+
+#, rust-format
+msgid "{error}; the first 200 bytes were: {bytes}"
+msgstr "{error}; ireo oketa 200 voalohany dia: {bytes}"
+
+#, rust-format
+msgid "version {version} · {size} to download · {origin}"
+msgstr "versiona {version} · {size} ho alaina · {origin}"
+
+#, rust-format
+msgid "version {version} · {size} to download · {origin} · {scope}"
+msgstr "versiona {version} · {size} ho alaina · {origin} · {scope}"
+
+#, rust-format
+msgid ""
+"version {installed} installed{installation} · {available} available · {size}"
+msgstr ""
+"versiona {installed} efa napetraka{installation} · misy {available} · {size}"
+
+#, rust-format
+msgid "version {installed} installed{installation} · {size} on disk"
+msgstr ""
+"versiona {installed} efa napetraka{installation} · {size} eo amin'ny diska"
+
+# Matched against installed GNOME translation catalogs.
+msgid "System tool"
+msgstr "Fitaovanan'ny rafitra"
+
+msgid "Component"
+msgstr "Ampahany"
+
 msgid "Search applications"
 msgstr "Mikaroka fampiharana"
+
+#, rust-format
+msgid ""
+"cannot reach the privileged helper ({reason}), so nothing can be installed"
+msgstr ""
+"tsy azo tratran'ny mpamonjy manana fahefana ({reason}), ka tsy misy azo "
+"ampetraka"
+
+msgid "The system helper is unavailable."
+msgstr "Tsy azo ny mpanampy ny rafitra."
+
+msgid "Invalid reply from the system helper."
+msgstr "Valiny tsy mety avy amin'ny mpanampy ny rafitra."
+
+msgid "no system flatpak applications to update"
+msgstr "tsy misy fampiharana flatpak raikitra ho ovaina"
+
+#, rust-format
+msgid "{count} system flatpak application updated"
+msgid_plural "{count} system flatpak applications updated"
+msgstr[0] "fampiharana flatpak raikitra {count} no novaina"
+msgstr[1] "fampiharana flatpak raikitra {count} no novaina"
+
+#, rust-format
+msgid ""
+"{bus} is not on the system bus: install uflinux-software-system to make "
+"changes"
+msgstr ""
+"tsy eo amin'ny lalana raikitra ny {bus}: ampidio ny uflinux-software-system "
+"raha hanova"
 
 msgid "App store"
 msgstr "Fivarotana fampiharana"
@@ -401,8 +896,8 @@ msgid ""
 "The store answers appstream:// links. A link naming a component id, from a "
 "website or from another program, opens that application's page here rather "
 "than being handed to a browser, and the command line takes the same "
-"reference; an id this machine's catalogue does not know is answered by saying"
-" so, on the page you were already looking at."
+"reference; an id this machine's catalogue does not know is answered by "
+"saying so, on the page you were already looking at."
 msgstr ""
 "Mamaly ny rohy appstream:// ny fivarotana. Ny rohy mitanisa id an'ny singa, "
 "avy amin'ny tranokala na avy amin'ny rindranasa hafa, dia manokatra ny "
@@ -430,8 +925,8 @@ msgid ""
 "A flatpak application can instead be installed for the current user only, in "
 "that user's own installation, with no authorisation asked for"
 msgstr ""
-"Azo atao koa ny mametraka fampiharana flatpak ho an'ny mpampiasa ankehitriny"
-" ihany, ao amin'ny fametrahana manokana an'io mpampiasa io, tsy misy "
+"Azo atao koa ny mametraka fampiharana flatpak ho an'ny mpampiasa ankehitriny "
+"ihany, ao amin'ny fametrahana manokana an'io mpampiasa io, tsy misy "
 "fanomezan-dalana angatahina"
 
 msgid "An updates page listing what has a newer version and where from"

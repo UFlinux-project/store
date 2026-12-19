@@ -104,7 +104,11 @@ impl Store {
         glib::MainContext::default().spawn_local(async move {
             let review = gio::spawn_blocking(move || inspect(path, scope))
                 .await
-                .unwrap_or_else(|_| Err(Error::unsupported("The file inspection worker stopped.")));
+                .unwrap_or_else(|_| {
+                    Err(Error::unsupported(super::mark(
+                        "The file inspection worker stopped.",
+                    )))
+                });
             let Some(store) = weak.upgrade() else { return };
             match review {
                 Ok(review) => store.confirm_file(review, scope),
@@ -198,7 +202,7 @@ impl Store {
             &crate::tr("Installing {name}").replace("{name}", &name),
             review.component.clone(),
             package,
-            Some("Installing"),
+            Some(crate::tr("Installing")),
             move |sink| {
                 match review.package {
                     Package::Apk { snapshot, trusted } => {
@@ -246,7 +250,7 @@ impl Store {
                         &crate::tr("Refreshing installed apps"),
                         component,
                         package_for_refresh,
-                        Some("Finishing…"),
+                        Some(crate::tr("Finishing…")),
                         |_| super::refresh::run_local().map(|_| String::new()),
                         move |updated, message| {
                             let Some(store) = weak.upgrade() else { return };
@@ -301,17 +305,20 @@ fn inspect(path: PathBuf, scope: Scope) -> Result<Review> {
         if architecture != "noarch"
             && architecture != String::from_utf8_lossy(&current.stdout).trim()
         {
-            return Err(Error::unsupported(format!(
-                "This APK is built for {architecture}."
-            )));
+            return Err(Error::unsupported(
+                crate::tr("This APK is built for {architecture}.")
+                    .replace("{architecture}", &architecture),
+            ));
         }
         Ok(Review {
             name: record.name,
             component: None,
-            description: format!(
-                "Alpine package {} ({architecture})\nInstall for all users\n\n{}",
-                record.version, record.description
-            ),
+            description: crate::tr(
+                "Alpine package {version} ({architecture})\nInstall for all users\n\n{summary}",
+            )
+            .replace("{version}", &record.version)
+            .replace("{architecture}", &architecture)
+            .replace("{summary}", &record.description),
             digest,
             package: Package::Apk { snapshot, trusted },
         })
@@ -324,10 +331,12 @@ fn inspect(path: PathBuf, scope: Scope) -> Result<Review> {
         } else {
             "all users"
         };
-        let mut description = format!(
-            "Flatpak branch {}\nInstall for {location}\n\nThe install may add this repository:\n{}",
-            info.branch, info.url
-        );
+        let mut description = crate::tr(
+            "Flatpak branch {branch}\nInstall for {location}\n\nThe install may add this repository:\n{url}",
+        )
+        .replace("{branch}", &info.branch)
+        .replace("{location}", location)
+        .replace("{url}", &info.url);
         let runtime_url = info.runtime_repo.as_ref().and_then(|runtime| {
             let response = ufstore_http::Fetch::new()
                 .get(runtime, None, 1024 * 1024)
@@ -338,13 +347,15 @@ fn inspect(path: PathBuf, scope: Scope) -> Result<Review> {
             ufstore_flatpak::transaction::preview_repository(&response.bytes, scope).ok()
         });
         if let Some(runtime) = &runtime_url {
-            description.push_str(&format!(
-                "\n\nThe install may also add this runtime repository:\n{runtime}"
-            ));
+            description.push_str(
+                &crate::tr("\n\nThe install may also add this runtime repository:\n{runtime}")
+                    .replace("{runtime}", runtime),
+            );
         } else if let Some(runtime) = info.runtime_repo {
-            description.push_str(&format!(
-                "\n\nThe runtime repository could not be reviewed:\n{runtime}"
-            ));
+            description.push_str(
+                &crate::tr("\n\nThe runtime repository could not be reviewed:\n{runtime}")
+                    .replace("{runtime}", &runtime),
+            );
         }
         Ok(Review {
             component: ufstore_core::ComponentId::new(&info.name).map(|id| id.to_string()),
@@ -358,8 +369,8 @@ fn inspect(path: PathBuf, scope: Scope) -> Result<Review> {
             },
         })
     } else {
-        Err(Error::unsupported(
+        Err(Error::unsupported(super::mark(
             "Choose an Alpine .apk or a .flatpakref file.",
-        ))
+        )))
     }
 }

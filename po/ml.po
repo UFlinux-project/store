@@ -2,6 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: uflinux-software\n"
+"Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: 2026-12-15 00:00+0000\n"
 "Last-Translator: UFLinux contributors\n"
 "Language-Team: Malayalam\n"
@@ -17,8 +18,10 @@ msgstr "ഓരോ റിപ്പോസിറ്ററിയും മറുപ�
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
 "\n"
-"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review them for installation.\n"
+"Opens the software store. A component id, or an appstream:// link naming "
+"one, opens\n"
+"that application's page. Open Alpine .apk and .flatpakref files to review "
+"them for installation.\n"
 "\n"
 "Options:\n"
 "  -h, --help           Show this help\n"
@@ -28,8 +31,10 @@ msgid ""
 msgstr ""
 "ഉപയോഗം: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
 "\n"
-" സോഫ്റ്റ്വെയർ സ്റ്റോർ തുറക്കുന്നു. ഒരു കോംപോണന്റ് ID, അല്ലെങ്കിൽ ഒന്നിനെ പേരിടുന്ന appstream:// ലിങ്ക്, \n"
-" ആ ആപ്ലിക്കേഷന്റെ പേജ് തുറക്കുന്നു. ഇൻസ്റ്റാൾ ചെയ്യുന്നതിനായി അവ പരിശോധിക്കാൻ Alpine .apk, .flatpakref ഫയലുകൾ തുറക്കുക.\n"
+" സോഫ്റ്റ്വെയർ സ്റ്റോർ തുറക്കുന്നു. ഒരു കോംപോണന്റ് ID, അല്ലെങ്കിൽ ഒന്നിനെ പേരിടുന്ന "
+"appstream:// ലിങ്ക്, \n"
+" ആ ആപ്ലിക്കേഷന്റെ പേജ് തുറക്കുന്നു. ഇൻസ്റ്റാൾ ചെയ്യുന്നതിനായി അവ പരിശോധിക്കാൻ "
+"Alpine .apk, .flatpakref ഫയലുകൾ തുറക്കുക.\n"
 "\n"
 " ഓപ്ഷനുകൾ:\n"
 "  -h, --help           ഈ സഹായം കാണിക്കുക\n"
@@ -37,17 +42,134 @@ msgstr ""
 "      --show ID        ഒരു ആപ്ലിക്കേഷന്റെ പേജ് തുറക്കുക\n"
 "      --install ID     ആ പേജ് തുറക്കുകയും ആപ്ലിക്കേഷൻ ഇൻസ്റ്റാൾ ചെയ്യുകയും ചെയ്യുക\n"
 
+#, rust-format
+msgid "This store shows one application at a time, so {list} was left closed."
+msgstr ""
+"ഈ സ്റ്റോർ ഒരു സമയം ഒരു ആപ്ലിക്കേഷൻ മാത്രമേ കാണിക്കൂ, അതിനാൽ {list} അടഞ്ഞ നിലയിലാണ്."
+
+#, rust-format
+msgid "{word} is not an option this store has; --help lists the ones it does."
+msgstr "{word} എന്നത് ഈ സ്റ്റോറിനുള്ള ഓപ്ഷനല്ല; ഉള്ളവ --help കാണിക്കും."
+
+#, rust-format
+msgid ""
+"{flag} names an application and needs one after it, as in {flag} "
+"org.gimp.GIMP."
+msgstr ""
+"{flag} ഒരു ആപ്ലിക്കേഷനെ സൂചിപ്പിക്കുന്നു, അതിനുശേഷം ഒന്ന് നൽകണം, ഉദാ. {flag} "
+"org.gimp.GIMP."
+
+#, rust-format
+msgid "the server answered {status}"
+msgstr "സർവർ {status} എന്ന് മറുപടി നൽകി"
+
+#, rust-format
+msgid "said {type} rather than sending a picture"
+msgstr "ചിത്രം അയയ്‌ക്കുന്നതിന് പകരം {type} എന്ന് പറഞ്ഞു"
+
 msgid "Tasks"
 msgstr "ജോലികൾ"
 
 msgid "Loading catalogue"
 msgstr "കാറ്റലോഗ് ലോഡ് ചെയ്യൽ"
 
+#, rust-format
+msgid "Tasks · {title} · {percent}%"
+msgstr "ചെയ്യലുകൾ · {title} · {percent}%"
+
+#, rust-format
+msgid "Tasks · {title}"
+msgstr "ചെയ്യലുകൾ · {title}"
+
+msgid "Tasks · Loading catalogue"
+msgstr "ചെയ്യലുകൾ · കാറ്റലോഗ് ലോഡ് ചെയ്യുന്നു"
+
+msgid "No operations in progress"
+msgstr "നടപ്പിലുള്ള പ്രവർത്തനങ്ങളൊന്നുമില്ല"
+
 msgid "The operation stopped unexpectedly."
 msgstr "പ്രവർത്തനം പ്രതീക്ഷിക്കാതെ നിർത്തി."
 
 msgid "Could not start the operation."
 msgstr "പ്രവർത്തനം ആരംഭിക്കാൻ കഴിഞ്ഞില്ല."
+
+msgid "GNU Affero General Public License v3.0"
+msgstr "GNU Affero പൊതു സാർവത്രിക ലൈസൻസ് v3.0"
+
+msgid "GNU Affero General Public License v3.0 or later"
+msgstr "GNU Affero പൊതു സാർവത്രിക ലൈസൻസ് v3.0 അല്ലെങ്കിൽ അതിനുശേഷം"
+
+msgid "Apache License 2.0"
+msgstr "Apache ലൈസൻസ് 2.0"
+
+msgid "Artistic License 2.0"
+msgstr "Artistic ലൈസൻസ് 2.0"
+
+msgid "BSD 2-Clause License"
+msgstr "BSD 2 വ്യവസ്ഥാ ലൈസൻസ്"
+
+msgid "BSD 3-Clause License"
+msgstr "BSD 3 വ്യവസ്ഥാ ലൈസൻസ്"
+
+msgid "Creative Commons Attribution 3.0"
+msgstr "Creative Commons ആത്മീയ അവകാശം 3.0"
+
+msgid "Creative Commons Attribution 4.0"
+msgstr "Creative Commons ആത്മീയ അവകാശം 4.0"
+
+msgid "Creative Commons Zero v1.0 Universal"
+msgstr "Creative Commons Zero v1.0 യൂണിവേഴ്സൽ"
+
+msgid "Eclipse Public License 2.0"
+msgstr "Eclipse പൊതു ലൈസൻസ് 2.0"
+
+msgid "European Union Public License 1.2"
+msgstr "European Union പൊതു ലൈസൻസ് 1.2"
+
+msgid "GNU Free Documentation License 1.3 or later"
+msgstr "GNU സ്വതന്ത്ര രേഖാ ലൈസൻസ് 1.3 അല്ലെങ്കിൽ അതിനുശേഷം"
+
+msgid "GNU General Public License v2.0"
+msgstr "GNU പൊതു സാർവത്രിക ലൈസൻസ് v2.0"
+
+msgid "GNU General Public License v2.0 or later"
+msgstr "GNU പൊതു സാർവത്രിക ലൈസൻസ് v2.0 അല്ലെങ്കിൽ അതിനുശേഷം"
+
+msgid "GNU General Public License v3.0"
+msgstr "GNU പൊതു സാർവത്രിക ലൈസൻസ് v3.0"
+
+msgid "GNU General Public License v3.0 or later"
+msgstr "GNU പൊതു സാർവത്രിക ലൈസൻസ് v3.0 അല്ലെങ്കിൽ അതിനുശേഷം"
+
+msgid "ISC License"
+msgstr "ISC ലൈസൻസ്"
+
+msgid "GNU Lesser General Public License v2.1"
+msgstr "GNU ലഘു പൊതു സാർവത്രിക ലൈസൻസ് v2.1"
+
+msgid "GNU Lesser General Public License v2.1 or later"
+msgstr "GNU ലഘു പൊതു സാർവത്രിക ലൈസൻസ് v2.1 അല്ലെങ്കിൽ അതിനുശേഷം"
+
+msgid "GNU Lesser General Public License v3.0"
+msgstr "GNU ലഘു പൊതു സാർവത്രിക ലൈസൻസ് v3.0"
+
+msgid "GNU Lesser General Public License v3.0 or later"
+msgstr "GNU ലഘു പൊതു സാർവത്രിക ലൈസൻസ് v3.0 അല്ലെങ്കിൽ അതിനുശേഷം"
+
+msgid "MIT License"
+msgstr "MIT ലൈസൻസ്"
+
+msgid "Mozilla Public License 2.0"
+msgstr "Mozilla പൊതു ലൈസൻസ് 2.0"
+
+msgid "SIL Open Font License 1.1"
+msgstr "SIL ഒപ്പൻ ഫോണ്ട് ലൈസൻസ് 1.1"
+
+msgid "Public Domain Unlicense"
+msgstr "പൊത്തു സ്വത്ത് Unlicense"
+
+msgid "zlib License"
+msgstr "zlib ലൈസൻസ്"
 
 msgid "Install from File"
 msgstr "ഫയലിൽ നിന്ന് ഇൻസ്റ്റാൾ ചെയ്യുക"
@@ -63,6 +185,9 @@ msgstr "ഈ AppStream ലിങ്ക് ഒരു ആപ്ലിക്കേ�
 
 msgid "Choose a local installation file."
 msgstr "ഒരു ലോക്കൽ ഇൻസ്റ്റാളേഷൻ ഫയൽ തിരഞ"
+
+msgid "The file inspection worker stopped."
+msgstr "ഫയൽ പരിശോധനാ വർക്കർ നിന്നുപോയി."
 
 msgid "File Could Not Be Opened"
 msgstr "ഫയൽ തുറക്കാൻ കഴിഞ്ഞില്ല"
@@ -90,21 +215,23 @@ msgid ""
 "access. Continue only if you trust its origin. Any dependencies must already "
 "be installed."
 msgstr ""
-"Alpine ഈ സിഗ്നേച്ചർ സ്ഥിരീകരിക്കാനായില്ല. ഇൻസ്റ്റാൾ ചെയ്യുന്നത് പാക്കേജ് "
-"സിസ്റ്റത്തിന് ആക്സസ് നൽകുന്നു. അതിന്റെ ഉത്ഭവം നിങ്ങൾ വിശ്വസിക്കുന്നെങ്കിൽ "
-"മാത്രം തുടരുക. എല്ലാ ഡിപെൻഡൻസികളും ഇതിനകം ഇൻസ്റ്റാൾ ചെയ്തിരിക്കണം."
+"Alpine ഈ സിഗ്നേച്ചർ സ്ഥിരീകരിക്കാനായില്ല. ഇൻസ്റ്റാൾ ചെയ്യുന്നത് പാക്കേജ് സിസ്റ്റത്തിന് ആക്സസ് "
+"നൽകുന്നു. അതിന്റെ ഉത്ഭവം നിങ്ങൾ വിശ്വസിക്കുന്നെങ്കിൽ മാത്രം തുടരുക. എല്ലാ ഡിപെൻഡൻസികളും "
+"ഇതിനകം ഇൻസ്റ്റാൾ ചെയ്തിരിക്കണം."
 
 msgid "Install Unverified Package"
 msgstr "സ്ഥിരീകരിക്കാത്ത പാക്കേജ് ഇൻസ്റ്റാൾ ചെയ്യുക"
 
 msgid "Another change is running. Try opening the file again when it finishes."
-msgstr ""
-"മറ്റൊരു മാറ്റം നടക്കുകയാണ്. അത് പൂർത്തിയാകുമ്പോൾ ഫയൽ വീണ്ടും തുറക്കാൻ "
-"ശ്രമിക്കുക."
+msgstr "മറ്റൊരു മാറ്റം നടക്കുകയാണ്. അത് പൂർത്തിയാകുമ്പോൾ ഫയൽ വീണ്ടും തുറക്കാൻ ശ്രമിക്കുക."
 
 #, rust-format
 msgid "Installing {name}"
 msgstr "{name} ഇൻസ്റ്റാൾ ചെയ്യുന്നു"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Installing"
+msgstr "ഇൻസ്റ്റാൾ ചെയ്യുന്നു"
 
 #, rust-format
 msgid "{name} installed"
@@ -112,6 +239,66 @@ msgstr "{name} ഇൻസ്റ്റാൾ ചെയ്തു"
 
 msgid "Refreshing installed apps"
 msgstr "ഇ"
+
+msgid "Finishing…"
+msgstr "പൂർത്തിയാകുന്നു…"
+
+#, rust-format
+msgid "This APK is built for {architecture}."
+msgstr "ഈ APK {architecture}-നായി നിർമ്മിച്ചതാണ്."
+
+#, rust-format
+msgid ""
+"Alpine package {version} ({architecture})\n"
+"Install for all users\n"
+"\n"
+"{summary}"
+msgstr ""
+"Alpine പാക്കേജ് {version} ({architecture})\n"
+"എല്ലാ ഉപയോക്താക്കൾക്കും ഇൻസ്റ്റാൾ ചെയ്യുക\n"
+"\n"
+"{summary}"
+
+#, rust-format
+msgid ""
+"Flatpak branch {branch}\n"
+"Install for {location}\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"Flatpak ശാഖ {branch}\n"
+"{location}-നായി ഇൻസ്റ്റാൾ ചെയ്യുക\n"
+"\n"
+"ഇൻസ്റ്റാളിനിടെ ഈ റിപ്പോസിറ്ററി ചേരിച്ചേക്കാം:\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may also add this runtime repository:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"ഇൻസ്റ്റാളിനിടെ ഈ റൺടൈം റിപ്പോസിറ്ററിയും ചേരിച്ചേക്കാം:\n"
+"{runtime}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The runtime repository could not be reviewed:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"ഈ റൺടൈം റിപ്പോസിറ്ററി പരിശോധിക്കാനായില്ല:\n"
+"{runtime}"
+
+msgid "Choose an Alpine .apk or a .flatpakref file."
+msgstr "Alpine .apk അല്ലെങ്കിൽ .flatpakref ഫയൽ തിരഞ്ഞെടുക്കുക."
 
 msgid "Toggle Sidebar"
 msgstr "Sidebar ഓണ്‍/ഓഫ് ചെയ്യുക"
@@ -142,20 +329,63 @@ msgstr "വിഭാഗങ്ങൾ"
 msgid "Store"
 msgstr "സ്റ്റോർ"
 
+msgid "App Overview"
+msgstr "ആപ്പുകളുടെ അവലോകനം"
+
+msgid "Some repositories could not be refreshed. Results may be out of date."
+msgstr "ചില റിപ്പോസിറ്ററികൾ പുതുക്കാൻ കഴിഞ്ഞില്ല. ഫലങ്ങൾ പഴയതാകാം."
+
 msgid "Retry"
 msgstr "വീണ്ടും ശ്രമിക്കൽ"
+
+#, rust-format
+msgid ""
+"The preferences file could not be read, so the defaults are in use: {reason}"
+msgstr ""
+"മുൻഗണനാ ഫയൽ വായിക്കാനായില്ല, അതിനാൽ സ്ഥിരസ്ഥിതി ക്രമീകരണങ്ങളാണ് ഉപയോഗിക്കുന്നത്: {reason}"
+
+msgid "The system service is unavailable. System-wide changes are disabled."
+msgstr "സിസ്റ്റം സേവനം ലഭ്യമല്ല. സിസ്റ്റം വ്യാപ്ത മാറ്റങ്ങൾ പ്രവർത്തനരഹിതം."
 
 msgid ""
 "This app is already installed or unavailable from the configured sources."
 msgstr ""
-"ഈ ആപ്പ് ഇതിനകം ഇൻസ്റ്റാൾ ചെയ്തിരിക്കുന്നു, അല്ലെങ്കിൽ കോൺഫിഗർ ചെയ്ത "
-"സോഴ്സുകളിൽ നിന്ന് ലഭ്യമല്ല."
+"ഈ ആപ്പ് ഇതിനകം ഇൻസ്റ്റാൾ ചെയ്തിരിക്കുന്നു, അല്ലെങ്കിൽ കോൺഫിഗർ ചെയ്ത സോഴ്സുകളിൽ നിന്ന് ലഭ്യമല്ല."
+
+#, rust-format
+msgid "No application named {name} is known to this catalogue."
+msgstr "{name} എന്ന ആപ്ലിക്കേഷൻ ഈ കാറ്റലോഗിൽ ഇല്ല."
 
 msgid "That application is not in the catalogue any more."
 msgstr "ആ ആപ്ലിക്കേഷൻ ഇനി ക"
 
+msgid "Refresh to build the catalogue."
+msgstr "കാറ്റലോഗ് നിർമ്മിക്കാൻ പുതുക്കുക."
+
 msgid "Apps and Packages"
 msgstr "ആപ്പുകളും പാക്കേജുകളും"
+
+msgid "Search installed software"
+msgstr "ഇൻസ്റ്റാൾ ചെയ്ത സോഫ്റ്റ്‌വെയർ തിരയുക"
+
+msgid "Search apps and packages"
+msgstr "ആപ്പുകളും പാക്കേജുകളും തിരയുക"
+
+msgid "Search apps"
+msgstr "ആപ്പുകൾ തിരയുക"
+
+msgid "Search Results"
+msgstr "തിരയൽ ഫലങ്ങൾ"
+
+# Matched against installed GNOME translation catalogs.
+#, rust-format
+msgid "Remove {name}?"
+msgstr "{name} നീക്കംചെയ്യണോ?"
+
+#, rust-format
+msgid "Remove {name} from {source}? Other installed copies will be kept."
+msgstr ""
+"{source}-ൽ നിന്ന് {name} നീക്കംചെയ്യണോ? ഇൻസ്റ്റാൾ ചെയ്ത മറ്റ് പകർപ്പുകൾ നിലനിൽക്കും."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Remove"
@@ -164,14 +394,68 @@ msgstr "നീക്കം ചെയ്യുക"
 msgid "Another change is still running."
 msgstr "മറ്റൊരു മാറ്റം ഇപ്പോഴും നടക്കുകയാണ്."
 
+#, rust-format
+msgid "Packages: {reason}"
+msgstr "പാക്കേജുകൾ: {reason}"
+
+#, rust-format
+msgid "System Flatpak: {reason}"
+msgstr "സിസ്റ്റം Flatpak: {reason}"
+
+msgid "no flatpak applications to update"
+msgstr "അപ്ഡേറ്റ് ചെയ്യാൻ flatpak ആപ്ലിക്കേഷനുകളില്ല"
+
+#, rust-format
+msgid "{count} flatpak application updated"
+msgid_plural "{count} flatpak applications updated"
+msgstr[0] "{count} flatpak ആപ്ലിക്കേഷൻ അപ്ഡേറ്റ് ചെയ്തു"
+msgstr[1] "{count} flatpak ആപ്ലിക്കേഷനുകളെ അപ്ഡേറ്റ് ചെയ്തു"
+
+#, rust-format
+msgid "flatpak: {reason}"
+msgstr "flatpak: {reason}"
+
 msgid "Something else is still running."
 msgstr "മറ്റെന്തോ ഇപ്പോഴും നടക്കുകയാണ്."
+
+#, rust-format
+msgid "Adding {url}"
+msgstr "{url} ചേർക്കുന്നു"
+
+#, rust-format
+msgid "{words} · refresh the catalogue to see what it offers"
+msgstr "{words} · എന്തൊക്കെ ഉണ്ടെന്ന് കാണാൻ കാറ്റലോഗ് പുതുക്കുക"
+
+#, rust-format
+msgid "{url} added to your own installation"
+msgstr "നിങ്ങളുടെ സ്വന്തം ഇൻസ്റ്റാളേഷനിൽ {url} ചേർത്തു"
+
+#, rust-format
+msgid "Removing {name}"
+msgstr "{name} നീക്കംചെയ്യുന്നു"
+
+#, rust-format
+msgid "{name} removed from your own installation"
+msgstr "നിങ്ങളുടെ സ്വന്തം ഇൻസ്റ്റാളേഷനിൽ നിന്ന് {name} നീക്കംചെയ്തു"
 
 msgid "Could not save preferences."
 msgstr "മുൻഗണനകൾ സേവ് ചെയ്യാൻ കഴിഞ്ഞില്ല."
 
+msgid "Link copied"
+msgstr "ലിങ്ക് പകർത്തി"
+
 msgid "No launcher was found for this Alpine package."
 msgstr "ഈ Alpine പാക്കേജിനുള്ള ലോഞ്ചറൊന്നും കണ്ടെത്തിയില്ല."
+
+#, rust-format
+msgid ""
+"{apps} apps · {packages} packages · {installed} installed · {updates} "
+"updates\n"
+"{size} on disk"
+msgstr ""
+"{apps} ആപ്പുകൾ · {packages} പാക്കേജുകൾ · {installed} ഇൻസ്റ്റാൾ ചെയ്തു · {updates} "
+"അപ്ഡേറ്റുകൾ\n"
+"{size} ഡിസ്കിൽ"
 
 #, rust-format
 msgid "Catalog updated {date} at {time}"
@@ -211,6 +495,15 @@ msgstr "സിസ്റ്റം"
 msgid "Sound and video"
 msgstr "ശബ്ദവും വീഡിയോയും"
 
+#, rust-format
+msgid "The catalogue could not be updated. {reason}"
+msgstr "കാറ്റലോഗ് പുതുക്കാൻ കഴിഞ്ഞില്ല. {reason}"
+
+msgid ""
+"One place for applications and system tools, whether they come from apk "
+"repositories or from flatpak."
+msgstr "apk റിപ്പോസിറ്ററികളിലൂടെയായാലും flatpak വഴിയായാലും, ആപ്പുകൾക്കും സിസ്റ്റം ഉപകരണങ്ങൾക്കും ഒരൊറ്റ ഇടം."
+
 # Matched against installed GNOME translation catalogs.
 msgid "Application"
 msgstr "പ്രയോഗം"
@@ -218,6 +511,9 @@ msgstr "പ്രയോഗം"
 # Matched against installed GNOME translation catalogs.
 msgid "Open"
 msgstr "തുറക്കുക"
+
+msgid "Copy link"
+msgstr "ലിങ്ക് പകർത്തുക"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Source"
@@ -227,8 +523,19 @@ msgstr "ഉറവിടം"
 msgid "Screenshots"
 msgstr "തിരചിത്രങ്ങള്‍"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Previous screenshot"
+msgstr "മുൻപത്തെ സ്ക്രീൻഷോട്ട്"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Next screenshot"
+msgstr "അടുത്ത സ്ക്രീൻഷോട്ട്"
+
 msgid "About this app"
 msgstr "ഈ ആപ്പിനെക്കുറിച്ച്"
+
+msgid "Select a copy to manage it."
+msgstr "ക്രമീകരിക്കാനായി ഒരു പകർപ്പ് തിരഞ്ഞെടുക്കുക."
 
 msgid "Installed Copies"
 msgstr "ഇൻസ്റ്റാൾ ചെയ്ത പകർപ്പുകൾ"
@@ -236,19 +543,82 @@ msgstr "ഇൻസ്റ്റാൾ ചെയ്ത പകർപ്പുകൾ"
 msgid "Technical Details"
 msgstr "സാങ്കേതിക വിശദാംശങ്ങൾ"
 
+msgid "Already installed from another remote"
+msgstr "മറ്റൊരു റിമോട്ടിൽ നിന്ന് ഇൻസ്റ്റാൾ ചെയ്തിട്ടുണ്ട്"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Update"
+msgstr "അപ്ഡേറ്റ് ചെയ്യുക"
+
+msgid "Install Another Copy"
+msgstr "മറ്റൊരു പകർപ്പ് ഇൻസ്റ്റാൾ ചെയ്യുക"
+
 msgid "Screenshot unavailable"
 msgstr "സ്ക്രീൻഷോട്ട് ലഭ്യമല്ല"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Update available"
+msgstr "അപ്ഡേറ്റ് ലഭ്യമാണ്"
+
+msgid "Kind"
+msgstr "തരം"
+
+msgid "Keywords"
+msgstr "കീവേഡുകൾ"
+
+msgid "License"
+msgstr "ലൈസൻസ്"
+
+msgid "Homepage"
+msgstr "ഹോംപേജ്"
+
+msgid "Commands"
+msgstr "കമാൻഡുകൾ"
+
+msgid "Packages"
+msgstr "പാക്കേജുകൾ"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Application ID"
+msgstr "ആപ്പ് ഐഡി"
+
+msgid "Find your next app for UFlinux."
+msgstr "UFlinux-നായി നിങ്ങളുടെ അടുത്ത ആപ്പ് കണ്ടെത്തുക."
+
+msgid "Featured Apps"
+msgstr "പ്രത്യേകം തിരഞ്ഞെടുത്ത ആപ്പുകൾ"
+
+msgid "Loading applications"
+msgstr "ആപ്പുകൾ ലോഡ് ചെയ്യുന്നു"
+
+msgid "The catalogue is being read."
+msgstr "കാറ്റലോഗ് വായിക്കുന്നു."
+
 msgid "Refresh Catalogue"
 msgstr "കാറ്റലോഗ് പുതുക്കുക"
+
+msgid "This is taking longer than usual. A mirror may be slow or offline."
+msgstr "സാധാരണത്തേക്കാൾ കൂടുതൽ സമയമെടുക്കുന്നു. മിറർ പതുക്കെയോ ഓഫ്‌ലൈനിലോ ആകാം."
+
+msgid "No applications found"
+msgstr "ആപ്പുകളൊന്നും കണ്ടെത്തിയില്ല"
+
+msgid "Try a different search or category."
+msgstr "മറ്റൊരു തിരയലോ വിഭാഗമോ പരീക്ഷിക്കുക."
 
 msgid "No apps available"
 msgstr "യാതൊരു ആപ്പുകളും ലഭ്യമല്ല"
 
 msgid "Refresh the catalogue or check your repositories in Manage."
-msgstr ""
-"കാറ്റലോഗ് പുതുക്കുക, അല്ലെങ്കിൽ മാനേജിൽ നിങ്ങളുടെ റിപ്പോസിറ്ററികൾ "
-"പരിശോധിക്കുക."
+msgstr "കാറ്റലോഗ് പുതുക്കുക, അല്ലെങ്കിൽ മാനേജിൽ നിങ്ങളുടെ റിപ്പോസിറ്ററികൾ പരിശോധിക്കുക."
+
+msgid "Nothing installed yet"
+msgstr "ഇതുവരെ ഒന്നും ഇൻസ്റ്റാൾ ചെയ്തിട്ടില്ല"
+
+msgid ""
+"Applications you install appear here, with the version that is on the "
+"machine."
+msgstr "നിങ്ങൾ ഇൻസ്റ്റാൾ ചെയ്യുന്ന ആപ്പുകൾ ഇവിടെ കാണിക്കും, യന്ത്രത്തിലുള്ള പതിപ്പും കൂടി."
 
 msgid "No Results Found"
 msgstr "യാതൊരു ഫലവും കണ്ടെത്തിയില്ല"
@@ -259,8 +629,19 @@ msgstr "മറ്റൊരു തിരച്ചിൽ ശ്രമിക്ക�
 msgid "The catalogue has not been built yet"
 msgstr "കാറ്റലോഗ് ഇതുവരെ നിർമ്മിച്ചിട്ടില്ല"
 
+msgid ""
+"The store reads one file that a first refresh writes. Nothing has been "
+"downloaded and nothing has been installed yet."
+msgstr "ആദ്യത്തെ പുതുക്കൽ എഴുതുന്ന ഒരു ഫയൽ മാത്രം സ്റ്റോർ വായിക്കുന്നു. ഇതുവരെ ഒന്നും ഡൗൺലോഡ് ചെയ്തിട്ടില്ല, ഒന്നും ഇൻസ്റ്റാൾ ചെയ്തിട്ടില്ല."
+
 msgid "Build the catalogue now"
 msgstr "ഇപ്പോൾ കാറ്റലോഗ് നിർമ്മിക്കുക"
+
+msgid "Check for updates to build the catalogue."
+msgstr "കാറ്റലോഗ് നിർമ്മിക്കാൻ അപ്ഡേറ്റുകൾ പരിശോധിക്കുക."
+
+msgid "Press the button below to build it."
+msgstr "അത് നിർമ്മിക്കാൻ താഴെയുള്ള ബട്ടൺ അമർത്തുക."
 
 #, rust-format
 msgid "{count} result"
@@ -310,9 +691,7 @@ msgid "Catalogue status"
 msgstr "കാറ്റലോഗ് അവസ്ഥ"
 
 msgid "Fetch repository indexes and rebuild the catalogue and search index"
-msgstr ""
-"റിപ്പോസിറ്ററി ഇൻഡക്സുകൾ ഫെറ്റ്ച് ചെയ്ത് കാറ്റലോഗും തിരച്ചിൽ ഇൻഡക്സും "
-"പുനർനിർമ്മിക്കുക"
+msgstr "റിപ്പോസിറ്ററി ഇൻഡക്സുകൾ ഫെറ്റ്ച് ചെയ്ത് കാറ്റലോഗും തിരച്ചിൽ ഇൻഡക്സും പുനർനിർമ്മിക്കുക"
 
 msgid "Check for updates in the background"
 msgstr "പശ്ചാത്തലത്തിൽ അപ്ഡേറ്റുകൾക്കായി പരിശോധിക്കുക"
@@ -320,8 +699,24 @@ msgstr "പശ്ചാത്തലത്തിൽ അപ്ഡേറ്റു�
 msgid "At login, once you’re online. You can also refresh manually."
 msgstr "ലോഗിൻ ചെയ്യുമ്പോൾ, നിങ്ങൾ ഓൺലൈനായിക്കഴിഞ്ഞാൽ. നിങ"
 
+msgid "Managed by UFlinux · enabled"
+msgstr "UFlinux നിയന്ത്രിക്കുന്നത് · പ്രവർത്തനക്ഷമം"
+
+msgid "Managed by UFlinux · off"
+msgstr "UFlinux നിയന്ത്രിക്കുന്നത് · ഓഫ്"
+
+#, rust-format
+msgid "{key} · {origin} · managed by the system"
+msgstr "{key} · {origin} · സിസ്റ്റം നിയന്ത്രിക്കുന്നു"
+
 msgid "Flatpak installs"
 msgstr "Flatpak ഇൻസ്റ്റാൾ ചെയ്യുന്നു"
+
+msgid "All users"
+msgstr "എല്ലാ ഉപയോക്താക്കളും"
+
+msgid "Only me"
+msgstr "ഞാൻ മാത്രം"
 
 msgid "Check for available updates"
 msgstr "ലഭ്യമായ അപ്ഡേറ്റുക"
@@ -330,14 +725,107 @@ msgstr "ലഭ്യമായ അപ്ഡേറ്റുക"
 msgid "Check for updates"
 msgstr "പരിഷ്കരണങ്ങള്‍ക്കായി നോക്കുന്നു"
 
+msgid "Everything is up to date"
+msgstr "എല്ലാം പുതുക്കിയതാണ്"
+
+msgid "The next refresh will tell you if that stops being true."
+msgstr "അടുത്ത പുതുക്കൽ അത് ഇനി ശരിയല്ലെന്ന് പറഞ്ഞുതരും."
+
+# Matched against installed GNOME translation catalogs.
+msgid "Update All"
+msgstr "എല്ലാം പുതുക്കുക"
+
 msgid "No updates confirmed"
 msgstr "യാതൊരു അപ്ഡേറ്റും സ്ഥിരീകരിച്ചിട്ടില്ല"
 
 msgid "Nothing to update"
 msgstr "അപ്ഡേറ്റ് ചെയ്യാനൊന്നുമില്ല"
 
+#, rust-format
+msgid "{updates} · {size} to download"
+msgstr "{updates} · {size} ഡൗൺലോഡ്"
+
+#, rust-format
+msgid "{base} · {sources} did not answer"
+msgstr "{base} · {sources} മറുപടി നൽകിയില്ല"
+
+#, rust-format
+msgid "{entries} entries · {updates} with an update · {size} read · {took}"
+msgstr "{entries} എൻട്രികൾ · {updates} അപ്ഡേറ്റുള്ളവ · {size} വായിച്ചു · {took}"
+
+msgid "Refresh failed"
+msgstr "പുതുക്കൽ പരാജയപ്പെട്ടു"
+
+#, rust-format
+msgid ""
+"the refresh helper is not installed at {path}, so the catalogue cannot be "
+"rebuilt"
+msgstr ""
+"{path}-ൽ പുതുക്കൽ സഹായി ഇൻസ്റ്റാൾ ചെയ്തിട്ടില്ല, അതിനാൽ കാറ്റലോഗ് വീണ്ടും നിർമ്മിക്കാനാവില്ല"
+
+#, rust-format
+msgid "the refresh helper exited with {status}"
+msgstr "പുതുക്കൽ സഹായി {status} എന്ന നിലയിൽ പുറത്തുകടന്നു"
+
+#, rust-format
+msgid "{error}; the first 200 bytes were: {bytes}"
+msgstr "{error}; ആദ്യത്തെ 200 ബൈറ്റുകൾ: {bytes}"
+
+#, rust-format
+msgid "version {version} · {size} to download · {origin}"
+msgstr "പതിപ്പ് {version} · ഡൗൺലോഡ് {size} · {origin}"
+
+#, rust-format
+msgid "version {version} · {size} to download · {origin} · {scope}"
+msgstr "പതിപ്പ് {version} · ഡൗൺലോഡ് {size} · {origin} · {scope}"
+
+#, rust-format
+msgid ""
+"version {installed} installed{installation} · {available} available · {size}"
+msgstr ""
+"പതിപ്പ് {installed} ഇൻസ്റ്റാൾ ചെയ്തു{installation} · {available} ലഭ്യം · {size}"
+
+#, rust-format
+msgid "version {installed} installed{installation} · {size} on disk"
+msgstr "പതിപ്പ് {installed} ഇൻസ്റ്റാൾ ചെയ്തു{installation} · {size} ഡിസ്കിൽ"
+
+# Matched against installed GNOME translation catalogs.
+msgid "System tool"
+msgstr "സിസ്റ്റം ഉപകരണം"
+
+msgid "Component"
+msgstr "ഘടകം"
+
 msgid "Search applications"
 msgstr "തിരയൽ ആപ്ലിക്കേഷനുകൾ"
+
+#, rust-format
+msgid ""
+"cannot reach the privileged helper ({reason}), so nothing can be installed"
+msgstr ""
+"അധികാര സഹായിയിലേക്ക് എത്താനായില്ല ({reason}), അതിനാൽ ഒന്നും ഇൻസ്റ്റാൾ ചെയ്യാനാവില്ല"
+
+msgid "The system helper is unavailable."
+msgstr "സിസ്റ്റം ഹെൽപ്പർ ലഭ്യമല്ല."
+
+msgid "Invalid reply from the system helper."
+msgstr "സിസ്റ്റം ഹെൽപ്പറിൽ നിന്ന് അസാധുവായ മറുപടി."
+
+msgid "no system flatpak applications to update"
+msgstr "അപ്ഡേറ്റ് ചെയ്യാൻ സിസ്റ്റം flatpak ആപ്ലിക്കേഷനുകളില്ല"
+
+#, rust-format
+msgid "{count} system flatpak application updated"
+msgid_plural "{count} system flatpak applications updated"
+msgstr[0] "{count} സിസ്റ്റം flatpak ആപ്ലിക്കേഷൻ അപ്ഡേറ്റ് ചെയ്തു"
+msgstr[1] "{count} സിസ്റ്റം flatpak ആപ്ലിക്കേഷനുകളെ അപ്ഡേറ്റ് ചെയ്തു"
+
+#, rust-format
+msgid ""
+"{bus} is not on the system bus: install uflinux-software-system to make "
+"changes"
+msgstr ""
+"{bus} സിസ്റ്റം ബസിലില്ല: മാറ്റങ്ങൾ വരുത്താൻ uflinux-software-system ഇൻസ്റ്റാൾ ചെയ്യുക"
 
 msgid "App store"
 msgstr "ആപ്പ് സ്റ്റോർ"
@@ -346,8 +834,7 @@ msgid "Find, install and update applications"
 msgstr "ആപ്ലിക്കേഷനുകൾ കണ്ടെത്തുക, ഇൻസ്റ്റാൾ ചെയ്യുക, അപ്ഡേറ്റ് ചെയ്യുക"
 
 msgid "app;store;install;update;upgrade;package;software;repository;"
-msgstr ""
-"ആപ്പ്;സ്റ്റോർ;ഇൻസ്റ്റാൾ;അപ്ഡേറ്റ്;അപ്ഗ്രേഡ്;പാക്കേജ്;സോഫ്റ്റ്വെയർ;റിപ്പോസിറ്ററി;"
+msgstr "ആപ്പ്;സ്റ്റോർ;ഇൻസ്റ്റാൾ;അപ്ഡേറ്റ്;അപ്ഗ്രേഡ്;പാക്കേജ്;സോഫ്റ്റ്വെയർ;റിപ്പോസിറ്ററി;"
 
 msgid "Install applications and the packages they need"
 msgstr "ആപ്ലിക്കേഷനുകളും അവയ്ക്ക് ആവശ്യമായ പാക്കേജുകളും ഇൻസ്റ്റാൾ ചെയ്യുക"
@@ -356,9 +843,7 @@ msgid "Authorization is required to install software"
 msgstr "സോഫ്റ്റ്വെയർ ഇൻസ്റ്റാൾ ചെയ്യാൻ അധികാരം ആവശ്യമാണ്"
 
 msgid "Install an application from the official UFlinux software sources"
-msgstr ""
-"ഔദ്യോഗിക UFlinux സോഫ്റ്റ്വെയർ സ്രോതസ്സുകളിൽ നിന്ന് ഒരു ആപ്ലിക്കേഷൻ ഇൻസ്റ്റാൾ"
-" ചെയ്യുക"
+msgstr "ഔദ്യോഗിക UFlinux സോഫ്റ്റ്വെയർ സ്രോതസ്സുകളിൽ നിന്ന് ഒരു ആപ്ലിക്കേഷൻ ഇൻസ്റ്റാൾ ചെയ്യുക"
 
 msgid "This installation requires an active local session"
 msgstr "ഈ ഇൻസ്റ്റാളേഷന് സജീവമായ ലോക്കൽ സെഷൻ ആവശ്യമാണ്"
@@ -376,30 +861,24 @@ msgid "Authorization is required to update the software on this machine"
 msgstr "ഈ യന്ത്രത്തിൽ സോഫ്റ്റ്വെയർ അപ്ഡേറ്റ് ചെയ്യാൻ അധികാരം ആവശ്യമാണ്"
 
 msgid "Add, switch off or remove a software repository"
-msgstr ""
-"ഒരു സോഫ്റ്റ്വെയർ റിപ്പോസിറ്ററി ചേർക്കുക, ഓഫ് ചെയ്യുക അല്ലെങ്കിൽ നീക്കം "
-"ചെയ്യുക"
+msgstr "ഒരു സോഫ്റ്റ്വെയർ റിപ്പോസിറ്ററി ചേർക്കുക, ഓഫ് ചെയ്യുക അല്ലെങ്കിൽ നീക്കം ചെയ്യുക"
 
 msgid ""
 "Authentication is required to change which repositories this machine uses"
 msgstr ""
-"ഈ യന്ത്രം ഏതെല്ലാം റിപ്പോസിറ്ററികൾ ഉപയോഗിക്കുന്നു എന്നത് മാറ്റാൻ പ്രമാണീകരണം"
-" ആവശ്യമാണ്"
+"ഈ യന്ത്രം ഏതെല്ലാം റിപ്പോസിറ്ററികൾ ഉപയോഗിക്കുന്നു എന്നത് മാറ്റാൻ പ്രമാണീകരണം ആവശ്യമാണ്"
 
 msgid "Install an Alpine package with an unverified signature"
-msgstr ""
-"സ്ഥിരീകരിക്കാത്ത സിഗ്നേച്ചർ ഉള്ള ഒരു Alpine പാക്കേജ് ഇൻസ്റ്റാൾ ചെയ്യുക"
+msgstr "സ്ഥിരീകരിക്കാത്ത സിഗ്നേച്ചർ ഉള്ള ഒരു Alpine പാക്കേജ് ഇൻസ്റ്റാൾ ചെയ്യുക"
 
 msgid ""
 "Administrator authorization is required to install an unverified Alpine "
 "package"
 msgstr ""
-"സ്ഥിരീകരിക്കാത്ത Alpine പാക്കേജ് ഇൻസ്റ്റാൾ ചെയ്യാൻ അഡ്മിനിസ്ട്രേറ്റർ അധികാരം"
-" ആവശ്യമാണ്"
+"സ്ഥിരീകരിക്കാത്ത Alpine പാക്കേജ് ഇൻസ്റ്റാൾ ചെയ്യാൻ അഡ്മിനിസ്ട്രേറ്റർ അധികാരം ആവശ്യമാണ്"
 
 msgid "Find, install and update applications on UFlinux"
-msgstr ""
-"UFlinux-ൽ ആപ്ലിക്കേഷനുകൾ കണ്ടെത്തി, ഇൻസ്റ്റാൾ ചെയ്ത്, അപ്ഡേറ്റ് ചെയ്യുക"
+msgstr "UFlinux-ൽ ആപ്ലിക്കേഷനുകൾ കണ്ടെത്തി, ഇൻസ്റ്റാൾ ചെയ്ത്, അപ്ഡേറ്റ് ചെയ്യുക"
 
 msgid ""
 "One list of what can be put on this machine, whatever repository it comes "
@@ -407,24 +886,22 @@ msgid ""
 "choice of where to take it, and the entry says which source it would use and "
 "why."
 msgstr ""
-"ഈ യന്ത്രത്തിൽ എന്തെല്ലാം വയ്ക്കാം എന്നതിന്റെ ഒരു ലിസ്റ്റ്, അത് ഏത് "
-"റിപ്പോസിറ്ററിയിൽ നിന്ന് വരുന്നുവെന്നത് പരിഗണിക്കാതെ. ഒന്നിലധികം സ്രോതസ്സുകൾ "
-"വഴി നൽകുന്ന ഒരു ആപ്ലിക്കേഷൻ എന്നത്, അത് എവിടെ എടുക്കണം എന്ന തിരഞ്ഞെടുപ്പുള്ള"
-" ഒരു എൻട്രിയാണ്; ആ എൻട്"
+"ഈ യന്ത്രത്തിൽ എന്തെല്ലാം വയ്ക്കാം എന്നതിന്റെ ഒരു ലിസ്റ്റ്, അത് ഏത് റിപ്പോസിറ്ററിയിൽ നിന്ന് "
+"വരുന്നുവെന്നത് പരിഗണിക്കാതെ. ഒന്നിലധികം സ്രോതസ്സുകൾ വഴി നൽകുന്ന ഒരു ആപ്ലിക്കേഷൻ എന്നത്, അത് "
+"എവിടെ എടുക്കണം എന്ന തിരഞ്ഞെടുപ്പുള്ള ഒരു എൻട്രിയാണ്; ആ എൻട്"
 
 msgid ""
 "The store answers appstream:// links. A link naming a component id, from a "
 "website or from another program, opens that application's page here rather "
 "than being handed to a browser, and the command line takes the same "
-"reference; an id this machine's catalogue does not know is answered by saying"
-" so, on the page you were already looking at."
+"reference; an id this machine's catalogue does not know is answered by "
+"saying so, on the page you were already looking at."
 msgstr ""
-"സ്റ്റോർ appstream:// ലിങ്കുകൾക്ക് മറുപടി നൽകുന്നു. ഒരു വെബ്സൈറ്റിൽ നിന്നോ "
-"മറ്റൊരു പ്രോഗ്രാമിൽ നിന്നോ വരുന്ന, ഒരു കോംപോണന്റ് ഐഡി പേരിടുന്ന ലിങ്ക്, "
-"ബ്രൗസറിലേക്ക് കൈമാറപ്പെടുന്നതിനുപകരം ഈ സ്ഥലത്ത് ആ ആപ്ലിക്കേഷന്റെ പേജ് "
-"തുറക്കുന്നു; കമാൻഡ് ലൈൻ അതേ റഫറൻസ് സ്വീകരിക്കുന്നു. ഈ യന്ത്രത്തിന്റെ "
-"കാറ്റലോഗിന് അറിയാത്ത ഒരു ഐഡിക്ക്, നിങ്ങൾ ഇതിനകം കാണുകയായിരുന്ന പേജിൽത്തന്നെ "
-"അങ്ങനെ പറഞ്ഞ് മറുപടി നൽകുന്നു."
+"സ്റ്റോർ appstream:// ലിങ്കുകൾക്ക് മറുപടി നൽകുന്നു. ഒരു വെബ്സൈറ്റിൽ നിന്നോ മറ്റൊരു പ്രോഗ്രാമിൽ "
+"നിന്നോ വരുന്ന, ഒരു കോംപോണന്റ് ഐഡി പേരിടുന്ന ലിങ്ക്, ബ്രൗസറിലേക്ക് കൈമാറപ്പെടുന്നതിനുപകരം ഈ "
+"സ്ഥലത്ത് ആ ആപ്ലിക്കേഷന്റെ പേജ് തുറക്കുന്നു; കമാൻഡ് ലൈൻ അതേ റഫറൻസ് സ്വീകരിക്കുന്നു. ഈ യന്ത്രത്തിന്റെ "
+"കാറ്റലോഗിന് അറിയാത്ത ഒരു ഐഡിക്ക്, നിങ്ങൾ ഇതിനകം കാണുകയായിരുന്ന പേജിൽത്തന്നെ അങ്ങനെ പറഞ്ഞ് "
+"മറുപടി നൽകുന്നു."
 
 msgid ""
 "Search over the apk repositories in /etc/apk/repositories and over the "
@@ -437,21 +914,19 @@ msgid ""
 "Install, remove and update apk and machine-wide flatpaks through a root "
 "helper that is asked for authorisation per operation"
 msgstr ""
-"ഓരോ പ്രവർത്തനത്തിനും അനുമതി ആവശ്യപ്പെടുന്ന ഒരു root helper വഴി apk-കളും "
-"machine-wide flatpaks-ഉം ഇൻസ്റ്റാൾ ചെയ്യുക, നീക്കം ചെയ്യുക, അപ്ഡേറ്റ് "
-"ചെയ്യുക"
+"ഓരോ പ്രവർത്തനത്തിനും അനുമതി ആവശ്യപ്പെടുന്ന ഒരു root helper വഴി apk-കളും machine-wide "
+"flatpaks-ഉം ഇൻസ്റ്റാൾ ചെയ്യുക, നീക്കം ചെയ്യുക, അപ്ഡേറ്റ് ചെയ്യുക"
 
 msgid ""
 "A flatpak application can instead be installed for the current user only, in "
 "that user's own installation, with no authorisation asked for"
 msgstr ""
-"അതിനു പകരം, ഒരു flatpak ആപ്ലിക്കേഷൻ നിലവിലെ ഉപയോക്താവിന് മാത്രം, ആ "
-"ഉപയോക്താവിന്റെ സ്വന്ത ഇൻസ്റ്റലേഷനിൽ, അനുമതി ആവശ്യപ്പെടാതെ ഇൻസ്റ്റാൾ ചെയ്യാം"
+"അതിനു പകരം, ഒരു flatpak ആപ്ലിക്കേഷൻ നിലവിലെ ഉപയോക്താവിന് മാത്രം, ആ ഉപയോക്താവിന്റെ "
+"സ്വന്ത ഇൻസ്റ്റലേഷനിൽ, അനുമതി ആവശ്യപ്പെടാതെ ഇൻസ്റ്റാൾ ചെയ്യാം"
 
 msgid "An updates page listing what has a newer version and where from"
 msgstr ""
-"കൂടുതൽ പുതിയ പതിപ്പ് ഉള്ളവയും അവ എവിടെ നിന്നാണെന്നും പട്ടികപ്പെടുത്തുന്ന ഒരു"
-" അപ്ഡേറ്റുകൾ പേജ്"
+"കൂടുതൽ പുതിയ പതിപ്പ് ഉള്ളവയും അവ എവിടെ നിന്നാണെന്നും പട്ടികപ്പെടുത്തുന്ന ഒരു അപ്ഡേറ്റുകൾ പേജ്"
 
 msgid ""
 "A per-application choice of source, and an ordered list of sources for "
@@ -462,8 +937,8 @@ msgid ""
 "System tools and libraries kept out of the way, since neither is a thing a "
 "person picks"
 msgstr ""
-"സിസ്റ്റം ടൂളുകളും ലൈബ്രറികളും വഴിയിൽ നിന്ന് ഒഴിവാക്കി വച്ചിരിക്കുന്നു, കാരണം"
-" ഇരുവയും ഒരു വ്യക്തി തിരഞ്"
+"സിസ്റ്റം ടൂളുകളും ലൈബ്രറികളും വഴിയിൽ നിന്ന് ഒഴിവാക്കി വച്ചിരിക്കുന്നു, കാരണം ഇരുവയും ഒരു വ്യക്തി "
+"തിരഞ്"
 
 msgid "app store"
 msgstr "ആപ്സ്റ്റോറ്"

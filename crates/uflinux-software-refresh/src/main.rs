@@ -226,8 +226,13 @@ fn run(args: &Arguments) -> Result<bool, String> {
                     .ok()
                     .and_then(|modified| modified.elapsed().ok())
                     .is_some_and(|age| age < std::time::Duration::from_secs(6 * 60 * 60));
-                if recent && cache.catalog_path().is_file()
-                    && std::fs::read_to_string(cache.root().join("catalog.locale")).as_deref().ok() == Some(paths::message_locale()) {
+                if recent
+                    && cache.catalog_path().is_file()
+                    && std::fs::read_to_string(cache.root().join("catalog.locale"))
+                        .as_deref()
+                        .ok()
+                        == Some(paths::message_locale())
+                {
                     return Ok(false);
                 }
             } else {
@@ -864,6 +869,8 @@ mod tests {
 }
 
 fn tr(message: &str) -> String {
-    if message.is_empty() { return String::new(); }
+    if message.is_empty() {
+        return String::new();
+    }
     gettextrs::dgettext("uflinux-software", message)
 }

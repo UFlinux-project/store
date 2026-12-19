@@ -2,6 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: uflinux-software\n"
+"Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: 2026-12-15 00:00+0000\n"
 "Last-Translator: UFLinux contributors\n"
 "Language-Team: Hebrew\n"
@@ -17,8 +18,10 @@ msgstr "כל מאגר ענה"
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
 "\n"
-"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review them for installation.\n"
+"Opens the software store. A component id, or an appstream:// link naming "
+"one, opens\n"
+"that application's page. Open Alpine .apk and .flatpakref files to review "
+"them for installation.\n"
 "\n"
 "Options:\n"
 "  -h, --help           Show this help\n"
@@ -29,7 +32,8 @@ msgstr ""
 "שימוש: uflinux-software [אפשרות…] [appstream://COMPONENT | קובץ…]\n"
 "\n"
 "פותח את חנות התוכנה. מזהה רכיב, או קישור appstream:// המציין רכיב אחד, פותח\n"
-"את דף היישום שלו. פתחו קבצי Alpine .apk ו-.flatpakref כדי לבחון אותם להתקנה.\n"
+"את דף היישום שלו. פתחו קבצי Alpine .apk ו-.flatpakref כדי לבחון אותם "
+"להתקנה.\n"
 "\n"
 "אפשרויות:\n"
 "  -h, --help           הצגת עזרה זו\n"
@@ -37,17 +41,131 @@ msgstr ""
 "      --show מזהה        פתיחת דף של יישום אחד\n"
 "      --install מזהה     פתיחת הדף והתקנת היישום\n"
 
+#, rust-format
+msgid "This store shows one application at a time, so {list} was left closed."
+msgstr "החנות הזו מציגה יישום אחד בכל פעם, לכן {list} נשארה סגורה."
+
+#, rust-format
+msgid "{word} is not an option this store has; --help lists the ones it does."
+msgstr "האפשרות {word} אינה קיימת בחנות הזו; --help מציג את האפשרויות הזמינות."
+
+#, rust-format
+msgid ""
+"{flag} names an application and needs one after it, as in {flag} "
+"org.gimp.GIMP."
+msgstr "{flag} מציין יישום ויש לציין אחריו יישום, כמו ב־{flag} org.gimp.GIMP."
+
+#, rust-format
+msgid "the server answered {status}"
+msgstr "השרת השיב {status}"
+
+#, rust-format
+msgid "said {type} rather than sending a picture"
+msgstr "ציין {type} במקום לשלוח תמונה"
+
 msgid "Tasks"
 msgstr "משימות"
 
 msgid "Loading catalogue"
 msgstr "טעינת הקטלוג"
 
+#, rust-format
+msgid "Tasks · {title} · {percent}%"
+msgstr "מטלות · {title} · {percent}%"
+
+#, rust-format
+msgid "Tasks · {title}"
+msgstr "מטלות · {title}"
+
+msgid "Tasks · Loading catalogue"
+msgstr "מטלות · הקטלוג נטען"
+
+msgid "No operations in progress"
+msgstr "אין פעולות מתבצעות"
+
 msgid "The operation stopped unexpectedly."
 msgstr "הפעולה עצרה בצורה בלתי צפויה."
 
 msgid "Could not start the operation."
 msgstr "לא ניתן להפעיל את הפעולה."
+
+msgid "GNU Affero General Public License v3.0"
+msgstr "רישיון הציבורי הכללי של GNU Affero v3.0"
+
+msgid "GNU Affero General Public License v3.0 or later"
+msgstr "רישיון הציבורי הכללי של GNU Affero v3.0 או גרסה מאוחרת יותר"
+
+msgid "Apache License 2.0"
+msgstr "רישיון Apache 2.0"
+
+msgid "Artistic License 2.0"
+msgstr "רישיון Artistic 2.0"
+
+msgid "BSD 2-Clause License"
+msgstr "רישיון BSD בעל 2 סעיפים"
+
+msgid "BSD 3-Clause License"
+msgstr "רישיון BSD בעל 3 סעיפים"
+
+msgid "Creative Commons Attribution 3.0"
+msgstr "Creative Commons ייחוס 3.0"
+
+msgid "Creative Commons Attribution 4.0"
+msgstr "Creative Commons ייחוס 4.0"
+
+msgid "Creative Commons Zero v1.0 Universal"
+msgstr "Creative Commons Zero v1.0 אוניברסלי"
+
+msgid "Eclipse Public License 2.0"
+msgstr "רישיון הציבורי של Eclipse 2.0"
+
+msgid "European Union Public License 1.2"
+msgstr "רישיון הציבורי של European Union 1.2"
+
+msgid "GNU Free Documentation License 1.3 or later"
+msgstr "רישיון התיעוד החופשי של GNU 1.3 או גרסה מאוחרת יותר"
+
+msgid "GNU General Public License v2.0"
+msgstr "רישיון הציבורי הכללי של GNU v2.0"
+
+msgid "GNU General Public License v2.0 or later"
+msgstr "רישיון הציבורי הכללי של GNU v2.0 או גרסה מאוחרת יותר"
+
+msgid "GNU General Public License v3.0"
+msgstr "רישיון הציבורי הכללי של GNU v3.0"
+
+msgid "GNU General Public License v3.0 or later"
+msgstr "רישיון הציבורי הכללי של GNU v3.0 או גרסה מאוחרת יותר"
+
+msgid "ISC License"
+msgstr "רישיון ISC"
+
+msgid "GNU Lesser General Public License v2.1"
+msgstr "רישיון הציבורי הכללי המקוצר של GNU v2.1"
+
+msgid "GNU Lesser General Public License v2.1 or later"
+msgstr "רישיון הציבורי הכללי המקוצר של GNU v2.1 או גרסה מאוחרת יותר"
+
+msgid "GNU Lesser General Public License v3.0"
+msgstr "רישיון הציבורי הכללי המקוצר של GNU v3.0"
+
+msgid "GNU Lesser General Public License v3.0 or later"
+msgstr "רישיון הציבורי הכללי המקוצר של GNU v3.0 או גרסה מאוחרת יותר"
+
+msgid "MIT License"
+msgstr "רישיון MIT"
+
+msgid "Mozilla Public License 2.0"
+msgstr "רישיון הציבורי של Mozilla 2.0"
+
+msgid "SIL Open Font License 1.1"
+msgstr "רישיון הגופן הפתוח של SIL 1.1"
+
+msgid "Public Domain Unlicense"
+msgstr "רשות הציבור Unlicense"
+
+msgid "zlib License"
+msgstr "רישיון zlib"
 
 msgid "Install from File"
 msgstr "התקנה מקובץ"
@@ -63,6 +181,9 @@ msgstr "קישור הAppStream אינו מזהה יישום."
 
 msgid "Choose a local installation file."
 msgstr "יש לבחור קובץ התקנה מקומי."
+
+msgid "The file inspection worker stopped."
+msgstr "תהליך בדיקת הקבצים נעצר."
 
 msgid "File Could Not Be Opened"
 msgstr "לא ניתן לפתוח את הקובץ"
@@ -87,8 +208,8 @@ msgstr "חבילה שלא אומתה"
 
 msgid ""
 "Alpine could not verify this signature. Installing gives the package system "
-"access. Continue only if you trust its origin. Any dependencies must already"
-" be installed."
+"access. Continue only if you trust its origin. Any dependencies must already "
+"be installed."
 msgstr ""
 "ל־Alpine לא הייתה אפשרות לאמת את החתימה הזאת. ההתקנה תעניק לחבילה גישה "
 "למערכת. יש להמשיך רק אם מקור החבילה מהימן בעיניך. יש להתקין מראש את כל "
@@ -97,13 +218,16 @@ msgstr ""
 msgid "Install Unverified Package"
 msgstr "התקנת חבילה שלא אומתה"
 
-msgid ""
-"Another change is running. Try opening the file again when it finishes."
+msgid "Another change is running. Try opening the file again when it finishes."
 msgstr "שינוי אחר מתבצע כעת. יש לנסות לפתוח שוב את הקובץ כשהוא יסתיים."
 
 #, rust-format
 msgid "Installing {name}"
 msgstr "{name} בהתקנה"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Installing"
+msgstr "בהתקנה"
 
 #, rust-format
 msgid "{name} installed"
@@ -111,6 +235,66 @@ msgstr "ההתקנה של {name} הושלמה"
 
 msgid "Refreshing installed apps"
 msgstr "מסנכר את היישומים המותקנים"
+
+msgid "Finishing…"
+msgstr "מסיים…"
+
+#, rust-format
+msgid "This APK is built for {architecture}."
+msgstr "ה־APK הזה נבנה עבור {architecture}."
+
+#, rust-format
+msgid ""
+"Alpine package {version} ({architecture})\n"
+"Install for all users\n"
+"\n"
+"{summary}"
+msgstr ""
+"חבילת Alpine {version} ({architecture})\n"
+"התקנה לכל המשתמשים\n"
+"\n"
+"{summary}"
+
+#, rust-format
+msgid ""
+"Flatpak branch {branch}\n"
+"Install for {location}\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"ענף Flatpak {branch}\n"
+"התקנה עבור {location}\n"
+"\n"
+"ההתקנה עשויה להוסיף את המאגר הזה:\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may also add this runtime repository:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"ההתקנה עשויה להוסיף גם את מאגר סביבת הריצה הזה:\n"
+"{runtime}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The runtime repository could not be reviewed:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"לא ניתן לבדוק את מאגר סביבת הריצה:\n"
+"{runtime}"
+
+msgid "Choose an Alpine .apk or a .flatpakref file."
+msgstr "יש לבחור קובץ Alpine מסוג .apk או קובץ .flatpakref."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Toggle Sidebar"
@@ -142,18 +326,60 @@ msgstr "קטגוריות"
 msgid "Store"
 msgstr "חנות"
 
+msgid "App Overview"
+msgstr "סקירת היישום"
+
+msgid "Some repositories could not be refreshed. Results may be out of date."
+msgstr "לא ניתן לרענן כמה מאגרים. ייתכן שהתוצאות מיושנות."
+
 msgid "Retry"
 msgstr "ניסיון חוזר"
+
+#, rust-format
+msgid ""
+"The preferences file could not be read, so the defaults are in use: {reason}"
+msgstr "לא ניתן לקרוא את קובץ ההעדפות, לכן נעשה שימוש בברירות המחדל: {reason}"
+
+msgid "The system service is unavailable. System-wide changes are disabled."
+msgstr "שירות המערכת אינו זמין. שינויים ברמת המערכת מושבתים."
 
 msgid ""
 "This app is already installed or unavailable from the configured sources."
 msgstr "יישום זה כבר מותקן או שאינו זמין מהמקורות המוגדרים."
 
+#, rust-format
+msgid "No application named {name} is known to this catalogue."
+msgstr "לא מוכר לקטלוג הזה יישום בשם {name}."
+
 msgid "That application is not in the catalogue any more."
 msgstr "היישום הזה אינו נמצא עוד בקטלוג."
 
+msgid "Refresh to build the catalogue."
+msgstr "לרענן כדי לבנות את הקטלוג."
+
 msgid "Apps and Packages"
 msgstr "יישומים וחבילות"
+
+msgid "Search installed software"
+msgstr "חיפוש תוכנות מותקנות"
+
+msgid "Search apps and packages"
+msgstr "חיפוש יישומים וחבילות"
+
+msgid "Search apps"
+msgstr "חיפוש יישומים"
+
+msgid "Search Results"
+msgstr "תוצאות החיפוש"
+
+# Matched against installed GNOME translation catalogs.
+#, rust-format
+msgid "Remove {name}?"
+msgstr "להסיר את {name}?"
+
+#, rust-format
+msgid "Remove {name} from {source}? Other installed copies will be kept."
+msgstr "להסיר את {name} מתוך {source}? עותקים מותקנים אחרים יישארו."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Remove"
@@ -162,14 +388,69 @@ msgstr "הסרה"
 msgid "Another change is still running."
 msgstr "שינוי אחר עדיין רץ."
 
+#, rust-format
+msgid "Packages: {reason}"
+msgstr "חבילות: {reason}"
+
+#, rust-format
+msgid "System Flatpak: {reason}"
+msgstr "Flatpak של המערכת: {reason}"
+
+msgid "no flatpak applications to update"
+msgstr "אין יישומי Flatpak לעדכון"
+
+#, rust-format
+msgid "{count} flatpak application updated"
+msgid_plural "{count} flatpak applications updated"
+msgstr[0] "עודכן יישום Flatpak אחד ({count})"
+msgstr[1] "עודכנו {count} יישומי Flatpak"
+msgstr[2] "עודכנו {count} יישומי Flatpak"
+
+#, rust-format
+msgid "flatpak: {reason}"
+msgstr "flatpak: {reason}"
+
 msgid "Something else is still running."
 msgstr "משהו אחר עדיין רץ."
+
+#, rust-format
+msgid "Adding {url}"
+msgstr "מוסיף את {url}"
+
+#, rust-format
+msgid "{words} · refresh the catalogue to see what it offers"
+msgstr "{words} · יש לרענן את הקטלוג כדי לראות מה הוא מציע"
+
+#, rust-format
+msgid "{url} added to your own installation"
+msgstr "{url} נוסף להתקנה האישית שלך"
+
+#, rust-format
+msgid "Removing {name}"
+msgstr "מסיר את {name}"
+
+#, rust-format
+msgid "{name} removed from your own installation"
+msgstr "{name} הוסר מההתקנה האישית שלך"
 
 msgid "Could not save preferences."
 msgstr "לא ניתן לשמור את ההעדפות."
 
+msgid "Link copied"
+msgstr "הקישור הועתק"
+
 msgid "No launcher was found for this Alpine package."
 msgstr "לא נמצא מפעיל לחבילת Alpine זו."
+
+#, rust-format
+msgid ""
+"{apps} apps · {packages} packages · {installed} installed · {updates} "
+"updates\n"
+"{size} on disk"
+msgstr ""
+"{apps} יישומים · {packages} חבילות · {installed} מותקנים · {updates} "
+"עדכונים\n"
+"{size} בדיסק"
 
 #, rust-format
 msgid "Catalog updated {date} at {time}"
@@ -213,12 +494,24 @@ msgstr "מערכת"
 msgid "Sound and video"
 msgstr "צליל ווידאו"
 
+#, rust-format
+msgid "The catalogue could not be updated. {reason}"
+msgstr "לא ניתן לעדכן את הקטלוג. {reason}"
+
+msgid ""
+"One place for applications and system tools, whether they come from apk "
+"repositories or from flatpak."
+msgstr "מקום אחד ליישומים וכלי מערכת, בין אם הם מגיעים ממאגרי apk ובין אם מ־flatpak."
+
 # Matched against installed GNOME translation catalogs.
 msgid "Application"
 msgstr "יישום"
 
 msgid "Open"
 msgstr "_פתיחה"
+
+msgid "Copy link"
+msgstr "העתקת הקישור"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Source"
@@ -228,8 +521,19 @@ msgstr "מקור"
 msgid "Screenshots"
 msgstr "צילומי מסך"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Previous screenshot"
+msgstr "צילום המסך הקודם"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Next screenshot"
+msgstr "צילום המסך הבא"
+
 msgid "About this app"
 msgstr "אודות יישום זה"
+
+msgid "Select a copy to manage it."
+msgstr "בחר עותק כדי לנהל אותו."
 
 msgid "Installed Copies"
 msgstr "עותקים מותקנים"
@@ -237,17 +541,82 @@ msgstr "עותקים מותקנים"
 msgid "Technical Details"
 msgstr "פרטים טכניים"
 
+msgid "Already installed from another remote"
+msgstr "כבר מותקן ממאגר מרוחק אחר"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Update"
+msgstr "עדכון"
+
+msgid "Install Another Copy"
+msgstr "התקנת עותק נוסף"
+
 msgid "Screenshot unavailable"
 msgstr "צילום מסך אינו זמין"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Update available"
+msgstr "עדכון זמין"
+
+msgid "Kind"
+msgstr "סוג"
+
+msgid "Keywords"
+msgstr "מילות מפתח"
+
+msgid "License"
+msgstr "רישיון"
+
+msgid "Homepage"
+msgstr "דף הבית"
+
+msgid "Commands"
+msgstr "פקודות"
+
+msgid "Packages"
+msgstr "חבילות"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Application ID"
+msgstr "מזהה היישום"
+
+msgid "Find your next app for UFlinux."
+msgstr "מציאת היישום הבא שלך עבור UFlinux."
+
+msgid "Featured Apps"
+msgstr "יישומים נבחרים"
+
+msgid "Loading applications"
+msgstr "טעינת היישומים"
+
+msgid "The catalogue is being read."
+msgstr "הקטלוג נקרא."
+
 msgid "Refresh Catalogue"
 msgstr "רענון הקטלוג"
+
+msgid "This is taking longer than usual. A mirror may be slow or offline."
+msgstr "זה לוקח יותר זמן מהרגיל. ייתכן שמראה איטי או לא מקוון."
+
+msgid "No applications found"
+msgstr "לא נמצאו יישומים"
+
+msgid "Try a different search or category."
+msgstr "נסה חיפוש או קטגוריה אחרים."
 
 msgid "No apps available"
 msgstr "אין יישומים זמינים"
 
 msgid "Refresh the catalogue or check your repositories in Manage."
 msgstr "רענן את הקטלוג או בדוק את המאגרים בניהול."
+
+msgid "Nothing installed yet"
+msgstr "עדיין לא הותקן כלום"
+
+msgid ""
+"Applications you install appear here, with the version that is on the "
+"machine."
+msgstr "יישומים שתתקין יופיעו כאן, עם הגרסה שנמצאת במחשב."
 
 # Matched against installed GNOME translation catalogs.
 msgid "No Results Found"
@@ -259,8 +628,19 @@ msgstr "נסה חיפוש אחר."
 msgid "The catalogue has not been built yet"
 msgstr "הקטלוג עדיין לא נבנה"
 
+msgid ""
+"The store reads one file that a first refresh writes. Nothing has been "
+"downloaded and nothing has been installed yet."
+msgstr "החנות קוראת קובץ אחד שהרענון הראשון כותב. שום דבר טרם הורד וטרם הותקן."
+
 msgid "Build the catalogue now"
 msgstr "בנה את הקטלוג עכשיו"
+
+msgid "Check for updates to build the catalogue."
+msgstr "בדוק עדכונים כדי לבנות את הקטלוג."
+
+msgid "Press the button below to build it."
+msgstr "לחץ על הלחצן שמתחת כדי לבנות אותו."
 
 #, rust-format
 msgid "{count} result"
@@ -321,8 +701,24 @@ msgstr "בדיקת עדכונים ברקע"
 msgid "At login, once you’re online. You can also refresh manually."
 msgstr "בהתחברות, ברגע שאתה מחובר. ניתן גם לרענן ידנית."
 
+msgid "Managed by UFlinux · enabled"
+msgstr "בניהול UFlinux · פעיל"
+
+msgid "Managed by UFlinux · off"
+msgstr "בניהול UFlinux · כבוי"
+
+#, rust-format
+msgid "{key} · {origin} · managed by the system"
+msgstr "{key} · {origin} · בניהול המערכת"
+
 msgid "Flatpak installs"
 msgstr "Flatpak התקנות"
+
+msgid "All users"
+msgstr "כל המשתמשים"
+
+msgid "Only me"
+msgstr "אני בלבד"
 
 msgid "Check for available updates"
 msgstr "בדיקת עדכונים זמינים"
@@ -330,14 +726,105 @@ msgstr "בדיקת עדכונים זמינים"
 msgid "Check for updates"
 msgstr "בדיקת עדכונים"
 
+msgid "Everything is up to date"
+msgstr "הכול מעודכן"
+
+msgid "The next refresh will tell you if that stops being true."
+msgstr "הרענון הבא יודיע לך אם זה כבר לא נכון."
+
+# Matched against installed GNOME translation catalogs.
+msgid "Update All"
+msgstr "עדכן הכול"
+
 msgid "No updates confirmed"
 msgstr "לא אומתו עדכונים"
 
 msgid "Nothing to update"
 msgstr "אין מה לעדכן"
 
+#, rust-format
+msgid "{updates} · {size} to download"
+msgstr "{updates} · {size} להורדה"
+
+#, rust-format
+msgid "{base} · {sources} did not answer"
+msgstr "{base} · {sources} לא הגיבו"
+
+#, rust-format
+msgid "{entries} entries · {updates} with an update · {size} read · {took}"
+msgstr "{entries} רשומות · {updates} עם עדכון · {size} נקראו · {took}"
+
+msgid "Refresh failed"
+msgstr "הרענון נכשל"
+
+#, rust-format
+msgid ""
+"the refresh helper is not installed at {path}, so the catalogue cannot be "
+"rebuilt"
+msgstr "כלי העדכון אינו מותקן ב־{path}, לכן לא ניתן לבנות מחדש את הקטלוג"
+
+#, rust-format
+msgid "the refresh helper exited with {status}"
+msgstr "כלי העדכון הסתיים עם {status}"
+
+#, rust-format
+msgid "{error}; the first 200 bytes were: {bytes}"
+msgstr "{error}; 200 הבתים הראשונים היו: {bytes}"
+
+#, rust-format
+msgid "version {version} · {size} to download · {origin}"
+msgstr "גרסה {version} · {size} להורדה · {origin}"
+
+#, rust-format
+msgid "version {version} · {size} to download · {origin} · {scope}"
+msgstr "גרסה {version} · {size} להורדה · {origin} · {scope}"
+
+#, rust-format
+msgid ""
+"version {installed} installed{installation} · {available} available · {size}"
+msgstr "גרסה {installed} מותקנת{installation} · {available} זמינה · {size}"
+
+#, rust-format
+msgid "version {installed} installed{installation} · {size} on disk"
+msgstr "גרסה {installed} מותקנת{installation} · {size} בדיסק"
+
+# Matched against installed GNOME translation catalogs.
+msgid "System tool"
+msgstr "כלי מערכת"
+
+msgid "Component"
+msgstr "רכיב"
+
 msgid "Search applications"
 msgstr "חיפוש יישומים"
+
+#, rust-format
+msgid ""
+"cannot reach the privileged helper ({reason}), so nothing can be installed"
+msgstr "לא ניתן להגיע לכלי העזר המורשה ({reason}), לכן אי אפשר להתקין דבר"
+
+msgid "The system helper is unavailable."
+msgstr "כלי העזר של המערכת אינו זמין."
+
+msgid "Invalid reply from the system helper."
+msgstr "תגובה לא תקינה מכלי העזר של המערכת."
+
+msgid "no system flatpak applications to update"
+msgstr "אין יישומי Flatpak של המערכת לעדכון"
+
+#, rust-format
+msgid "{count} system flatpak application updated"
+msgid_plural "{count} system flatpak applications updated"
+msgstr[0] "עודכן יישום Flatpak אחד של המערכת ({count})"
+msgstr[1] "עודכנו {count} יישומי Flatpak של המערכת"
+msgstr[2] "עודכנו {count} יישומי Flatpak של המערכת"
+
+#, rust-format
+msgid ""
+"{bus} is not on the system bus: install uflinux-software-system to make "
+"changes"
+msgstr ""
+"{bus} אינו באפיק המערכת: יש להתקין uflinux-software-system כדי לבצע שינויים"
 
 msgid "App store"
 msgstr "חנות יישומים"
@@ -397,15 +884,15 @@ msgid ""
 "why."
 msgstr ""
 "רשימה אחת של מה שניתן להציב במכשיר זה, בין אם ממאגר זה או אחר. יישום המוצע "
-"על ידי יותר ממקור אחד הוא רשומה אחת עם בחירה ממקום לקחת אותו, והרשומה מציינת"
-" איזה מקור הוא ישתמש בו ולמה."
+"על ידי יותר ממקור אחד הוא רשומה אחת עם בחירה ממקום לקחת אותו, והרשומה מציינת "
+"איזה מקור הוא ישתמש בו ולמה."
 
 msgid ""
 "The store answers appstream:// links. A link naming a component id, from a "
 "website or from another program, opens that application's page here rather "
 "than being handed to a browser, and the command line takes the same "
-"reference; an id this machine's catalogue does not know is answered by saying"
-" so, on the page you were already looking at."
+"reference; an id this machine's catalogue does not know is answered by "
+"saying so, on the page you were already looking at."
 msgstr ""
 "החנות עונה על קישורי appstream://. קישור המציין מזהה רכיב, מאתר אינטרנט או "
 "מתוכנה אחרת, פותח את דף היישום כאן במקום להועבר לדפדפן, ושורת הפקודה מקבלת "

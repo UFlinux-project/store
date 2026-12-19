@@ -2,6 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: uflinux-software\n"
+"Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: 2026-12-15 00:00+0000\n"
 "Last-Translator: UFLinux contributors\n"
 "Language-Team: Burmese\n"
@@ -17,8 +18,10 @@ msgstr "သိုလှောင်ရုံတိုင်းက ပြန်�
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
 "\n"
-"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review them for installation.\n"
+"Opens the software store. A component id, or an appstream:// link naming "
+"one, opens\n"
+"that application's page. Open Alpine .apk and .flatpakref files to review "
+"them for installation.\n"
 "\n"
 "Options:\n"
 "  -h, --help           Show this help\n"
@@ -28,8 +31,10 @@ msgid ""
 msgstr ""
 "အသုံးပြုပုံ: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
 "\n"
-" ဆော့ဖ်ဝဲလ်ဆိုင်ကို ဖွင့်သည်။ component id တစ်ခု သို့မဟုတ် ၎င်းကို အမည်ပေးထားသော appstream:// link တစ်ခုသည် \n"
-" ထို application ၏ စာမျက်နှာကို ဖွင့်သည်။ Alpine .apk နှင့် .flatpakref ဖိုင်များကို ဖွင့်ပြီး ထည့်သွင်းရန်အတွက် ၎င်းတို့ကို ပြန်လည်စစ်ဆေးပါ။\n"
+" ဆော့ဖ်ဝဲလ်ဆိုင်ကို ဖွင့်သည်။ component id တစ်ခု သို့မဟုတ် ၎င်းကို အမည်ပေးထားသော appstream:// link "
+"တစ်ခုသည် \n"
+" ထို application ၏ စာမျက်နှာကို ဖွင့်သည်။ Alpine .apk နှင့် .flatpakref ဖိုင်များကို ဖွင့်ပြီး "
+"ထည့်သွင်းရန်အတွက် ၎င်းတို့ကို ပြန်လည်စစ်ဆေးပါ။\n"
 "\n"
 " ရွေးချယ်စရာများ:\n"
 "  -h, --help           ဤအကူအညီကို ပြသသည်\n"
@@ -37,17 +42,132 @@ msgstr ""
 "      --show ID        application တစ်ခု၏ စာမျက်နှာကို ဖွင့်သည်\n"
 "      --install ID     ထိုစာမျက်နှာကို ဖွင့်ပြီး application ကို ထည့်သွင်းသည်\n"
 
+#, rust-format
+msgid "This store shows one application at a time, so {list} was left closed."
+msgstr "ဤဆိုင်သည် တစ်ချိန်တည်းတွင် အက်ပ်တစ်ခုသာ ပြသသဖြင့် {list} ကို ပိတ်ထားခဲ့သည်။"
+
+#, rust-format
+msgid "{word} is not an option this store has; --help lists the ones it does."
+msgstr "{word} သည် ဤဆိုင်မရှိသော ရွေးချယ်ချက်ဖြစ်သည်။ ရှိသည်များကို --help တွင် တွေ့ရသည်။"
+
+#, rust-format
+msgid ""
+"{flag} names an application and needs one after it, as in {flag} "
+"org.gimp.GIMP."
+msgstr ""
+"{flag} သည် အက်ပ်အမည်ဖြစ်ပြီး ၎င်းနောက်တွင် အက်ပ်တစ်ခု လိုအပ်သည်၊ ဥပမာ {flag} org.gimp.GIMP။"
+
+#, rust-format
+msgid "the server answered {status}"
+msgstr "ဆာဗာက {status} ဖြင့် တုံ့ပြန်သည်"
+
+#, rust-format
+msgid "said {type} rather than sending a picture"
+msgstr "ပုံကို မပို့ဘဲ {type} ဟု ပြောသည်"
+
 msgid "Tasks"
 msgstr "လုပ်ငန်းတာဝန်များ"
 
 msgid "Loading catalogue"
 msgstr "ကတ်တလောက်ကို ဖွင့်ခြင်း"
 
+#, rust-format
+msgid "Tasks · {title} · {percent}%"
+msgstr "လုပ်ငန်းများ · {title} · {percent}%"
+
+#, rust-format
+msgid "Tasks · {title}"
+msgstr "လုပ်ငန်းများ · {title}"
+
+msgid "Tasks · Loading catalogue"
+msgstr "လုပ်ငန်းများ · ကက်တလော့ခ် တင်နေသည်"
+
+msgid "No operations in progress"
+msgstr "လုပ်ဆောင်နေသော အလုပ်များ မရှိပါ"
+
 msgid "The operation stopped unexpectedly."
 msgstr "လုပ်ဆောင်ချက်သည် မမျှော်လင့်ဘဲ ရပ်တန့်သွားခဲ့သည်။"
 
 msgid "Could not start the operation."
 msgstr "လုပ်ဆောင်ချက်ကို စတင်၍မရခဲ့ပါ။"
+
+msgid "GNU Affero General Public License v3.0"
+msgstr "GNU Affero အထွေထွေ ပြည်သူ့ လိုင်စင် v3.0"
+
+msgid "GNU Affero General Public License v3.0 or later"
+msgstr "GNU Affero အထွေထွေ ပြည်သူ့ လိုင်စင် v3.0 သို့မဟုတ် နောက်ပိုင်း"
+
+msgid "Apache License 2.0"
+msgstr "Apache လိုင်စင် 2.0"
+
+msgid "Artistic License 2.0"
+msgstr "Artistic လိုင်စင် 2.0"
+
+msgid "BSD 2-Clause License"
+msgstr "BSD 2 အပိုဒ် လိုင်စင်"
+
+msgid "BSD 3-Clause License"
+msgstr "BSD 3 အပိုဒ် လိုင်စင်"
+
+msgid "Creative Commons Attribution 3.0"
+msgstr "Creative Commons အစွဲပြုခြင်း 3.0"
+
+msgid "Creative Commons Attribution 4.0"
+msgstr "Creative Commons အစွဲပြုခြင်း 4.0"
+
+msgid "Creative Commons Zero v1.0 Universal"
+msgstr "Creative Commons Zero v1.0 အထွေထွေ"
+
+msgid "Eclipse Public License 2.0"
+msgstr "Eclipse ပြည်သူ့ လိုင်စင် 2.0"
+
+msgid "European Union Public License 1.2"
+msgstr "European Union ပြည်သူ့ လိုင်စင် 1.2"
+
+msgid "GNU Free Documentation License 1.3 or later"
+msgstr "GNU လွတ်လပ်သော စာတမ်း လိုင်စင် 1.3 သို့မဟုတ် နောက်ပိုင်း"
+
+msgid "GNU General Public License v2.0"
+msgstr "GNU အထွေထွေ ပြည်သူ့ လိုင်စင် v2.0"
+
+msgid "GNU General Public License v2.0 or later"
+msgstr "GNU အထွေထွေ ပြည်သူ့ လိုင်စင် v2.0 သို့မဟုတ် နောက်ပိုင်း"
+
+msgid "GNU General Public License v3.0"
+msgstr "GNU အထွေထွေ ပြည်သူ့ လိုင်စင် v3.0"
+
+msgid "GNU General Public License v3.0 or later"
+msgstr "GNU အထွေထွေ ပြည်သူ့ လိုင်စင် v3.0 သို့မဟုတ် နောက်ပိုင်း"
+
+msgid "ISC License"
+msgstr "ISC လိုင်စင်"
+
+msgid "GNU Lesser General Public License v2.1"
+msgstr "GNU ငယ် အထွေထွေ ပြည်သူ့ လိုင်စင် v2.1"
+
+msgid "GNU Lesser General Public License v2.1 or later"
+msgstr "GNU ငယ် အထွေထွေ ပြည်သူ့ လိုင်စင် v2.1 သို့မဟုတ် နောက်ပိုင်း"
+
+msgid "GNU Lesser General Public License v3.0"
+msgstr "GNU ငယ် အထွေထွေ ပြည်သူ့ လိုင်စင် v3.0"
+
+msgid "GNU Lesser General Public License v3.0 or later"
+msgstr "GNU ငယ် အထွေထွေ ပြည်သူ့ လိုင်စင် v3.0 သို့မဟုတ် နောက်ပိုင်း"
+
+msgid "MIT License"
+msgstr "MIT လိုင်စင်"
+
+msgid "Mozilla Public License 2.0"
+msgstr "Mozilla ပြည်သူ့ လိုင်စင် 2.0"
+
+msgid "SIL Open Font License 1.1"
+msgstr "SIL ပွင့်သော ဖောင့် လိုင်စင် 1.1"
+
+msgid "Public Domain Unlicense"
+msgstr "ပြည်သူ့ပိုင် Unlicense"
+
+msgid "zlib License"
+msgstr "zlib လိုင်စင်"
 
 msgid "Install from File"
 msgstr "ဖိုင်မှ ထည့်သွင်းခြင်း"
@@ -63,6 +183,9 @@ msgstr "ဤ AppStream �င့်ခ်သည် အပလီကေးရှင
 
 msgid "Choose a local installation file."
 msgstr "ဒေသတွင်း ထည့်သွင်းမှုဖိုင်ကို ရွေးချယ်ပါ။"
+
+msgid "The file inspection worker stopped."
+msgstr "ဖိုင် စစ်ဆေးရေး လုပ်ငန်းစဉ် ရပ်တန့်သွားသည်။"
 
 msgid "File Could Not Be Opened"
 msgstr "ဖိုင်ကို မဖွင့်နိုင်ခဲ့ပါ"
@@ -89,9 +212,8 @@ msgid ""
 "access. Continue only if you trust its origin. Any dependencies must already "
 "be installed."
 msgstr ""
-"Alpine သည် ဤလက်မှတ်ကို အတည်မပြုနိုင်ခဲ့ပါ။ ထည့်သွင်းခြင်းဖြင့် "
-"ပက်ကေ့ချ်စနစ်သို့ ဝင်ရောက်ခွင့်ရမည်။ ၎င်း၏ မူလရင်းမြစ်ကို ယုံကြည်ပါကသာ "
-"ဆက်လုပ်ပါ။ မှီခိုနေသော အရာများအားလုံးကို ကြိုတင်ထည့်သွင်းပြီးဖြစ်ရမည်။"
+"Alpine သည် ဤလက်မှတ်ကို အတည်မပြုနိုင်ခဲ့ပါ။ ထည့်သွင်းခြင်းဖြင့် ပက်ကေ့ချ်စနစ်သို့ ဝင်ရောက်ခွင့်ရမည်။ ၎င်း၏ "
+"မူလရင်းမြစ်ကို ယုံကြည်ပါကသာ ဆက်လုပ်ပါ။ မှီခိုနေသော အရာများအားလုံးကို ကြိုတင်ထည့်သွင်းပြီးဖြစ်ရမည်။"
 
 msgid "Install Unverified Package"
 msgstr "အတည်မပြုရသေးသော ပက်ကေ့ချ်ကို ထည့်သွင်းပါ"
@@ -103,12 +225,75 @@ msgstr "အခြားပြောင်းလဲမှုတစ်ခ"
 msgid "Installing {name}"
 msgstr "{name} ကို ထည့်သွင်းနေသည်"
 
+msgid "Installing"
+msgstr "တပ်ဆင်နေသည်"
+
 #, rust-format
 msgid "{name} installed"
 msgstr "{name} ကို ထည့်သွင်းပြီးပါပြီ"
 
 msgid "Refreshing installed apps"
 msgstr "ထည့်သွင်းထားသော အက်ပ်များက"
+
+msgid "Finishing…"
+msgstr "အဆုံးသတ်နေသည်…"
+
+#, rust-format
+msgid "This APK is built for {architecture}."
+msgstr "ဤ APK ကို {architecture} အတွက် တည်ဆောက်ထားသည်။"
+
+#, rust-format
+msgid ""
+"Alpine package {version} ({architecture})\n"
+"Install for all users\n"
+"\n"
+"{summary}"
+msgstr ""
+"Alpine ပက်ကေ့ {version} ({architecture})\n"
+"အသုံးပြုသူအားလုံးအတွက် တပ်ဆင်ရန်\n"
+"\n"
+"{summary}"
+
+#, rust-format
+msgid ""
+"Flatpak branch {branch}\n"
+"Install for {location}\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"Flatpak အကိုင်း {branch}\n"
+"{location} အတွက် တပ်ဆင်ရန်\n"
+"\n"
+"တပ်ဆင်မှုသည် ဤဂိုဒေါင်ကို ထည့်နိုင်သည်\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may also add this runtime repository:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"တပ်ဆင်မှုသည် ဤ runtime ဂိုဒေါင်ကိုလည်း ထည့်နိုင်သည်\n"
+"{runtime}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The runtime repository could not be reviewed:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"runtime ဂိုဒေါင်ကို စစ်ဆေး၍မရပါ\n"
+"{runtime}"
+
+msgid "Choose an Alpine .apk or a .flatpakref file."
+msgstr "Alpine .apk သို့မဟုတ် .flatpakref ဖိုင်ကို ရွေးချယ်ပါ။"
 
 msgid "Toggle Sidebar"
 msgstr "ဘေးဘားကို ဖွင့်/ပိတ်ရန်"
@@ -138,20 +323,59 @@ msgstr "အမျိုးအစားများ"
 msgid "Store"
 msgstr "သိမ်းဆည်းပါ"
 
+msgid "App Overview"
+msgstr "အက်ပ် အကျဉ်းချုပ်"
+
+msgid "Some repositories could not be refreshed. Results may be out of date."
+msgstr "ဂိုဒေါင်အချို့ကို မြှင့်တင်၍မရ။ ရလဒ်များသည် ဟောင်းနွမ်းနေနိုင်သည်။"
+
 msgid "Retry"
 msgstr "ပြန်လည်ကြိုးစားမည်"
 
+#, rust-format
+msgid ""
+"The preferences file could not be read, so the defaults are in use: {reason}"
+msgstr "နှစ်သက်ရာဖိုင်ကို ဖတ်၍မရသဖြင့် ပုံသေတန်ဖိုးများကို သုံးနေသည်: {reason}"
+
+msgid "The system service is unavailable. System-wide changes are disabled."
+msgstr "စနစ်ဝန်ဆောင်မှု မရရှိနိုင်။ စနစ်တစ်ခုလုံး ပြောင်းလဲမှုများ ပိတ်ထားသည်။"
+
 msgid ""
 "This app is already installed or unavailable from the configured sources."
-msgstr ""
-"ဤအက်ပ်ကို ထည့်သွင်းပြီးဖြစ်သည် သို့မဟုတ် သတ်မှတ်ထားသော ရင်းမြစ်များမှ "
-"မရနိုင်ပါ။"
+msgstr "ဤအက်ပ်ကို ထည့်သွင်းပြီးဖြစ်သည် သို့မဟုတ် သတ်မှတ်ထားသော ရင်းမြစ်များမှ မရနိုင်ပါ။"
+
+#, rust-format
+msgid "No application named {name} is known to this catalogue."
+msgstr "ဤစာရင်းတွင် {name} အမည်ရှိ အက်ပ်မရှိပါ။"
 
 msgid "That application is not in the catalogue any more."
 msgstr "ထိုအက်ပ်လီကေးရှင်းသည် ကတ်တလေ"
 
+msgid "Refresh to build the catalogue."
+msgstr "ကက်တလော့ခ် တည်ဆောက်ရန် ပြန်လည်မြှင့်တင်ပါ။"
+
 msgid "Apps and Packages"
 msgstr "အက်ပ်များနှင့် ပက်ကေ့ချ်များ"
+
+msgid "Search installed software"
+msgstr "တပ်ဆင်ပြီးဆော့ဖ်ဝဲများ ရှာဖွေရန်"
+
+msgid "Search apps and packages"
+msgstr "အက်ပ်များနှင့် ပက်ကေဂျ်များ ရှာဖွေရန်"
+
+msgid "Search apps"
+msgstr "အက်ပ်များ ရှာဖွေရန်"
+
+msgid "Search Results"
+msgstr "ရှာဖွေမှု ရလဒ်များ"
+
+#, rust-format
+msgid "Remove {name}?"
+msgstr "{name} ကို ဖယ်ရှားမလား?"
+
+#, rust-format
+msgid "Remove {name} from {source}? Other installed copies will be kept."
+msgstr "{source} မှ {name} ကို ဖယ်ရှားမလား? တပ်ဆင်ပြီးသား အခြားပွားများ ကျန်ရစ်မည်။"
 
 msgid "Remove"
 msgstr "ဖယ်ရှားရန်"
@@ -159,14 +383,66 @@ msgstr "ဖယ်ရှားရန်"
 msgid "Another change is still running."
 msgstr "အခြားပြောင်းလဲမှုတစ်ခုသည် ဆက်လက်လည်ပတ်နေဆဲဖြစ်သည်။"
 
+#, rust-format
+msgid "Packages: {reason}"
+msgstr "ပက်ကေ့များ: {reason}"
+
+#, rust-format
+msgid "System Flatpak: {reason}"
+msgstr "စနစ် Flatpak: {reason}"
+
+msgid "no flatpak applications to update"
+msgstr "အပ်ဒိတ်လုပ်ရန် flatpak အက်ပ်များ မရှိပါ"
+
+#, rust-format
+msgid "{count} flatpak application updated"
+msgid_plural "{count} flatpak applications updated"
+msgstr[0] "flatpak အက်ပ် {count} ခုကို အပ်ဒိတ်လုပ်ပြီး"
+
+#, rust-format
+msgid "flatpak: {reason}"
+msgstr "flatpak: {reason}"
+
 msgid "Something else is still running."
 msgstr "အခြားအရာတစ်ခုသည် ဆက်လက်လည်ပတ်နေဆဲဖြစ်သည်။"
+
+#, rust-format
+msgid "Adding {url}"
+msgstr "{url} ကို ထည့်နေသည်"
+
+#, rust-format
+msgid "{words} · refresh the catalogue to see what it offers"
+msgstr "{words} · ဘာတွေရှိသလဲ သိရန် စာရင်းကို ပြန်လည်စစ်ပါ"
+
+#, rust-format
+msgid "{url} added to your own installation"
+msgstr "{url} ကို သင့်ကိုယ်ပိုင် တပ်ဆင်မှုတွင် ထည့်ပြီး"
+
+#, rust-format
+msgid "Removing {name}"
+msgstr "{name} ကို ဖယ်ရှားနေသည်"
+
+#, rust-format
+msgid "{name} removed from your own installation"
+msgstr "{name} ကို သင့်ကိုယ်ပိုင် တပ်ဆင်မှုမှ ဖယ်ရှားပြီး"
 
 msgid "Could not save preferences."
 msgstr "ဦးစားပေးဆက်တင်များကို သိမ်းဆည်း၍မရပါ။"
 
+msgid "Link copied"
+msgstr "လိပ်စာကို ကူးထားပြီး"
+
 msgid "No launcher was found for this Alpine package."
 msgstr "ဤ Alpine ပက်ကေ့ချ်အတွက် လောင်ချာ မတွေ့ရှိ"
+
+#, rust-format
+msgid ""
+"{apps} apps · {packages} packages · {installed} installed · {updates} "
+"updates\n"
+"{size} on disk"
+msgstr ""
+"အက်ပ် {apps} ခု · ပက်ကေ့ {packages} ခု · တပ်ဆင်ပြီး {installed} ခု · အပ်ဒိတ် {updates} ခု\n"
+"ဒစ် {size}"
 
 #, rust-format
 msgid "Catalog updated {date} at {time}"
@@ -206,6 +482,15 @@ msgstr "စနစ်ဆိုင်ရာ"
 msgid "Sound and video"
 msgstr "အသံနှင့် ဗီဒီယို"
 
+#, rust-format
+msgid "The catalogue could not be updated. {reason}"
+msgstr "စာရင်းကို အပ်ဒိတ်လုပ်၍မရပါ။ {reason}"
+
+msgid ""
+"One place for applications and system tools, whether they come from apk "
+"repositories or from flatpak."
+msgstr "apk သိုလှောင်ရုံများမှဖြစ်စေ flatpak မှဖြစ်စေ၊ အက်ပ်များနှင့် စနစ်ကိရိယာများအတွက် နေရာတစ်ခုတည်း။"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Application"
 msgstr "လုပ်ငန်းသုံး ကိရိယာ"
@@ -214,6 +499,9 @@ msgstr "လုပ်ငန်းသုံး ကိရိယာ"
 msgid "Open"
 msgstr "ဖွင့်"
 
+msgid "Copy link"
+msgstr "လိပ်စာ ကူးယူရန်"
+
 msgid "Source"
 msgstr "ရင်းမြစ်"
 
@@ -221,8 +509,19 @@ msgstr "ရင်းမြစ်"
 msgid "Screenshots"
 msgstr "မျက်နှာပြင်ရိုက်ချက်များ"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Previous screenshot"
+msgstr "ယခင် စကရင်းရှော့တ်"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Next screenshot"
+msgstr "နောက် စကရင်းရှော့တ်"
+
 msgid "About this app"
 msgstr "ဤအက်ပ်အကြောင်း"
+
+msgid "Select a copy to manage it."
+msgstr "စီမံရန် တစ်ခုခုကို ရွေးချယ်ပါ။"
 
 msgid "Installed Copies"
 msgstr "ထည့်သွင်းထားသော မိတ္တူများ"
@@ -230,19 +529,81 @@ msgstr "ထည့်သွင်းထားသော မိတ္တူမျ�
 msgid "Technical Details"
 msgstr "နည်းပညာဆိုင်ရာ အသေးစိတ်အချက်အလက်များ"
 
+msgid "Already installed from another remote"
+msgstr "အခြား remote မှ ထည့်သွင်းပြီး"
+
+msgid "Update"
+msgstr "အပ်ဒိတ်လုပ်ရန်"
+
+msgid "Install Another Copy"
+msgstr "နောက်တစ်ခု ထပ်ထည့်သွင်းရန်"
+
 msgid "Screenshot unavailable"
 msgstr "စခရင်ဓာတ်ပုံ မရနိုင်ပါ"
 
+msgid "Update available"
+msgstr "အပ်ဒိတ် ရရှိနိုင်"
+
+msgid "Kind"
+msgstr "အမျိုးအစား"
+
+msgid "Keywords"
+msgstr "စကားလုံးများ"
+
+msgid "License"
+msgstr "လိုင်စင်"
+
+msgid "Homepage"
+msgstr "ပင်မစာမျက်နှာ"
+
+msgid "Commands"
+msgstr "အမိန့်များ"
+
+msgid "Packages"
+msgstr "ပက်ကေ့ချ်များ"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Application ID"
+msgstr "အက်ပ် အိုင်ဒီ"
+
+msgid "Find your next app for UFlinux."
+msgstr "UFlinux အတွက် သင့်နောက်ထပ် အက်ပ်ကို ရှာဖွေပါ။"
+
+msgid "Featured Apps"
+msgstr "ထိပ်တန်း အက်ပ်များ"
+
+msgid "Loading applications"
+msgstr "အက်ပ်များ တင်နေသည်"
+
+msgid "The catalogue is being read."
+msgstr "စာရင်းကို ဖတ်နေသည်။"
+
 msgid "Refresh Catalogue"
 msgstr "ကတ်တလောက်ကို ပြန်လည်ရယူပါ"
+
+msgid "This is taking longer than usual. A mirror may be slow or offline."
+msgstr "ယခင်ထက် ပိုကြာနေသည်။ မှန်ပြင်တစ်ခု နှေးနေခြင်း သို့မဟုတ် အော့ဖ်လိုင်းဖြစ်နေခြင်း ဖြစ်နိုင်သည်။"
+
+msgid "No applications found"
+msgstr "အက်ပ်များ မတွေ့ရပါ"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Try a different search or category."
+msgstr "အခြားရှာဖွေမှု သို့မဟုတ် အမျိုးအစားကို စမ်းသုံးပါ။"
 
 msgid "No apps available"
 msgstr "အက်ပ်များ မရှိပါ"
 
 msgid "Refresh the catalogue or check your repositories in Manage."
-msgstr ""
-"ကတ်တလောက်ကို ပြန်လည်ရယူပါ သို့မဟုတ် Manage တွင် သင့် repository များကို "
-"စစ်ဆေးပါ။"
+msgstr "ကတ်တလောက်ကို ပြန်လည်ရယူပါ သို့မဟုတ် Manage တွင် သင့် repository များကို စစ်ဆေးပါ။"
+
+msgid "Nothing installed yet"
+msgstr "ဘာမှ မတပ်ဆင်ရသေးပါ"
+
+msgid ""
+"Applications you install appear here, with the version that is on the "
+"machine."
+msgstr "သင် ထည့်သွင်းသော အက်ပ်များသည် စက်ပေါ်ရှိ ဗားရှင်းနှင့်အတူ ဤနေရာတွင် ပေါ်လာသည်။"
 
 # Matched against installed GNOME translation catalogs.
 msgid "No Results Found"
@@ -255,8 +616,19 @@ msgstr "နောက်တစ်နည်းဖြင့်ရှာပါ။"
 msgid "The catalogue has not been built yet"
 msgstr "ကတ်တလောက"
 
+msgid ""
+"The store reads one file that a first refresh writes. Nothing has been "
+"downloaded and nothing has been installed yet."
+msgstr "စတိုးသည် ပထမ ပြန်လည်စတင်မှု ရေးသားသော ဖိုင်တစ်ခုတည်းကို ဖတ်သည်။ ဘာမှ မဒေါင်းလိုက်ရသေး၊ ဘာမှ မတပ်ဆင်ရသေး။"
+
 msgid "Build the catalogue now"
 msgstr "ကတ်တလောက်ကို ယခု တည်ဆောက်ပါ"
+
+msgid "Check for updates to build the catalogue."
+msgstr "စာရင်း တည်ဆောက်ရန် အပ်ဒိတ်များကို စစ်ဆေးပါ။"
+
+msgid "Press the button below to build it."
+msgstr "ယင်းကို တည်ဆောက်ရန် အောက်က ခလုတ်ကို နှိပ်ပါ။"
 
 #, rust-format
 msgid "{count} result"
@@ -303,19 +675,32 @@ msgstr "ကတ်တလောက် အခြေအနေ"
 
 msgid "Fetch repository indexes and rebuild the catalogue and search index"
 msgstr ""
-"repository indexes များကို ရယူပြီး catalogue နှင့် search index တို့ကို "
-"ပြန်လည်တည်ဆောက်ပါ"
+"repository indexes များကို ရယူပြီး catalogue နှင့် search index တို့ကို ပြန်လည်တည်ဆောက်ပါ"
 
 msgid "Check for updates in the background"
 msgstr "background တွင် updates များအတွက် စစ်ဆေးပါ"
 
 msgid "At login, once you’re online. You can also refresh manually."
-msgstr ""
-"login လုပ်သည့်အခါ၊ အွန်လိုင်းရောက်သွားသည်နှင့်။ လက်ဖြင့် refresh "
-"လုပ်နိုင်ပါသည်။"
+msgstr "login လုပ်သည့်အခါ၊ အွန်လိုင်းရောက်သွားသည်နှင့်။ လက်ဖြင့် refresh လုပ်နိုင်ပါသည်။"
+
+msgid "Managed by UFlinux · enabled"
+msgstr "UFlinux က စီမံသည် · ဖွင့်ထားသည်"
+
+msgid "Managed by UFlinux · off"
+msgstr "UFlinux က စီမံသည် · ပိတ်ထားသည်"
+
+#, rust-format
+msgid "{key} · {origin} · managed by the system"
+msgstr "{key} · {origin} · စနစ်က စီမံထားသည်"
 
 msgid "Flatpak installs"
 msgstr "Flatpak ထည့်သွ"
+
+msgid "All users"
+msgstr "အသုံးပြုသူ အားလုံး"
+
+msgid "Only me"
+msgstr "ကျွန်ုပ်တစ်ဦးတည်း"
 
 msgid "Check for available updates"
 msgstr "ရရှိနိုင်သော updates များအတွက် စစ်ဆေးပါ"
@@ -323,14 +708,103 @@ msgstr "ရရှိနိုင်သော updates များအတွက်
 msgid "Check for updates"
 msgstr "updates များအ"
 
+msgid "Everything is up to date"
+msgstr "အားလုံး အပ်ဒိတ်လုပ်ပြီးသား"
+
+msgid "The next refresh will tell you if that stops being true."
+msgstr "နောက်တစ်ကြိမ် ပြန်လည်ရယူမှုတွင် ထိုအချက် မှန်ကန်မှု ရှိ/မရှိ သိရှိနိုင်ပါသည်။"
+
+msgid "Update All"
+msgstr "အားလုံး မြှင့်တင်ရန်"
+
 msgid "No updates confirmed"
 msgstr "အပ်ဒိတ်များ အတည်မပြုရသေးပါ"
 
 msgid "Nothing to update"
 msgstr "အပ်ဒိတ်လုပ်ရန် ဘာမှမရှိပါ"
 
+#, rust-format
+msgid "{updates} · {size} to download"
+msgstr "{updates} · ဒေါင်းရန် {size}"
+
+#, rust-format
+msgid "{base} · {sources} did not answer"
+msgstr "{base} · {sources} တုံ့ပြန်ခြင်းမရှိ"
+
+#, rust-format
+msgid "{entries} entries · {updates} with an update · {size} read · {took}"
+msgstr ""
+"အကြောင်းအရာ {entries} ခု · အပ်ဒိတ်ပါသည့် {updates} ခု · ဖတ်ပြီးသား {size} · {took}"
+
+msgid "Refresh failed"
+msgstr "မြှင့်တင်မှု မအောင်မြင်"
+
+#, rust-format
+msgid ""
+"the refresh helper is not installed at {path}, so the catalogue cannot be "
+"rebuilt"
+msgstr "ပြန်လည်စစ်သည့် အကူကို {path} တွင် မတပ်ဆင်ထားသဖြင့် စာရင်းကို ပြန်တည်ဆောက်၍မရပါ"
+
+#, rust-format
+msgid "the refresh helper exited with {status}"
+msgstr "ပြန်လည်စစ်သည့် အကူသည် {status} ဖြင့် ထွက်သွားသည်"
+
+#, rust-format
+msgid "{error}; the first 200 bytes were: {bytes}"
+msgstr "{error}; ပထမ 200 ဘိုက်မှာ: {bytes}"
+
+#, rust-format
+msgid "version {version} · {size} to download · {origin}"
+msgstr "ဗားရှင်း {version} · ဒေါင်းလုဒ် {size} · မူလ {origin}"
+
+#, rust-format
+msgid "version {version} · {size} to download · {origin} · {scope}"
+msgstr "ဗားရှင်း {version} · ဒေါင်းလုဒ် {size} · မူလ {origin} · {scope}"
+
+#, rust-format
+msgid ""
+"version {installed} installed{installation} · {available} available · {size}"
+msgstr "ဗားရှင်း {installed} တပ်ဆင်ပြီး{installation} · ရနိုင်သည် {available} · {size}"
+
+#, rust-format
+msgid "version {installed} installed{installation} · {size} on disk"
+msgstr "ဗားရှင်း {installed} တပ်ဆင်ပြီး{installation} · ဒစ်ပေါ် {size}"
+
+# Matched against installed GNOME translation catalogs.
+msgid "System tool"
+msgstr "စနစ် ကိရိယာ"
+
+msgid "Component"
+msgstr "အစိတ်အပိုင်း"
+
 msgid "Search applications"
 msgstr "အက်ပ်များကို ရှာပါ"
+
+#, rust-format
+msgid ""
+"cannot reach the privileged helper ({reason}), so nothing can be installed"
+msgstr "အထူးခွင့်ပြု အကူသို့ မရောက်သဖြင့် ({reason}) ဘာမှ မတပ်ဆင်နိုင်ပါ"
+
+msgid "The system helper is unavailable."
+msgstr "စနစ် root helper မရနိုင်ပါ။"
+
+msgid "Invalid reply from the system helper."
+msgstr "စနစ် root helper မှ အမှားအယွင်းရှိသော တုံ့ပြန်ချက်။"
+
+msgid "no system flatpak applications to update"
+msgstr "အပ်ဒိတ်လုပ်ရန် စနစ် flatpak အက်ပ်များ မရှိပါ"
+
+#, rust-format
+msgid "{count} system flatpak application updated"
+msgid_plural "{count} system flatpak applications updated"
+msgstr[0] "စနစ် flatpak အက်ပ် {count} ခုကို အပ်ဒိတ်လုပ်ပြီး"
+
+#, rust-format
+msgid ""
+"{bus} is not on the system bus: install uflinux-software-system to make "
+"changes"
+msgstr ""
+"{bus} သည် စနစ် bus ပေါ်တွင် မရှိပါ: ပြောင်းလဲရန် uflinux-software-system ကို တပ်ဆင်ပါ"
 
 msgid "App store"
 msgstr "အက်ပ်စတိုး"
@@ -339,8 +813,7 @@ msgid "Find, install and update applications"
 msgstr "အက်ပ်များကို ရှာဖွေ၊ ထည့်သွင်းပြီး အပ်ဒိတ်လုပ်ပါ"
 
 msgid "app;store;install;update;upgrade;package;software;repository;"
-msgstr ""
-"အက်ပ်;စတိုး;ထည့်သွင်းရန်;အပ်ဒိတ်လုပ်ရန်;အဆင့်မြှင့်ရန်;ပက်ကေ့ချ်;ဆော့ဖ်ဝဲလ်;သိုလှောင်ရာ;"
+msgstr "အက်ပ်;စတိုး;ထည့်သွင်းရန်;အပ်ဒိတ်လုပ်ရန်;အဆင့်မြှင့်ရန်;ပက်ကေ့ချ်;ဆော့ဖ်ဝဲလ်;သိုလှောင်ရာ;"
 
 msgid "Install applications and the packages they need"
 msgstr "အက်ပ်များနှင့် ၎င်းတို့လိုအပ်သော ပက်ကေ့ချ်များကို ထည့်သွင်းပါ"
@@ -371,9 +844,7 @@ msgstr "software repository တစ်ခုကို ထည့်ပါ၊ ပ�
 
 msgid ""
 "Authentication is required to change which repositories this machine uses"
-msgstr ""
-"ဤစက်က မည်သည့် repository များကို အသုံးပြုမည်ကို ပြောင်းလဲရန် အတည်ပြုခြင်း "
-"လိုအပ်ပါသည်"
+msgstr "ဤစက်က မည်သည့် repository များကို အသုံးပြုမည်ကို ပြောင်းလဲရန် အတည်ပြုခြင်း လိုအပ်ပါသည်"
 
 msgid "Install an Alpine package with an unverified signature"
 msgstr "စစ်ဆေးမထားသော signature ပါသည့် Alpine package တစ်ခုကို ထည့်သွင်းပါ"
@@ -381,9 +852,7 @@ msgstr "စစ်ဆေးမထားသော signature ပါသည့် Alp
 msgid ""
 "Administrator authorization is required to install an unverified Alpine "
 "package"
-msgstr ""
-"စစ်ဆေးမထားသော Alpine package တစ်ခုကို ထည့်သွင်းရန် administrator "
-"ခွင့်ပြုချက် လိုအပ်ပါသ"
+msgstr "စစ်ဆေးမထားသော Alpine package တစ်ခုကို ထည့်သွင်းရန် administrator ခွင့်ပြုချက် လိုအပ်ပါသ"
 
 msgid "Find, install and update applications on UFlinux"
 msgstr "UFlinux တွင် အပလီကေးရှင်းများကို ရှာဖွေ၊ ထည့်သွင်းနှင့် အပ်ဒိတ်လုပ်ပါ"
@@ -394,24 +863,21 @@ msgid ""
 "choice of where to take it, and the entry says which source it would use and "
 "why."
 msgstr ""
-"ဤစက်ပေါ်တွင် ထည့်နိုင်သည့်အရာများ၏ စာရင်းတစ်ခု၊ ၎င်းသည် "
-"မည်သည့်သိုလှောင်ရာနေရာမှ လာသည်ဖြစ်စေ။ ရင်းမြစ်တစ်ခုထက်ပို၍ ကမ်းလှမ်းထားသော "
-"အပလီကေးရှင်းတစ်ခုသည် ၎င်းကို မည်သည့်နေရာသို့ ယူမည်ကို ရွေးချယ်နိုင်သည့် "
+"ဤစက်ပေါ်တွင် ထည့်နိုင်သည့်အရာများ၏ စာရင်းတစ်ခု၊ ၎င်းသည် မည်သည့်သိုလှောင်ရာနေရာမှ လာသည်ဖြစ်စေ။ "
+"ရင်းမြစ်တစ်ခုထက်ပို၍ ကမ်းလှမ်းထားသော အပလီကေးရှင်းတစ်ခုသည် ၎င်းကို မည်သည့်နေရာသို့ ယူမည်ကို ရွေးချယ်နိုင်သည့် "
 "အချက်တစ်ခုဖြစ်ပြီး၊ ထိုအချက်တွင် ၎င်းသည် မည်သည့်ရင်းမြစ်"
 
 msgid ""
 "The store answers appstream:// links. A link naming a component id, from a "
 "website or from another program, opens that application's page here rather "
 "than being handed to a browser, and the command line takes the same "
-"reference; an id this machine's catalogue does not know is answered by saying"
-" so, on the page you were already looking at."
+"reference; an id this machine's catalogue does not know is answered by "
+"saying so, on the page you were already looking at."
 msgstr ""
-"ဆိုင်သည် appstream:// လင့်ခ်များကို တုံ့ပြန်သည်။ ဝဘ်ဆိုက်တစ်ခု သို့မဟုတ် "
-"အခြားပရိုဂရမ်တစ်ခုမှ ကွန်ပိုနင့် id ကို အမည်ပေးထားသော လင့်ခ်တစ်ခုသည် "
-"ဘရောက်ဇာထံ ပေးအပ်ခြင်းမပြုဘဲ ဤနေရာတွင် ထိုအပလီကေးရှင်း၏ စာမျက်နှာကို "
-"ဖွင့်ပေးသည်၊ ထို့အပြင် command line သည် တူညီသော ရည်ညွှန်းချက်ကို ရယူသည်။ "
-"ဤစက်၏ ကတ်တလောက်က မသိသော id တစ်ခုအတွက်မူ သင်ယခင်ကတည်းက ကြည့်ရှုနေခဲ့သော "
-"စာမျက်နှာပေါ်တွင် ထိုအချက်ကို ဖော်ပြခြင်းဖြင့် တုံ့ပြန်သည်။"
+"ဆိုင်သည် appstream:// လင့်ခ်များကို တုံ့ပြန်သည်။ ဝဘ်ဆိုက်တစ်ခု သို့မဟုတ် အခြားပရိုဂရမ်တစ်ခုမှ ကွန်ပိုနင့် id ကို "
+"အမည်ပေးထားသော လင့်ခ်တစ်ခုသည် ဘရောက်ဇာထံ ပေးအပ်ခြင်းမပြုဘဲ ဤနေရာတွင် ထိုအပလီကေးရှင်း၏ စာမျက်နှာကို "
+"ဖွင့်ပေးသည်၊ ထို့အပြင် command line သည် တူညီသော ရည်ညွှန်းချက်ကို ရယူသည်။ ဤစက်၏ ကတ်တလောက်က မသိသော id "
+"တစ်ခုအတွက်မူ သင်ယခင်ကတည်းက ကြည့်ရှုနေခဲ့သော စာမျက်နှာပေါ်တွင် ထိုအချက်ကို ဖော်ပြခြင်းဖြင့် တုံ့ပြန်သည်။"
 
 msgid ""
 "Search over the apk repositories in /etc/apk/repositories and over the "
@@ -422,36 +888,31 @@ msgid ""
 "Install, remove and update apk and machine-wide flatpaks through a root "
 "helper that is asked for authorisation per operation"
 msgstr ""
-"လုပ်ဆောင်ချက်တစ်ခုစီအတွက် ခွင့်ပြုချက်တောင်းခံရသော root helper မှတစ်ဆင့် apk"
-" နှင့် စက်တစ်ခုလုံးအတွက် flatpaks များကို ထည့်သွင်းခြင်း၊ ဖယ်ရှားခြင်းနှင့် "
-"အပ်ဒိတ်လုပ်ခြင်း"
+"လုပ်ဆောင်ချက်တစ်ခုစီအတွက် ခွင့်ပြုချက်တောင်းခံရသော root helper မှတစ်ဆင့် apk နှင့် စက်တစ်ခုလုံးအတွက် "
+"flatpaks များကို ထည့်သွင်းခြင်း၊ ဖယ်ရှားခြင်းနှင့် အပ်ဒိတ်လုပ်ခြင်း"
 
 msgid ""
 "A flatpak application can instead be installed for the current user only, in "
 "that user's own installation, with no authorisation asked for"
 msgstr ""
-"အစားထိုး၍ ဖလက်ပက် အပလီကေးရှင်းတစ်ခုကို လက်ရှိအသုံးပြုသူအတွက်သာ၊ "
-"ထိုအသုံးပြုသူ၏ ကိုယ်ပိုင် ထည့်သွင်းမှုတွင်၊ ခွင့်ပြုချက် "
+"အစားထိုး၍ ဖလက်ပက် အပလီကေးရှင်းတစ်ခုကို လက်ရှိအသုံးပြုသူအတွက်သာ၊ ထိုအသုံးပြုသူ၏ ကိုယ်ပိုင် ထည့်သွင်းမှုတွင်၊ ခွင့်ပြုချက် "
 "တောင်းဆိုခြင်းမရှိဘဲ ထည့်သွင်းနိုင်သည်။"
 
 msgid "An updates page listing what has a newer version and where from"
 msgstr ""
-"ပိုမိုနောက်ဆုံးဗားရှင်းရှိသည့် အရာများနှင့် ၎င်းတို့ကို ဘယ်နေရာမှ "
-"ရနိုင်သည်ကို စာရင်းပြုစုထားသော အပ်ဒိတ်များစာမျက်နှာ"
+"ပိုမိုနောက်ဆုံးဗားရှင်းရှိသည့် အရာများနှင့် ၎င်းတို့ကို ဘယ်နေရာမှ ရနိုင်သည်ကို စာရင်းပြုစုထားသော "
+"အပ်ဒိတ်များစာမျက်နှာ"
 
 msgid ""
 "A per-application choice of source, and an ordered list of sources for "
 "everything else"
-msgstr ""
-"အက်ပ်တစ်ခုချင်းစီအလိုက် ရင်းမြစ်ကို ရွေးချယ်ခြင်း၊ နှင့် ကျန်အရာအားလုံးအတွက်"
-" ရင်းမြစ်မျာ"
+msgstr "အက်ပ်တစ်ခုချင်းစီအလိုက် ရင်းမြစ်ကို ရွေးချယ်ခြင်း၊ နှင့် ကျန်အရာအားလုံးအတွက် ရင်းမြစ်မျာ"
 
 msgid ""
 "System tools and libraries kept out of the way, since neither is a thing a "
 "person picks"
 msgstr ""
-"စနစ်ကိရိယာများနှင့် လိုင်ဘရရီများကို အနှောင့်အယှက်မဖြစ်စေရန် ဘေးဖယ်ထားသည်၊ "
-"အကြောင်းမှာ ၎င်းတို့နှစ်ခု"
+"စနစ်ကိရိယာများနှင့် လိုင်ဘရရီများကို အနှောင့်အယှက်မဖြစ်စေရန် ဘေးဖယ်ထားသည်၊ အကြောင်းမှာ ၎င်းတို့နှစ်ခု"
 
 msgid "app store"
 msgstr "အက်ပ်စတိုး"

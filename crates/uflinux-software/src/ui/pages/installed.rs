@@ -36,8 +36,10 @@ impl Installed {
         let deeper = store.clone();
         let refreshing = store;
         let list = RowList::new(
-            "Nothing installed yet",
-            "Applications you install appear here, with the version that is on the machine.",
+            crate::ui::mark("Nothing installed yet"),
+            crate::ui::mark(
+                "Applications you install appear here, with the version that is on the machine.",
+            ),
             move |id| {
                 if let Some(store) = opening.upgrade() {
                     store.open_entry(&id);

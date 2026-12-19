@@ -2,6 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: uflinux-software\n"
+"Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: 2026-12-15 00:00+0000\n"
 "Last-Translator: UFLinux contributors\n"
 "Language-Team: Greek\n"
@@ -17,8 +18,10 @@ msgstr "κάθε αποθετήριο απάντησε"
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
 "\n"
-"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review them for installation.\n"
+"Opens the software store. A component id, or an appstream:// link naming "
+"one, opens\n"
+"that application's page. Open Alpine .apk and .flatpakref files to review "
+"them for installation.\n"
 "\n"
 "Options:\n"
 "  -h, --help           Show this help\n"
@@ -28,14 +31,45 @@ msgid ""
 msgstr ""
 "Χρήση: uflinux-software [ΕΠΙΛΟΓΗ…] [appstream://COMPONENT | ΑΡΧΕΙΟ…]\n"
 "\n"
-"Ανοίγει το κατάστημα λογισμικού. Ένα αναγνωριστικό συστατικού ή ένα σύνδεσμο appstream:// που ονομάζει ένα, ανοίγει\n"
-"την σελίδα της εφαρμογής. Ανοίξτε αρχεία Alpine .apk και .flatpakref για να τα εξετάσετε για εγκατάσταση.\n"
+"Ανοίγει το κατάστημα λογισμικού. Ένα αναγνωριστικό συστατικού ή ένα σύνδεσμο "
+"appstream:// που ονομάζει ένα, ανοίγει\n"
+"την σελίδα της εφαρμογής. Ανοίξτε αρχεία Alpine .apk και .flatpakref για να "
+"τα εξετάσετε για εγκατάσταση.\n"
 "\n"
 "Επιλογές:\n"
 "  -h, --help           Εμφάνιση αυτής της βοήθειας\n"
 "  -V, --version        Εμφάνιση της έκδοσης\n"
 "      --show ID        Άνοιγμα της σελίδας μιας εφαρμογής\n"
-"      --install ID     Άνοιγμα αυτής της σελίδας και εγκατάσταση της εφαρμογής\n"
+"      --install ID     Άνοιγμα αυτής της σελίδας και εγκατάσταση της "
+"εφαρμογής\n"
+
+#, rust-format
+msgid "This store shows one application at a time, so {list} was left closed."
+msgstr ""
+"Αυτό το κατάστημα εμφανίζει μία εφαρμογή κάθε φορά, οπότε η λίστα {list} "
+"παρέμεινε κλειστή."
+
+#, rust-format
+msgid "{word} is not an option this store has; --help lists the ones it does."
+msgstr ""
+"Το {word} δεν είναι διαθέσιμη επιλογή σε αυτό το κατάστημα· το --help "
+"παραθέτει τις διαθέσιμες επιλογές."
+
+#, rust-format
+msgid ""
+"{flag} names an application and needs one after it, as in {flag} "
+"org.gimp.GIMP."
+msgstr ""
+"Το {flag} καθορίζει μια εφαρμογή και πρέπει να ακολουθείται από μία, όπως "
+"στο {flag} org.gimp.GIMP."
+
+#, rust-format
+msgid "the server answered {status}"
+msgstr "ο διακομιστής απάντησε {status}"
+
+#, rust-format
+msgid "said {type} rather than sending a picture"
+msgstr "έστειλε {type} αντί για εικόνα"
 
 msgid "Tasks"
 msgstr "Εργασίες"
@@ -43,11 +77,103 @@ msgstr "Εργασίες"
 msgid "Loading catalogue"
 msgstr "Φόρτωση καταλόγου"
 
+#, rust-format
+msgid "Tasks · {title} · {percent}%"
+msgstr "Εργασίες · {title} · {percent}%"
+
+#, rust-format
+msgid "Tasks · {title}"
+msgstr "Εργασίες · {title}"
+
+msgid "Tasks · Loading catalogue"
+msgstr "Εργασίες · Φόρτωση καταλόγου"
+
+msgid "No operations in progress"
+msgstr "Δεν εκτελούνται εργασίες"
+
 msgid "The operation stopped unexpectedly."
 msgstr "Η λειτουργία σταμάτησε απροσδόκητα."
 
 msgid "Could not start the operation."
 msgstr "Δεν ήταν δυνατή η έναρξη της λειτουργίας."
+
+msgid "GNU Affero General Public License v3.0"
+msgstr "Γενική Δημόσια Άδεια GNU Affero v3.0"
+
+msgid "GNU Affero General Public License v3.0 or later"
+msgstr "Γενική Δημόσια Άδεια GNU Affero v3.0 ή νεότερη"
+
+msgid "Apache License 2.0"
+msgstr "Άδεια Apache 2.0"
+
+msgid "Artistic License 2.0"
+msgstr "Άδεια Artistic 2.0"
+
+msgid "BSD 2-Clause License"
+msgstr "Άδεια BSD 2 Ρητρών"
+
+msgid "BSD 3-Clause License"
+msgstr "Άδεια BSD 3 Ρητρών"
+
+msgid "Creative Commons Attribution 3.0"
+msgstr "Creative Commons Αναφορά Δημιουργού 3.0"
+
+msgid "Creative Commons Attribution 4.0"
+msgstr "Creative Commons Αναφορά Δημιουργού 4.0"
+
+msgid "Creative Commons Zero v1.0 Universal"
+msgstr "Creative Commons Zero v1.0 Καθολική"
+
+msgid "Eclipse Public License 2.0"
+msgstr "Δημόσια Άδεια Eclipse 2.0"
+
+msgid "European Union Public License 1.2"
+msgstr "Δημόσια Άδεια European Union 1.2"
+
+msgid "GNU Free Documentation License 1.3 or later"
+msgstr "Άδεια Ελεύθερης Τεκμηρίωσης GNU 1.3 ή νεότερη"
+
+msgid "GNU General Public License v2.0"
+msgstr "Γενική Δημόσια Άδεια GNU v2.0"
+
+msgid "GNU General Public License v2.0 or later"
+msgstr "Γενική Δημόσια Άδεια GNU v2.0 ή νεότερη"
+
+msgid "GNU General Public License v3.0"
+msgstr "Γενική Δημόσια Άδεια GNU v3.0"
+
+msgid "GNU General Public License v3.0 or later"
+msgstr "Γενική Δημόσια Άδεια GNU v3.0 ή νεότερη"
+
+msgid "ISC License"
+msgstr "Άδεια ISC"
+
+msgid "GNU Lesser General Public License v2.1"
+msgstr "Λιγότερο Γενική Δημόσια Άδεια GNU v2.1"
+
+msgid "GNU Lesser General Public License v2.1 or later"
+msgstr "Λιγότερο Γενική Δημόσια Άδεια GNU v2.1 ή νεότερη"
+
+msgid "GNU Lesser General Public License v3.0"
+msgstr "Λιγότερο Γενική Δημόσια Άδεια GNU v3.0"
+
+msgid "GNU Lesser General Public License v3.0 or later"
+msgstr "Λιγότερο Γενική Δημόσια Άδεια GNU v3.0 ή νεότερη"
+
+msgid "MIT License"
+msgstr "Άδεια MIT"
+
+msgid "Mozilla Public License 2.0"
+msgstr "Δημόσια Άδεια Mozilla 2.0"
+
+msgid "SIL Open Font License 1.1"
+msgstr "Άδεια Ελεύθερης Γραμματοσειράς SIL 1.1"
+
+msgid "Public Domain Unlicense"
+msgstr "Κοινό Πεδίο Unlicense"
+
+msgid "zlib License"
+msgstr "Άδεια zlib"
 
 msgid "Install from File"
 msgstr "Εγκατάσταση από αρχείο"
@@ -63,6 +189,9 @@ msgstr "Αυτός ο σύνδεσμος AppStream δεν ταυτοποιεί �
 
 msgid "Choose a local installation file."
 msgstr "Επιλέξτε ένα τοπικό αρχείο εγκατάστασης."
+
+msgid "The file inspection worker stopped."
+msgstr "Η διεργασία ελέγχου αρχείων σταμάτησε."
 
 msgid "File Could Not Be Opened"
 msgstr "Το αρχείο δεν μπόρεσε να ανοιχτεί"
@@ -107,12 +236,77 @@ msgstr ""
 msgid "Installing {name}"
 msgstr "Εγκατάσταση του {name}"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Installing"
+msgstr "Εγκατάσταση"
+
 #, rust-format
 msgid "{name} installed"
 msgstr "Το {name} εγκαταστάθηκε"
 
 msgid "Refreshing installed apps"
 msgstr "Ανανέωση εγκατεστημένων εφαρμογών"
+
+msgid "Finishing…"
+msgstr "Ολοκλήρωση…"
+
+#, rust-format
+msgid "This APK is built for {architecture}."
+msgstr "Αυτό το APK έχει δημιουργηθεί για την αρχιτεκτονική {architecture}."
+
+#, rust-format
+msgid ""
+"Alpine package {version} ({architecture})\n"
+"Install for all users\n"
+"\n"
+"{summary}"
+msgstr ""
+"Πακέτο Alpine {version} ({architecture})\n"
+"Εγκατάσταση για όλους τους χρήστες\n"
+"\n"
+"{summary}"
+
+#, rust-format
+msgid ""
+"Flatpak branch {branch}\n"
+"Install for {location}\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"Κλάδος Flatpak {branch}\n"
+"Εγκατάσταση για {location}\n"
+"\n"
+"Η εγκατάσταση μπορεί να προσθέσει αυτό το αποθετήριο:\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may also add this runtime repository:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Η εγκατάσταση μπορεί επίσης να προσθέσει αυτό το αποθετήριο περιβάλλοντος "
+"εκτέλεσης:\n"
+"{runtime}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The runtime repository could not be reviewed:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Δεν ήταν δυνατός ο έλεγχος του αποθετηρίου περιβάλλοντος εκτέλεσης:\n"
+"{runtime}"
+
+msgid "Choose an Alpine .apk or a .flatpakref file."
+msgstr "Επιλέξτε ένα αρχείο Alpine .apk ή .flatpakref."
 
 msgid "Toggle Sidebar"
 msgstr "Εναλλαγή πλαϊνής ράχης"
@@ -143,8 +337,24 @@ msgstr "Κατηγορίες"
 msgid "Store"
 msgstr "Κατάστημα"
 
+msgid "App Overview"
+msgstr "Επισκόπηση εφαρμογής"
+
+msgid "Some repositories could not be refreshed. Results may be out of date."
+msgstr "Ορισμένα αποθετήρια δεν μπόρεσαν να ανανεωθούν. Τα αποτελέσματα μπορεί να είναι παρωχημένα."
+
 msgid "Retry"
 msgstr "Νέα προσπάθεια"
+
+#, rust-format
+msgid ""
+"The preferences file could not be read, so the defaults are in use: {reason}"
+msgstr ""
+"Δεν ήταν δυνατή η ανάγνωση του αρχείου προτιμήσεων, επομένως "
+"χρησιμοποιούνται οι προεπιλογές: {reason}"
+
+msgid "The system service is unavailable. System-wide changes are disabled."
+msgstr "Η υπηρεσία συστήματος δεν είναι διαθέσιμη. Οι αλλαγές σε όλο το σύστημα είναι απενεργοποιημένες."
 
 msgid ""
 "This app is already installed or unavailable from the configured sources."
@@ -152,11 +362,41 @@ msgstr ""
 "Αυτή η εφαρμογή είναι ήδη εγκατεστημένη ή δεν είναι διαθέσιμη από τις "
 "ρυθμισμένες πηγές."
 
+#, rust-format
+msgid "No application named {name} is known to this catalogue."
+msgstr "Δεν υπάρχει εφαρμογή με το όνομα {name} σε αυτόν τον κατάλογο."
+
 msgid "That application is not in the catalogue any more."
 msgstr "Αυτή η εφαρμογή δεν υπάρχει πλέον στον κατάλογο."
 
+msgid "Refresh to build the catalogue."
+msgstr "Ανανεώστε για να δημιουργηθεί ο κατάλογος."
+
 msgid "Apps and Packages"
 msgstr "Εφαρμογές και Συσκευασίες"
+
+msgid "Search installed software"
+msgstr "Αναζήτηση εγκατεστημένου λογισμικού"
+
+msgid "Search apps and packages"
+msgstr "Αναζήτηση εφαρμογών και πακέτων"
+
+msgid "Search apps"
+msgstr "Αναζήτηση εφαρμογών"
+
+msgid "Search Results"
+msgstr "Αποτελέσματα αναζήτησης"
+
+# Matched against installed GNOME translation catalogs.
+#, rust-format
+msgid "Remove {name}?"
+msgstr "Να αφαιρεθεί το {name};"
+
+#, rust-format
+msgid "Remove {name} from {source}? Other installed copies will be kept."
+msgstr ""
+"Να αφαιρεθεί το {name} από το {source}; Τα άλλα εγκατεστημένα αντίγραφα θα "
+"διατηρηθούν."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Remove"
@@ -165,14 +405,68 @@ msgstr "Αφαίρεση"
 msgid "Another change is still running."
 msgstr "Μια άλλη αλλαγή εκτελείται ακόμα."
 
+#, rust-format
+msgid "Packages: {reason}"
+msgstr "Πακέτα: {reason}"
+
+#, rust-format
+msgid "System Flatpak: {reason}"
+msgstr "Flatpak συστήματος: {reason}"
+
+msgid "no flatpak applications to update"
+msgstr "δεν υπάρχουν εφαρμογές Flatpak για ενημέρωση"
+
+#, rust-format
+msgid "{count} flatpak application updated"
+msgid_plural "{count} flatpak applications updated"
+msgstr[0] "ενημερώθηκε {count} εφαρμογή Flatpak"
+msgstr[1] "ενημερώθηκαν {count} εφαρμογές Flatpak"
+
+#, rust-format
+msgid "flatpak: {reason}"
+msgstr "flatpak: {reason}"
+
 msgid "Something else is still running."
 msgstr "Κάτι άλλο εκτελείται ακόμα."
+
+#, rust-format
+msgid "Adding {url}"
+msgstr "Προσθήκη {url}"
+
+#, rust-format
+msgid "{words} · refresh the catalogue to see what it offers"
+msgstr "{words} · ανανεώστε τον κατάλογο για να δείτε τι προσφέρει"
+
+#, rust-format
+msgid "{url} added to your own installation"
+msgstr "Το {url} προστέθηκε στην προσωπική σας εγκατάσταση"
+
+#, rust-format
+msgid "Removing {name}"
+msgstr "Αφαίρεση {name}"
+
+#, rust-format
+msgid "{name} removed from your own installation"
+msgstr "Το {name} αφαιρέθηκε από την προσωπική σας εγκατάσταση"
 
 msgid "Could not save preferences."
 msgstr "Δεν ήταν δυνατή η αποθήκευση των προτιμήσεων."
 
+msgid "Link copied"
+msgstr "Ο σύνδεσμος αντιγράφηκε"
+
 msgid "No launcher was found for this Alpine package."
 msgstr "Δεν βρέθηκε εκκινητής για αυτό το πακέτο Alpine."
+
+#, rust-format
+msgid ""
+"{apps} apps · {packages} packages · {installed} installed · {updates} "
+"updates\n"
+"{size} on disk"
+msgstr ""
+"{apps} εφαρμογές · {packages} πακέτα · {installed} εγκατεστημένα · {updates} "
+"ενημερώσεις\n"
+"{size} στον δίσκο"
 
 #, rust-format
 msgid "Catalog updated {date} at {time}"
@@ -215,6 +509,15 @@ msgstr "Σύστημα"
 msgid "Sound and video"
 msgstr "Ήχος και βίντεο"
 
+#, rust-format
+msgid "The catalogue could not be updated. {reason}"
+msgstr "Δεν ήταν δυνατή η ενημέρωση του καταλόγου. {reason}"
+
+msgid ""
+"One place for applications and system tools, whether they come from apk "
+"repositories or from flatpak."
+msgstr "Ένα μέρος για εφαρμογές και εργαλεία συστήματος, είτε προέρχονται από αποθετήρια apk είτε από flatpak."
+
 # Matched against installed GNOME translation catalogs.
 msgid "Application"
 msgstr "Εφαρμογή"
@@ -222,6 +525,9 @@ msgstr "Εφαρμογή"
 # Matched against installed GNOME translation catalogs.
 msgid "Open"
 msgstr "Άνοιγμα"
+
+msgid "Copy link"
+msgstr "Αντιγραφή συνδέσμου"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Source"
@@ -231,8 +537,19 @@ msgstr "Πηγή"
 msgid "Screenshots"
 msgstr "Στιγμιότυπα οθόνης"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Previous screenshot"
+msgstr "Προηγούμενο στιγμιότυπο οθόνης"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Next screenshot"
+msgstr "Επόμενο στιγμιότυπο οθόνης"
+
 msgid "About this app"
 msgstr "Σχετικά με αυτή την εφαρμογή"
+
+msgid "Select a copy to manage it."
+msgstr "Επιλέξτε ένα αντίγραφο για να το διαχειριστείτε."
 
 msgid "Installed Copies"
 msgstr "Εγκατεστημένα Αντίγραφα"
@@ -240,17 +557,85 @@ msgstr "Εγκατεστημένα Αντίγραφα"
 msgid "Technical Details"
 msgstr "Τεχνικές Λεπτομέρειες"
 
+msgid "Already installed from another remote"
+msgstr "Έχει ήδη εγκατασταθεί από άλλο απομακρυσμένο αποθετήριο"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Update"
+msgstr "Ενημέρωση"
+
+msgid "Install Another Copy"
+msgstr "Εγκατάσταση άλλου αντιγράφου"
+
 msgid "Screenshot unavailable"
 msgstr "Το στιγμιότυπο οθόνης δεν είναι διαθέσιμο"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Update available"
+msgstr "Διαθέσιμη ενημέρωση"
+
+msgid "Kind"
+msgstr "Είδος"
+
+msgid "Keywords"
+msgstr "Λέξεις-κλειδιά"
+
+msgid "License"
+msgstr "Άδεια χρήσης"
+
+msgid "Homepage"
+msgstr "Αρχική σελίδα"
+
+msgid "Commands"
+msgstr "Εντολές"
+
+msgid "Packages"
+msgstr "Πακέτα"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Application ID"
+msgstr "Αναγνωριστικό εφαρμογής"
+
+msgid "Find your next app for UFlinux."
+msgstr "Βρείτε την επόμενη εφαρμογή σας για το UFlinux."
+
+msgid "Featured Apps"
+msgstr "Προτεινόμενες εφαρμογές"
+
+msgid "Loading applications"
+msgstr "Φόρτωση εφαρμογών"
+
+msgid "The catalogue is being read."
+msgstr "Ο κατάλογος διαβάζεται."
+
 msgid "Refresh Catalogue"
 msgstr "Ανανέωση Καταλόγου"
+
+msgid "This is taking longer than usual. A mirror may be slow or offline."
+msgstr "Αυτό παίρνει περισσότερο χρόνο από το συνηθισμένο. Ένας καθρέφτης μπορεί να είναι αργός ή εκτός σύνδεσης."
+
+msgid "No applications found"
+msgstr "Δεν βρέθηκαν εφαρμογές"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Try a different search or category."
+msgstr "Δοκιμάστε μια διαφορετική αναζήτηση ή κατηγορία."
 
 msgid "No apps available"
 msgstr "Δεν υπάρχουν διαθέσιμες εφαρμογές"
 
 msgid "Refresh the catalogue or check your repositories in Manage."
 msgstr "Ανανεώστε τον κατάλογο ή ελέγξτε τα αποθετήρια σας στη Διαχείριση."
+
+msgid "Nothing installed yet"
+msgstr "Δεν έχει εγκατασταθεί κάτι ακόμα"
+
+msgid ""
+"Applications you install appear here, with the version that is on the "
+"machine."
+msgstr ""
+"Οι εφαρμογές που εγκαθιστάτε θα εμφανίζονται εδώ, με την έκδοση που υπάρχει "
+"στον υπολογιστή."
 
 msgid "No Results Found"
 msgstr "Δεν βρέθηκαν αποτελέσματα"
@@ -262,8 +647,19 @@ msgstr "Δοκιμάστε μια διαφορετική αναζήτηση."
 msgid "The catalogue has not been built yet"
 msgstr "Ο κατάλογος δεν έχει δημιουργηθεί ακόμα"
 
+msgid ""
+"The store reads one file that a first refresh writes. Nothing has been "
+"downloaded and nothing has been installed yet."
+msgstr "Το κατάστημα διαβάζει ένα αρχείο που γράφει η πρώτη ανανέωση. Τίποτα δεν έχει ληφθεί και τίποτα δεν έχει εγκατασταθεί ακόμα."
+
 msgid "Build the catalogue now"
 msgstr "Δημιουργία καταλόγου τώρα"
+
+msgid "Check for updates to build the catalogue."
+msgstr "Έλεγχος για ενημερώσεις για τη δημιουργία του καταλόγου."
+
+msgid "Press the button below to build it."
+msgstr "Πατήστε το παρακάτω κουμπί για να τον δημιουργήσετε."
 
 #, rust-format
 msgid "{count} result"
@@ -296,8 +692,8 @@ msgstr "Προσθήκη αποθετηρίου"
 
 msgid "Enter an Alpine repository URL or a .flatpakrepo URL."
 msgstr ""
-"Εισαγάγετε τη διεύθυνση URL ενός αποθετηρίου Alpine ή ενός αρχείου "
-".flatpakrepo."
+"Εισαγάγετε τη διεύθυνση URL ενός αποθετηρίου Alpine ή ενός "
+"αρχείου .flatpakrepo."
 
 msgid "Repository URL"
 msgstr "Διεύθυνση URL αποθετηρίου"
@@ -328,8 +724,24 @@ msgstr ""
 "Κατά την είσοδο, μόλις συνδεθείτε στο διαδίκτυο. Μπορείτε επίσης να κάνετε "
 "ανανέωση χειροκίνητα."
 
+msgid "Managed by UFlinux · enabled"
+msgstr "Διαχειρίζεται από UFlinux · ενεργό"
+
+msgid "Managed by UFlinux · off"
+msgstr "Διαχειρίζεται από UFlinux · ανενεργό"
+
+#, rust-format
+msgid "{key} · {origin} · managed by the system"
+msgstr "{key} · {origin} · διαχειρίζεται από το σύστημα"
+
 msgid "Flatpak installs"
 msgstr "εγκαταστάσεις του Flatpak"
+
+msgid "All users"
+msgstr "Όλοι οι χρήστες"
+
+msgid "Only me"
+msgstr "Μόνο εγώ"
 
 msgid "Check for available updates"
 msgstr "Έλεγχος για διαθέσιμες ενημερώσεις"
@@ -337,14 +749,113 @@ msgstr "Έλεγχος για διαθέσιμες ενημερώσεις"
 msgid "Check for updates"
 msgstr "Έλεγχος για ενημερώσεις"
 
+msgid "Everything is up to date"
+msgstr "Όλα είναι ενημερωμένα"
+
+msgid "The next refresh will tell you if that stops being true."
+msgstr "Η επόμενη ανανέωση θα σας ενημερώσει αν αυτό πάψει να ισχύει."
+
+# Matched against installed GNOME translation catalogs.
+msgid "Update All"
+msgstr "Ενημέρωση όλων"
+
 msgid "No updates confirmed"
 msgstr "Δεν επιβεβαιώθηκαν ενημερώσεις"
 
 msgid "Nothing to update"
 msgstr "Καμία ενημέρωση προς εγκατάσταση"
 
+#, rust-format
+msgid "{updates} · {size} to download"
+msgstr "{updates} · {size} για λήψη"
+
+#, rust-format
+msgid "{base} · {sources} did not answer"
+msgstr "{base} · {sources} δεν απάντησαν"
+
+#, rust-format
+msgid "{entries} entries · {updates} with an update · {size} read · {took}"
+msgstr ""
+"{entries} εγγραφές · {updates} με διαθέσιμη ενημέρωση · {size} αναγνώστηκαν "
+"· {took}"
+
+msgid "Refresh failed"
+msgstr "Η ανανέωση απέτυχε"
+
+#, rust-format
+msgid ""
+"the refresh helper is not installed at {path}, so the catalogue cannot be "
+"rebuilt"
+msgstr ""
+"το βοηθητικό πρόγραμμα ανανέωσης δεν είναι εγκατεστημένο στο {path}, "
+"επομένως δεν είναι δυνατή η αναδημιουργία του καταλόγου"
+
+#, rust-format
+msgid "the refresh helper exited with {status}"
+msgstr "το βοηθητικό πρόγραμμα ανανέωσης τερματίστηκε με {status}"
+
+#, rust-format
+msgid "{error}; the first 200 bytes were: {bytes}"
+msgstr "{error}· τα πρώτα 200 byte ήταν: {bytes}"
+
+#, rust-format
+msgid "version {version} · {size} to download · {origin}"
+msgstr "έκδοση {version} · {size} για λήψη · {origin}"
+
+#, rust-format
+msgid "version {version} · {size} to download · {origin} · {scope}"
+msgstr "έκδοση {version} · {size} για λήψη · {origin} · {scope}"
+
+#, rust-format
+msgid ""
+"version {installed} installed{installation} · {available} available · {size}"
+msgstr ""
+"έκδοση {installed} εγκατεστημένη{installation} · {available} διαθέσιμη · "
+"{size}"
+
+#, rust-format
+msgid "version {installed} installed{installation} · {size} on disk"
+msgstr "έκδοση {installed} εγκατεστημένη{installation} · {size} στον δίσκο"
+
+# Matched against installed GNOME translation catalogs.
+msgid "System tool"
+msgstr "Εργαλείο συστήματος"
+
+msgid "Component"
+msgstr "Συστατικό"
+
 msgid "Search applications"
 msgstr "Αναζήτηση εφαρμογών"
+
+#, rust-format
+msgid ""
+"cannot reach the privileged helper ({reason}), so nothing can be installed"
+msgstr ""
+"δεν είναι δυνατή η πρόσβαση στο βοηθητικό πρόγραμμα με δικαιώματα "
+"διαχειριστή ({reason}), επομένως δεν μπορεί να εγκατασταθεί τίποτα"
+
+msgid "The system helper is unavailable."
+msgstr "Το βοηθητικό σύστημα δεν είναι διαθέσιμο."
+
+msgid "Invalid reply from the system helper."
+msgstr "Μη έγκυρη απάντηση από το βοηθητικό σύστημα."
+
+msgid "no system flatpak applications to update"
+msgstr "δεν υπάρχουν εφαρμογές Flatpak συστήματος για ενημέρωση"
+
+#, rust-format
+msgid "{count} system flatpak application updated"
+msgid_plural "{count} system flatpak applications updated"
+msgstr[0] "ενημερώθηκε {count} εφαρμογή Flatpak συστήματος"
+msgstr[1] "ενημερώθηκαν {count} εφαρμογές Flatpak συστήματος"
+
+#, rust-format
+msgid ""
+"{bus} is not on the system bus: install uflinux-software-system to make "
+"changes"
+msgstr ""
+"Το {bus} δεν βρίσκεται στον δίαυλο συστήματος: εγκαταστήστε το uflinux-"
+"software-system για να κάνετε αλλαγές"
 
 msgid "App store"
 msgstr "Κατάστημα εφαρμογών"
@@ -353,8 +864,7 @@ msgid "Find, install and update applications"
 msgstr "Εύρεση, εγκατάσταση και ενημέρωση εφαρμογών"
 
 msgid "app;store;install;update;upgrade;package;software;repository;"
-msgstr ""
-"εφαρμογή;κατάστημα;εγκατάσταση;ενημέρωση;αναβάθμιση;πακέτο;λογισμικό;αποθετήριο;"
+msgstr "εφαρμογή;κατάστημα;εγκατάσταση;ενημέρωση;αναβάθμιση;πακέτο;λογισμικό;αποθετήριο;"
 
 msgid "Install applications and the packages they need"
 msgstr "Εγκατάσταση εφαρμογών και των πακέτων που απαιτούνται"
@@ -411,22 +921,22 @@ msgid ""
 msgstr ""
 "Ένας κατάλογος όσων μπορούν να εγκατασταθούν σε αυτή τη συσκευή, ανεξάρτητα "
 "από την πηγή προέλευσης. Μια εφαρμογή που προσφέρεται από περισσότερες από "
-"μία πηγές αποτελεί μία εγγραφή με επιλογή προέλευσης, και η εγγραφή αναφέρει"
-" ποια πηγή θα χρησιμοποιηθεί και γιατί."
+"μία πηγές αποτελεί μία εγγραφή με επιλογή προέλευσης, και η εγγραφή αναφέρει "
+"ποια πηγή θα χρησιμοποιηθεί και γιατί."
 
 msgid ""
 "The store answers appstream:// links. A link naming a component id, from a "
 "website or from another program, opens that application's page here rather "
 "than being handed to a browser, and the command line takes the same "
-"reference; an id this machine's catalogue does not know is answered by saying"
-" so, on the page you were already looking at."
+"reference; an id this machine's catalogue does not know is answered by "
+"saying so, on the page you were already looking at."
 msgstr ""
 "Το κατάστημα ανταποκρίνεται σε συνδέσμους appstream://. Ένας σύνδεσμος που "
 "αναφέρει ένα αναγνωριστικό συστατικού, από έναν ιστότοπο ή από άλλο "
 "πρόγραμμα, ανοίγει τη σελίδα της εφαρμογής εδώ αντί να παραδίδεται σε "
 "περιηγητή, και η γραμμή εντολών δέχεται την ίδια αναφορά· ένα αναγνωριστικό "
-"που δεν γνωρίζει ο κατάλογος αυτής της συσκευής απαντάται με την αναφορά του"
-" γεγονότος, στη σελίδα που ήδη εξετάζατε."
+"που δεν γνωρίζει ο κατάλογος αυτής της συσκευής απαντάται με την αναφορά του "
+"γεγονότος, στη σελίδα που ήδη εξετάζατε."
 
 msgid ""
 "Search over the apk repositories in /etc/apk/repositories and over the "

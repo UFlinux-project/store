@@ -2,6 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: uflinux-software\n"
+"Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: 2026-12-15 00:00+0000\n"
 "Last-Translator: UFLinux contributors\n"
 "Language-Team: Basque\n"
@@ -17,8 +18,10 @@ msgstr "erpozitorio guztiak erantzun du"
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
 "\n"
-"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review them for installation.\n"
+"Opens the software store. A component id, or an appstream:// link naming "
+"one, opens\n"
+"that application's page. Open Alpine .apk and .flatpakref files to review "
+"them for installation.\n"
 "\n"
 "Options:\n"
 "  -h, --help           Show this help\n"
@@ -28,8 +31,10 @@ msgid ""
 msgstr ""
 "Erabilera: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
 "\n"
-"Software-denda irekitzen du. Osagaiaren IDa edo hura zehazten duen appstream:// esteka batek\n"
-"aplikazioaren orria irekitzen du. Ireki Alpine-ko .apk eta .flatpakref fitxategiak instalatu aurretik aztertzeko.\n"
+"Software-denda irekitzen du. Osagaiaren IDa edo hura zehazten duen "
+"appstream:// esteka batek\n"
+"aplikazioaren orria irekitzen du. Ireki Alpine-ko .apk eta .flatpakref "
+"fitxategiak instalatu aurretik aztertzeko.\n"
 "\n"
 "Aukerak:\n"
 "  -h, --help           Erakutsi laguntza hau\n"
@@ -37,17 +42,136 @@ msgstr ""
 "      --show ID        Ireki aplikazio baten orria\n"
 "      --install ID     Ireki orria eta instalatu aplikazioa\n"
 
+#, rust-format
+msgid "This store shows one application at a time, so {list} was left closed."
+msgstr ""
+"Denda honek aplikazio bat erakusten du aldi bakoitzean; beraz, {list} itxita "
+"utzi da."
+
+#, rust-format
+msgid "{word} is not an option this store has; --help lists the ones it does."
+msgstr ""
+"Denda honek ez du {word} aukerarik; --help aukeren zerrenda erakusten du."
+
+#, rust-format
+msgid ""
+"{flag} names an application and needs one after it, as in {flag} "
+"org.gimp.GIMP."
+msgstr ""
+"{flag} aukerak aplikazio bat izendatzen du, eta haren ondoren bat behar du, "
+"{flag} org.gimp.GIMP adibidean bezala."
+
+#, rust-format
+msgid "the server answered {status}"
+msgstr "zerbitzariak {status} erantzun du"
+
+#, rust-format
+msgid "said {type} rather than sending a picture"
+msgstr "{type} adierazi du irudi bat bidali beharrean"
+
 msgid "Tasks"
 msgstr "Zereginak"
 
 msgid "Loading catalogue"
 msgstr "Katalogoa kargatzen"
 
+#, rust-format
+msgid "Tasks · {title} · {percent}%"
+msgstr "Atazkak · {title} · {percent}%"
+
+#, rust-format
+msgid "Tasks · {title}"
+msgstr "Atazkak · {title}"
+
+msgid "Tasks · Loading catalogue"
+msgstr "Atazkak · Katalogoa kargatzen"
+
+msgid "No operations in progress"
+msgstr "Ez dago eragiketarik abian"
+
 msgid "The operation stopped unexpectedly."
 msgstr "Eragiketa ezustezki gelditu da."
 
 msgid "Could not start the operation."
 msgstr "Ezin izan da eragiketa abiarazi."
+
+msgid "GNU Affero General Public License v3.0"
+msgstr "GNU Affero Lizentzia Publiko Orokorra v3.0"
+
+msgid "GNU Affero General Public License v3.0 or later"
+msgstr "GNU Affero Lizentzia Publiko Orokorra v3.0 edo berriagoa"
+
+msgid "Apache License 2.0"
+msgstr "Apache Lizentzia 2.0"
+
+msgid "Artistic License 2.0"
+msgstr "Artistic Lizentzia 2.0"
+
+msgid "BSD 2-Clause License"
+msgstr "BSD 2 Klausulako Lizentzia"
+
+msgid "BSD 3-Clause License"
+msgstr "BSD 3 Klausulako Lizentzia"
+
+msgid "Creative Commons Attribution 3.0"
+msgstr "Creative Commons Aitortza 3.0"
+
+msgid "Creative Commons Attribution 4.0"
+msgstr "Creative Commons Aitortza 4.0"
+
+msgid "Creative Commons Zero v1.0 Universal"
+msgstr "Creative Commons Zero v1.0 Unibertsala"
+
+msgid "Eclipse Public License 2.0"
+msgstr "Eclipse Lizentzia Publikoa 2.0"
+
+msgid "European Union Public License 1.2"
+msgstr "European Union Lizentzia Publikoa 1.2"
+
+msgid "GNU Free Documentation License 1.3 or later"
+msgstr "GNU Dokumentazio Librearen Lizentzia 1.3 edo berriagoa"
+
+msgid "GNU General Public License v2.0"
+msgstr "GNU Lizentzia Publiko Orokorra v2.0"
+
+msgid "GNU General Public License v2.0 or later"
+msgstr "GNU Lizentzia Publiko Orokorra v2.0 edo berriagoa"
+
+msgid "GNU General Public License v3.0"
+msgstr "GNU Lizentzia Publiko Orokorra v3.0"
+
+msgid "GNU General Public License v3.0 or later"
+msgstr "GNU Lizentzia Publiko Orokorra v3.0 edo berriagoa"
+
+msgid "ISC License"
+msgstr "ISC Lizentzia"
+
+msgid "GNU Lesser General Public License v2.1"
+msgstr "GNU Lizentzia Publiko Orokor Murriztua v2.1"
+
+msgid "GNU Lesser General Public License v2.1 or later"
+msgstr "GNU Lizentzia Publiko Orokor Murriztua v2.1 edo berriagoa"
+
+msgid "GNU Lesser General Public License v3.0"
+msgstr "GNU Lizentzia Publiko Orokor Murriztua v3.0"
+
+msgid "GNU Lesser General Public License v3.0 or later"
+msgstr "GNU Lizentzia Publiko Orokor Murriztua v3.0 edo berriagoa"
+
+msgid "MIT License"
+msgstr "MIT Lizentzia"
+
+msgid "Mozilla Public License 2.0"
+msgstr "Mozilla Lizentzia Publikoa 2.0"
+
+msgid "SIL Open Font License 1.1"
+msgstr "SIL Letra Librearen Lizentzia 1.1"
+
+msgid "Public Domain Unlicense"
+msgstr "Jabetza Publikoa Unlicense"
+
+msgid "zlib License"
+msgstr "zlib Lizentzia"
 
 msgid "Install from File"
 msgstr "Instalatu fitxategitik"
@@ -63,6 +187,9 @@ msgstr "AppStream esteka honek ez du aplikazio bat identifikatzen."
 
 msgid "Choose a local installation file."
 msgstr "Aukeratu instalazio-fitxategi lokal bat."
+
+msgid "The file inspection worker stopped."
+msgstr "Fitxategiak aztertzeko langilea gelditu da."
 
 msgid "File Could Not Be Opened"
 msgstr "Ezin izan da fitxategia ireki"
@@ -107,12 +234,76 @@ msgstr ""
 msgid "Installing {name}"
 msgstr "{name} instalatzen"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Installing"
+msgstr "Instalatzen"
+
 #, rust-format
 msgid "{name} installed"
 msgstr "{name} instalatuta"
 
 msgid "Refreshing installed apps"
 msgstr "Instalatutako aplikazioak berritzen"
+
+msgid "Finishing…"
+msgstr "Amaitzen…"
+
+#, rust-format
+msgid "This APK is built for {architecture}."
+msgstr "APK hau {architecture} arkitekturarako eraiki da."
+
+#, rust-format
+msgid ""
+"Alpine package {version} ({architecture})\n"
+"Install for all users\n"
+"\n"
+"{summary}"
+msgstr ""
+"Alpine {version} paketea ({architecture})\n"
+"Instalatu erabiltzaile guztientzat\n"
+"\n"
+"{summary}"
+
+#, rust-format
+msgid ""
+"Flatpak branch {branch}\n"
+"Install for {location}\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"Flatpak-en {branch} adarra\n"
+"Instalatu {location} kokalekurako\n"
+"\n"
+"Instalazioak biltegi hau gehi dezake:\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may also add this runtime repository:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Instalazioak exekuzio-inguruneko biltegi hau ere gehi dezake:\n"
+"{runtime}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The runtime repository could not be reviewed:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Ezin izan da exekuzio-inguruneko biltegia berrikusi:\n"
+"{runtime}"
+
+msgid "Choose an Alpine .apk or a .flatpakref file."
+msgstr "Aukeratu Alpine .apk edo .flatpakref fitxategi bat."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Toggle Sidebar"
@@ -144,8 +335,24 @@ msgstr "Kategoriak"
 msgid "Store"
 msgstr "Denda"
 
+msgid "App Overview"
+msgstr "Aplikazioaren gainbegirada"
+
+msgid "Some repositories could not be refreshed. Results may be out of date."
+msgstr "Ezin izan dira erpozitorio batzuk freskatu. Emaitzak zaharkituta egon daitezke."
+
 msgid "Retry"
 msgstr "Saiatu berriro"
+
+#, rust-format
+msgid ""
+"The preferences file could not be read, so the defaults are in use: {reason}"
+msgstr ""
+"Ezin izan da hobespenen fitxategia irakurri; beraz, lehenetsitako balioak "
+"erabiltzen dira: {reason}"
+
+msgid "The system service is unavailable. System-wide changes are disabled."
+msgstr "Sistema-zerbitzua ez dago erabilgarri. Sistema osoko aldaketak desgaituta daude."
 
 msgid ""
 "This app is already installed or unavailable from the configured sources."
@@ -153,11 +360,41 @@ msgstr ""
 "Aplikazio hau dagoeneko instalatuta dago edo ez dago konfiguratutako "
 "iturrietan eskuragarri."
 
+#, rust-format
+msgid "No application named {name} is known to this catalogue."
+msgstr "Katalogo honek ez du {name} izeneko aplikaziorik ezagutzen."
+
 msgid "That application is not in the catalogue any more."
 msgstr "Aplikazio hori ez dago katalogoan oraindik."
 
+msgid "Refresh to build the catalogue."
+msgstr "Freskatu katalogoa eraikitzeko."
+
 msgid "Apps and Packages"
 msgstr "Aplikazioak eta Paketeak"
+
+msgid "Search installed software"
+msgstr "Bilatu instalatutako softwarea"
+
+msgid "Search apps and packages"
+msgstr "Bilatu aplikazioak eta paketeak"
+
+msgid "Search apps"
+msgstr "Bilatu aplikazioak"
+
+msgid "Search Results"
+msgstr "Bilaketaren emaitzak"
+
+# Matched against installed GNOME translation catalogs.
+#, rust-format
+msgid "Remove {name}?"
+msgstr "Kendu {name}?"
+
+#, rust-format
+msgid "Remove {name} from {source}? Other installed copies will be kept."
+msgstr ""
+"Kendu {name} {source} iturburutik? Instalatutako gainerako kopiak mantenduko "
+"dira."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Remove"
@@ -166,14 +403,68 @@ msgstr "Kendu"
 msgid "Another change is still running."
 msgstr "Aldaketa bat exekutatzen ari da oraindik."
 
+#, rust-format
+msgid "Packages: {reason}"
+msgstr "Paketeak: {reason}"
+
+#, rust-format
+msgid "System Flatpak: {reason}"
+msgstr "Sistemako Flatpak: {reason}"
+
+msgid "no flatpak applications to update"
+msgstr "ez dago eguneratzeko Flatpak aplikaziorik"
+
+#, rust-format
+msgid "{count} flatpak application updated"
+msgid_plural "{count} flatpak applications updated"
+msgstr[0] "Flatpak aplikazio {count} eguneratu da"
+msgstr[1] "{count} Flatpak aplikazio eguneratu dira"
+
+#, rust-format
+msgid "flatpak: {reason}"
+msgstr "flatpak: {reason}"
+
 msgid "Something else is still running."
 msgstr "Beste zerbait exekutatzen ari da oraindik."
+
+#, rust-format
+msgid "Adding {url}"
+msgstr "{url} gehitzen"
+
+#, rust-format
+msgid "{words} · refresh the catalogue to see what it offers"
+msgstr "{words} · freskatu katalogoa eskaintzen duena ikusteko"
+
+#, rust-format
+msgid "{url} added to your own installation"
+msgstr "{url} zure instalazio pertsonalean gehitu da"
+
+#, rust-format
+msgid "Removing {name}"
+msgstr "{name} kentzen"
+
+#, rust-format
+msgid "{name} removed from your own installation"
+msgstr "{name} zure instalazio pertsonaletik kendu da"
 
 msgid "Could not save preferences."
 msgstr "Ezin izan dira hobespenak gorde."
 
+msgid "Link copied"
+msgstr "Esteka kopiatuta"
+
 msgid "No launcher was found for this Alpine package."
 msgstr "Ez da abiarazle bat aurkitu Alpine pakete honetarako."
+
+#, rust-format
+msgid ""
+"{apps} apps · {packages} packages · {installed} installed · {updates} "
+"updates\n"
+"{size} on disk"
+msgstr ""
+"{apps} aplikazio · {packages} pakete · {installed} instalatuta · {updates} "
+"eguneraketa\n"
+"{size} diskoan"
 
 #, rust-format
 msgid "Catalog updated {date} at {time}"
@@ -216,6 +507,15 @@ msgstr "Sistema"
 msgid "Sound and video"
 msgstr "Soinua eta bideoa"
 
+#, rust-format
+msgid "The catalogue could not be updated. {reason}"
+msgstr "Ezin izan da katalogoa eguneratu. {reason}"
+
+msgid ""
+"One place for applications and system tools, whether they come from apk "
+"repositories or from flatpak."
+msgstr "Aplikazioetarako eta sistema-tresnetarako leku bakarra, apk errepoositoetatik edo flatpaktik datozela."
+
 # Matched against installed GNOME translation catalogs.
 msgid "Application"
 msgstr "Aplikazioa"
@@ -223,6 +523,9 @@ msgstr "Aplikazioa"
 # Matched against installed GNOME translation catalogs.
 msgid "Open"
 msgstr "Ireki"
+
+msgid "Copy link"
+msgstr "Kopiatu esteka"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Source"
@@ -232,8 +535,19 @@ msgstr "Iturburua"
 msgid "Screenshots"
 msgstr "Pantaila-argazkiak"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Previous screenshot"
+msgstr "Aurreko pantaila-argazkia"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Next screenshot"
+msgstr "Hurrengo pantaila-argazkia"
+
 msgid "About this app"
 msgstr "Aplikazio honi buruz"
+
+msgid "Select a copy to manage it."
+msgstr "Hautatu kopia bat kudeatzeko."
 
 msgid "Installed Copies"
 msgstr "Instalatutako kopiak"
@@ -241,17 +555,84 @@ msgstr "Instalatutako kopiak"
 msgid "Technical Details"
 msgstr "Xehetasun teknikoak"
 
+msgid "Already installed from another remote"
+msgstr "Dagoeneko instalatuta dago beste urruneko biltegi batetik"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Update"
+msgstr "Eguneratu"
+
+msgid "Install Another Copy"
+msgstr "Instalatu beste kopia bat"
+
 msgid "Screenshot unavailable"
 msgstr "Pantaila-argazkia ez dago erabilgarri"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Update available"
+msgstr "Eguneraketa dago erabilgarri"
+
+msgid "Kind"
+msgstr "Mota"
+
+msgid "Keywords"
+msgstr "Gako-hitzak"
+
+msgid "License"
+msgstr "Lizentzia"
+
+msgid "Homepage"
+msgstr "Webgunea"
+
+msgid "Commands"
+msgstr "Komandoak"
+
+msgid "Packages"
+msgstr "Paketeak"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Application ID"
+msgstr "Aplikazioaren ID-a"
+
+msgid "Find your next app for UFlinux."
+msgstr "Bilatu UFlinuxerako hurrengo aplikazioa."
+
+msgid "Featured Apps"
+msgstr "Nabarmendutako aplikazioak"
+
+msgid "Loading applications"
+msgstr "Aplikazioak kargatzen"
+
+msgid "The catalogue is being read."
+msgstr "Katalogoa irakurtzen ari da."
+
 msgid "Refresh Catalogue"
 msgstr "Eguneratu katalogoa"
+
+msgid "This is taking longer than usual. A mirror may be slow or offline."
+msgstr "Honek ohikoa baino denbora gehiago behar du. Ispilu bat motela edo lineaz kanpo egon daiteke."
+
+msgid "No applications found"
+msgstr "Ez da aplikaziorik aurkitu"
+
+msgid "Try a different search or category."
+msgstr "Saiatu bilaketa edo kategoria desberdin batekin."
 
 msgid "No apps available"
 msgstr "Ez dago aplikaziorik erabilgarri"
 
 msgid "Refresh the catalogue or check your repositories in Manage."
 msgstr "Eguneratu katalogoa edo egiaztatu zure biltegiak Kudeatzen."
+
+msgid "Nothing installed yet"
+msgstr "Oraindik ez da ezer instalatu"
+
+msgid ""
+"Applications you install appear here, with the version that is on the "
+"machine."
+msgstr ""
+"Instalatzen dituzun aplikazioak hemen agertuko dira, makinan dagoen "
+"bertsioarekin."
 
 # Matched against installed GNOME translation catalogs.
 msgid "No Results Found"
@@ -263,8 +644,19 @@ msgstr "Saiatu bilaketa desberdin batekin."
 msgid "The catalogue has not been built yet"
 msgstr "Katalogoa oraindik ez da eraiki"
 
+msgid ""
+"The store reads one file that a first refresh writes. Nothing has been "
+"downloaded and nothing has been installed yet."
+msgstr "Dendak lehenengo freskatzeak idazten duen fitxategi bat irakurtzen du. Oraindik ez da ezer deskargatu eta ez da ezer instalatu."
+
 msgid "Build the catalogue now"
 msgstr "Eraiki katalogoa orain"
+
+msgid "Check for updates to build the catalogue."
+msgstr "Egiaztatu eguneraketak katalogoa eraikitzeko."
+
+msgid "Press the button below to build it."
+msgstr "Sakatu beheko botoia hura eraikitzeko."
 
 #, rust-format
 msgid "{count} result"
@@ -325,8 +717,24 @@ msgid "At login, once you’re online. You can also refresh manually."
 msgstr ""
 "Saioa hasi ondoren, sarean zaudenean. Egin dezakezu berritzea eskuz ere."
 
+msgid "Managed by UFlinux · enabled"
+msgstr "UFlinux-ek kudeatua · gaituta"
+
+msgid "Managed by UFlinux · off"
+msgstr "UFlinux-ek kudeatua · itzalita"
+
+#, rust-format
+msgid "{key} · {origin} · managed by the system"
+msgstr "{key} · {origin} · sistemak kudeatua"
+
 msgid "Flatpak installs"
 msgstr "Flatpak instalazio"
+
+msgid "All users"
+msgstr "Erabiltzaile guztiak"
+
+msgid "Only me"
+msgstr "Nik bakarrik"
 
 msgid "Check for available updates"
 msgstr "Egiaztatu eskuragarri dauden eguneraketak"
@@ -334,14 +742,112 @@ msgstr "Egiaztatu eskuragarri dauden eguneraketak"
 msgid "Check for updates"
 msgstr "Egiaztatu eguneraketak"
 
+msgid "Everything is up to date"
+msgstr "Dena eguneratuta dago"
+
+msgid "The next refresh will tell you if that stops being true."
+msgstr "Hurrengo freskatzeak esango dizu hori egia izateari uzten badio."
+
+# Matched against installed GNOME translation catalogs.
+msgid "Update All"
+msgstr "Eguneratu dena"
+
 msgid "No updates confirmed"
 msgstr "Eguneraketarik ez da berretsi"
 
 msgid "Nothing to update"
 msgstr "Ez dago ezer eguneratzeko"
 
+#, rust-format
+msgid "{updates} · {size} to download"
+msgstr "{updates} · deskargatzeko {size}"
+
+#, rust-format
+msgid "{base} · {sources} did not answer"
+msgstr "{base} · {sources} iturburuk ez dute erantzun"
+
+#, rust-format
+msgid "{entries} entries · {updates} with an update · {size} read · {took}"
+msgstr ""
+"{entries} sarrera · {updates} eguneratzeko · {size} irakurrita · {took}"
+
+msgid "Refresh failed"
+msgstr "Freskatuak huts egin du"
+
+#, rust-format
+msgid ""
+"the refresh helper is not installed at {path}, so the catalogue cannot be "
+"rebuilt"
+msgstr ""
+"freskatze-laguntzailea ez dago {path} kokalekuan instalatuta; beraz, ezin da "
+"katalogoa berreraiki"
+
+#, rust-format
+msgid "the refresh helper exited with {status}"
+msgstr "freskatze-laguntzailea {status} egoerarekin amaitu da"
+
+#, rust-format
+msgid "{error}; the first 200 bytes were: {bytes}"
+msgstr "{error}; lehen 200 byteak hauek ziren: {bytes}"
+
+#, rust-format
+msgid "version {version} · {size} to download · {origin}"
+msgstr "{version} bertsioa · deskargatzeko {size} · {origin}"
+
+#, rust-format
+msgid "version {version} · {size} to download · {origin} · {scope}"
+msgstr "{version} bertsioa · deskargatzeko {size} · {origin} · {scope}"
+
+#, rust-format
+msgid ""
+"version {installed} installed{installation} · {available} available · {size}"
+msgstr ""
+"{installed} bertsioa instalatuta{installation} · {available} eskuragarri · "
+"{size}"
+
+#, rust-format
+msgid "version {installed} installed{installation} · {size} on disk"
+msgstr "{installed} bertsioa instalatuta{installation} · {size} diskoan"
+
+# Matched against installed GNOME translation catalogs.
+msgid "System tool"
+msgstr "Sistema-tresna"
+
+msgid "Component"
+msgstr "Osagaia"
+
 msgid "Search applications"
 msgstr "Bilatu aplikazioak"
+
+#, rust-format
+msgid ""
+"cannot reach the privileged helper ({reason}), so nothing can be installed"
+msgstr ""
+"ezin da pribilegioak dituen laguntzailearekin konektatu ({reason}); beraz, "
+"ezin da ezer instalatu"
+
+msgid "The system helper is unavailable."
+msgstr "Sistemaren laguntzailea ez dago erabilgarri."
+
+msgid "Invalid reply from the system helper."
+msgstr "Sistemaren laguntzailearen erantzuna baliogabea da."
+
+msgid "no system flatpak applications to update"
+msgstr "ez dago eguneratzeko sistemako Flatpak aplikaziorik"
+
+#, rust-format
+msgid "{count} system flatpak application updated"
+msgid_plural "{count} system flatpak applications updated"
+msgstr[0] "sistemako Flatpak aplikazio {count} eguneratu da"
+msgstr[1] "sistemako {count} Flatpak aplikazio eguneratu dira"
+
+#, rust-format
+msgid ""
+"{bus} is not on the system bus: install uflinux-software-system to make "
+"changes"
+msgstr ""
+"{bus} ez dago sistemako bus-ean: instalatu uflinux-software-system aldaketak "
+"egiteko"
 
 msgid "App store"
 msgstr "Aplikazio-denda"
@@ -407,15 +913,15 @@ msgid ""
 msgstr ""
 "Makina honetan jar daitekeen zerbaiten zerrenda bakarra, edozein "
 "erpozitoriutatik etorri arren. Iturburu bat baino gehiagok eskaintzen duen "
-"aplikazioa sarrera bakarra da non hartuko den aukeratzeko, eta sarrera honek"
-" zein iturburu erabiliko den eta zergatik adierazten du."
+"aplikazioa sarrera bakarra da non hartuko den aukeratzeko, eta sarrera honek "
+"zein iturburu erabiliko den eta zergatik adierazten du."
 
 msgid ""
 "The store answers appstream:// links. A link naming a component id, from a "
 "website or from another program, opens that application's page here rather "
 "than being handed to a browser, and the command line takes the same "
-"reference; an id this machine's catalogue does not know is answered by saying"
-" so, on the page you were already looking at."
+"reference; an id this machine's catalogue does not know is answered by "
+"saying so, on the page you were already looking at."
 msgstr ""
 "Dendetik appstream:// estekak erantzuten ditu. Webgune batetik edo beste "
 "programatik datorren osagai-bat izendatzen duen estekak, nabigatzaileari "

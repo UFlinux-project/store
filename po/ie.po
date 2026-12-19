@@ -2,6 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: uflinux-software\n"
+"Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: 2026-12-15 00:00+0000\n"
 "Last-Translator: UFLinux contributors\n"
 "Language-Team: Interlingue\n"
@@ -17,8 +18,10 @@ msgstr "omne repository respondeva"
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
 "\n"
-"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review them for installation.\n"
+"Opens the software store. A component id, or an appstream:// link naming "
+"one, opens\n"
+"that application's page. Open Alpine .apk and .flatpakref files to review "
+"them for installation.\n"
 "\n"
 "Options:\n"
 "  -h, --help           Show this help\n"
@@ -28,8 +31,10 @@ msgid ""
 msgstr ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
 "\n"
-"Aperi le magazin de software. Un id de componente, o un ligamine appstream:// que nomina un, aperi\n"
-"le pagina de ille application. Aperi files Alpine .apk e .flatpakref pro los revider pro installation.\n"
+"Aperi le magazin de software. Un id de componente, o un ligamine "
+"appstream:// que nomina un, aperi\n"
+"le pagina de ille application. Aperi files Alpine .apk e .flatpakref pro los "
+"revider pro installation.\n"
 "\n"
 "Optiones:\n"
 "  -h, --help           Monstrar iste adjuta\n"
@@ -37,17 +42,135 @@ msgstr ""
 "      --show ID        Aperi le pagina de un application\n"
 "      --install ID     Aperi ille pagina e installa le application\n"
 
+#, rust-format
+msgid "This store shows one application at a time, so {list} was left closed."
+msgstr ""
+"Ti magazin monstra un application a un vice, por to {list} restat clusset."
+
+#, rust-format
+msgid "{word} is not an option this store has; --help lists the ones it does."
+msgstr ""
+"{word} ne es un option de ti magazin; --help lista les options que il ha."
+
+#, rust-format
+msgid ""
+"{flag} names an application and needs one after it, as in {flag} "
+"org.gimp.GIMP."
+msgstr ""
+"{flag} nomina un application e besona un pos se, quam in {flag} "
+"org.gimp.GIMP."
+
+#, rust-format
+msgid "the server answered {status}"
+msgstr "li servitor respondet {status}"
+
+#, rust-format
+msgid "said {type} rather than sending a picture"
+msgstr "dict {type} plu tosto que trimpar un picture"
+
 msgid "Tasks"
 msgstr "Tascas"
 
 msgid "Loading catalogue"
 msgstr "Cargante le catalogo"
 
+#, rust-format
+msgid "Tasks · {title} · {percent}%"
+msgstr "Taches · {title} · {percent}%"
+
+#, rust-format
+msgid "Tasks · {title}"
+msgstr "Taches · {title}"
+
+msgid "Tasks · Loading catalogue"
+msgstr "Taches · Cargament del catalogue"
+
+msgid "No operations in progress"
+msgstr "Nul operations in progressu"
+
 msgid "The operation stopped unexpectedly."
 msgstr "Le operation cessava inexpectate."
 
 msgid "Could not start the operation."
 msgstr "Non poteva comenciar le operation."
+
+msgid "GNU Affero General Public License v3.0"
+msgstr "Licentie Public General de GNU Affero v3.0"
+
+msgid "GNU Affero General Public License v3.0 or later"
+msgstr "Licentie Public General de GNU Affero v3.0 o plutard"
+
+msgid "Apache License 2.0"
+msgstr "Licentie Apache 2.0"
+
+msgid "Artistic License 2.0"
+msgstr "Licentie Artistic 2.0"
+
+msgid "BSD 2-Clause License"
+msgstr "Licentie BSD con 2 Clausules"
+
+msgid "BSD 3-Clause License"
+msgstr "Licentie BSD con 3 Clausules"
+
+msgid "Creative Commons Attribution 3.0"
+msgstr "Creative Commons Attribution 3.0"
+
+msgid "Creative Commons Attribution 4.0"
+msgstr "Creative Commons Attribution 4.0"
+
+msgid "Creative Commons Zero v1.0 Universal"
+msgstr "Creative Commons Zero v1.0 Universal"
+
+msgid "Eclipse Public License 2.0"
+msgstr "Licentie Public de Eclipse 2.0"
+
+msgid "European Union Public License 1.2"
+msgstr "Licentie Public de European Union 1.2"
+
+msgid "GNU Free Documentation License 1.3 or later"
+msgstr "Licentie de Documentation Liber de GNU 1.3 o plutard"
+
+msgid "GNU General Public License v2.0"
+msgstr "Licentie Public General de GNU v2.0"
+
+msgid "GNU General Public License v2.0 or later"
+msgstr "Licentie Public General de GNU v2.0 o plutard"
+
+msgid "GNU General Public License v3.0"
+msgstr "Licentie Public General de GNU v3.0"
+
+msgid "GNU General Public License v3.0 or later"
+msgstr "Licentie Public General de GNU v3.0 o plutard"
+
+msgid "ISC License"
+msgstr "Licentie ISC"
+
+msgid "GNU Lesser General Public License v2.1"
+msgstr "Licentie Public General de GNU Minor v2.1"
+
+msgid "GNU Lesser General Public License v2.1 or later"
+msgstr "Licentie Public General de GNU Minor v2.1 o plutard"
+
+msgid "GNU Lesser General Public License v3.0"
+msgstr "Licentie Public General de GNU Minor v3.0"
+
+msgid "GNU Lesser General Public License v3.0 or later"
+msgstr "Licentie Public General de GNU Minor v3.0 o plutard"
+
+msgid "MIT License"
+msgstr "Licentie MIT"
+
+msgid "Mozilla Public License 2.0"
+msgstr "Licentie Public de Mozilla 2.0"
+
+msgid "SIL Open Font License 1.1"
+msgstr "Licentie de Tipografie Apert de SIL 1.1"
+
+msgid "Public Domain Unlicense"
+msgstr "Unlicense Dominie Public"
+
+msgid "zlib License"
+msgstr "Licentie zlib"
 
 msgid "Install from File"
 msgstr "Installar de File"
@@ -63,6 +186,9 @@ msgstr "Iste ligamine AppStream non identifica un application."
 
 msgid "Choose a local installation file."
 msgstr "Selige un file de installation local."
+
+msgid "The file inspection worker stopped."
+msgstr "Le laborator de inspection de files cessava."
 
 msgid "File Could Not Be Opened"
 msgstr "Le File Non Poteva Esser Aperite"
@@ -105,12 +231,76 @@ msgstr ""
 msgid "Installing {name}"
 msgstr "Installante {name}"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Installing"
+msgstr "Installation"
+
 #, rust-format
 msgid "{name} installed"
 msgstr "{name} installate"
 
 msgid "Refreshing installed apps"
 msgstr "Actualisar le applicationes installate"
+
+msgid "Finishing…"
+msgstr "Finalisation…"
+
+#, rust-format
+msgid "This APK is built for {architecture}."
+msgstr "Ti APK es constructet por {architecture}."
+
+#, rust-format
+msgid ""
+"Alpine package {version} ({architecture})\n"
+"Install for all users\n"
+"\n"
+"{summary}"
+msgstr ""
+"Package Alpine {version} ({architecture})\n"
+"Instalar por omni usuarios\n"
+"\n"
+"{summary}"
+
+#, rust-format
+msgid ""
+"Flatpak branch {branch}\n"
+"Install for {location}\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"Branca Flatpak {branch}\n"
+"Instalar por {location}\n"
+"\n"
+"Li installation posse adjcter ti repositorie:\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may also add this runtime repository:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Li installation posse anc adjcter ti repositorie de runtime:\n"
+"{runtime}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The runtime repository could not be reviewed:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Li repositorie de runtime ne esset examinabil:\n"
+"{runtime}"
+
+msgid "Choose an Alpine .apk or a .flatpakref file."
+msgstr "Selecte un file Alpine .apk o un .flatpakref."
 
 msgid "Toggle Sidebar"
 msgstr "Alternar le barra lateral"
@@ -141,19 +331,63 @@ msgstr "Categorias"
 msgid "Store"
 msgstr "Magasin"
 
+msgid "App Overview"
+msgstr "Visu del applicationes"
+
+msgid "Some repositories could not be refreshed. Results may be out of date."
+msgstr "Alcui repositories ne esset actualisabil. Li resultatus vell esser desuet."
+
 msgid "Retry"
 msgstr "Retentar"
+
+#, rust-format
+msgid ""
+"The preferences file could not be read, so the defaults are in use: {reason}"
+msgstr ""
+"Li file de preferenties ne esset lectionabil, por to li predefinit valures "
+"es usat: {reason}"
+
+msgid "The system service is unavailable. System-wide changes are disabled."
+msgstr "Li service del sistema ne es disponibil. Changes por li tot sistema es deactivat."
 
 msgid ""
 "This app is already installed or unavailable from the configured sources."
 msgstr ""
 "Iste application es jam installate o non disponibile del fontes configurate."
 
+#, rust-format
+msgid "No application named {name} is known to this catalogue."
+msgstr "Null application nominat {name} es conusset in ti catalog."
+
 msgid "That application is not in the catalogue any more."
 msgstr "Iste application non es plus in le catalogo."
 
+msgid "Refresh to build the catalogue."
+msgstr "Actualisa por construer li catalogue."
+
 msgid "Apps and Packages"
 msgstr "Applicationes e pacchettos"
+
+msgid "Search installed software"
+msgstr "Cercar software installat"
+
+msgid "Search apps and packages"
+msgstr "Cercar applicationes e pacches"
+
+msgid "Search apps"
+msgstr "Cercar applicationes"
+
+msgid "Search Results"
+msgstr "Resultates del sercha"
+
+# Matched against installed GNOME translation catalogs.
+#, rust-format
+msgid "Remove {name}?"
+msgstr "Remover {name}?"
+
+#, rust-format
+msgid "Remove {name} from {source}? Other installed copies will be kept."
+msgstr "Remover {name} ex {source}? Li alteri installat copies restar."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Remove"
@@ -162,14 +396,68 @@ msgstr "Remover"
 msgid "Another change is still running."
 msgstr "Un altere modification es ancora in execution."
 
+#, rust-format
+msgid "Packages: {reason}"
+msgstr "Packages: {reason}"
+
+#, rust-format
+msgid "System Flatpak: {reason}"
+msgstr "Flatpak del sistema: {reason}"
+
+msgid "no flatpak applications to update"
+msgstr "null application flatpak por actualisar"
+
+#, rust-format
+msgid "{count} flatpak application updated"
+msgid_plural "{count} flatpak applications updated"
+msgstr[0] "{count} application flatpak actualisat"
+msgstr[1] "{count} applications flatpak actualisat"
+
+#, rust-format
+msgid "flatpak: {reason}"
+msgstr "flatpak: {reason}"
+
 msgid "Something else is still running."
 msgstr "Alcun altere cosa es ancora in execution."
+
+#, rust-format
+msgid "Adding {url}"
+msgstr "Adjention de {url}"
+
+#, rust-format
+msgid "{words} · refresh the catalogue to see what it offers"
+msgstr "{words} · renovar li catalog por vider quo it offri"
+
+#, rust-format
+msgid "{url} added to your own installation"
+msgstr "{url} adjetat a tui propri installation"
+
+#, rust-format
+msgid "Removing {name}"
+msgstr "Remotion de {name}"
+
+#, rust-format
+msgid "{name} removed from your own installation"
+msgstr "{name} removet ex tui propri installation"
 
 msgid "Could not save preferences."
 msgstr "Le preferenties non poteva esser salvate."
 
+msgid "Link copied"
+msgstr "Copiat li ligament"
+
 msgid "No launcher was found for this Alpine package."
 msgstr "Nulle lanciator esseva trovate pro iste pacchetto Alpine."
+
+#, rust-format
+msgid ""
+"{apps} apps · {packages} packages · {installed} installed · {updates} "
+"updates\n"
+"{size} on disk"
+msgstr ""
+"{apps} apps · {packages} packages · {installed} installat · {updates} "
+"actualisationes\n"
+"{size} sur li disco"
 
 #, rust-format
 msgid "Catalog updated {date} at {time}"
@@ -211,11 +499,23 @@ msgstr "Sistema"
 msgid "Sound and video"
 msgstr "Sono e video"
 
+#, rust-format
+msgid "The catalogue could not be updated. {reason}"
+msgstr "Li catalog ne esset actualisabil. {reason}"
+
+msgid ""
+"One place for applications and system tools, whether they come from apk "
+"repositories or from flatpak."
+msgstr "Un loc por applicationes e instrumentes del sistema, veniente ex li repositories apk o ex li flatpak."
+
 msgid "Application"
 msgstr "Application"
 
 msgid "Open"
 msgstr "_Aperter"
+
+msgid "Copy link"
+msgstr "Copiar li ligament"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Source"
@@ -225,8 +525,19 @@ msgstr "Orígine"
 msgid "Screenshots"
 msgstr "Capturas de ecran"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Previous screenshot"
+msgstr "Capture del ecran precedent"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Next screenshot"
+msgstr "Capture del ecran sequent"
+
 msgid "About this app"
 msgstr "A proposito de iste application"
+
+msgid "Select a copy to manage it."
+msgstr "Selige un copia pro gerer la."
 
 msgid "Installed Copies"
 msgstr "Copias installate"
@@ -235,17 +546,83 @@ msgstr "Copias installate"
 msgid "Technical Details"
 msgstr "Detallies technic"
 
+msgid "Already installed from another remote"
+msgstr "Jam installate ex un altere remote"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Update"
+msgstr "Actualisar"
+
+msgid "Install Another Copy"
+msgstr "Installar un alt copie"
+
 msgid "Screenshot unavailable"
 msgstr "Captura de ecran non disponibile"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Update available"
+msgstr "Actualisation disponibil"
+
+msgid "Kind"
+msgstr "Categorie"
+
+msgid "Keywords"
+msgstr "Paroles clave"
+
+msgid "License"
+msgstr "Licentie"
+
+msgid "Homepage"
+msgstr "Pagina inicial"
+
+msgid "Commands"
+msgstr "Commandes"
+
+msgid "Packages"
+msgstr "Pacchettos"
+
+msgid "Application ID"
+msgstr "ID del application"
+
+msgid "Find your next app for UFlinux."
+msgstr "Trova tu proxime application sur UFlinux."
+
+msgid "Featured Apps"
+msgstr "Recommandat applicationes"
+
+msgid "Loading applications"
+msgstr "Cargation de applicationes"
+
+msgid "The catalogue is being read."
+msgstr "Li catalogue es essent leet."
+
 msgid "Refresh Catalogue"
 msgstr "Actualisar le catalogo"
+
+msgid "This is taking longer than usual. A mirror may be slow or offline."
+msgstr "Toi prend plu tempor quam usualmen. Un speglu posse esser lent o for del linea."
+
+msgid "No applications found"
+msgstr "Nul applicationes trovate"
+
+msgid "Try a different search or category."
+msgstr "Prova un altere perscrutation o categoria."
 
 msgid "No apps available"
 msgstr "Nulle applicationes disponibile"
 
 msgid "Refresh the catalogue or check your repositories in Manage."
 msgstr "Actualisar le catalogo o verificar tu repositories in Gestionar."
+
+msgid "Nothing installed yet"
+msgstr "Nihil installat ankora"
+
+msgid ""
+"Applications you install appear here, with the version that is on the "
+"machine."
+msgstr ""
+"Le applicationes que tu instala appare ci, con le version que es sur le "
+"machina."
 
 msgid "No Results Found"
 msgstr "Nulle resultatos trovate"
@@ -256,8 +633,19 @@ msgstr "Probar un differente recerca."
 msgid "The catalogue has not been built yet"
 msgstr "Le catalogo non ha essite construite ancora"
 
+msgid ""
+"The store reads one file that a first refresh writes. Nothing has been "
+"downloaded and nothing has been installed yet."
+msgstr "Li magazin lege un sol file que li prim renovation scribe. Nihil ha esset descargat e nihil ha esset installat yet."
+
 msgid "Build the catalogue now"
 msgstr "Construer le catalogo ora"
+
+msgid "Check for updates to build the catalogue."
+msgstr "Verfica actualisationes por reconstructer li catalogue."
+
+msgid "Press the button below to build it."
+msgstr "Pres li button sub por reconstructer it."
 
 #, rust-format
 msgid "{count} result"
@@ -318,8 +706,24 @@ msgid "At login, once you’re online. You can also refresh manually."
 msgstr ""
 "Al insession, un vice que tu es online. Tu pote anque refrescar manualmente."
 
+msgid "Managed by UFlinux · enabled"
+msgstr "Geret per UFlinux · activate"
+
+msgid "Managed by UFlinux · off"
+msgstr "Geret per UFlinux · inactiv"
+
+#, rust-format
+msgid "{key} · {origin} · managed by the system"
+msgstr "{key} · {origin} · geret per li sistema"
+
 msgid "Flatpak installs"
 msgstr "Flatpak installationes"
+
+msgid "All users"
+msgstr "Omni usatores"
+
+msgid "Only me"
+msgstr "Solmen me"
 
 msgid "Check for available updates"
 msgstr "Verificar le actualisationes disponibile"
@@ -327,14 +731,111 @@ msgstr "Verificar le actualisationes disponibile"
 msgid "Check for updates"
 msgstr "Verificar le actualisationes"
 
+msgid "Everything is up to date"
+msgstr "Tot es actualisat"
+
+msgid "The next refresh will tell you if that stops being true."
+msgstr "Le proxime actualisation te dice si to cessa de esser ver."
+
+# Matched against installed GNOME translation catalogs.
+msgid "Update All"
+msgstr "Actualisar tot"
+
 msgid "No updates confirmed"
 msgstr "Nulle actualisationes confirmate"
 
 msgid "Nothing to update"
 msgstr "Nihil a actualisar"
 
+#, rust-format
+msgid "{updates} · {size} to download"
+msgstr "{updates} · {size} a descargar"
+
+#, rust-format
+msgid "{base} · {sources} did not answer"
+msgstr "{base} · {sources} ne respondet"
+
+#, rust-format
+msgid "{entries} entries · {updates} with an update · {size} read · {took}"
+msgstr ""
+"{entries} intratas · {updates} con un actualisation · {size} lect · {took}"
+
+msgid "Refresh failed"
+msgstr "Actualisation ne successet"
+
+#, rust-format
+msgid ""
+"the refresh helper is not installed at {path}, so the catalogue cannot be "
+"rebuilt"
+msgstr ""
+"li adjutor de renovation ne es installat in {path}, por to li catalog ne "
+"posse essar reconstruct"
+
+#, rust-format
+msgid "the refresh helper exited with {status}"
+msgstr "li adjutor de renovation exivet con {status}"
+
+#, rust-format
+msgid "{error}; the first 200 bytes were: {bytes}"
+msgstr "{error}; li unesim 200 bytes esset: {bytes}"
+
+#, rust-format
+msgid "version {version} · {size} to download · {origin}"
+msgstr "version {version} · {size} por descargar · {origin}"
+
+#, rust-format
+msgid "version {version} · {size} to download · {origin} · {scope}"
+msgstr "version {version} · {size} por descargar · {origin} · {scope}"
+
+#, rust-format
+msgid ""
+"version {installed} installed{installation} · {available} available · {size}"
+msgstr ""
+"version {installed} installat{installation} · {available} disponibil · {size}"
+
+#, rust-format
+msgid "version {installed} installed{installation} · {size} on disk"
+msgstr "version {installed} installat{installation} · {size} sur li disco"
+
+# Matched against installed GNOME translation catalogs.
+msgid "System tool"
+msgstr "Utile del sistema"
+
+msgid "Component"
+msgstr "Componente"
+
 msgid "Search applications"
 msgstr "Recercar applicationes"
+
+#, rust-format
+msgid ""
+"cannot reach the privileged helper ({reason}), so nothing can be installed"
+msgstr ""
+"on ne posse atinger li adjutor privilegiat ({reason}), por to null posse "
+"essar installat"
+
+msgid "The system helper is unavailable."
+msgstr "Le adjutor de systema non es disponibile."
+
+msgid "Invalid reply from the system helper."
+msgstr "Respons non valide del adjutor de systema."
+
+msgid "no system flatpak applications to update"
+msgstr "null application flatpak del sistema por actualisar"
+
+#, rust-format
+msgid "{count} system flatpak application updated"
+msgid_plural "{count} system flatpak applications updated"
+msgstr[0] "{count} application flatpak del sistema actualisat"
+msgstr[1] "{count} applications flatpak del sistema actualisat"
+
+#, rust-format
+msgid ""
+"{bus} is not on the system bus: install uflinux-software-system to make "
+"changes"
+msgstr ""
+"{bus} ne es sur li bus del sistema: instala uflinux-software-system por fac "
+"changes"
 
 msgid "App store"
 msgstr "Magasin de applicationes"
@@ -343,8 +844,7 @@ msgid "Find, install and update applications"
 msgstr "Trovar, instalar e actualisar applicationes"
 
 msgid "app;store;install;update;upgrade;package;software;repository;"
-msgstr ""
-"application;magasin;installar;actualisar;promover;paccage;programmas;repositoria;"
+msgstr "application;magasin;installar;actualisar;promover;paccage;programmas;repositoria;"
 
 msgid "Install applications and the packages they need"
 msgstr "Instalar applicationes e le pacchettos que illes necessita"
@@ -408,15 +908,14 @@ msgid ""
 "The store answers appstream:// links. A link naming a component id, from a "
 "website or from another program, opens that application's page here rather "
 "than being handed to a browser, and the command line takes the same "
-"reference; an id this machine's catalogue does not know is answered by saying"
-" so, on the page you were already looking at."
+"reference; an id this machine's catalogue does not know is answered by "
+"saying so, on the page you were already looking at."
 msgstr ""
 "Le magazin responde a ligamines appstream://. Un ligamine que nomina un id "
 "de componente, de un sito web o de un altere programma, aperi le pagina de "
 "ille application hic in vice de esser date a un navigator, e le linea de "
 "commando prende le mesme referentia; un id que le catalogo de iste machina "
-"non cognosce es respondite per dicer lo, sur le pagina que tu jam "
-"reguardava."
+"non cognosce es respondite per dicer lo, sur le pagina que tu jam reguardava."
 
 msgid ""
 "Search over the apk repositories in /etc/apk/repositories and over the "
@@ -449,8 +948,8 @@ msgid ""
 "A per-application choice of source, and an ordered list of sources for "
 "everything else"
 msgstr ""
-"Un election de fonte per application, e un lista ordinate de fontes pro tote"
-" le resto"
+"Un election de fonte per application, e un lista ordinate de fontes pro tote "
+"le resto"
 
 msgid ""
 "System tools and libraries kept out of the way, since neither is a thing a "

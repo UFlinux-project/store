@@ -2,6 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: uflinux-software\n"
+"Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: 2026-12-15 00:00+0000\n"
 "Last-Translator: UFLinux contributors\n"
 "Language-Team: Turkish\n"
@@ -17,8 +18,10 @@ msgstr "her depo yanıt verdi"
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
 "\n"
-"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review them for installation.\n"
+"Opens the software store. A component id, or an appstream:// link naming "
+"one, opens\n"
+"that application's page. Open Alpine .apk and .flatpakref files to review "
+"them for installation.\n"
 "\n"
 "Options:\n"
 "  -h, --help           Show this help\n"
@@ -28,8 +31,10 @@ msgid ""
 msgstr ""
 "Kullanım: uflinux-software [SEÇENEK…] [appstream://COMPONENT | DOSYA…]\n"
 "\n"
-"Yazılım mağazasını açar. Bir bileşen kimliği veya birini adlandıran appstream:// bağlantısı,\n"
-"o uygulamanın sayfasını açar. Kurulum için incelemek üzere Alpine .apk ve .flatpakref dosyalarını açın.\n"
+"Yazılım mağazasını açar. Bir bileşen kimliği veya birini adlandıran "
+"appstream:// bağlantısı,\n"
+"o uygulamanın sayfasını açar. Kurulum için incelemek üzere Alpine .apk "
+"ve .flatpakref dosyalarını açın.\n"
 "\n"
 "Seçenekler:\n"
 "  -h, --help           Bu yardımı göster\n"
@@ -37,17 +42,137 @@ msgstr ""
 "      --show KİMLİK        Bir uygulamanın sayfasını aç\n"
 "      --install KİMLİK     O sayfa aç ve uygulamayı kur\n"
 
+#, rust-format
+msgid "This store shows one application at a time, so {list} was left closed."
+msgstr ""
+"Bu mağaza aynı anda tek uygulama gösterir; bu nedenle {list} kapalı "
+"bırakıldı."
+
+#, rust-format
+msgid "{word} is not an option this store has; --help lists the ones it does."
+msgstr ""
+"{word} bu mağazanın desteklediği bir seçenek değil; desteklenenler --help "
+"içinde listelenir."
+
+#, rust-format
+msgid ""
+"{flag} names an application and needs one after it, as in {flag} "
+"org.gimp.GIMP."
+msgstr ""
+"{flag} bir uygulama belirtir ve ardından bir ad gelmelidir; örneğin {flag} "
+"org.gimp.GIMP."
+
+#, rust-format
+msgid "the server answered {status}"
+msgstr "sunucu {status} yanıtını verdi"
+
+#, rust-format
+msgid "said {type} rather than sending a picture"
+msgstr "resim göndermek yerine {type} dedi"
+
 msgid "Tasks"
 msgstr "Görevler"
 
 msgid "Loading catalogue"
 msgstr "Katalog yükleniyor"
 
+#, rust-format
+msgid "Tasks · {title} · {percent}%"
+msgstr "Görevler · {title} · {percent}%"
+
+#, rust-format
+msgid "Tasks · {title}"
+msgstr "Görevler · {title}"
+
+msgid "Tasks · Loading catalogue"
+msgstr "Görevler · Katalog yükleniyor"
+
+msgid "No operations in progress"
+msgstr "Devam eden işlem yok"
+
 msgid "The operation stopped unexpectedly."
 msgstr "İşlem beklenmedik şekilde durdu."
 
 msgid "Could not start the operation."
 msgstr "İşlem başlatılamadı."
+
+msgid "GNU Affero General Public License v3.0"
+msgstr "GNU Affero Genel Kamu Lisansı v3.0"
+
+msgid "GNU Affero General Public License v3.0 or later"
+msgstr "GNU Affero Genel Kamu Lisansı v3.0 veya sonrası"
+
+msgid "Apache License 2.0"
+msgstr "Lisans Apache 2.0"
+
+msgid "Artistic License 2.0"
+msgstr "Lisans Artistic 2.0"
+
+msgid "BSD 2-Clause License"
+msgstr "2 Maddeli BSD Lisansı"
+
+msgid "BSD 3-Clause License"
+msgstr "3 Maddeli BSD Lisansı"
+
+msgid "Creative Commons Attribution 3.0"
+msgstr "Creative Commons Atıf 3.0"
+
+msgid "Creative Commons Attribution 4.0"
+msgstr "Creative Commons Atıf 4.0"
+
+msgid "Creative Commons Zero v1.0 Universal"
+msgstr "Creative Commons Zero v1.0 Evrensel"
+
+msgid "Eclipse Public License 2.0"
+msgstr "Eclipse Kamu Lisansı 2.0"
+
+msgid "European Union Public License 1.2"
+msgstr "European Union Kamu Lisansı 1.2"
+
+msgid "GNU Free Documentation License 1.3 or later"
+msgstr "GNU Özgür Belgeleme Lisansı 1.3 veya sonrası"
+
+msgid "GNU General Public License v2.0"
+msgstr "GNU Genel Kamu Lisansı v2.0"
+
+msgid "GNU General Public License v2.0 or later"
+msgstr "GNU Genel Kamu Lisansı v2.0 veya sonrası"
+
+msgid "GNU General Public License v3.0"
+msgstr "GNU Genel Kamu Lisansı v3.0"
+
+msgid "GNU General Public License v3.0 or later"
+msgstr "GNU Genel Kamu Lisansı v3.0 veya sonrası"
+
+msgid "ISC License"
+msgstr "Lisans ISC"
+
+msgid "GNU Lesser General Public License v2.1"
+msgstr "GNU Daha Az Genel Kamu Lisansı v2.1"
+
+msgid "GNU Lesser General Public License v2.1 or later"
+msgstr "GNU Daha Az Genel Kamu Lisansı v2.1 veya sonrası"
+
+msgid "GNU Lesser General Public License v3.0"
+msgstr "GNU Daha Az Genel Kamu Lisansı v3.0"
+
+msgid "GNU Lesser General Public License v3.0 or later"
+msgstr "GNU Daha Az Genel Kamu Lisansı v3.0 veya sonrası"
+
+msgid "MIT License"
+msgstr "Lisans MIT"
+
+msgid "Mozilla Public License 2.0"
+msgstr "Mozilla Kamu Lisansı 2.0"
+
+msgid "SIL Open Font License 1.1"
+msgstr "SIL Açık Yazı Tipi Lisansı 1.1"
+
+msgid "Public Domain Unlicense"
+msgstr "Kamuya Açık Alan Unlicense"
+
+msgid "zlib License"
+msgstr "Lisans zlib"
 
 msgid "Install from File"
 msgstr "Dosyadan Kur"
@@ -63,6 +188,9 @@ msgstr "Bu AppStream bağlantısı bir uygulamayı tanımlamıyor."
 
 msgid "Choose a local installation file."
 msgstr "Yerel bir kurulum dosyası seçin."
+
+msgid "The file inspection worker stopped."
+msgstr "Dosya inceleme işçisi durdu."
 
 msgid "File Could Not Be Opened"
 msgstr "Dosya Açılamadı"
@@ -90,8 +218,8 @@ msgid ""
 "access. Continue only if you trust its origin. Any dependencies must already "
 "be installed."
 msgstr ""
-"Alpine bu imzayı doğrulayamadı. Kurulum, pakete sistem erişimi verir. Sadece"
-" kaynağına güveniyorsanız devam edin. Bağımlılıkların zaten kurulu olması "
+"Alpine bu imzayı doğrulayamadı. Kurulum, pakete sistem erişimi verir. Sadece "
+"kaynağına güveniyorsanız devam edin. Bağımlılıkların zaten kurulu olması "
 "gerekir."
 
 msgid "Install Unverified Package"
@@ -105,12 +233,76 @@ msgstr ""
 msgid "Installing {name}"
 msgstr "{name} kuruluyor"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Installing"
+msgstr "Yükleniyor"
+
 #, rust-format
 msgid "{name} installed"
 msgstr "{name} kuruldu"
 
 msgid "Refreshing installed apps"
 msgstr "Yüklü uygulamalar yenileniyor"
+
+msgid "Finishing…"
+msgstr "Tamamlanıyor…"
+
+#, rust-format
+msgid "This APK is built for {architecture}."
+msgstr "Bu APK {architecture} için derlenmiştir."
+
+#, rust-format
+msgid ""
+"Alpine package {version} ({architecture})\n"
+"Install for all users\n"
+"\n"
+"{summary}"
+msgstr ""
+"Alpine paketi {version} ({architecture})\n"
+"Tüm kullanıcılar için yükle\n"
+"\n"
+"{summary}"
+
+#, rust-format
+msgid ""
+"Flatpak branch {branch}\n"
+"Install for {location}\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"Flatpak dalı {branch}\n"
+"{location} için yükle\n"
+"\n"
+"Yükleme şu depoyu ekleyebilir:\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may also add this runtime repository:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Yükleme şu çalışma zamanı deposunu da ekleyebilir:\n"
+"{runtime}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The runtime repository could not be reviewed:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Çalışma zamanı deposu incelenemedi:\n"
+"{runtime}"
+
+msgid "Choose an Alpine .apk or a .flatpakref file."
+msgstr "Bir Alpine .apk veya .flatpakref dosyası seçin."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Toggle Sidebar"
@@ -142,19 +334,63 @@ msgstr "Kategoriler"
 msgid "Store"
 msgstr "Mağaza"
 
+msgid "App Overview"
+msgstr "Uygulama Özeti"
+
+msgid "Some repositories could not be refreshed. Results may be out of date."
+msgstr "Bazı depolar yenilenemedi. Sonuçlar güncel olmayabilir."
+
 msgid "Retry"
 msgstr "Tekrar Dene"
+
+#, rust-format
+msgid ""
+"The preferences file could not be read, so the defaults are in use: {reason}"
+msgstr ""
+"Tercihler dosyası okunamadı; bu nedenle varsayılanlar kullanılıyor: {reason}"
+
+msgid "The system service is unavailable. System-wide changes are disabled."
+msgstr "Sistem hizmeti kullanılamıyor. Sistem geneli değişiklikler devre dışı."
 
 msgid ""
 "This app is already installed or unavailable from the configured sources."
 msgstr ""
 "Bu uygulama zaten yüklü veya yapılandırılan kaynaklardan kullanılamıyor."
 
+#, rust-format
+msgid "No application named {name} is known to this catalogue."
+msgstr "Bu katalogda {name} adlı bir uygulama bulunmuyor."
+
 msgid "That application is not in the catalogue any more."
 msgstr "Bu uygulama artık kataloğunda yer almıyor."
 
+msgid "Refresh to build the catalogue."
+msgstr "Kataloğu oluşturmak için yenileyin."
+
 msgid "Apps and Packages"
 msgstr "Uygulamalar ve Paketler"
+
+msgid "Search installed software"
+msgstr "Yüklü yazılım ara"
+
+msgid "Search apps and packages"
+msgstr "Uygulama ve paket ara"
+
+msgid "Search apps"
+msgstr "Uygulama ara"
+
+msgid "Search Results"
+msgstr "Arama Sonuçları"
+
+# Matched against installed GNOME translation catalogs.
+#, rust-format
+msgid "Remove {name}?"
+msgstr "{name} kaldırılsın mı?"
+
+#, rust-format
+msgid "Remove {name} from {source}? Other installed copies will be kept."
+msgstr ""
+"{name}, {source} kaynağından kaldırılsın mı? Yüklü diğer kopyalar korunacak."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Remove"
@@ -163,14 +399,68 @@ msgstr "Kaldır"
 msgid "Another change is still running."
 msgstr "Başka bir değişiklik hâlâ çalışıyor."
 
+#, rust-format
+msgid "Packages: {reason}"
+msgstr "Paketler: {reason}"
+
+#, rust-format
+msgid "System Flatpak: {reason}"
+msgstr "Sistem Flatpak: {reason}"
+
+msgid "no flatpak applications to update"
+msgstr "güncellenecek flatpak uygulaması yok"
+
+#, rust-format
+msgid "{count} flatpak application updated"
+msgid_plural "{count} flatpak applications updated"
+msgstr[0] "{count} flatpak uygulaması güncellendi"
+msgstr[1] "{count} flatpak uygulaması güncellendi"
+
+#, rust-format
+msgid "flatpak: {reason}"
+msgstr "flatpak: {reason}"
+
 msgid "Something else is still running."
 msgstr "Başka bir işlem hâlâ çalışıyor."
+
+#, rust-format
+msgid "Adding {url}"
+msgstr "{url} ekleniyor"
+
+#, rust-format
+msgid "{words} · refresh the catalogue to see what it offers"
+msgstr "{words} · sunduklarını görmek için kataloğu yenileyin"
+
+#, rust-format
+msgid "{url} added to your own installation"
+msgstr "{url} kişisel kurulumunuza eklendi"
+
+#, rust-format
+msgid "Removing {name}"
+msgstr "{name} kaldırılıyor"
+
+#, rust-format
+msgid "{name} removed from your own installation"
+msgstr "{name} kişisel kurulumunuzdan kaldırıldı"
 
 msgid "Could not save preferences."
 msgstr "Tercihler kaydedilemedi."
 
+msgid "Link copied"
+msgstr "Bağlantı kopyalandı"
+
 msgid "No launcher was found for this Alpine package."
 msgstr "Bu Alpine paketi için başlatıcı bulunamadı."
+
+#, rust-format
+msgid ""
+"{apps} apps · {packages} packages · {installed} installed · {updates} "
+"updates\n"
+"{size} on disk"
+msgstr ""
+"{apps} uygulama · {packages} paket · {installed} yüklü · {updates} "
+"güncelleme\n"
+"Diskte {size}"
 
 #, rust-format
 msgid "Catalog updated {date} at {time}"
@@ -213,12 +503,24 @@ msgstr "Sistem"
 msgid "Sound and video"
 msgstr "Ses ve video"
 
+#, rust-format
+msgid "The catalogue could not be updated. {reason}"
+msgstr "Katalog güncellenemedi. {reason}"
+
+msgid ""
+"One place for applications and system tools, whether they come from apk "
+"repositories or from flatpak."
+msgstr "apk depolarından ya da flatpak'tan gelmesi fark etmeksizin, uygulamalar ve sistem araçları için tek yer."
+
 # Matched against installed GNOME translation catalogs.
 msgid "Application"
 msgstr "Uygulama"
 
 msgid "Open"
 msgstr "_Aç"
+
+msgid "Copy link"
+msgstr "Bağlantıyı kopyala"
 
 msgid "Source"
 msgstr "Kaynak"
@@ -227,8 +529,19 @@ msgstr "Kaynak"
 msgid "Screenshots"
 msgstr "Ekran Görüntüleri"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Previous screenshot"
+msgstr "Önceki ekran görüntüsü"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Next screenshot"
+msgstr "Sonraki ekran görüntüsü"
+
 msgid "About this app"
 msgstr "Bu uygulama hakkında"
+
+msgid "Select a copy to manage it."
+msgstr "Yönetmek için bir kopya seç."
 
 msgid "Installed Copies"
 msgstr "Kurulu Kopyalar"
@@ -236,17 +549,83 @@ msgstr "Kurulu Kopyalar"
 msgid "Technical Details"
 msgstr "Teknik Detaylar"
 
+msgid "Already installed from another remote"
+msgstr "Başka bir uzaktan konumdan zaten yüklü"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Update"
+msgstr "Güncelle"
+
+msgid "Install Another Copy"
+msgstr "Başka Bir Kopya Kur"
+
 msgid "Screenshot unavailable"
 msgstr "Ekran görüntüsü kullanılamıyor"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Update available"
+msgstr "Güncelleme var"
+
+msgid "Kind"
+msgstr "Tür"
+
+msgid "Keywords"
+msgstr "Anahtar sözcükler"
+
+msgid "License"
+msgstr "Lisans"
+
+msgid "Homepage"
+msgstr "Ana sayfa"
+
+msgid "Commands"
+msgstr "Komutlar"
+
+msgid "Packages"
+msgstr "Paketler"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Application ID"
+msgstr "Uygulama kimliği"
+
+msgid "Find your next app for UFlinux."
+msgstr "UFlinux için sıradaki uygulamanızı bulun."
+
+msgid "Featured Apps"
+msgstr "Öne Çıkan Uygulamalar"
+
+msgid "Loading applications"
+msgstr "Uygulamalar yükleniyor"
+
+msgid "The catalogue is being read."
+msgstr "Katalog okunuyor."
+
 msgid "Refresh Catalogue"
 msgstr "Kataloğu Yenile"
+
+msgid "This is taking longer than usual. A mirror may be slow or offline."
+msgstr "Her zamankinden uzun sürüyor. Bir ayna yavaş ya da çevrimdışı olabilir."
+
+msgid "No applications found"
+msgstr "Uygulama bulunamadı"
+
+msgid "Try a different search or category."
+msgstr "Farklı bir arama veya kategori deneyin."
 
 msgid "No apps available"
 msgstr "Kullanılabilir uygulama yok"
 
 msgid "Refresh the catalogue or check your repositories in Manage."
 msgstr "Kataloğu yenileyin veya Yönet bölümünde depolarınızı kontrol edin."
+
+msgid "Nothing installed yet"
+msgstr "Henüz bir şey kurulmadı"
+
+msgid ""
+"Applications you install appear here, with the version that is on the "
+"machine."
+msgstr ""
+"Kurduğunuz uygulamalar, makinede bulunan sürümüyle birlikte burada görünür."
 
 msgid "No Results Found"
 msgstr "Sonuç Bulunamadı"
@@ -257,8 +636,19 @@ msgstr "Farklı bir arama deneyin."
 msgid "The catalogue has not been built yet"
 msgstr "Katalog henüz oluşturulmadı"
 
+msgid ""
+"The store reads one file that a first refresh writes. Nothing has been "
+"downloaded and nothing has been installed yet."
+msgstr "Mağaza, ilk yenilemenin yazdığı tek bir dosyayı okur. Henüz hiçbir şey indirilmedi ve kurulmadı."
+
 msgid "Build the catalogue now"
 msgstr "Kataloğu şimdi oluştur"
+
+msgid "Check for updates to build the catalogue."
+msgstr "Kataloğu oluşturmak için güncellemeleri denetle."
+
+msgid "Press the button below to build it."
+msgstr "Oluşturmak için aşağıdaki düğmeye basın."
 
 #, rust-format
 msgid "{count} result"
@@ -318,8 +708,24 @@ msgstr ""
 "Giriş yaparken, çevrimiçi olduğunuzda. Ayrıca manuel olarak "
 "yenileyebilirsiniz."
 
+msgid "Managed by UFlinux · enabled"
+msgstr "UFlinux tarafından yönetiliyor · etkin"
+
+msgid "Managed by UFlinux · off"
+msgstr "UFlinux tarafından yönetiliyor · kapalı"
+
+#, rust-format
+msgid "{key} · {origin} · managed by the system"
+msgstr "{key} · {origin} · sistem tarafından yönetiliyor"
+
 msgid "Flatpak installs"
 msgstr "Flatpak kurulumları"
+
+msgid "All users"
+msgstr "Tüm kullanıcılar"
+
+msgid "Only me"
+msgstr "Yalnızca ben"
 
 msgid "Check for available updates"
 msgstr "Mevcut güncellemeleri kontrol et"
@@ -327,14 +733,108 @@ msgstr "Mevcut güncellemeleri kontrol et"
 msgid "Check for updates"
 msgstr "Güncellemeleri kontrol et"
 
+msgid "Everything is up to date"
+msgstr "Her şey güncel"
+
+msgid "The next refresh will tell you if that stops being true."
+msgstr "Sonraki yenilemede bunun değişip değişmediğini anlayacaksınız."
+
+# Matched against installed GNOME translation catalogs.
+msgid "Update All"
+msgstr "Tümünü Güncelle"
+
 msgid "No updates confirmed"
 msgstr "Güncelleme onaylanmadı"
 
 msgid "Nothing to update"
 msgstr "Güncellenecek bir şey yok"
 
+#, rust-format
+msgid "{updates} · {size} to download"
+msgstr "{updates} · indirilecek {size}"
+
+#, rust-format
+msgid "{base} · {sources} did not answer"
+msgstr "{base} · {sources} yanıt vermedi"
+
+#, rust-format
+msgid "{entries} entries · {updates} with an update · {size} read · {took}"
+msgstr "{entries} kayıt · {updates} güncellenebilir · {size} okundu · {took}"
+
+msgid "Refresh failed"
+msgstr "Yenileme başarısız"
+
+#, rust-format
+msgid ""
+"the refresh helper is not installed at {path}, so the catalogue cannot be "
+"rebuilt"
+msgstr ""
+"yenileme yardımcısı {path} konumunda yüklü değil; bu nedenle katalog yeniden "
+"oluşturulamıyor"
+
+#, rust-format
+msgid "the refresh helper exited with {status}"
+msgstr "yenileme yardımcısı {status} koduyla çıktı"
+
+#, rust-format
+msgid "{error}; the first 200 bytes were: {bytes}"
+msgstr "{error}; ilk 200 bayt: {bytes}"
+
+#, rust-format
+msgid "version {version} · {size} to download · {origin}"
+msgstr "sürüm {version} · indirilecek {size} · {origin}"
+
+#, rust-format
+msgid "version {version} · {size} to download · {origin} · {scope}"
+msgstr "sürüm {version} · indirilecek {size} · {origin} · {scope}"
+
+#, rust-format
+msgid ""
+"version {installed} installed{installation} · {available} available · {size}"
+msgstr "{installed} sürümü yüklü{installation} · {available} mevcut · {size}"
+
+#, rust-format
+msgid "version {installed} installed{installation} · {size} on disk"
+msgstr "{installed} sürümü yüklü{installation} · diskte {size}"
+
+msgid "System tool"
+msgstr "Sistem aracı"
+
+msgid "Component"
+msgstr "Bileşen"
+
 msgid "Search applications"
 msgstr "Uygulamaları ara"
+
+#, rust-format
+msgid ""
+"cannot reach the privileged helper ({reason}), so nothing can be installed"
+msgstr ""
+"yetkili yardımcıya ({reason}) ulaşılamıyor; bu nedenle hiçbir şey "
+"yüklenemiyor"
+
+msgid "The system helper is unavailable."
+msgstr "Sistem yardımcısı kullanılamıyor."
+
+msgid "Invalid reply from the system helper."
+msgstr "Sistem yardımcısından geçersiz yanıt."
+
+msgid "no system flatpak applications to update"
+msgstr "güncellenecek sistem flatpak uygulaması yok"
+
+#, rust-format
+msgid "{count} system flatpak application updated"
+msgid_plural "{count} system flatpak applications updated"
+msgstr[0] "{count} sistem flatpak uygulaması güncellendi"
+msgstr[1] "{count} sistem flatpak uygulaması güncellendi"
+
+#, rust-format
+msgid ""
+"{bus} is not on the system bus: install uflinux-software-system to make "
+"changes"
+msgstr ""
+"{bus} sistem veri yolunda değil: değişiklik yapmak için uflinux-software-"
+"system paketini yükleyin"
 
 msgid "App store"
 msgstr "Uygulama mağazası"
@@ -406,8 +906,8 @@ msgid ""
 "The store answers appstream:// links. A link naming a component id, from a "
 "website or from another program, opens that application's page here rather "
 "than being handed to a browser, and the command line takes the same "
-"reference; an id this machine's catalogue does not know is answered by saying"
-" so, on the page you were already looking at."
+"reference; an id this machine's catalogue does not know is answered by "
+"saying so, on the page you were already looking at."
 msgstr ""
 "Mağaza appstream:// bağlantılarına yanıt verir. Bir bileşen kimliği "
 "adlandıran bir bağlantı, bir web sitesinden veya başka bir programdan, "
@@ -433,8 +933,8 @@ msgid ""
 "A flatpak application can instead be installed for the current user only, in "
 "that user's own installation, with no authorisation asked for"
 msgstr ""
-"Bir flatpak uygulaması, yetkilendirme istenmeden, yalnızca geçerli kullanıcı"
-" için, o kullanıcının kendi kurulumuna kurulabilir"
+"Bir flatpak uygulaması, yetkilendirme istenmeden, yalnızca geçerli kullanıcı "
+"için, o kullanıcının kendi kurulumuna kurulabilir"
 
 msgid "An updates page listing what has a newer version and where from"
 msgstr ""

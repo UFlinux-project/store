@@ -32,6 +32,10 @@ pub struct RowList {
     can_load: Rc<Cell<bool>>,
     check_scroll: Rc<dyn Fn()>,
     not_built: adw::StatusPage,
+    /// The way out of the "no results" page: what it does, and whether this answer has a
+    /// wider question to fall back to. See [`RowList::on_widen`] and [`RowList::set_widening`].
+    widen: gtk::Button,
+    widening: Cell<bool>,
     page_refresh_button: bool,
     searching: Cell<bool>,
 }
@@ -176,22 +180,31 @@ impl RowList {
         scrolled.connect_map(move |_| check());
 
         let empty = adw::StatusPage::new();
-        empty.set_title(empty_title);
-        empty.set_description(Some(empty_description));
+        empty.set_title(&crate::tr(empty_title));
+        empty.set_description(Some(&crate::tr(empty_description)));
         empty.set_icon_name(Some("system-search-symbolic"));
         stack.add_named(&empty, Some("empty"));
         let no_match = adw::StatusPage::new();
         no_match.set_icon_name(Some("system-search-symbolic"));
         no_match.set_title(&crate::tr("No Results Found"));
         no_match.set_description(Some(&crate::tr("Try a different search.")));
+        // An empty answer is only a dead end when there is nothing wider to ask, so this
+        // starts hidden: a page that has a wider question says so with
+        // [`RowList::set_widening`] before its answer is applied. The explore list does,
+        // because a search over applications can still find the package underneath one.
+        let widen = gtk::Button::with_label(&crate::tr("Show Packages"));
+        widen.add_css_class("flat");
+        widen.set_halign(gtk::Align::Center);
+        widen.set_visible(false);
+        no_match.set_child(Some(&widen));
         stack.add_named(&no_match, Some("no-match"));
 
         let not_built = adw::StatusPage::new();
         not_built.set_title(&crate::tr("The catalogue has not been built yet"));
-        not_built.set_description(Some(
+        not_built.set_description(Some(&crate::tr(crate::ui::mark(
             "The store reads one file that a first refresh writes. Nothing has been downloaded \
              and nothing has been installed yet.",
-        ));
+        ))));
         not_built.set_icon_name(Some("software-update-available-symbolic"));
         let button = gtk::Button::with_label(&crate::tr("Build the catalogue now"));
         button.set_halign(gtk::Align::Center);
@@ -213,6 +226,8 @@ impl RowList {
             can_load,
             check_scroll,
             not_built,
+            widen,
+            widening: Cell::new(false),
             page_refresh_button: false,
             searching: Cell::new(false),
         }
@@ -234,6 +249,20 @@ impl RowList {
         self.adjustment.set_value(0.0);
     }
 
+    /// Whether an empty answer has a wider question to fall back to. The store says so
+    /// when it asks: a search that looked only among applications can still find the
+    /// package underneath one, and a search that already looked at everything cannot.
+    pub fn set_widening(&self, widening: bool) {
+        self.widening.set(widening);
+    }
+
+    /// What the "no results" page's button does. Wiring it is what turns that page from a
+    /// dead end into a choice; a list with nothing wider to look at never wires it and so
+    /// never shows the button.
+    pub fn on_widen(&mut self, on_widen: impl Fn() + 'static) {
+        self.widen.connect_clicked(move |_| on_widen());
+    }
+
     pub fn set_rows(&self, reply: &worker::Reply) {
         let worker::Reply::Rows {
             rows,
@@ -248,14 +277,15 @@ impl RowList {
         };
         self.can_load.set(false);
         if let Some(problem) = problem {
-            self.not_built.set_description(Some(&format!(
-                "{problem}. {}",
-                if self.page_refresh_button {
-                    "Check for updates to build the catalogue."
-                } else {
-                    "Press the button below to build it."
-                }
-            )));
+            // The problem is a sentence the worker already wrote in the user's language; the
+            // way out of it is ours to say, and used to be English in every locale.
+            let next = crate::tr(if self.page_refresh_button {
+                crate::ui::mark("Check for updates to build the catalogue.")
+            } else {
+                crate::ui::mark("Press the button below to build it.")
+            });
+            self.not_built
+                .set_description(Some(&format!("{problem}. {next}")));
             self.stack.set_visible_child_name("not-built");
             self.heading.set_visible(false);
             return;
@@ -264,6 +294,7 @@ impl RowList {
             // Cleared even though it is not visible: a list that kept rows under an empty page
             // would count them as held the next time an answer is applied.
             self.rows.remove_all();
+            self.widen.set_visible(self.widening.get());
             self.stack.set_visible_child_name(if self.searching.get() {
                 "no-match"
             } else {
@@ -274,7 +305,7 @@ impl RowList {
         }
         let additions: Vec<_> = rows.iter().cloned().map(crate::ui::row::Row::new).collect();
         if *pages == 1 {
-            self.rows.splice(0, self.rows.n_items(), &additions);
+            resync(&self.rows, &additions);
         } else {
             self.rows.splice(self.rows.n_items(), 0, &additions);
         }
@@ -286,6 +317,53 @@ impl RowList {
         let check = self.check_scroll.clone();
         glib::idle_add_local_once(move || check());
     }
+}
+
+/// Replaces a list's contents with `additions`, touching only the middle that differs.
+///
+/// A browse or search reply is usually the same list with a row added, dropped or moved,
+/// and a whole-list splice tells the view that every item is new: each visible row
+/// rebinds, its labels are reassigned, its artwork is fetched again, and a list that was
+/// two screens down loses what was under it. Keeping the shared prefix and suffix — the
+/// most a list of freshly created objects can compare on, since the objects themselves
+/// are new each time — means the rows that did not change are not told they did.
+fn resync(rows: &gio::ListStore, additions: &[crate::ui::row::Row]) {
+    let held = rows.n_items() as usize;
+    let comparable = additions.len().min(held);
+    let mut prefix = 0;
+    while prefix < comparable && same_at(rows, additions, prefix, prefix) {
+        prefix += 1;
+    }
+    let mut suffix = 0;
+    while suffix < comparable - prefix
+        && same_at(
+            rows,
+            additions,
+            held - 1 - suffix,
+            additions.len() - 1 - suffix,
+        )
+    {
+        suffix += 1;
+    }
+    let removed = held - prefix - suffix;
+    let inserted = &additions[prefix..additions.len() - suffix];
+    if removed == 0 && inserted.is_empty() {
+        return;
+    }
+    rows.splice(prefix as u32, removed as u32, inserted);
+}
+
+/// Whether the row held at `position` and the one wanted at `wanted` show the same thing.
+fn same_at(
+    rows: &gio::ListStore,
+    additions: &[crate::ui::row::Row],
+    position: usize,
+    wanted: usize,
+) -> bool {
+    let next = additions[wanted].data();
+    rows.item(position as u32)
+        .and_downcast::<crate::ui::row::Row>()
+        .is_some_and(|row| row.same_as(&next))
 }
 
 /// The line above a list, saying how much of the answer is on screen.
@@ -312,7 +390,7 @@ fn heading_for(which: Which, total: usize, shown: usize) -> String {
     }
 }
 
-fn trn(one: &str, many: &str, count: u32) -> String {
+pub(crate) fn trn(one: &str, many: &str, count: u32) -> String {
     gettextrs::dngettext("uflinux-software", one, many, count)
 }
 
@@ -343,6 +421,11 @@ pub fn refill<T: IsA<gtk::Widget>>(
 }
 
 /// A group with a title and nothing else, the shape every page's body is made of.
+/// A group with no heading passes this instead of `""`. The extractor is told to read
+/// `group`'s first argument as a message, and gettext reserves an empty msgid for the
+/// catalogue's header, so a literal there would put a header-sized entry in every catalogue.
+pub const NO_HEADING: &str = "";
+
 pub fn group(title: &str, description: &str) -> adw::PreferencesGroup {
     let group = adw::PreferencesGroup::new();
     group.set_title(&crate::tr(title));

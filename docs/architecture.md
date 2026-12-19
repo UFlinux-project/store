@@ -69,6 +69,10 @@ a machine with Flathub it is the slower of the two halves and the only network t
 side ever does; the peak memory is the same either way, because the offers were always held
 for the whole run, and what the overlap buys is wall time.
 
+Every byte size a person is shown is formatted by `ufstore_catalog::entry::human_bytes`,
+in decimal SI units: a `1 MB` download is a million bytes, the number the web store and
+`apk`'s own totals print. Binary multiples are for memory budgets, not for sizes.
+
 ## The cache
 
 ```text

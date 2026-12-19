@@ -181,6 +181,42 @@ mod tests {
     }
 
     #[test]
+    fn a_catalogue_whose_text_is_not_ascii_splits_where_it_always_did() {
+        // The split is by byte offset, so text that is not ASCII is the case that would
+        // show a cut through the middle of a character.
+        let text = CATALOGUE.replace("Edit SVG drawings", "Upravit SVG — „konečně“ 🎉");
+        let chunks = split_components(&text);
+        assert_eq!(
+            chunks.len(),
+            3,
+            "a multi-byte summary moves offsets, not the split"
+        );
+        let components = parse_catalogue(&text, "flathub");
+        assert_eq!(components.len(), 3);
+        assert_eq!(components[0].summary, "Upravit SVG — „konečně“ 🎉");
+    }
+
+    #[test]
+    fn a_release_the_rules_do_not_explain_costs_its_component_nothing() {
+        // A release with no version, a date that is not a date, and a note with a quote
+        // in it: the store does not read releases, so all this may do is nothing.
+        let text = CATALOGUE.replace(
+            "<releases><release version=\"1.4.2\" date=\"2024-08-15\"/></releases>",
+            "<releases><release version=\"\" date=\"yesterday\"><description>\
+             <p>Notes \"quoted\"</p></description></release><release/></releases>",
+        );
+        let components = parse_catalogue(&text, "flathub");
+        assert_eq!(components.len(), 3, "every component still arrives");
+        assert_eq!(components[0].name, "Inkscape");
+        assert!(
+            components[0].description.contains("vector drawing editor")
+                && !components[0].description.contains("Notes"),
+            "a changelog is not the About text: {:?}",
+            components[0].description
+        );
+    }
+
+    #[test]
     fn a_gzipped_catalogue_is_read_as_easily_as_a_plain_one() {
         use std::io::Write;
         let dir = std::env::temp_dir().join("ufstore-flatpak-appstream");

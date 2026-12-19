@@ -2,6 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: uflinux-software\n"
+"Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: 2026-12-15 00:00+0000\n"
 "Last-Translator: UFLinux contributors\n"
 "Language-Team: Filipino\n"
@@ -9,7 +10,8 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=n != 1 && n != 2 && n != 3 && (n % 10 == 4 || n % 10 == 6 || n % 10 == 9);\n"
+"Plural-Forms: nplurals=2; plural=n != 1 && n != 2 && n != 3 && (n % 10 == 4 "
+"|| n % 10 == 6 || n % 10 == 9);\n"
 
 msgid "every repository answered"
 msgstr "sumagot ang bawat repository"
@@ -17,8 +19,10 @@ msgstr "sumagot ang bawat repository"
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
 "\n"
-"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review them for installation.\n"
+"Opens the software store. A component id, or an appstream:// link naming "
+"one, opens\n"
+"that application's page. Open Alpine .apk and .flatpakref files to review "
+"them for installation.\n"
 "\n"
 "Options:\n"
 "  -h, --help           Show this help\n"
@@ -28,8 +32,10 @@ msgid ""
 msgstr ""
 "Paggamit: uflinux-software [OPSYON…] [appstream://COMPONENT | FILE…]\n"
 "\n"
-"Binubuksan ang tindahan ng software. Ang id ng isang component, o isang appstream:// link na nagpapakita ng isa, ay\n"
-"binubuksan ang pahina ng aplikasyong iyon. Buksan ang mga Alpine .apk at .flatpakref files upang suriin ito para sa pag-install.\n"
+"Binubuksan ang tindahan ng software. Ang id ng isang component, o isang "
+"appstream:// link na nagpapakita ng isa, ay\n"
+"binubuksan ang pahina ng aplikasyong iyon. Buksan ang mga Alpine .apk "
+"at .flatpakref files upang suriin ito para sa pag-install.\n"
 "\n"
 "Mga Opsyon:\n"
 "  -h, --help           Ipakita ang tulong na ito\n"
@@ -37,17 +43,137 @@ msgstr ""
 "      --show ID        Buksan ang pahina ng isang aplikasyon\n"
 "      --install ID     Buksan ang pahinang iyon at i-install ang aplikasyon\n"
 
+#, rust-format
+msgid "This store shows one application at a time, so {list} was left closed."
+msgstr ""
+"Ipinapakita ng tindahang ito ang isang app sa bawat pagkakataon, kaya "
+"iniwang nakasara ang {list}."
+
+#, rust-format
+msgid "{word} is not an option this store has; --help lists the ones it does."
+msgstr ""
+"Walang opsyong {word} sa tindahang ito; inililista ng --help ang mga opsyong "
+"mayroon."
+
+#, rust-format
+msgid ""
+"{flag} names an application and needs one after it, as in {flag} "
+"org.gimp.GIMP."
+msgstr ""
+"Tinutukoy ng {flag} ang isang app at kailangang sundan ito ng pangalan ng "
+"app, gaya ng {flag} org.gimp.GIMP."
+
+#, rust-format
+msgid "the server answered {status}"
+msgstr "sumagot ang server ng {status}"
+
+#, rust-format
+msgid "said {type} rather than sending a picture"
+msgstr "nagbigay ng {type} sa halip na magpadala ng larawan"
+
 msgid "Tasks"
 msgstr "Mga Gawain"
 
 msgid "Loading catalogue"
 msgstr "Naglo-load ng katalogo"
 
+#, rust-format
+msgid "Tasks · {title} · {percent}%"
+msgstr "Mga gawain · {title} · {percent}%"
+
+#, rust-format
+msgid "Tasks · {title}"
+msgstr "Mga gawain · {title}"
+
+msgid "Tasks · Loading catalogue"
+msgstr "Mga gawain · Ikinakarga ang katalogo"
+
+msgid "No operations in progress"
+msgstr "Walang kasalukuyang operasyon"
+
 msgid "The operation stopped unexpectedly."
 msgstr "Hindi inaasahang tumigil ang operasyon."
 
 msgid "Could not start the operation."
 msgstr "Hindi maagaw ang operasyon."
+
+msgid "GNU Affero General Public License v3.0"
+msgstr "Lisensyang Pangkalahatang Pampubliko ng GNU Affero v3.0"
+
+msgid "GNU Affero General Public License v3.0 or later"
+msgstr "Lisensyang Pangkalahatang Pampubliko ng GNU Affero v3.0 o mas bago"
+
+msgid "Apache License 2.0"
+msgstr "Lisensya ng Apache 2.0"
+
+msgid "Artistic License 2.0"
+msgstr "Lisensya ng Artistic 2.0"
+
+msgid "BSD 2-Clause License"
+msgstr "Lisensyang BSD na May 2 Talata"
+
+msgid "BSD 3-Clause License"
+msgstr "Lisensyang BSD na May 3 Talata"
+
+msgid "Creative Commons Attribution 3.0"
+msgstr "Creative Commons Pagkilala 3.0"
+
+msgid "Creative Commons Attribution 4.0"
+msgstr "Creative Commons Pagkilala 4.0"
+
+msgid "Creative Commons Zero v1.0 Universal"
+msgstr "Creative Commons Zero v1.0 Pandaigdig"
+
+msgid "Eclipse Public License 2.0"
+msgstr "Lisensyang Pampubliko ng Eclipse 2.0"
+
+msgid "European Union Public License 1.2"
+msgstr "Lisensyang Pampubliko ng European Union 1.2"
+
+msgid "GNU Free Documentation License 1.3 or later"
+msgstr "Lisensya ng Malayang Dokumentasyon ng GNU 1.3 o mas bago"
+
+msgid "GNU General Public License v2.0"
+msgstr "Lisensyang Pangkalahatang Pampubliko ng GNU v2.0"
+
+msgid "GNU General Public License v2.0 or later"
+msgstr "Lisensyang Pangkalahatang Pampubliko ng GNU v2.0 o mas bago"
+
+msgid "GNU General Public License v3.0"
+msgstr "Lisensyang Pangkalahatang Pampubliko ng GNU v3.0"
+
+msgid "GNU General Public License v3.0 or later"
+msgstr "Lisensyang Pangkalahatang Pampubliko ng GNU v3.0 o mas bago"
+
+msgid "ISC License"
+msgstr "Lisensya ng ISC"
+
+msgid "GNU Lesser General Public License v2.1"
+msgstr "Mas Maliit na Lisensyang Pangkalahatang Pampubliko ng GNU v2.1"
+
+msgid "GNU Lesser General Public License v2.1 or later"
+msgstr "Mas Maliit na Lisensyang Pangkalahatang Pampubliko ng GNU v2.1 o mas bago"
+
+msgid "GNU Lesser General Public License v3.0"
+msgstr "Mas Maliit na Lisensyang Pangkalahatang Pampubliko ng GNU v3.0"
+
+msgid "GNU Lesser General Public License v3.0 or later"
+msgstr "Mas Maliit na Lisensyang Pangkalahatang Pampubliko ng GNU v3.0 o mas bago"
+
+msgid "MIT License"
+msgstr "Lisensya ng MIT"
+
+msgid "Mozilla Public License 2.0"
+msgstr "Lisensyang Pampubliko ng Mozilla 2.0"
+
+msgid "SIL Open Font License 1.1"
+msgstr "Lisensya ng Bukas na Font ng SIL 1.1"
+
+msgid "Public Domain Unlicense"
+msgstr "Pampublikong Domain Unlicense"
+
+msgid "zlib License"
+msgstr "Lisensya ng zlib"
 
 msgid "Install from File"
 msgstr "I-install mula sa File"
@@ -63,6 +189,9 @@ msgstr "Hindi pinapaliwanag ng AppStream link na ito ang isang aplikasyon."
 
 msgid "Choose a local installation file."
 msgstr "Pumili ng lokal na installation file."
+
+msgid "The file inspection worker stopped."
+msgstr "Huminto ang worker na sumusuri ng file."
 
 msgid "File Could Not Be Opened"
 msgstr "Hindi Mabuksan ang File"
@@ -99,12 +228,14 @@ msgstr "I-install ang Hindi Na-verify na Package"
 
 msgid "Another change is running. Try opening the file again when it finishes."
 msgstr ""
-"May tumatakbo na pagbabago. Subukang buksan muli ang file kapag tapos na "
-"ito."
+"May tumatakbo na pagbabago. Subukang buksan muli ang file kapag tapos na ito."
 
 #, rust-format
 msgid "Installing {name}"
 msgstr "Ina-install ang {name}"
+
+msgid "Installing"
+msgstr "Ini-install"
 
 #, rust-format
 msgid "{name} installed"
@@ -112,6 +243,66 @@ msgstr "{name} ang naka-install"
 
 msgid "Refreshing installed apps"
 msgstr "Ina-refresh ang mga naka-install na app"
+
+msgid "Finishing…"
+msgstr "Tinatapos…"
+
+#, rust-format
+msgid "This APK is built for {architecture}."
+msgstr "Ginawa ang APK na ito para sa {architecture}."
+
+#, rust-format
+msgid ""
+"Alpine package {version} ({architecture})\n"
+"Install for all users\n"
+"\n"
+"{summary}"
+msgstr ""
+"Alpine package {version} ({architecture})\n"
+"I-install para sa lahat ng user\n"
+"\n"
+"{summary}"
+
+#, rust-format
+msgid ""
+"Flatpak branch {branch}\n"
+"Install for {location}\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"Flatpak branch {branch}\n"
+"I-install para sa {location}\n"
+"\n"
+"Maaaring idagdag ng pag-install ang repository na ito:\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may also add this runtime repository:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Maaari ring idagdag ng pag-install ang repository ng runtime na ito:\n"
+"{runtime}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The runtime repository could not be reviewed:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Hindi nasuri ang repository ng runtime na ito:\n"
+"{runtime}"
+
+msgid "Choose an Alpine .apk or a .flatpakref file."
+msgstr "Pumili ng Alpine .apk o .flatpakref file."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Toggle Sidebar"
@@ -142,8 +333,24 @@ msgstr "Mga Kategorya"
 msgid "Store"
 msgstr "Tindahan"
 
+msgid "App Overview"
+msgstr "Pangkalahatang-tanaw ng app"
+
+msgid "Some repositories could not be refreshed. Results may be out of date."
+msgstr "Hindi ma-refresh ang ilang repository. Maaaring luma ang mga resulta."
+
 msgid "Retry"
 msgstr "Subukang Muling"
+
+#, rust-format
+msgid ""
+"The preferences file could not be read, so the defaults are in use: {reason}"
+msgstr ""
+"Hindi mabasa ang file ng mga kagustuhan kaya ginagamit ang mga default: "
+"{reason}"
+
+msgid "The system service is unavailable. System-wide changes are disabled."
+msgstr "Hindi available ang serbisyo ng sistema. Nakadisable ang mga pagbabago sa buong sistema."
 
 msgid ""
 "This app is already installed or unavailable from the configured sources."
@@ -151,11 +358,40 @@ msgstr ""
 "Naka-install na ang app na ito o hindi ito available mula sa mga configured "
 "na sources."
 
+#, rust-format
+msgid "No application named {name} is known to this catalogue."
+msgstr "Walang app na pinangalanang {name} sa katalogong ito."
+
 msgid "That application is not in the catalogue any more."
 msgstr "Hindi na nasa catalogue ang application na iyon."
 
+msgid "Refresh to build the catalogue."
+msgstr "Mag-refresh upang magbuo ng katalogo."
+
 msgid "Apps and Packages"
 msgstr "Mga App at Package"
+
+msgid "Search installed software"
+msgstr "Maghanap ng naka-install na software"
+
+msgid "Search apps and packages"
+msgstr "Maghanap ng mga app at package"
+
+msgid "Search apps"
+msgstr "Maghanap ng mga app"
+
+msgid "Search Results"
+msgstr "Mga resulta ng paghahanap"
+
+#, rust-format
+msgid "Remove {name}?"
+msgstr "Alisin ang {name}?"
+
+#, rust-format
+msgid "Remove {name} from {source}? Other installed copies will be kept."
+msgstr ""
+"Alisin ang {name} mula sa {source}? Pananatilihin ang iba pang naka-install "
+"na kopya."
 
 msgid "Remove"
 msgstr "Alisin"
@@ -163,14 +399,68 @@ msgstr "Alisin"
 msgid "Another change is still running."
 msgstr "May tumatakbo pa ring ibang pagbabago."
 
+#, rust-format
+msgid "Packages: {reason}"
+msgstr "Mga package: {reason}"
+
+#, rust-format
+msgid "System Flatpak: {reason}"
+msgstr "System Flatpak: {reason}"
+
+msgid "no flatpak applications to update"
+msgstr "walang Flatpak app na ia-update"
+
+#, rust-format
+msgid "{count} flatpak application updated"
+msgid_plural "{count} flatpak applications updated"
+msgstr[0] "{count} Flatpak app ang na-update"
+msgstr[1] "{count} Flatpak app ang na-update"
+
+#, rust-format
+msgid "flatpak: {reason}"
+msgstr "flatpak: {reason}"
+
 msgid "Something else is still running."
 msgstr "May tumatakbo pa ring ibang bagay."
+
+#, rust-format
+msgid "Adding {url}"
+msgstr "Idinadagdag ang {url}"
+
+#, rust-format
+msgid "{words} · refresh the catalogue to see what it offers"
+msgstr "{words} · i-refresh ang katalogo para makita ang mga alok nito"
+
+#, rust-format
+msgid "{url} added to your own installation"
+msgstr "Idinagdag ang {url} sa sarili mong installation"
+
+#, rust-format
+msgid "Removing {name}"
+msgstr "Inaalis ang {name}"
+
+#, rust-format
+msgid "{name} removed from your own installation"
+msgstr "Inalis ang {name} sa sarili mong installation"
 
 msgid "Could not save preferences."
 msgstr "Hindi ma-save ang mga kagustuhan."
 
+msgid "Link copied"
+msgstr "Nakopya ang link"
+
 msgid "No launcher was found for this Alpine package."
 msgstr "Walang nahanap na launcher para sa Alpine package na ito."
+
+#, rust-format
+msgid ""
+"{apps} apps · {packages} packages · {installed} installed · {updates} "
+"updates\n"
+"{size} on disk"
+msgstr ""
+"{apps} app · {packages} package · {installed} naka-install · {updates} "
+"update\n"
+"{size} sa disk"
 
 #, rust-format
 msgid "Catalog updated {date} at {time}"
@@ -209,11 +499,23 @@ msgstr "Sistema"
 msgid "Sound and video"
 msgstr "Tunog at Video"
 
+#, rust-format
+msgid "The catalogue could not be updated. {reason}"
+msgstr "Hindi ma-update ang katalogo. {reason}"
+
+msgid ""
+"One place for applications and system tools, whether they come from apk "
+"repositories or from flatpak."
+msgstr "Isang lugar para sa mga app at tool ng sistema, mula man sa mga apk repository o sa flatpak."
+
 msgid "Application"
 msgstr "Application"
 
 msgid "Open"
 msgstr "Buksan"
+
+msgid "Copy link"
+msgstr "Kopyahin ang link"
 
 msgid "Source"
 msgstr "Pinagmulan"
@@ -221,8 +523,17 @@ msgstr "Pinagmulan"
 msgid "Screenshots"
 msgstr "Mga Screenshot"
 
+msgid "Previous screenshot"
+msgstr "Nakaraang screenshot"
+
+msgid "Next screenshot"
+msgstr "Susunod na screenshot"
+
 msgid "About this app"
 msgstr "Tungkol sa app na ito"
+
+msgid "Select a copy to manage it."
+msgstr "Pumili ng kopya upang pamahalaan ito."
 
 msgid "Installed Copies"
 msgstr "Mga Naka-install na Kopya"
@@ -230,11 +541,66 @@ msgstr "Mga Naka-install na Kopya"
 msgid "Technical Details"
 msgstr "Mga Teknikal na Detalye"
 
+msgid "Already installed from another remote"
+msgstr "Naka-install na mula sa ibang remote"
+
+msgid "Update"
+msgstr "I-update"
+
+msgid "Install Another Copy"
+msgstr "Mag-install ng Ibang Kopya"
+
 msgid "Screenshot unavailable"
 msgstr "Hindi available ang Screenshot"
 
+msgid "Update available"
+msgstr "May available na update"
+
+msgid "Kind"
+msgstr "Uri"
+
+msgid "Keywords"
+msgstr "Mga Keyword"
+
+msgid "License"
+msgstr "Lisensya"
+
+msgid "Homepage"
+msgstr "Pangunahing Pahina"
+
+msgid "Commands"
+msgstr "Mga Command"
+
+msgid "Packages"
+msgstr "Mga Pakete"
+
+msgid "Application ID"
+msgstr "ID ng Aplikasyon"
+
+msgid "Find your next app for UFlinux."
+msgstr "Hanapin ang susunod mong app para sa UFlinux."
+
+msgid "Featured Apps"
+msgstr "Mga Tampok na App"
+
+msgid "Loading applications"
+msgstr "Naglo-load ng mga aplikasyon"
+
+msgid "The catalogue is being read."
+msgstr "Binabasa ang katalogo."
+
 msgid "Refresh Catalogue"
 msgstr "I-refresh ang Katalogo"
+
+msgid "This is taking longer than usual. A mirror may be slow or offline."
+msgstr "Matagal ito kaysa sa karaniwan. Maaaring mabagal o offline ang isang mirror."
+
+msgid "No applications found"
+msgstr "Walang nahanap na aplikasyon"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Try a different search or category."
+msgstr "Subukang maghanap ng ibang salita o kategorya."
 
 msgid "No apps available"
 msgstr "Walang available na app"
@@ -242,6 +608,15 @@ msgstr "Walang available na app"
 msgid "Refresh the catalogue or check your repositories in Manage."
 msgstr ""
 "I-refresh ang katalogo o suriin ang iyong mga repositoryo sa Pamahalaan."
+
+msgid "Nothing installed yet"
+msgstr "Wala pang naka-install"
+
+msgid ""
+"Applications you install appear here, with the version that is on the "
+"machine."
+msgstr ""
+"Lalabas dito ang mga app na ini-install mo, kasama ang bersyong nasa makina."
 
 # Matched against installed GNOME translation catalogs.
 msgid "No Results Found"
@@ -254,8 +629,19 @@ msgstr "Subukang maghanap ng iba."
 msgid "The catalogue has not been built yet"
 msgstr "Hindi pa nakabuo ang katalogo"
 
+msgid ""
+"The store reads one file that a first refresh writes. Nothing has been "
+"downloaded and nothing has been installed yet."
+msgstr "Binabasa ng tindahan ang isang file na isinusulat ng unang refresh. Wala pang na-download at wala pang na-install."
+
 msgid "Build the catalogue now"
 msgstr "Gumawa ng katalogo ngayon"
+
+msgid "Check for updates to build the catalogue."
+msgstr "Suriin ang mga update upang magbuo ng katalogo."
+
+msgid "Press the button below to build it."
+msgstr "Pindutin ang pindutan sa ibaba upang buuin ito."
 
 #, rust-format
 msgid "{count} result"
@@ -313,11 +699,27 @@ msgstr "Suriin ang mga update sa background"
 
 msgid "At login, once you’re online. You can also refresh manually."
 msgstr ""
-"Sa pag-log in, kapag nakakonekta ka na. Maaari ka ring mag-refresh nang "
-"manu-mano."
+"Sa pag-log in, kapag nakakonekta ka na. Maaari ka ring mag-refresh nang manu-"
+"mano."
+
+msgid "Managed by UFlinux · enabled"
+msgstr "Pinamahalaan ng UFlinux · pinagana"
+
+msgid "Managed by UFlinux · off"
+msgstr "Pinamahalaan ng UFlinux · nakapatay"
+
+#, rust-format
+msgid "{key} · {origin} · managed by the system"
+msgstr "{key} · {origin} · pinamahalaan ng sistema"
 
 msgid "Flatpak installs"
 msgstr "Flatpak na install"
+
+msgid "All users"
+msgstr "Lahat ng user"
+
+msgid "Only me"
+msgstr "Ako lang"
 
 msgid "Check for available updates"
 msgstr "Suriin ang mga available na update"
@@ -325,14 +727,107 @@ msgstr "Suriin ang mga available na update"
 msgid "Check for updates"
 msgstr "Suriin ang mga update"
 
+msgid "Everything is up to date"
+msgstr "Updated na lahat"
+
+msgid "The next refresh will tell you if that stops being true."
+msgstr "Makikita mo sa susunod na refresh kung hindi na ito totoo."
+
+msgid "Update All"
+msgstr "I-update Lahat"
+
 msgid "No updates confirmed"
 msgstr "Walang napatibay na update"
 
 msgid "Nothing to update"
 msgstr "Walang dapat i-update"
 
+#, rust-format
+msgid "{updates} · {size} to download"
+msgstr "{updates} · {size} ang ida-download"
+
+#, rust-format
+msgid "{base} · {sources} did not answer"
+msgstr "{base} · hindi sumagot ang {sources}"
+
+#, rust-format
+msgid "{entries} entries · {updates} with an update · {size} read · {took}"
+msgstr "{entries} entry · {updates} may update · {size} ang nabasa · {took}"
+
+msgid "Refresh failed"
+msgstr "Nabigong i-refresh"
+
+#, rust-format
+msgid ""
+"the refresh helper is not installed at {path}, so the catalogue cannot be "
+"rebuilt"
+msgstr ""
+"Hindi naka-install ang refresh helper sa {path}, kaya hindi mabubuo muli ang "
+"katalogo"
+
+#, rust-format
+msgid "the refresh helper exited with {status}"
+msgstr "Lumabas ang refresh helper na may status na {status}"
+
+#, rust-format
+msgid "{error}; the first 200 bytes were: {bytes}"
+msgstr "{error}; ang unang 200 byte ay: {bytes}"
+
+#, rust-format
+msgid "version {version} · {size} to download · {origin}"
+msgstr "bersyon {version} · {size} ang ida-download · {origin}"
+
+#, rust-format
+msgid "version {version} · {size} to download · {origin} · {scope}"
+msgstr "bersyon {version} · {size} ang ida-download · {origin} · {scope}"
+
+#, rust-format
+msgid ""
+"version {installed} installed{installation} · {available} available · {size}"
+msgstr ""
+"bersyon {installed} naka-install{installation} · {available} available · "
+"{size}"
+
+#, rust-format
+msgid "version {installed} installed{installation} · {size} on disk"
+msgstr "bersyon {installed} naka-install{installation} · {size} sa disk"
+
+msgid "System tool"
+msgstr "Kasangkapan ng sistema"
+
+msgid "Component"
+msgstr "Bahagi"
+
 msgid "Search applications"
 msgstr "Maghanap ng mga aplikasyon"
+
+#, rust-format
+msgid ""
+"cannot reach the privileged helper ({reason}), so nothing can be installed"
+msgstr "Hindi maabot ang privileged helper ({reason}), kaya walang mai-install"
+
+msgid "The system helper is unavailable."
+msgstr "Hindi available ang system helper."
+
+msgid "Invalid reply from the system helper."
+msgstr "Di-wastong tugon mula sa system helper."
+
+msgid "no system flatpak applications to update"
+msgstr "walang system Flatpak app na ia-update"
+
+#, rust-format
+msgid "{count} system flatpak application updated"
+msgid_plural "{count} system flatpak applications updated"
+msgstr[0] "{count} system Flatpak app ang na-update"
+msgstr[1] "{count} system Flatpak app ang na-update"
+
+#, rust-format
+msgid ""
+"{bus} is not on the system bus: install uflinux-software-system to make "
+"changes"
+msgstr ""
+"Wala sa system bus ang {bus}: i-install ang uflinux-software-system para "
+"makagawa ng mga pagbabago"
 
 msgid "App store"
 msgstr "Tindahan ng aplikasyon"
@@ -341,8 +836,7 @@ msgid "Find, install and update applications"
 msgstr "Hanapin, i-install, at i-update ang mga aplikasyon"
 
 msgid "app;store;install;update;upgrade;package;software;repository;"
-msgstr ""
-"aplikasyon;tindahan;install;update;upgrade;package;software;repository;"
+msgstr "aplikasyon;tindahan;install;update;upgrade;package;software;repository;"
 
 msgid "Install applications and the packages they need"
 msgstr "I-install ang mga aplikasyon at ang mga package na kailangan nila"
@@ -367,8 +861,7 @@ msgid "Update installed packages"
 msgstr "I-update ang mga naka-install na package"
 
 msgid "Authorization is required to update the software on this machine"
-msgstr ""
-"Kailangan ng awtorisasyon upang i-update ang software sa makina na ito"
+msgstr "Kailangan ng awtorisasyon upang i-update ang software sa makina na ito"
 
 msgid "Add, switch off or remove a software repository"
 msgstr "Idagdag, patayin, o alisin ang isang software repository"
@@ -380,8 +873,7 @@ msgstr ""
 "ginagamit ng makina na ito"
 
 msgid "Install an Alpine package with an unverified signature"
-msgstr ""
-"I-install ang isang Alpine package na may hindi napatunayang signature"
+msgstr "I-install ang isang Alpine package na may hindi napatunayang signature"
 
 msgid ""
 "Administrator authorization is required to install an unverified Alpine "
@@ -409,13 +901,13 @@ msgid ""
 "The store answers appstream:// links. A link naming a component id, from a "
 "website or from another program, opens that application's page here rather "
 "than being handed to a browser, and the command line takes the same "
-"reference; an id this machine's catalogue does not know is answered by saying"
-" so, on the page you were already looking at."
+"reference; an id this machine's catalogue does not know is answered by "
+"saying so, on the page you were already looking at."
 msgstr ""
 "Sagot ng tindahan ang mga appstream:// link. Ang isang link na nagpapakita "
 "ng component id, mula sa website o mula sa ibang programa, ay buksan ang "
-"pahina ng aplikasyong iyon dito sa halip na ipasa sa browser, at tinatanggap"
-" ng command line ang parehong reference; ang isang id na hindi alam ng "
+"pahina ng aplikasyong iyon dito sa halip na ipasa sa browser, at tinatanggap "
+"ng command line ang parehong reference; ang isang id na hindi alam ng "
 "katalogo ng makina na ito ay sasagutin sa pamamagitan ng pagpapakita nito, "
 "sa pahina na tinitingnan mo na."
 
@@ -430,8 +922,8 @@ msgid ""
 "Install, remove and update apk and machine-wide flatpaks through a root "
 "helper that is asked for authorisation per operation"
 msgstr ""
-"I-install, alisin, at i-update ang mga apk at machine-wide na flatpaks gamit"
-" ang isang root helper na hinihiling ang awtorisasyon bawat operasyon"
+"I-install, alisin, at i-update ang mga apk at machine-wide na flatpaks gamit "
+"ang isang root helper na hinihiling ang awtorisasyon bawat operasyon"
 
 msgid ""
 "A flatpak application can instead be installed for the current user only, in "
@@ -450,15 +942,15 @@ msgid ""
 "A per-application choice of source, and an ordered list of sources for "
 "everything else"
 msgstr ""
-"Isang pagpipilian ng pinagmumulan bawat aplikasyon, at isang nakasunod-sunod"
-" na listahan ng mga pinagmumulan para sa lahat ng iba pa"
+"Isang pagpipilian ng pinagmumulan bawat aplikasyon, at isang nakasunod-sunod "
+"na listahan ng mga pinagmumulan para sa lahat ng iba pa"
 
 msgid ""
 "System tools and libraries kept out of the way, since neither is a thing a "
 "person picks"
 msgstr ""
-"Mga system tools at libraries na inilalayo, sapagkat hindi sila mga bagay na"
-" pinipili ng tao"
+"Mga system tools at libraries na inilalayo, sapagkat hindi sila mga bagay na "
+"pinipili ng tao"
 
 msgid "app store"
 msgstr "tindahan ng mga app"

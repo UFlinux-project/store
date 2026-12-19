@@ -2,6 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: uflinux-software\n"
+"Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: 2026-12-15 00:00+0000\n"
 "Last-Translator: UFLinux contributors\n"
 "Language-Team: Polish\n"
@@ -9,7 +10,8 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=n == 1 ? 0 : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 1 : 2;\n"
+"Plural-Forms: nplurals=3; plural=n == 1 ? 0 : n % 10 >= 2 && n % 10 <= 4 && "
+"(n % 100 < 12 || n % 100 > 14) ? 1 : 2;\n"
 
 msgid "every repository answered"
 msgstr "odpowiedziało każde repozytorium"
@@ -17,8 +19,10 @@ msgstr "odpowiedziało każde repozytorium"
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
 "\n"
-"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review them for installation.\n"
+"Opens the software store. A component id, or an appstream:// link naming "
+"one, opens\n"
+"that application's page. Open Alpine .apk and .flatpakref files to review "
+"them for installation.\n"
 "\n"
 "Options:\n"
 "  -h, --help           Show this help\n"
@@ -28,8 +32,10 @@ msgid ""
 msgstr ""
 "Użycie: uflinux-software [OPCJA…] [appstream://COMPONENT | PLIK…]\n"
 "\n"
-"Otwiera sklep z oprogramowaniem. Identyfikator komponentu lub link appstream:// nazywający go otwiera\n"
-"stronę tej aplikacji. Otwórz pliki Alpine .apk i .flatpakref, aby przejrzeć je przed instalacją.\n"
+"Otwiera sklep z oprogramowaniem. Identyfikator komponentu lub link "
+"appstream:// nazywający go otwiera\n"
+"stronę tej aplikacji. Otwórz pliki Alpine .apk i .flatpakref, aby przejrzeć "
+"je przed instalacją.\n"
 "\n"
 "Opcje:\n"
 "  -h, --help           Wyświetl tę pomoc\n"
@@ -37,17 +43,136 @@ msgstr ""
 "      --show ID        Otwórz stronę jednej aplikacji\n"
 "      --install ID     Otwórz tę stronę i zainstaluj aplikację\n"
 
+#, rust-format
+msgid "This store shows one application at a time, so {list} was left closed."
+msgstr ""
+"Ten sklep pokazuje jedną aplikację naraz, dlatego {list} pozostała zamknięta."
+
+#, rust-format
+msgid "{word} is not an option this store has; --help lists the ones it does."
+msgstr ""
+"{word} nie jest obsługiwaną opcją tego sklepu; --help wyświetla dostępne "
+"opcje."
+
+#, rust-format
+msgid ""
+"{flag} names an application and needs one after it, as in {flag} "
+"org.gimp.GIMP."
+msgstr ""
+"{flag} wskazuje aplikację i wymaga podania jej nazwy, np. {flag} "
+"org.gimp.GIMP."
+
+#, rust-format
+msgid "the server answered {status}"
+msgstr "serwer odpowiedział {status}"
+
+#, rust-format
+msgid "said {type} rather than sending a picture"
+msgstr "zwrócił {type} zamiast wysłać obraz"
+
 msgid "Tasks"
 msgstr "Zadania"
 
 msgid "Loading catalogue"
 msgstr "Ładowanie katalogu"
 
+#, rust-format
+msgid "Tasks · {title} · {percent}%"
+msgstr "Zadania · {title} · {percent}%"
+
+#, rust-format
+msgid "Tasks · {title}"
+msgstr "Zadania · {title}"
+
+msgid "Tasks · Loading catalogue"
+msgstr "Zadania · ładowanie katalogu"
+
+msgid "No operations in progress"
+msgstr "Brak wykonywanych operacji"
+
 msgid "The operation stopped unexpectedly."
 msgstr "Operacja została nieoczekiwanie zatrzymana."
 
 msgid "Could not start the operation."
 msgstr "Nie można uruchomić operacji."
+
+msgid "GNU Affero General Public License v3.0"
+msgstr "Powszechna Licencja Publiczna GNU Affero v3.0"
+
+msgid "GNU Affero General Public License v3.0 or later"
+msgstr "Powszechna Licencja Publiczna GNU Affero v3.0 lub nowsza"
+
+msgid "Apache License 2.0"
+msgstr "Licencja Apache 2.0"
+
+msgid "Artistic License 2.0"
+msgstr "Licencja Artistic 2.0"
+
+msgid "BSD 2-Clause License"
+msgstr "Licencja BSD z 2 klauzulami"
+
+msgid "BSD 3-Clause License"
+msgstr "Licencja BSD z 3 klauzulami"
+
+msgid "Creative Commons Attribution 3.0"
+msgstr "Creative Commons Uznanie autorstwa 3.0"
+
+msgid "Creative Commons Attribution 4.0"
+msgstr "Creative Commons Uznanie autorstwa 4.0"
+
+msgid "Creative Commons Zero v1.0 Universal"
+msgstr "Creative Commons Zero v1.0 Powszechna"
+
+msgid "Eclipse Public License 2.0"
+msgstr "Licencja Publiczna Eclipse 2.0"
+
+msgid "European Union Public License 1.2"
+msgstr "Licencja Publiczna European Union 1.2"
+
+msgid "GNU Free Documentation License 1.3 or later"
+msgstr "Licencja Wolnej Dokumentacji GNU 1.3 lub nowsza"
+
+msgid "GNU General Public License v2.0"
+msgstr "Powszechna Licencja Publiczna GNU v2.0"
+
+msgid "GNU General Public License v2.0 or later"
+msgstr "Powszechna Licencja Publiczna GNU v2.0 lub nowsza"
+
+msgid "GNU General Public License v3.0"
+msgstr "Powszechna Licencja Publiczna GNU v3.0"
+
+msgid "GNU General Public License v3.0 or later"
+msgstr "Powszechna Licencja Publiczna GNU v3.0 lub nowsza"
+
+msgid "ISC License"
+msgstr "Licencja ISC"
+
+msgid "GNU Lesser General Public License v2.1"
+msgstr "Mniejsza Powszechna Licencja Publiczna GNU v2.1"
+
+msgid "GNU Lesser General Public License v2.1 or later"
+msgstr "Mniejsza Powszechna Licencja Publiczna GNU v2.1 lub nowsza"
+
+msgid "GNU Lesser General Public License v3.0"
+msgstr "Mniejsza Powszechna Licencja Publiczna GNU v3.0"
+
+msgid "GNU Lesser General Public License v3.0 or later"
+msgstr "Mniejsza Powszechna Licencja Publiczna GNU v3.0 lub nowsza"
+
+msgid "MIT License"
+msgstr "Licencja MIT"
+
+msgid "Mozilla Public License 2.0"
+msgstr "Licencja Publiczna Mozilla 2.0"
+
+msgid "SIL Open Font License 1.1"
+msgstr "Licencja Otwartej Czcionki SIL 1.1"
+
+msgid "Public Domain Unlicense"
+msgstr "Domena publiczna Unlicense"
+
+msgid "zlib License"
+msgstr "Licencja zlib"
 
 msgid "Install from File"
 msgstr "Instaluj z pliku"
@@ -63,6 +188,9 @@ msgstr "Ten link AppStream nie identyfikuje aplikacji."
 
 msgid "Choose a local installation file."
 msgstr "Wybierz lokalny plik instalacyjny."
+
+msgid "The file inspection worker stopped."
+msgstr "Proces sprawdzania plików został zatrzymany."
 
 msgid "File Could Not Be Opened"
 msgstr "Nie można otworzyć pliku"
@@ -90,8 +218,8 @@ msgid ""
 "access. Continue only if you trust its origin. Any dependencies must already "
 "be installed."
 msgstr ""
-"Alpine nie mogło zweryfikować tego podpisu. Instalacja daje pakietowi dostęp"
-" do systemu. Kontynuuj tylko, jeśli ufasz jego pochodzeniu. Wymagane "
+"Alpine nie mogło zweryfikować tego podpisu. Instalacja daje pakietowi dostęp "
+"do systemu. Kontynuuj tylko, jeśli ufasz jego pochodzeniu. Wymagane "
 "zależności muszą być już zainstalowane."
 
 msgid "Install Unverified Package"
@@ -104,12 +232,76 @@ msgstr "Trwa inna zmiana. Spróbuj otworzyć plik ponownie, gdy się zakończy."
 msgid "Installing {name}"
 msgstr "Instalowanie {name}"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Installing"
+msgstr "Instalowanie"
+
 #, rust-format
 msgid "{name} installed"
 msgstr "{name} zainstalowane"
 
 msgid "Refreshing installed apps"
 msgstr "Odświeżanie zainstalowanych aplikacji"
+
+msgid "Finishing…"
+msgstr "Kończenie…"
+
+#, rust-format
+msgid "This APK is built for {architecture}."
+msgstr "Ten pakiet APK jest przeznaczony dla architektury {architecture}."
+
+#, rust-format
+msgid ""
+"Alpine package {version} ({architecture})\n"
+"Install for all users\n"
+"\n"
+"{summary}"
+msgstr ""
+"Pakiet Alpine {version} ({architecture})\n"
+"Zainstaluj dla wszystkich użytkowników\n"
+"\n"
+"{summary}"
+
+#, rust-format
+msgid ""
+"Flatpak branch {branch}\n"
+"Install for {location}\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"Gałąź Flatpak {branch}\n"
+"Zainstaluj dla {location}\n"
+"\n"
+"Instalacja może dodać to repozytorium:\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may also add this runtime repository:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Instalacja może również dodać to repozytorium środowiska uruchomieniowego:\n"
+"{runtime}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The runtime repository could not be reviewed:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Nie można było sprawdzić repozytorium środowiska uruchomieniowego:\n"
+"{runtime}"
+
+msgid "Choose an Alpine .apk or a .flatpakref file."
+msgstr "Wybierz plik Alpine .apk lub .flatpakref."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Toggle Sidebar"
@@ -141,8 +333,24 @@ msgstr "Kategorie"
 msgid "Store"
 msgstr "Sklep"
 
+msgid "App Overview"
+msgstr "Przegląd aplikacji"
+
+msgid "Some repositories could not be refreshed. Results may be out of date."
+msgstr "Nie udało się odświeżyć niektórych repozytoriów. Wyniki mogą być nieaktualne."
+
 msgid "Retry"
 msgstr "Ponów"
+
+#, rust-format
+msgid ""
+"The preferences file could not be read, so the defaults are in use: {reason}"
+msgstr ""
+"Nie można odczytać pliku preferencji, dlatego używane są ustawienia "
+"domyślne: {reason}"
+
+msgid "The system service is unavailable. System-wide changes are disabled."
+msgstr "Usługa systemowa jest niedostępna. Zmiany systemowe są wyłączone."
 
 msgid ""
 "This app is already installed or unavailable from the configured sources."
@@ -150,11 +358,40 @@ msgstr ""
 "Ta aplikacja jest już zainstalowana lub niedostępna z skonfigurowanych "
 "źródeł."
 
+#, rust-format
+msgid "No application named {name} is known to this catalogue."
+msgstr "Katalog nie zawiera aplikacji o nazwie {name}."
+
 msgid "That application is not in the catalogue any more."
 msgstr "Ta aplikacja nie znajduje się już w katalogu."
 
+msgid "Refresh to build the catalogue."
+msgstr "Odśwież, aby utworzyć katalog."
+
 msgid "Apps and Packages"
 msgstr "Aplikacje i pakiety"
+
+msgid "Search installed software"
+msgstr "Szukaj zainstalowanego oprogramowania"
+
+msgid "Search apps and packages"
+msgstr "Szukaj aplikacji i pakietów"
+
+msgid "Search apps"
+msgstr "Szukaj aplikacji"
+
+msgid "Search Results"
+msgstr "Wyniki wyszukiwania"
+
+# Matched against installed GNOME translation catalogs.
+#, rust-format
+msgid "Remove {name}?"
+msgstr "Usunąć {name}?"
+
+#, rust-format
+msgid "Remove {name} from {source}? Other installed copies will be kept."
+msgstr ""
+"Usunąć {name} z {source}? Pozostałe zainstalowane kopie zostaną zachowane."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Remove"
@@ -163,14 +400,69 @@ msgstr "Usuń"
 msgid "Another change is still running."
 msgstr "Inna zmiana jest nadal wykonywana."
 
+#, rust-format
+msgid "Packages: {reason}"
+msgstr "Pakiety: {reason}"
+
+#, rust-format
+msgid "System Flatpak: {reason}"
+msgstr "Systemowy Flatpak: {reason}"
+
+msgid "no flatpak applications to update"
+msgstr "brak aplikacji Flatpak do zaktualizowania"
+
+#, rust-format
+msgid "{count} flatpak application updated"
+msgid_plural "{count} flatpak applications updated"
+msgstr[0] "Zaktualizowano {count} aplikację Flatpak"
+msgstr[1] "Zaktualizowano {count} aplikacje Flatpak"
+msgstr[2] "Zaktualizowano {count} aplikacji Flatpak"
+
+#, rust-format
+msgid "flatpak: {reason}"
+msgstr "flatpak: {reason}"
+
 msgid "Something else is still running."
 msgstr "Coś innego jest nadal wykonywane."
+
+#, rust-format
+msgid "Adding {url}"
+msgstr "Dodawanie {url}"
+
+#, rust-format
+msgid "{words} · refresh the catalogue to see what it offers"
+msgstr "{words} · odśwież katalog, aby zobaczyć dostępne pozycje"
+
+#, rust-format
+msgid "{url} added to your own installation"
+msgstr "Dodano {url} do własnej instalacji"
+
+#, rust-format
+msgid "Removing {name}"
+msgstr "Usuwanie {name}"
+
+#, rust-format
+msgid "{name} removed from your own installation"
+msgstr "Usunięto {name} z własnej instalacji"
 
 msgid "Could not save preferences."
 msgstr "Nie udało się zapisać preferencji."
 
+msgid "Link copied"
+msgstr "Skopiowano link"
+
 msgid "No launcher was found for this Alpine package."
 msgstr "Nie znaleziono menedżera uruchamiania dla tego pakietu Alpine."
+
+#, rust-format
+msgid ""
+"{apps} apps · {packages} packages · {installed} installed · {updates} "
+"updates\n"
+"{size} on disk"
+msgstr ""
+"{apps} aplikacji · {packages} pakietów · {installed} zainstalowanych · "
+"{updates} aktualizacji\n"
+"{size} na dysku"
 
 #, rust-format
 msgid "Catalog updated {date} at {time}"
@@ -212,11 +504,23 @@ msgstr "System"
 msgid "Sound and video"
 msgstr "Dźwięk i wideo"
 
+#, rust-format
+msgid "The catalogue could not be updated. {reason}"
+msgstr "Nie można zaktualizować katalogu. {reason}"
+
+msgid ""
+"One place for applications and system tools, whether they come from apk "
+"repositories or from flatpak."
+msgstr "Jedno miejsce dla aplikacji i narzędzi systemowych, niezależnie od tego, czy pochodzą z repozytoriów apk, czy z flatpak."
+
 msgid "Application"
 msgstr "Aplikacja"
 
 msgid "Open"
 msgstr "_Otwórz"
+
+msgid "Copy link"
+msgstr "Kopiuj link"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Source"
@@ -226,8 +530,19 @@ msgstr "Źródło"
 msgid "Screenshots"
 msgstr "Zrzuty ekranu"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Previous screenshot"
+msgstr "Poprzedni zrzut ekranu"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Next screenshot"
+msgstr "Następny zrzut ekranu"
+
 msgid "About this app"
 msgstr "O tej aplikacji"
+
+msgid "Select a copy to manage it."
+msgstr "Wybierz kopię, aby nią zarządzać."
 
 msgid "Installed Copies"
 msgstr "Zainstalowane kopie"
@@ -235,17 +550,83 @@ msgstr "Zainstalowane kopie"
 msgid "Technical Details"
 msgstr "Szczegóły techniczne"
 
+msgid "Already installed from another remote"
+msgstr "Zainstalowano już z innego zdalnego źródła"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Update"
+msgstr "Zaktualizuj"
+
+msgid "Install Another Copy"
+msgstr "Zainstaluj kolejną kopię"
+
 msgid "Screenshot unavailable"
 msgstr "Zrzut ekranu niedostępny"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Update available"
+msgstr "Dostępna aktualizacja"
+
+msgid "Kind"
+msgstr "Rodzaj"
+
+msgid "Keywords"
+msgstr "Słowa kluczowe"
+
+msgid "License"
+msgstr "Licencja"
+
+msgid "Homepage"
+msgstr "Strona internetowa"
+
+msgid "Commands"
+msgstr "Polecenia"
+
+msgid "Packages"
+msgstr "Pakiety"
+
+msgid "Application ID"
+msgstr "Identyfikator aplikacji"
+
+msgid "Find your next app for UFlinux."
+msgstr "Znajdź swoją kolejną aplikację na UFlinux."
+
+msgid "Featured Apps"
+msgstr "Polecane aplikacje"
+
+msgid "Loading applications"
+msgstr "Ładowanie aplikacji"
+
+msgid "The catalogue is being read."
+msgstr "Katalog jest odczytywany."
+
 msgid "Refresh Catalogue"
 msgstr "Odśwież katalog"
+
+msgid "This is taking longer than usual. A mirror may be slow or offline."
+msgstr "To trwa dłużej niż zwykle. Serwer lustrzany może być wolny lub niedostępny."
+
+msgid "No applications found"
+msgstr "Nie znaleziono aplikacji"
+
+msgid "Try a different search or category."
+msgstr "Spróbuj wyszukać inną frazę lub kategorię."
 
 msgid "No apps available"
 msgstr "Brak dostępnych aplikacji"
 
 msgid "Refresh the catalogue or check your repositories in Manage."
 msgstr "Odśwież katalog lub sprawdź repozytoria w sekcji „Zarządzaj”."
+
+msgid "Nothing installed yet"
+msgstr "Nie zainstalowano jeszcze żadnych aplikacji"
+
+msgid ""
+"Applications you install appear here, with the version that is on the "
+"machine."
+msgstr ""
+"Zainstalowane aplikacje pojawią się tutaj wraz z wersją, która znajduje się "
+"na tym komputerze."
 
 # Matched against installed GNOME translation catalogs.
 msgid "No Results Found"
@@ -257,8 +638,19 @@ msgstr "Spróbuj wyszukać inną frazę."
 msgid "The catalogue has not been built yet"
 msgstr "Katalog nie został jeszcze utworzony"
 
+msgid ""
+"The store reads one file that a first refresh writes. Nothing has been "
+"downloaded and nothing has been installed yet."
+msgstr "Sklep odczytuje jeden plik zapisywany podczas pierwszego odświeżenia. Nic nie zostało jeszcze pobrane ani zainstalowane."
+
 msgid "Build the catalogue now"
 msgstr "Utwórz katalog teraz"
+
+msgid "Check for updates to build the catalogue."
+msgstr "Sprawdź aktualizacje, aby utworzyć katalog."
+
+msgid "Press the button below to build it."
+msgstr "Naciśnij przycisk poniżej, aby go utworzyć."
 
 #, rust-format
 msgid "{count} result"
@@ -322,8 +714,24 @@ msgstr ""
 "Po zalogowaniu, gdy dostępne będzie połączenie z Internetem. Możesz także "
 "odświeżyć katalog ręcznie."
 
+msgid "Managed by UFlinux · enabled"
+msgstr "Zarządzane przez UFlinux · włączone"
+
+msgid "Managed by UFlinux · off"
+msgstr "Zarządzane przez UFlinux · wyłączone"
+
+#, rust-format
+msgid "{key} · {origin} · managed by the system"
+msgstr "{key} · {origin} · zarządzane przez system"
+
 msgid "Flatpak installs"
 msgstr "Instalacje Flatpak"
+
+msgid "All users"
+msgstr "Wszyscy użytkownicy"
+
+msgid "Only me"
+msgstr "Tylko ja"
 
 msgid "Check for available updates"
 msgstr "Sprawdź dostępne aktualizacje"
@@ -331,14 +739,112 @@ msgstr "Sprawdź dostępne aktualizacje"
 msgid "Check for updates"
 msgstr "Sprawdź aktualizacje"
 
+msgid "Everything is up to date"
+msgstr "Wszystko jest aktualne"
+
+msgid "The next refresh will tell you if that stops being true."
+msgstr "Po następnym odświeżeniu okaże się, czy nadal tak jest."
+
+# Matched against installed GNOME translation catalogs.
+msgid "Update All"
+msgstr "Zaktualizuj wszystko"
+
 msgid "No updates confirmed"
 msgstr "Brak potwierdzonych aktualizacji"
 
 msgid "Nothing to update"
 msgstr "Nie ma nic do zaktualizowania"
 
+#, rust-format
+msgid "{updates} · {size} to download"
+msgstr "{updates} · do pobrania {size}"
+
+#, rust-format
+msgid "{base} · {sources} did not answer"
+msgstr "{base} · brak odpowiedzi z {sources}"
+
+#, rust-format
+msgid "{entries} entries · {updates} with an update · {size} read · {took}"
+msgstr ""
+"{entries} wpisów · {updates} z aktualizacją · odczytano {size} · {took}"
+
+msgid "Refresh failed"
+msgstr "Odświeżanie nieudane"
+
+#, rust-format
+msgid ""
+"the refresh helper is not installed at {path}, so the catalogue cannot be "
+"rebuilt"
+msgstr ""
+"narzędzie odświeżania nie jest zainstalowane w {path}, więc nie można "
+"przebudować katalogu"
+
+#, rust-format
+msgid "the refresh helper exited with {status}"
+msgstr "narzędzie odświeżania zakończyło działanie z kodem {status}"
+
+#, rust-format
+msgid "{error}; the first 200 bytes were: {bytes}"
+msgstr "{error}; pierwsze 200 bajtów: {bytes}"
+
+#, rust-format
+msgid "version {version} · {size} to download · {origin}"
+msgstr "wersja {version} · do pobrania {size} · {origin}"
+
+#, rust-format
+msgid "version {version} · {size} to download · {origin} · {scope}"
+msgstr "wersja {version} · do pobrania {size} · {origin} · {scope}"
+
+#, rust-format
+msgid ""
+"version {installed} installed{installation} · {available} available · {size}"
+msgstr ""
+"wersja {installed} zainstalowana{installation} · dostępna {available} · "
+"{size}"
+
+#, rust-format
+msgid "version {installed} installed{installation} · {size} on disk"
+msgstr "wersja {installed} zainstalowana{installation} · {size} na dysku"
+
+msgid "System tool"
+msgstr "Narzędzie systemowe"
+
+msgid "Component"
+msgstr "Komponent"
+
 msgid "Search applications"
 msgstr "Szukaj aplikacji"
+
+#, rust-format
+msgid ""
+"cannot reach the privileged helper ({reason}), so nothing can be installed"
+msgstr ""
+"nie można połączyć się z narzędziem wymagającym uprawnień ({reason}), więc "
+"nic nie zostanie zainstalowane"
+
+msgid "The system helper is unavailable."
+msgstr "Pomocnik systemowy jest niedostępny."
+
+msgid "Invalid reply from the system helper."
+msgstr "Nieprawidłowa odpowiedź od pomocnika systemowego."
+
+msgid "no system flatpak applications to update"
+msgstr "brak systemowych aplikacji Flatpak do zaktualizowania"
+
+#, rust-format
+msgid "{count} system flatpak application updated"
+msgid_plural "{count} system flatpak applications updated"
+msgstr[0] "Zaktualizowano {count} systemową aplikację Flatpak"
+msgstr[1] "Zaktualizowano {count} systemowe aplikacje Flatpak"
+msgstr[2] "Zaktualizowano {count} systemowych aplikacji Flatpak"
+
+#, rust-format
+msgid ""
+"{bus} is not on the system bus: install uflinux-software-system to make "
+"changes"
+msgstr ""
+"{bus} nie znajduje się na magistrali systemowej: zainstaluj uflinux-software-"
+"system, aby wprowadzać zmiany"
 
 msgid "App store"
 msgstr "Sklep z aplikacjami"
@@ -347,8 +853,7 @@ msgid "Find, install and update applications"
 msgstr "Znajdź, zainstaluj i aktualizuj aplikacje"
 
 msgid "app;store;install;update;upgrade;package;software;repository;"
-msgstr ""
-"aplikacja;sklep;instalacja;aktualizacja;uaktualnienie;pakiet;oprogramowanie;repozytorium;"
+msgstr "aplikacja;sklep;instalacja;aktualizacja;uaktualnienie;pakiet;oprogramowanie;repozytorium;"
 
 msgid "Install applications and the packages they need"
 msgstr "Zainstaluj aplikacje i pakiety, których wymagają"
@@ -414,14 +919,14 @@ msgid ""
 "The store answers appstream:// links. A link naming a component id, from a "
 "website or from another program, opens that application's page here rather "
 "than being handed to a browser, and the command line takes the same "
-"reference; an id this machine's catalogue does not know is answered by saying"
-" so, on the page you were already looking at."
+"reference; an id this machine's catalogue does not know is answered by "
+"saying so, on the page you were already looking at."
 msgstr ""
 "Sklep odpowiada na linki appstream://. Link zawierający identyfikator "
-"komponentu, ze strony internetowej lub z innego programu, otwiera stronę tej"
-" aplikacji tutaj, zamiast przekazywać go do przeglądarki, a wiersz poleceń "
-"przyjmuje ten sam odnośnik; identyfikator nieznany katalogowi tego komputera"
-" jest obsługiwany przez wyświetlenie informacji o tym na stronie, którą już "
+"komponentu, ze strony internetowej lub z innego programu, otwiera stronę tej "
+"aplikacji tutaj, zamiast przekazywać go do przeglądarki, a wiersz poleceń "
+"przyjmuje ten sam odnośnik; identyfikator nieznany katalogowi tego komputera "
+"jest obsługiwany przez wyświetlenie informacji o tym na stronie, którą już "
 "przeglądasz."
 
 msgid ""
@@ -446,8 +951,7 @@ msgstr ""
 "użytkownika, w jego własnej instalacji, bez pytania o uprawnienia"
 
 msgid "An updates page listing what has a newer version and where from"
-msgstr ""
-"Strona aktualizacji z listą tego, co ma nowszą wersję i skąd ją pobrać"
+msgstr "Strona aktualizacji z listą tego, co ma nowszą wersję i skąd ją pobrać"
 
 msgid ""
 "A per-application choice of source, and an ordered list of sources for "

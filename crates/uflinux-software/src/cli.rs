@@ -1,5 +1,7 @@
 //! Command-line parsing and AppStream component identifiers.
 
+use crate::tr;
+
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Invocation {
     /// Nothing was named: open on Explore, which is what somebody who double-clicks an icon wants.
@@ -52,7 +54,8 @@ impl Invocation {
 }
 
 /// The usage, in the shape `--help` has trained people to read.
-pub const USAGE: &str = mark("\
+pub const USAGE: &str = mark(
+    "\
 Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]
 
 Opens the software store. A component id, or an appstream:// link naming one, opens
@@ -63,7 +66,8 @@ Options:
   -V, --version        Show the version
       --show ID        Open the page of one application
       --install ID     Open that page and install the application
-");
+",
+);
 
 /// The version line. The version is the crate's, because a binary that reports a version nobody
 /// built is worse than one that reports nothing.
@@ -177,9 +181,10 @@ pub fn one_at_a_time(rest: &[String]) -> Option<String> {
     } else {
         format!("{}, {}", first, rest.join(", "))
     };
-    Some(format!(
-        "This store shows one application at a time, so {list} was left closed."
-    ))
+    Some(
+        tr("This store shows one application at a time, so {list} was left closed.")
+            .replace("{list}", &list),
+    )
 }
 
 fn link(id: &str) -> String {
@@ -187,11 +192,13 @@ fn link(id: &str) -> String {
 }
 
 fn not_an_option(word: &str) -> String {
-    format!("{word:?} is not an option this store has; --help lists the ones it does.")
+    tr("{word} is not an option this store has; --help lists the ones it does.")
+        .replace("{word}", &format!("{word:?}"))
 }
 
 fn needs_an_id(flag: &str) -> String {
-    format!("{flag} names an application and needs one after it, as in {flag} org.gimp.GIMP.")
+    tr("{flag} names an application and needs one after it, as in {flag} org.gimp.GIMP.")
+        .replace("{flag}", flag)
 }
 
 fn names_nothing(reference: &str) -> String {
@@ -388,4 +395,6 @@ mod tests {
     }
 }
 
-const fn mark(s: &str) -> &str { s }
+const fn mark(s: &str) -> &str {
+    s
+}

@@ -2,6 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: uflinux-software\n"
+"Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: 2026-12-15 00:00+0000\n"
 "Last-Translator: UFLinux contributors\n"
 "Language-Team: Uzbek (Cyrillic)\n"
@@ -17,8 +18,10 @@ msgstr "ҳар bir repozitoriy javob berdi"
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
 "\n"
-"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review them for installation.\n"
+"Opens the software store. A component id, or an appstream:// link naming "
+"one, opens\n"
+"that application's page. Open Alpine .apk and .flatpakref files to review "
+"them for installation.\n"
 "\n"
 "Options:\n"
 "  -h, --help           Show this help\n"
@@ -28,8 +31,10 @@ msgid ""
 msgstr ""
 "Фойдаланиш: uflinux-software [ОПТИОН…] [аппстреам://ЦОМПОНЕНТ | ФИЛЕ…]\n"
 "\n"
-" Дастурий таъминот дўконини очади. Компонент ИД ёки уни белгиловчи аппстреам:// ҳаволаси \n"
-" ўша илова саҳифасини очади. Ўрнатиш учун кўриб чиқиш мақсадида Alpine .апк ва .флатпакреф файлларини очинг.\n"
+" Дастурий таъминот дўконини очади. Компонент ИД ёки уни белгиловчи "
+"аппстреам:// ҳаволаси \n"
+" ўша илова саҳифасини очади. Ўрнатиш учун кўриб чиқиш мақсадида Alpine .апк "
+"ва .флатпакреф файлларини очинг.\n"
 "\n"
 " Вариантлар:\n"
 "  -ҳ, --help           Ушбу ёрдамни кўрсат\n"
@@ -37,17 +42,131 @@ msgstr ""
 "      --show ИД        Бир илова саҳифасини оч\n"
 "      --install ИД     Ўша саҳифани оч ва иловани ўрнат\n"
 
+#, rust-format
+msgid "This store shows one application at a time, so {list} was left closed."
+msgstr "Бу дўкон бир вақтда фақат битта иловани кўрсатади, шу сабабли {list} ёпиқ қолдирилди."
+
+#, rust-format
+msgid "{word} is not an option this store has; --help lists the ones it does."
+msgstr "{word} бу дўкондаги параметр эмас; мавжуд параметрлар --help да келтирилган."
+
+#, rust-format
+msgid ""
+"{flag} names an application and needs one after it, as in {flag} "
+"org.gimp.GIMP."
+msgstr "{flag} илова номини билдиради ва ундан кейин ном келиши керак, масалан, {flag} org.gimp.GIMP."
+
+#, rust-format
+msgid "the server answered {status}"
+msgstr "сервер жавоби: {status}"
+
+#, rust-format
+msgid "said {type} rather than sending a picture"
+msgstr "расм юбориш ўрнига {type} деди"
+
 msgid "Tasks"
 msgstr "Вазифалар"
 
 msgid "Loading catalogue"
 msgstr "Каталогни юклаш"
 
+#, rust-format
+msgid "Tasks · {title} · {percent}%"
+msgstr "Вазифалар · {title} · {percent}%"
+
+#, rust-format
+msgid "Tasks · {title}"
+msgstr "Вазифалар · {title}"
+
+msgid "Tasks · Loading catalogue"
+msgstr "Вазифалар · Каталог юкланмоқда"
+
+msgid "No operations in progress"
+msgstr "Давом этаётган амал йўқ"
+
 msgid "The operation stopped unexpectedly."
 msgstr "Амал кутилмаганда тўхтади."
 
 msgid "Could not start the operation."
 msgstr "Амални бошлаш мумкин бўлмади."
+
+msgid "GNU Affero General Public License v3.0"
+msgstr "Умумий жамоат литсензияси GNU Affero v3.0"
+
+msgid "GNU Affero General Public License v3.0 or later"
+msgstr "Умумий жамоат литсензияси GNU Affero v3.0 ёки кейинги"
+
+msgid "Apache License 2.0"
+msgstr "Литсензия Apache 2.0"
+
+msgid "Artistic License 2.0"
+msgstr "Литсензия Artistic 2.0"
+
+msgid "BSD 2-Clause License"
+msgstr "2 шартли BSD литсензияси"
+
+msgid "BSD 3-Clause License"
+msgstr "3 шартли BSD литсензияси"
+
+msgid "Creative Commons Attribution 3.0"
+msgstr "Creative Commons Муаллифни тилга олиш 3.0"
+
+msgid "Creative Commons Attribution 4.0"
+msgstr "Creative Commons Муаллифни тилга олиш 4.0"
+
+msgid "Creative Commons Zero v1.0 Universal"
+msgstr "Creative Commons Zero v1.0 Universal"
+
+msgid "Eclipse Public License 2.0"
+msgstr "Жамоат литсензияси Eclipse 2.0"
+
+msgid "European Union Public License 1.2"
+msgstr "Жамоат литсензияси European Union 1.2"
+
+msgid "GNU Free Documentation License 1.3 or later"
+msgstr "Эркин ҳужжат литсензияси GNU 1.3 ёки кейинги"
+
+msgid "GNU General Public License v2.0"
+msgstr "Умумий жамоат литсензияси GNU v2.0"
+
+msgid "GNU General Public License v2.0 or later"
+msgstr "Умумий жамоат литсензияси GNU v2.0 ёки кейинги"
+
+msgid "GNU General Public License v3.0"
+msgstr "Умумий жамоат литсензияси GNU v3.0"
+
+msgid "GNU General Public License v3.0 or later"
+msgstr "Умумий жамоат литсензияси GNU v3.0 ёки кейинги"
+
+msgid "ISC License"
+msgstr "Литсензия ISC"
+
+msgid "GNU Lesser General Public License v2.1"
+msgstr "Кичик умумий жамоат литсензияси GNU v2.1"
+
+msgid "GNU Lesser General Public License v2.1 or later"
+msgstr "Кичик умумий жамоат литсензияси GNU v2.1 ёки кейинги"
+
+msgid "GNU Lesser General Public License v3.0"
+msgstr "Кичик умумий жамоат литсензияси GNU v3.0"
+
+msgid "GNU Lesser General Public License v3.0 or later"
+msgstr "Кичик умумий жамоат литсензияси GNU v3.0 ёки кейинги"
+
+msgid "MIT License"
+msgstr "Литсензия MIT"
+
+msgid "Mozilla Public License 2.0"
+msgstr "Жамоат литсензияси Mozilla 2.0"
+
+msgid "SIL Open Font License 1.1"
+msgstr "Очиқ шрифт литсензияси SIL 1.1"
+
+msgid "Public Domain Unlicense"
+msgstr "Оммавий мулк Unlicense"
+
+msgid "zlib License"
+msgstr "Литсензия злиб"
 
 msgid "Install from File"
 msgstr "Файлдан ўрнатиш"
@@ -63,6 +182,9 @@ msgstr "Ушбу АппСтреам ҳаволаси иловани аниқла
 
 msgid "Choose a local installation file."
 msgstr "Маҳаллий ўрнатиш файлини танланг."
+
+msgid "The file inspection worker stopped."
+msgstr "Файлни текширувчи тўхтади."
 
 msgid "File Could Not Be Opened"
 msgstr "Файл очилмасди"
@@ -105,12 +227,59 @@ msgstr "Яна бир ўзгариш бажарилмоқда. У тугагач
 msgid "Installing {name}"
 msgstr "Ўрнатиш {name}"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Installing"
+msgstr "Ўрнатилмоқда"
+
 #, rust-format
 msgid "{name} installed"
 msgstr "{name} ўрнатилди"
 
 msgid "Refreshing installed apps"
 msgstr "Ўрнатилган иловаларни янгилаш"
+
+msgid "Finishing…"
+msgstr "Якунланмоқда…"
+
+#, rust-format
+msgid "This APK is built for {architecture}."
+msgstr "Бу APK {architecture} учун тузилган."
+
+#, rust-format
+msgid ""
+"Alpine package {version} ({architecture})\n"
+"Install for all users\n"
+"\n"
+"{summary}"
+msgstr "Alpine пакети {version} ({architecture})\nБарча фойдаланувчилар учун ўрнатиш\n\n{summary}"
+
+#, rust-format
+msgid ""
+"Flatpak branch {branch}\n"
+"Install for {location}\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr "Flatpak тармоғи {branch}\n{location} учун ўрнатиш\n\nЎрнатиш қуйидаги омборни қўшиши мумкин:\n{url}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may also add this runtime repository:\n"
+"{runtime}"
+msgstr "\n\nЎрнатиш қуйидаги бажарилиш муҳити омборини ҳам қўшиши мумкин:\n{runtime}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The runtime repository could not be reviewed:\n"
+"{runtime}"
+msgstr "\n\nБажарилиш муҳити омборини текшириб бўлмади:\n{runtime}"
+
+msgid "Choose an Alpine .apk or a .flatpakref file."
+msgstr "Alpine .apk ёки .flatpakреф файлини танланг."
 
 msgid "Toggle Sidebar"
 msgstr "Ён панелни ёқиш/ўчрисиҳ"
@@ -139,19 +308,60 @@ msgstr "Тоифалар"
 msgid "Store"
 msgstr "Дўкон"
 
+msgid "App Overview"
+msgstr "Илова ҳақида қисқача"
+
+msgid "Some repositories could not be refreshed. Results may be out of date."
+msgstr "Баъзи омборларни янгилаб бўлмади. Натижалар эскирган бўлиши мумкин."
+
 msgid "Retry"
 msgstr "Қайта уриниш"
 
+#, rust-format
+msgid ""
+"The preferences file could not be read, so the defaults are in use: {reason}"
+msgstr "Афзалликлар файлини ўқиб бўлмади, шу сабабли стандарт созламалар ишлатилмоқда: {reason}"
+
+msgid "The system service is unavailable. System-wide changes are disabled."
+msgstr "Тизим хизмати мавжуд эмас. Тизим даражасидаги ўзгаришлар ўчирилган."
+
 msgid ""
 "This app is already installed or unavailable from the configured sources."
-msgstr ""
-"Ушбу илова аллақачон ўрнатилган ёки созланган манбалардан мавжуд эмас."
+msgstr "Ушбу илова аллақачон ўрнатилган ёки созланган манбалардан мавжуд эмас."
+
+#, rust-format
+msgid "No application named {name} is known to this catalogue."
+msgstr "Бу каталогда {name} номли илова йўқ."
 
 msgid "That application is not in the catalogue any more."
 msgstr "Ўша илова энди каталогда йўқ."
 
+msgid "Refresh to build the catalogue."
+msgstr "Каталогни тузиш учун янгиланг."
+
 msgid "Apps and Packages"
 msgstr "Иловалар ва пакетлар"
+
+msgid "Search installed software"
+msgstr "Ўрнатилган дастурлардан қидириш"
+
+msgid "Search apps and packages"
+msgstr "Илова ва пакетлардан қидириш"
+
+msgid "Search apps"
+msgstr "Иловалардан қидириш"
+
+msgid "Search Results"
+msgstr "Қидирув натижалари"
+
+# Matched against installed GNOME translation catalogs.
+#, rust-format
+msgid "Remove {name}?"
+msgstr "{name} олиб ташлансинми?"
+
+#, rust-format
+msgid "Remove {name} from {source}? Other installed copies will be kept."
+msgstr "{name} {source} манбасидан олиб ташлансинми? Ўрнатилган бошқа нусхалар сақланади."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Remove"
@@ -160,14 +370,65 @@ msgstr "Олиб ташлаш"
 msgid "Another change is still running."
 msgstr "Бошқа ўзгариш ҳали ҳам бажарилмоқда."
 
+#, rust-format
+msgid "Packages: {reason}"
+msgstr "Пакетлар: {reason}"
+
+#, rust-format
+msgid "System Flatpak: {reason}"
+msgstr "Тизим Flatpak: {reason}"
+
+msgid "no flatpak applications to update"
+msgstr "янгиланадиган flatpak иловалари йўқ"
+
+#, rust-format
+msgid "{count} flatpak application updated"
+msgid_plural "{count} flatpak applications updated"
+msgstr[0] "{count} та flatpak иловаси янгиланди"
+msgstr[1] "{count} та flatpak иловаси янгиланди"
+
+#, rust-format
+msgid "flatpak: {reason}"
+msgstr "flatpak: {reason}"
+
 msgid "Something else is still running."
 msgstr "Бошқа нарса ҳали ҳам бажарилмоқда."
+
+#, rust-format
+msgid "Adding {url}"
+msgstr "{url} қўшилмоқда"
+
+#, rust-format
+msgid "{words} · refresh the catalogue to see what it offers"
+msgstr "{words} · таклифларини кўриш учун каталогни янгиланг"
+
+#, rust-format
+msgid "{url} added to your own installation"
+msgstr "{url} шахсий ўрнатишингизга қўшилди"
+
+#, rust-format
+msgid "Removing {name}"
+msgstr "{name} олиб ташланмоқда"
+
+#, rust-format
+msgid "{name} removed from your own installation"
+msgstr "{name} шахсий ўрнатишингиздан олиб ташланди"
 
 msgid "Could not save preferences."
 msgstr "Афзалликлар сақланмади."
 
+msgid "Link copied"
+msgstr "Ҳавола нусхаланди"
+
 msgid "No launcher was found for this Alpine package."
 msgstr "Ушбу Alpine пакети учун илова ишга туширгич топилмади."
+
+#, rust-format
+msgid ""
+"{apps} apps · {packages} packages · {installed} installed · {updates} "
+"updates\n"
+"{size} on disk"
+msgstr "{apps} та илова · {packages} та пакет · {installed} та ўрнатилган · {updates} та янгиланиш\nДискда {size}"
 
 #, rust-format
 msgid "Catalog updated {date} at {time}"
@@ -208,6 +469,15 @@ msgstr "Тизим"
 msgid "Sound and video"
 msgstr "Овоз ва видео"
 
+#, rust-format
+msgid "The catalogue could not be updated. {reason}"
+msgstr "Каталогни янгилаб бўлмади. {reason}"
+
+msgid ""
+"One place for applications and system tools, whether they come from apk "
+"repositories or from flatpak."
+msgstr "Иловалар ва тизим воситалари учун битта жой, улар apk репозиторияларидан ёки flatpak дан келишидан қатъи назар."
+
 # Matched against installed GNOME translation catalogs.
 msgid "Application"
 msgstr "Дастур"
@@ -215,14 +485,26 @@ msgstr "Дастур"
 msgid "Open"
 msgstr "Очиш"
 
+msgid "Copy link"
+msgstr "Ҳаволани нусхалаш"
+
 msgid "Source"
 msgstr "Манба"
 
 msgid "Screenshots"
 msgstr "Экран суратлари"
 
+msgid "Previous screenshot"
+msgstr "Олдинги экран расми"
+
+msgid "Next screenshot"
+msgstr "Кейинги экран расми"
+
 msgid "About this app"
 msgstr "Ушбу илова ҳақида"
+
+msgid "Select a copy to manage it."
+msgstr "Бошқариш учун нусхани танланг."
 
 msgid "Installed Copies"
 msgstr "Ўрнатилган нусхалар"
@@ -230,17 +512,80 @@ msgstr "Ўрнатилган нусхалар"
 msgid "Technical Details"
 msgstr "Техник маълумотлар"
 
+msgid "Already installed from another remote"
+msgstr "Бошқа масофавий манбадан аллақачон ўрнатилган"
+
+msgid "Update"
+msgstr "Янгилаш"
+
+msgid "Install Another Copy"
+msgstr "Яна бир нусхани ўрнатиш"
+
 msgid "Screenshot unavailable"
 msgstr "Экран сурати мавжуд эмас"
 
+msgid "Update available"
+msgstr "Янгиланиш мавжуд"
+
+msgid "Kind"
+msgstr "Тури"
+
+msgid "Keywords"
+msgstr "Калит сўзлар"
+
+msgid "License"
+msgstr "Литсензия"
+
+msgid "Homepage"
+msgstr "Бош саҳифа"
+
+msgid "Commands"
+msgstr "Буйруқлар"
+
+msgid "Packages"
+msgstr "Пакетлар"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Application ID"
+msgstr "Илова идентификатори"
+
+msgid "Find your next app for UFlinux."
+msgstr "UFlinux учун кейинги иловангизни топинг."
+
+msgid "Featured Apps"
+msgstr "Танланган иловалар"
+
+msgid "Loading applications"
+msgstr "Иловалар юкланмоқда"
+
+msgid "The catalogue is being read."
+msgstr "Каталог ўқилмоқда."
+
 msgid "Refresh Catalogue"
 msgstr "Каталогни янгилаш"
+
+msgid "This is taking longer than usual. A mirror may be slow or offline."
+msgstr "Бу одатдагидан кўп вақт олмоқда. Ойна секин ишлаши ёки ўчиқ бўлиши мумкин."
+
+msgid "No applications found"
+msgstr "Ҳеч қандай илова топилмади"
+
+msgid "Try a different search or category."
+msgstr "Бошқа қидирув ёки тоифани синаб кўринг."
 
 msgid "No apps available"
 msgstr "Ҳеч қандай илова мавжуд эмас"
 
 msgid "Refresh the catalogue or check your repositories in Manage."
 msgstr "Каталогни янгиланг ёки Бошқариш бўлимидаги омборларингизни текширинг."
+
+msgid "Nothing installed yet"
+msgstr "Ҳали ҳеч нарса ўрнатилмаган"
+
+msgid ""
+"Applications you install appear here, with the version that is on the "
+"machine."
+msgstr "Ўрнатган иловаларингиз, қурилмада мавжуд версияси билан, шу ерда кўринади."
 
 msgid "No Results Found"
 msgstr "Ҳеч қандай натижа топилмади"
@@ -251,8 +596,19 @@ msgstr "Башқа қидиришдан фойдаланиб кўринг."
 msgid "The catalogue has not been built yet"
 msgstr "Каталог ҳали тузилмаган"
 
+msgid ""
+"The store reads one file that a first refresh writes. Nothing has been "
+"downloaded and nothing has been installed yet."
+msgstr "Дўкон биринчи янгилаш ёзадиган битта файлни ўқийди. Ҳозирча ҳеч нарса юклаб олинмаган ва ўрнатилмаган."
+
 msgid "Build the catalogue now"
 msgstr "Каталогни ҳозир яратинг"
+
+msgid "Check for updates to build the catalogue."
+msgstr "Каталогни яратиш учун янгиланишларни текширинг."
+
+msgid "Press the button below to build it."
+msgstr "Уни яратиш учун қуйидаги тугмани босинг."
 
 #, rust-format
 msgid "{count} result"
@@ -313,8 +669,24 @@ msgstr ""
 "Киришда, тармоққа уланганингиздан сўнг. Қўлда янгилашни ҳам амалга "
 "оширишингиз мумкин."
 
+msgid "Managed by UFlinux · enabled"
+msgstr "UFlinux томонидан бошқарилади · ёқилган"
+
+msgid "Managed by UFlinux · off"
+msgstr "UFlinux томонидан бошқарилади · ўчирилган"
+
+#, rust-format
+msgid "{key} · {origin} · managed by the system"
+msgstr "{key} · {origin} · тизим томонидан бошқарилади"
+
 msgid "Flatpak installs"
 msgstr "Flatpak ўрнатади"
+
+msgid "All users"
+msgstr "Барча фойдаланувчилар"
+
+msgid "Only me"
+msgstr "Фақат мен"
 
 msgid "Check for available updates"
 msgstr "мавжуд янгиланишларни текширинг"
@@ -322,14 +694,101 @@ msgstr "мавжуд янгиланишларни текширинг"
 msgid "Check for updates"
 msgstr "янгиланишларни текширинг"
 
+msgid "Everything is up to date"
+msgstr "Ҳаммаси янгиланган"
+
+msgid "The next refresh will tell you if that stops being true."
+msgstr "Кейинги янгилашда бу ўзгариб-ўзгармагани маълум бўлади."
+
+msgid "Update All"
+msgstr "Барчасини янгилаш"
+
 msgid "No updates confirmed"
 msgstr "янгиланишлар тасдиқланмади"
 
 msgid "Nothing to update"
 msgstr "янгилаш учун ҳеч нарса йўқ"
 
+#, rust-format
+msgid "{updates} · {size} to download"
+msgstr "{updates} · юклаб олиш учун {size}"
+
+#, rust-format
+msgid "{base} · {sources} did not answer"
+msgstr "{base} · {sources} жавоб бермади"
+
+#, rust-format
+msgid "{entries} entries · {updates} with an update · {size} read · {took}"
+msgstr "{entries} та ёзув · {updates} тасида янгиланиш бор · {size} ўқилди · {took}"
+
+msgid "Refresh failed"
+msgstr "Янгилаш амалга ошмади"
+
+#, rust-format
+msgid ""
+"the refresh helper is not installed at {path}, so the catalogue cannot be "
+"rebuilt"
+msgstr "янгилаш ёрдамчиси {path} манзилида ўрнатилмаган, шу боис каталогни қайта тузиб бўлмайди"
+
+#, rust-format
+msgid "the refresh helper exited with {status}"
+msgstr "янгилаш ёрдамчиси {status} билан якунланди"
+
+#, rust-format
+msgid "{error}; the first 200 bytes were: {bytes}"
+msgstr "{error}; дастлабки 200 байт: {bytes}"
+
+#, rust-format
+msgid "version {version} · {size} to download · {origin}"
+msgstr "{version} версия · юклаб олиш учун {size} · {origin}"
+
+#, rust-format
+msgid "version {version} · {size} to download · {origin} · {scope}"
+msgstr "{version} версия · юклаб олиш учун {size} · {origin} · {scope}"
+
+#, rust-format
+msgid ""
+"version {installed} installed{installation} · {available} available · {size}"
+msgstr "{installed} версия ўрнатилган{installation} · {available} мавжуд · {size}"
+
+#, rust-format
+msgid "version {installed} installed{installation} · {size} on disk"
+msgstr "{installed} версия ўрнатилган{installation} · дискда {size}"
+
+msgid "System tool"
+msgstr "Тизим воситаси"
+
+msgid "Component"
+msgstr "Компонент"
+
 msgid "Search applications"
 msgstr "иловаларни қидиринг"
+
+#, rust-format
+msgid ""
+"cannot reach the privileged helper ({reason}), so nothing can be installed"
+msgstr "имтиёзли ёрдамчига ({reason}) уланиб бўлмади, шунинг учун ҳеч нарса ўрнатиб бўлмайди"
+
+msgid "The system helper is unavailable."
+msgstr "Тизим ёрдамчиси мавжуд эмас."
+
+msgid "Invalid reply from the system helper."
+msgstr "Тизим ёрдамчисидан нотўғри жавоб."
+
+msgid "no system flatpak applications to update"
+msgstr "янгиланадиган тизим flatpak иловалари йўқ"
+
+#, rust-format
+msgid "{count} system flatpak application updated"
+msgid_plural "{count} system flatpak applications updated"
+msgstr[0] "{count} та тизим flatpak иловаси янгиланди"
+msgstr[1] "{count} та тизим flatpak иловаси янгиланди"
+
+#, rust-format
+msgid ""
+"{bus} is not on the system bus: install uflinux-software-system to make "
+"changes"
+msgstr "{bus} тизим автобусида эмас: ўзгартириш киритиш учун uflinux-software-system ни ўрнатинг"
 
 msgid "App store"
 msgstr "илова дўкони"
@@ -406,13 +865,13 @@ msgid ""
 "The store answers appstream:// links. A link naming a component id, from a "
 "website or from another program, opens that application's page here rather "
 "than being handed to a browser, and the command line takes the same "
-"reference; an id this machine's catalogue does not know is answered by saying"
-" so, on the page you were already looking at."
+"reference; an id this machine's catalogue does not know is answered by "
+"saying so, on the page you were already looking at."
 msgstr ""
 "Дўкон аппстреам:// ҳаволаларига жавоб беради. Веб-сайтдан ёки бошқа "
-"дастурдан компонент ид номини кўрсатувчи ҳавола ўша илова саҳифасини шу ерда"
-" очади, браузерга узатилмайди, ва буйруқ сатри худди шу ҳаволани олади; ушбу"
-" машинанинг каталоги билмаган ид ҳақида эса сиз аллақачон кўриб турган "
+"дастурдан компонент ид номини кўрсатувчи ҳавола ўша илова саҳифасини шу ерда "
+"очади, браузерга узатилмайди, ва буйруқ сатри худди шу ҳаволани олади; ушбу "
+"машинанинг каталоги билмаган ид ҳақида эса сиз аллақачон кўриб турган "
 "саҳифада шундай деб айтиш орқали жавоб берилади."
 
 msgid ""

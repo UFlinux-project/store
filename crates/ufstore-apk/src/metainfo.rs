@@ -29,9 +29,9 @@ use serde::Serialize;
 /// What a metainfo component says about itself.
 ///
 /// The shape is AppStream's, with the fields the store can show: the rest
-/// (`releases`, `screenshots`, `content_rating`, `agreement`) is either shown
-/// elsewhere or not at all in the first release, and dropping it here rather than
-/// parsing it into a struct keeps the parser honest about what it reads.
+/// (`releases`, `content_rating`, `agreement`) is either shown elsewhere or not at
+/// all in the first release, and dropping it here rather than parsing it into a
+/// struct keeps the parser honest about what it reads.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct ComponentMeta {
     /// The component id, which is the grouping key for a GUI application.
@@ -58,6 +58,12 @@ pub struct ComponentMeta {
     pub project_license: Option<String>,
     /// `url type=` pairs, kept as `type|url` so the About group can label them.
     pub urls: Vec<(String, String)>,
+    /// The gettext domain from `<translation type="gettext">`: the name this
+    /// component's own strings are catalogued under. Nothing displays it yet, and
+    /// reading it is what turns "does this app speak my language?" from a guess into
+    /// a question that can be answered from files already on the machine.
+    #[serde(default)]
+    pub l10n_domain: Option<String>,
     /// Where this component was read from, for the "where did you get that" question.
     #[serde(default, skip)]
     pub source: Option<String>,
@@ -65,10 +71,20 @@ pub struct ComponentMeta {
 
 // Exact regional variant, then the language, then the untagged source.
 fn rank(locale: &str, tag: &str) -> u8 {
-    if tag == "C" || tag.is_empty() { 1 }
-    else if tag.eq_ignore_ascii_case(locale) || tag.replace('-', "_").eq_ignore_ascii_case(locale) { 3 }
-    else if locale.split('_').next().is_some_and(|base| base.eq_ignore_ascii_case(tag)) { 2 }
-    else { 0 }
+    if tag == "C" || tag.is_empty() {
+        1
+    } else if tag.eq_ignore_ascii_case(locale) || tag.replace('-', "_").eq_ignore_ascii_case(locale)
+    {
+        3
+    } else if locale
+        .split('_')
+        .next()
+        .is_some_and(|base| base.eq_ignore_ascii_case(tag))
+    {
+        2
+    } else {
+        0
+    }
 }
 
 impl ComponentMeta {
@@ -119,11 +135,16 @@ impl ComponentMeta {
         let mut path: Vec<String> = Vec::new();
         let mut kind = String::new();
         let mut url_type = String::new();
+        let mut translation_type = String::new();
         let mut screenshot_source = false;
         let mut screenshot_added = false;
         let mut launchable_type = String::new();
         let mut in_description = false;
         let mut description_depth = 0usize;
+        // The paragraph being read inside `<description>`, held apart from the finished
+        // ones so inline markup (`<em>`, `<code>`, `<a>`) can keep writing to it. A new
+        // `<p>` or `<li>` is what earns a blank line.
+        let mut paragraph = String::new();
         let locale = ufstore_core::paths::message_locale();
         let mut ranks = Vec::new();
         let mut name_rank = 0;
@@ -135,13 +156,18 @@ impl ComponentMeta {
                 Ok(Event::Start(start)) => {
                     let name = local(&start);
                     let inherited = ranks.last().copied().unwrap_or(1);
-                    ranks.push(attribute(&start, "lang").map_or(inherited, |tag| rank(locale, &tag)));
+                    ranks.push(
+                        attribute(&start, "lang").map_or(inherited, |tag| rank(locale, &tag)),
+                    );
                     if name == "component" {
                         kind = attribute(&start, "type").unwrap_or_default();
                     }
                     if name == "url" {
                         url_type =
                             attribute(&start, "type").unwrap_or_else(|| "unknown".to_string());
+                    }
+                    if name == "translation" {
+                        translation_type = attribute(&start, "type").unwrap_or_default();
                     }
                     if name == "screenshot" {
                         screenshot_added = false;
@@ -154,18 +180,33 @@ impl ComponentMeta {
                         launchable_type =
                             attribute(&start, "type").unwrap_or_else(|| "desktop-id".to_string());
                     }
-                    if name == "description" {
+                    if name == "description"
+                        // A `<release>` inside `<releases>` has a description of its own, and
+                        // its changelog is not the About text. Only a `<description>` written
+                        // directly on the component is, in either spelling of the root element.
+                        && !in_description
+                        && path
+                            .last()
+                            .is_some_and(|parent| parent == "component" || parent == "application")
+                    {
                         in_description = true;
                         description_depth = path.len();
+                    }
+                    if in_description && (name == "p" || name == "li") {
+                        flush_paragraph(&mut meta.description, &mut paragraph);
                     }
                     path.push(name);
                 }
                 Ok(Event::End(end)) => {
                     let name = local_end(&end);
+                    if in_description && (name == "p" || name == "li") {
+                        flush_paragraph(&mut meta.description, &mut paragraph);
+                    }
                     if name == "description"
                         && in_description
                         && path.len() == description_depth + 1
                     {
+                        flush_paragraph(&mut meta.description, &mut paragraph);
                         in_description = false;
                     }
                     ranks.pop();
@@ -173,7 +214,9 @@ impl ComponentMeta {
                 }
                 Ok(Event::Text(text_event)) => {
                     let priority = ranks.last().copied().unwrap_or(1);
-                    if priority == 0 { continue; }
+                    if priority == 0 {
+                        continue;
+                    }
                     let Ok(value) = text_event.unescape() else {
                         continue;
                     };
@@ -193,15 +236,24 @@ impl ComponentMeta {
                             summary_rank = priority;
                             meta.summary = value.to_string();
                         }
-                        ("description" | "", "p") if in_description && priority >= description_rank => {
+                        // Anything inside the component's `<description>` is part of its
+                        // text: `<p>` and the inline markup AppStream allows in one
+                        // (`<em>`, `<code>`, `<a>`) continue the paragraph, and a new `<p>`
+                        // or `<li>` is what starts one. Skipping the inline text is how a
+                        // description loses a word rather than a tag.
+                        _ if in_description
+                            && path.len() > description_depth
+                            && priority >= description_rank =>
+                        {
                             if priority > description_rank {
                                 meta.description.clear();
+                                paragraph.clear();
                                 description_rank = priority;
                             }
-                            if !meta.description.is_empty() {
-                                meta.description.push_str("\n\n");
+                            if !paragraph.is_empty() {
+                                paragraph.push(' ');
                             }
-                            meta.description.push_str(value);
+                            paragraph.push_str(value);
                         }
                         (_, "category") => push(&mut meta.categories, value),
                         (_, "keyword") => push(&mut meta.keywords, value),
@@ -229,6 +281,15 @@ impl ComponentMeta {
                             meta.project_license = Some(value.to_string());
                         }
                         (_, "url") => meta.urls.push((url_type.clone(), value.to_string())),
+                        // `<translation type="gettext">org.example.App</translation>`: the
+                        // domain the component's own strings are catalogued under. Any
+                        // other `type` (the ITSTool spelling, say) names a mechanism this
+                        // store does not read, so it stays unread rather than guessed at.
+                        (_, "translation")
+                            if translation_type == "gettext" && meta.l10n_domain.is_none() =>
+                        {
+                            meta.l10n_domain = Some(value.to_string());
+                        }
                         _ => {}
                     }
                 }
@@ -366,9 +427,16 @@ impl DesktopEntry {
                 Some((field, suffix)) => (field, rank(locale, suffix.trim_end_matches(']'))),
                 None => (key, 1),
             };
-            if priority == 0 || value.is_empty() { continue; }
-            if let Some(i) = ["Name", "GenericName", "Comment"].iter().position(|k| *k == field) {
-                if priority <= best[i] { continue; }
+            if priority == 0 || value.is_empty() {
+                continue;
+            }
+            if let Some(i) = ["Name", "GenericName", "Comment"]
+                .iter()
+                .position(|k| *k == field)
+            {
+                if priority <= best[i] {
+                    continue;
+                }
                 best[i] = priority;
                 match i {
                     0 => entry.name = value.to_string(),
@@ -378,7 +446,9 @@ impl DesktopEntry {
                 continue;
             }
             if field == "Keywords" {
-                for word in value.split(';') { push(&mut entry.keywords, word); }
+                for word in value.split(';') {
+                    push(&mut entry.keywords, word);
+                }
                 continue;
             }
             match key {
@@ -473,6 +543,20 @@ fn push(list: &mut Vec<String>, value: &str) {
     if !value.is_empty() && !list.iter().any(|existing| existing == value) {
         list.push(value.to_string());
     }
+}
+
+/// Ends one paragraph of a component description: blank line between it and the last,
+/// nothing at all when it turned out to hold no text.
+fn flush_paragraph(description: &mut String, paragraph: &mut String) {
+    let text = paragraph.trim().to_string();
+    paragraph.clear();
+    if text.is_empty() {
+        return;
+    }
+    if !description.is_empty() {
+        description.push_str("\n\n");
+    }
+    description.push_str(&text);
 }
 
 fn is_hint_category(category: &str) -> bool {
@@ -634,6 +718,138 @@ mod tests {
         assert!(ComponentMeta::from_xml("not xml at all", None).is_none());
     }
 
+    /// A component of the shape a real upstream ships: text that is not ASCII in every
+    /// field the store shows, an entity, a quote inside prose, a release entry whose
+    /// version and date are neither a version nor a date, and a screenshot caption the
+    /// parser does not read. The hand-written ASCII fixture above is why a stray quote
+    /// or a multi-byte name could look like a parse problem; this fixture is the one
+    /// that says it is not.
+    const INTERNATIONAL: &str = r#"<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.example.Konvice</id>
+  <project_license>GPL-2.0-or-later OR MIT</project_license>
+  <name>Konvice</name>
+  <name xml:lang="cs">Konvice &amp; Přátelé</name>
+  <summary>Správa souborů — "rychlá, tichá, spolehlivá"</summary>
+  <description>
+    <p>Umí kopírovat, přesunout a <em>přejmenovat</em> soubory.</p>
+    <p>Émoje: 🎉 a entity: &lt;b&gt;</p>
+  </description>
+  <categories><category>Utility</category></categories>
+  <keywords><keyword>archiv</keyword><keyword>7-zip</keyword></keywords>
+  <translation type="gettext">konvice</translation>
+  <releases>
+    <release version="2.0-rc1&lt;3" date="this morning" urgency="complete">
+      <url>https://example.invalid/notes</url>
+      <description><p>Fixed everything"</p></description>
+    </release>
+    <release/>
+  </releases>
+  <screenshots>
+    <screenshot type="default">
+      <caption xml:lang="cs">Hlavní okno — "vybraný soubor"</caption>
+      <image type="source" width="1280">https://example.invalid/shot.png</image>
+    </screenshot>
+  </screenshots>
+  <launchable type="desktop-id">org.example.Konvice.desktop</launchable>
+</component>
+"#;
+
+    #[test]
+    fn text_that_is_not_ascii_survives_the_parse_unchanged() {
+        let meta = ComponentMeta::from_xml(INTERNATIONAL, None).expect("component");
+        let czech = super::rank(ufstore_core::paths::message_locale(), "cs") > 1;
+        assert_eq!(meta.id, "org.example.Konvice");
+        assert_eq!(
+            meta.name,
+            if czech {
+                "Konvice & Přátelé"
+            } else {
+                "Konvice"
+            },
+            "an entity in a translated name is unescaped, not cut"
+        );
+        assert_eq!(
+            meta.summary, "Správa souborů — \"rychlá, tichá, spolehlivá\"",
+            "an em dash and a quote inside a summary are just text"
+        );
+        assert_eq!(
+            meta.description,
+            "Umí kopírovat, přesunout a přejmenovat soubory.\n\n\
+             Émoje: 🎉 a entity: <b>"
+        );
+        assert_eq!(meta.keywords, vec!["archiv", "7-zip"]);
+        assert_eq!(
+            meta.screenshots,
+            ["https://example.invalid/shot.png"],
+            "a caption with a quote in it does not hide the image"
+        );
+    }
+
+    #[test]
+    fn a_release_the_rules_do_not_explain_costs_nothing_else() {
+        // The releases block is not read at all, so the only thing a malformed one can
+        // do is break the parse around it. `INTERNATIONAL` puts a `<` in a version, a
+        // date that is not a date, an empty `<release/>` and a stray quote in its
+        // description, and the fields beside it are still there.
+        let meta = ComponentMeta::from_xml(INTERNATIONAL, None).expect("component");
+        assert_eq!(
+            meta.project_license.as_deref(),
+            Some("GPL-2.0-or-later OR MIT")
+        );
+        assert_eq!(meta.primary_category(), Some("Utility"));
+        assert_eq!(meta.desktop_ids, vec!["org.example.Konvice.desktop"]);
+    }
+
+    #[test]
+    fn a_release_note_is_not_the_about_text_whatever_order_the_file_puts_them_in() {
+        // `<release>` has a description of its own. A catalogue that states the releases
+        // first — which is what Flathub does — must not have a changelog arrive as the
+        // application's own description, and a `<li>` is part of the text, not markup
+        // that can be skipped over.
+        let text = "<component type=\"desktop-application\"><id>org.x.Y</id>\
+             <releases><release version=\"2\"><description>\
+             <p>Fixed everything\"</p></description></release></releases>\
+             <description><p>What it does.</p>\
+             <ul><li>Does it fast</li><li>Does it quietly</li></ul></description></component>";
+        let meta = ComponentMeta::from_xml(text, None).expect("component");
+        assert_eq!(
+            meta.description,
+            "What it does.\n\nDoes it fast\n\nDoes it quietly"
+        );
+    }
+
+    #[test]
+    fn a_gettext_translation_domain_is_read_and_other_kinds_are_not() {
+        let meta = ComponentMeta::from_xml(INTERNATIONAL, None).expect("component");
+        assert_eq!(meta.l10n_domain.as_deref(), Some("konvice"));
+        let other = ComponentMeta::from_xml(
+            "<component type=\"generic\"><id>org.x</id>\
+             <translation type=\"its\">org-x</translation></component>",
+            None,
+        )
+        .expect("component");
+        assert_eq!(
+            other.l10n_domain, None,
+            "only the gettext domain is a domain"
+        );
+    }
+
+    #[test]
+    fn a_stray_quote_in_a_later_tag_keeps_the_head_of_the_file() {
+        let text = "<component type=\"desktop-application\"><id>org.x.Y</id><name>Y</name>\
+             <screenshot><image type=source\">https://example.invalid/broken.png</image>\
+             </screenshot></component>";
+        let meta = ComponentMeta::from_xml(text, None)
+            .expect("a file that stops making sense still said what it said");
+        assert_eq!(meta.id, "org.x.Y");
+        assert_eq!(meta.name, "Y");
+        assert!(
+            meta.screenshots.is_empty(),
+            "an attribute that is not well formed is not a screenshot URL"
+        );
+    }
+
     #[test]
     fn an_old_component_with_a_launcher_is_an_application() {
         let meta = ComponentMeta::from_xml(
@@ -748,8 +964,11 @@ fn language_sensitive_fields_never_override_identifiers() {
         <description><p>English</p><p xml:lang="cs">Česky</p></description>
         </component>"#;
     let meta = ComponentMeta::from_xml(source, None).unwrap();
-    let desktop = DesktopEntry::from_text("clock.desktop",
-        "[Desktop Entry]\nName=Clock\nName[cs]=Hodiny\nExec=clock\nExec[cs]=bad\nKeywords[cs]=čas;").unwrap();
+    let desktop = DesktopEntry::from_text(
+        "clock.desktop",
+        "[Desktop Entry]\nName=Clock\nName[cs]=Hodiny\nExec=clock\nExec[cs]=bad\nKeywords[cs]=čas;",
+    )
+    .unwrap();
     assert_eq!(desktop.exec.as_deref(), Some("clock"));
     let czech = rank(ufstore_core::paths::message_locale(), "cs") > 1;
     assert_eq!(meta.name, if czech { "Hodiny" } else { "Clock" });

@@ -2,6 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: uflinux-software\n"
+"Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: 2026-12-15 00:00+0000\n"
 "Last-Translator: UFLinux contributors\n"
 "Language-Team: Kabyle\n"
@@ -17,8 +18,10 @@ msgstr "kull repozitoriu wera"
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
 "\n"
-"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review them for installation.\n"
+"Opens the software store. A component id, or an appstream:// link naming "
+"one, opens\n"
+"that application's page. Open Alpine .apk and .flatpakref files to review "
+"them for installation.\n"
 "\n"
 "Options:\n"
 "  -h, --help           Show this help\n"
@@ -28,8 +31,10 @@ msgid ""
 msgstr ""
 "Użu: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
 "\n"
-"Iftah duka tas-software. Id ta' komponent, jew rabt appstream:// li jisem komponent, iftaḥ\n"
-"paġna ta' dik l-applikazzjoni. Iftah fajls Alpine .apk u .flatpakref biex tikkonsidrahom għall-installazzjoni.\n"
+"Iftah duka tas-software. Id ta' komponent, jew rabt appstream:// li jisem "
+"komponent, iftaḥ\n"
+"paġna ta' dik l-applikazzjoni. Iftah fajls Alpine .apk u .flatpakref biex "
+"tikkonsidrahom għall-installazzjoni.\n"
 "\n"
 "Għażliet:\n"
 "  -h, --help           Wera din l-għajnuna\n"
@@ -37,17 +42,134 @@ msgstr ""
 "      --show ID        Iftah paġna ta' applikazzjoni waħda\n"
 "      --install ID     Iftah dik il-paġna u installa l-applikazzjoni\n"
 
+#, rust-format
+msgid "This store shows one application at a time, so {list} was left closed."
+msgstr ""
+"Aneggaru-a yettakan-d asnas yiwen s yiwen, ɣef waya {list} yeqqim yekkat."
+
+#, rust-format
+msgid "{word} is not an option this store has; --help lists the ones it does."
+msgstr ""
+"{word} mačči d taɣewwart i yesεa uneggaru-a; --help d-ittakal-d tiɣewwarin "
+"yellan."
+
+#, rust-format
+msgid ""
+"{flag} names an application and needs one after it, as in {flag} "
+"org.gimp.GIMP."
+msgstr "{flag} isemmel asnas yesra yisem s deffir-s, am {flag} org.gimp.GIMP."
+
+#, rust-format
+msgid "the server answered {status}"
+msgstr "servingur yerra {status}"
+
+#, rust-format
+msgid "said {type} rather than sending a picture"
+msgstr "yenna {type} wala-d tugna"
+
 msgid "Tasks"
 msgstr "Kompiti"
 
 msgid "Loading catalogue"
 msgstr "Tgħabbis tal-katalgu"
 
+#, rust-format
+msgid "Tasks · {title} · {percent}%"
+msgstr "Iɣawasen · {title} · {percent}%"
+
+#, rust-format
+msgid "Tasks · {title}"
+msgstr "Iɣawasen · {title}"
+
+msgid "Tasks · Loading catalogue"
+msgstr "Iɣawasen · Asalay n uzigzawal"
+
+msgid "No operations in progress"
+msgstr "Ulac timahilin iteddun"
+
 msgid "The operation stopped unexpectedly."
 msgstr "L-operazzjoni waqfet b'mod mhux mistenni."
 
 msgid "Could not start the operation."
 msgstr "Ma setgħetx tibda l-operazzjoni."
+
+msgid "GNU Affero General Public License v3.0"
+msgstr "Liċenzja Pubblika Ġenerali GNU Affero v3.0"
+
+msgid "GNU Affero General Public License v3.0 or later"
+msgstr "Liċenzja Pubblika Ġenerali GNU Affero v3.0 jew aktar"
+
+msgid "Apache License 2.0"
+msgstr "Liċenzja Apache 2.0"
+
+msgid "Artistic License 2.0"
+msgstr "Liċenzja Artistic 2.0"
+
+msgid "BSD 2-Clause License"
+msgstr "Liċenzja BSD b'2 Klawsola"
+
+msgid "BSD 3-Clause License"
+msgstr "Liċenzja BSD b'3 Klawsoli"
+
+msgid "Creative Commons Attribution 3.0"
+msgstr "Creative Commons Attribuzzjoni 3.0"
+
+msgid "Creative Commons Attribution 4.0"
+msgstr "Creative Commons Attribuzzjoni 4.0"
+
+msgid "Creative Commons Zero v1.0 Universal"
+msgstr "Creative Commons Zero v1.0 Universali"
+
+msgid "Eclipse Public License 2.0"
+msgstr "Liċenzja Pubblika Eclipse 2.0"
+
+msgid "European Union Public License 1.2"
+msgstr "Liċenzja Pubblika European Union 1.2"
+
+msgid "GNU Free Documentation License 1.3 or later"
+msgstr "Liċenzja ta' Dokumentazzjoni Ħielsa GNU 1.3 jew aktar"
+
+msgid "GNU General Public License v2.0"
+msgstr "Liċenzja Pubblika Ġenerali GNU v2.0"
+
+msgid "GNU General Public License v2.0 or later"
+msgstr "Liċenzja Pubblika Ġenerali GNU v2.0 jew aktar"
+
+msgid "GNU General Public License v3.0"
+msgstr "Liċenzja Pubblika Ġenerali GNU v3.0"
+
+msgid "GNU General Public License v3.0 or later"
+msgstr "Liċenzja Pubblika Ġenerali GNU v3.0 jew aktar"
+
+msgid "ISC License"
+msgstr "Liċenzja ISC"
+
+msgid "GNU Lesser General Public License v2.1"
+msgstr "Liċenzja Pubblika Ġenerali GNU Inqas v2.1"
+
+msgid "GNU Lesser General Public License v2.1 or later"
+msgstr "Liċenzja Pubblika Ġenerali GNU Inqas v2.1 jew aktar"
+
+msgid "GNU Lesser General Public License v3.0"
+msgstr "Liċenzja Pubblika Ġenerali GNU Inqas v3.0"
+
+msgid "GNU Lesser General Public License v3.0 or later"
+msgstr "Liċenzja Pubblika Ġenerali GNU Inqas v3.0 jew aktar"
+
+msgid "MIT License"
+msgstr "Liċenzja MIT"
+
+msgid "Mozilla Public License 2.0"
+msgstr "Liċenzja Pubblika Mozilla 2.0"
+
+msgid "SIL Open Font License 1.1"
+msgstr "Liċenzja ta' Font Miftuħ SIL 1.1"
+
+msgid "Public Domain Unlicense"
+msgstr "Unlicense Dominju Pubbliku"
+
+msgid "zlib License"
+msgstr "Liċenzja zlib"
 
 msgid "Install from File"
 msgstr "Installa minn Fajl"
@@ -63,6 +185,9 @@ msgstr "Dan il-link AppStream ma jidentifika l-ebda applikazzjoni."
 
 msgid "Choose a local installation file."
 msgstr "Agħżel fajl ta' installazzjoni lokali."
+
+msgid "The file inspection worker stopped."
+msgstr "Il-proċess ta' verifika tal-fajl waqaf."
 
 msgid "File Could Not Be Opened"
 msgstr "Ma setax jinfetaħ il-fajl"
@@ -104,12 +229,76 @@ msgstr "Bidla oħra qed tmur. Ipprova ftaħ il-fajl mill-ġdid meta tintemm."
 msgid "Installing {name}"
 msgstr "Qed jiġi installat {name}"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Installing"
+msgstr "Asbeded"
+
 #, rust-format
 msgid "{name} installed"
 msgstr "{name} installat"
 
 msgid "Refreshing installed apps"
 msgstr "Qed jiġu aġġornati l-applikazzjonijiet installati"
+
+msgid "Finishing…"
+msgstr "Tmeddit…"
+
+#, rust-format
+msgid "This APK is built for {architecture}."
+msgstr "APK-a yebna i {architecture}."
+
+#, rust-format
+msgid ""
+"Alpine package {version} ({architecture})\n"
+"Install for all users\n"
+"\n"
+"{summary}"
+msgstr ""
+"Apakis Alpine {version} ({architecture})\n"
+"Sebded i yiseqdacen meṛṛa\n"
+"\n"
+"{summary}"
+
+#, rust-format
+msgid ""
+"Flatpak branch {branch}\n"
+"Install for {location}\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"Agcum Flatpak {branch}\n"
+"Sebded i {location}\n"
+"\n"
+"Asbeded izmer ad yernu akabar-a:\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may also add this runtime repository:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Asbeded izmer ad yernu ula d akabar-a n runtime:\n"
+"{runtime}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The runtime repository could not be reviewed:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Ur izmir ara ad iẓer akabar n runtime:\n"
+"{runtime}"
+
+msgid "Choose an Alpine .apk or a .flatpakref file."
+msgstr "Fren afaylu Alpine .apk neɣ .flatpakref."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Toggle Sidebar"
@@ -140,8 +329,24 @@ msgstr "Kategoriji"
 msgid "Store"
 msgstr "Aħżen"
 
+msgid "App Overview"
+msgstr "Tamuɣli n isnasen"
+
+msgid "Some repositories could not be refreshed. Results may be out of date."
+msgstr "Kra n yismadan ur nezmir ara ad ten-naleed. Igameḍen nezmer ad tilin qbel."
+
 msgid "Retry"
 msgstr "Erġa' ipprova"
+
+#, rust-format
+msgid ""
+"The preferences file could not be read, so the defaults are in use: {reason}"
+msgstr ""
+"Ur izmir ara ad iɣre afaylu n yizugaren, izalan izwaren i ttusexdamen: "
+"{reason}"
+
+msgid "The system service is unavailable. System-wide changes are disabled."
+msgstr "Uxdam n unagraw ulac-it. Isenfal n unagraw ummid ttwaqqnen."
 
 msgid ""
 "This app is already installed or unavailable from the configured sources."
@@ -149,11 +354,39 @@ msgstr ""
 "Din l-applikazzjoni diġà hija installata jew mhix disponibbli mis-sorsi "
 "kkonfigurati."
 
+#, rust-format
+msgid "No application named {name} is known to this catalogue."
+msgstr "Ulac asnas isman {name} deg ugalu-agi."
+
 msgid "That application is not in the catalogue any more."
 msgstr "Dik l-applikazzjoni m'għadhiex fil-katalgu."
 
+msgid "Refresh to build the catalogue."
+msgstr "Aleed akken ad yebnu uzigzawal."
+
 msgid "Apps and Packages"
 msgstr "Applikazzjonijiet u Paketti"
+
+msgid "Search installed software"
+msgstr "Nadi aɣawas yettwasebdren"
+
+msgid "Search apps and packages"
+msgstr "Nadi isnasen d ipakiṭen"
+
+msgid "Search apps"
+msgstr "Nadi isnasen"
+
+msgid "Search Results"
+msgstr "Igameḍen n unadi"
+
+# Matched against installed GNOME translation catalogs.
+#, rust-format
+msgid "Remove {name}?"
+msgstr "Kkes {name}?"
+
+#, rust-format
+msgid "Remove {name} from {source}? Other installed copies will be kept."
+msgstr "Kkes {name} seg {source}? Tiqevvinin-nniḍen yettusebdeden ad ḥeddrent."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Remove"
@@ -162,14 +395,68 @@ msgstr "Kkes"
 msgid "Another change is still running."
 msgstr "Bidla oħra għadha għaddejja."
 
+#, rust-format
+msgid "Packages: {reason}"
+msgstr "Ipakisen: {reason}"
+
+#, rust-format
+msgid "System Flatpak: {reason}"
+msgstr "Flatpak n unagraw: {reason}"
+
+msgid "no flatpak applications to update"
+msgstr "ulac isnasen flatpak i ileqqmen"
+
+#, rust-format
+msgid "{count} flatpak application updated"
+msgid_plural "{count} flatpak applications updated"
+msgstr[0] "{count} asnas flatpak yettwaleqqem"
+msgstr[1] "{count} isnasen flatpak yettwaleqqmen"
+
+#, rust-format
+msgid "flatpak: {reason}"
+msgstr "flatpak: {reason}"
+
 msgid "Something else is still running."
 msgstr "Xi ħaġa oħra għadha għaddejja."
+
+#, rust-format
+msgid "Adding {url}"
+msgstr "Terni n {url}"
+
+#, rust-format
+msgid "{words} · refresh the catalogue to see what it offers"
+msgstr "{words} · smel agalu iwakken ad twalud d acu i d-yettfakk"
+
+#, rust-format
+msgid "{url} added to your own installation"
+msgstr "{url} yettwarna ɣer usebded-ik"
+
+#, rust-format
+msgid "Removing {name}"
+msgstr "Tukkes n {name}"
+
+#, rust-format
+msgid "{name} removed from your own installation"
+msgstr "{name} yettwakkes seg usebded-ik"
 
 msgid "Could not save preferences."
 msgstr "Ma daretx nsejjer il-preferenzi."
 
+msgid "Link copied"
+msgstr "Ir-rabta ġiet ikkupjata"
+
 msgid "No launcher was found for this Alpine package."
 msgstr "Ma daretx nsejjer lancer għal dan il-pakkett Alpine."
+
+#, rust-format
+msgid ""
+"{apps} apps · {packages} packages · {installed} installed · {updates} "
+"updates\n"
+"{size} on disk"
+msgstr ""
+"{apps} isnasen · {packages} ipakisen · {installed} yettusebded · {updates} "
+"ileqqamen\n"
+"{size} ɣef uḍkis"
 
 #, rust-format
 msgid "Catalog updated {date} at {time}"
@@ -212,6 +499,15 @@ msgstr "Anagraw"
 msgid "Sound and video"
 msgstr "Ħoss u vidjo"
 
+#, rust-format
+msgid "The catalogue could not be updated. {reason}"
+msgstr "Ur izmir ara ad ileqqem ugalu. {reason}"
+
+msgid ""
+"One place for applications and system tools, whether they come from apk "
+"repositories or from flatpak."
+msgstr "Post wieħed għall-applikazzjonijiet u għall-għodda tas-sistema, kemm jekk ġejjin mir-repożitorji apk u kemm jekk minn flatpak."
+
 # Matched against installed GNOME translation catalogs.
 msgid "Application"
 msgstr "Asnas"
@@ -219,6 +515,9 @@ msgstr "Asnas"
 # Matched against installed GNOME translation catalogs.
 msgid "Open"
 msgstr "Ldi"
+
+msgid "Copy link"
+msgstr "Ikkopja r-rabta"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Source"
@@ -228,8 +527,19 @@ msgstr "Aɣbalu"
 msgid "Screenshots"
 msgstr "Tuṭṭfiwin n wegdil"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Previous screenshot"
+msgstr "Tuṭṭfa n uggay udfir"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Next screenshot"
+msgstr "Tuṭṭfa n uggay d-ittedden"
+
 msgid "About this app"
 msgstr "Dwar din l-applikazzjoni"
+
+msgid "Select a copy to manage it."
+msgstr "Fren yiwen n uneɣmis i usefrek-is."
 
 msgid "Installed Copies"
 msgstr "Kopji installati"
@@ -237,17 +547,85 @@ msgstr "Kopji installati"
 msgid "Technical Details"
 msgstr "Dettalji tekniċi"
 
+msgid "Already installed from another remote"
+msgstr "Diġà installata minn remote ieħor"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Update"
+msgstr "Sileq"
+
+msgid "Install Another Copy"
+msgstr "Sebded anaya niḍen"
+
 msgid "Screenshot unavailable"
 msgstr "L-immaġni tal-iskrin mhix disponibbli"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Update available"
+msgstr "Aġġornament disponibbli"
+
+msgid "Kind"
+msgstr "Tip"
+
+msgid "Keywords"
+msgstr "Kelmiet ċavetta"
+
+msgid "License"
+msgstr "Liċenzja"
+
+msgid "Homepage"
+msgstr "Paġna prinċipali"
+
+msgid "Commands"
+msgstr "Komandi"
+
+msgid "Packages"
+msgstr "Pakketti"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Application ID"
+msgstr "ID tal-applikazzjoni"
+
+msgid "Find your next app for UFlinux."
+msgstr "Sib l-app li jmiss għal UFlinux."
+
+msgid "Featured Apps"
+msgstr "Isnasen yettwafernen"
+
+msgid "Loading applications"
+msgstr "Tagħbija tal-applikazzjonijiet"
+
+msgid "The catalogue is being read."
+msgstr "Il-katalgu qed jinqara."
+
 msgid "Refresh Catalogue"
 msgstr "Aġġorna l-katalgu"
+
+msgid "This is taking longer than usual. A mirror may be slow or offline."
+msgstr "Dan qed jieħu aktar ħin mis-soltu. Mirror jista' jkun bil-mod jew offline."
+
+msgid "No applications found"
+msgstr "Ulac isnasen i yettwafen"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Try a different search or category."
+msgstr "Ɛreḍ yiwen unadi neɣ taggayt niḍen."
 
 msgid "No apps available"
 msgstr "M'hemm l-ebda apps disponibbli"
 
 msgid "Refresh the catalogue or check your repositories in Manage."
 msgstr "Aġġorna l-katalgu jew iċċekkja r-repożitorji tiegħek f'Manage."
+
+msgid "Nothing installed yet"
+msgstr "Ula kra mazal ur yettwasebded"
+
+msgid ""
+"Applications you install appear here, with the version that is on the "
+"machine."
+msgstr ""
+"L-applikazzjonijiet li tinstalla jidhru hawn, bil-verżjoni li qiegħda fuq il-"
+"magna."
 
 msgid "No Results Found"
 msgstr "Ulac igmad i yettwafen"
@@ -259,8 +637,19 @@ msgstr "Ɛreḍ anadi nniḍen."
 msgid "The catalogue has not been built yet"
 msgstr "Il-katalgu għadu ma ġiex ibni"
 
+msgid ""
+"The store reads one file that a first refresh writes. Nothing has been "
+"downloaded and nothing has been installed yet."
+msgstr "Il-ħażna taqra fajl wieħed li l-ewwel aġġornament jikteb. Għadu xejn ma nkixef u xejn ma ġie installat."
+
 msgid "Build the catalogue now"
 msgstr "Ibni l-katalgu issa"
+
+msgid "Check for updates to build the catalogue."
+msgstr "Iċċekkja għal aġġornamenti biex tibni l-katalgu."
+
+msgid "Press the button below to build it."
+msgstr "Agħfas il-buttuna hawn taħt biex tibnieh."
 
 #, rust-format
 msgid "{count} result"
@@ -319,8 +708,24 @@ msgstr "Iċċekkja għall-aġġornamenti fl-isfond"
 msgid "At login, once you’re online. You can also refresh manually."
 msgstr "Meta tidħol, ladarba tkun online. Tista' wkoll taġġorna manwalment."
 
+msgid "Managed by UFlinux · enabled"
+msgstr "Ittusefrak s UFlinux · yella"
+
+msgid "Managed by UFlinux · off"
+msgstr "Ittusefrak s UFlinux · yeffeɣ"
+
+#, rust-format
+msgid "{key} · {origin} · managed by the system"
+msgstr "{key} · {origin} · ittusefrak s unagraw"
+
 msgid "Flatpak installs"
 msgstr "Flatpak installa"
+
+msgid "All users"
+msgstr "Akk iseqdacen"
+
+msgid "Only me"
+msgstr "Nek kan"
 
 msgid "Check for available updates"
 msgstr "Iċċekkja għall-aġġornamenti disponibbli"
@@ -328,14 +733,110 @@ msgstr "Iċċekkja għall-aġġornamenti disponibbli"
 msgid "Check for updates"
 msgstr "Iċċekkja għall-aġġornamenti"
 
+msgid "Everything is up to date"
+msgstr "Kra yella d aneggaru"
+
+msgid "The next refresh will tell you if that stops being true."
+msgstr "L-aġġornament li jmiss jgħidlek jekk dan għadux veru."
+
+# Matched against installed GNOME translation catalogs.
+msgid "Update All"
+msgstr "Leqqem kullec"
+
 msgid "No updates confirmed"
 msgstr "L-ebda aġġornament ma ġie kkonfermat"
 
 msgid "Nothing to update"
 msgstr "M'hemmx x'jiġi aġġornat"
 
+#, rust-format
+msgid "{updates} · {size} to download"
+msgstr "{updates} · {size} x'tniżżel"
+
+#, rust-format
+msgid "{base} · {sources} did not answer"
+msgstr "{base} · {sources} ur rrin"
+
+#, rust-format
+msgid "{entries} entries · {updates} with an update · {size} read · {took}"
+msgstr "{entries} inekcam · {updates} s uleqqem · {size} yettwaɣra · {took}"
+
+msgid "Refresh failed"
+msgstr "Aleed yecceḍ"
+
+#, rust-format
+msgid ""
+"the refresh helper is not installed at {path}, so the catalogue cannot be "
+"rebuilt"
+msgstr ""
+"tallalt n usmel ur tettusebded ara deg {path}, agalu ur izmir ara ad "
+"yettwabnu"
+
+#, rust-format
+msgid "the refresh helper exited with {status}"
+msgstr "tallalt n usmel tfuk s {status}"
+
+#, rust-format
+msgid "{error}; the first 200 bytes were: {bytes}"
+msgstr "{error}; 200 ibayten imezwura: {bytes}"
+
+#, rust-format
+msgid "version {version} · {size} to download · {origin}"
+msgstr "version {version} · {size} i sader · {origin}"
+
+#, rust-format
+msgid "version {version} · {size} to download · {origin} · {scope}"
+msgstr "version {version} · {size} i sader · {origin} · {scope}"
+
+#, rust-format
+msgid ""
+"version {installed} installed{installation} · {available} available · {size}"
+msgstr ""
+"version {installed} yettusebded{installation} · {available} in-ida · {size}"
+
+#, rust-format
+msgid "version {installed} installed{installation} · {size} on disk"
+msgstr "version {installed} yettusebded{installation} · {size} ɣef uḍkis"
+
+# Matched against installed GNOME translation catalogs.
+msgid "System tool"
+msgstr "Afecku n unagraw"
+
+msgid "Component"
+msgstr "Ibudder"
+
 msgid "Search applications"
 msgstr "Fittex applikazzjonijiet"
+
+#, rust-format
+msgid ""
+"cannot reach the privileged helper ({reason}), so nothing can be installed"
+msgstr ""
+"ur nezmir ara ad nṭel tallalt utrim ({reason}), ulac ayen izemren ad "
+"yettusebded"
+
+msgid "The system helper is unavailable."
+msgstr "Il-helper tas-sistema mhux disponibbli."
+
+msgid "Invalid reply from the system helper."
+msgstr "Tweġiba invalida mill-helper tas-sistema."
+
+msgid "no system flatpak applications to update"
+msgstr "ulac isnasen flatpak n unagraw i ileqqmen"
+
+#, rust-format
+msgid "{count} system flatpak application updated"
+msgid_plural "{count} system flatpak applications updated"
+msgstr[0] "{count} asnas flatpak n unagraw yettwaleqqem"
+msgstr[1] "{count} isnasen flatpak n unagraw yettwaleqqmen"
+
+#, rust-format
+msgid ""
+"{bus} is not on the system bus: install uflinux-software-system to make "
+"changes"
+msgstr ""
+"{bus} ulac-it ɣef ubasuṣ n unagraw: sebded uflinux-software-system iwakken "
+"ad tbeddleḍ"
 
 msgid "App store"
 msgstr "Maħżen tal-applikazzjonijiet"
@@ -406,13 +907,13 @@ msgid ""
 "The store answers appstream:// links. A link naming a component id, from a "
 "website or from another program, opens that application's page here rather "
 "than being handed to a browser, and the command line takes the same "
-"reference; an id this machine's catalogue does not know is answered by saying"
-" so, on the page you were already looking at."
+"reference; an id this machine's catalogue does not know is answered by "
+"saying so, on the page you were already looking at."
 msgstr ""
-"Il-maħżen iwieġeb links appstream://. Link li jisemmi id ta' komponent, minn"
-" sit web jew minn programm ieħor, jiftaħ il-paġna ta' dik l-applikazzjoni "
-"hawn minflok ma tiġi mgħoddija lil browser, u l-linja tal-kmand tieħu "
-"l-istess referenza; id li l-katalgu ta' din il-magna ma jafx dwarha jiġi "
+"Il-maħżen iwieġeb links appstream://. Link li jisemmi id ta' komponent, minn "
+"sit web jew minn programm ieħor, jiftaħ il-paġna ta' dik l-applikazzjoni "
+"hawn minflok ma tiġi mgħoddija lil browser, u l-linja tal-kmand tieħu l-"
+"istess referenza; id li l-katalgu ta' din il-magna ma jafx dwarha jiġi "
 "mwieġeb billi jingħad hekk, fuq il-paġna li kont diġà qed tħares lejha."
 
 msgid ""
@@ -434,8 +935,8 @@ msgid ""
 "that user's own installation, with no authorisation asked for"
 msgstr ""
 "Yella, applikazzjoni flatpak tista' għall-kuntrarju tiġi installata biss "
-"għall-utent attwali, fl-ispazju tagħha stess tal-installazzjoni, mingħajr ma"
-" tintalab awtorizzazzjoni."
+"għall-utent attwali, fl-ispazju tagħha stess tal-installazzjoni, mingħajr ma "
+"tintalab awtorizzazzjoni."
 
 msgid "An updates page listing what has a newer version and where from"
 msgstr ""

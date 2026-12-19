@@ -2,6 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: uflinux-software\n"
+"Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: 2026-12-15 00:00+0000\n"
 "Last-Translator: UFLinux contributors\n"
 "Language-Team: Norwegian Bokmål\n"
@@ -17,8 +18,10 @@ msgstr "alle pakkearkivene svarte"
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
 "\n"
-"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review them for installation.\n"
+"Opens the software store. A component id, or an appstream:// link naming "
+"one, opens\n"
+"that application's page. Open Alpine .apk and .flatpakref files to review "
+"them for installation.\n"
 "\n"
 "Options:\n"
 "  -h, --help           Show this help\n"
@@ -28,8 +31,10 @@ msgid ""
 msgstr ""
 "Bruk: uflinux-software [VALG…] [appstream://COMPONENT | FIL…]\n"
 "\n"
-"Åpner programbutikken. En komponent-ID, eller en appstream://-lenke som angir en, åpner\n"
-"siden for det aktuelle programmet. Åpne Alpine .apk- og .flatpakref-filer for å vurdere dem for installasjon.\n"
+"Åpner programbutikken. En komponent-ID, eller en appstream://-lenke som "
+"angir en, åpner\n"
+"siden for det aktuelle programmet. Åpne Alpine .apk- og .flatpakref-filer "
+"for å vurdere dem for installasjon.\n"
 "\n"
 "Valg:\n"
 "  -h, --help           Vis denne hjelpen\n"
@@ -37,17 +42,135 @@ msgstr ""
 "      --show ID        Åpne siden for ett program\n"
 "      --install ID     Åpne siden og installer programmet\n"
 
+#, rust-format
+msgid "This store shows one application at a time, so {list} was left closed."
+msgstr ""
+"Denne butikken viser ett program om gangen, så {list} ble holdt lukket."
+
+#, rust-format
+msgid "{word} is not an option this store has; --help lists the ones it does."
+msgstr ""
+"{word} er ikke et valg denne butikken har; --help viser hvilke som finnes."
+
+#, rust-format
+msgid ""
+"{flag} names an application and needs one after it, as in {flag} "
+"org.gimp.GIMP."
+msgstr ""
+"{flag} navngir et program og trenger ett etter seg, som i {flag} "
+"org.gimp.GIMP."
+
+#, rust-format
+msgid "the server answered {status}"
+msgstr "tjeneren svarte {status}"
+
+#, rust-format
+msgid "said {type} rather than sending a picture"
+msgstr "sa {type} i stedet for å sende et bilde"
+
 msgid "Tasks"
 msgstr "Oppgaver"
 
 msgid "Loading catalogue"
 msgstr "Laster katalog"
 
+#, rust-format
+msgid "Tasks · {title} · {percent}%"
+msgstr "Oppgaver · {title} · {percent}%"
+
+#, rust-format
+msgid "Tasks · {title}"
+msgstr "Oppgaver · {title}"
+
+msgid "Tasks · Loading catalogue"
+msgstr "Oppgaver · Laster katalog"
+
+msgid "No operations in progress"
+msgstr "Ingen operasjoner pågår"
+
 msgid "The operation stopped unexpectedly."
 msgstr "Operasjonen stoppet uventet."
 
 msgid "Could not start the operation."
 msgstr "Kunne ikke starte operasjonen."
+
+msgid "GNU Affero General Public License v3.0"
+msgstr "GNU Affero allmenn offentlig lisens v3.0"
+
+msgid "GNU Affero General Public License v3.0 or later"
+msgstr "GNU Affero allmenn offentlig lisens v3.0 eller senere"
+
+msgid "Apache License 2.0"
+msgstr "Apache-lisensen 2.0"
+
+msgid "Artistic License 2.0"
+msgstr "Artistic-lisensen 2.0"
+
+msgid "BSD 2-Clause License"
+msgstr "BSD-lisens med 2 klausuler"
+
+msgid "BSD 3-Clause License"
+msgstr "BSD-lisens med 3 klausuler"
+
+msgid "Creative Commons Attribution 3.0"
+msgstr "Creative Commons Navngivelse 3.0"
+
+msgid "Creative Commons Attribution 4.0"
+msgstr "Creative Commons Navngivelse 4.0"
+
+msgid "Creative Commons Zero v1.0 Universal"
+msgstr "Creative Commons Zero v1.0 Universell"
+
+msgid "Eclipse Public License 2.0"
+msgstr "Eclipse offentlig lisens 2.0"
+
+msgid "European Union Public License 1.2"
+msgstr "European Union offentlig lisens 1.2"
+
+msgid "GNU Free Documentation License 1.3 or later"
+msgstr "GNU fri dokumentasjon-lisens 1.3 eller senere"
+
+msgid "GNU General Public License v2.0"
+msgstr "GNU allmenn offentlig lisens v2.0"
+
+msgid "GNU General Public License v2.0 or later"
+msgstr "GNU allmenn offentlig lisens v2.0 eller senere"
+
+msgid "GNU General Public License v3.0"
+msgstr "GNU allmenn offentlig lisens v3.0"
+
+msgid "GNU General Public License v3.0 or later"
+msgstr "GNU allmenn offentlig lisens v3.0 eller senere"
+
+msgid "ISC License"
+msgstr "ISC-lisensen"
+
+msgid "GNU Lesser General Public License v2.1"
+msgstr "GNU lesser allmenn offentlig lisens v2.1"
+
+msgid "GNU Lesser General Public License v2.1 or later"
+msgstr "GNU lesser allmenn offentlig lisens v2.1 eller senere"
+
+msgid "GNU Lesser General Public License v3.0"
+msgstr "GNU lesser allmenn offentlig lisens v3.0"
+
+msgid "GNU Lesser General Public License v3.0 or later"
+msgstr "GNU lesser allmenn offentlig lisens v3.0 eller senere"
+
+msgid "MIT License"
+msgstr "MIT-lisensen"
+
+msgid "Mozilla Public License 2.0"
+msgstr "Mozilla offentlig lisens 2.0"
+
+msgid "SIL Open Font License 1.1"
+msgstr "SIL fri skriftlisens 1.1"
+
+msgid "Public Domain Unlicense"
+msgstr "Public domain Unlicense"
+
+msgid "zlib License"
+msgstr "zlib-lisensen"
 
 msgid "Install from File"
 msgstr "Installer fra fil"
@@ -63,6 +186,9 @@ msgstr "Denne AppStream-lenken identifiserer ikke et program."
 
 msgid "Choose a local installation file."
 msgstr "Velg en lokal installasjonsfil."
+
+msgid "The file inspection worker stopped."
+msgstr "Prosessen for filkontroll stoppet."
 
 msgid "File Could Not Be Opened"
 msgstr "Kunne ikke åpne filen"
@@ -106,12 +232,76 @@ msgstr ""
 msgid "Installing {name}"
 msgstr "Installerer {name}"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Installing"
+msgstr "Installerer"
+
 #, rust-format
 msgid "{name} installed"
 msgstr "{name} installert"
 
 msgid "Refreshing installed apps"
 msgstr "Oppdaterer installerte programmer"
+
+msgid "Finishing…"
+msgstr "Fullfører…"
+
+#, rust-format
+msgid "This APK is built for {architecture}."
+msgstr "Denne APK-en er bygget for {architecture}."
+
+#, rust-format
+msgid ""
+"Alpine package {version} ({architecture})\n"
+"Install for all users\n"
+"\n"
+"{summary}"
+msgstr ""
+"Alpine-pakke {version} ({architecture})\n"
+"Installer for alle brukere\n"
+"\n"
+"{summary}"
+
+#, rust-format
+msgid ""
+"Flatpak branch {branch}\n"
+"Install for {location}\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"Flatpak-gren {branch}\n"
+"Installer for {location}\n"
+"\n"
+"Installasjonen kan legge til denne pakkebrønnen:\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may also add this runtime repository:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Installasjonen kan også legge til denne pakkebrønnen for kjøretid:\n"
+"{runtime}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The runtime repository could not be reviewed:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Pakkebrønnen for kjøretid kunne ikke kontrolleres:\n"
+"{runtime}"
+
+msgid "Choose an Alpine .apk or a .flatpakref file."
+msgstr "Velg en Alpine .apk- eller .flatpakref-fil."
 
 msgid "Toggle Sidebar"
 msgstr "Vis/skjul sidepanel"
@@ -141,8 +331,22 @@ msgstr "Kategorier"
 msgid "Store"
 msgstr "Butikk"
 
+msgid "App Overview"
+msgstr "Programoversikt"
+
+msgid "Some repositories could not be refreshed. Results may be out of date."
+msgstr "Noen pakkebrønner kunne ikke oppdateres. Resultatene kan være utdaterte."
+
 msgid "Retry"
 msgstr "Prøv igjen"
+
+#, rust-format
+msgid ""
+"The preferences file could not be read, so the defaults are in use: {reason}"
+msgstr "Valgfilen kunne ikke leses, så standardverdiene er i bruk: {reason}"
+
+msgid "The system service is unavailable. System-wide changes are disabled."
+msgstr "Systemtjenesten er utilgjengelig. Systemendringer er slått av."
 
 msgid ""
 "This app is already installed or unavailable from the configured sources."
@@ -150,11 +354,39 @@ msgstr ""
 "Dette programmet er allerede installert eller utilgjengelig fra de "
 "konfigurerte kildene."
 
+#, rust-format
+msgid "No application named {name} is known to this catalogue."
+msgstr "Det finnes ikke noe program som heter {name} i denne katalogen."
+
 msgid "That application is not in the catalogue any more."
 msgstr "Denne applikasjonen finnes ikke lenger i katalogen."
 
+msgid "Refresh to build the catalogue."
+msgstr "Oppdater for å bygge katalogen."
+
 msgid "Apps and Packages"
 msgstr "Programmer og pakker"
+
+msgid "Search installed software"
+msgstr "Søk etter installert programvare"
+
+msgid "Search apps and packages"
+msgstr "Søk etter programmer og pakker"
+
+msgid "Search apps"
+msgstr "Søk etter programmer"
+
+msgid "Search Results"
+msgstr "Søkeresultater"
+
+# Matched against installed GNOME translation catalogs.
+#, rust-format
+msgid "Remove {name}?"
+msgstr "Fjerne {name}?"
+
+#, rust-format
+msgid "Remove {name} from {source}? Other installed copies will be kept."
+msgstr "Fjerne {name} fra {source}? Andre installerte kopier beholdes."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Remove"
@@ -163,14 +395,68 @@ msgstr "Fjern"
 msgid "Another change is still running."
 msgstr "En annen endring er fortsatt i gang."
 
+#, rust-format
+msgid "Packages: {reason}"
+msgstr "Pakker: {reason}"
+
+#, rust-format
+msgid "System Flatpak: {reason}"
+msgstr "System-Flatpak: {reason}"
+
+msgid "no flatpak applications to update"
+msgstr "ingen flatpak-programmer å oppdatere"
+
+#, rust-format
+msgid "{count} flatpak application updated"
+msgid_plural "{count} flatpak applications updated"
+msgstr[0] "oppdaterte {count} flatpak-program"
+msgstr[1] "oppdaterte {count} flatpak-programmer"
+
+#, rust-format
+msgid "flatpak: {reason}"
+msgstr "flatpak: {reason}"
+
 msgid "Something else is still running."
 msgstr "Noe annet er fortsatt i gang."
+
+#, rust-format
+msgid "Adding {url}"
+msgstr "Legger til {url}"
+
+#, rust-format
+msgid "{words} · refresh the catalogue to see what it offers"
+msgstr "{words} · last inn katalogen på nytt for å se hva den tilbyr"
+
+#, rust-format
+msgid "{url} added to your own installation"
+msgstr "{url} er lagt til i din egen installasjon"
+
+#, rust-format
+msgid "Removing {name}"
+msgstr "Fjerner {name}"
+
+#, rust-format
+msgid "{name} removed from your own installation"
+msgstr "{name} er fjernet fra din egen installasjon"
 
 msgid "Could not save preferences."
 msgstr "Kunne ikke lagre innstillinger."
 
+msgid "Link copied"
+msgstr "Lenken er kopiert"
+
 msgid "No launcher was found for this Alpine package."
 msgstr "Fant ingen oppstarter for denne Alpine-pakken."
+
+#, rust-format
+msgid ""
+"{apps} apps · {packages} packages · {installed} installed · {updates} "
+"updates\n"
+"{size} on disk"
+msgstr ""
+"{apps} apper · {packages} pakker · {installed} installert · {updates} "
+"oppdateringer\n"
+"{size} på disk"
 
 #, rust-format
 msgid "Catalog updated {date} at {time}"
@@ -213,6 +499,15 @@ msgstr "System"
 msgid "Sound and video"
 msgstr "Lyd og video"
 
+#, rust-format
+msgid "The catalogue could not be updated. {reason}"
+msgstr "Katalogen kunne ikke oppdateres. {reason}"
+
+msgid ""
+"One place for applications and system tools, whether they come from apk "
+"repositories or from flatpak."
+msgstr "Én plass for programmer og systemverktøy, enten de kommer fra apk-lagre eller fra flatpak."
+
 # Matched against installed GNOME translation catalogs.
 msgid "Application"
 msgstr "Program"
@@ -220,6 +515,9 @@ msgstr "Program"
 # Matched against installed GNOME translation catalogs.
 msgid "Open"
 msgstr "Åpne"
+
+msgid "Copy link"
+msgstr "Kopier lenke"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Source"
@@ -229,8 +527,19 @@ msgstr "Kilde"
 msgid "Screenshots"
 msgstr "Skjermbilder"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Previous screenshot"
+msgstr "Forrige skjæravbilde"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Next screenshot"
+msgstr "Neste skjæravbilde"
+
 msgid "About this app"
 msgstr "Om denne appen"
+
+msgid "Select a copy to manage it."
+msgstr "Velg en kopi for å håndtere den."
 
 msgid "Installed Copies"
 msgstr "Installerte kopier"
@@ -238,17 +547,83 @@ msgstr "Installerte kopier"
 msgid "Technical Details"
 msgstr "Tekniske detaljer"
 
+msgid "Already installed from another remote"
+msgstr "Allerede installert fra en annen fjerntilkobling"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Update"
+msgstr "Oppdater"
+
+msgid "Install Another Copy"
+msgstr "Installer en kopi til"
+
 msgid "Screenshot unavailable"
 msgstr "Skjermbilde utilgjengelig"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Update available"
+msgstr "Oppdatering tilgjengelig"
+
+msgid "Kind"
+msgstr "Type"
+
+msgid "Keywords"
+msgstr "Nøkkelord"
+
+msgid "License"
+msgstr "Lisens"
+
+msgid "Homepage"
+msgstr "Hjemmeside"
+
+msgid "Commands"
+msgstr "Kommandoer"
+
+msgid "Packages"
+msgstr "Pakker"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Application ID"
+msgstr "Program-ID"
+
+msgid "Find your next app for UFlinux."
+msgstr "Finn din neste app for UFlinux."
+
+msgid "Featured Apps"
+msgstr "Anbefalte programmer"
+
+msgid "Loading applications"
+msgstr "Laster programmer"
+
+msgid "The catalogue is being read."
+msgstr "Kataloget leses."
+
 msgid "Refresh Catalogue"
 msgstr "Oppdater katalog"
+
+msgid "This is taking longer than usual. A mirror may be slow or offline."
+msgstr "Dette tar lenger tid enn vanlig. En speilserver kan være treg eller frakoblet."
+
+msgid "No applications found"
+msgstr "Ingen programmer funnet"
+
+msgid "Try a different search or category."
+msgstr "Prøv et annet søk eller en annen kategori."
 
 msgid "No apps available"
 msgstr "Ingen apper tilgjengelige"
 
 msgid "Refresh the catalogue or check your repositories in Manage."
 msgstr "Oppdater katalogen eller sjekk lagrene dine i Administrer."
+
+msgid "Nothing installed yet"
+msgstr "Ingenting er installert ennå"
+
+msgid ""
+"Applications you install appear here, with the version that is on the "
+"machine."
+msgstr ""
+"Programmene du installerer, vises her, med versjonen som er på maskinen."
 
 msgid "No Results Found"
 msgstr "Ingen resultater funnet"
@@ -259,8 +634,19 @@ msgstr "Prøv en annen søkeord."
 msgid "The catalogue has not been built yet"
 msgstr "Katalogen er ikke bygget ennå"
 
+msgid ""
+"The store reads one file that a first refresh writes. Nothing has been "
+"downloaded and nothing has been installed yet."
+msgstr "Butikken leser én fil som den første oppdateringen skriver. Ingenting er lastet ned og ingenting er installert ennå."
+
 msgid "Build the catalogue now"
 msgstr "Bygg katalogen nå"
+
+msgid "Check for updates to build the catalogue."
+msgstr "Se etter oppdateringer for å bygge kataloget."
+
+msgid "Press the button below to build it."
+msgstr "Trykk på knappen under for å bygge det."
 
 #, rust-format
 msgid "{count} result"
@@ -320,8 +706,24 @@ msgstr ""
 "Ved pålogging, når du er koblet til nettverket. Du kan også oppdatere "
 "manuelt."
 
+msgid "Managed by UFlinux · enabled"
+msgstr "Styres av UFlinux · aktivert"
+
+msgid "Managed by UFlinux · off"
+msgstr "Styres av UFlinux · av"
+
+#, rust-format
+msgid "{key} · {origin} · managed by the system"
+msgstr "{key} · {origin} · styrt av systemet"
+
 msgid "Flatpak installs"
 msgstr "Flatpak installasjoner"
+
+msgid "All users"
+msgstr "Alle brukere"
+
+msgid "Only me"
+msgstr "Bare meg"
 
 msgid "Check for available updates"
 msgstr "Søk etter tilgjengelige oppdateringer"
@@ -329,14 +731,111 @@ msgstr "Søk etter tilgjengelige oppdateringer"
 msgid "Check for updates"
 msgstr "Søk etter oppdateringer"
 
+msgid "Everything is up to date"
+msgstr "Alt er oppdatert"
+
+msgid "The next refresh will tell you if that stops being true."
+msgstr "Neste oppdatering forteller deg om dette fortsatt gjelder."
+
+# Matched against installed GNOME translation catalogs.
+msgid "Update All"
+msgstr "Oppdater alt"
+
 msgid "No updates confirmed"
 msgstr "Ingen oppdateringer bekreftet"
 
 msgid "Nothing to update"
 msgstr "Ingenting å oppdatere"
 
+#, rust-format
+msgid "{updates} · {size} to download"
+msgstr "{updates} · {size} å laste ned"
+
+#, rust-format
+msgid "{base} · {sources} did not answer"
+msgstr "{base} · {sources} svarte ikke"
+
+#, rust-format
+msgid "{entries} entries · {updates} with an update · {size} read · {took}"
+msgstr ""
+"{entries} oppføringer · {updates} med en oppdatering · {size} lest · {took}"
+
+msgid "Refresh failed"
+msgstr "Oppdatering mislyktes"
+
+#, rust-format
+msgid ""
+"the refresh helper is not installed at {path}, so the catalogue cannot be "
+"rebuilt"
+msgstr ""
+"hjelperen for innlasting er ikke installert på {path}, så katalogen kan ikke "
+"bygges på nytt"
+
+#, rust-format
+msgid "the refresh helper exited with {status}"
+msgstr "hjelperen for innlasting avsluttet med {status}"
+
+#, rust-format
+msgid "{error}; the first 200 bytes were: {bytes}"
+msgstr "{error}; de første 200 byteene var: {bytes}"
+
+#, rust-format
+msgid "version {version} · {size} to download · {origin}"
+msgstr "versjon {version} · {size} å laste ned · {origin}"
+
+#, rust-format
+msgid "version {version} · {size} to download · {origin} · {scope}"
+msgstr "versjon {version} · {size} å laste ned · {origin} · {scope}"
+
+#, rust-format
+msgid ""
+"version {installed} installed{installation} · {available} available · {size}"
+msgstr ""
+"versjon {installed} installert{installation} · {available} tilgjengelig · "
+"{size}"
+
+#, rust-format
+msgid "version {installed} installed{installation} · {size} on disk"
+msgstr "versjon {installed} installert{installation} · {size} på disk"
+
+msgid "System tool"
+msgstr "Systemverktøy"
+
+msgid "Component"
+msgstr "Komponent"
+
 msgid "Search applications"
 msgstr "Søk etter programmer"
+
+#, rust-format
+msgid ""
+"cannot reach the privileged helper ({reason}), so nothing can be installed"
+msgstr ""
+"kan ikke nå den priviligerte hjelperen ({reason}), så ingenting kan "
+"installeres"
+
+msgid "The system helper is unavailable."
+msgstr "Systemhjelperen er utilgjengelig."
+
+msgid "Invalid reply from the system helper."
+msgstr "Ugyldig svar fra systemhjelperen."
+
+msgid "no system flatpak applications to update"
+msgstr "ingen system-Flatpak-programmer å oppdatere"
+
+#, rust-format
+msgid "{count} system flatpak application updated"
+msgid_plural "{count} system flatpak applications updated"
+msgstr[0] "oppdaterte {count} system-Flatpak-program"
+msgstr[1] "oppdaterte {count} system-Flatpak-programmer"
+
+#, rust-format
+msgid ""
+"{bus} is not on the system bus: install uflinux-software-system to make "
+"changes"
+msgstr ""
+"{bus} er ikke på systembussen: installer uflinux-software-system for å gjøre "
+"endringer"
 
 msgid "App store"
 msgstr "Programbutikk"
@@ -405,12 +904,12 @@ msgid ""
 "The store answers appstream:// links. A link naming a component id, from a "
 "website or from another program, opens that application's page here rather "
 "than being handed to a browser, and the command line takes the same "
-"reference; an id this machine's catalogue does not know is answered by saying"
-" so, on the page you were already looking at."
+"reference; an id this machine's catalogue does not know is answered by "
+"saying so, on the page you were already looking at."
 msgstr ""
 "Butikken svarer på appstream://-lenker. En lenke som navngir en komponent-"
-"ID, fra en nettside eller fra et annet program, åpner programmets side her i"
-" stedet for å overleveres til en nettleser, og kommandolinjen tar samme "
+"ID, fra en nettside eller fra et annet program, åpner programmets side her i "
+"stedet for å overleveres til en nettleser, og kommandolinjen tar samme "
 "referanse; en ID som katalogen på denne maskinen ikke kjenner til, besvares "
 "ved å si dette, på siden du allerede så på."
 
@@ -432,8 +931,8 @@ msgid ""
 "A flatpak application can instead be installed for the current user only, in "
 "that user's own installation, with no authorisation asked for"
 msgstr ""
-"Et Flatpak-program kan i stedet installeres kun for den aktuelle brukeren, i"
-" brukerens egen installasjon, uten at det kreves godkjenning"
+"Et Flatpak-program kan i stedet installeres kun for den aktuelle brukeren, i "
+"brukerens egen installasjon, uten at det kreves godkjenning"
 
 msgid "An updates page listing what has a newer version and where from"
 msgstr ""
@@ -443,15 +942,13 @@ msgstr ""
 msgid ""
 "A per-application choice of source, and an ordered list of sources for "
 "everything else"
-msgstr ""
-"Et kildevalg per program, og en ordnet liste over kilder for alt annet"
+msgstr "Et kildevalg per program, og en ordnet liste over kilder for alt annet"
 
 msgid ""
 "System tools and libraries kept out of the way, since neither is a thing a "
 "person picks"
 msgstr ""
-"Systemverktøy og biblioteker holdt unna, siden verken er noe en person "
-"velger"
+"Systemverktøy og biblioteker holdt unna, siden verken er noe en person velger"
 
 msgid "app store"
 msgstr "programbutikk"

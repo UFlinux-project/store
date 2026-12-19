@@ -1,0 +1,31 @@
+name: Rust checks
+on: [push, pull_request]
+permissions:
+  contents: read
+
+# Alpine 3.25 is the distribution this workspace is packaged for, and its `rust`
+# package is the toolchain floor declared in rust-toolchain.toml, so the CI
+# toolchain is the one that ships the released packages. The image is pinned by
+# digest, the digest the uflinux repository already pins this tag to in
+# .github/workflows/apk-tools.yml, so a new distribution's toolchain cannot turn
+# a green tree red on its own.
+jobs:
+  default-members:
+    runs-on: ubuntu-latest
+    container: alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
+    steps:
+      # The package set is the one apps/aports/apps/uflinux-software/APKBUILD
+      # lists for the crates that do not link GTK: `openssl-dev` and `pkgconf`
+      # because ufstore-apk and ufstore-http build on openssl-sys, `git` because
+      # cargo falls back to it for any registry operation that is not the sparse
+      # index, and `diffutils` because `diff` is not in the container.
+      - run: apk add --no-cache build-base rust cargo rustfmt git diffutils openssl-dev pkgconf
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Formatting
+        # The contributing docs require `cargo fmt --all` before committing; this
+        # is the step that makes that enforceable.
+        run: cargo fmt --all --check
+      - name: Tests
+        # Default members only: the GLib-linked crates build in the packaging
+        # chroot, where gtk4-dev exists. See the workspace manifest.
+        run: cargo test --locked
