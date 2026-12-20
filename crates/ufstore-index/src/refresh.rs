@@ -32,7 +32,7 @@ use ufstore_catalog::sort_entries;
 use crate::cache::CacheLayout;
 
 /// What happened to one source during a refresh.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Change {
     /// Bytes arrived and the cached index was replaced.
     Updated,
@@ -65,7 +65,7 @@ impl Change {
 }
 
 /// One source's line in the report.
-#[derive(Clone, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
 pub struct SourceReport {
     pub key: String,
     pub url: Option<String>,
@@ -79,7 +79,7 @@ pub struct SourceReport {
 }
 
 /// What a whole refresh did.
-#[derive(Clone, Debug, Default)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Debug, Default)]
 pub struct Report {
     pub sources: Vec<SourceReport>,
     pub entries: usize,
@@ -195,21 +195,8 @@ impl<'a> Refresh<'a> {
     /// Takes the flatpak half from a thread that is gathering it right now, rather than from a
     /// slice the caller waited for.
     ///
-    /// The scan of the two installations is the slowest read-only step a refresh does: it syncs
-    /// every remote, which is a round trip to each one, lists the refs, reads each remote's
-    /// cached AppStream, and asks libflatpak what is installed and what has an update. None of
-    /// it has anything to do with the apk indexes, so a caller that has started it on another
-    /// thread hands the receiver over here and this method joins it at the one point the answers
-    /// are needed, after every index has been fetched and parsed. The wall time goes from the sum
-    /// of the two halves to the larger of them.
-    ///
-    /// The memory does not grow, either way. The offers are held for the whole run before they
-    /// are merged, so an overlapping scan and a serial one have the same peak; what changes is
-    /// when the wait happens.
-    ///
-    /// A thread that panicked or was never started leaves the channel empty, and an empty channel
-    /// means no flatpak entries, which is the same answer as a machine with no flatpaks. It is
-    /// the caller's job to say out loud that its own thread died.
+    /// Downloads can overlap discovery. Join before constructing the catalogue
+    /// so all offers participate in the generation check.
     pub fn with_flatpak_from(mut self, arrived: Receiver<Vec<FlatpakOffer>>) -> Self {
         self.flatpak_arriving = Some(arrived);
         self
@@ -246,12 +233,68 @@ impl<'a> Refresh<'a> {
     /// directory, or a cache that cannot be written at all. A repository that failed is in
     /// the report, not in the return value.
     pub fn refresh(&self, progress: &mut dyn FnMut(Event), cancel: &Cancel) -> Result<Report> {
+        self.refresh_scoped(progress, cancel, None, || true)
+    }
+
+    /// Callers supplying a local scope key must confirm that the asynchronous
+    /// remote scan finished completely before its offers can be reused.
+    pub fn refresh_scoped(
+        &self,
+        progress: &mut dyn FnMut(Event),
+        cancel: &Cancel,
+        scope: Option<&str>,
+        complete: impl FnOnce() -> bool,
+    ) -> Result<Report> {
+        use crate::generation::{Manifest, fingerprint};
         let started = Instant::now();
         self.cache.ensure()?;
         let mut state = FetchState::load_from(&self.cache.state_path());
         let mut outcomes = self.fetch_all(&mut state, progress, cancel);
         state.save_to(&self.cache.state_path())?;
 
+        let gathered = self.flatpak_arriving.as_ref().map(|rx| rx.recv());
+        let arrived = gathered.as_ref().is_none_or(|r| r.is_ok());
+        let offers = gathered
+            .as_ref()
+            .and_then(|r| r.as_ref().ok())
+            .map(Vec::as_slice)
+            .unwrap_or(self.flatpak_offers);
+        let complete = complete()
+            && arrived
+            && !self.offline
+            && outcomes.iter().all(|(source, outcome)| {
+                !source.enabled || matches!(outcome.change, Change::Updated | Change::Unchanged)
+            });
+        if cancel.is_cancelled() {
+            return Err(Error::parse("refresh", "cancelled"));
+        }
+        let keys = scope
+            .filter(|_| complete)
+            .and_then(|scope| Some((self.local_key(scope)?, fingerprint(&offers)?)));
+        if let Some((local, remote)) = &keys
+            && let Some(previous) = Manifest::load(&self.cache)
+            && &previous.local == local
+            && &previous.offers == remote
+            && previous.report.sources.len() == outcomes.len()
+            && let Some(mut report) = previous.validate(&self.cache)?
+        {
+            report.downloaded_bytes = 0;
+            for (row, (source, outcome)) in report.sources.iter_mut().zip(outcomes) {
+                let records = row.records;
+                *row = outcome.into_report(&source);
+                row.records = records;
+                report.downloaded_bytes += row.bytes;
+            }
+            report.took = started.elapsed();
+            return Ok(report);
+        }
+
+        // An incomplete rebuild must never advertise an earlier manifest.
+        if let Err(e) = std::fs::remove_file(self.cache.root().join("published-v1.json"))
+            && e.kind() != std::io::ErrorKind::NotFound
+        {
+            return Err(Error::io("refresh manifest", e));
+        }
         let mut builder = CatalogBuilder::new(self.aliases.clone(), self.meta.clone());
         let mut reports = Vec::new();
         for (source, outcome) in outcomes.drain(..) {
@@ -291,14 +334,7 @@ impl<'a> Refresh<'a> {
         if let Some(installed) = self.installed {
             builder.add_apk_installed(&self.installed_source(), installed);
         }
-        // The flatpak half, joined here rather than at the top of the function, which is the
-        // whole reason the field exists: by now every index has been fetched and parsed, so the
-        // scan of the installations has had all of that time to run beside it.
-        let gathered = self
-            .flatpak_arriving
-            .as_ref()
-            .map(|arrived| arrived.recv().unwrap_or_default());
-        for offer in gathered.as_deref().unwrap_or(self.flatpak_offers) {
+        for offer in offers {
             builder.add_flatpak(offer);
         }
 
@@ -351,9 +387,21 @@ impl<'a> Refresh<'a> {
         let catalog = std::fs::read(self.cache.catalog_path())
             .map_err(|error| Error::io(ufstore_core::mark("catalogue"), error))?;
         let view = ufstore_catalog::read(&catalog)?;
-        let index = ufstore_search::build_from_catalog(&self.cache.search_dir(), &view)?;
-        progress(Event::Indexed { bytes: index.bytes });
-        report.index_bytes = index.bytes;
+        report.index_bytes = crate::generation::publish_search(&self.cache, &view)?;
+        progress(Event::Indexed {
+            bytes: report.index_bytes,
+        });
+        if let Some((local, offers)) = keys
+            && !report.has_problems()
+        {
+            Manifest {
+                local,
+                offers,
+                generation: view.generation(),
+                report: report.clone(),
+            }
+            .save(&self.cache)?;
+        }
         Ok(report)
     }
 
@@ -447,7 +495,12 @@ impl<'a> Refresh<'a> {
         let previous = url
             .as_deref()
             .and_then(|url| state.get(url))
-            .filter(|_| cached);
+            .filter(|_| cached)
+            .filter(|record| {
+                record.sha256.as_ref().is_some_and(|expected| {
+                    crate::generation::file_digest(&file).as_ref() == Some(expected)
+                })
+            });
         if !source.enabled {
             return Job {
                 source: source.clone(),
@@ -494,6 +547,15 @@ impl<'a> Refresh<'a> {
     ) -> std::result::Result<usize, String> {
         if !file.exists() {
             return Ok(0);
+        }
+        if file.extension().is_none_or(|ext| ext != "adb") {
+            let bytes = std::fs::read(file)
+                .map_err(|error| format!("the cached index cannot be read: {error}"))?;
+            return ApkIndex::visit_tar_gz(&bytes, |record| {
+                let package = self.installed.and_then(|set| set.get(&record.name));
+                builder.add_apk_record(source, record, package);
+            })
+            .map_err(|error| format!("the cached index cannot be read: {}", error.message()));
         }
         let index = read_index(file)
             .map_err(|error| format!("the cached index cannot be read: {}", error.message()))?;
@@ -661,7 +723,7 @@ fn write_index(file: &Path, bytes: &[u8]) -> Result<()> {
             .map_err(|error| Error::io(ufstore_core::mark("writing APKv3 index"), error))?;
         read_index(staging.path())?;
     } else {
-        ApkIndex::from_tar_gz(bytes)?;
+        ApkIndex::visit_tar_gz(bytes, |_| {})?;
     }
     ufstore_core::atomic::write(file, bytes, 0o644)
 }
@@ -808,6 +870,47 @@ mod tests {
         request
             .refresh(&mut |_| {}, &Cancel::new())
             .expect("refresh")
+    }
+
+    #[test]
+    fn generation_tracks_local_and_remote_changes_and_repairs_only_search() {
+        let mirror = Mirror::new("generation", INDEX_TEXT);
+        let sources = [mirror.source(true)];
+        let preferences = Preferences::default();
+        let mut request = Refresh::new(&sources, &preferences, mirror.cache());
+        let run = |r: &Refresh<'_>| {
+            r.refresh_scoped(&mut |_| {}, &Cancel::new(), Some("apk"), || true)
+                .unwrap()
+        };
+        run(&request);
+        let generation = request.published_generation().unwrap();
+        let file = request.cache.catalog_path();
+        let time = std::fs::metadata(&file).unwrap().modified().unwrap();
+        run(&request);
+        assert_eq!(std::fs::metadata(&file).unwrap().modified().unwrap(), time);
+        assert!(request.recent_generation("both", &generation).is_none());
+        let index = request.cache.search_dir().join("meta.json");
+        std::fs::write(&index, b"broken").unwrap();
+        assert!(request.recent_generation("apk", &generation).is_some());
+        assert_eq!(std::fs::metadata(&file).unwrap().modified().unwrap(), time);
+        assert!(ufstore_search::SearchIndex::open(&request.cache.search_dir()).is_ok());
+        let installed = Installed::from_texts(INDEX_TEXT, vec![]);
+        request.installed = Some(&installed);
+        assert!(request.recent_generation("apk", &generation).is_none());
+        mirror.set_index(INDEX_TEXT_NEWER);
+        std::fs::write(&index, b"broken").unwrap();
+        run(&request);
+        let current = request.published_generation().unwrap();
+        assert_ne!(current, generation);
+        std::fs::write(&file, b"broken").unwrap();
+        assert!(request.recent_generation("apk", &current).is_none());
+        run(&request);
+        assert!(request.published_generation().is_some());
+        // Even a usable catalogue from a partial remote scan is ineligible.
+        request
+            .refresh_scoped(&mut |_| {}, &Cancel::new(), Some("apk"), || false)
+            .unwrap();
+        assert!(request.published_generation().is_none());
     }
 
     #[test]

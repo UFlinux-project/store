@@ -147,7 +147,7 @@ pub fn build(directory: &Path, entries: &[AppEntry]) -> Result<BuildReport> {
     for (row, entry) in entries.iter().enumerate() {
         writer.add(row, entry)?;
     }
-    writer.finish(directory)
+    writer.finish(directory, None)
 }
 
 /// The same index, built from a catalog that is already on disk.
@@ -168,7 +168,7 @@ pub fn build_from_catalog(directory: &Path, catalog: &CatalogView<'_>) -> Result
             writer.add(row, &entry)?;
         }
     }
-    writer.finish(directory)
+    writer.finish(directory, Some(&catalog.generation()))
 }
 
 /// The writer, with its schema attached and its arena already budgeted.
@@ -215,11 +215,17 @@ impl IndexBuilder {
         Ok(())
     }
 
-    fn finish(self, directory: &Path) -> Result<BuildReport> {
+    fn finish(self, directory: &Path, generation: Option<&str>) -> Result<BuildReport> {
         let started = self.started;
         let documents = self.documents;
         let mut writer = self.writer;
-        writer
+        let mut commit = writer
+            .prepare_commit()
+            .map_err(|error| Error::parse("search index", error.to_string()))?;
+        if let Some(generation) = generation {
+            commit.set_payload(generation);
+        }
+        commit
             .commit()
             .map_err(|error| Error::parse("search index", error.to_string()))?;
         // Dropping the writer releases the lock file; a reader in another process could not
@@ -275,6 +281,37 @@ impl std::fmt::Debug for SearchIndex {
 }
 
 impl SearchIndex {
+    /// Row numbers are only meaningful for one catalogue generation. Check
+    /// on both sides of opening the manual reader to catch concurrent commits.
+    pub fn for_catalog(directory: &Path, view: &CatalogView<'_>) -> Result<Self> {
+        Self::for_generation(directory, &view.generation(), view.len())
+    }
+
+    /// The caller has streamed and checked the complete catalogue digest.
+    pub fn for_generation(directory: &Path, expected: &str, rows: usize) -> Result<Self> {
+        let check = |index: &Index| -> Result<()> {
+            let meta = index
+                .load_metas()
+                .map_err(|e| Error::parse("search index", e.to_string()))?;
+            if meta.payload.as_deref() != Some(expected) {
+                return Err(Error::parse(
+                    "search index",
+                    "catalogue generation mismatch",
+                ));
+            }
+            Ok(())
+        };
+        let index = Index::open_in_dir(directory)
+            .map_err(|e| Error::parse("search index", e.to_string()))?;
+        check(&index)?;
+        let result = Self::open(directory)?;
+        check(&result.index)?;
+        if result.len() != rows {
+            return Err(Error::parse("search index", "incomplete catalogue"));
+        }
+        Ok(result)
+    }
+
     /// Opens an index written by [`build`]. A missing or unreadable directory is an error
     /// the interface answers with "the catalogue has not been built yet".
     pub fn open(directory: &Path) -> Result<Self> {
@@ -658,6 +695,12 @@ mod tests {
         let report = build_from_catalog(&from_catalog.path, &view).expect("build from catalog");
         assert_eq!(report.indexed, entries.len(), "every row projected");
 
+        assert!(SearchIndex::for_catalog(&from_catalog.path, &view).is_ok());
+        let mut reversed = entries.clone();
+        reversed.reverse();
+        let other = ufstore_catalog::CatalogWriter::new(&reversed).build(1_780_000_000);
+        let other = ufstore_catalog::read(&other).unwrap();
+        assert!(SearchIndex::for_catalog(&from_catalog.path, &other).is_err());
         let first = from_entries.open();
         let second = from_catalog.open();
         for typed in ["vim", "text editor", "calculator", "gnome"] {

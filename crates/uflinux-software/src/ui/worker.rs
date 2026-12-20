@@ -354,7 +354,7 @@ impl Serving {
     /// being missing is a state to show rather than a failure to report loudly.
     fn open() -> Self {
         let path = paths::catalog_path();
-        let (catalog, problem) = match fs::read(&path) {
+        let (catalog, problem) = match Backing::read(&path) {
             Ok(bytes) => match OwnedCatalog::load(bytes) {
                 Ok(catalog) => (Some(catalog), None),
                 Err(message) => (None, Some(message)),
@@ -376,7 +376,18 @@ impl Serving {
     }
 
     fn reload(&mut self) {
-        *self = Self::open();
+        self.replace(Self::open());
+    }
+
+    fn replace(&mut self, next: Self) {
+        if next.catalog.is_some() || self.catalog.is_none() {
+            *self = next;
+        } else {
+            // Keep the last complete generation across a failed refresh.
+            self.problem = next
+                .problem
+                .or_else(|| Some("Catalogue unavailable".into()));
+        }
     }
 
     fn rows(
@@ -390,13 +401,9 @@ impl Serving {
         let query = query.trim();
         if !query.is_empty() && !self.index_checked {
             self.index_checked = true;
-            self.index = SearchIndex::open(&paths::cache_dir().join("search"))
-                .ok()
-                .filter(|index| {
-                    self.catalog
-                        .as_ref()
-                        .is_some_and(|catalog| index.len() == catalog.view().len())
-                });
+            self.index = self.catalog.as_ref().and_then(|catalog| {
+                SearchIndex::for_catalog(&paths::cache_dir().join("search"), catalog.view()).ok()
+            });
         }
         let Some(catalog) = self.catalog.as_ref() else {
             return (
@@ -595,7 +602,7 @@ impl Serving {
                 super::category_title(&left.name).cmp(&super::category_title(&right.name))
             })
         });
-        (counts, Some(view.stats()), None)
+        (counts, Some(view.stats()), self.problem.clone())
     }
 }
 
@@ -737,27 +744,67 @@ fn detail_for(entry: &AppEntry, which: Which) -> String {
     }
 }
 
-/// A `catalog.bin` buffer this module owns, with a view onto it.
-///
-/// `CatalogView` borrows, and the bytes and the view have to move and be replaced together.
-/// Leaking the buffer is the honest way out of a self-referential struct: these bytes are
-/// the catalogue, the store wants them for as long as it is open, and a reload frees the
-/// previous copy here rather than at process exit, so the peak is two catalogues and not
-/// one per refresh.
+enum Backing {
+    Private(Box<[u8]>),
+    Snapshot(memmap2::Mmap),
+}
+
+impl Backing {
+    fn read(path: &std::path::Path) -> io::Result<Self> {
+        use std::io::Read;
+        let mut source = fs::File::open(path)?;
+        if let Some(dir) = path.parent()
+            && let Ok(map) = Self::snapshot(&source, dir)
+        {
+            return Ok(Self::Snapshot(map));
+        }
+        let mut bytes = Vec::new();
+        source.read_to_end(&mut bytes)?;
+        Ok(Self::Private(bytes.into_boxed_slice()))
+    }
+
+    fn snapshot(source: &fs::File, dir: &std::path::Path) -> io::Result<memmap2::Mmap> {
+        use std::os::fd::AsRawFd;
+        use std::os::unix::fs::OpenOptionsExt;
+        // The published file can be truncated by another process. Create
+        // an unnamed CoW inode on the same filesystem or use owned bytes.
+        let clone = fs::OpenOptions::new()
+            .read(true)
+            .write(true)
+            .custom_flags(libc::O_TMPFILE | libc::O_EXCL)
+            .mode(0o600)
+            .open(dir)?;
+        // SAFETY: FICLONE takes a live source fd as its integer argument.
+        if unsafe { libc::ioctl(clone.as_raw_fd(), libc::FICLONE, source.as_raw_fd()) } != 0 {
+            return Err(io::Error::last_os_error());
+        }
+        // SAFETY: the unnamed inode cannot be linked, no descriptor is
+        // shared, and the sole writable handle closes before returning.
+        unsafe { memmap2::Mmap::map(&clone) }
+    }
+
+    fn bytes(&self) -> &[u8] {
+        match self {
+            Self::Private(data) => data,
+            Self::Snapshot(data) => data,
+        }
+    }
+}
+
+/// Both backings have a stable address for the full lifetime of the view.
 pub struct OwnedCatalog {
     // Declared before `bytes` so it is dropped first: the view has to stop borrowing before
     // the buffer it borrows is freed.
     view: CatalogView<'static>,
     browse: std::cell::OnceCell<Browse>,
-    bytes: Box<[u8]>,
+    bytes: Backing,
 }
 
 impl OwnedCatalog {
     /// Parses `bytes`. A buffer that is not a catalogue is an `Err` holding the reason,
     /// which the interface shows as "the catalogue has not been built yet".
-    pub fn load(bytes: Vec<u8>) -> std::result::Result<Self, String> {
-        let bytes: Box<[u8]> = bytes.into_boxed_slice();
-        let viewed: &[u8] = &bytes;
+    fn load(bytes: Backing) -> std::result::Result<Self, String> {
+        let viewed = bytes.bytes();
         // SAFETY: the view is stored in this struct beside the buffer, is only ever handed
         // out as a shared reference, and is dropped before the buffer because of the field
         // order above. Nothing else takes the buffer's address, so a `'static` view cannot
@@ -780,7 +827,7 @@ impl OwnedCatalog {
 
     /// The size of the buffer, which is the size of the store's whole view of the machine.
     pub fn size(&self) -> u64 {
-        self.bytes.len() as u64
+        self.bytes.bytes().len() as u64
     }
 }
 
@@ -842,9 +889,68 @@ mod tests {
         sort_entries(&mut sorted);
         write(&dir.path().join("catalog.bin"), &sorted, 1_700_000_000)
             .expect("the writer writes what the builder builds");
-        let bytes = fs::read(dir.path().join("catalog.bin")).expect("a file was written");
+        let bytes = Backing::read(&dir.path().join("catalog.bin")).expect("a file was written");
         let catalog = OwnedCatalog::load(bytes).expect("a catalogue the store can read");
         (dir, catalog)
+    }
+
+    #[test]
+    #[ignore = "requires UFLINUX_CATALOG_PROBE pointing to a real catalog.bin"]
+    fn measure_catalog_backing() {
+        let path = std::path::PathBuf::from(std::env::var_os("UFLINUX_CATALOG_PROBE").unwrap());
+        let start = std::time::Instant::now();
+        let data = if std::env::var_os("UFLINUX_BUFFERED_PROBE").is_some() {
+            Backing::Private(fs::read(path).unwrap().into_boxed_slice())
+        } else {
+            Backing::read(&path).unwrap()
+        };
+        let mapped = matches!(data, Backing::Snapshot(_));
+        let catalog = OwnedCatalog::load(data).unwrap();
+        let digest = catalog.view().generation();
+        std::hint::black_box(catalog.browse());
+        let elapsed = start.elapsed().as_micros();
+        let mem = fs::read_to_string("/proc/self/smaps_rollup").unwrap();
+        let kib = |key: &str| {
+            mem.lines()
+                .find_map(|s| s.strip_prefix(key))
+                .unwrap()
+                .split_whitespace()
+                .next()
+                .unwrap()
+        };
+        println!(
+            "probe,{mapped},{elapsed},{},{},{},{digest}",
+            kib("Pss:"),
+            kib("Pss_Anon:"),
+            kib("Pss_File:")
+        );
+        std::hint::black_box(&catalog);
+    }
+
+    #[test]
+    fn loaded_generation_survives_truncation_and_replacement() {
+        let (dir, old) = catalog(&[entry("old", "First", EntryKind::Application, None)]);
+        let path = dir.path().join("catalog.bin");
+        let generation = old.view().generation();
+        let private = OwnedCatalog::load(Backing::Private(
+            fs::read(&path).unwrap().into_boxed_slice(),
+        ))
+        .unwrap();
+        assert_eq!(private.view().generation(), generation);
+        fs::write(&path, b"broken").unwrap();
+        assert!(OwnedCatalog::load(Backing::read(&path).unwrap()).is_err());
+        write(
+            &path,
+            &[entry("new", "Next", EntryKind::Application, None)],
+            1_700_000_001,
+        )
+        .unwrap();
+        let next = OwnedCatalog::load(Backing::read(&path).unwrap()).unwrap();
+        fs::remove_file(path).unwrap();
+        assert_eq!(old.view().generation(), generation);
+        assert_eq!(old.view().row_at(0).unwrap().name, "First");
+        assert_eq!(next.view().row_at(0).unwrap().name, "Next");
+        assert_ne!(next.view().generation(), generation);
     }
 
     fn serving(entries: &[AppEntry]) -> (TempDir, Serving) {
@@ -858,6 +964,36 @@ mod tests {
                 problem: None,
             },
         )
+    }
+
+    #[test]
+    fn failed_reload_keeps_a_queryable_generation_until_replacement() {
+        let (_dir, mut state) = serving(&[entry("old", "First", EntryKind::Application, None)]);
+        state.replace(Serving {
+            catalog: None,
+            index: None,
+            index_checked: false,
+            problem: Some("damaged".into()),
+        });
+        assert_eq!(state.summary().2.as_deref(), Some("damaged"));
+        assert!(state.details("old").is_some());
+        let (_next, replacement) = serving(&[entry("new", "Second", EntryKind::Application, None)]);
+        state.replace(replacement);
+        assert!(state.summary().2.is_none());
+        assert!(state.details("old").is_none());
+        assert!(state.details("new").is_some());
+    }
+
+    #[test]
+    fn compact_lookup_keeps_the_first_row_for_duplicate_ids() {
+        let (_dir, catalog) = catalog(&[
+            entry("z", "A", EntryKind::Application, None),
+            entry("a", "B", EntryKind::Application, None),
+            entry("z", "C", EntryKind::Application, None),
+        ]);
+        assert_eq!(catalog.view().ids(), vec!["a", "z"]);
+        assert_eq!(catalog.view().index_of("z"), Some(0));
+        assert_eq!(catalog.view().index_of("absent"), None);
     }
 
     #[test]

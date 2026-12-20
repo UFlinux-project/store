@@ -200,6 +200,8 @@ impl<'a> CatalogWriter<'a> {
         let strings_at = sources_at + source_records.len() * SOURCE_STRIDE;
         let pool_len = self.pool.len();
 
+        // All offsets are final. Release the interning map before packing the file.
+        drop(self.strings);
         let mut out = Vec::with_capacity(strings_at + pool_len);
         out.extend_from_slice(MAGIC);
         out.extend_from_slice(&FORMAT_VERSION.to_le_bytes());
@@ -379,13 +381,17 @@ pub struct CatalogView<'a> {
     entry_stride: usize,
     sources_at: usize,
     strings_at: usize,
-    /// Component id to entry position. Built at open, which is a pass over the ids and
-    /// nothing else: a thousand short ids cost well under a millisecond, and every lookup
-    /// the interface makes is then a map hit.
-    by_id: BTreeMap<&'a str, usize>,
+    /// Sorted row numbers. IDs remain in the catalogue's string pool.
+    by_id: Vec<u32>,
 }
 
 impl<'a> CatalogView<'a> {
+    /// Identifies the exact row ordering and bytes consumed by a search reader.
+    pub fn generation(&self) -> String {
+        use sha2::{Digest, Sha256};
+        format!("ufstore-search-v1:{:x}", Sha256::digest(self.bytes))
+    }
+
     /// Checks the header and indexes the ids. The error is a sentence for the "catalogue
     /// not built" panel, never a backtrace.
     pub fn open(bytes: &'a [u8]) -> std::result::Result<Self, String> {
@@ -447,13 +453,17 @@ impl<'a> CatalogView<'a> {
             entry_stride,
             sources_at,
             strings_at,
-            by_id: BTreeMap::new(),
+            by_id: Vec::new(),
         };
-        for index in 0..entry_count {
-            if let Some(id) = view.entry_field(index, field::ID) {
-                view.by_id.entry(id).or_insert(index);
-            }
-        }
+        // The wire entry count is a u32. Break duplicate-ID ties by row
+        // to retain the first entry, matching the original ordered map.
+        let id = |row: u32| view.entry_field(row as usize, field::ID);
+        let mut rows: Vec<_> = (0..entry_count as u32)
+            .filter(|&i| id(i).is_some())
+            .collect();
+        rows.sort_unstable_by_key(|&i| (id(i), i));
+        rows.dedup_by(|a, b| id(*a) == id(*b));
+        view.by_id = rows;
         Ok(view)
     }
 
@@ -693,22 +703,31 @@ impl<'a> CatalogView<'a> {
     }
 
     pub fn find(&self, id: &ComponentId) -> Option<AppEntry> {
-        self.by_id
-            .get(id.as_str())
-            .copied()
+        self.index_of(id.as_str())
             .and_then(|index| self.entry_at(index))
     }
 
     /// Every component id, in id order. The search index is built from this and
     /// [`Self::entry_at`], so it never has to hold the whole catalog at once.
     pub fn ids(&self) -> Vec<&'a str> {
-        self.by_id.keys().copied().collect()
+        self.by_id
+            .iter()
+            .filter_map(|&i| self.entry_field(i as usize, field::ID))
+            .collect()
     }
 
     /// The entry position of a component id, which is how the interface turns a search
     /// hit into a row without decoding anything.
     pub fn index_of(&self, id: &str) -> Option<usize> {
-        self.by_id.get(id).copied()
+        let pos = self
+            .by_id
+            .binary_search_by(|&row| {
+                self.entry_field(row as usize, field::ID)
+                    .unwrap_or_default()
+                    .cmp(id)
+            })
+            .ok()?;
+        Some(self.by_id[pos] as usize)
     }
 
     fn offering_at(&self, index: usize) -> Option<Offering> {

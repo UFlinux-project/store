@@ -23,7 +23,7 @@ use ufstore_catalog::FlatpakOffer;
 use crate::remotes::RemoteEntry;
 
 /// One installed ref, as `flatpak list` would describe it.
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(serde::Serialize, Clone, Debug, PartialEq, Eq)]
 pub struct InstalledRef {
     pub name: String,
     pub arch: String,

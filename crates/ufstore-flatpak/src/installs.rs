@@ -305,6 +305,18 @@ pub struct RemoteRefresh {
     pub refs_current: bool,
 }
 
+impl RemoteRefresh {
+    pub fn failed(key: String, issue: String) -> Self {
+        Self {
+            key,
+            url: None,
+            records: 0,
+            issue: Some(issue),
+            refs_current: false,
+        }
+    }
+}
+
 pub fn collect_catalogue(
     cache: &std::path::Path,
     offline: bool,
@@ -318,17 +330,41 @@ pub fn collect_catalogue(
     let mut all_offers = Vec::new();
     let mut reports = Vec::new();
     for scope in [Scope::System, Scope::User] {
-        let Ok(installation) = open(scope) else {
-            continue;
+        let mut fail = |error: Error| {
+            reports.push(RemoteRefresh::failed(
+                format!("flatpak ({scope:?})"),
+                error.message(),
+            ))
         };
-        let Ok(remotes) = remote_entries(&installation, scope) else {
-            continue;
+        let installation = match open(scope) {
+            Ok(value) => value,
+            Err(error) => {
+                fail(error);
+                continue;
+            }
         };
-        let installed = installed_refs(&installation, scope).unwrap_or_default();
+        let remotes = match remote_entries(&installation, scope) {
+            Ok(value) => value,
+            Err(error) => {
+                fail(error);
+                continue;
+            }
+        };
+        let installed = installed_refs(&installation, scope).unwrap_or_else(|error| {
+            fail(error);
+            Vec::new()
+        });
         let mut scope_offers = Vec::new();
         for remote in remotes.iter().filter(|remote| !remote.disabled) {
-            let Ok(handle) = installation.remote_by_name(&remote.name, None::<&Cancellable>) else {
-                continue;
+            let handle = match installation.remote_by_name(&remote.name, None::<&Cancellable>) {
+                Ok(value) => value,
+                Err(error) => {
+                    reports.push(RemoteRefresh::failed(
+                        remote.source_key(),
+                        error.to_string(),
+                    ));
+                    continue;
+                }
             };
             if handle.is_noenumerate() {
                 continue;
@@ -390,7 +426,9 @@ pub fn collect_catalogue(
                 "https://dl.flatpark.org" => hubs::flatpark(&root, &refs, offline),
                 _ => {
                     if !offline {
-                        let _ = sync_remote(&installation, &remote.name);
+                        if let Err(error) = sync_remote(&installation, &remote.name) {
+                            issue.get_or_insert_with(|| error.message());
+                        }
                     }
                     (Vec::new(), None)
                 }

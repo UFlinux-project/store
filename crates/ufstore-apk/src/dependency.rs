@@ -15,7 +15,7 @@ use std::fmt;
 use ufstore_core::ApkVersion;
 
 /// An operator, in the order apk's own parser reads them, longest first.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(serde::Serialize, Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Constraint {
     Equal,
     GreaterEqual,
@@ -57,7 +57,7 @@ impl Constraint {
 }
 
 /// One dependency: a name, and optionally the version it has to be.
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(serde::Serialize, Clone, Debug, PartialEq, Eq)]
 pub struct Dependency {
     pub name: String,
     pub constraint: Option<(Constraint, String)>,

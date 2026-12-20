@@ -48,7 +48,7 @@ use crate::entry::Offering;
 ///
 /// A plain struct rather than a `libflatpak` type so this crate can be tested, and the
 /// interface, without linking GLib.
-#[derive(Clone, Debug)]
+#[derive(serde::Serialize, Clone, Debug)]
 pub struct FlatpakOffer {
     /// `flatpak:flathub`.
     pub remote_key: String,
@@ -88,14 +88,14 @@ pub struct FlatpakOffer {
 ///
 /// Keyed by name rather than by path because an apk package's file list gives a full path
 /// and a desktop search gives a directory and a name, and the name is the part both have.
-#[derive(Clone, Debug, Default)]
+#[derive(serde::Serialize, Clone, Debug, Default)]
 pub struct MetaIndex {
     by_name: BTreeMap<String, MetaMatch>,
     by_id: BTreeMap<ComponentId, String>,
 }
 
 /// What the metadata says about one application.
-#[derive(Clone, Debug, Default)]
+#[derive(serde::Serialize, Clone, Debug, Default)]
 pub struct MetaMatch {
     pub component: Option<ComponentMeta>,
     pub desktop: Option<DesktopEntry>,
@@ -236,7 +236,7 @@ impl Partial {
             classification: String::new(),
             desktop_ids: Vec::new(),
             commands: Vec::new(),
-            offerings: Vec::new(),
+            offerings: Vec::with_capacity(1),
             requested: false,
             text_rank: [TextRank::None; 5],
         }

@@ -133,7 +133,7 @@ impl SourceKind {
 }
 
 /// One repository or remote, as the catalog and the UI see it.
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(serde::Serialize, Clone, Debug, PartialEq, Eq)]
 pub struct Source {
     /// `apk:main`, `apk:community`, `apk:uflinux-apps`, `flatpak:flathub`.
     /// Stable across runs, because the preferences file stores these.

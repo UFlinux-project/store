@@ -18,7 +18,7 @@ use ufstore_core::Scope;
 use crate::installation_path;
 
 /// One configured remote.
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(serde::Serialize, Clone, Debug, PartialEq, Eq)]
 pub struct RemoteEntry {
     /// The short name, as it appears in `[remote "flathub"]` and in an offer's source key.
     pub name: String,

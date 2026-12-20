@@ -179,6 +179,7 @@ fn run(args: &Arguments) -> Result<bool, String> {
                 return Ok(false);
             }
             let (preferences, unreadable) = Preferences::load();
+            let preferences_valid = unreadable.is_none();
             if args.unattended {
                 match permission(&preferences, unreadable.is_some()) {
                     // The switch on the store's preferences page is a person saying that this
@@ -220,21 +221,6 @@ fn run(args: &Arguments) -> Result<bool, String> {
                     Err(std::fs::TryLockError::WouldBlock) => return Ok(false),
                     Err(error) => return Err(format!("Could not lock the refresh cache: {error}")),
                 }
-                let recent = marker
-                    .metadata()
-                    .and_then(|meta| meta.modified())
-                    .ok()
-                    .and_then(|modified| modified.elapsed().ok())
-                    .is_some_and(|age| age < std::time::Duration::from_secs(6 * 60 * 60));
-                if recent
-                    && cache.catalog_path().is_file()
-                    && std::fs::read_to_string(cache.root().join("catalog.locale"))
-                        .as_deref()
-                        .ok()
-                        == Some(paths::message_locale())
-                {
-                    return Ok(false);
-                }
             } else {
                 lock.lock()
                     .map_err(|error| format!("Could not lock the refresh cache: {error}"))?;
@@ -246,6 +232,54 @@ fn run(args: &Arguments) -> Result<bool, String> {
                     "uflinux-software-refresh: no apk repositories are configured in {}",
                     paths::apk_dir().join("repositories").display()
                 );
+            }
+            let installed = Installed::load().ok();
+            let meta = MetaIndex::build(&ComponentMeta::scan_all(), &DesktopEntry::scan_all());
+            let aliases = published_aliases().unwrap_or_else(Aliases::builtin);
+
+            let mut request = Refresh::new(&sources, &preferences, cache.clone())
+                .with_metadata(meta)
+                .with_aliases(aliases)
+                .offline(args.offline)
+                .with_fetch(Fetch::new());
+            if let Some(installed) = &installed {
+                request = request.with_installed(installed);
+            }
+            if let Some(arch) = &args.arch {
+                request.arch.clone_from(arch);
+            }
+
+            let scope = (!args.offline && installed.is_some() && preferences_valid)
+                .then(|| local_scope(args.no_flatpak))
+                .flatten();
+            let online = cache.root().join("online-refresh-v1.json");
+            if login
+                && let Some(scope) = scope.as_deref()
+                && let Ok(check) = ufstore_core::atomic::read_json::<OnlineCheck>(&online)
+                && check.recent()
+                && let Some(report) = request.recent_generation(scope, &check.generation)
+            {
+                if ufstore_core::atomic::read_json::<String>(&marker)
+                    .ok()
+                    .as_ref()
+                    != Some(&check.generation)
+                {
+                    notify_once(
+                        &cache,
+                        &check.fresh,
+                        &marker,
+                        &check.generation,
+                        report.updates,
+                    )?;
+                }
+                return Ok(false);
+            }
+            // Invalidate before any fetch. A crash or partial run cannot bless
+            // an earlier check, even if the fetched bytes happen to match.
+            if let Err(error) = std::fs::remove_file(&online)
+                && error.kind() != std::io::ErrorKind::NotFound
+            {
+                return Err(error.to_string());
             }
             // Run hub discovery alongside APK indexing, then join the offers before publishing.
             let flatpak = if args.no_flatpak {
@@ -259,32 +293,39 @@ fn run(args: &Arguments) -> Result<bool, String> {
                 }
                 Some(scan_installations(cache.root().to_path_buf(), args.offline))
             };
-            let installed = Installed::load().ok();
-            let meta = MetaIndex::build(&ComponentMeta::scan_all(), &DesktopEntry::scan_all());
-            let aliases = published_aliases().unwrap_or_else(Aliases::builtin);
-
-            let mut request = Refresh::new(&sources, &preferences, cache.clone())
-                .with_metadata(meta)
-                .with_aliases(aliases)
-                .offline(args.offline)
-                .with_fetch(Fetch::new());
             let flatpak_report = if let Some((arrived, report)) = flatpak {
                 request = request.with_flatpak_from(arrived);
                 Some(report)
             } else {
                 None
             };
-            if let Some(installed) = &installed {
-                request = request.with_installed(installed);
+            let mut rows = None;
+            if under_pressure()
+                && let Some(rx) = &flatpak_report
+            {
+                rows = rx.recv().ok();
             }
-            if let Some(arch) = &args.arch {
-                request.arch.clone_from(arch);
-            }
-
             let mut progress = printer(args.json);
             let mut report = request
-                .refresh(&mut progress, &Cancel::new())
+                .refresh_scoped(&mut progress, &Cancel::new(), scope.as_deref(), || {
+                    if args.no_flatpak {
+                        return true;
+                    }
+                    if rows.is_none() {
+                        rows = flatpak_report.and_then(|rx| rx.recv().ok());
+                    }
+                    rows.as_ref().is_some_and(|rows| {
+                        rows.iter()
+                            .all(|row| row.refs_current && row.issue.is_none())
+                    })
+                })
                 .map_err(|error| error.message())?;
+            if !args.no_flatpak && rows.is_none() {
+                rows = Some(vec![ufstore_flatpak::installs::RemoteRefresh::failed(
+                    "flatpak".into(),
+                    "Flatpak worker unavailable".into(),
+                )]);
+            }
             std::fs::write(cache.root().join("catalog.locale"), paths::message_locale())
                 .map_err(|error| error.to_string())?;
             let mut fresh = report
@@ -293,7 +334,7 @@ fn run(args: &Arguments) -> Result<bool, String> {
                 .filter(|source| matches!(source.change, Change::Updated | Change::Unchanged))
                 .map(|source| source.key.clone())
                 .collect::<std::collections::HashSet<_>>();
-            if let Some(rows) = flatpak_report.and_then(|rows| rows.recv().ok()) {
+            if let Some(rows) = rows {
                 fresh.extend(
                     rows.iter()
                         .filter(|row| row.refs_current)
@@ -319,17 +360,34 @@ fn run(args: &Arguments) -> Result<bool, String> {
             let json = Json::of(&report);
             ufstore_core::atomic::write_json(&cache.refresh_report_path(), &json)
                 .map_err(|error| error.message())?;
-            if login && !fresh.is_empty() {
-                let updates = confirmed_updates(&cache, &fresh)?;
-                if updates > 0
-                    && let Err(error) = notify_updates(updates)
-                {
-                    eprintln!("uflinux-software-refresh: could not notify about updates: {error}");
+            if !fresh.is_empty()
+                && !report.has_problems()
+                && scope.is_some()
+                && report.sources.iter().all(|row| {
+                    matches!(
+                        row.change,
+                        Change::Updated | Change::Unchanged | Change::Skipped
+                    )
+                })
+                && let Some(generation) = request.published_generation()
+            {
+                let check = OnlineCheck {
+                    generation,
+                    fresh,
+                    checked: ufstore_http::now_unix(),
+                };
+                ufstore_core::atomic::write_json(&online, &check).map_err(|e| e.message())?;
+                if login {
+                    notify_once(
+                        &cache,
+                        &check.fresh,
+                        &marker,
+                        &check.generation,
+                        report.updates,
+                    )?;
                 }
-                if !report.has_problems() {
-                    ufstore_core::atomic::write_json(&marker, &true)
-                        .map_err(|error| error.message())?;
-                }
+            } else if login && !fresh.is_empty() {
+                notify_if_needed(&cache, &fresh)?;
             }
             if args.json {
                 print!(
@@ -342,6 +400,77 @@ fn run(args: &Arguments) -> Result<bool, String> {
             Ok(report.has_problems())
         }
     }
+}
+
+#[derive(serde::Serialize, serde::Deserialize)]
+struct OnlineCheck {
+    generation: String,
+    fresh: std::collections::HashSet<String>,
+    checked: i64,
+}
+
+impl OnlineCheck {
+    fn recent(&self) -> bool {
+        (0..6 * 3600).contains(&ufstore_http::now_unix().saturating_sub(self.checked))
+    }
+}
+
+fn local_scope(disabled: bool) -> Option<String> {
+    use ufstore_flatpak::installs::{installed_refs, open, remote_entries};
+    if disabled {
+        return Some("apk-only".into());
+    }
+    let mut scopes = Vec::new();
+    for scope in [ufstore_core::Scope::System, ufstore_core::Scope::User] {
+        let installation = open(scope).ok()?;
+        scopes.push((
+            scope,
+            remote_entries(&installation, scope).ok()?,
+            installed_refs(&installation, scope).ok()?,
+        ));
+    }
+    ufstore_index::fingerprint(&scopes)
+}
+
+fn under_pressure() -> bool {
+    std::fs::read_to_string("/proc/meminfo")
+        .ok()
+        .and_then(|text| {
+            text.lines().find_map(|line| {
+                line.strip_prefix("MemAvailable:")?
+                    .split_whitespace()
+                    .next()?
+                    .parse::<u64>()
+                    .ok()
+            })
+        })
+        .is_some_and(|kb| kb < 160 * 1024)
+}
+
+fn notify_if_needed(
+    cache: &CacheLayout,
+    fresh: &std::collections::HashSet<String>,
+) -> Result<(), String> {
+    let updates = confirmed_updates(cache, fresh)?;
+    if updates > 0
+        && let Err(error) = notify_updates(updates)
+    {
+        eprintln!("uflinux-software-refresh: could not notify about updates: {error}");
+    }
+    Ok(())
+}
+
+fn notify_once(
+    cache: &CacheLayout,
+    fresh: &std::collections::HashSet<String>,
+    marker: &std::path::Path,
+    generation: &str,
+    updates: usize,
+) -> Result<(), String> {
+    if updates > 0 {
+        notify_if_needed(cache, fresh)?;
+    }
+    ufstore_core::atomic::write_json(marker, &generation).map_err(|e| e.message())
 }
 
 fn confirmed_updates(
@@ -412,18 +541,8 @@ fn notify_updates(updates: usize) -> Result<(), gio::glib::Error> {
     Ok(())
 }
 
-/// Gathers the flatpak offers on a thread of this program's own and returns the end of the
-/// channel the answer arrives on, which [`Refresh::with_flatpak_from`] joins when it needs them.
-///
-/// Read-only libflatpak calls: no display, no main loop, and the whole point is that the
-/// catalogue has to mention flatpaks too. The thread is detached rather than joined here because
-/// the refresh joins the answer at the moment it is useful, after the apk half's own work; a
-/// refresh cancelled before that point is on its way out of the process anyway, and a read-only
-/// scan leaves nothing half-finished behind.
-///
-/// A panic inside libflatpak is caught: one remote whose summary libflatpak cannot read should
-/// cost the flatpak entries and nothing else, not the whole refresh, which would leave the store
-/// showing yesterday's catalogue because one half of what it lists could not be listed.
+/// Discover Flatpak offers and report completeness independently. Both
+/// channels are unbounded and each receives at most one message.
 fn scan_installations(
     cache: PathBuf,
     offline: bool,
@@ -443,7 +562,13 @@ fn scan_installations(
                             "uflinux-software-refresh: the flatpak scan stopped unexpectedly; the \
                      catalogue will name no flatpak applications this time"
                         );
-                        (Vec::new(), Vec::new())
+                        (
+                            Vec::new(),
+                            vec![ufstore_flatpak::installs::RemoteRefresh::failed(
+                                "flatpak".into(),
+                                "Flatpak scan failed".into(),
+                            )],
+                        )
                     });
             let _ = reported.send(rows);
             // A refresh that was cancelled has stopped listening; nothing is gained by saying so.

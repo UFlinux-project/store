@@ -23,14 +23,14 @@ use crate::record::ApkRecord;
 use crate::record::field_lines;
 
 /// The installed set.
-#[derive(Clone, Debug, Default)]
+#[derive(serde::Serialize, Clone, Debug, Default)]
 pub struct Installed {
     by_name: BTreeMap<String, InstalledPackage>,
     world: Vec<WorldLine>,
 }
 
 /// One installed package, as much of it as the store needs.
-#[derive(Clone, Debug)]
+#[derive(serde::Serialize, Clone, Debug)]
 pub struct InstalledPackage {
     pub name: String,
     pub version: String,
@@ -61,7 +61,7 @@ impl InstalledPackage {
 /// One line of `/etc/apk/world`, which is a dependency constraint rather than a
 /// bare name: apk writes `nginx` most of the time and `nginx>=1.26` when a pin was
 /// asked for.
-#[derive(Clone, Debug)]
+#[derive(serde::Serialize, Clone, Debug)]
 pub struct WorldLine {
     pub name: String,
     pub constraint: Option<String>,

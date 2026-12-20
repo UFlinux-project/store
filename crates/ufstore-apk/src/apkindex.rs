@@ -80,6 +80,18 @@ impl ApkIndex {
         Ok(Self::from_text(&text))
     }
 
+    /// Hand off each parsed record before allocating the next. The archive is
+    /// extracted first, so an unreadable index cannot publish a partial prefix.
+    pub fn visit_tar_gz(bytes: &[u8], mut visit: impl FnMut(&ApkRecord)) -> Result<usize> {
+        let text = extract_apkindex(bytes)?;
+        let mut count = 0;
+        Self::parse_records(&text, |record| {
+            visit(&record);
+            count += 1;
+        });
+        Ok(count)
+    }
+
     /// Reads a signed APKv3 index using the system APK implementation.
     pub fn from_adb(path: &std::path::Path) -> Result<Self> {
         Self::from_adb_with_keys(path, &ufstore_core::paths::apk_dir().join("keys"))
@@ -185,6 +197,12 @@ impl ApkIndex {
     /// `file://` repository arrives as after the tar is opened.
     pub fn from_text(text: &str) -> Self {
         let mut records = Vec::new();
+        let mut index = Self::parse_records(text, |record| records.push(record));
+        index.records = records;
+        index
+    }
+
+    fn parse_records(text: &str, mut emit: impl FnMut(ApkRecord)) -> Self {
         let mut issues = Vec::new();
         let mut unknown_fields: Vec<char> = Vec::new();
 
@@ -205,7 +223,7 @@ impl ApkIndex {
                             });
                         }
                     }
-                    records.push(record);
+                    emit(record);
                 }
                 None => issues.push(IndexIssue {
                     kind: IssueKind::UnreadableRecord,
@@ -216,7 +234,7 @@ impl ApkIndex {
         }
 
         Self {
-            records,
+            records: Vec::new(),
             issues,
             unknown_fields,
         }
@@ -417,6 +435,19 @@ mod tests {
         let index = ApkIndex::from_text(TWO_RECORDS);
         let by_name = index.by_name();
         assert_eq!(by_name.get("less").map(|r| r.version.as_str()), Some("668"));
+    }
+
+    #[test]
+    fn visiting_keeps_the_same_records_in_order() {
+        let text = format!("{TWO_RECORDS}T:no name\n\nP:tail\nV:3\nZ:extra\n");
+        let packed = tar_gz(&[("APKINDEX", text.as_bytes())]);
+        let index = ApkIndex::from_tar_gz(&packed).unwrap();
+        let mut records = Vec::new();
+        let count = ApkIndex::visit_tar_gz(&packed, |record| records.push(record.clone())).unwrap();
+        assert_eq!(count, 3);
+        assert_eq!(records, index.records());
+        let bad = tar_gz(&[("DESCRIPTION", b"no index".as_slice())]);
+        assert!(ApkIndex::visit_tar_gz(&bad, |_| panic!("unexpected record")).is_err());
     }
 
     #[test]

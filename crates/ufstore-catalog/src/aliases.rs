@@ -34,7 +34,7 @@ pub fn former_id(package: &str) -> Option<&'static str> {
 }
 
 /// Package name to component id.
-#[derive(Clone, Debug, Default)]
+#[derive(serde::Serialize, Clone, Debug, Default)]
 pub struct Aliases {
     by_package: BTreeMap<String, String>,
 }

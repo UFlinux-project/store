@@ -24,6 +24,8 @@
 //! refresh helper gives it sources and flatpak offers, and reads the report back.
 
 pub mod cache;
+mod generation;
+pub use generation::fingerprint;
 mod refresh;
 
 pub use cache::CacheLayout;

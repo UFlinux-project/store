@@ -3,7 +3,7 @@ use std::fs;
 use std::process::Command;
 
 #[test]
-fn login_skips_disabled_busy_and_recent_checks() {
+fn login_skips_disabled_and_busy_checks_but_rejects_a_legacy_marker() {
     let root = std::env::temp_dir().join(format!("ufstore-login-{}", std::process::id()));
     fs::create_dir(&root).expect("private fixture directory");
     let cache = root.join("cache");
@@ -48,7 +48,9 @@ fn login_skips_disabled_busy_and_recent_checks() {
     fs::write(&catalog, b"unchanged").unwrap();
     fs::write(cache.join("catalog.locale"), "C").unwrap();
     fs::write(cache.join("login-refresh-success.json"), b"true").unwrap();
-    assert!(run().is_empty());
-    assert_eq!(fs::read(catalog).unwrap(), b"unchanged");
+    run();
+    let data = fs::read(catalog).unwrap();
+    ufstore_catalog::read(&data).expect("a boolean marker cannot validate corrupt data");
+    assert!(cache.join("search/meta.json").exists());
     fs::remove_dir_all(root).unwrap();
 }
