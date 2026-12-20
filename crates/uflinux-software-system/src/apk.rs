@@ -145,9 +145,9 @@ pub fn install_official(packages: &[String], report: &Reporter) -> Result<()> {
                 .bytes()
                 .all(|byte| byte.is_ascii_alphanumeric() || b"._+-".contains(&byte))
     }) {
-        return Err(Error::unsupported(
+        return Err(Error::unsupported(ufstore_core::mark(
             "An official APK install requires plain package names.",
-        ));
+        )));
     }
     let active = repositories::Repositories::load();
     let shipped = repositories::official_lines();
@@ -166,20 +166,28 @@ pub fn install_official(packages: &[String], report: &Reporter) -> Result<()> {
         })
         .collect();
     if lines.is_empty() {
-        return Err(Error::unsupported(
+        return Err(Error::unsupported(ufstore_core::mark(
             "No official APK repositories are enabled.",
-        ));
+        )));
     }
-    let list = tempfile::NamedTempFile::new()
-        .map_err(|error| Error::io("creating official APK repository list", error))?;
+    let list = tempfile::NamedTempFile::new().map_err(|error| {
+        Error::io(
+            ufstore_core::mark("creating official APK repository list"),
+            error,
+        )
+    })?;
     let body = lines
         .iter()
         .map(|line| line.as_str())
         .collect::<Vec<_>>()
         .join("\n")
         + "\n";
-    std::fs::write(list.path(), body)
-        .map_err(|error| Error::io("writing official APK repository list", error))?;
+    std::fs::write(list.path(), body).map_err(|error| {
+        Error::io(
+            ufstore_core::mark("writing official APK repository list"),
+            error,
+        )
+    })?;
     let mut args = global_options(&paths::etc_root());
     // An explicit repositories file replaces both the normal file and its drop-ins.
     args.extend([
@@ -212,9 +220,9 @@ pub fn install_file(path: &Path, unverified: bool, report: &Reporter) -> Result<
 
 fn run_arguments(verb: Verb, arguments: Vec<String>, report: &Reporter) -> Result<()> {
     let Some(program) = executable() else {
-        return Err(Error::unsupported(
+        return Err(Error::unsupported(ufstore_core::mark(
             "apk is not on this system, so nothing can be installed or removed.",
-        ));
+        )));
     };
     let mut command = Command::new(program);
     command
@@ -227,7 +235,7 @@ fn run_arguments(verb: Verb, arguments: Vec<String>, report: &Reporter) -> Resul
         .stderr(Stdio::piped());
     let mut child = command
         .spawn()
-        .map_err(|error| Error::io("starting apk", error))?;
+        .map_err(|error| Error::io(ufstore_core::mark("starting apk"), error))?;
 
     // Both pipes into one queue, on threads that exist only for this job: apk writes
     // its steps to standard output and its failures to standard error, and reading one
@@ -272,16 +280,16 @@ fn run_arguments(verb: Verb, arguments: Vec<String>, report: &Reporter) -> Resul
             Err(RecvTimeoutError::Timeout) if began.elapsed() > TRANSACTION_TIMEOUT => {
                 let _ = child.kill();
                 let _ = child.wait();
-                return Err(Error::unsupported(
+                return Err(Error::unsupported(ufstore_core::mark(
                     "apk was still going after half an hour and was stopped. Run it by hand to see what it is waiting for.",
-                ));
+                )));
             }
             Err(RecvTimeoutError::Timeout) => {}
         }
     }
     let status = child
         .wait()
-        .map_err(|error| Error::io("waiting for apk", error))?;
+        .map_err(|error| Error::io(ufstore_core::mark("waiting for apk"), error))?;
     if status.success() {
         return Ok(());
     }
@@ -301,7 +309,10 @@ fn run_arguments(verb: Verb, arguments: Vec<String>, report: &Reporter) -> Resul
             Some(code) => format!("apk {} stopped with code {code}", verb.word()),
             None => format!("apk {} was killed by a signal", verb.word()),
         });
-    Err(Error::io("apk", std::io::Error::other(reason)))
+    Err(Error::io(
+        ufstore_core::mark("apk"),
+        std::io::Error::other(reason),
+    ))
 }
 
 #[cfg(test)]

@@ -12,8 +12,99 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Reading Flatpak sources"
+msgstr "Xwendina referansa Flatpak"
+
+msgid "Building the search index"
+msgstr "Avakirina îndeksa lêgerînê"
+
+msgid "Finishing catalogue refresh"
+msgstr "Temamkirina nûkirina katalogê"
+
 msgid "every repository answered"
 msgstr "her depo bersiv da"
+
+msgid "An official APK install requires plain package names."
+msgstr "Sazkirineke APK ya fermî navên pakêtan ên sade dixwaze."
+
+msgid "No official APK repositories are enabled."
+msgstr "Tu depoyên APK yên fermî nehatiye çalakkirin."
+
+msgid "creating official APK repository list"
+msgstr "afirandina lîsteya depoyên APK yên fermî"
+
+msgid "writing official APK repository list"
+msgstr "nivîsandina lîsteya depoyên APK yên fermî"
+
+msgid "apk is not on this system, so nothing can be installed or removed."
+msgstr ""
+"li ser vê pergalê apk tune ye, lewa tiştek nikare were sazkirin an rakirin."
+
+msgid "starting apk"
+msgstr "destpêkirina apk"
+
+msgid ""
+"apk was still going after half an hour and was stopped. Run it by hand to "
+"see what it is waiting for."
+msgstr ""
+"apk piştî nîv saetê hîn jî dimeşiya, ji ber vê yekê hate rawestandin. Ji bo "
+"ku bibînî wê li çi çaverê ye, bi dest bimeşîne."
+
+msgid "waiting for apk"
+msgstr "çaverêkirina apk"
+
+msgid "apk"
+msgstr "apk"
+
+msgid "Another copy of the store's system service already owns its bus name."
+msgstr ""
+"Kopiyakeke din a xizmeta pergalê ya Firoşgehê berê xwediyê navê rehela wê ye."
+
+msgid "starting the store's refresh helper"
+msgstr "destpêkirina alîkarê nûkirinê yê Firoşgehê"
+
+msgid ""
+"The store's refresh helper stopped before it finished. Its own output says "
+"what it was fetching."
+msgstr "Alîkarê nûkirinê yê Firoşgehê berî ku bi dawî bibe rawestîya. Derketiya wî ya xwe dibêje ka wî çi distand."
+
+msgid "Nothing happened."
+msgstr "Tiştek neqewimî."
+
+msgid "The answer could not be written."
+msgstr "Bersiv nekarî were nivîsandin."
+
+msgid ""
+"The store's system service has to be activated as root, because none of what "
+"it does can be done without."
+msgstr ""
+"Divê xizmeta pergalê ya Firoşgehê wekî root were çalakkirin, ji ber ku tiştê "
+"wê dike bêyî wê nayê kirin."
+
+msgid "The call came with no request in it, so nothing was changed."
+msgstr "Gazî bê xwestek hat, lewma tiştek nehat guhertin."
+
+msgid "That request is too large to be a list of packages."
+msgstr "Ew xwestek ewqas mezin e ku nikare bibe lîsteya pakêtan."
+
+msgid "Invalid installation file request."
+msgstr "Xwesteka pelê sazkirinê nederbasdar e."
+
+msgid "The Flatpak reference changed after review."
+msgstr "Referansa Flatpak piştî vekolînê guherî."
+
+msgid "creating private APK directory"
+msgstr "afirandina peldanka APK ya taybet"
+
+msgid "Alpine could not verify the package signature."
+msgstr "Alpine nekarî îmzeya pakêtê piştrast bike."
+
+msgid ""
+"The bus would not say who is asking, so the refresh cannot run as anybody."
+msgstr "Rehel nexwest bibêje ka kî dixwaze, lewma nûkirin nikare wekî tu kesî were meşandin."
+
+msgid "The store's worker stopped while the job was running."
+msgstr "Xebatkarê Firoşgehê dema ku kar dimeşiya rawestîya."
 
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
@@ -65,6 +156,18 @@ msgstr "pêşkêşkarê {status} bersiv da"
 #, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "got {type} li şûna ku wêneyekê bişîne"
+
+msgid "creating artwork cache"
+msgstr "afirandina bîra demkî ya wêneyan"
+
+msgid "staging artwork"
+msgstr "amadekirina wêneyan"
+
+msgid "writing artwork"
+msgstr "nivîsandina wêneyan"
+
+msgid "publishing artwork"
+msgstr "belavkirina wêneyan"
 
 msgid "Tasks"
 msgstr "Erk"
@@ -239,6 +342,12 @@ msgstr "Nûkirina sepanên hatine sazkirin"
 
 msgid "Finishing…"
 msgstr "Dawîkirin…"
+
+msgid "creating APK review directory"
+msgstr "afirandina peldanka vekolîna APK"
+
+msgid "reading Alpine architecture"
+msgstr "xwendina mîmariya Alpine"
 
 #, rust-format
 msgid "This APK is built for {architecture}."
@@ -496,7 +605,9 @@ msgstr "Katalog nekarî were nûvekirin. {reason}"
 msgid ""
 "One place for applications and system tools, whether they come from apk "
 "repositories or from flatpak."
-msgstr "Ji bo sepan û amûrên pergalê cihekî tenê, bête ka ji depoyên apk an ji flatpak tê."
+msgstr ""
+"Ji bo sepan û amûrên pergalê cihekî tenê, bête ka ji depoyên apk an ji "
+"flatpak tê."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Application"
@@ -585,7 +696,8 @@ msgid "Refresh Catalogue"
 msgstr "Katalogê nûve bike"
 
 msgid "This is taking longer than usual. A mirror may be slow or offline."
-msgstr "Ev ji ya asayî dirêjtir dikişe. Dibe ku neynikek hêdî be an online nebe."
+msgstr ""
+"Ev ji ya asayî dirêjtir dikişe. Dibe ku neynikek hêdî be an online nebe."
 
 msgid "No applications found"
 msgstr "Tu sep nehatin dîtin"
@@ -620,7 +732,9 @@ msgstr "Katalog hîn nehatiye avakirin"
 msgid ""
 "The store reads one file that a first refresh writes. Nothing has been "
 "downloaded and nothing has been installed yet."
-msgstr "Firoşgeh tenê fêlekî dixwîne ku nûkirina yekem dinivîse. Hîn tiştek nehatiye daxistin û tiştek nehatiye sazkirin."
+msgstr ""
+"Firoşgeh tenê fêlekî dixwîne ku nûkirina yekem dinivîse. Hîn tiştek nehatiye "
+"daxistin û tiştek nehatiye sazkirin."
 
 msgid "Build the catalogue now"
 msgstr "Niha katalogê ava bike"
@@ -754,6 +868,15 @@ msgstr ""
 "alîkarê nûkirinê li {path} nehatiye sazkirin, lewa katalog nikare ji nû ve "
 "were avakirin"
 
+msgid "starting the refresh helper"
+msgstr "destpêkirina alîkarê nûkirinê"
+
+msgid "reading refresh report"
+msgstr "xwendina rapora nûkirinê"
+
+msgid "waiting for the refresh helper"
+msgstr "çaverêkirina alîkarê nûkirinê"
+
 #, rust-format
 msgid "the refresh helper exited with {status}"
 msgstr "alîkarê nûkirinê bi {status} derket"
@@ -802,6 +925,12 @@ msgstr "Alîkarê pergalê berdest nîne."
 msgid "Invalid reply from the system helper."
 msgstr "Bersiva nederbasdar ji alîkarê pergalê."
 
+msgid "done"
+msgstr "temam"
+
+msgid "the helper gave no reason"
+msgstr "alîkar sedemek ne da"
+
 msgid "no system flatpak applications to update"
 msgstr "tu bernameya flatpak ya pergalê ji nûvekirinê tune"
 
@@ -818,6 +947,117 @@ msgid ""
 msgstr ""
 "{bus} li ser rehela pergalê nine: ji bo guhertinan uflinux-software-system "
 "saz bike"
+
+msgid "the authentication was declined, so nothing was changed"
+msgstr "rastkirin hate redkirin, lewma tiştek nehat guhertin"
+
+msgid "running apk"
+msgstr "meşandina apk"
+
+msgid "opening installation file"
+msgstr "vekirina pelê sazkirinê"
+
+msgid "reading file information"
+msgstr "xwendina agahiyên pelê"
+
+msgid "creating package snapshot"
+msgstr "afirandina wêneya demkî ya pakêtê"
+
+msgid "There is not enough space to stage this APK."
+msgstr "Ji bo amadekirina vê APK'ê cih têrê nîne."
+
+msgid "reading package bytes"
+msgstr "xwendina baytên pakêtê"
+
+msgid "staging package bytes"
+msgstr "amadekirina baytên pakêtê"
+
+msgid "finishing package snapshot"
+msgstr "temamkirina wêneya demkî ya pakêtê"
+
+msgid "reading Flatpak reference"
+msgstr "xwendina referansa Flatpak"
+
+msgid "running apk verify"
+msgstr "meşandina apk verify"
+
+msgid "checking package integrity"
+msgstr "kontrolkirina yekparebûna pakêtê"
+
+msgid "reading APK metadata"
+msgstr "xwendina metadatayên APK"
+
+msgid "decoding APK metadata"
+msgstr "vekiriya metadatayên APK"
+
+msgid "This file is not a single Alpine package."
+msgstr "Ev pel pakêteke Alpine ya tenê nîne."
+
+msgid "creating the directory for the store's files"
+msgstr "afirandina peldanka pelên Firoşgehê"
+
+msgid "opening a temporary file"
+msgstr "vekirina pelekî demkî"
+
+msgid "writing a temporary file"
+msgstr "nivîsandina pelekî demkî"
+
+msgid "flushing a temporary file"
+msgstr "şandina naveroka pelekî demkî bo dîskê"
+
+msgid "replacing the file"
+msgstr "cîgirtina pelê"
+
+msgid "This operation is not authorised for the current session."
+msgstr "Ev operasyon ji bo seansa niha ne destûrdar e."
+
+msgid "Another transaction is still running."
+msgstr "Operasyoneke din hîn jî tê meşandin."
+
+#, rust-format
+msgid "No such {what}."
+msgstr "Tiştekî wek {what} tune."
+
+msgid "Third party"
+msgstr "Aliyê sêyem"
+
+msgid "flatpak appstream"
+msgstr "flatpak appstream"
+
+msgid "Flatpak repository descriptors must use HTTPS."
+msgstr "Divê pênaseyên depoya Flatpak HTTPS bikar bînin."
+
+msgid ""
+"The official Flatpak source is disabled, missing, or could not be verified."
+msgstr ""
+"Çavkaniya Flatpak a fermî girtî ye, wenda ye, an jî nekarî were "
+"piştrastkirin."
+
+msgid ""
+"An app or runtime would come from a Flatpak source outside the official list."
+msgstr ""
+"Dê sepan an runtime ji çavkaniyeke Flatpak a derveyî lîsteya fermî were."
+
+msgid "The Flatpak reference uses an unsupported repository URL."
+msgstr "Referansa Flatpak URLya depoyeke piştgirînayî bikar tîne."
+
+msgid "software cache"
+msgstr "bîra demkî ya nermalavê"
+
+msgid "catalogue"
+msgstr "katalog"
+
+msgid "APK index"
+msgstr "îndeksa APK"
+
+msgid "staging APKv3 index"
+msgstr "amadekirina îndeksa APKv3"
+
+msgid "writing APKv3 index"
+msgstr "nivîsandina îndeksa APKv3"
+
+msgid "search index"
+msgstr "îndeksa lêgerînê"
 
 msgid "App store"
 msgstr "Firoşgeha sepanan"

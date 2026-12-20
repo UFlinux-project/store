@@ -12,8 +12,98 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=((((n == 0)) || ((n == 1))) ? 0 : 1);\n"
 
+msgid "Reading Flatpak sources"
+msgstr "Хондани каталогҳои Flatpak"
+
+msgid "Building the search index"
+msgstr "Сохтани индекси ҷустуҷӯ"
+
+msgid "Finishing catalogue refresh"
+msgstr "Анҷом додани навсозии каталог"
+
 msgid "every repository answered"
 msgstr "ҳар як репозиторий ҷавоб дод"
+
+msgid "An official APK install requires plain package names."
+msgstr "Насби расмии APK танҳо номҳои бастаро талаб мекунад."
+
+msgid "No official APK repositories are enabled."
+msgstr "Ҳеҷ репозиторияи расмии APK фаъол нест."
+
+msgid "creating official APK repository list"
+msgstr "Эҷод кардани рӯйхати репозиторияҳои расмии APK"
+
+msgid "writing official APK repository list"
+msgstr "Навиштани рӯйхати репозиторияҳои расмии APK"
+
+msgid "apk is not on this system, so nothing can be installed or removed."
+msgstr ""
+"apk дар ин система нест, бинобар ин чизеро насб ё хориҷ кардан мумкин нест."
+
+msgid "starting apk"
+msgstr "Оғози apk"
+
+msgid ""
+"apk was still going after half an hour and was stopped. Run it by hand to "
+"see what it is waiting for."
+msgstr ""
+"apk баъди ним соат ҳам ҳанӯз идома дошт ва қатъ карда шуд. Онро дастӣ иҷро "
+"кунед, то бинед ки ба чӣ интизор аст."
+
+msgid "waiting for apk"
+msgstr "Интизори apk"
+
+msgid "apk"
+msgstr "apk"
+
+msgid "Another copy of the store's system service already owns its bus name."
+msgstr "Нусхаи дигари хадамоти системаи мағоза аллакай номи шиныи худро дорад."
+
+msgid "starting the store's refresh helper"
+msgstr "Оғози ёвари навсозии мағоза"
+
+msgid ""
+"The store's refresh helper stopped before it finished. Its own output says "
+"what it was fetching."
+msgstr "Ёвари навсозии мағоза пеш аз анҷом қатъ шуд. Баромади худи он мегӯяд, ки чӣ боргирӣ мешуд."
+
+msgid "Nothing happened."
+msgstr "Ҳеҷ чиз рух надод."
+
+msgid "The answer could not be written."
+msgstr "Ҷавобро навиштан имкон надод."
+
+msgid ""
+"The store's system service has to be activated as root, because none of what "
+"it does can be done without."
+msgstr ""
+"Хадамоти системаи мағоза бояд ҳамчун root фаъол карда шавад, зеро бе ин ҳеҷ "
+"кадом аз корҳои он иҷро намешавад."
+
+msgid "The call came with no request in it, so nothing was changed."
+msgstr "Муроҷиат бе ягон дархост омад, бинобар ин ҳеҷ чиз тағйир наёфт."
+
+msgid "That request is too large to be a list of packages."
+msgstr "Ин дархост барои рӯйхати бастаҳо аз ҳад зиёд калон аст."
+
+msgid "Invalid installation file request."
+msgstr "Дархости нодурусти файли насб."
+
+msgid "The Flatpak reference changed after review."
+msgstr "Истиноди Flatpak баъди баррасӣ тағйир ёфт."
+
+msgid "creating private APK directory"
+msgstr "Эҷод кардани ҷузвдони хусусии APK"
+
+msgid "Alpine could not verify the package signature."
+msgstr "Alpine натавонист имзои бастаро тасдиқ кунад."
+
+msgid ""
+"The bus would not say who is asking, so the refresh cannot run as anybody."
+msgstr "Шина нагуфт, ки кӣ дархост мекунад, бинобар ин навсозиро ҳамчун касе иҷро кардан имкон надорад."
+
+msgid "The store's worker stopped while the job was running."
+msgstr "Раванди мағоза ҳангоми иҷрои кор қатъ шуд."
 
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
@@ -66,6 +156,18 @@ msgstr "сервер бо {status} посух дод"
 #, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "ба ҷойи фиристодани тасвир {type}-ро гуфт"
+
+msgid "creating artwork cache"
+msgstr "Эҷод кардани захираи тасвирҳо"
+
+msgid "staging artwork"
+msgstr "Омодасозии тасвирҳо"
+
+msgid "writing artwork"
+msgstr "Навиштани тасвирҳо"
+
+msgid "publishing artwork"
+msgstr "Нашри тасвирҳо"
 
 msgid "Tasks"
 msgstr "Вазифаҳо"
@@ -246,6 +348,12 @@ msgstr "Навсозии барномаҳои насбшуда"
 msgid "Finishing…"
 msgstr "Анҷомёбӣ…"
 
+msgid "creating APK review directory"
+msgstr "Эҷод кардани ҷузвдони баррасии APK"
+
+msgid "reading Alpine architecture"
+msgstr "Хондани меъмории Alpine"
+
 #, rust-format
 msgid "This APK is built for {architecture}."
 msgstr "Ин APK барои {architecture} сохта шудааст."
@@ -335,7 +443,8 @@ msgid "App Overview"
 msgstr "Ҷамъбасти барнома"
 
 msgid "Some repositories could not be refreshed. Results may be out of date."
-msgstr "Баъзе репозиторияҳоро навсозӣ карда натавонист. Натиҷаҳо шояд кӯҳна бошанд."
+msgstr ""
+"Баъзе репозиторияҳоро навсозӣ карда натавонист. Натиҷаҳо шояд кӯҳна бошанд."
 
 msgid "Retry"
 msgstr "Такрор кардан"
@@ -348,7 +457,8 @@ msgstr ""
 "{reason}"
 
 msgid "The system service is unavailable. System-wide changes are disabled."
-msgstr "Хадамоти система дастрас нест. Тағйирот дар сатҳи система ғайрифаъоланд."
+msgstr ""
+"Хадамоти система дастрас нест. Тағйирот дар сатҳи система ғайрифаъоланд."
 
 msgid ""
 "This app is already installed or unavailable from the configured sources."
@@ -506,7 +616,9 @@ msgstr "Феҳристро нав кардан имкон надод. {reason}"
 msgid ""
 "One place for applications and system tools, whether they come from apk "
 "repositories or from flatpak."
-msgstr "Ҷои ягона барои барномаҳо ва абзорҳои система, сарфаҳм аз он ки аз репозиторияҳои apk ё аз flatpak меоянд."
+msgstr ""
+"Ҷои ягона барои барномаҳо ва абзорҳои система, сарфаҳм аз он ки аз "
+"репозиторияҳои apk ё аз flatpak меоянд."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Application"
@@ -602,7 +714,8 @@ msgid "Refresh Catalogue"
 msgstr "Каталогро навсозӣ кунед"
 
 msgid "This is taking longer than usual. A mirror may be slow or offline."
-msgstr "Ин дарозтар аз одат вақт мегирад. Шояд як оина суст ё ғайрифаъол бошад."
+msgstr ""
+"Ин дарозтар аз одат вақт мегирад. Шояд як оина суст ё ғайрифаъол бошад."
 
 msgid "No applications found"
 msgstr "Ҳеҷ барнома ёфт нашуд"
@@ -639,7 +752,9 @@ msgstr "Каталог ҳанӯз сохта нашудааст"
 msgid ""
 "The store reads one file that a first refresh writes. Nothing has been "
 "downloaded and nothing has been installed yet."
-msgstr "Мағоза як файлеро мехонад, ки навсозии аввал менависад. Ҳанӯз чизе боргирӣ ё насб нашудааст."
+msgstr ""
+"Мағоза як файлеро мехонад, ки навсозии аввал менависад. Ҳанӯз чизе боргирӣ ё "
+"насб нашудааст."
 
 msgid "Build the catalogue now"
 msgstr "Ҳоло каталогро сохтан"
@@ -775,6 +890,15 @@ msgstr ""
 "ёвари навсозӣ дар {path} насб нашудааст, бинобар ин феҳристро аз нав сохтан "
 "имкон надорад"
 
+msgid "starting the refresh helper"
+msgstr "Оғози ёвари навсозӣ"
+
+msgid "reading refresh report"
+msgstr "Хондани гузориши навсозӣ"
+
+msgid "waiting for the refresh helper"
+msgstr "Интизори ёвари навсозӣ"
+
 #, rust-format
 msgid "the refresh helper exited with {status}"
 msgstr "ёвари навсозӣ бо ҳолати {status} анҷом ёфт"
@@ -823,6 +947,12 @@ msgstr "Ёррасони системавӣ дастрас нест."
 msgid "Invalid reply from the system helper."
 msgstr "Ҷавоби нодуруст аз ёррасони системавӣ."
 
+msgid "done"
+msgstr "анҷом шуд"
+
+msgid "the helper gave no reason"
+msgstr "ёвар сабаб надод"
+
 msgid "no system flatpak applications to update"
 msgstr "барномаҳои Flatpak-и низом барои навсозӣ нестанд"
 
@@ -839,6 +969,120 @@ msgid ""
 msgstr ""
 "{bus} дар шинаи низом нест: барои ворид кардани тағйирот uflinux-software-"
 "system-ро насб кунед"
+
+msgid "the authentication was declined, so nothing was changed"
+msgstr "аутентификатсия рад карда шуд, бинобар ин ҳеҷ чиз тағйир наёфт"
+
+msgid "running apk"
+msgstr "Иҷро кардани apk"
+
+msgid "opening installation file"
+msgstr "Кушодани файли насб"
+
+msgid "reading file information"
+msgstr "Хондани маълумоти файл"
+
+msgid "creating package snapshot"
+msgstr "Эҷод кардани акси ҳолати баста"
+
+msgid "There is not enough space to stage this APK."
+msgstr "Барои омодасозии ин APK ҷойи кофӣ нест."
+
+msgid "reading package bytes"
+msgstr "Хондани байтҳои баста"
+
+msgid "staging package bytes"
+msgstr "Омодасозии байтҳои баста"
+
+msgid "finishing package snapshot"
+msgstr "Анҷом додани акси ҳолати баста"
+
+msgid "reading Flatpak reference"
+msgstr "Хондани истиноди Flatpak"
+
+msgid "running apk verify"
+msgstr "Иҷро кардани apk verify"
+
+msgid "checking package integrity"
+msgstr "Санҷиши яклухтии баста"
+
+msgid "reading APK metadata"
+msgstr "Хондани метамаълумоти APK"
+
+msgid "decoding APK metadata"
+msgstr "Рамзкушории метамаълумоти APK"
+
+msgid "This file is not a single Alpine package."
+msgstr "Ин файл як бастаи Alpine нест."
+
+msgid "creating the directory for the store's files"
+msgstr "Эҷод кардани ҷузвдон барои файлҳои мағоза"
+
+msgid "opening a temporary file"
+msgstr "Кушодани файли муваққатӣ"
+
+msgid "writing a temporary file"
+msgstr "Навиштани файли муваққатӣ"
+
+msgid "flushing a temporary file"
+msgstr "Шустани файли муваққатӣ"
+
+msgid "replacing the file"
+msgstr "Иваз кардани файл"
+
+msgid "This operation is not authorised for the current session."
+msgstr "Барои ин амалиёт дар сессияи ҷорӣ иҷозат нест."
+
+msgid "Another transaction is still running."
+msgstr "Тағйироти дигар ҳанӯз идома дорад."
+
+#, rust-format
+msgid "No such {what}."
+msgstr "{what} вуҷуд надорад."
+
+msgid "Third party"
+msgstr "Тарафи сеюм"
+
+msgid "flatpak appstream"
+msgstr "flatpak appstream"
+
+msgid "Flatpak repository descriptors must use HTTPS."
+msgstr "Тавсифҳои репозиторияи Flatpak бояд аз HTTPS истифода баранд."
+
+msgid ""
+"The official Flatpak source is disabled, missing, or could not be verified."
+msgstr ""
+"Манбаъи расмии Flatpak ғайрифаъол аст, ёфт намешавад, ё тасдиқ кардан имкон "
+"надод."
+
+msgid ""
+"An app or runtime would come from a Flatpak source outside the official list."
+msgstr ""
+"Барнома ё муҳити иҷроӣ аз манбаъи Flatpak-е меомад, ки дар рӯйхати расмӣ "
+"нест."
+
+msgid "The Flatpak reference uses an unsupported repository URL."
+msgstr ""
+"Истиноди Flatpak аз суроғаи репозиторияе истифода мебарад, ки дастгирӣ "
+"намешавад."
+
+msgid "software cache"
+msgstr "захираи нармафзор"
+
+msgid "catalogue"
+msgstr "каталог"
+
+msgid "APK index"
+msgstr "APK index"
+
+msgid "staging APKv3 index"
+msgstr "Омодасозии индекси APKv3"
+
+msgid "writing APKv3 index"
+msgstr "Навиштани индекси APKv3"
+
+msgid "search index"
+msgstr "индекси ҷустуҷӯ"
 
 msgid "App store"
 msgstr "Мағозаи барномаҳо"

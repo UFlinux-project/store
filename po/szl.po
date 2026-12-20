@@ -12,8 +12,98 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=(0);\n"
 
+msgid "Reading Flatpak sources"
+msgstr "Czytani katalogōw Flatpak"
+
+msgid "Building the search index"
+msgstr "Budowanie indeksu wyszukiwania"
+
+msgid "Finishing catalogue refresh"
+msgstr "Kończyni ôdświyżanio katalogu"
+
 msgid "every repository answered"
 msgstr "każdy repozytorium odpowiedziało"
+
+msgid "An official APK install requires plain package names."
+msgstr "Oficjalnŏ instalacyjo APK wymŏgŏ zwyklych mian pakietōw."
+
+msgid "No official APK repositories are enabled."
+msgstr "Żŏdne oficjalne repozytoria APK niy sōm włōnczōne."
+
+msgid "creating official APK repository list"
+msgstr "tworzynie listy oficjalnych repozytoriōw APK"
+
+msgid "writing official APK repository list"
+msgstr "zapisowani listy oficjalnych repozytoriōw APK"
+
+msgid "apk is not on this system, so nothing can be installed or removed."
+msgstr "apk niyma na tym systemie, tōż niy idzie nic zainstalować ani wyciep."
+
+msgid "starting apk"
+msgstr "startowani apk"
+
+msgid ""
+"apk was still going after half an hour and was stopped. Run it by hand to "
+"see what it is waiting for."
+msgstr ""
+"apk szōł jeszcze po půł godzinie i ôstoł zastawiōny. Uruchom go rãcznie, "
+"żeby ôboczyć, na co czekŏ."
+
+msgid "waiting for apk"
+msgstr "cekani na apk"
+
+msgid "apk"
+msgstr "apk"
+
+msgid "Another copy of the store's system service already owns its bus name."
+msgstr ""
+"Inkszy kopiŏ sztalōnu systemowego sklepu już bezje jego miano na szynie."
+
+msgid "starting the store's refresh helper"
+msgstr "startowani pomocnika ôdświyżanio sklepu"
+
+msgid ""
+"The store's refresh helper stopped before it finished. Its own output says "
+"what it was fetching."
+msgstr "Pomocnik ôdświyżanio sklepu zasterzōł, piyrwi niże skōńczyōł. Sōm wynik gŏdŏ, co sie pobiyrało."
+
+msgid "Nothing happened."
+msgstr "Nic sie niy stało."
+
+msgid "The answer could not be written."
+msgstr "Niy szło zapisać ôdpowiedzi."
+
+msgid ""
+"The store's system service has to be activated as root, because none of what "
+"it does can be done without."
+msgstr ""
+"Sztalōn systemowy sklepu musi być aktivowany jako root, bo bez tego niy "
+"idzie zrobić nic z tego, co robi."
+
+msgid "The call came with no request in it, so nothing was changed."
+msgstr "Wywołanie przisło bez żōndaniŏ, tōż nic sie niy zmieniło."
+
+msgid "That request is too large to be a list of packages."
+msgstr "To żōndanie je za wielgie, żeby było listōm pakietōw."
+
+msgid "Invalid installation file request."
+msgstr "Niyprawidziane żōndanie pliku instalacyjnego."
+
+msgid "The Flatpak reference changed after review."
+msgstr "Ôdwołanie Flatpak zmieniło sie po przejrzyniu."
+
+msgid "creating private APK directory"
+msgstr "tworzynie prywatnego katalogu APK"
+
+msgid "Alpine could not verify the package signature."
+msgstr "Alpine niy zdołał zweryfikować podpisu pakietu."
+
+msgid ""
+"The bus would not say who is asking, so the refresh cannot run as anybody."
+msgstr "Szyna niy chciała pedzieć, kiōż prosi, tōż ôdświyżynie niy idzie przeprowdzić w imiyni nikogo."
+
+msgid "The store's worker stopped while the job was running."
+msgstr "Proces sklepu ôstoł przerwany, jak zadanie jeszcze było wykonywane."
 
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
@@ -64,6 +154,18 @@ msgstr "serwer ôdpedzioł {status}"
 #, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "padoł {type} miasto posłać ôbrozek"
+
+msgid "creating artwork cache"
+msgstr "tworzynie kaszu grafikōw"
+
+msgid "staging artwork"
+msgstr "przygotowani grafikōw"
+
+msgid "writing artwork"
+msgstr "zapisowani grafikōw"
+
+msgid "publishing artwork"
+msgstr "publikowani grafikōw"
 
 msgid "Tasks"
 msgstr "Zadania"
@@ -240,6 +342,12 @@ msgstr "Odświeżanie zainstalowanych aplikacji"
 msgid "Finishing…"
 msgstr "Kończyniy…"
 
+msgid "creating APK review directory"
+msgstr "tworzynie katalogu do przejziyraniŏ APK"
+
+msgid "reading Alpine architecture"
+msgstr "czytani architektury Alpine"
+
 #, rust-format
 msgid "This APK is built for {architecture}."
 msgstr "Tyn APK je zbudowany dlo {architecture}."
@@ -328,7 +436,8 @@ msgid "App Overview"
 msgstr "Przeziyrzaniy aplikacji"
 
 msgid "Some repositories could not be refreshed. Results may be out of date."
-msgstr "Niy szło ôdświeżyć niykerych repozytoriōw. Wyniki mogōm być niyaktualne."
+msgstr ""
+"Niy szło ôdświeżyć niykerych repozytoriōw. Wyniki mogōm być niyaktualne."
 
 msgid "Retry"
 msgstr "Spróbuj znowu"
@@ -341,7 +450,8 @@ msgstr ""
 "{reason}"
 
 msgid "The system service is unavailable. System-wide changes are disabled."
-msgstr "Sztalōn systemowy je niydostãpny. Zmiany na cołkim systemie sōm wyłōnczōne."
+msgstr ""
+"Sztalōn systemowy je niydostãpny. Zmiany na cołkim systemie sōm wyłōnczōne."
 
 msgid ""
 "This app is already installed or unavailable from the configured sources."
@@ -494,7 +604,9 @@ msgstr "Niy szło zaktualizować katalogu. {reason}"
 msgid ""
 "One place for applications and system tools, whether they come from apk "
 "repositories or from flatpak."
-msgstr "Jedno plac na aplikacyje i nastroje systemowe, by sie wzały z repozytoriōw apk abo z flatpak."
+msgstr ""
+"Jedno plac na aplikacyje i nastroje systemowe, by sie wzały z repozytoriōw "
+"apk abo z flatpak."
 
 msgid "Application"
 msgstr "Aplikacyjo"
@@ -617,7 +729,9 @@ msgstr "Katalog jeszcze nie został zbudowany"
 msgid ""
 "The store reads one file that a first refresh writes. Nothing has been "
 "downloaded and nothing has been installed yet."
-msgstr "Sklep ôdczytuje jedyn plik, kery spisuje bez piyrwe ôdświyżynie. Nic jeszcze niy było pobrane ani zainstalowane."
+msgstr ""
+"Sklep ôdczytuje jedyn plik, kery spisuje bez piyrwe ôdświyżynie. Nic jeszcze "
+"niy było pobrane ani zainstalowane."
 
 msgid "Build the catalogue now"
 msgstr "Zbuduj katalog teraz"
@@ -745,6 +859,15 @@ msgstr ""
 "pomocnik ôdświyżanio niyma zainstalowany w {path}, tōż niy idzie ôdbudować "
 "katalogu"
 
+msgid "starting the refresh helper"
+msgstr "startowani pomocnika ôdświyżanio"
+
+msgid "reading refresh report"
+msgstr "czytani raporta ôdświyżanio"
+
+msgid "waiting for the refresh helper"
+msgstr "cekani na pomocnika ôdświyżanio"
+
 #, rust-format
 msgid "the refresh helper exited with {status}"
 msgstr "pomocnik ôdświyżanio skōńczył ze sztatusym {status}"
@@ -794,6 +917,12 @@ msgstr "Pomocnik systemowy niyma dostympny."
 msgid "Invalid reply from the system helper."
 msgstr "Niyprawidziany ôdpowiedź ôd pomocnika systemowego."
 
+msgid "done"
+msgstr "skończōne"
+
+msgid "the helper gave no reason"
+msgstr "pomocnik niy dŏł żodnyj przicziny"
+
 msgid "no system flatpak applications to update"
 msgstr "niy ma systymowych programōw Flatpak do zaktualizowanio"
 
@@ -809,6 +938,118 @@ msgid ""
 msgstr ""
 "{bus} niy ma na systymowej szynie: zainstaluj uflinux-software-system, coby "
 "robić zmiany"
+
+msgid "the authentication was declined, so nothing was changed"
+msgstr "autoryzacja ôstała ôdrzuconŏ, tōż nic sie niy zmieniło"
+
+msgid "running apk"
+msgstr "wykōnowani apk"
+
+msgid "opening installation file"
+msgstr "ôtwierani pliku instalacyjnego"
+
+msgid "reading file information"
+msgstr "czytani informacyji ô pliku"
+
+msgid "creating package snapshot"
+msgstr "tworzynie migawki pakietu"
+
+msgid "There is not enough space to stage this APK."
+msgstr "Niy ma dosć placu, coby przygotować tyn APK."
+
+msgid "reading package bytes"
+msgstr "czytani bajtōw pakietu"
+
+msgid "staging package bytes"
+msgstr "przygotowani bajtōw pakietu"
+
+msgid "finishing package snapshot"
+msgstr "kończyniy migawki pakietu"
+
+msgid "reading Flatpak reference"
+msgstr "czytani ôdwołaniŏ Flatpak"
+
+msgid "running apk verify"
+msgstr "wykōnowani apk verify"
+
+msgid "checking package integrity"
+msgstr "sprawdzani całości pakietu"
+
+msgid "reading APK metadata"
+msgstr "czytani metadanych APK"
+
+msgid "decoding APK metadata"
+msgstr "dekodowani metadanych APK"
+
+msgid "This file is not a single Alpine package."
+msgstr "Tyn plik niy je jednym pakietem Alpine."
+
+msgid "creating the directory for the store's files"
+msgstr "tworzynie katalogu dlŏ plikōw sklepu"
+
+msgid "opening a temporary file"
+msgstr "ôtwierani tymczŏsowego pliku"
+
+msgid "writing a temporary file"
+msgstr "zapisowani tymczŏsowego pliku"
+
+msgid "flushing a temporary file"
+msgstr "spuszczani tymczŏsowego pliku"
+
+msgid "replacing the file"
+msgstr "zastãpiowani pliku"
+
+msgid "This operation is not authorised for the current session."
+msgstr "Ta operacyjo niy je autoryzowanŏ dlŏ teraźniyjŏ sesyje."
+
+msgid "Another transaction is still running."
+msgstr "Inna zmiana wciąż jest w trakcie wykonywania."
+
+#, rust-format
+msgid "No such {what}."
+msgstr "Niy ma {what}."
+
+msgid "Third party"
+msgstr "Trzecia strōna"
+
+msgid "flatpak appstream"
+msgstr "flatpak appstream"
+
+msgid "Flatpak repository descriptors must use HTTPS."
+msgstr "Dyskryptory repozytoriōw Flatpak muszōm używŏć HTTPS."
+
+msgid ""
+"The official Flatpak source is disabled, missing, or could not be verified."
+msgstr ""
+"Oficjalne źrzōdło Flatpak je wyłōnczōne, feluje, abo niy szło go "
+"zweryfikować."
+
+msgid ""
+"An app or runtime would come from a Flatpak source outside the official list."
+msgstr ""
+"Aplikacyjo abo środowisko uruchōmiyniŏ pochodziłoby ze źrzōdła Flatpak spoza "
+"oficjalnyj listy."
+
+msgid "The Flatpak reference uses an unsupported repository URL."
+msgstr "Ôdwołanie Flatpak używŏ adresy repozytorium, kere niy je podpiyrane."
+
+msgid "software cache"
+msgstr "kasz ôprogramowaniŏ"
+
+msgid "catalogue"
+msgstr "katalog"
+
+msgid "APK index"
+msgstr "APK index"
+
+msgid "staging APKv3 index"
+msgstr "przygotowani indeksu APKv3"
+
+msgid "writing APKv3 index"
+msgstr "zapisowani indeksu APKv3"
+
+msgid "search index"
+msgstr "indeks wyszukiwania"
 
 msgid "App store"
 msgstr "Sklep z aplikacjami"

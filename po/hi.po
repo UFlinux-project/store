@@ -12,8 +12,97 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
+msgid "Reading Flatpak sources"
+msgstr "Flatpak संदर्भ पढ़ना"
+
+msgid "Building the search index"
+msgstr "खोज सूचकांक"
+
+msgid "Finishing catalogue refresh"
+msgstr "पैकेज का स्नैपशॉट पूरा करना"
+
 msgid "every repository answered"
 msgstr "प्रत्येक रिपॉज़िटरी ने उत्तर दिया"
+
+msgid "An official APK install requires plain package names."
+msgstr "आधिकारिक APK संस्थापन के लिए सादे पैकेज नाम आवश्यक हैं।"
+
+msgid "No official APK repositories are enabled."
+msgstr "कोई भी आधिकारिक APK रिपॉज़िटरी सक्षम नहीं है।"
+
+msgid "creating official APK repository list"
+msgstr "आधिकारिक APK रिपॉज़िटरी सूची बनाना"
+
+msgid "writing official APK repository list"
+msgstr "आधिकारिक APK रिपॉज़िटरी सूची लिखना"
+
+msgid "apk is not on this system, so nothing can be installed or removed."
+msgstr "इस सिस्टम पर apk नहीं है, इसलिए कुछ भी संस्थापित या हटाया नहीं जा सकता।"
+
+msgid "starting apk"
+msgstr "apk शुरू करना"
+
+msgid ""
+"apk was still going after half an hour and was stopped. Run it by hand to "
+"see what it is waiting for."
+msgstr ""
+"आधा घंटा बीतने के बाद भी apk चल रहा था, इसलिए उसे रोक दिया गया। देखने के लिए कि वह "
+"किसचीज़ का इंतज़ार कर रहा है, उसे हाथ से चलाएँ।"
+
+msgid "waiting for apk"
+msgstr "apk की प्रतीक्षा करना"
+
+msgid "apk"
+msgstr "apk"
+
+msgid "Another copy of the store's system service already owns its bus name."
+msgstr "स्टोर की सिस्टम सेवा की एक और प्रति पहले से अपना बस नाम अपने पास रखती है।"
+
+msgid "starting the store's refresh helper"
+msgstr "स्टोर के रीफ़्रेश सहायक को शुरू करना"
+
+msgid ""
+"The store's refresh helper stopped before it finished. Its own output says "
+"what it was fetching."
+msgstr "स्टोर का रीफ़्रेश सहायक पूरा होने से पहले रुक गया। उसके अपने आउटपुट में बताया है कि वह क्या प्राप्त कर रहा था।"
+
+msgid "Nothing happened."
+msgstr "कुछ नहीं हुआ।"
+
+msgid "The answer could not be written."
+msgstr "जवाब लिखा नहीं जा सका।"
+
+msgid ""
+"The store's system service has to be activated as root, because none of what "
+"it does can be done without."
+msgstr ""
+"स्टोर की सिस्टम सेवा को root के रूप में सक्रिय करना ज़रूरी है, क्योंकि वह जो कुछ भी करती "
+"है, उसमें से कोई भी काम इसके बिना नहीं हो सकता।"
+
+msgid "The call came with no request in it, so nothing was changed."
+msgstr "कॉल में कोई अनुरोध नहीं था, इसलिए कुछ भी नहीं बदला गया।"
+
+msgid "That request is too large to be a list of packages."
+msgstr "यह अनुरोध पैकेजों की सूची होने के लिए बहुत बड़ा है।"
+
+msgid "Invalid installation file request."
+msgstr "संस्थापन फ़ाइल के लिए अमान्य अनुरोध।"
+
+msgid "The Flatpak reference changed after review."
+msgstr "समीक्षा के बाद Flatpak संदर्भ बदल गया।"
+
+msgid "creating private APK directory"
+msgstr "निजी APK डायरेक्टरी बनाना"
+
+msgid "Alpine could not verify the package signature."
+msgstr "Alpine पैकेज के हस्ताक्षर सत्यापित नहीं कर सका।"
+
+msgid ""
+"The bus would not say who is asking, so the refresh cannot run as anybody."
+msgstr "बस ने यह नहीं बताया कि अनुरोध कौन कर रहा है, इसलिए रीफ़्रेश किसी भी उपयोगकर्ता के रूप में नहीं चल सकता।"
+
+msgid "The store's worker stopped while the job was running."
+msgstr "काम चल रहा था, तभी स्टोर की प्रक्रिया रुक गई।"
 
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
@@ -64,6 +153,18 @@ msgstr "सर्वर ने {status} जवाब दिया"
 #, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "तस्वीर भेजने के बजाय {type} बताया"
+
+msgid "creating artwork cache"
+msgstr "आर्टवर्क कैश बनाना"
+
+msgid "staging artwork"
+msgstr "आर्टवर्क तैयार करना"
+
+msgid "writing artwork"
+msgstr "आर्टवर्क लिखना"
+
+msgid "publishing artwork"
+msgstr "आर्टवर्क प्रकाशित करना"
 
 msgid "Tasks"
 msgstr "कार्य"
@@ -241,6 +342,12 @@ msgstr "संस्थापित ऐप्स को ताज़ा कि�
 
 msgid "Finishing…"
 msgstr "पूरा हो रहा है…"
+
+msgid "creating APK review directory"
+msgstr "APK समीक्षा डायरेक्टरी बनाना"
+
+msgid "reading Alpine architecture"
+msgstr "Alpine आर्किटेक्चर पढ़ना"
 
 #, rust-format
 msgid "This APK is built for {architecture}."
@@ -500,7 +607,8 @@ msgstr "कैटलॉग अपडेट नहीं किया जा स�
 msgid ""
 "One place for applications and system tools, whether they come from apk "
 "repositories or from flatpak."
-msgstr "अनुप्रयोगों और तंत्र उपकरणों के लिए एक जगह, चाहे वे apk रिपॉज़िटरी से आएं या flatpak से।"
+msgstr ""
+"अनुप्रयोगों और तंत्र उपकरणों के लिए एक जगह, चाहे वे apk रिपॉज़िटरी से आएं या flatpak से।"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Application"
@@ -632,7 +740,9 @@ msgstr "कैटलॉग अभी तक निर्मित नहीं �
 msgid ""
 "The store reads one file that a first refresh writes. Nothing has been "
 "downloaded and nothing has been installed yet."
-msgstr "स्टोर एक फ़ाइल पढ़ता है जिसे पहला रीफ़्रेश लिखता है। अभी कुछ भी डाउनलोड नहीं हुआ है और न ही कुछ संस्थापित हुआ है।"
+msgstr ""
+"स्टोर एक फ़ाइल पढ़ता है जिसे पहला रीफ़्रेश लिखता है। अभी कुछ भी डाउनलोड नहीं हुआ है और न "
+"ही कुछ संस्थापित हुआ है।"
 
 msgid "Build the catalogue now"
 msgstr "अभी कैटलॉग बनाएं"
@@ -762,6 +872,15 @@ msgid ""
 "rebuilt"
 msgstr "रीफ़्रेश सहायक {path} पर इंस्टॉल नहीं है, इसलिए कैटलॉग फिर से नहीं बनाया जा सकता"
 
+msgid "starting the refresh helper"
+msgstr "रीफ़्रेश सहायक को शुरू करना"
+
+msgid "reading refresh report"
+msgstr "रीफ़्रेश रिपोर्ट पढ़ना"
+
+msgid "waiting for the refresh helper"
+msgstr "रीफ़्रेश सहायक की प्रतीक्षा करना"
+
 #, rust-format
 msgid "the refresh helper exited with {status}"
 msgstr "रीफ़्रेश सहायक {status} के साथ बंद हुआ"
@@ -810,6 +929,12 @@ msgstr "सिस्टम सहायक उपलब्ध नहीं ह�
 msgid "Invalid reply from the system helper."
 msgstr "सिस्टम सहायक से अमान्य उत्तर मिला।"
 
+msgid "done"
+msgstr "हो गया"
+
+msgid "the helper gave no reason"
+msgstr "सहायक ने कोई कारण नहीं बताया"
+
 msgid "no system flatpak applications to update"
 msgstr "अपडेट करने के लिए कोई सिस्टम Flatpak ऐप्लिकेशन नहीं है"
 
@@ -825,6 +950,115 @@ msgid ""
 "changes"
 msgstr ""
 "{bus} सिस्टम बस पर नहीं है: बदलाव करने के लिए uflinux-software-system इंस्टॉल करें"
+
+msgid "the authentication was declined, so nothing was changed"
+msgstr "प्रमाणीकरण अस्वीकृत हुआ, इसलिए कुछ भी नहीं बदला गया"
+
+msgid "running apk"
+msgstr "apk चलाना"
+
+msgid "opening installation file"
+msgstr "संस्थापन फ़ाइल खोलना"
+
+msgid "reading file information"
+msgstr "फ़ाइल जानकारी पढ़ना"
+
+msgid "creating package snapshot"
+msgstr "पैकेज का स्नैपशॉट बनाना"
+
+msgid "There is not enough space to stage this APK."
+msgstr "इस APK को तैयार करने के लिए पर्याप्त जगह नहीं है।"
+
+msgid "reading package bytes"
+msgstr "पैकेज के बाइट्स पढ़ना"
+
+msgid "staging package bytes"
+msgstr "पैकेज के बाइट्स तैयार करना"
+
+msgid "finishing package snapshot"
+msgstr "पैकेज का स्नैपशॉट पूरा करना"
+
+msgid "reading Flatpak reference"
+msgstr "Flatpak संदर्भ पढ़ना"
+
+msgid "running apk verify"
+msgstr "apk verify चलाना"
+
+msgid "checking package integrity"
+msgstr "पैकेज की अखंडता जाँचना"
+
+msgid "reading APK metadata"
+msgstr "APK मेटाडेटा पढ़ना"
+
+msgid "decoding APK metadata"
+msgstr "APK मेटाडेटा डिकोड करना"
+
+msgid "This file is not a single Alpine package."
+msgstr "यह फ़ाइल एकल Alpine पैकेज नहीं है।"
+
+msgid "creating the directory for the store's files"
+msgstr "स्टोर की फ़ाइलों के लिए डायरेक्टरी बनाना"
+
+msgid "opening a temporary file"
+msgstr "अस्थायी फ़ाइल खोलना"
+
+msgid "writing a temporary file"
+msgstr "अस्थायी फ़ाइल लिखना"
+
+msgid "flushing a temporary file"
+msgstr "अस्थायी फ़ाइल फ़्लश करना"
+
+msgid "replacing the file"
+msgstr "फ़ाइल को बदलना"
+
+msgid "This operation is not authorised for the current session."
+msgstr "वर्तमान सत्र के लिए यह कार्रवाई अधिकृत नहीं है।"
+
+msgid "Another transaction is still running."
+msgstr "एक अन्य परिवर्तन अभी भी चल रहा है।"
+
+#, rust-format
+msgid "No such {what}."
+msgstr "ऐसा कोई {what} नहीं है।"
+
+msgid "Third party"
+msgstr "तृतीय पक्ष"
+
+msgid "flatpak appstream"
+msgstr "flatpak appstream"
+
+msgid "Flatpak repository descriptors must use HTTPS."
+msgstr "Flatpak रिपॉज़िटरी विवरणकों को HTTPS का उपयोग करना होगा।"
+
+msgid ""
+"The official Flatpak source is disabled, missing, or could not be verified."
+msgstr ""
+"आधिकारिक Flatpak स्रोत निष्क्रिय है, नहीं मिला, या उसका सत्यापन नहीं किया जा सका।"
+
+msgid ""
+"An app or runtime would come from a Flatpak source outside the official list."
+msgstr "कोई ऐप या रनटाइम आधिकारिक सूची से बाहर के Flatpak स्रोत से आएगा।"
+
+msgid "The Flatpak reference uses an unsupported repository URL."
+msgstr "Flatpak संदर्भ असमर्थित रिपॉज़िटरी URL उपयोग करता है।"
+
+msgid "software cache"
+msgstr "सॉफ़्टवेयर कैश"
+
+msgid "catalogue"
+msgstr "कैटलॉग"
+
+msgid "APK index"
+msgstr "APK सूचकांक"
+
+msgid "staging APKv3 index"
+msgstr "APKv3 सूचकांक तैयार करना"
+
+msgid "writing APKv3 index"
+msgstr "APKv3 सूचकांक लिखना"
+
+msgid "search index"
+msgstr "खोज सूचकांक"
 
 msgid "App store"
 msgstr "ऐप स्टोर"

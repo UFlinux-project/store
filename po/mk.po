@@ -12,8 +12,100 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n % 10 != 1 || n % 100 == 11);\n"
 
+msgid "Reading Flatpak sources"
+msgstr "Се чита Flatpak референцата"
+
+msgid "Building the search index"
+msgstr "Изградба на индексот за пребарување"
+
+msgid "Finishing catalogue refresh"
+msgstr "Завршување на освежувањето на каталогот"
+
 msgid "every repository answered"
 msgstr "секој репозиториум одговори"
+
+msgid "An official APK install requires plain package names."
+msgstr "За официјална APK инсталација се потребни само чисти имиња на пакети."
+
+msgid "No official APK repositories are enabled."
+msgstr "Не е овозможена ниту една официјална APK репозиторија."
+
+msgid "creating official APK repository list"
+msgstr "се создава список на официјални APK репозитории"
+
+msgid "writing official APK repository list"
+msgstr "се запишува список на официјални APK репозитории"
+
+msgid "apk is not on this system, so nothing can be installed or removed."
+msgstr ""
+"apk не е на овој систем, па ништо не може да се инсталира или отстрани."
+
+msgid "starting apk"
+msgstr "се стартува apk"
+
+msgid ""
+"apk was still going after half an hour and was stopped. Run it by hand to "
+"see what it is waiting for."
+msgstr ""
+"apk работеше и по половина час и беше запрен. Стартувајте го рачно за да "
+"видите што чека."
+
+msgid "waiting for apk"
+msgstr "се чека apk"
+
+msgid "apk"
+msgstr "apk"
+
+msgid "Another copy of the store's system service already owns its bus name."
+msgstr ""
+"Друга копија на системската услуга на продавницата веќе го држи името на "
+"собирникот."
+
+msgid "starting the store's refresh helper"
+msgstr "се стартува помошникот за освежување на продавницата"
+
+msgid ""
+"The store's refresh helper stopped before it finished. Its own output says "
+"what it was fetching."
+msgstr "Помошникот за освежување на продавницата застана пред да заврши. Неговиот сопствен испиш покажува што превземал."
+
+msgid "Nothing happened."
+msgstr "Ништо не се случи."
+
+msgid "The answer could not be written."
+msgstr "Одговорот не можеше да се запише."
+
+msgid ""
+"The store's system service has to be activated as root, because none of what "
+"it does can be done without."
+msgstr ""
+"Системската услуга на продавницата мора да се активира како root, бидејќи "
+"ништо од она што го работи не може без тоа."
+
+msgid "The call came with no request in it, so nothing was changed."
+msgstr "Повикот дојде без барање, па ништо не е променето."
+
+msgid "That request is too large to be a list of packages."
+msgstr "Тоа барање е преголемо за да биде список на пакети."
+
+msgid "Invalid installation file request."
+msgstr "Неважечко барање за датотека за инсталација."
+
+msgid "The Flatpak reference changed after review."
+msgstr "Flatpak референцата се промени по прегледот."
+
+msgid "creating private APK directory"
+msgstr "се создава приватен APK директориум"
+
+msgid "Alpine could not verify the package signature."
+msgstr "Alpine не можеше да го потврди потписот на пакетот."
+
+msgid ""
+"The bus would not say who is asking, so the refresh cannot run as anybody."
+msgstr "Собирникот не кажа кој бара, па освежувањето не може да се изврши како било кој корисник."
+
+msgid "The store's worker stopped while the job was running."
+msgstr "Процесот на продавницата застана додека работата се извршуваше."
 
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
@@ -68,6 +160,18 @@ msgstr "серверот одговори {status}"
 #, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "наведе {type} наместо да испрати слика"
+
+msgid "creating artwork cache"
+msgstr "се создава кеш за графиките"
+
+msgid "staging artwork"
+msgstr "се привремено сместуваат графиките"
+
+msgid "writing artwork"
+msgstr "се запишуваат графиките"
+
+msgid "publishing artwork"
+msgstr "се објавуваат графиките"
 
 msgid "Tasks"
 msgstr "Задачи"
@@ -247,6 +351,12 @@ msgstr "Освежување на инсталираните апликации"
 msgid "Finishing…"
 msgstr "Завршува…"
 
+msgid "creating APK review directory"
+msgstr "се создава директориум за преглед на APK"
+
+msgid "reading Alpine architecture"
+msgstr "се чита архитектурата на Alpine"
+
 #, rust-format
 msgid "This APK is built for {architecture}."
 msgstr "Оваа APK е изградена за {architecture}."
@@ -335,7 +445,8 @@ msgid "App Overview"
 msgstr "Преглед на апликации"
 
 msgid "Some repositories could not be refreshed. Results may be out of date."
-msgstr "Некои ризници не можеја да се освежат. Резултатите може да се застарени."
+msgstr ""
+"Некои ризници не можеја да се освежат. Резултатите може да се застарени."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Retry"
@@ -508,7 +619,9 @@ msgstr "Каталогот не можеше да се ажурира. {reason}"
 msgid ""
 "One place for applications and system tools, whether they come from apk "
 "repositories or from flatpak."
-msgstr "Едно место за апликации и системски алатки, без оглед дали доаѓаат од apk репозиториуми или од flatpak."
+msgstr ""
+"Едно место за апликации и системски алатки, без оглед дали доаѓаат од apk "
+"репозиториуми или од flatpak."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Application"
@@ -638,7 +751,9 @@ msgstr "Каталогот сè уште не е изграден"
 msgid ""
 "The store reads one file that a first refresh writes. Nothing has been "
 "downloaded and nothing has been installed yet."
-msgstr "Продавницата чита една датотека што ја запишува првото освежување. Сè уште ништо не е преземено и ништо не е инсталирано."
+msgstr ""
+"Продавницата чита една датотека што ја запишува првото освежување. Сè уште "
+"ништо не е преземено и ништо не е инсталирано."
 
 msgid "Build the catalogue now"
 msgstr "Изгради го каталогот сега"
@@ -769,6 +884,15 @@ msgstr ""
 "помощникот за освежување не е инсталиран на {path}, па каталогот не може да "
 "се обнови"
 
+msgid "starting the refresh helper"
+msgstr "се стартува помошникот за освежување"
+
+msgid "reading refresh report"
+msgstr "се чита извештајот за освежување"
+
+msgid "waiting for the refresh helper"
+msgstr "се чека помошникот за освежување"
+
 #, rust-format
 msgid "the refresh helper exited with {status}"
 msgstr "помощникот за освежување излезе со {status}"
@@ -819,6 +943,12 @@ msgstr "Помошникот на системот не е достапен."
 msgid "Invalid reply from the system helper."
 msgstr "Неважечки одговор од помошникот на системот."
 
+msgid "done"
+msgstr "готово"
+
+msgid "the helper gave no reason"
+msgstr "помошникот не даде причина"
+
 msgid "no system flatpak applications to update"
 msgstr "нема системски flatpak апликации за ажурирање"
 
@@ -835,6 +965,118 @@ msgid ""
 msgstr ""
 "{bus} не е на системскиот собирник: инсталирајте uflinux-software-system за "
 "промени"
+
+msgid "the authentication was declined, so nothing was changed"
+msgstr "автентикацијата е одбиена, па ништо не е променето"
+
+msgid "running apk"
+msgstr "се извршува apk"
+
+msgid "opening installation file"
+msgstr "се отвора датотеката за инсталација"
+
+msgid "reading file information"
+msgstr "се читаат податоците за датотеката"
+
+msgid "creating package snapshot"
+msgstr "се создава снимка на состојбата на пакетот"
+
+msgid "There is not enough space to stage this APK."
+msgstr "Нема доволно простор за привремено сместување на овој APK."
+
+msgid "reading package bytes"
+msgstr "се читаат бајтите на пакетот"
+
+msgid "staging package bytes"
+msgstr "се привремено сместуваат бајтите на пакетот"
+
+msgid "finishing package snapshot"
+msgstr "се завршува снимката на состојбата на пакетот"
+
+msgid "reading Flatpak reference"
+msgstr "се чита Flatpak референцата"
+
+msgid "running apk verify"
+msgstr "се извршува apk verify"
+
+msgid "checking package integrity"
+msgstr "се проверува интегритетот на пакетот"
+
+msgid "reading APK metadata"
+msgstr "се читаат метаподатоците на APK"
+
+msgid "decoding APK metadata"
+msgstr "се декодираат метаподатоците на APK"
+
+msgid "This file is not a single Alpine package."
+msgstr "Оваа датотека не е единствен Alpine пакет."
+
+msgid "creating the directory for the store's files"
+msgstr "се создава директориум за датотеките на продавницата"
+
+msgid "opening a temporary file"
+msgstr "се отвора привремена датотека"
+
+msgid "writing a temporary file"
+msgstr "се запишува привремена датотека"
+
+msgid "flushing a temporary file"
+msgstr "се испира содржината на привремената датотека на диск"
+
+msgid "replacing the file"
+msgstr "се заменува датотеката"
+
+msgid "This operation is not authorised for the current session."
+msgstr "Оваа операција не е овластена за тековната сесија."
+
+msgid "Another transaction is still running."
+msgstr "Друга трансакција сè уште се извршува."
+
+#, rust-format
+msgid "No such {what}."
+msgstr "Не постои {what}."
+
+msgid "Third party"
+msgstr "Трета страна"
+
+msgid "flatpak appstream"
+msgstr "flatpak appstream"
+
+msgid "Flatpak repository descriptors must use HTTPS."
+msgstr "Описите на Flatpak репозиториите мора да користат HTTPS."
+
+msgid ""
+"The official Flatpak source is disabled, missing, or could not be verified."
+msgstr ""
+"Официјалниот Flatpak извор е оневозможен, недостасува или не можеше да се "
+"потврди."
+
+msgid ""
+"An app or runtime would come from a Flatpak source outside the official list."
+msgstr ""
+"Апликација или извршно опкружување би дошле од Flatpak извор надвор од "
+"официјалната листа."
+
+msgid "The Flatpak reference uses an unsupported repository URL."
+msgstr "Flatpak референцата користи неподдржана URL на репозиторија."
+
+msgid "software cache"
+msgstr "кеш на софтверот"
+
+msgid "catalogue"
+msgstr "каталог"
+
+msgid "APK index"
+msgstr "APK индекс"
+
+msgid "staging APKv3 index"
+msgstr "се привремено сместува индексот APKv3"
+
+msgid "writing APKv3 index"
+msgstr "се запишува индексот APKv3"
+
+msgid "search index"
+msgstr "индекс за пребарување"
 
 msgid "App store"
 msgstr "Ап-стори"

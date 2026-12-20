@@ -180,7 +180,7 @@ fn source_row(store: &Weak<Store>, row: &SourceRow) -> adw::ActionRow {
         let switch = adw::SwitchRow::builder()
             .use_markup(false)
             .title(&row.label)
-            .subtitle(format!("{} · {}", row.key, row.origin))
+            .subtitle(format!("{} · {}", row.key, crate::tr(row.origin)))
             .active(row.enabled)
             .build();
         let weak = store.clone();
@@ -210,7 +210,7 @@ fn source_row(store: &Weak<Store>, row: &SourceRow) -> adw::ActionRow {
         action.set_subtitle(
             &crate::tr("{key} · {origin} · managed by the system")
                 .replace("{key}", &row.key)
-                .replace("{origin}", &row.origin.to_string()),
+                .replace("{origin}", &crate::tr(row.origin)),
         );
         return action;
     }

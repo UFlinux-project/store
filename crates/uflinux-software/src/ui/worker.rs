@@ -460,7 +460,7 @@ impl Serving {
                     let rows = rows_for(view, hits.iter().map(|hit| hit.row), which, show_all);
                     (rows, total, None)
                 }
-                Err(error) => (Vec::new(), 0, Some(error.message())),
+                Err(error) => (Vec::new(), 0, Some(error.message_in(crate::tr))),
             };
         }
         let needle = query.to_lowercase();

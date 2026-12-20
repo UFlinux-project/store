@@ -12,8 +12,102 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Reading Flatpak sources"
+msgstr "Akhrinta kataloogyada Flatpak"
+
+msgid "Building the search index"
+msgstr "Dhisidda tusmada raadinta"
+
+msgid "Finishing catalogue refresh"
+msgstr "Dhammeystirka dib-u-cusboonaysiinta kataloogga"
+
 msgid "every repository answered"
 msgstr "hay'ad kasta oo kayd ah waxay ka jawaabtay"
+
+msgid "An official APK install requires plain package names."
+msgstr ""
+"Rakibaad APK oo rasmi ah waxay u baahan tahay magacyo xirmo oo saaf ah."
+
+msgid "No official APK repositories are enabled."
+msgstr "Ma jiro kayd rasmiga ah oo APK ah oo hawlgalan."
+
+msgid "creating official APK repository list"
+msgstr "sameynta liiska kaydka rasmiga ah ee APK"
+
+msgid "writing official APK repository list"
+msgstr "qorista liiska kaydka rasmiga ah ee APK"
+
+msgid "apk is not on this system, so nothing can be installed or removed."
+msgstr ""
+"apk kuma jiro nidaamkan, sidaas darteed waxba lama rakibi karo ama laga "
+"saari karo."
+
+msgid "starting apk"
+msgstr "bilowga apk"
+
+msgid ""
+"apk was still going after half an hour and was stopped. Run it by hand to "
+"see what it is waiting for."
+msgstr ""
+"apk weli wuu socday nus saac ka dib, waana la joojiyay. Adigu gacanta ku wad "
+"si aad u aragto waxa uu sugayo."
+
+msgid "waiting for apk"
+msgstr "sugitaanka apk"
+
+msgid "apk"
+msgstr "apk"
+
+msgid "Another copy of the store's system service already owns its bus name."
+msgstr ""
+"Koobi kale oo ka mid ah adeegga nidaamka ee dukaanka ayaa horay u lahaa "
+"magaca bus-ka."
+
+msgid "starting the store's refresh helper"
+msgstr "bilowga caawiyaha cusboonaysiinta ee dukaanka"
+
+msgid ""
+"The store's refresh helper stopped before it finished. Its own output says "
+"what it was fetching."
+msgstr "Caawiyaha cusboonaysiinta ee dukaanka wuu istaagay uusan dhammaanin. Wuxuu soo saaray ayaa sheegaya wixii uu soo dejinayay."
+
+msgid "Nothing happened."
+msgstr "Waxba ma dhicin."
+
+msgid "The answer could not be written."
+msgstr "Jawaabta lama qori karin."
+
+msgid ""
+"The store's system service has to be activated as root, because none of what "
+"it does can be done without."
+msgstr ""
+"Adeegga nidaamka ee dukaanka waa in lagu hawlgeliyaa root, waayo "
+"shaqooyinkiisa oo dhan la'aanteed ma qaban karo."
+
+msgid "The call came with no request in it, so nothing was changed."
+msgstr "Wicitaanku wuxuu yimid isagoon wax codsi ah sidan, sidaas darteed waxba lama beddelin."
+
+msgid "That request is too large to be a list of packages."
+msgstr "Codsigaas aad buu u weyn yahay, liis xirmooyin ah ma noqon karo."
+
+msgid "Invalid installation file request."
+msgstr "Codsiga faylka rakibidda waa mid aan sax ahayn."
+
+msgid "The Flatpak reference changed after review."
+msgstr "Tixraaca Flatpak wuu isbeddelay ka dib markii dib loo eegay."
+
+msgid "creating private APK directory"
+msgstr "sameynta buug gaar ah oo APK ah"
+
+msgid "Alpine could not verify the package signature."
+msgstr "Alpine ma awoodin inuu xaqiijiyo saxeexa xirmada."
+
+msgid ""
+"The bus would not say who is asking, so the refresh cannot run as anybody."
+msgstr "Bus-ku ma sheegin cida codsanaysa, sidaas darteed cusboonaysiintu cid ahaan ma socon karto."
+
+msgid "The store's worker stopped while the job was running."
+msgstr "Howlgalka dukaanka ayaa istaagay xilli shaqadu socotay."
 
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
@@ -69,6 +163,18 @@ msgstr "server-ku wuxuu ku jawaabay {status}"
 #, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "wuxuu sheegay {type} halkii uu sawir diri lahaa"
+
+msgid "creating artwork cache"
+msgstr "sameynta kaydka sawirada"
+
+msgid "staging artwork"
+msgstr "diyaarinta sawirada"
+
+msgid "writing artwork"
+msgstr "qorista sawirada"
+
+msgid "publishing artwork"
+msgstr "daabicidda sawirada"
 
 msgid "Tasks"
 msgstr "Hawlo"
@@ -245,6 +351,12 @@ msgstr "Dib-u-cusboonaysiinta abka la rakibay"
 msgid "Finishing…"
 msgstr "Dhammeystiraya…"
 
+msgid "creating APK review directory"
+msgstr "sameynta buug lagu dib u eegayo APK"
+
+msgid "reading Alpine architecture"
+msgstr "akhrinta qaab-dhismeedka Alpine"
+
 #, rust-format
 msgid "This APK is built for {architecture}."
 msgstr "APK-gan waxaa loo dhisay {architecture}."
@@ -333,7 +445,9 @@ msgid "App Overview"
 msgstr "Dulmarka Barnaamijka"
 
 msgid "Some repositories could not be refreshed. Results may be out of date."
-msgstr "Qaar ka mid ah kaydka xirmooyinka lama cusbooneysiin karin. Natiijooyinku waxay noqon karaan kuwo duugoobay."
+msgstr ""
+"Qaar ka mid ah kaydka xirmooyinka lama cusbooneysiin karin. Natiijooyinku "
+"waxay noqon karaan kuwo duugoobay."
 
 msgid "Retry"
 msgstr "Mar kale isku day"
@@ -499,7 +613,9 @@ msgstr "Buug-yaraha lama cusboonaysiin karin. {reason}"
 msgid ""
 "One place for applications and system tools, whether they come from apk "
 "repositories or from flatpak."
-msgstr "Hal meel oo ay ku jiraan barnaamijyada iyo qalabka nidaamka, ha ka yimaadeen kaydka apk ama flatpak."
+msgstr ""
+"Hal meel oo ay ku jiraan barnaamijyada iyo qalabka nidaamka, ha ka yimaadeen "
+"kaydka apk ama flatpak."
 
 msgid "Application"
 msgstr "Barnaamij"
@@ -586,7 +702,9 @@ msgid "Refresh Catalogue"
 msgstr "Dib u cusboonaysii Kataloogga"
 
 msgid "This is taking longer than usual. A mirror may be slow or offline."
-msgstr "Tani waxay qaadanaysaa waqti ka badan intii caadiga ahayd. Muraayad waxay noqon kartaa mid gaabis ah ama xiran."
+msgstr ""
+"Tani waxay qaadanaysaa waqti ka badan intii caadiga ahayd. Muraayad waxay "
+"noqon kartaa mid gaabis ah ama xiran."
 
 msgid "No applications found"
 msgstr "Ma jiraan barnaamijyo la helay"
@@ -622,7 +740,9 @@ msgstr "Kataloogga weli lama dhisin"
 msgid ""
 "The store reads one file that a first refresh writes. Nothing has been "
 "downloaded and nothing has been installed yet."
-msgstr "Dukaanku wuxuu akhriyaa hal fayl oo ay qorto cusboonaysiintii ugu horraysay. Waxba lama soo dejin waxna lama rakibin weli."
+msgstr ""
+"Dukaanku wuxuu akhriyaa hal fayl oo ay qorto cusboonaysiintii ugu horraysay. "
+"Waxba lama soo dejin waxna lama rakibin weli."
 
 msgid "Build the catalogue now"
 msgstr "Hadda dhis kataloogga"
@@ -756,6 +876,15 @@ msgstr ""
 "caawiyaha cusboonaysiintu kuma rakibna {path}, sidaas darteed buug-yaraha "
 "dib looma dhisi karo"
 
+msgid "starting the refresh helper"
+msgstr "bilowga caawiyaha cusboonaysiinta"
+
+msgid "reading refresh report"
+msgstr "akhrinta warbixinta cusboonaysiinta"
+
+msgid "waiting for the refresh helper"
+msgstr "sugitaanka caawiyaha cusboonaysiinta"
+
 #, rust-format
 msgid "the refresh helper exited with {status}"
 msgstr "caawiyaha cusboonaysiintu wuxuu ku dhammaaday {status}"
@@ -804,6 +933,12 @@ msgstr "Caawiyaha nidaamka lama heli karo."
 msgid "Invalid reply from the system helper."
 msgstr "Jawaab aan sax ahayn oo ka timid caawiyaha nidaamka."
 
+msgid "done"
+msgstr "dhammaaday"
+
+msgid "the helper gave no reason"
+msgstr "caawiyuhu sabab ma bixin"
+
 msgid "no system flatpak applications to update"
 msgstr "ma jiraan apps Flatpak nidaam ah oo la cusboonaysiinayo"
 
@@ -820,6 +955,117 @@ msgid ""
 msgstr ""
 "{bus} kuma jiro baska nidaamka: rakib uflinux-software-system si aad wax uga "
 "beddesho"
+
+msgid "the authentication was declined, so nothing was changed"
+msgstr "aqoonsiga waa la diiday, sidaas darteed waxba lama beddelin"
+
+msgid "running apk"
+msgstr "fulinta apk"
+
+msgid "opening installation file"
+msgstr "furitaanka faylka rakibidda"
+
+msgid "reading file information"
+msgstr "akhrinta macluumaadka faylka"
+
+msgid "creating package snapshot"
+msgstr "sameynta nuqulka xirmada"
+
+msgid "There is not enough space to stage this APK."
+msgstr "Boos ku filan ma jiro lagu diyaariyo APK-gan."
+
+msgid "reading package bytes"
+msgstr "akhrinta baytka xirmada"
+
+msgid "staging package bytes"
+msgstr "diyaarinta baytka xirmada"
+
+msgid "finishing package snapshot"
+msgstr "dhammeystirka nuqulka xirmada"
+
+msgid "reading Flatpak reference"
+msgstr "akhrinta tixraaca Flatpak"
+
+msgid "running apk verify"
+msgstr "fulinta apk verify"
+
+msgid "checking package integrity"
+msgstr "hubinta daacadnimada xirmada"
+
+msgid "reading APK metadata"
+msgstr "akhrinta metadata-ka APK"
+
+msgid "decoding APK metadata"
+msgstr "furfurista metadata-ka APK"
+
+msgid "This file is not a single Alpine package."
+msgstr "Faylkani ma aha hal xirmo oo Alpine ah."
+
+msgid "creating the directory for the store's files"
+msgstr "sameynta buugka faylasha dukaanka"
+
+msgid "opening a temporary file"
+msgstr "furitaanka fayl ku-meel-gaar ah"
+
+msgid "writing a temporary file"
+msgstr "qorista fayl ku-meel-gaar ah"
+
+msgid "flushing a temporary file"
+msgstr "daadinta fayl ku-meel-gaar ah"
+
+msgid "replacing the file"
+msgstr "beddelka faylka"
+
+msgid "This operation is not authorised for the current session."
+msgstr "Hawlgalkan looma oggolaan karo kalfadhiga hadda socda."
+
+msgid "Another transaction is still running."
+msgstr "Isbeddel kale wali wuu socdaa."
+
+#, rust-format
+msgid "No such {what}."
+msgstr "Ma jiro {what}."
+
+msgid "Third party"
+msgstr "Dhinac saddexaad"
+
+msgid "flatpak appstream"
+msgstr "flatpak appstream"
+
+msgid "Flatpak repository descriptors must use HTTPS."
+msgstr "Sharxaadaha kaydka Flatpak waa inay isticmaalaan HTTPS."
+
+msgid ""
+"The official Flatpak source is disabled, missing, or could not be verified."
+msgstr ""
+"Isha rasmiga ah ee Flatpak waa la damiyay, waa la waayay, ama lama xaqiijin "
+"karin."
+
+msgid ""
+"An app or runtime would come from a Flatpak source outside the official list."
+msgstr ""
+"Ab ama runtime waxa uu ka imanayaa il Flatpak oo ka baxsan liiska rasmiga ah."
+
+msgid "The Flatpak reference uses an unsupported repository URL."
+msgstr "Tixraaca Flatpak wuxuu isticmaalaa URL kayd oo aan la taageerin."
+
+msgid "software cache"
+msgstr "kaydka software-ka"
+
+msgid "catalogue"
+msgstr "kataloog"
+
+msgid "APK index"
+msgstr "APK index"
+
+msgid "staging APKv3 index"
+msgstr "diyaarinta tusmada APKv3"
+
+msgid "writing APKv3 index"
+msgstr "qorista tusmada APKv3"
+
+msgid "search index"
+msgstr "tusmada raadinta"
 
 msgid "App store"
 msgstr "Dukaanka abka"

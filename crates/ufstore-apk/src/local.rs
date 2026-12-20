@@ -27,7 +27,7 @@ pub fn open(path: &Path) -> Result<File> {
         .read(true)
         .custom_flags(libc::O_NONBLOCK)
         .open(path)
-        .map_err(|error| Error::io("opening installation file", error))?;
+        .map_err(|error| Error::io(ufstore_core::mark("opening installation file"), error))?;
     check(&file)?;
     Ok(file)
 }
@@ -35,7 +35,7 @@ pub fn open(path: &Path) -> Result<File> {
 fn check(file: &File) -> Result<u64> {
     let metadata = file
         .metadata()
-        .map_err(|error| Error::io("reading file information", error))?;
+        .map_err(|error| Error::io(ufstore_core::mark("reading file information"), error))?;
     if !metadata.is_file() || metadata.len() == 0 {
         return Err(Error::unsupported("Choose a nonempty regular file."));
     }
@@ -45,17 +45,17 @@ fn check(file: &File) -> Result<u64> {
 /// Copy only the bytes present when the file was opened, independently of its shared seek offset.
 pub fn stage(file: &File, path: &Path) -> Result<String> {
     let len = check(file)?;
-    let output =
-        File::create_new(path).map_err(|error| Error::io("creating package snapshot", error))?;
+    let output = File::create_new(path)
+        .map_err(|error| Error::io(ufstore_core::mark("creating package snapshot"), error))?;
     let mut space = std::mem::MaybeUninit::<libc::statvfs>::uninit();
     // SAFETY: the descriptor is live and statvfs initializes the output on success.
     if unsafe { libc::fstatvfs(output.as_raw_fd(), space.as_mut_ptr()) } == 0 {
         let space = unsafe { space.assume_init() };
         let available = (space.f_bavail as u64).saturating_mul(space.f_frsize as u64);
         if len >= available {
-            return Err(Error::unsupported(
+            return Err(Error::unsupported(ufstore_core::mark(
                 "There is not enough space to stage this APK.",
-            ));
+            )));
         }
     }
     let mut output = std::io::BufWriter::new(output);
@@ -66,16 +66,16 @@ pub fn stage(file: &File, path: &Path) -> Result<String> {
         let size = usize::try_from((len - offset).min(buffer.len() as u64)).expect("bounded read");
         let chunk = &mut buffer[..size];
         file.read_exact_at(chunk, offset)
-            .map_err(|error| Error::io("reading package bytes", error))?;
+            .map_err(|error| Error::io(ufstore_core::mark("reading package bytes"), error))?;
         output
             .write_all(chunk)
-            .map_err(|error| Error::io("staging package bytes", error))?;
+            .map_err(|error| Error::io(ufstore_core::mark("staging package bytes"), error))?;
         sha.update(chunk);
         offset += size as u64;
     }
     output
         .flush()
-        .map_err(|error| Error::io("finishing package snapshot", error))?;
+        .map_err(|error| Error::io(ufstore_core::mark("finishing package snapshot"), error))?;
     Ok(hex(sha.finish()))
 }
 
@@ -86,7 +86,7 @@ pub fn ref_bytes(file: &File) -> Result<Vec<u8>> {
     }
     let mut data = vec![0; len as usize];
     file.read_exact_at(&mut data, 0)
-        .map_err(|error| Error::io("reading Flatpak reference", error))?;
+        .map_err(|error| Error::io(ufstore_core::mark("reading Flatpak reference"), error))?;
     Ok(data)
 }
 
@@ -114,7 +114,7 @@ pub fn verification(program: &Path, path: &Path) -> Result<bool> {
         .arg("verify")
         .arg(path)
         .output()
-        .map_err(|error| Error::io("running apk verify", error))?;
+        .map_err(|error| Error::io(ufstore_core::mark("running apk verify"), error))?;
     if output.status.success() {
         return Ok(true);
     }
@@ -127,7 +127,7 @@ pub fn verification(program: &Path, path: &Path) -> Result<bool> {
             .args(["--allow-untrusted", "verify"])
             .arg(path)
             .output()
-            .map_err(|error| Error::io("checking package integrity", error))?;
+            .map_err(|error| Error::io(ufstore_core::mark("checking package integrity"), error))?;
         if integrity.status.success() {
             return Ok(false);
         }
@@ -151,15 +151,15 @@ pub fn inspect(program: &Path, path: &Path) -> Result<PackageInfo> {
         packages: Vec<PackageInfo>,
     }
 
-    let scratch =
-        tempfile::tempdir().map_err(|error| Error::io("creating APK review directory", error))?;
+    let scratch = tempfile::tempdir()
+        .map_err(|error| Error::io(ufstore_core::mark("creating APK review directory"), error))?;
     let index = scratch.path().join("packages.adb");
     let output = command(program)
         .args(["--allow-untrusted", "mkndx", "--output"])
         .arg(&index)
         .arg(path)
         .output()
-        .map_err(|error| Error::io("reading APK metadata", error))?;
+        .map_err(|error| Error::io(ufstore_core::mark("reading APK metadata"), error))?;
     if !output.status.success() {
         return Err(failure(&output));
     }
@@ -167,7 +167,7 @@ pub fn inspect(program: &Path, path: &Path) -> Result<PackageInfo> {
         .args(["--allow-untrusted", "adbdump", "--format", "json"])
         .arg(index)
         .output()
-        .map_err(|error| Error::io("decoding APK metadata", error))?;
+        .map_err(|error| Error::io(ufstore_core::mark("decoding APK metadata"), error))?;
     if !output.status.success() {
         return Err(failure(&output));
     }
@@ -175,9 +175,9 @@ pub fn inspect(program: &Path, path: &Path) -> Result<PackageInfo> {
         .map_err(|error| Error::parse("APK metadata", error.to_string()))?;
     let mut packages = index.packages;
     if packages.len() != 1 {
-        return Err(Error::unsupported(
+        return Err(Error::unsupported(ufstore_core::mark(
             "This file is not a single Alpine package.",
-        ));
+        )));
     }
     Ok(packages.remove(0))
 }

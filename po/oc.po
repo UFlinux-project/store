@@ -12,8 +12,100 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=(0);\n"
 
+msgid "Reading Flatpak sources"
+msgstr "Lectura de las fonts Flatpak"
+
+msgid "Building the search index"
+msgstr "Construccion de l’índex de cerca"
+
+msgid "Finishing catalogue refresh"
+msgstr "Acabament de l’actualizacion del catàleg"
+
 msgid "every repository answered"
 msgstr "chaque repositori ha respondut"
+
+msgid "An official APK install requires plain package names."
+msgstr "Una installacion APK oficiala exigeix de noms de paquet simples."
+
+msgid "No official APK repositories are enabled."
+msgstr "Cap de depaus APK oficial es pas activat."
+
+msgid "creating official APK repository list"
+msgstr "creacion de la lista dels depauses APK oficials"
+
+msgid "writing official APK repository list"
+msgstr "escritura de la lista dels depauses APK oficials"
+
+msgid "apk is not on this system, so nothing can be installed or removed."
+msgstr ""
+"apk es pas present sus aqueste sistèma, per aquò res pòt pas èsser installat "
+"o levat."
+
+msgid "starting apk"
+msgstr "aviada d'apk"
+
+msgid ""
+"apk was still going after half an hour and was stopped. Run it by hand to "
+"see what it is waiting for."
+msgstr ""
+"apk funcionava encara aprèp mièja ora e es estat arrestat. Lançatz-lo "
+"manualament per veire de qué espèra."
+
+msgid "waiting for apk"
+msgstr "espèra d'apk"
+
+msgid "apk"
+msgstr "apk"
+
+msgid "Another copy of the store's system service already owns its bus name."
+msgstr ""
+"Una autra còpia del servici de sèrve de la tenda possedís ja son nom de bus."
+
+msgid "starting the store's refresh helper"
+msgstr "aviada de l'auxiliar d'actualizacion de la tenda"
+
+msgid ""
+"The store's refresh helper stopped before it finished. Its own output says "
+"what it was fetching."
+msgstr "L'auxiliar d'actualizacion de la tenda s'es aturat abans d'acabar. Sa sortida pròpria indica çò que recuperava."
+
+msgid "Nothing happened."
+msgstr "Res s’es pas passat."
+
+msgid "The answer could not be written."
+msgstr "La responsa a pas pogut èsser escrita."
+
+msgid ""
+"The store's system service has to be activated as root, because none of what "
+"it does can be done without."
+msgstr ""
+"Lo servici de sèrve de la tenda deu èsser activat coma root, per çò que cap "
+"de sas operacions pòt se far sens root."
+
+msgid "The call came with no request in it, so nothing was changed."
+msgstr "La cridada es venguda sens requèsta, per aquò res es pas cambiat."
+
+msgid "That request is too large to be a list of packages."
+msgstr "Aquesta requèsta es tròp granda per èsser una lista de paquets."
+
+msgid "Invalid installation file request."
+msgstr "Requèsta de fichièr d'installacion invalida."
+
+msgid "The Flatpak reference changed after review."
+msgstr "La referéncia Flatpak a cambiat aprèp la verificacion."
+
+msgid "creating private APK directory"
+msgstr "creacion del repertòri privat APK"
+
+msgid "Alpine could not verify the package signature."
+msgstr "Alpine a pas pogut verificar la firma del paquet."
+
+msgid ""
+"The bus would not say who is asking, so the refresh cannot run as anybody."
+msgstr "Lo bus a pas volgut dire qual demanda, per aquò l'actualizacion pòt pas s'executar coma qualquesun."
+
+msgid "The store's worker stopped while the job was running."
+msgstr "Lo processus de la tenda s'es aturat mentre lo trabalh corriá."
 
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
@@ -67,6 +159,18 @@ msgstr "lo servidor a respondut {status}"
 #, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "a dich {type} al lòc d'un imatge"
+
+msgid "creating artwork cache"
+msgstr "creacion de la cache de las illustracions"
+
+msgid "staging artwork"
+msgstr "preparacion de las illustracions"
+
+msgid "writing artwork"
+msgstr "escritura de las illustracions"
+
+msgid "publishing artwork"
+msgstr "publicacion de las illustracions"
 
 msgid "Tasks"
 msgstr "Tasques"
@@ -245,6 +349,12 @@ msgstr "Actualitzant les aplicacions instal·lades"
 msgid "Finishing…"
 msgstr "Acabament…"
 
+msgid "creating APK review directory"
+msgstr "creacion del repertòri de verificacion APK"
+
+msgid "reading Alpine architecture"
+msgstr "leccion de l'arquitectura Alpine"
+
 #, rust-format
 msgid "This APK is built for {architecture}."
 msgstr "Aqueste APK es compilat per {architecture}."
@@ -336,7 +446,9 @@ msgid "App Overview"
 msgstr "Vueca d’aplicacions"
 
 msgid "Some repositories could not be refreshed. Results may be out of date."
-msgstr "Fòrça depaus an pas pogut èsser actualizats. Los resultats pòdon èsser pas a jorn."
+msgstr ""
+"Fòrça depaus an pas pogut èsser actualizats. Los resultats pòdon èsser pas a "
+"jorn."
 
 msgid "Retry"
 msgstr "Tornar ensajar"
@@ -349,7 +461,9 @@ msgstr ""
 "defaut son utilizats : {reason}"
 
 msgid "The system service is unavailable. System-wide changes are disabled."
-msgstr "Lo servici de sèrve es pas disponible. Los cambiaments d’ensemble son desactivats."
+msgstr ""
+"Lo servici de sèrve es pas disponible. Los cambiaments d’ensemble son "
+"desactivats."
 
 msgid ""
 "This app is already installed or unavailable from the configured sources."
@@ -509,7 +623,9 @@ msgstr "Lo catalog a pas pogut èsser actualizat. {reason}"
 msgid ""
 "One place for applications and system tools, whether they come from apk "
 "repositories or from flatpak."
-msgstr "Un endrech unic per las aplicacions e los espleches de sistèma, que vengon dels depauses apk o de flatpak."
+msgstr ""
+"Un endrech unic per las aplicacions e los espleches de sistèma, que vengon "
+"dels depauses apk o de flatpak."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Application"
@@ -604,7 +720,9 @@ msgid "Refresh Catalogue"
 msgstr "Actualitzar el catàleg"
 
 msgid "This is taking longer than usual. A mirror may be slow or offline."
-msgstr "Aquò truca mai de temps que d’ordinari. Un miralh pòt èsser lent o fòra linha."
+msgstr ""
+"Aquò truca mai de temps que d’ordinari. Un miralh pòt èsser lent o fòra "
+"linha."
 
 msgid "No applications found"
 msgstr "Cap d'aplicacion pas trobada"
@@ -641,7 +759,9 @@ msgstr "El catàleg encara no s'ha construït"
 msgid ""
 "The store reads one file that a first refresh writes. Nothing has been "
 "downloaded and nothing has been installed yet."
-msgstr "Lo magazèt legís un sol fichièr que la primièra actualizacion escriu. Res es estat telechargat e res es estat installat per ara."
+msgstr ""
+"Lo magazèt legís un sol fichièr que la primièra actualizacion escriu. Res es "
+"estat telechargat e res es estat installat per ara."
 
 msgid "Build the catalogue now"
 msgstr "Construeix el catàleg ara"
@@ -774,6 +894,15 @@ msgstr ""
 "lo auxiliar d'actualizacion es pas installat a {path}, per aquò lo catalog "
 "pòt pas èsser tornat construir"
 
+msgid "starting the refresh helper"
+msgstr "aviada de l'auxiliar d'actualizacion"
+
+msgid "reading refresh report"
+msgstr "leccion del rapòrt d'actualizacion"
+
+msgid "waiting for the refresh helper"
+msgstr "espèra de l'auxiliar d'actualizacion"
+
 #, rust-format
 msgid "the refresh helper exited with {status}"
 msgstr "lo auxiliar d'actualizacion s'es acabat amb {status}"
@@ -824,6 +953,12 @@ msgstr "L'ajudant de sistèma es pas disponible."
 msgid "Invalid reply from the system helper."
 msgstr "Responsa invalida de l'ajudant de sistèma."
 
+msgid "done"
+msgstr "Acabat"
+
+msgid "the helper gave no reason"
+msgstr "l'auxiliar a pas donat de rason"
+
 msgid "no system flatpak applications to update"
 msgstr "cap d'aplicacion flatpak de sistèma d'actualizar"
 
@@ -839,6 +974,118 @@ msgid ""
 msgstr ""
 "{bus} es pas sul bus de sistèma : installatz uflinux-software-system per far "
 "de modificacions"
+
+msgid "the authentication was declined, so nothing was changed"
+msgstr "l'autenticacion foguèt refusada, per aquò res es pas cambiat"
+
+msgid "running apk"
+msgstr "execucion d'apk"
+
+msgid "opening installation file"
+msgstr "dobertura del fichièr d'installacion"
+
+msgid "reading file information"
+msgstr "leccion de las informacions del fichièr"
+
+msgid "creating package snapshot"
+msgstr "creacion d'un instantanèu del paquet"
+
+msgid "There is not enough space to stage this APK."
+msgstr "I a pas pro d'espaci per preparar aqueste APK."
+
+msgid "reading package bytes"
+msgstr "leccion dels octets del paquet"
+
+msgid "staging package bytes"
+msgstr "preparacion dels octets del paquet"
+
+msgid "finishing package snapshot"
+msgstr "acabament de l'instantanèu del paquet"
+
+msgid "reading Flatpak reference"
+msgstr "leccion de la referéncia Flatpak"
+
+msgid "running apk verify"
+msgstr "execucion de apk verify"
+
+msgid "checking package integrity"
+msgstr "verificacion de l'integritat del paquet"
+
+msgid "reading APK metadata"
+msgstr "leccion de las metadonadas APK"
+
+msgid "decoding APK metadata"
+msgstr "decodatge de las metadonadas APK"
+
+msgid "This file is not a single Alpine package."
+msgstr "Aqueste fichièr es pas un sol paquet Alpine."
+
+msgid "creating the directory for the store's files"
+msgstr "creacion del repertòri dels fichièrs de la tenda"
+
+msgid "opening a temporary file"
+msgstr "dobertura d'un fichièr temporal"
+
+msgid "writing a temporary file"
+msgstr "escritura d'un fichièr temporal"
+
+msgid "flushing a temporary file"
+msgstr "vidatge d'un fichièr temporal"
+
+msgid "replacing the file"
+msgstr "remplaçament del fichièr"
+
+msgid "This operation is not authorised for the current session."
+msgstr "Aquesta operacion es pas autorizada per la session actuala."
+
+msgid "Another transaction is still running."
+msgstr "Una autra transaccion encara es en cors."
+
+#, rust-format
+msgid "No such {what}."
+msgstr "Aqueste {what} existís pas."
+
+msgid "Third party"
+msgstr "Tèrça partida"
+
+msgid "flatpak appstream"
+msgstr "flatpak appstream"
+
+msgid "Flatpak repository descriptors must use HTTPS."
+msgstr "Los descriptors de depaus Flatpak devon usar HTTPS."
+
+msgid ""
+"The official Flatpak source is disabled, missing, or could not be verified."
+msgstr ""
+"La font Flatpak oficiala es desactivada, absenta, o a pas pogut èsser "
+"verificada."
+
+msgid ""
+"An app or runtime would come from a Flatpak source outside the official list."
+msgstr ""
+"Una aplicacion o un runtime vendriá d'una font Flatpak fòra de la lista "
+"oficiala."
+
+msgid "The Flatpak reference uses an unsupported repository URL."
+msgstr "La referéncia Flatpak utiliza una URL de depaus pas presa en carga."
+
+msgid "software cache"
+msgstr "cache dels logicials"
+
+msgid "catalogue"
+msgstr "catàleg"
+
+msgid "APK index"
+msgstr "APK index"
+
+msgid "staging APKv3 index"
+msgstr "preparacion de l'APKv3 index"
+
+msgid "writing APKv3 index"
+msgstr "escritura de l'APKv3 index"
+
+msgid "search index"
+msgstr "índex de cerca"
 
 msgid "App store"
 msgstr "Tienda d'aplicacions"

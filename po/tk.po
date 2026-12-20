@@ -12,8 +12,98 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Reading Flatpak sources"
+msgstr "Flatpak salgylary okalýar"
+
+msgid "Building the search index"
+msgstr "Gözleg indeksi gurulýar"
+
+msgid "Finishing catalogue refresh"
+msgstr "Katalog täzelenmesi tamamlanýar"
+
 msgid "every repository answered"
 msgstr "her depo jogap berdi"
+
+msgid "An official APK install requires plain package names."
+msgstr "Resmi APK gurnamak üçin diňe paket ady gerek."
+
+msgid "No official APK repositories are enabled."
+msgstr "Hiç hili resmi APK repozitoriýasy işjeň däl."
+
+msgid "creating official APK repository list"
+msgstr "resmi APK repozitoriýalarynyň sanawyny döretmek"
+
+msgid "writing official APK repository list"
+msgstr "resmi APK repozitoriýalarynyň sanawyny ýazmak"
+
+msgid "apk is not on this system, so nothing can be installed or removed."
+msgstr "apk bu ulgamda ýok, şonuň üçin hiç zat gurnap ýa-da aýryp bolmaýar."
+
+msgid "starting apk"
+msgstr "apk başlatmak"
+
+msgid ""
+"apk was still going after half an hour and was stopped. Run it by hand to "
+"see what it is waiting for."
+msgstr ""
+"apk ýarym sagatdan soň hem dowam edýärdi we duruzuldy. Näme garaşýandygyny "
+"görmek üçin ony öz eliňiz bilen işlediň."
+
+msgid "waiting for apk"
+msgstr "apk-a garaşmak"
+
+msgid "apk"
+msgstr "apk"
+
+msgid "Another copy of the store's system service already owns its bus name."
+msgstr ""
+"Dükanyň ulgam hyzmatynyň başga bir nusgasy onuň awtobus adyny eýýäm eýeleýär."
+
+msgid "starting the store's refresh helper"
+msgstr "dükanyň täzeleýiş kömekçisini başlatmak"
+
+msgid ""
+"The store's refresh helper stopped before it finished. Its own output says "
+"what it was fetching."
+msgstr "Dükanyň täzeleýiş kömekçisi işini tamamlaman durdy. Onuň öz çykaran maglumaty nämäni alyp durandygyny aýdýar."
+
+msgid "Nothing happened."
+msgstr "Hiç zat bolmady."
+
+msgid "The answer could not be written."
+msgstr "Jogaby ýazyp bolmady."
+
+msgid ""
+"The store's system service has to be activated as root, because none of what "
+"it does can be done without."
+msgstr ""
+"Dükanyň ulgam hyzmaty root hökmünde işjeňleşdirilmeli, sebäbi onuň edýän "
+"işleriniň hiç birini onsuz edip bolmaýar."
+
+msgid "The call came with no request in it, so nothing was changed."
+msgstr "Çagyryşda soraýyş ýokdy, şonuň üçin hiç zat üýtgedilmedi."
+
+msgid "That request is too large to be a list of packages."
+msgstr "Bu soraýyş paket sanawy bolmak üçin gaty uly."
+
+msgid "Invalid installation file request."
+msgstr "Gurnama faýl soraýyşy nädogry."
+
+msgid "The Flatpak reference changed after review."
+msgstr "Flatpak salgysy barlagdan soň üýtgedi."
+
+msgid "creating private APK directory"
+msgstr "ýapyk APK katalogyny döretmek"
+
+msgid "Alpine could not verify the package signature."
+msgstr "Alpine paketiň gol çekimini tassyklap bilmedi."
+
+msgid ""
+"The bus would not say who is asking, so the refresh cannot run as anybody."
+msgstr "Awtobus soraýjynyň kimdigini aýtmady, şonuň üçin täzelemäni hiç hili ulanyjy hökmünde ýerine ýetirip bolmaýar."
+
+msgid "The store's worker stopped while the job was running."
+msgstr "Dükanyň işçisi iş ýerine ýetirilýärkä durdy."
 
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
@@ -69,6 +159,18 @@ msgstr "serweriň jogaby: {status}"
 #, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "surat ibermegiň ýerine {type} diýdi"
+
+msgid "creating artwork cache"
+msgstr "surat keşini döretmek"
+
+msgid "staging artwork"
+msgstr "suratlary taýýarlamak"
+
+msgid "writing artwork"
+msgstr "suratlary ýazmak"
+
+msgid "publishing artwork"
+msgstr "suratlary neşirmek"
 
 msgid "Tasks"
 msgstr "Wezipeler"
@@ -244,6 +346,12 @@ msgstr "Ornaşdyrylan programmalar täzelenýär"
 msgid "Finishing…"
 msgstr "Tamamlanýar…"
 
+msgid "creating APK review directory"
+msgstr "APK barlag katalogyny döretmek"
+
+msgid "reading Alpine architecture"
+msgstr "Alpine arhitekturasyny okamak"
+
 #, rust-format
 msgid "This APK is built for {architecture}."
 msgstr "Bu APK {architecture} üçin ýygnaldy."
@@ -345,7 +453,8 @@ msgstr ""
 "{reason}"
 
 msgid "The system service is unavailable. System-wide changes are disabled."
-msgstr "Ulgam hyzmaty elýeterli däl. Ulgam derejesindäki üýtgeşmeler söndürilen."
+msgstr ""
+"Ulgam hyzmaty elýeterli däl. Ulgam derejesindäki üýtgeşmeler söndürilen."
 
 msgid ""
 "This app is already installed or unavailable from the configured sources."
@@ -501,7 +610,9 @@ msgstr "Katalogy täzeläp bolmady. {reason}"
 msgid ""
 "One place for applications and system tools, whether they come from apk "
 "repositories or from flatpak."
-msgstr "Programmalar we ulgam gurallary üçin bir ýer, olar apk repozitoriýalaryndan ýa-da flatpak dan gelsin."
+msgstr ""
+"Programmalar we ulgam gurallary üçin bir ýer, olar apk repozitoriýalaryndan "
+"ýa-da flatpak dan gelsin."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Application"
@@ -591,7 +702,8 @@ msgid "Refresh Catalogue"
 msgstr "Katalogy täzeleniň"
 
 msgid "This is taking longer than usual. A mirror may be slow or offline."
-msgstr "Bu adatyndan köp wagt alýar. Bir aýna haýal ýa-da öçürilen bolup biler."
+msgstr ""
+"Bu adatyndan köp wagt alýar. Bir aýna haýal ýa-da öçürilen bolup biler."
 
 msgid "No applications found"
 msgstr "Programma tapylmady"
@@ -627,7 +739,9 @@ msgstr "Katalog entek döredilmedi"
 msgid ""
 "The store reads one file that a first refresh writes. Nothing has been "
 "downloaded and nothing has been installed yet."
-msgstr "Dükan ilkinji täzelenmäniň ýazýan bir faýlyny okaýar. Entek hiç zat ýüklenmedi we hiç zat oturdylmady."
+msgstr ""
+"Dükan ilkinji täzelenmäniň ýazýan bir faýlyny okaýar. Entek hiç zat "
+"ýüklenmedi we hiç zat oturdylmady."
 
 msgid "Build the catalogue now"
 msgstr "Katalogy häzir dörediň"
@@ -759,6 +873,15 @@ msgstr ""
 "täzeleýiş kömekçisi {path} salgysynda gurnalmady, şonuň üçin katalogy "
 "täzeden gurup bolmaýar"
 
+msgid "starting the refresh helper"
+msgstr "täzeleýiş kömekçisini başlatmak"
+
+msgid "reading refresh report"
+msgstr "täzeleýiş hasabatyny okamak"
+
+msgid "waiting for the refresh helper"
+msgstr "täzeleýiş kömekçisine garaşmak"
+
 #, rust-format
 msgid "the refresh helper exited with {status}"
 msgstr "täzeleýiş kömekçisi {status} bilen tamamlandy"
@@ -807,6 +930,12 @@ msgstr "Ulgam kömekçisi elýeterli däl."
 msgid "Invalid reply from the system helper."
 msgstr "Ulgam kömekçisinden nädogry jogap."
 
+msgid "done"
+msgstr "tamamlandy"
+
+msgid "the helper gave no reason"
+msgstr "kömekçi sebäp görkezmedi"
+
 msgid "no system flatpak applications to update"
 msgstr "täzelenmeli ulgam flatpak programmasy ýok"
 
@@ -823,6 +952,116 @@ msgid ""
 msgstr ""
 "{bus} ulgam awtobusynda ýok: üýtgetmeler girizmek üçin uflinux-software-"
 "system gurnaň"
+
+msgid "the authentication was declined, so nothing was changed"
+msgstr "ulanyjy tassyklamasy ret edildi, şonuň üçin hiç zat üýtgedilmedi"
+
+msgid "running apk"
+msgstr "apk işletmek"
+
+msgid "opening installation file"
+msgstr "gurnama faýlyny açmak"
+
+msgid "reading file information"
+msgstr "faýl baradaky maglumaty okamak"
+
+msgid "creating package snapshot"
+msgstr "paket nusgasyny döretmek"
+
+msgid "There is not enough space to stage this APK."
+msgstr "Bu APK-ny taýýarlamak üçin ýeterlik ýer ýok."
+
+msgid "reading package bytes"
+msgstr "paketiň baýtlaryny okamak"
+
+msgid "staging package bytes"
+msgstr "paketiň baýtlaryny taýýarlamak"
+
+msgid "finishing package snapshot"
+msgstr "paket nusgasyny tamamlamak"
+
+msgid "reading Flatpak reference"
+msgstr "Flatpak salgysyny okamak"
+
+msgid "running apk verify"
+msgstr "apk verify işletmek"
+
+msgid "checking package integrity"
+msgstr "paketiň bitewiligini barlamak"
+
+msgid "reading APK metadata"
+msgstr "APK meta maglumatlaryny okamak"
+
+msgid "decoding APK metadata"
+msgstr "APK meta maglumatlarynyň koduny açmak"
+
+msgid "This file is not a single Alpine package."
+msgstr "Bu faýl ýeke Alpine paketi däl."
+
+msgid "creating the directory for the store's files"
+msgstr "dükanyň faýllary üçin katalog döretmek"
+
+msgid "opening a temporary file"
+msgstr "wagtlaýyn faýl açmak"
+
+msgid "writing a temporary file"
+msgstr "wagtlaýyn faýl ýazmak"
+
+msgid "flushing a temporary file"
+msgstr "wagtlaýyn faýly diske geçirmek"
+
+msgid "replacing the file"
+msgstr "faýly çalşyrmak"
+
+msgid "This operation is not authorised for the current session."
+msgstr "Bu amal üçin häzirki sessiýa ygtyýar berilmändir."
+
+msgid "Another transaction is still running."
+msgstr "Başga bir amal entek dowam edýär."
+
+#, rust-format
+msgid "No such {what}."
+msgstr "Şeýle {what} ýok."
+
+msgid "Third party"
+msgstr "Üçünji tarap"
+
+msgid "flatpak appstream"
+msgstr "flatpak appstream"
+
+msgid "Flatpak repository descriptors must use HTTPS."
+msgstr "Flatpak repozitoriýa düşündirijileri HTTPS ulanmaly."
+
+msgid ""
+"The official Flatpak source is disabled, missing, or could not be verified."
+msgstr "Resmi Flatpak çeşmesi söndürilen, ýok ýa-da ony tassyklap bolmady."
+
+msgid ""
+"An app or runtime would come from a Flatpak source outside the official list."
+msgstr ""
+"Programma ýa-da işleýiş gurşawy resmi sanawdan daşary Flatpak çeşmesinden "
+"gelmeli bolar."
+
+msgid "The Flatpak reference uses an unsupported repository URL."
+msgstr "Flatpak salgysy goldanmaýan repozitoriýa URL-ni ulanýar."
+
+msgid "software cache"
+msgstr "programma keşi"
+
+msgid "catalogue"
+msgstr "katalog"
+
+msgid "APK index"
+msgstr "APK indeksi"
+
+msgid "staging APKv3 index"
+msgstr "APKv3 indeksini taýýarlamak"
+
+msgid "writing APKv3 index"
+msgstr "APKv3 indeksini ýazmak"
+
+msgid "search index"
+msgstr "gözleg indeksi"
 
 msgid "App store"
 msgstr "App dükany"

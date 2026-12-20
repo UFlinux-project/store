@@ -12,8 +12,98 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Reading Flatpak sources"
+msgstr "Luetaan Flatpak-lähteitä"
+
+msgid "Building the search index"
+msgstr "Rakennetaan hakuindeksiä"
+
+msgid "Finishing catalogue refresh"
+msgstr "Viimeistellään luettelon päivitys"
+
 msgid "every repository answered"
 msgstr "kaikki varastot vastasivat"
+
+msgid "An official APK install requires plain package names."
+msgstr "Virallinen APK-asennus vaatii pelkkiä pakettien nimiä."
+
+msgid "No official APK repositories are enabled."
+msgstr "Yhtään virallista APK-varastoa ei ole otettu käyttöön."
+
+msgid "creating official APK repository list"
+msgstr "luodaan luetteloa virallisista APK-varastoista"
+
+msgid "writing official APK repository list"
+msgstr "kirjoitetaan luetteloa virallisista APK-varastoista"
+
+msgid "apk is not on this system, so nothing can be installed or removed."
+msgstr ""
+"apk:tä ei ole tässä järjestelmässä, joten mitään ei voi asentaa eikä poistaa."
+
+msgid "starting apk"
+msgstr "käynnistetään apk:tä"
+
+msgid ""
+"apk was still going after half an hour and was stopped. Run it by hand to "
+"see what it is waiting for."
+msgstr ""
+"apk oli vielä puolen tunnin jälkeen käynnissä, ja se pysäytettiin. Suorita "
+"se käsin nähdäksesi, mitä se odottaa."
+
+msgid "waiting for apk"
+msgstr "odotetaan apk:tä"
+
+msgid "apk"
+msgstr "apk"
+
+msgid "Another copy of the store's system service already owns its bus name."
+msgstr "Kaupan järjestelmäpalvelun toinen kopio omistaa jo bussinimen."
+
+msgid "starting the store's refresh helper"
+msgstr "käynnistetään kaupan päivitysapuohjelmaa"
+
+msgid ""
+"The store's refresh helper stopped before it finished. Its own output says "
+"what it was fetching."
+msgstr "Kaupan päivitysapuohjelma pysähtyi ennen kuin se valmistui. Sen oma tulo kertoo, mitä se oli hakemassa."
+
+msgid "Nothing happened."
+msgstr "Mitään ei tapahtunut."
+
+msgid "The answer could not be written."
+msgstr "Vastausta ei voitu kirjoittaa."
+
+msgid ""
+"The store's system service has to be activated as root, because none of what "
+"it does can be done without."
+msgstr ""
+"Kaupan järjestelmäpalvelu on aktivoitava root-käyttäjänä, koska yksikään sen "
+"tekemistä töistä ei onnistu ilman sitä."
+
+msgid "The call came with no request in it, so nothing was changed."
+msgstr "Kutsu tuli ilman pyyntöä, joten mitään ei muutettu."
+
+msgid "That request is too large to be a list of packages."
+msgstr "Pyyntö on liian suuri ollakseen pakettiluettelo."
+
+msgid "Invalid installation file request."
+msgstr "Asennustiedostopyyntö on virheellinen."
+
+msgid "The Flatpak reference changed after review."
+msgstr "Flatpak-viite muuttui tarkastuksen jälkeen."
+
+msgid "creating private APK directory"
+msgstr "luodaan yksityistä APK-hakemistoa"
+
+msgid "Alpine could not verify the package signature."
+msgstr "Alpine ei voinut varmistaa paketin allekirjoitusta."
+
+msgid ""
+"The bus would not say who is asking, so the refresh cannot run as anybody."
+msgstr "Väylä ei kertonut kuka pyytää, joten päivitystä ei voidaan suorittaa kenenkään käyttäjänä."
+
+msgid "The store's worker stopped while the job was running."
+msgstr "Kaupan työntekijä pysähtyi työn ollessa käynnissä."
 
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
@@ -69,6 +159,18 @@ msgstr "palvelin vastasi {status}"
 #, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "ilmoitti {type} kuvan lähettämisen sijaan"
+
+msgid "creating artwork cache"
+msgstr "luodaan kuvituksen välimuistia"
+
+msgid "staging artwork"
+msgstr "valmistellaan kuvitusta"
+
+msgid "writing artwork"
+msgstr "kirjoitetaan kuvitusta"
+
+msgid "publishing artwork"
+msgstr "julkaistaan kuvitusta"
 
 msgid "Tasks"
 msgstr "Tehtävät"
@@ -248,6 +350,12 @@ msgstr "Päivitetään asennettuja sovelluksia"
 msgid "Finishing…"
 msgstr "Viimeistellään…"
 
+msgid "creating APK review directory"
+msgstr "luodaan APK:n tarkastushakemistoa"
+
+msgid "reading Alpine architecture"
+msgstr "luetaan Alpinen arkkitehtuuria"
+
 #, rust-format
 msgid "This APK is built for {architecture}."
 msgstr "Tämä APK on koottu arkkitehtuurille {architecture}."
@@ -338,7 +446,9 @@ msgid "App Overview"
 msgstr "Sovelluksen yleiskatsaus"
 
 msgid "Some repositories could not be refreshed. Results may be out of date."
-msgstr "Joitakin ohjelmavarastoja ei voitu päivittää. Tulokset voivat olla vanhentuneet."
+msgstr ""
+"Joitakin ohjelmavarastoja ei voitu päivittää. Tulokset voivat olla "
+"vanhentuneet."
 
 msgid "Retry"
 msgstr "Yritä uudelleen"
@@ -351,7 +461,9 @@ msgstr ""
 "{reason}"
 
 msgid "The system service is unavailable. System-wide changes are disabled."
-msgstr "Järjestelmäpalvelu ei ole käytettävissä. Järjestelmän laajuiset muutokset on poistettu käytöstä."
+msgstr ""
+"Järjestelmäpalvelu ei ole käytettävissä. Järjestelmän laajuiset muutokset on "
+"poistettu käytöstä."
 
 msgid ""
 "This app is already installed or unavailable from the configured sources."
@@ -512,7 +624,9 @@ msgstr "Luettelon päivittäminen epäonnistui. {reason}"
 msgid ""
 "One place for applications and system tools, whether they come from apk "
 "repositories or from flatpak."
-msgstr "Yksi paikka sovelluksille ja järjestelmätyökaluille, olivatpa ne apk-pakettivarastoista tai flatpakista."
+msgstr ""
+"Yksi paikka sovelluksille ja järjestelmätyökaluille, olivatpa ne apk-"
+"pakettivarastoista tai flatpakista."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Application"
@@ -608,7 +722,9 @@ msgid "Refresh Catalogue"
 msgstr "Päivitä luettelo"
 
 msgid "This is taking longer than usual. A mirror may be slow or offline."
-msgstr "Tämä kestää kauemmin kuin tavallisesti. Peili voi olla hidas tai offline-tilassa."
+msgstr ""
+"Tämä kestää kauemmin kuin tavallisesti. Peili voi olla hidas tai offline-"
+"tilassa."
 
 msgid "No applications found"
 msgstr "Sovelluksia ei löytynyt"
@@ -643,7 +759,9 @@ msgstr "Luetteloa ei ole vielä luotu"
 msgid ""
 "The store reads one file that a first refresh writes. Nothing has been "
 "downloaded and nothing has been installed yet."
-msgstr "Kauppa lukee yhtä tiedostoa, jonka ensimmäinen päivitys kirjoittaa. Mitään ei ole vielä ladattu eikä asennettu."
+msgstr ""
+"Kauppa lukee yhtä tiedostoa, jonka ensimmäinen päivitys kirjoittaa. Mitään "
+"ei ole vielä ladattu eikä asennettu."
 
 msgid "Build the catalogue now"
 msgstr "Luo luettelo nyt"
@@ -777,6 +895,15 @@ msgstr ""
 "päivitysapuohjelmaa ei ole asennettu polkuun {path}, joten luetteloa ei voi "
 "luoda uudelleen"
 
+msgid "starting the refresh helper"
+msgstr "käynnistetään päivitysapuohjelmaa"
+
+msgid "reading refresh report"
+msgstr "luetaan päivitysraporttia"
+
+msgid "waiting for the refresh helper"
+msgstr "odotetaan päivitysapuohjelmaa"
+
 #, rust-format
 msgid "the refresh helper exited with {status}"
 msgstr "päivitysapuohjelma päättyi tilaan {status}"
@@ -826,6 +953,12 @@ msgstr "Järjestelmän apuohjelma ei ole käytettävissä."
 msgid "Invalid reply from the system helper."
 msgstr "Järjestelmän apuohjelman vastaus on virheellinen."
 
+msgid "done"
+msgstr "valmis"
+
+msgid "the helper gave no reason"
+msgstr "apuohjelma ei antanut syytä"
+
 msgid "no system flatpak applications to update"
 msgstr "ei päivitettäviä järjestelmän Flatpak-sovelluksia"
 
@@ -842,6 +975,118 @@ msgid ""
 msgstr ""
 "{bus} ei ole järjestelmäväylässä: asenna uflinux-software-system tehdäksesi "
 "muutoksia"
+
+msgid "the authentication was declined, so nothing was changed"
+msgstr "tunnistautuminen hylättiin, joten mitään ei muutettu"
+
+msgid "running apk"
+msgstr "suoritetaan apk:tä"
+
+msgid "opening installation file"
+msgstr "avataan asennustiedostoa"
+
+msgid "reading file information"
+msgstr "luetaan tiedoston tietoja"
+
+msgid "creating package snapshot"
+msgstr "luodaan hetkikuvaa paketeista"
+
+msgid "There is not enough space to stage this APK."
+msgstr "Tämän APK:n valmisteluun ei ole riittävästi tilaa."
+
+msgid "reading package bytes"
+msgstr "luetaan paketin tavuja"
+
+msgid "staging package bytes"
+msgstr "valmistellaan paketin tavuja"
+
+msgid "finishing package snapshot"
+msgstr "viimeistellään pakettien hetkikuva"
+
+msgid "reading Flatpak reference"
+msgstr "luetaan Flatpak-viitettä"
+
+msgid "running apk verify"
+msgstr "suoritetaan apk verify"
+
+msgid "checking package integrity"
+msgstr "tarkistetaan paketin eheyttä"
+
+msgid "reading APK metadata"
+msgstr "luetaan APK:n metatietoja"
+
+msgid "decoding APK metadata"
+msgstr "dekoodataan APK:n metatietoja"
+
+msgid "This file is not a single Alpine package."
+msgstr "Tämä tiedosto ei ole yksittäinen Alpine-paketti."
+
+msgid "creating the directory for the store's files"
+msgstr "luodaan hakemistoa kaupan tiedostoja varten"
+
+msgid "opening a temporary file"
+msgstr "avataan tilapäistiedostoa"
+
+msgid "writing a temporary file"
+msgstr "kirjoitetaan tilapäistiedostoa"
+
+msgid "flushing a temporary file"
+msgstr "tyhjennetään tilapäistiedoston puskuri"
+
+msgid "replacing the file"
+msgstr "korvataan tiedosto"
+
+msgid "This operation is not authorised for the current session."
+msgstr "Tätä toimintoa ei ole valtuutettu nykyiselle istunnolle."
+
+msgid "Another transaction is still running."
+msgstr "Toinen transaktio on edelleen käynnissä."
+
+#, rust-format
+msgid "No such {what}."
+msgstr "Tuntematon {what}."
+
+msgid "Third party"
+msgstr "Kolmas osapuoli"
+
+msgid "flatpak appstream"
+msgstr "flatpak appstream"
+
+msgid "Flatpak repository descriptors must use HTTPS."
+msgstr "Flatpak-varastojen kuvaustiedostojen on käytettävä HTTPS:ää."
+
+msgid ""
+"The official Flatpak source is disabled, missing, or could not be verified."
+msgstr ""
+"Virallinen Flatpak-lähde on poistettu käytöstä, puuttuu tai sitä ei voitu "
+"varmistaa."
+
+msgid ""
+"An app or runtime would come from a Flatpak source outside the official list."
+msgstr ""
+"Sovellus tai runtime tulisi Flatpak-lähteestä, joka ei ole virallisessa "
+"luettelossa."
+
+msgid "The Flatpak reference uses an unsupported repository URL."
+msgstr "Flatpak-viite käyttää varaston osoitetta, jota ei tueta."
+
+msgid "software cache"
+msgstr "ohjelmistovälimuisti"
+
+msgid "catalogue"
+msgstr "luettelo"
+
+msgid "APK index"
+msgstr "APK-indeksi"
+
+msgid "staging APKv3 index"
+msgstr "valmistellaan APKv3-indeksiä"
+
+msgid "writing APKv3 index"
+msgstr "kirjoitetaan APKv3-indeksiä"
+
+msgid "search index"
+msgstr "hakuindeksi"
 
 msgid "App store"
 msgstr "Sovelluskauppa"

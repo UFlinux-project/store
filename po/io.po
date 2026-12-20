@@ -12,8 +12,98 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Reading Flatpak sources"
+msgstr "Lejante la Flatpak-fonti"
+
+msgid "Building the search index"
+msgstr "Konstruante la serch-indeks"
+
+msgid "Finishing catalogue refresh"
+msgstr "Finante la aktualigo dil katalogo"
+
 msgid "every repository answered"
 msgstr "Omna deponejo respondis"
+
+msgid "An official APK install requires plain package names."
+msgstr "Oficala APK-instalo postulas simpla paketo-nomi."
+
+msgid "No official APK repositories are enabled."
+msgstr "Nula oficala APK-repositorii esas aktigita."
+
+msgid "creating official APK repository list"
+msgstr "kreado di la listo di oficala APK-repositorii"
+
+msgid "writing official APK repository list"
+msgstr "skribo di la listo di oficala APK-repositorii"
+
+msgid "apk is not on this system, so nothing can be installed or removed."
+msgstr "apk ne esas sur ca sistemo, tale nulo povas instalesar o forigar."
+
+msgid "starting apk"
+msgstr "startigo di apk"
+
+msgid ""
+"apk was still going after half an hour and was stopped. Run it by hand to "
+"see what it is waiting for."
+msgstr ""
+"apk ankore funcionis pos duon-horo e esis haltigita. Exekutez ol manuale por "
+"vidar quo ol atendas."
+
+msgid "waiting for apk"
+msgstr "atendo di apk"
+
+msgid "apk"
+msgstr "apk"
+
+msgid "Another copy of the store's system service already owns its bus name."
+msgstr ""
+"Altra kopio di la sistemala servado di la vendejo ja posedas lua buso-nomo."
+
+msgid "starting the store's refresh helper"
+msgstr "startigo dil rizarjilo di la vendejo"
+
+msgid ""
+"The store's refresh helper stopped before it finished. Its own output says "
+"what it was fetching."
+msgstr "La rizarjilo dil vendejo haltis ante ol finis. Quo ol ipsa skribis dicas quo ol esis prenant."
+
+msgid "Nothing happened."
+msgstr "Nulo eventis."
+
+msgid "The answer could not be written."
+msgstr "La responso ne-esis skribebla."
+
+msgid ""
+"The store's system service has to be activated as root, because none of what "
+"it does can be done without."
+msgstr ""
+"La sistemala servado di la vendejo mustas aktigesar kom root, nam nulo ek "
+"quo ol facas esas posible sen ol."
+
+msgid "The call came with no request in it, so nothing was changed."
+msgstr "La voko arivis sen requesto, tale nulo chanjesis."
+
+msgid "That request is too large to be a list of packages."
+msgstr "Ta requesto esas tro granda por esar listo di paketi."
+
+msgid "Invalid installation file request."
+msgstr "Nevalida requesto dil instalado-dosiero."
+
+msgid "The Flatpak reference changed after review."
+msgstr "La Flatpak-referenco chanjis pos la revizo."
+
+msgid "creating private APK directory"
+msgstr "kreado di la privata APK-direktorio"
+
+msgid "Alpine could not verify the package signature."
+msgstr "Alpine ne povis verificar la signaturo dil paketo."
+
+msgid ""
+"The bus would not say who is asking, so the refresh cannot run as anybody."
+msgstr "La sistemo-buso ne volis dicar qua askas, tale la rizarjo ne povas exekutar kom ul uzanto."
+
+msgid "The store's worker stopped while the job was running."
+msgstr "La laboristo dil vendejo haltis dum la tasko exekutis."
 
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
@@ -66,6 +156,18 @@ msgstr "la servilo respondis {status}"
 #, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "dicis {type} vice sendar imajo"
+
+msgid "creating artwork cache"
+msgstr "kreado di la kaŝejo di imaji"
+
+msgid "staging artwork"
+msgstr "preparo dil imaji"
+
+msgid "writing artwork"
+msgstr "skribo dil imaji"
+
+msgid "publishing artwork"
+msgstr "publikigo dil imaji"
 
 msgid "Tasks"
 msgstr "Taski"
@@ -242,6 +344,12 @@ msgstr "Aktualigante instalita programi"
 msgid "Finishing…"
 msgstr "Fino…"
 
+msgid "creating APK review directory"
+msgstr "kreado di la revizo-direktorio di APK"
+
+msgid "reading Alpine architecture"
+msgstr "legado dil Alpine-arkitekturo"
+
 #, rust-format
 msgid "This APK is built for {architecture}."
 msgstr "Ca APK esas konstruktitu por {architecture}."
@@ -343,7 +451,9 @@ msgstr ""
 "{reason}"
 
 msgid "The system service is unavailable. System-wide changes are disabled."
-msgstr "La sistemala servado ne esas disponebla. Sistemo-entira modifyi esas desaktivigita."
+msgstr ""
+"La sistemala servado ne esas disponebla. Sistemo-entira modifyi esas "
+"desaktivigita."
 
 msgid ""
 "This app is already installed or unavailable from the configured sources."
@@ -497,7 +607,9 @@ msgstr "La katalogo ne-esis aktualizebla. {reason}"
 msgid ""
 "One place for applications and system tools, whether they come from apk "
 "repositories or from flatpak."
-msgstr "Un loko por programi e sistemi unaji, untame li venas de apk-rezervi o de flatpak."
+msgstr ""
+"Un loko por programi e sistemi unaji, untame li venas de apk-rezervi o de "
+"flatpak."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Application"
@@ -622,7 +734,9 @@ msgstr "La katalogo ankore ne konstruktigesis"
 msgid ""
 "The store reads one file that a first refresh writes. Nothing has been "
 "downloaded and nothing has been installed yet."
-msgstr "La storo legas un dosiero, quaunesunesa rizarjo skribas. Nulo ankore deskargesis ed nulo instalisesis."
+msgstr ""
+"La storo legas un dosiero, quaunesunesa rizarjo skribas. Nulo ankore "
+"deskargesis ed nulo instalisesis."
 
 msgid "Build the catalogue now"
 msgstr "Konstru la katalogo nun"
@@ -752,6 +866,15 @@ msgstr ""
 "la rizarjilo ne esas instalita ye {path}, do la katalogo ne povas "
 "rikonstruesar"
 
+msgid "starting the refresh helper"
+msgstr "startigo dil rizarjilo"
+
+msgid "reading refresh report"
+msgstr "legado dil rizarjo-raporto"
+
+msgid "waiting for the refresh helper"
+msgstr "atendo dil rizarjilo"
+
 #, rust-format
 msgid "the refresh helper exited with {status}"
 msgstr "la rizarjilo ekiris kun {status}"
@@ -801,6 +924,12 @@ msgstr "La sistemala helpilo ne esas disponebla."
 msgid "Invalid reply from the system helper."
 msgstr "Nevalida responso de la sistemala helpilo."
 
+msgid "done"
+msgstr "facesita"
+
+msgid "the helper gave no reason"
+msgstr "la helpilo ne donis reasono"
+
 msgid "no system flatpak applications to update"
 msgstr "nula aplikajo flatpak dil sistemo por aktualizar"
 
@@ -817,6 +946,115 @@ msgid ""
 msgstr ""
 "{bus} ne esas sur la sistemo-buso: installuz uflinux-software-system por "
 "facar modi"
+
+msgid "the authentication was declined, so nothing was changed"
+msgstr "la autentikigo esis refuzita, tale nulo chanjesis"
+
+msgid "running apk"
+msgstr "exekuto di apk"
+
+msgid "opening installation file"
+msgstr "apertado dil instalado-dosiero"
+
+msgid "reading file information"
+msgstr "legado dil dosier-informi"
+
+msgid "creating package snapshot"
+msgstr "kreado di la momentala kopio dil paketo"
+
+msgid "There is not enough space to stage this APK."
+msgstr "La spaco ne suficas por preparar ca APK."
+
+msgid "reading package bytes"
+msgstr "legado dil paketo-bayti"
+
+msgid "staging package bytes"
+msgstr "preparo dil paketo-bayti"
+
+msgid "finishing package snapshot"
+msgstr "fino dil momentala kopio dil paketo"
+
+msgid "reading Flatpak reference"
+msgstr "legado dil Flatpak-referenco"
+
+msgid "running apk verify"
+msgstr "exekuto di apk verify"
+
+msgid "checking package integrity"
+msgstr "kontrolo dil integreso dil paketo"
+
+msgid "reading APK metadata"
+msgstr "legado dil APK-metadatai"
+
+msgid "decoding APK metadata"
+msgstr "dekodigo dil APK-metadatai"
+
+msgid "This file is not a single Alpine package."
+msgstr "Ca dosiero ne esas un sola Alpine-paketo."
+
+msgid "creating the directory for the store's files"
+msgstr "kreado dil direktorio por la dosieri di la vendejo"
+
+msgid "opening a temporary file"
+msgstr "apertado di provizora dosiero"
+
+msgid "writing a temporary file"
+msgstr "skribo di provizora dosiero"
+
+msgid "flushing a temporary file"
+msgstr "vakuigo di provizora dosiero"
+
+msgid "replacing the file"
+msgstr "substituco dil dosiero"
+
+msgid "This operation is not authorised for the current session."
+msgstr "Ca operaco ne esas autorizita por la nuna sesiono."
+
+msgid "Another transaction is still running."
+msgstr "Altra chanjo ankore exekutas."
+
+#, rust-format
+msgid "No such {what}."
+msgstr "Nula {what} trovesis."
+
+msgid "Third party"
+msgstr "Tresora"
+
+msgid "flatpak appstream"
+msgstr "flatpak appstream"
+
+msgid "Flatpak repository descriptors must use HTTPS."
+msgstr "La deskriptili di Flatpak-repositorii mustas uzar HTTPS."
+
+msgid ""
+"The official Flatpak source is disabled, missing, or could not be verified."
+msgstr ""
+"La oficala Flatpak-fonto esas desaktigita, mananta, o ne-esis verigebla."
+
+msgid ""
+"An app or runtime would come from a Flatpak source outside the official list."
+msgstr "Appo o runtime venus de Flatpak-fonto exter la oficala listo."
+
+msgid "The Flatpak reference uses an unsupported repository URL."
+msgstr "La Flatpak-referenco uzas repositorio-URL qua ne esas suportata."
+
+msgid "software cache"
+msgstr "programaro-kaŝejo"
+
+msgid "catalogue"
+msgstr "katalogo"
+
+msgid "APK index"
+msgstr "APK index"
+
+msgid "staging APKv3 index"
+msgstr "preparo dil APKv3-indeks"
+
+msgid "writing APKv3 index"
+msgstr "skribo dil APKv3-indeks"
+
+msgid "search index"
+msgstr "serch-indeks"
 
 msgid "App store"
 msgstr "Programo-storo"

@@ -12,8 +12,101 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Reading Flatpak sources"
+msgstr "Ανάγνωση πηγών Flatpak"
+
+msgid "Building the search index"
+msgstr "Δημιουργία ευρετηρίου αναζήτησης"
+
+msgid "Finishing catalogue refresh"
+msgstr "Ολοκλήρωση ανανέωσης καταλόγου"
+
 msgid "every repository answered"
 msgstr "κάθε αποθετήριο απάντησε"
+
+msgid "An official APK install requires plain package names."
+msgstr "Η επίσημη εγκατάσταση APK απαιτεί απλά ονόματα πακέτων."
+
+msgid "No official APK repositories are enabled."
+msgstr "Κανένα επίσημο αποθετήριο APK δεν είναι ενεργοποιημένο."
+
+msgid "creating official APK repository list"
+msgstr "δημιουργία λίστας επίσημων αποθετηρίων APK"
+
+msgid "writing official APK repository list"
+msgstr "εγγραφή λίστας επίσημων αποθετηρίων APK"
+
+msgid "apk is not on this system, so nothing can be installed or removed."
+msgstr ""
+"Το apk δεν υπάρχει στο σύστημα, οπότε τίποτα δεν μπορεί να εγκατασταθεί ή να "
+"αφαιρεθεί."
+
+msgid "starting apk"
+msgstr "εκκίνηση του apk"
+
+msgid ""
+"apk was still going after half an hour and was stopped. Run it by hand to "
+"see what it is waiting for."
+msgstr ""
+"Το apk εκτελούνταν ακόμα μετά από μισή ώρα και διακόπηκε. Εκτελέστε το "
+"χειροκίνητα για να δείτε τι περιμένει."
+
+msgid "waiting for apk"
+msgstr "αναμονή για το apk"
+
+msgid "apk"
+msgstr "apk"
+
+msgid "Another copy of the store's system service already owns its bus name."
+msgstr ""
+"Ένα άλλο αντίγραφο της υπηρεσίας συστήματος του καταστήματος κατέχει ήδη το "
+"όνομά του στη λεωφόρο."
+
+msgid "starting the store's refresh helper"
+msgstr "εκκίνηση του βοηθητικού προγράμματος ανανέωσης του καταστήματος"
+
+msgid ""
+"The store's refresh helper stopped before it finished. Its own output says "
+"what it was fetching."
+msgstr "Το βοηθητικό πρόγραμμα ανανέωσης του καταστήματος σταμάτησε πριν ολοκληρωθεί. Η δική του έξοδος λέει τι κατέβαζε."
+
+msgid "Nothing happened."
+msgstr "Δεν έγινε τίποτα."
+
+msgid "The answer could not be written."
+msgstr "Δεν ήταν δυνατή η εγγραφή της απάντησης."
+
+msgid ""
+"The store's system service has to be activated as root, because none of what "
+"it does can be done without."
+msgstr ""
+"Η υπηρεσία συστήματος του καταστήματος πρέπει να ενεργοποιηθεί ως root, "
+"επειδή τίποτα από ό,τι κάνει δεν μπορεί να γίνει χωρίς αυτό."
+
+msgid "The call came with no request in it, so nothing was changed."
+msgstr "Η κλήση ήρθε χωρίς αίτημα, οπότε δεν άλλαξε τίποτα."
+
+msgid "That request is too large to be a list of packages."
+msgstr "Αυτό το αίτημα είναι πολύ μεγάλο για να είναι λίστα πακέτων."
+
+msgid "Invalid installation file request."
+msgstr "Μη έγκυρο αίτημα αρχείου εγκατάστασης."
+
+msgid "The Flatpak reference changed after review."
+msgstr "Η αναφορά Flatpak άλλαξε μετά τον έλεγχο."
+
+msgid "creating private APK directory"
+msgstr "δημιουργία ιδιωτικού φακέλου APK"
+
+msgid "Alpine could not verify the package signature."
+msgstr "Το Alpine δεν μπόρεσε να επαληθεύσει την υπογραφή του πακέτου."
+
+msgid ""
+"The bus would not say who is asking, so the refresh cannot run as anybody."
+msgstr "Ο δίαυλος δεν αποκάλυψε ποιος ζητά, οπότε η ανανέωση δεν μπορεί να εκτελεστεί με κανένα χρήστη."
+
+msgid "The store's worker stopped while the job was running."
+msgstr "Η διεργασία του καταστήματος σταμάτησε ενώ η εργασία εκτελούνταν."
 
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
@@ -70,6 +163,18 @@ msgstr "ο διακομιστής απάντησε {status}"
 #, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "έστειλε {type} αντί για εικόνα"
+
+msgid "creating artwork cache"
+msgstr "δημιουργία προσωρινής μνήμης γραφικών"
+
+msgid "staging artwork"
+msgstr "προετοιμασία γραφικών"
+
+msgid "writing artwork"
+msgstr "εγγραφή γραφικών"
+
+msgid "publishing artwork"
+msgstr "δημοσίευση γραφικών"
 
 msgid "Tasks"
 msgstr "Εργασίες"
@@ -250,6 +355,12 @@ msgstr "Ανανέωση εγκατεστημένων εφαρμογών"
 msgid "Finishing…"
 msgstr "Ολοκλήρωση…"
 
+msgid "creating APK review directory"
+msgstr "δημιουργία φακέλου ελέγχου APK"
+
+msgid "reading Alpine architecture"
+msgstr "ανάγνωση αρχιτεκτονικής Alpine"
+
 #, rust-format
 msgid "This APK is built for {architecture}."
 msgstr "Αυτό το APK έχει δημιουργηθεί για την αρχιτεκτονική {architecture}."
@@ -341,7 +452,9 @@ msgid "App Overview"
 msgstr "Επισκόπηση εφαρμογής"
 
 msgid "Some repositories could not be refreshed. Results may be out of date."
-msgstr "Ορισμένα αποθετήρια δεν μπόρεσαν να ανανεωθούν. Τα αποτελέσματα μπορεί να είναι παρωχημένα."
+msgstr ""
+"Ορισμένα αποθετήρια δεν μπόρεσαν να ανανεωθούν. Τα αποτελέσματα μπορεί να "
+"είναι παρωχημένα."
 
 msgid "Retry"
 msgstr "Νέα προσπάθεια"
@@ -354,7 +467,9 @@ msgstr ""
 "χρησιμοποιούνται οι προεπιλογές: {reason}"
 
 msgid "The system service is unavailable. System-wide changes are disabled."
-msgstr "Η υπηρεσία συστήματος δεν είναι διαθέσιμη. Οι αλλαγές σε όλο το σύστημα είναι απενεργοποιημένες."
+msgstr ""
+"Η υπηρεσία συστήματος δεν είναι διαθέσιμη. Οι αλλαγές σε όλο το σύστημα "
+"είναι απενεργοποιημένες."
 
 msgid ""
 "This app is already installed or unavailable from the configured sources."
@@ -516,7 +631,9 @@ msgstr "Δεν ήταν δυνατή η ενημέρωση του καταλόγ
 msgid ""
 "One place for applications and system tools, whether they come from apk "
 "repositories or from flatpak."
-msgstr "Ένα μέρος για εφαρμογές και εργαλεία συστήματος, είτε προέρχονται από αποθετήρια apk είτε από flatpak."
+msgstr ""
+"Ένα μέρος για εφαρμογές και εργαλεία συστήματος, είτε προέρχονται από "
+"αποθετήρια apk είτε από flatpak."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Application"
@@ -612,7 +729,9 @@ msgid "Refresh Catalogue"
 msgstr "Ανανέωση Καταλόγου"
 
 msgid "This is taking longer than usual. A mirror may be slow or offline."
-msgstr "Αυτό παίρνει περισσότερο χρόνο από το συνηθισμένο. Ένας καθρέφτης μπορεί να είναι αργός ή εκτός σύνδεσης."
+msgstr ""
+"Αυτό παίρνει περισσότερο χρόνο από το συνηθισμένο. Ένας καθρέφτης μπορεί να "
+"είναι αργός ή εκτός σύνδεσης."
 
 msgid "No applications found"
 msgstr "Δεν βρέθηκαν εφαρμογές"
@@ -650,7 +769,9 @@ msgstr "Ο κατάλογος δεν έχει δημιουργηθεί ακόμ�
 msgid ""
 "The store reads one file that a first refresh writes. Nothing has been "
 "downloaded and nothing has been installed yet."
-msgstr "Το κατάστημα διαβάζει ένα αρχείο που γράφει η πρώτη ανανέωση. Τίποτα δεν έχει ληφθεί και τίποτα δεν έχει εγκατασταθεί ακόμα."
+msgstr ""
+"Το κατάστημα διαβάζει ένα αρχείο που γράφει η πρώτη ανανέωση. Τίποτα δεν "
+"έχει ληφθεί και τίποτα δεν έχει εγκατασταθεί ακόμα."
 
 msgid "Build the catalogue now"
 msgstr "Δημιουργία καταλόγου τώρα"
@@ -790,6 +911,15 @@ msgstr ""
 "το βοηθητικό πρόγραμμα ανανέωσης δεν είναι εγκατεστημένο στο {path}, "
 "επομένως δεν είναι δυνατή η αναδημιουργία του καταλόγου"
 
+msgid "starting the refresh helper"
+msgstr "εκκίνηση του βοηθητικού προγράμματος ανανέωσης"
+
+msgid "reading refresh report"
+msgstr "ανάγνωση αναφοράς ανανέωσης"
+
+msgid "waiting for the refresh helper"
+msgstr "αναμονή για το βοηθητικό πρόγραμμα ανανέωσης"
+
 #, rust-format
 msgid "the refresh helper exited with {status}"
 msgstr "το βοηθητικό πρόγραμμα ανανέωσης τερματίστηκε με {status}"
@@ -840,6 +970,12 @@ msgstr "Το βοηθητικό σύστημα δεν είναι διαθέσι�
 msgid "Invalid reply from the system helper."
 msgstr "Μη έγκυρη απάντηση από το βοηθητικό σύστημα."
 
+msgid "done"
+msgstr "ολοκληρώθηκε"
+
+msgid "the helper gave no reason"
+msgstr "το βοηθητικό πρόγραμμα δεν έδωσε λόγο"
+
 msgid "no system flatpak applications to update"
 msgstr "δεν υπάρχουν εφαρμογές Flatpak συστήματος για ενημέρωση"
 
@@ -856,6 +992,119 @@ msgid ""
 msgstr ""
 "Το {bus} δεν βρίσκεται στον δίαυλο συστήματος: εγκαταστήστε το uflinux-"
 "software-system για να κάνετε αλλαγές"
+
+msgid "the authentication was declined, so nothing was changed"
+msgstr "η πιστοποίηση απορρίφθηκε, οπότε δεν άλλαξε τίποτα"
+
+msgid "running apk"
+msgstr "εκτέλεση του apk"
+
+msgid "opening installation file"
+msgstr "άνοιγμα του αρχείου εγκατάστασης"
+
+msgid "reading file information"
+msgstr "ανάγνωση πληροφοριών αρχείου"
+
+msgid "creating package snapshot"
+msgstr "δημιουργία στιγμιότυπου πακέτων"
+
+msgid "There is not enough space to stage this APK."
+msgstr "Δεν υπάρχει αρκετός χώρος για την προετοιμασία αυτού του APK."
+
+msgid "reading package bytes"
+msgstr "ανάγνωση byte πακέτου"
+
+msgid "staging package bytes"
+msgstr "προετοιμασία byte πακέτου"
+
+msgid "finishing package snapshot"
+msgstr "ολοκλήρωση στιγμιότυπου πακέτων"
+
+msgid "reading Flatpak reference"
+msgstr "ανάγνωση αναφοράς Flatpak"
+
+msgid "running apk verify"
+msgstr "εκτέλεση του apk verify"
+
+msgid "checking package integrity"
+msgstr "έλεγχος ακεραιότητας πακέτου"
+
+msgid "reading APK metadata"
+msgstr "ανάγνωση μεταδεδομένων APK"
+
+msgid "decoding APK metadata"
+msgstr "αποκωδικοποίηση μεταδεδομένων APK"
+
+msgid "This file is not a single Alpine package."
+msgstr "Αυτό το αρχείο δεν είναι ένα μεμονωμένο πακέτο Alpine."
+
+msgid "creating the directory for the store's files"
+msgstr "δημιουργία φακέλου για τα αρχεία του καταστήματος"
+
+msgid "opening a temporary file"
+msgstr "άνοιγμα προσωρινού αρχείου"
+
+msgid "writing a temporary file"
+msgstr "εγγραφή προσωρινού αρχείου"
+
+msgid "flushing a temporary file"
+msgstr "οριστικοποίηση προσωρινού αρχείου"
+
+msgid "replacing the file"
+msgstr "αντικατάσταση του αρχείου"
+
+msgid "This operation is not authorised for the current session."
+msgstr "Αυτή η λειτουργία δεν είναι εξουσιοδοτημένη για την τρέχουσα συνεδρία."
+
+msgid "Another transaction is still running."
+msgstr "Μια άλλη συναλλαγή εκτελείται ακόμα."
+
+#, rust-format
+msgid "No such {what}."
+msgstr "Δεν υπάρχει {what}."
+
+msgid "Third party"
+msgstr "Τρίτου μέρους"
+
+msgid "flatpak appstream"
+msgstr "flatpak appstream"
+
+msgid "Flatpak repository descriptors must use HTTPS."
+msgstr "Οι περιγραφείς αποθετηρίων Flatpak πρέπει να χρησιμοποιούν HTTPS."
+
+msgid ""
+"The official Flatpak source is disabled, missing, or could not be verified."
+msgstr ""
+"Η επίσημη πηγή Flatpak είναι απενεργοποιημένη, λείπει ή δεν μπόρεσε να "
+"επαληθευτεί."
+
+msgid ""
+"An app or runtime would come from a Flatpak source outside the official list."
+msgstr ""
+"Μια εφαρμογή ή περιβάλλον εκτέλεσης θα προερχόταν από πηγή Flatpak εκτός της "
+"επίσημης λίστας."
+
+msgid "The Flatpak reference uses an unsupported repository URL."
+msgstr ""
+"Η αναφορά Flatpak χρησιμοποιεί μη υποστηριζόμενη διεύθυνση URL αποθετηρίου."
+
+msgid "software cache"
+msgstr "προσωρινή μνήμη λογισμικού"
+
+msgid "catalogue"
+msgstr "κατάλογος"
+
+msgid "APK index"
+msgstr "ευρετήριο APK"
+
+msgid "staging APKv3 index"
+msgstr "προετοιμασία ευρετηρίου APKv3"
+
+msgid "writing APKv3 index"
+msgstr "εγγραφή ευρετηρίου APKv3"
+
+msgid "search index"
+msgstr "ευρετήριο αναζήτησης"
 
 msgid "App store"
 msgstr "Κατάστημα εφαρμογών"

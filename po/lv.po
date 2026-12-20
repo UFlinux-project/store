@@ -13,8 +13,98 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n % 10 == 0 || n % 100 >= 11 && n % 100 <= "
 "19 ? 0 : n % 10 == 1 && n % 100 != 11 ? 1 : 2);\n"
 
+msgid "Reading Flatpak sources"
+msgstr "Flatpak atsauces nolasīšana"
+
+msgid "Building the search index"
+msgstr "Meklēšanas indeksa izveide"
+
+msgid "Finishing catalogue refresh"
+msgstr "Kataloga atsvaidzināšanas pabeigšana"
+
 msgid "every repository answered"
 msgstr "katrs reposituārs atbildēja"
+
+msgid "An official APK install requires plain package names."
+msgstr "Oficiālai APK instalēšanai ir vajadzīgi vienkārši pakotņu nosaukumi."
+
+msgid "No official APK repositories are enabled."
+msgstr "Nav iespējota neviena oficiālā APK repozitorija."
+
+msgid "creating official APK repository list"
+msgstr "oficiālo APK repozitoriju saraksta izveide"
+
+msgid "writing official APK repository list"
+msgstr "oficiālo APK repozitoriju saraksta rakstīšana"
+
+msgid "apk is not on this system, so nothing can be installed or removed."
+msgstr "šajā sistēmā nav apk, tāpēc neko nevar instalēt vai izņemt."
+
+msgid "starting apk"
+msgstr "apk palaišana"
+
+msgid ""
+"apk was still going after half an hour and was stopped. Run it by hand to "
+"see what it is waiting for."
+msgstr ""
+"apk pēc pusstundas joprojām darbojās un tika apturēts. Palaidiet to manuāli, "
+"lai redzētu, ko tas gaida."
+
+msgid "waiting for apk"
+msgstr "gaidīšana uz apk"
+
+msgid "apk"
+msgstr "apk"
+
+msgid "Another copy of the store's system service already owns its bus name."
+msgstr ""
+"Vēl vienai veikala sistēmas servisa kopijai jau pieder tā kopnes nosaukums."
+
+msgid "starting the store's refresh helper"
+msgstr "veikala atsvaidzināšanas palīga palaišana"
+
+msgid ""
+"The store's refresh helper stopped before it finished. Its own output says "
+"what it was fetching."
+msgstr "Veikala atsvaidzināšanas palīgs apstājās, pirms bija pabeidzis. Tā paša izvade rāda, ko tas tobrīd ieguva."
+
+msgid "Nothing happened."
+msgstr "Nekas nenotika."
+
+msgid "The answer could not be written."
+msgstr "Atbildi nevarēja ierakstīt."
+
+msgid ""
+"The store's system service has to be activated as root, because none of what "
+"it does can be done without."
+msgstr ""
+"Veikala sistēmas servisam ir jādarbojas kā root, jo nevienu no tā "
+"veicamajiem darbiem bez tā nevar izpildīt."
+
+msgid "The call came with no request in it, so nothing was changed."
+msgstr "Izsaukums ieradās bez pieprasījuma, tāpēc nekas netika mainīts."
+
+msgid "That request is too large to be a list of packages."
+msgstr "Šis pieprasījums ir par lielu, lai būtu pakotņu saraksts."
+
+msgid "Invalid installation file request."
+msgstr "Nederīgs instalēšanas faila pieprasījums."
+
+msgid "The Flatpak reference changed after review."
+msgstr "Flatpak atsauce pēc pārskatīšanas mainījās."
+
+msgid "creating private APK directory"
+msgstr "privātās APK direktorijas izveide"
+
+msgid "Alpine could not verify the package signature."
+msgstr "Alpine nevarēja pārbaudīt pakotnes parakstu."
+
+msgid ""
+"The bus would not say who is asking, so the refresh cannot run as anybody."
+msgstr "Kopne nepateica, kas prasa, tāpēc atsvaidzināšana nevar notikt neviena lietotāja vārdā."
+
+msgid "The store's worker stopped while the job was running."
+msgstr "Veikala process apstājās, kamēr darbs tika veikts."
 
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
@@ -69,6 +159,18 @@ msgstr "serveris atbildēja ar {status}"
 #, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "norādīja {type}, nesūtīja attēlu"
+
+msgid "creating artwork cache"
+msgstr "grafikas kekatnes izveide"
+
+msgid "staging artwork"
+msgstr "grafikas sagatavošana"
+
+msgid "writing artwork"
+msgstr "grafikas rakstīšana"
+
+msgid "publishing artwork"
+msgstr "grafikas publicēšana"
 
 msgid "Tasks"
 msgstr "Uzdevumi"
@@ -247,6 +349,12 @@ msgstr "Atjauno instalētās lietotnes"
 
 msgid "Finishing…"
 msgstr "Pabeidz…"
+
+msgid "creating APK review directory"
+msgstr "APK pārskatīšanas direktorijas izveide"
+
+msgid "reading Alpine architecture"
+msgstr "Alpine arhitektūras nolasīšana"
 
 #, rust-format
 msgid "This APK is built for {architecture}."
@@ -512,7 +620,9 @@ msgstr "Katalogu nevarēja atjaunināt. {reason}"
 msgid ""
 "One place for applications and system tools, whether they come from apk "
 "repositories or from flatpak."
-msgstr "Viena vieta lietotnēm un sistēmas rīkiem — neatkarīgi no tā, vai tie nāk no apk repozitorijiem vai flatpak."
+msgstr ""
+"Viena vieta lietotnēm un sistēmas rīkiem — neatkarīgi no tā, vai tie nāk no "
+"apk repozitorijiem vai flatpak."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Application"
@@ -647,7 +757,9 @@ msgstr "Katalogs vēl nav izveidots"
 msgid ""
 "The store reads one file that a first refresh writes. Nothing has been "
 "downloaded and nothing has been installed yet."
-msgstr "Veikals nolasa vienu failu, ko izveido pirmā atsvaidzināšana. Vēl nekas nav lejupielādēts un nekas nav instalēts."
+msgstr ""
+"Veikals nolasa vienu failu, ko izveido pirmā atsvaidzināšana. Vēl nekas nav "
+"lejupielādēts un nekas nav instalēts."
 
 msgid "Build the catalogue now"
 msgstr "Izveidot katalogu tagad"
@@ -782,6 +894,15 @@ msgid ""
 msgstr ""
 "atsvaidzināšanas palīgs nav instalēts {path}, tāpēc katalogu nevar pārbūvēt"
 
+msgid "starting the refresh helper"
+msgstr "atsvaidzināšanas palīga palaišana"
+
+msgid "reading refresh report"
+msgstr "atsvaidzināšanas pārskata nolasīšana"
+
+msgid "waiting for the refresh helper"
+msgstr "gaidīšana uz atsvaidzināšanas palīgu"
+
 #, rust-format
 msgid "the refresh helper exited with {status}"
 msgstr "atsvaidzināšanas palīgs izstājās ar {status}"
@@ -831,6 +952,12 @@ msgstr "Sistēmas palīglietotne nav pieejama."
 msgid "Invalid reply from the system helper."
 msgstr "Nederīga atbilde no sistēmas palīglietotnes."
 
+msgid "done"
+msgstr "pabeigts"
+
+msgid "the helper gave no reason"
+msgstr "palīgs nenorādīja iemesla"
+
 msgid "no system flatpak applications to update"
 msgstr "nav atjaunināmu sistēmas flatpak lietotņu"
 
@@ -848,6 +975,116 @@ msgid ""
 msgstr ""
 "{bus} nav sistēmas kopnē: instalējiet uflinux-software-system, lai veiktu "
 "izmaiņas"
+
+msgid "the authentication was declined, so nothing was changed"
+msgstr "autentifikācija noraidīta, tāpēc nekas netika mainīts"
+
+msgid "running apk"
+msgstr "apk izpilde"
+
+msgid "opening installation file"
+msgstr "instalācijas faila atvēršana"
+
+msgid "reading file information"
+msgstr "faila informācijas nolasīšana"
+
+msgid "creating package snapshot"
+msgstr "pakotnes momentuzņēmuma izveide"
+
+msgid "There is not enough space to stage this APK."
+msgstr "Nepietiek vietas, lai šo APK sagatavotu."
+
+msgid "reading package bytes"
+msgstr "pakotnes baitu nolasīšana"
+
+msgid "staging package bytes"
+msgstr "pakotnes baitu sagatavošana"
+
+msgid "finishing package snapshot"
+msgstr "pakotnes momentuzņēmuma pabeigšana"
+
+msgid "reading Flatpak reference"
+msgstr "Flatpak atsauces nolasīšana"
+
+msgid "running apk verify"
+msgstr "apk verify izpilde"
+
+msgid "checking package integrity"
+msgstr "pakotnes veseluma pārbaude"
+
+msgid "reading APK metadata"
+msgstr "APK metadatu nolasīšana"
+
+msgid "decoding APK metadata"
+msgstr "APK metadatu dekodēšana"
+
+msgid "This file is not a single Alpine package."
+msgstr "Šis fails nav viena Alpine pakotne."
+
+msgid "creating the directory for the store's files"
+msgstr "veikala failu direktorijas izveide"
+
+msgid "opening a temporary file"
+msgstr "pagaidu faila atvēršana"
+
+msgid "writing a temporary file"
+msgstr "pagaidu faila rakstīšana"
+
+msgid "flushing a temporary file"
+msgstr "pagaidu faila datu rakstīšana diskā"
+
+msgid "replacing the file"
+msgstr "faila aizvietošana"
+
+msgid "This operation is not authorised for the current session."
+msgstr "Šī darbība pašreizējai sesijai nav atļauta."
+
+msgid "Another transaction is still running."
+msgstr "Vēl notiek cita transakcija."
+
+#, rust-format
+msgid "No such {what}."
+msgstr "{what} nav."
+
+msgid "Third party"
+msgstr "Trešā puse"
+
+msgid "flatpak appstream"
+msgstr "flatpak appstream"
+
+msgid "Flatpak repository descriptors must use HTTPS."
+msgstr "Flatpak repozitoriju aprakstos ir jāizmanto HTTPS."
+
+msgid ""
+"The official Flatpak source is disabled, missing, or could not be verified."
+msgstr ""
+"Oficiālais Flatpak avots ir atslēgts, tā trūkst vai to nevarēja pārbaudīt."
+
+msgid ""
+"An app or runtime would come from a Flatpak source outside the official list."
+msgstr ""
+"Lietotne vai izpildlaiks nāktu no Flatpak avota, kas nav oficiālajā sarakstā."
+
+msgid "The Flatpak reference uses an unsupported repository URL."
+msgstr "Flatpak atsauce izmanto neatbalstītu repozitorija URL."
+
+msgid "software cache"
+msgstr "programmatūras kekatne"
+
+msgid "catalogue"
+msgstr "katalogs"
+
+msgid "APK index"
+msgstr "APK indekss"
+
+msgid "staging APKv3 index"
+msgstr "APKv3 indeksa sagatavošana"
+
+msgid "writing APKv3 index"
+msgstr "APKv3 indeksa rakstīšana"
+
+msgid "search index"
+msgstr "meklēšanas indekss"
 
 msgid "App store"
 msgstr "Lietotņu veikals"

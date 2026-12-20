@@ -186,7 +186,8 @@ struct IndexBuilder {
 
 impl IndexBuilder {
     fn create(directory: &Path) -> Result<Self> {
-        std::fs::create_dir_all(directory).map_err(|error| Error::io("search index", error))?;
+        std::fs::create_dir_all(directory)
+            .map_err(|error| Error::io(ufstore_core::mark("search index"), error))?;
         let (schema, fields) = schema::build();
         let mut index = open_or_recreate(directory, schema)?;
         index.set_tokenizers(schema::tokenizers());
@@ -241,8 +242,10 @@ fn open_or_recreate(directory: &Path, want: tantivy::schema::Schema) -> Result<I
         }
         // Same magic, different fields: reading it would return the wrong column for a
         // name, which is worse than an empty list.
-        std::fs::remove_dir_all(directory).map_err(|error| Error::io("search index", error))?;
-        std::fs::create_dir_all(directory).map_err(|error| Error::io("search index", error))?;
+        std::fs::remove_dir_all(directory)
+            .map_err(|error| Error::io(ufstore_core::mark("search index"), error))?;
+        std::fs::create_dir_all(directory)
+            .map_err(|error| Error::io(ufstore_core::mark("search index"), error))?;
     }
     let handle = MmapDirectory::open(directory)
         .map_err(|error| Error::parse("search index", error.to_string()))?;

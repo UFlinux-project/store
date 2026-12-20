@@ -13,8 +13,95 @@ msgstr ""
 "Plural-Forms: nplurals=6; plural=(n == 0 ? 0 : n == 1 ? 1 : n == 2 ? 2 : n % "
 "100 >= 3 && n % 100 <= 10 ? 3 : n % 100 >= 11 && n % 100 <= 99 ? 4 : 5);\n"
 
+msgid "Reading Flatpak sources"
+msgstr "جارٍ قراءة مصادر Flatpak"
+
+msgid "Building the search index"
+msgstr "جارٍ إنشاء فهرس البحث"
+
+msgid "Finishing catalogue refresh"
+msgstr "جارٍ إنهاء تحديث الكتالوج"
+
 msgid "every repository answered"
 msgstr "أجابت جميع المستودعات"
+
+msgid "An official APK install requires plain package names."
+msgstr "يتطلب تثبيت APK رسمي أسماء حزم بسيطة."
+
+msgid "No official APK repositories are enabled."
+msgstr "لا توجد مستودعات APK رسمية مفعّلة."
+
+msgid "creating official APK repository list"
+msgstr "إنشاء قائمة مستودعات APK الرسمية"
+
+msgid "writing official APK repository list"
+msgstr "كتابة قائمة مستودعات APK الرسمية"
+
+msgid "apk is not on this system, so nothing can be installed or removed."
+msgstr "apk غير موجود على هذا النظام، لذا لا يمكن تثبيت أي شيء أو إزالته."
+
+msgid "starting apk"
+msgstr "بدء تشغيل apk"
+
+msgid ""
+"apk was still going after half an hour and was stopped. Run it by hand to "
+"see what it is waiting for."
+msgstr ""
+"استمر apk يعمل لأكثر من نصف ساعة وأُوقف. شغّله يدويًا لترى ما الذي ينتظره."
+
+msgid "waiting for apk"
+msgstr "انتظار apk"
+
+msgid "apk"
+msgstr "apk"
+
+msgid "Another copy of the store's system service already owns its bus name."
+msgstr "نسخة أخرى من خدمة النظام في المتجر تملك اسم الناقل هذا بالفعل."
+
+msgid "starting the store's refresh helper"
+msgstr "بدء تشغيل أداة تحديث المتجر"
+
+msgid ""
+"The store's refresh helper stopped before it finished. Its own output says "
+"what it was fetching."
+msgstr "توقفت أداة تحديث المتجر المساعدة قبل أن تنتهي. ومخرجاتها توضح ما الذي كانت تجلبه."
+
+msgid "Nothing happened."
+msgstr "لم يحدث شيء."
+
+msgid "The answer could not be written."
+msgstr "تعذّرت كتابة الرد."
+
+msgid ""
+"The store's system service has to be activated as root, because none of what "
+"it does can be done without."
+msgstr ""
+"يجب تشغيل خدمة النظام في المتجر كحساب جذر، لأن شيئًا مما تفعله لا يتم بدونه."
+
+msgid "The call came with no request in it, so nothing was changed."
+msgstr "لم يتضمن الاستدعاء أي طلب، لذا لم يتغيّر شيء."
+
+msgid "That request is too large to be a list of packages."
+msgstr "هذا الطلب أكبر من أن يكون قائمة حزم."
+
+msgid "Invalid installation file request."
+msgstr "طلب ملف تثبيت غير صالح."
+
+msgid "The Flatpak reference changed after review."
+msgstr "تغيّر مرجع Flatpak بعد المراجعة."
+
+msgid "creating private APK directory"
+msgstr "إنشاء مجلد APK الخاص"
+
+msgid "Alpine could not verify the package signature."
+msgstr "لم يستطع Alpine التحقق من توقيع الحزمة."
+
+msgid ""
+"The bus would not say who is asking, so the refresh cannot run as anybody."
+msgstr "لم يُخبر الناقل عمّن يرسل الطلب، لذا لا يمكن تنفيذ التحديث باسم أي مستخدم."
+
+msgid "The store's worker stopped while the job was running."
+msgstr "توقف عامل المتجر أثناء تنفيذ المهمة."
 
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
@@ -63,6 +150,18 @@ msgstr "أجاب الخادم بـ {status}"
 #, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "ذكر {type} بدلًا من إرسال صورة"
+
+msgid "creating artwork cache"
+msgstr "إنشاء ذاكرة الصور المؤقتة"
+
+msgid "staging artwork"
+msgstr "تحضير الصور"
+
+msgid "writing artwork"
+msgstr "كتابة الصور"
+
+msgid "publishing artwork"
+msgstr "نشر الصور"
 
 msgid "Tasks"
 msgstr "المهام"
@@ -238,6 +337,12 @@ msgstr "جارٍ تحديث التطبيقات المثبتة"
 
 msgid "Finishing…"
 msgstr "جارٍ الإنهاء…"
+
+msgid "creating APK review directory"
+msgstr "إنشاء مجلد مراجعة APK"
+
+msgid "reading Alpine architecture"
+msgstr "قراءة بنية Alpine"
 
 #, rust-format
 msgid "This APK is built for {architecture}."
@@ -500,7 +605,8 @@ msgstr "لم يمكن تحديث الفهرس. {reason}"
 msgid ""
 "One place for applications and system tools, whether they come from apk "
 "repositories or from flatpak."
-msgstr "مكان واحد للتطبيقات وأدوات النظام، سواء كانت من مستودعات apk أو من flatpak."
+msgstr ""
+"مكان واحد للتطبيقات وأدوات النظام، سواء كانت من مستودعات apk أو من flatpak."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Application"
@@ -596,7 +702,8 @@ msgid "Refresh Catalogue"
 msgstr "تحديث الكتالوج"
 
 msgid "This is taking longer than usual. A mirror may be slow or offline."
-msgstr "يستغرق هذا وقتًا أطول من المعتاد. قد يكون أحد المرايا بطيئًا أو غير متصل."
+msgstr ""
+"يستغرق هذا وقتًا أطول من المعتاد. قد يكون أحد المرايا بطيئًا أو غير متصل."
 
 msgid "No applications found"
 msgstr "لم يُعثر على تطبيقات"
@@ -630,7 +737,8 @@ msgstr "لم يُنشأ الكتالوج بعد"
 msgid ""
 "The store reads one file that a first refresh writes. Nothing has been "
 "downloaded and nothing has been installed yet."
-msgstr "يقرأ المتجر ملفًا واحدًا تكتبه أول عملية تحديث. لم يُنزَّل شيء ولم يُثبَّت شيء بعد."
+msgstr ""
+"يقرأ المتجر ملفًا واحدًا تكتبه أول عملية تحديث. لم يُنزَّل شيء ولم يُثبَّت شيء بعد."
 
 msgid "Build the catalogue now"
 msgstr "أنشئ الكتالوج الآن"
@@ -773,6 +881,15 @@ msgid ""
 msgstr ""
 "أداة التحديث المساعدة غير مثبتة في {path}، لذلك لا يمكن إعادة بناء الفهرس"
 
+msgid "starting the refresh helper"
+msgstr "بدء تشغيل أداة التحديث"
+
+msgid "reading refresh report"
+msgstr "قراءة تقرير التحديث"
+
+msgid "waiting for the refresh helper"
+msgstr "انتظار أداة التحديث"
+
 #, rust-format
 msgid "the refresh helper exited with {status}"
 msgstr "انتهت أداة التحديث المساعدة بالحالة {status}"
@@ -821,6 +938,12 @@ msgstr "مساعد النظام غير متاح."
 msgid "Invalid reply from the system helper."
 msgstr "رد غير صالح من مساعد النظام."
 
+msgid "done"
+msgstr "تم"
+
+msgid "the helper gave no reason"
+msgstr "لم يذكر المساعد أي سبب"
+
 msgid "no system flatpak applications to update"
 msgstr "لا توجد تطبيقات flatpak نظامية للتحديث"
 
@@ -840,6 +963,114 @@ msgid ""
 "changes"
 msgstr ""
 "{bus} ليس على ناقل النظام: ثبّت uflinux-software-system لإجراء التغييرات"
+
+msgid "the authentication was declined, so nothing was changed"
+msgstr "رُفض التحقق من الهوية، لذا لم يتغيّر شيء"
+
+msgid "running apk"
+msgstr "تشغيل apk"
+
+msgid "opening installation file"
+msgstr "فتح ملف التثبيت"
+
+msgid "reading file information"
+msgstr "قراءة معلومات الملف"
+
+msgid "creating package snapshot"
+msgstr "إنشاء لقطة الحزمة"
+
+msgid "There is not enough space to stage this APK."
+msgstr "لا توجد مساحة كافية لتحضير حزمة APK هذه."
+
+msgid "reading package bytes"
+msgstr "قراءة بايتات الحزمة"
+
+msgid "staging package bytes"
+msgstr "تحضير بايتات الحزمة"
+
+msgid "finishing package snapshot"
+msgstr "إنهاء لقطة الحزمة"
+
+msgid "reading Flatpak reference"
+msgstr "قراءة مرجع Flatpak"
+
+msgid "running apk verify"
+msgstr "تشغيل apk verify"
+
+msgid "checking package integrity"
+msgstr "فحص سلامة الحزمة"
+
+msgid "reading APK metadata"
+msgstr "قراءة بيانات APK الوصفية"
+
+msgid "decoding APK metadata"
+msgstr "فك ترميز بيانات APK الوصفية"
+
+msgid "This file is not a single Alpine package."
+msgstr "هذا الملف ليس حزمة Alpine واحدة."
+
+msgid "creating the directory for the store's files"
+msgstr "إنشاء مجلد ملفات المتجر"
+
+msgid "opening a temporary file"
+msgstr "فتح ملف مؤقت"
+
+msgid "writing a temporary file"
+msgstr "كتابة ملف مؤقت"
+
+msgid "flushing a temporary file"
+msgstr "إفراغ ذاكرة الملف المؤقت"
+
+msgid "replacing the file"
+msgstr "استبدال الملف"
+
+msgid "This operation is not authorised for the current session."
+msgstr "هذه العملية غير مصرّح بها للجلسة الحالية."
+
+msgid "Another transaction is still running."
+msgstr "توجد معاملة أخرى ما زالت جارية."
+
+#, rust-format
+msgid "No such {what}."
+msgstr "لم يُعثر على {what}."
+
+msgid "Third party"
+msgstr "جهة خارجية"
+
+msgid "flatpak appstream"
+msgstr "flatpak appstream"
+
+msgid "Flatpak repository descriptors must use HTTPS."
+msgstr "يجب أن تستخدم أوصاف مستودعات Flatpak بروتوكول HTTPS."
+
+msgid ""
+"The official Flatpak source is disabled, missing, or could not be verified."
+msgstr "مصدر Flatpak الرسمي معطّل أو مفقود أو تعذّر التحقق منه."
+
+msgid ""
+"An app or runtime would come from a Flatpak source outside the official list."
+msgstr "سيأتي تطبيق أو بيئة تشغيل من مصدر Flatpak خارج القائمة الرسمية."
+
+msgid "The Flatpak reference uses an unsupported repository URL."
+msgstr "يستخدم مرجع Flatpak عنوان URL لمستودع غير مدعوم."
+
+msgid "software cache"
+msgstr "ذاكرة البرمجيات المؤقتة"
+
+msgid "catalogue"
+msgstr "الكتالوج"
+
+msgid "APK index"
+msgstr "فهرس APK"
+
+msgid "staging APKv3 index"
+msgstr "تحضير فهرس APKv3"
+
+msgid "writing APKv3 index"
+msgstr "كتابة فهرس APKv3"
+
+msgid "search index"
+msgstr "فهرس البحث"
 
 msgid "App store"
 msgstr "متجر التطبيقات"

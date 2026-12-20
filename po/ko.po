@@ -12,8 +12,98 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+msgid "Reading Flatpak sources"
+msgstr "Flatpak 참조 읽는 중"
+
+msgid "Building the search index"
+msgstr "검색 인덱스 생성 중"
+
+msgid "Finishing catalogue refresh"
+msgstr "카탈로그 새로고침 마무리 중"
+
 msgid "every repository answered"
 msgstr "모든 저장소가 응답했습니다"
+
+msgid "An official APK install requires plain package names."
+msgstr "공식 APK 설치에는 순수한 패키지 이름만 사용할 수 있습니다."
+
+msgid "No official APK repositories are enabled."
+msgstr "사용하도록 설정된 공식 APK 저장소가 없습니다."
+
+msgid "creating official APK repository list"
+msgstr "공식 APK 저장소 목록 만드는 중"
+
+msgid "writing official APK repository list"
+msgstr "공식 APK 저장소 목록 쓰는 중"
+
+msgid "apk is not on this system, so nothing can be installed or removed."
+msgstr "이 시스템에 apk가 없어 설치하거나 제거할 수 없습니다."
+
+msgid "starting apk"
+msgstr "apk 시작 중"
+
+msgid ""
+"apk was still going after half an hour and was stopped. Run it by hand to "
+"see what it is waiting for."
+msgstr ""
+"apk가 30분이 지나도 끝나지 않아 중지했습니다. 무엇을 기다리는지 확인하려면 직"
+"접 실행해 보세요."
+
+msgid "waiting for apk"
+msgstr "apk 대기 중"
+
+msgid "apk"
+msgstr "apk"
+
+msgid "Another copy of the store's system service already owns its bus name."
+msgstr ""
+"스토어 시스템 서비스의 다른 복사본이 이미 버스 이름을 차지하고 있습니다."
+
+msgid "starting the store's refresh helper"
+msgstr "스토어 새로고침 도구 시작 중"
+
+msgid ""
+"The store's refresh helper stopped before it finished. Its own output says "
+"what it was fetching."
+msgstr "스토어의 새로고침 도구가 끝나기 전에 중단되었습니다. 도구가 출력한 내용에 무엇을 가져오는 중이었는지 적혀 있습니다."
+
+msgid "Nothing happened."
+msgstr "아무 일도 일어나지 않았습니다."
+
+msgid "The answer could not be written."
+msgstr "응답을 쓸 수 없습니다."
+
+msgid ""
+"The store's system service has to be activated as root, because none of what "
+"it does can be done without."
+msgstr ""
+"스토어 시스템 서비스는 root로 활성화해야 합니다. 이 서비스가 하는 일 중에 "
+"root 없이 할 수 있는 것이 하나도 없기 때문입니다."
+
+msgid "The call came with no request in it, so nothing was changed."
+msgstr "호출에 요청이 담기지 않아 아무것도 변경하지 않았습니다."
+
+msgid "That request is too large to be a list of packages."
+msgstr "요청이 패키지 목록이라고 하기에는 너무 큽니다."
+
+msgid "Invalid installation file request."
+msgstr "설치 파일 요청이 올바르지 않습니다."
+
+msgid "The Flatpak reference changed after review."
+msgstr "검토를 마친 뒤에 Flatpak 참조가 바뀌었습니다."
+
+msgid "creating private APK directory"
+msgstr "개인 APK 디렉터리 만드는 중"
+
+msgid "Alpine could not verify the package signature."
+msgstr "Alpine에서 패키지 서명을 검증할 수 없습니다."
+
+msgid ""
+"The bus would not say who is asking, so the refresh cannot run as anybody."
+msgstr "버스에서 누가 요청하는지 알려 주지 않아, 새로고침을 어떤 사용자로서도 실행할 수 없습니다."
+
+msgid "The store's worker stopped while the job was running."
+msgstr "작업이 진행되는 동안 스토어 워커가 중단되었습니다."
 
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
@@ -66,6 +156,18 @@ msgstr "서버가 {status}로 응답했습니다"
 #, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "그림을 보내지 않고 {type}을 알려왔습니다"
+
+msgid "creating artwork cache"
+msgstr "그림 캐시 만드는 중"
+
+msgid "staging artwork"
+msgstr "그림 임시 저장 중"
+
+msgid "writing artwork"
+msgstr "그림 쓰는 중"
+
+msgid "publishing artwork"
+msgstr "그림 게시 중"
 
 msgid "Tasks"
 msgstr "작업"
@@ -244,6 +346,12 @@ msgstr "설치된 앱 새로고침"
 msgid "Finishing…"
 msgstr "마무리 중…"
 
+msgid "creating APK review directory"
+msgstr "APK 검토 디렉터리 만드는 중"
+
+msgid "reading Alpine architecture"
+msgstr "Alpine 아키텍처 읽는 중"
+
 #, rust-format
 msgid "This APK is built for {architecture}."
 msgstr "이 APK는 {architecture}용으로 빌드되었습니다."
@@ -345,7 +453,8 @@ msgid ""
 msgstr "기본 설정 파일을 읽을 수 없어 기본값을 사용합니다: {reason}"
 
 msgid "The system service is unavailable. System-wide changes are disabled."
-msgstr "시스템 서비스를 사용할 수 없습니다. 시스템 전체 변경이 비활성화되었습니다."
+msgstr ""
+"시스템 서비스를 사용할 수 없습니다. 시스템 전체 변경이 비활성화되었습니다."
 
 msgid ""
 "This app is already installed or unavailable from the configured sources."
@@ -597,7 +706,8 @@ msgid "Refresh Catalogue"
 msgstr "카탈로그 새로고침"
 
 msgid "This is taking longer than usual. A mirror may be slow or offline."
-msgstr "평소보다 시간이 오래 걸리고 있습니다. 미러가 느리거나 오프라인일 수 있습니다."
+msgstr ""
+"평소보다 시간이 오래 걸리고 있습니다. 미러가 느리거나 오프라인일 수 있습니다."
 
 msgid "No applications found"
 msgstr "앱을 찾을 수 없습니다"
@@ -631,7 +741,9 @@ msgstr "카탈로그가 아직 생성되지 않았습니다"
 msgid ""
 "The store reads one file that a first refresh writes. Nothing has been "
 "downloaded and nothing has been installed yet."
-msgstr "스토어는 첫 새로고침이 작성한 파일 하나를 읽습니다. 아직 다운로드한 항목도, 설치한 항목도 없습니다."
+msgstr ""
+"스토어는 첫 새로고침이 작성한 파일 하나를 읽습니다. 아직 다운로드한 항목도, "
+"설치한 항목도 없습니다."
 
 msgid "Build the catalogue now"
 msgstr "지금 카탈로그 생성"
@@ -758,6 +870,15 @@ msgid ""
 msgstr ""
 "새로고침 도구가 {path}에 설치되지 않아 카탈로그를 다시 만들 수 없습니다"
 
+msgid "starting the refresh helper"
+msgstr "새로고침 도구 시작 중"
+
+msgid "reading refresh report"
+msgstr "새로고침 보고서 읽는 중"
+
+msgid "waiting for the refresh helper"
+msgstr "새로고침 도구 대기 중"
+
 #, rust-format
 msgid "the refresh helper exited with {status}"
 msgstr "새로고침 도구가 {status}으로 종료했습니다"
@@ -803,6 +924,12 @@ msgstr "시스템 헬퍼를 사용할 수 없습니다."
 msgid "Invalid reply from the system helper."
 msgstr "시스템 헬퍼의 응답이 올바르지 않습니다."
 
+msgid "done"
+msgstr "완료"
+
+msgid "the helper gave no reason"
+msgstr "도구에서 이유를 알려 주지 않았습니다"
+
 msgid "no system flatpak applications to update"
 msgstr "업데이트할 시스템 flatpak 앱이 없습니다"
 
@@ -818,6 +945,114 @@ msgid ""
 msgstr ""
 "{bus}는 시스템 버스에 없습니다. 변경하려면 uflinux-software-system을 설치하세"
 "요"
+
+msgid "the authentication was declined, so nothing was changed"
+msgstr "인증을 거부하여 아무것도 변경하지 않았습니다"
+
+msgid "running apk"
+msgstr "apk 실행 중"
+
+msgid "opening installation file"
+msgstr "설치 파일 여는 중"
+
+msgid "reading file information"
+msgstr "파일 정보 읽는 중"
+
+msgid "creating package snapshot"
+msgstr "패키지 스냅샷 만드는 중"
+
+msgid "There is not enough space to stage this APK."
+msgstr "이 APK를 임시 저장할 공간이 부족합니다."
+
+msgid "reading package bytes"
+msgstr "패키지 바이트 읽는 중"
+
+msgid "staging package bytes"
+msgstr "패키지 바이트 임시 저장 중"
+
+msgid "finishing package snapshot"
+msgstr "패키지 스냅샷 마무리 중"
+
+msgid "reading Flatpak reference"
+msgstr "Flatpak 참조 읽는 중"
+
+msgid "running apk verify"
+msgstr "apk verify 실행 중"
+
+msgid "checking package integrity"
+msgstr "패키지 무결성 확인 중"
+
+msgid "reading APK metadata"
+msgstr "APK 메타데이터 읽는 중"
+
+msgid "decoding APK metadata"
+msgstr "APK 메타데이터 디코딩 중"
+
+msgid "This file is not a single Alpine package."
+msgstr "이 파일은 단일 Alpine 패키지가 아닙니다."
+
+msgid "creating the directory for the store's files"
+msgstr "스토어 파일용 디렉터리 만드는 중"
+
+msgid "opening a temporary file"
+msgstr "임시 파일 여는 중"
+
+msgid "writing a temporary file"
+msgstr "임시 파일 쓰는 중"
+
+msgid "flushing a temporary file"
+msgstr "임시 파일 내용 디스크에 반영 중"
+
+msgid "replacing the file"
+msgstr "파일 교체 중"
+
+msgid "This operation is not authorised for the current session."
+msgstr "현재 세션에서는 이 작업을 할 수 없습니다."
+
+msgid "Another transaction is still running."
+msgstr "다른 트랜잭션이 아직 실행 중입니다."
+
+#, rust-format
+msgid "No such {what}."
+msgstr "{what}(이) 없습니다."
+
+msgid "Third party"
+msgstr "서드파티"
+
+msgid "flatpak appstream"
+msgstr "flatpak appstream"
+
+msgid "Flatpak repository descriptors must use HTTPS."
+msgstr "Flatpak 저장소 기술자는 HTTPS를 사용해야 합니다."
+
+msgid ""
+"The official Flatpak source is disabled, missing, or could not be verified."
+msgstr "공식 Flatpak 소스가 꺼져 있거나, 없거나, 검증할 수 없습니다."
+
+msgid ""
+"An app or runtime would come from a Flatpak source outside the official list."
+msgstr "앱이나 런타임이 공식 목록에 없는 Flatpak 소스에서 설치됩니다."
+
+msgid "The Flatpak reference uses an unsupported repository URL."
+msgstr "Flatpak 참조가 지원되지 않는 저장소 URL을 사용합니다."
+
+msgid "software cache"
+msgstr "소프트웨어 캐시"
+
+msgid "catalogue"
+msgstr "카탈로그"
+
+msgid "APK index"
+msgstr "APK 인덱스"
+
+msgid "staging APKv3 index"
+msgstr "APKv3 인덱스 임시 저장 중"
+
+msgid "writing APKv3 index"
+msgstr "APKv3 인덱스 쓰는 중"
+
+msgid "search index"
+msgstr "검색 인덱스"
 
 msgid "App store"
 msgstr "앱 스토어"

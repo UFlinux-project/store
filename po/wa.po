@@ -12,8 +12,100 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
+msgid "Reading Flatpak sources"
+msgstr "Lijhaedje del referince Flatpak"
+
+msgid "Building the search index"
+msgstr "Fijhaedje di l' index di rcwèri"
+
+msgid "Finishing catalogue refresh"
+msgstr "Afinaedje do rafristchaedje do catalogue"
+
 msgid "every repository answered"
 msgstr "chaque répertoire a répondu"
+
+msgid "An official APK install requires plain package names."
+msgstr "Por astaler on APK oficî, i fåt des nos di paquets tot simple."
+
+msgid "No official APK repositories are enabled."
+msgstr "Nou dipôt APK oficî n' est en alaedje."
+
+msgid "creating official APK repository list"
+msgstr "fijhaedje del lisse des dipôts APK oficîls"
+
+msgid "writing official APK repository list"
+msgstr "scrijhaedje del lisse des dipôts APK oficîls"
+
+msgid "apk is not on this system, so nothing can be installed or removed."
+msgstr ""
+"gn a pont d' apk so cist' sistinme ci, adon rin n' pout esse astalé ni oisté."
+
+msgid "starting apk"
+msgstr "enondaedje d' apk"
+
+msgid ""
+"apk was still going after half an hour and was stopped. Run it by hand to "
+"see what it is waiting for."
+msgstr ""
+"Après des demeyires eures, apk fourit co en alaedje et fourit aresté. "
+"Enondez lu al mwin po vey çou k' i ratind."
+
+msgid "waiting for apk"
+msgstr "ratindaedje d' apk"
+
+msgid "apk"
+msgstr "apk"
+
+msgid "Another copy of the store's system service already owns its bus name."
+msgstr ""
+"On ôte egzimplaire do siervice do sistinme do botike tént ddja s' no so l' "
+"bus."
+
+msgid "starting the store's refresh helper"
+msgstr "enondaedje di l' aidant d' rafristchaedje do botike"
+
+msgid ""
+"The store's refresh helper stopped before it finished. Its own output says "
+"what it was fetching."
+msgstr "L' aidant d' rafristchaedje do botike a aresté divant d' fini. Çou k' i scrijheu lu-minme dit çou k' i prindeve."
+
+msgid "Nothing happened."
+msgstr "I n' a rén arivé."
+
+msgid "The answer could not be written."
+msgstr "Li respesse n' a nén polou esse scrijhowe."
+
+msgid ""
+"The store's system service has to be activated as root, because none of what "
+"it does can be done without."
+msgstr ""
+"Li siervice do sistinme do botike doet esse enondé come root, paski rén di "
+"çou k' i fwait n' pout esse fwait sins lu."
+
+msgid "The call came with no request in it, so nothing was changed."
+msgstr "L' apel est arivé sins dimande, adon rén n' a stî candjî."
+
+msgid "That request is too large to be a list of packages."
+msgstr "Ciste dimande ci est trop grande po esse ene lisse di paquets."
+
+msgid "Invalid installation file request."
+msgstr "Li dimande do fitchî d' astalaedje n' est nén valåbe."
+
+msgid "The Flatpak reference changed after review."
+msgstr "Li referince Flatpak a candjî après l' verifiaedje."
+
+msgid "creating private APK directory"
+msgstr "fijhaedje do répertoire APK privé"
+
+msgid "Alpine could not verify the package signature."
+msgstr "Alpine n' a pu vérifier l' signature do paquet."
+
+msgid ""
+"The bus would not say who is asking, so the refresh cannot run as anybody."
+msgstr "Li bus n' a nén volou dire kî fwait l' dimande, adon li rafristchaedje ni pout nén esse enondé come kelconke uzeu."
+
+msgid "The store's worker stopped while the job was running."
+msgstr "Li processeu do botike a aresté e mitan di l' operåcion."
 
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
@@ -69,6 +161,18 @@ msgstr "li sierveu a respondou {status}"
 #, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "a dit {type} al plaece d' evoyî ene imådje"
+
+msgid "creating artwork cache"
+msgstr "fijhaedje do cache des imådjes"
+
+msgid "staging artwork"
+msgstr "apontiaedje des imådjes"
+
+msgid "writing artwork"
+msgstr "scrijhaedje des imådjes"
+
+msgid "publishing artwork"
+msgstr "publiyaedje des imådjes"
 
 msgid "Tasks"
 msgstr "Tâches"
@@ -246,6 +350,12 @@ msgstr "Rafraîchissement des applications installées"
 msgid "Finishing…"
 msgstr "Fini…"
 
+msgid "creating APK review directory"
+msgstr "fijhaedje do répertoire di verifiaedje APK"
+
+msgid "reading Alpine architecture"
+msgstr "lijhaedje di l' arhitectûre Alpine"
+
 #, rust-format
 msgid "This APK is built for {architecture}."
 msgstr "Ci APK ci est fwait po {architecture}."
@@ -334,7 +444,8 @@ msgid "App Overview"
 msgstr "Vowe d' ensempe di l' aplikåcion"
 
 msgid "Some repositories could not be refreshed. Results may be out of date."
-msgstr "Des dipôts n' ont yeu polou esse rnovés. Les rzultats polnut esse diswiersés."
+msgstr ""
+"Des dipôts n' ont yeu polou esse rnovés. Les rzultats polnut esse diswiersés."
 
 msgid "Retry"
 msgstr "Rtessayî"
@@ -347,7 +458,9 @@ msgstr ""
 "apontiaedjes sont don eployîs: {reason}"
 
 msgid "The system service is unavailable. System-wide changes are disabled."
-msgstr "Li siervice do sistinme n' est nén disponibe. Les candjmints po tot l' sistinme sont disactivés."
+msgstr ""
+"Li siervice do sistinme n' est nén disponibe. Les candjmints po tot l' "
+"sistinme sont disactivés."
 
 msgid ""
 "This app is already installed or unavailable from the configured sources."
@@ -502,7 +615,9 @@ msgstr "Li catalegue n' a nén polou esse metou a djoû. {reason}"
 msgid ""
 "One place for applications and system tools, whether they come from apk "
 "repositories or from flatpak."
-msgstr "On seul plaecî po les aplicåcions et les usteyes do sistinme, po çou k' ele vinançh des repositoires apk ou do flatpak."
+msgstr ""
+"On seul plaecî po les aplicåcions et les usteyes do sistinme, po çou k' ele "
+"vinançh des repositoires apk ou do flatpak."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Application"
@@ -627,7 +742,9 @@ msgstr "Le catalogue n'a pas encore été construit"
 msgid ""
 "The store reads one file that a first refresh writes. Nothing has been "
 "downloaded and nothing has been installed yet."
-msgstr "Li botike lit on seu fitchî k' on prumî rafrister scrijhe. Reni n' a stî aberweté ni astalé po l' instant."
+msgstr ""
+"Li botike lit on seu fitchî k' on prumî rafrister scrijhe. Reni n' a stî "
+"aberweté ni astalé po l' instant."
 
 msgid "Build the catalogue now"
 msgstr "Construisez le catalogue maintenant"
@@ -762,6 +879,15 @@ msgstr ""
 "li aidant d' rafristchaedje n' est nén astalé a {path}, li catalegue ni pout "
 "nén esse rapontyî"
 
+msgid "starting the refresh helper"
+msgstr "enondaedje di l' aidant d' rafristchaedje"
+
+msgid "reading refresh report"
+msgstr "lijhaedje do rapoirt di rafristchaedje"
+
+msgid "waiting for the refresh helper"
+msgstr "ratindaedje di l' aidant d' rafristchaedje"
+
 #, rust-format
 msgid "the refresh helper exited with {status}"
 msgstr "l' aidant d' rafristchaedje a fini avou {status}"
@@ -809,6 +935,12 @@ msgstr "Li rpicepeu do sistinme n' est nén disponible."
 msgid "Invalid reply from the system helper."
 msgstr "Riponse nén valåbe do rpicepeu do sistinme."
 
+msgid "done"
+msgstr "afini"
+
+msgid "the helper gave no reason"
+msgstr "l' aidant n' a nén dit pocwè"
+
 msgid "no system flatpak applications to update"
 msgstr "pont d' aplicåcion flatpak do sistinme a mete a djoû"
 
@@ -825,6 +957,117 @@ msgid ""
 msgstr ""
 "{bus} n' est nén sol bus do sistinme: astalez uflinux-software-system po fé "
 "des candjmints"
+
+msgid "the authentication was declined, so nothing was changed"
+msgstr "l' otentificaedje a stî rfî, adon rén n' a stî candjî"
+
+msgid "running apk"
+msgstr "e n' alaedje d' apk"
+
+msgid "opening installation file"
+msgstr "drovaedje do fitchî d' astalaedje"
+
+msgid "reading file information"
+msgstr "lijhaedje des informåcions do fitchî"
+
+msgid "creating package snapshot"
+msgstr "fijhaedje del copeye do paquet"
+
+msgid "There is not enough space to stage this APK."
+msgstr "I n' a pont d' plaece assez po apontyî cist' APK ci."
+
+msgid "reading package bytes"
+msgstr "lijhaedje des oktets do paquet"
+
+msgid "staging package bytes"
+msgstr "apontiaedje des oktets do paquet"
+
+msgid "finishing package snapshot"
+msgstr "afinaedje del copeye do paquet"
+
+msgid "reading Flatpak reference"
+msgstr "lijhaedje del referince Flatpak"
+
+msgid "running apk verify"
+msgstr "e n' alaedje d' apk verify"
+
+msgid "checking package integrity"
+msgstr "verifiaedje di l' integrité do paquet"
+
+msgid "reading APK metadata"
+msgstr "lijhaedje des métadonnées APK"
+
+msgid "decoding APK metadata"
+msgstr "dischifraedje des métadonnées APK"
+
+msgid "This file is not a single Alpine package."
+msgstr "Ci fitchî ci n' est pont on seu paquet Alpine."
+
+msgid "creating the directory for the store's files"
+msgstr "fijhaedje do répertoire po les fitchîs do botike"
+
+msgid "opening a temporary file"
+msgstr "drovaedje d' on fitchî timponaire"
+
+msgid "writing a temporary file"
+msgstr "scrijhaedje d' on fitchî timponaire"
+
+msgid "flushing a temporary file"
+msgstr "ejectaedje do fitchî timponaire so l' disc"
+
+msgid "replacing the file"
+msgstr "rimplacaedje do fitchî"
+
+msgid "This operation is not authorised for the current session."
+msgstr "Ciste operåcion ci n' est nén otorijhêye po ciste session ci."
+
+msgid "Another transaction is still running."
+msgstr "On ôte transacse est co en alaedje."
+
+#, rust-format
+msgid "No such {what}."
+msgstr "I n' a pont d' parey {what}."
+
+msgid "Third party"
+msgstr "Tîrce pårti"
+
+msgid "flatpak appstream"
+msgstr "flatpak appstream"
+
+msgid "Flatpak repository descriptors must use HTTPS."
+msgstr "Les descripteurs di dipôt Flatpak divnut eployî HTTPS."
+
+msgid ""
+"The official Flatpak source is disabled, missing, or could not be verified."
+msgstr ""
+"Li sourdant Flatpak oficî est disactivé, mancant, ou n' a pu esse vérifié."
+
+msgid ""
+"An app or runtime would come from a Flatpak source outside the official list."
+msgstr ""
+"Onne aplicåcion ou on runtime vnreut d' on sourdant Flatpak foû del lisse "
+"oficîle."
+
+msgid "The Flatpak reference uses an unsupported repository URL."
+msgstr "Li referince Flatpak eploye èn URL di dipôt nén sihou."
+
+msgid "software cache"
+msgstr "cache do logiciel"
+
+msgid "catalogue"
+msgstr "catalegue"
+
+msgid "APK index"
+msgstr "index APK"
+
+msgid "staging APKv3 index"
+msgstr "apontiaedje di l' index APKv3"
+
+msgid "writing APKv3 index"
+msgstr "scrijhaedje di l' index APKv3"
+
+msgid "search index"
+msgstr "index di rcwèri"
 
 msgid "App store"
 msgstr "Magasin d'applications"

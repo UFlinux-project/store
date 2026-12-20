@@ -12,8 +12,101 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Reading Flatpak sources"
+msgstr "a Flatpak-hivatkozás olvasása"
+
+msgid "Building the search index"
+msgstr "keresési index"
+
+msgid "Finishing catalogue refresh"
+msgstr "a csomagpillanatkép befejezése"
+
 msgid "every repository answered"
 msgstr "minden tárház válaszolt"
+
+msgid "An official APK install requires plain package names."
+msgstr "A hivatalos APK-telepítéshez egyszerű csomagnevek kellenek."
+
+msgid "No official APK repositories are enabled."
+msgstr "Nincs engedélyezve egyetlen hivatalos APK-tároló sem."
+
+msgid "creating official APK repository list"
+msgstr "a hivatalos APK-tárolók listájának létrehozása"
+
+msgid "writing official APK repository list"
+msgstr "a hivatalos APK-tárolók listájának írása"
+
+msgid "apk is not on this system, so nothing can be installed or removed."
+msgstr ""
+"Az apk nincs rajta ezen a rendszeren, ezért semmi nem telepíthető vagy "
+"távolítható el."
+
+msgid "starting apk"
+msgstr "az apk indítása"
+
+msgid ""
+"apk was still going after half an hour and was stopped. Run it by hand to "
+"see what it is waiting for."
+msgstr ""
+"Az apk fél óra elteltével is futott, ezért le lett állítva. Futtassa kézzel, "
+"hogy lássa, mire vár."
+
+msgid "waiting for apk"
+msgstr "várakozás az apk-ra"
+
+msgid "apk"
+msgstr "apk"
+
+msgid "Another copy of the store's system service already owns its bus name."
+msgstr ""
+"Az áruház rendszer szolgáltatásának egy másik példánya már birtokolja a "
+"busznevét."
+
+msgid "starting the store's refresh helper"
+msgstr "az áruház frissítő segédprogramjának indítása"
+
+msgid ""
+"The store's refresh helper stopped before it finished. Its own output says "
+"what it was fetching."
+msgstr "Az áruház frissítő segédprogramja a befejezés előtt leállt. A saját kimenete megmondja, hogy mit töltött le."
+
+msgid "Nothing happened."
+msgstr "Semmi nem történt."
+
+msgid "The answer could not be written."
+msgstr "A választ nem sikerült kiírni."
+
+msgid ""
+"The store's system service has to be activated as root, because none of what "
+"it does can be done without."
+msgstr ""
+"Az áruház rendszer szolgáltatását rootként kell aktiválni, mert a feladatai "
+"egyike sem végezhető el nélküle."
+
+msgid "The call came with no request in it, so nothing was changed."
+msgstr "A hívás kérés nélkül érkezett, ezért semmi nem változott."
+
+msgid "That request is too large to be a list of packages."
+msgstr "A kérés túl nagy ahhoz, hogy csomaglista legyen."
+
+msgid "Invalid installation file request."
+msgstr "Érvénytelen telepítőfájl-kérés."
+
+msgid "The Flatpak reference changed after review."
+msgstr "A Flatpak-hivatkozás megváltozott a felülvizsgálat után."
+
+msgid "creating private APK directory"
+msgstr "privát APK-könyvtár létrehozása"
+
+msgid "Alpine could not verify the package signature."
+msgstr "Az Alpine nem tudta ellenőrizni a csomag aláírását."
+
+msgid ""
+"The bus would not say who is asking, so the refresh cannot run as anybody."
+msgstr "A busz nem mondta meg, hogy ki kérte, ezért a frissítés nem futtatható bármelyik felhasználóként."
+
+msgid "The store's worker stopped while the job was running."
+msgstr "Az áruház folyamata leállt, miközben a feladat futott."
 
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
@@ -69,6 +162,18 @@ msgstr "a kiszolgáló válasza: {status}"
 #, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "{type} értéket adott meg kép küldése helyett"
+
+msgid "creating artwork cache"
+msgstr "a grafikai gyorsítótár létrehozása"
+
+msgid "staging artwork"
+msgstr "a grafika előkészítése"
+
+msgid "writing artwork"
+msgstr "a grafika írása"
+
+msgid "publishing artwork"
+msgstr "a grafika közzététele"
 
 msgid "Tasks"
 msgstr "Feladatok"
@@ -247,6 +352,12 @@ msgstr "Frissítés a telepített alkalmazások"
 msgid "Finishing…"
 msgstr "Befejezés…"
 
+msgid "creating APK review directory"
+msgstr "APK-felülvizsgálati könyvtár létrehozása"
+
+msgid "reading Alpine architecture"
+msgstr "az Alpine architektúra olvasása"
+
 #, rust-format
 msgid "This APK is built for {architecture}."
 msgstr "Ez az APK a(z) {architecture} architektúrához készült."
@@ -337,7 +448,8 @@ msgid "App Overview"
 msgstr "Alkalmazás áttekintése"
 
 msgid "Some repositories could not be refreshed. Results may be out of date."
-msgstr "Néhány tárolót nem sikerült frissíteni. Az eredmények elavultak lehetnek."
+msgstr ""
+"Néhány tárolót nem sikerült frissíteni. Az eredmények elavultak lehetnek."
 
 msgid "Retry"
 msgstr "Újrapróbálkozás"
@@ -350,7 +462,9 @@ msgstr ""
 "érvényben: {reason}"
 
 msgid "The system service is unavailable. System-wide changes are disabled."
-msgstr "A rendszer szolgáltatás nem érhető el. Rendszer szintű módosítások le vannak tiltva."
+msgstr ""
+"A rendszer szolgáltatás nem érhető el. Rendszer szintű módosítások le vannak "
+"tiltva."
 
 msgid ""
 "This app is already installed or unavailable from the configured sources."
@@ -511,7 +625,9 @@ msgstr "A katalógust nem sikerült frissíteni. {reason}"
 msgid ""
 "One place for applications and system tools, whether they come from apk "
 "repositories or from flatpak."
-msgstr "Egy hely az alkalmazásokhoz és a rendszereszközökhöz, mindegy, hogy apk tárolókból vagy flatpakból származnak."
+msgstr ""
+"Egy hely az alkalmazásokhoz és a rendszereszközökhöz, mindegy, hogy apk "
+"tárolókból vagy flatpakból származnak."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Application"
@@ -641,7 +757,9 @@ msgstr "A katalógus még nem készült el"
 msgid ""
 "The store reads one file that a first refresh writes. Nothing has been "
 "downloaded and nothing has been installed yet."
-msgstr "A bolt azt az egy fájlt olvassa, amelyet az első frissítés ír. Még semmi sem töltődött le és semmi sincs telepítve."
+msgstr ""
+"A bolt azt az egy fájlt olvassa, amelyet az első frissítés ír. Még semmi sem "
+"töltődött le és semmi sincs telepítve."
 
 msgid "Build the catalogue now"
 msgstr "Katalógus elkészítése most"
@@ -775,6 +893,15 @@ msgstr ""
 "a frissítő segédprogram nincs telepítve ide: {path}, ezért a katalógus nem "
 "építhető újra"
 
+msgid "starting the refresh helper"
+msgstr "a frissítő segédprogram indítása"
+
+msgid "reading refresh report"
+msgstr "a frissítési jelentés olvasása"
+
+msgid "waiting for the refresh helper"
+msgstr "várakozás a frissítő segédprogramra"
+
 #, rust-format
 msgid "the refresh helper exited with {status}"
 msgstr "a frissítő segédprogram {status} állapottal lépett ki"
@@ -823,6 +950,12 @@ msgstr "A rendszersegédprogram nem érhető el."
 msgid "Invalid reply from the system helper."
 msgstr "Érvénytelen válasz érkezett a rendszersegédprogramtól."
 
+msgid "done"
+msgstr "kész"
+
+msgid "the helper gave no reason"
+msgstr "a segédprogram nem adott meg okot"
+
 msgid "no system flatpak applications to update"
 msgstr "nincs frissítendő rendszerszintű Flatpak-alkalmazás"
 
@@ -839,6 +972,118 @@ msgid ""
 msgstr ""
 "A(z) {bus} nincs a rendszerbuszon: a módosításokhoz telepítse az uflinux-"
 "software-system csomagot"
+
+msgid "the authentication was declined, so nothing was changed"
+msgstr "a hitelesítést megtagadták, ezért semmi nem változott"
+
+msgid "running apk"
+msgstr "az apk futtatása"
+
+msgid "opening installation file"
+msgstr "a telepítőfájl megnyitása"
+
+msgid "reading file information"
+msgstr "fájlinformációk olvasása"
+
+msgid "creating package snapshot"
+msgstr "csomagpillanatkép létrehozása"
+
+msgid "There is not enough space to stage this APK."
+msgstr "Nincs elég hely ennek az APK-nak az előkészítéséhez."
+
+msgid "reading package bytes"
+msgstr "a csomag bájtainak olvasása"
+
+msgid "staging package bytes"
+msgstr "a csomag bájtainak előkészítése"
+
+msgid "finishing package snapshot"
+msgstr "a csomagpillanatkép befejezése"
+
+msgid "reading Flatpak reference"
+msgstr "a Flatpak-hivatkozás olvasása"
+
+msgid "running apk verify"
+msgstr "az apk verify futtatása"
+
+msgid "checking package integrity"
+msgstr "a csomag sértetlenségének ellenőrzése"
+
+msgid "reading APK metadata"
+msgstr "az APK-metaadatok olvasása"
+
+msgid "decoding APK metadata"
+msgstr "az APK-metaadatok dekódolása"
+
+msgid "This file is not a single Alpine package."
+msgstr "Ez a fájl nem egyetlen Alpine csomag."
+
+msgid "creating the directory for the store's files"
+msgstr "az áruház fájljainak könyvtárának létrehozása"
+
+msgid "opening a temporary file"
+msgstr "egy ideiglenes fájl megnyitása"
+
+msgid "writing a temporary file"
+msgstr "egy ideiglenes fájl írása"
+
+msgid "flushing a temporary file"
+msgstr "egy ideiglenes fájl kiürítése"
+
+msgid "replacing the file"
+msgstr "a fájl lecserélése"
+
+msgid "This operation is not authorised for the current session."
+msgstr "Ez a művelet nincs engedélyezve a jelenlegi munkamenet számára."
+
+msgid "Another transaction is still running."
+msgstr "Egy másik módosítás még fut."
+
+#, rust-format
+msgid "No such {what}."
+msgstr "Nincs ilyen: {what}."
+
+msgid "Third party"
+msgstr "Harmadik fél"
+
+msgid "flatpak appstream"
+msgstr "flatpak appstream"
+
+msgid "Flatpak repository descriptors must use HTTPS."
+msgstr "A Flatpak-tárolók leíróinak HTTPS-t kell használniuk."
+
+msgid ""
+"The official Flatpak source is disabled, missing, or could not be verified."
+msgstr ""
+"A hivatalos Flatpak-forrás le van tiltva, hiányzik, vagy nem sikerült "
+"ellenőrizni."
+
+msgid ""
+"An app or runtime would come from a Flatpak source outside the official list."
+msgstr ""
+"Egy alkalmazás vagy futtatókörnyezet a hivatalos listán kívüli Flatpak-"
+"forrásból származna."
+
+msgid "The Flatpak reference uses an unsupported repository URL."
+msgstr "A Flatpak-hivatkozás nem támogatott tároló URL-t használ."
+
+msgid "software cache"
+msgstr "szoftveres gyorsítótár"
+
+msgid "catalogue"
+msgstr "Katalógus"
+
+msgid "APK index"
+msgstr "APK-index"
+
+msgid "staging APKv3 index"
+msgstr "az APKv3-index előkészítése"
+
+msgid "writing APKv3 index"
+msgstr "az APKv3-index írása"
+
+msgid "search index"
+msgstr "keresési index"
 
 msgid "App store"
 msgstr "Alkalmazásbolt"

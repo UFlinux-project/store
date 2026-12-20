@@ -132,7 +132,7 @@ impl ApkIndex {
                 .args(arguments)
                 .arg(path)
                 .output()
-                .map_err(|error| Error::io("running apk", error))?;
+                .map_err(|error| Error::io(ufstore_core::mark("running apk"), error))?;
             if !output.status.success() {
                 return Err(Error::parse(
                     "APKv3 index",

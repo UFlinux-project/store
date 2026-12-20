@@ -12,8 +12,100 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n % 10 != 1 || n % 100 == 11);\n"
 
+msgid "Reading Flatpak sources"
+msgstr "Les uppruna Flatpak"
+
+msgid "Building the search index"
+msgstr "Bygg leitarsóma"
+
+msgid "Finishing catalogue refresh"
+msgstr "Lýk endurnýjun katalógs"
+
 msgid "every repository answered"
 msgstr "svaraði hver vörusafn"
+
+msgid "An official APK install requires plain package names."
+msgstr "Innsetning opinbers APK krefst einfaldra heita á pökkum."
+
+msgid "No official APK repositories are enabled."
+msgstr "Engin opinber APK-vörusöfn eru virk."
+
+msgid "creating official APK repository list"
+msgstr "bý til lista yfir opinber APK-vörusöfn"
+
+msgid "writing official APK repository list"
+msgstr "skrifa lista yfir opinber APK-vörusöfn"
+
+msgid "apk is not on this system, so nothing can be installed or removed."
+msgstr ""
+"apk er ekki á þessu kerfi, svo ekkert er hægt að setja inn eða fjarlægja."
+
+msgid "starting apk"
+msgstr "ræsi apk"
+
+msgid ""
+"apk was still going after half an hour and was stopped. Run it by hand to "
+"see what it is waiting for."
+msgstr ""
+"apk var enn að keyra eftir hálfa klukkustund og var stöðvað. Keyrðu það "
+"handvirkt til að sjá hvað það bíður eftir."
+
+msgid "waiting for apk"
+msgstr "bíð eftir apk"
+
+msgid "apk"
+msgstr "apk"
+
+msgid "Another copy of the store's system service already owns its bus name."
+msgstr ""
+"Önnur afrit af kerfisþjónustu verslunarinnar hefur nú þegar tekið heitið á "
+"bus-rásinni."
+
+msgid "starting the store's refresh helper"
+msgstr "ræsi endurskipunartól verslunarinnar"
+
+msgid ""
+"The store's refresh helper stopped before it finished. Its own output says "
+"what it was fetching."
+msgstr "Endurskipunartól verslunarinnar hætti áður en því lauk. Úttak þess sjálfs segir hvað það var að sækja."
+
+msgid "Nothing happened."
+msgstr "Ekkert gerðist."
+
+msgid "The answer could not be written."
+msgstr "Ekki var hægt að skrifa svorið."
+
+msgid ""
+"The store's system service has to be activated as root, because none of what "
+"it does can be done without."
+msgstr ""
+"Kerfisþjónusta verslunarinnar verður að virkja sem root, því ekkert af því "
+"sem hún gerir er hægt að gera án hennar."
+
+msgid "The call came with no request in it, so nothing was changed."
+msgstr "Kallið barst án beiðni, svo ekkert var breytt."
+
+msgid "That request is too large to be a list of packages."
+msgstr "Þessi beiðni er of stór til að vera listi yfir pakka."
+
+msgid "Invalid installation file request."
+msgstr "Ógild beiðni um innsetningarskrá."
+
+msgid "The Flatpak reference changed after review."
+msgstr "Tilvísunin í Flatpak breyttist eftir endurskoðun."
+
+msgid "creating private APK directory"
+msgstr "bý til persónulega möppu fyrir APK"
+
+msgid "Alpine could not verify the package signature."
+msgstr "Alpine gat ekki staðfest undirritun pakkans."
+
+msgid ""
+"The bus would not say who is asking, so the refresh cannot run as anybody."
+msgstr "Kerfisrásin vildi ekki segja hver biður, svo endurskipunin getur ekki keyrt sem nokkur notandi."
+
+msgid "The store's worker stopped while the job was running."
+msgstr "Þjónn verslunarinnar stöðvaði á meðan verkefnið var í gangi."
 
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
@@ -69,6 +161,18 @@ msgstr "þjónninn svaraði {status}"
 #, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "tilkynnti {type} í stað þess að senda mynd"
+
+msgid "creating artwork cache"
+msgstr "bý til skyndigeymslu fyrir myndir"
+
+msgid "staging artwork"
+msgstr "undirbý myndir"
+
+msgid "writing artwork"
+msgstr "skrifa myndir"
+
+msgid "publishing artwork"
+msgstr "gef myndir út"
 
 msgid "Tasks"
 msgstr "Verkefni"
@@ -248,6 +352,12 @@ msgstr "Endurfræsi sett inn forrit"
 msgid "Finishing…"
 msgstr "Lýkur…"
 
+msgid "creating APK review directory"
+msgstr "bý til endurskoðunarmöppu fyrir APK"
+
+msgid "reading Alpine architecture"
+msgstr "les arkitektúr Alpine"
+
 #, rust-format
 msgid "This APK is built for {architecture}."
 msgstr "Þetta APK er byggt fyrir {architecture}."
@@ -350,7 +460,8 @@ msgstr ""
 "Ekki var hægt að lesa stillingaskrána, svo sjálfgildin eru notuð: {reason}"
 
 msgid "The system service is unavailable. System-wide changes are disabled."
-msgstr "Kerfisþjónustan er ekki tiltæk. Breytingar á kerfinu eru gerðar óvirkar."
+msgstr ""
+"Kerfisþjónustan er ekki tiltæk. Breytingar á kerfinu eru gerðar óvirkar."
 
 msgid ""
 "This app is already installed or unavailable from the configured sources."
@@ -506,7 +617,9 @@ msgstr "Ekki var hægt að uppfæra skrána. {reason}"
 msgid ""
 "One place for applications and system tools, whether they come from apk "
 "repositories or from flatpak."
-msgstr "Einn staður fyrir forrit og kerfishugtól, hvort sem þau koma úr apk-safni eða úr flatpak."
+msgstr ""
+"Einn staður fyrir forrit og kerfishugtól, hvort sem þau koma úr apk-safni "
+"eða úr flatpak."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Application"
@@ -603,7 +716,9 @@ msgid "Refresh Catalogue"
 msgstr "Endurnýja vörulista"
 
 msgid "This is taking longer than usual. A mirror may be slow or offline."
-msgstr "Þetta tekur lengri tíma en venjulegt er. Spegillinn gæti verið hægur eða ótengdur."
+msgstr ""
+"Þetta tekur lengri tíma en venjulegt er. Spegillinn gæti verið hægur eða "
+"ótengdur."
 
 msgid "No applications found"
 msgstr "Engin forrit fundust"
@@ -639,7 +754,9 @@ msgstr "Vörulistinn hefur ekki verið byggður ennþá"
 msgid ""
 "The store reads one file that a first refresh writes. Nothing has been "
 "downloaded and nothing has been installed yet."
-msgstr "Verslunin les eina ská sem fyrsta endurhólunin skrifar. Ekkert hefur verið ðhlað niður og ekkert sett inn ennó."
+msgstr ""
+"Verslunin les eina ská sem fyrsta endurhólunin skrifar. Ekkert hefur verið "
+"ðhlað niður og ekkert sett inn ennó."
 
 msgid "Build the catalogue now"
 msgstr "Byggja vörulistinn núna"
@@ -772,6 +889,15 @@ msgstr ""
 "endurskipunartólið er ekki uppsett á {path}, svo ekki er hægt að endurgera "
 "skrána"
 
+msgid "starting the refresh helper"
+msgstr "ræsi endurskipunartólið"
+
+msgid "reading refresh report"
+msgstr "les endurskipunarskýrslu"
+
+msgid "waiting for the refresh helper"
+msgstr "bíð eftir endurskipunartólinu"
+
 #, rust-format
 msgid "the refresh helper exited with {status}"
 msgstr "endurskipunartólið hætti með {status}"
@@ -817,6 +943,12 @@ msgstr "Hjálparforrit kerfisins er ekki tiltækt."
 msgid "Invalid reply from the system helper."
 msgstr "Ógilt svar frá hjálparforriti kerfisins."
 
+msgid "done"
+msgstr "lokið"
+
+msgid "the helper gave no reason"
+msgstr "tólið gaf enga ástæðu"
+
 msgid "no system flatpak applications to update"
 msgstr "engin kerfis-flatpak-forrit til að uppfæra"
 
@@ -833,6 +965,115 @@ msgid ""
 msgstr ""
 "{bus} er ekki á kerfisrásinni: settu upp uflinux-software-system til að gera "
 "breytingar"
+
+msgid "the authentication was declined, so nothing was changed"
+msgstr "auðkenningu var hafnað, svo ekkert var breytt"
+
+msgid "running apk"
+msgstr "keyri apk"
+
+msgid "opening installation file"
+msgstr "opna innsetningarskrá"
+
+msgid "reading file information"
+msgstr "les upplýsingar um skrá"
+
+msgid "creating package snapshot"
+msgstr "bý til augnabiksafrit af pakka"
+
+msgid "There is not enough space to stage this APK."
+msgstr "Rými er ekki nóg til að undirbúa þetta APK."
+
+msgid "reading package bytes"
+msgstr "les baita pakkans"
+
+msgid "staging package bytes"
+msgstr "undirbý baita pakkans"
+
+msgid "finishing package snapshot"
+msgstr "klára augnabiksafrit pakkans"
+
+msgid "reading Flatpak reference"
+msgstr "les tilvísun í Flatpak"
+
+msgid "running apk verify"
+msgstr "keyri apk verify"
+
+msgid "checking package integrity"
+msgstr "athuga heilleika pakkans"
+
+msgid "reading APK metadata"
+msgstr "les lýsigögn APK"
+
+msgid "decoding APK metadata"
+msgstr "afkóða lýsigögn APK"
+
+msgid "This file is not a single Alpine package."
+msgstr "Þessi skrá er ekki ein Alpine-pakkning."
+
+msgid "creating the directory for the store's files"
+msgstr "bý til möppu fyrir skrár verslunarinnar"
+
+msgid "opening a temporary file"
+msgstr "opna bráðabirgðaskrá"
+
+msgid "writing a temporary file"
+msgstr "skrifa bráðabirgðaskrá"
+
+msgid "flushing a temporary file"
+msgstr "tæmi bráðabirgðaskrá"
+
+msgid "replacing the file"
+msgstr "skipti um skrá"
+
+msgid "This operation is not authorised for the current session."
+msgstr "Þessi aðgerð er ekki heimiluð fyrir núverandi skráningu."
+
+msgid "Another transaction is still running."
+msgstr "Önnur breyting er enn í gangi."
+
+#, rust-format
+msgid "No such {what}."
+msgstr "Ekkert {what} fannst."
+
+msgid "Third party"
+msgstr "Þriðja aðili"
+
+msgid "flatpak appstream"
+msgstr "flatpak appstream"
+
+msgid "Flatpak repository descriptors must use HTTPS."
+msgstr "Lýsingar fyrir vörusöfn Flatpak verða að nota HTTPS."
+
+msgid ""
+"The official Flatpak source is disabled, missing, or could not be verified."
+msgstr ""
+"Opinbert Flatpak-upptak er óvirkt, finst ekki eða var ekki hægt að staðfesta."
+
+msgid ""
+"An app or runtime would come from a Flatpak source outside the official list."
+msgstr "Forrit eða keyslutími kæmi frá Flatpak-upptaki utan opinberrar listar."
+
+msgid "The Flatpak reference uses an unsupported repository URL."
+msgstr "Tilvísunin í Flatpak notar vörusafns-URL sem ekki er stutt."
+
+msgid "software cache"
+msgstr "skyndigeymsla hugbúnaðar"
+
+msgid "catalogue"
+msgstr "katalógur"
+
+msgid "APK index"
+msgstr "APK index"
+
+msgid "staging APKv3 index"
+msgstr "undirbý soma fyrir APKv3"
+
+msgid "writing APKv3 index"
+msgstr "skrifa soma fyrir APKv3"
+
+msgid "search index"
+msgstr "leitarsómi"
 
 msgid "App store"
 msgstr "Forritabúð"

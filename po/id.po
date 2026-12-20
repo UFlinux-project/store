@@ -12,8 +12,99 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+msgid "Reading Flatpak sources"
+msgstr "Membaca sumber Flatpak"
+
+msgid "Building the search index"
+msgstr "Membangun indeks pencarian"
+
+msgid "Finishing catalogue refresh"
+msgstr "Menyelesaikan penyegaran katalog"
+
 msgid "every repository answered"
 msgstr "setiap repositori menjawab"
+
+msgid "An official APK install requires plain package names."
+msgstr "Pemasangan APK resmi memerlukan nama paket yang sederhana."
+
+msgid "No official APK repositories are enabled."
+msgstr "Tidak ada repositori APK resmi yang diaktifkan."
+
+msgid "creating official APK repository list"
+msgstr "membuat daftar repositori APK resmi"
+
+msgid "writing official APK repository list"
+msgstr "menulis daftar repositori APK resmi"
+
+msgid "apk is not on this system, so nothing can be installed or removed."
+msgstr ""
+"apk tidak ada di sistem ini, sehingga tidak ada yang dapat dipasang atau "
+"dihapus."
+
+msgid "starting apk"
+msgstr "memulai apk"
+
+msgid ""
+"apk was still going after half an hour and was stopped. Run it by hand to "
+"see what it is waiting for."
+msgstr ""
+"apk masih berjalan setelah setengah jam lalu dihentikan. Jalankan sendiri "
+"untuk melihat ia sedang menunggu apa."
+
+msgid "waiting for apk"
+msgstr "menunggu apk"
+
+msgid "apk"
+msgstr "apk"
+
+msgid "Another copy of the store's system service already owns its bus name."
+msgstr "Salinan lain dari layanan sistem Toko sudah memakai nama bus-nya."
+
+msgid "starting the store's refresh helper"
+msgstr "memulai pembantu penyegaran Toko"
+
+msgid ""
+"The store's refresh helper stopped before it finished. Its own output says "
+"what it was fetching."
+msgstr "Pembantu penyegaran Toko berhenti sebelum selesai. Keluarannya sendiri menyebutkan apa yang sedang diambilnya."
+
+msgid "Nothing happened."
+msgstr "Tidak terjadi apa pun."
+
+msgid "The answer could not be written."
+msgstr "Jawaban tidak dapat ditulis."
+
+msgid ""
+"The store's system service has to be activated as root, because none of what "
+"it does can be done without."
+msgstr ""
+"Layanan sistem Toko harus diaktifkan sebagai root, karena tidak ada satu pun "
+"yang dilakukannya dapat berjalan tanpa itu."
+
+msgid "The call came with no request in it, so nothing was changed."
+msgstr "Panggilan datang tanpa permintaan, sehingga tidak ada yang diubah."
+
+msgid "That request is too large to be a list of packages."
+msgstr "Permintaan itu terlalu besar untuk menjadi daftar paket."
+
+msgid "Invalid installation file request."
+msgstr "Permintaan berkas pemasangan tidak valid."
+
+msgid "The Flatpak reference changed after review."
+msgstr "Referensi Flatpak berubah setelah ditinjau."
+
+msgid "creating private APK directory"
+msgstr "membuat direktori APK privat"
+
+msgid "Alpine could not verify the package signature."
+msgstr "Alpine tidak dapat memverifikasi tanda tangan paket."
+
+msgid ""
+"The bus would not say who is asking, so the refresh cannot run as anybody."
+msgstr "Bus tidak memberi tahu siapa yang meminta, sehingga penyegaran tidak dapat berjalan sebagai pengguna mana pun."
+
+msgid "The store's worker stopped while the job was running."
+msgstr "Proses Toko berhenti ketika tugas masih berjalan."
 
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
@@ -68,6 +159,18 @@ msgstr "server menjawab {status}"
 #, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "mengirim {type}, bukan gambar"
+
+msgid "creating artwork cache"
+msgstr "membuat cache gambar"
+
+msgid "staging artwork"
+msgstr "menyiapkan gambar"
+
+msgid "writing artwork"
+msgstr "menulis gambar"
+
+msgid "publishing artwork"
+msgstr "menerbitkan gambar"
 
 msgid "Tasks"
 msgstr "Tugas"
@@ -244,6 +347,12 @@ msgstr "Memperbarui aplikasi yang terpasang"
 
 msgid "Finishing…"
 msgstr "Menyelesaikan…"
+
+msgid "creating APK review directory"
+msgstr "membuat direktori peninjauan APK"
+
+msgid "reading Alpine architecture"
+msgstr "membaca arsitektur Alpine"
 
 #, rust-format
 msgid "This APK is built for {architecture}."
@@ -507,7 +616,9 @@ msgstr "Katalog tidak dapat diperbarui. {reason}"
 msgid ""
 "One place for applications and system tools, whether they come from apk "
 "repositories or from flatpak."
-msgstr "Satu tempat untuk aplikasi dan perkakas sistem, baik yang berasal dari repositori apk maupun dari flatpak."
+msgstr ""
+"Satu tempat untuk aplikasi dan perkakas sistem, baik yang berasal dari "
+"repositori apk maupun dari flatpak."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Application"
@@ -602,7 +713,9 @@ msgid "Refresh Catalogue"
 msgstr "Muat Ulang Katalog"
 
 msgid "This is taking longer than usual. A mirror may be slow or offline."
-msgstr "Ini memerlukan waktu lebih lama dari biasanya. Sebuah mirror mungkin lambat atau sedang luring."
+msgstr ""
+"Ini memerlukan waktu lebih lama dari biasanya. Sebuah mirror mungkin lambat "
+"atau sedang luring."
 
 msgid "No applications found"
 msgstr "Tidak ada aplikasi yang ditemukan"
@@ -639,7 +752,9 @@ msgstr "Katalog belum dibangun"
 msgid ""
 "The store reads one file that a first refresh writes. Nothing has been "
 "downloaded and nothing has been installed yet."
-msgstr "Toko membaca satu berkas yang ditulis oleh penyegaran pertama. Belum ada yang diunduh dan belum ada yang dipasang."
+msgstr ""
+"Toko membaca satu berkas yang ditulis oleh penyegaran pertama. Belum ada "
+"yang diunduh dan belum ada yang dipasang."
 
 msgid "Build the catalogue now"
 msgstr "Bangun katalog sekarang"
@@ -770,6 +885,15 @@ msgstr ""
 "pembantu penyegaran tidak terpasang di {path}, sehingga katalog tidak dapat "
 "dibangun ulang"
 
+msgid "starting the refresh helper"
+msgstr "memulai pembantu penyegaran"
+
+msgid "reading refresh report"
+msgstr "membaca laporan penyegaran"
+
+msgid "waiting for the refresh helper"
+msgstr "menunggu pembantu penyegaran"
+
 #, rust-format
 msgid "the refresh helper exited with {status}"
 msgstr "pembantu penyegaran keluar dengan {status}"
@@ -819,6 +943,12 @@ msgstr "Helper sistem tidak tersedia."
 msgid "Invalid reply from the system helper."
 msgstr "Respons tidak valid dari helper sistem."
 
+msgid "done"
+msgstr "selesai"
+
+msgid "the helper gave no reason"
+msgstr "pembantu tidak memberi alasan"
+
 msgid "no system flatpak applications to update"
 msgstr "tidak ada aplikasi Flatpak sistem untuk diperbarui"
 
@@ -834,6 +964,117 @@ msgid ""
 msgstr ""
 "{bus} tidak berada di bus sistem: instal uflinux-software-system untuk "
 "melakukan perubahan"
+
+msgid "the authentication was declined, so nothing was changed"
+msgstr "autentikasi ditolak, sehingga tidak ada yang diubah"
+
+msgid "running apk"
+msgstr "menjalankan apk"
+
+msgid "opening installation file"
+msgstr "membuka berkas pemasangan"
+
+msgid "reading file information"
+msgstr "membaca informasi berkas"
+
+msgid "creating package snapshot"
+msgstr "membuat snapshot paket"
+
+msgid "There is not enough space to stage this APK."
+msgstr "Ruang tidak cukup untuk menyiapkan APK ini."
+
+msgid "reading package bytes"
+msgstr "membaca bita paket"
+
+msgid "staging package bytes"
+msgstr "menyiapkan bita paket"
+
+msgid "finishing package snapshot"
+msgstr "menyelesaikan snapshot paket"
+
+msgid "reading Flatpak reference"
+msgstr "membaca referensi Flatpak"
+
+msgid "running apk verify"
+msgstr "menjalankan apk verify"
+
+msgid "checking package integrity"
+msgstr "memeriksa integritas paket"
+
+msgid "reading APK metadata"
+msgstr "membaca metadata APK"
+
+msgid "decoding APK metadata"
+msgstr "mengurai metadata APK"
+
+msgid "This file is not a single Alpine package."
+msgstr "Berkas ini bukan satu paket Alpine."
+
+msgid "creating the directory for the store's files"
+msgstr "membuat direktori untuk berkas-berkas Toko"
+
+msgid "opening a temporary file"
+msgstr "membuka berkas sementara"
+
+msgid "writing a temporary file"
+msgstr "menulis berkas sementara"
+
+msgid "flushing a temporary file"
+msgstr "mengosongkan berkas sementara"
+
+msgid "replacing the file"
+msgstr "mengganti berkas"
+
+msgid "This operation is not authorised for the current session."
+msgstr "Operasi ini tidak diizinkan untuk sesi saat ini."
+
+msgid "Another transaction is still running."
+msgstr "Perubahan lain masih berjalan."
+
+#, rust-format
+msgid "No such {what}."
+msgstr "{what} tidak ada."
+
+msgid "Third party"
+msgstr "Pihak ketiga"
+
+msgid "flatpak appstream"
+msgstr "flatpak appstream"
+
+msgid "Flatpak repository descriptors must use HTTPS."
+msgstr "Deskriptor repositori Flatpak harus menggunakan HTTPS."
+
+msgid ""
+"The official Flatpak source is disabled, missing, or could not be verified."
+msgstr ""
+"Sumber Flatpak resmi dinonaktifkan, tidak ada, atau tidak dapat diverifikasi."
+
+msgid ""
+"An app or runtime would come from a Flatpak source outside the official list."
+msgstr ""
+"Sebuah aplikasi atau runtime akan berasal dari sumber Flatpak di luar daftar "
+"resmi."
+
+msgid "The Flatpak reference uses an unsupported repository URL."
+msgstr "Referensi Flatpak menggunakan URL repositori yang tidak didukung."
+
+msgid "software cache"
+msgstr "cache perangkat lunak"
+
+msgid "catalogue"
+msgstr "katalog"
+
+msgid "APK index"
+msgstr "APK index"
+
+msgid "staging APKv3 index"
+msgstr "menyiapkan indeks APKv3"
+
+msgid "writing APKv3 index"
+msgstr "menulis indeks APKv3"
+
+msgid "search index"
+msgstr "indeks pencarian"
 
 msgid "App store"
 msgstr "Toko aplikasi"

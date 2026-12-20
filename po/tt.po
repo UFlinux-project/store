@@ -12,8 +12,100 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=(0);\n"
 
+msgid "Reading Flatpak sources"
+msgstr "Flatpak сылтамалары укыла"
+
+msgid "Building the search index"
+msgstr "Эзләү индексы төзелә"
+
+msgid "Finishing catalogue refresh"
+msgstr "Каталог яңартуы тәмамлана"
+
 msgid "every repository answered"
 msgstr "һәр репозиторий җавап бирде"
+
+msgid "An official APK install requires plain package names."
+msgstr "Рәсми APK урнаштыру өчен пакет исемнәре генә кирәк."
+
+msgid "No official APK repositories are enabled."
+msgstr "Бер дә рәсми APK репозиториеты кушылмаган."
+
+msgid "creating official APK repository list"
+msgstr "рәсми APK репозиторийлары исемлеген булдыру"
+
+msgid "writing official APK repository list"
+msgstr "рәсми APK репозиторийлары исемлеген язу"
+
+msgid "apk is not on this system, so nothing can be installed or removed."
+msgstr ""
+"apk бу системада юк, шуңа күрә берни дә урнаштырып та, төшеп тә булмый."
+
+msgid "starting apk"
+msgstr "apk башлау"
+
+msgid ""
+"apk was still going after half an hour and was stopped. Run it by hand to "
+"see what it is waiting for."
+msgstr ""
+"apk ярты сәгатьтән соң да туктамаган иде, шуңа күрә туктатылды. Нәрсә "
+"көткәнен белү өчен аны кулдан эшләтеп карагыз."
+
+msgid "waiting for apk"
+msgstr "apk көтү"
+
+msgid "apk"
+msgstr "apk"
+
+msgid "Another copy of the store's system service already owns its bus name."
+msgstr ""
+"Магазинның система хезмәтенең тагын бер күчермәсе аның автобус исемен инде "
+"биләп тора."
+
+msgid "starting the store's refresh helper"
+msgstr "магазинның яңарту ярдәмчесен башлау"
+
+msgid ""
+"The store's refresh helper stopped before it finished. Its own output says "
+"what it was fetching."
+msgstr "Магазинның яңарту ярдәмчесе тәмамланmadan туктады. Үз чыгарган хәбәрендә нәрсә алынуы язылган."
+
+msgid "Nothing happened."
+msgstr "Берни булмады."
+
+msgid "The answer could not be written."
+msgstr "Җавапны язып булмады."
+
+msgid ""
+"The store's system service has to be activated as root, because none of what "
+"it does can be done without."
+msgstr ""
+"Магазинның система хезмәтен root буларак активлаштырырга кирәк, чөнки аның "
+"эшли торганнарының берсе дә анысыз мөмкин түгел."
+
+msgid "The call came with no request in it, so nothing was changed."
+msgstr "Чакыру сораусыз килде, шуңа күрә берни дә үзгәртелмәде."
+
+msgid "That request is too large to be a list of packages."
+msgstr "Бу сорау пакетлар исемлеге булу өчен артык зур."
+
+msgid "Invalid installation file request."
+msgstr "Урнаштыру файлы буенча дөрес булмаган сорау."
+
+msgid "The Flatpak reference changed after review."
+msgstr "Flatpak сылтама тикшерүдән соң үзгәрде."
+
+msgid "creating private APK directory"
+msgstr "шәхси APK каталогын булдыру"
+
+msgid "Alpine could not verify the package signature."
+msgstr "Alpine пакет имзасын тикшерә алмады."
+
+msgid ""
+"The bus would not say who is asking, so the refresh cannot run as anybody."
+msgstr "Автобус кем сораганын әйтмәде, шуңа күрә яңартуны бернинди кулланучы исеменнән дә эшләтеп булмый."
+
+msgid "The store's worker stopped while the job was running."
+msgstr "Магазинның эшче процессы эш барышында туктады."
 
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
@@ -66,6 +158,18 @@ msgstr "сервер җавабы: {status}"
 #, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "рәсем җибәрү урынына {type} диде"
+
+msgid "creating artwork cache"
+msgstr "рәсемнәр кэшын булдыру"
+
+msgid "staging artwork"
+msgstr "рәсемнәрне әзерләү"
+
+msgid "writing artwork"
+msgstr "рәсемнәрне язу"
+
+msgid "publishing artwork"
+msgstr "рәсемнәрне бастыру"
 
 msgid "Tasks"
 msgstr "Бурычлар"
@@ -242,6 +346,12 @@ msgstr "Урнаштырылган кушымталар яңартыла"
 msgid "Finishing…"
 msgstr "Тәмамлана…"
 
+msgid "creating APK review directory"
+msgstr "APK тикшерү каталогын булдыру"
+
+msgid "reading Alpine architecture"
+msgstr "Alpine архитектурасын уку"
+
 #, rust-format
 msgid "This APK is built for {architecture}."
 msgstr "Бу APK {architecture} өчен җыелган."
@@ -330,7 +440,8 @@ msgid "App Overview"
 msgstr "Кушымча турында кыскача"
 
 msgid "Some repositories could not be refreshed. Results may be out of date."
-msgstr "Кайбер репозиторийларны яңартып булмады. Нәтиҗәләр искергән булырга мөмкин."
+msgstr ""
+"Кайбер репозиторийларны яңартып булмады. Нәтиҗәләр искергән булырга мөмкин."
 
 msgid "Retry"
 msgstr "Яңадан эшләргә"
@@ -343,7 +454,9 @@ msgstr ""
 "{reason}"
 
 msgid "The system service is unavailable. System-wide changes are disabled."
-msgstr "Система хезмәте куллану өчен юк. Система дәрәҗәсендәге үзгәртүләр сүндерелгән."
+msgstr ""
+"Система хезмәте куллану өчен юк. Система дәрәҗәсендәге үзгәртүләр "
+"сүндерелгән."
 
 msgid ""
 "This app is already installed or unavailable from the configured sources."
@@ -498,7 +611,9 @@ msgstr "Каталогны яңартып булмады. {reason}"
 msgid ""
 "One place for applications and system tools, whether they come from apk "
 "repositories or from flatpak."
-msgstr "Кушымталар һәм система кораллары өчен бер урын, алар apk репозиторийларыннан да, flatpak тан да килергә мөмкин."
+msgstr ""
+"Кушымталар һәм система кораллары өчен бер урын, алар apk репозиторийларыннан "
+"да, flatpak тан да килергә мөмкин."
 
 msgid "Application"
 msgstr "Кушымта"
@@ -621,7 +736,9 @@ msgstr "Каталог әле төзелмәгән"
 msgid ""
 "The store reads one file that a first refresh writes. Nothing has been "
 "downloaded and nothing has been installed yet."
-msgstr "Магазин беренче яңарту язган бер генә файлны укый. Әле берни дә йөкләнмәде һәм урнаштырылмады."
+msgstr ""
+"Магазин беренче яңарту язган бер генә файлны укый. Әле берни дә йөкләнмәде "
+"һәм урнаштырылмады."
 
 msgid "Build the catalogue now"
 msgstr "Каталогны хәзер төзегез"
@@ -749,6 +866,15 @@ msgstr ""
 "яңарту ярдәмчесе {path} юлында урнаштырылмаган, шуңа күрә каталогны яңадан "
 "төзеп булмый"
 
+msgid "starting the refresh helper"
+msgstr "яңарту ярдәмчесен башлау"
+
+msgid "reading refresh report"
+msgstr "яңарту хәбәрен уку"
+
+msgid "waiting for the refresh helper"
+msgstr "яңарту ярдәмчесен көтү"
+
 #, rust-format
 msgid "the refresh helper exited with {status}"
 msgstr "яңарту ярдәмчесе {status} белән тәмамланды"
@@ -797,6 +923,12 @@ msgstr "Система ярдәмчесе алынмый."
 msgid "Invalid reply from the system helper."
 msgstr "Система ярдәмчесеннән дөрес булмаган җавап."
 
+msgid "done"
+msgstr "тәмамланды"
+
+msgid "the helper gave no reason"
+msgstr "ярдәмче сәбәп әйтмәде"
+
 msgid "no system flatpak applications to update"
 msgstr "яңартырлык система flatpak кушымталары юк"
 
@@ -812,6 +944,116 @@ msgid ""
 msgstr ""
 "{bus} система автобусында түгел: үзгәрешләр кертү өчен uflinux-software-"
 "system урнаштырыгыз"
+
+msgid "the authentication was declined, so nothing was changed"
+msgstr "танылуны кире какканнар, шуңа күрә берни дә үзгәртелмәде"
+
+msgid "running apk"
+msgstr "apk эшләтү"
+
+msgid "opening installation file"
+msgstr "урнаштыру файлын ачу"
+
+msgid "reading file information"
+msgstr "файл турында мәгълүматны уку"
+
+msgid "creating package snapshot"
+msgstr "пакет күчермәсен булдыру"
+
+msgid "There is not enough space to stage this APK."
+msgstr "Бу APK-ны әзерләргә җитәрлек урын юк."
+
+msgid "reading package bytes"
+msgstr "пакет байтларын уку"
+
+msgid "staging package bytes"
+msgstr "пакет байтларын әзерләү"
+
+msgid "finishing package snapshot"
+msgstr "пакет күчермәсен тәмамлау"
+
+msgid "reading Flatpak reference"
+msgstr "Flatpak сылтамасын уку"
+
+msgid "running apk verify"
+msgstr "apk verify эшләтү"
+
+msgid "checking package integrity"
+msgstr "пакетның бөтенлеген тикшерү"
+
+msgid "reading APK metadata"
+msgstr "APK метамәгълүматларын уку"
+
+msgid "decoding APK metadata"
+msgstr "APK метамәгълүматларын ачу"
+
+msgid "This file is not a single Alpine package."
+msgstr "Бу файл — бер генә Alpine пакеты түгел."
+
+msgid "creating the directory for the store's files"
+msgstr "магазин файллары өчен каталог булдыру"
+
+msgid "opening a temporary file"
+msgstr "вакытлыча файл ачу"
+
+msgid "writing a temporary file"
+msgstr "вакытлыча файл язу"
+
+msgid "flushing a temporary file"
+msgstr "вакытлыча файлны дискка язу"
+
+msgid "replacing the file"
+msgstr "файлны алыштыру"
+
+msgid "This operation is not authorised for the current session."
+msgstr "Хәзерге сеанска бу гамәл өчен рөхсәт ителмәгән."
+
+msgid "Another transaction is still running."
+msgstr "Тагын бер гамәл әле дә бара."
+
+#, rust-format
+msgid "No such {what}."
+msgstr "Мондый {what} юк."
+
+msgid "Third party"
+msgstr "Өченче як"
+
+msgid "flatpak appstream"
+msgstr "flatpak appstream"
+
+msgid "Flatpak repository descriptors must use HTTPS."
+msgstr "Flatpak репозиторий тасвирламалары HTTPS кулланырга тиеш."
+
+msgid ""
+"The official Flatpak source is disabled, missing, or could not be verified."
+msgstr "Рәсми Flatpak чыганагы сүндерелгән, юк яки аны тикшереп булмады."
+
+msgid ""
+"An app or runtime would come from a Flatpak source outside the official list."
+msgstr ""
+"Кушымта яки эшләтә торган мохит рәсми исемлектән тыш Flatpak чыганагыннан "
+"киләчәк."
+
+msgid "The Flatpak reference uses an unsupported repository URL."
+msgstr "Flatpak сылтама хупланмаган репозиторий URL-ын куллана."
+
+msgid "software cache"
+msgstr "программа кэшы"
+
+msgid "catalogue"
+msgstr "каталог"
+
+msgid "APK index"
+msgstr "APK индексы"
+
+msgid "staging APKv3 index"
+msgstr "APKv3 индексын әзерләү"
+
+msgid "writing APKv3 index"
+msgstr "APKv3 индексын язу"
+
+msgid "search index"
+msgstr "эзләү индексы"
 
 msgid "App store"
 msgstr "Кушымта магазины"

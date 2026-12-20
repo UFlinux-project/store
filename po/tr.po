@@ -12,8 +12,101 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Reading Flatpak sources"
+msgstr "Flatpak kaynakları okunuyor"
+
+msgid "Building the search index"
+msgstr "Arama dizini oluşturuluyor"
+
+msgid "Finishing catalogue refresh"
+msgstr "Katalog yenilemesi tamamlanıyor"
+
 msgid "every repository answered"
 msgstr "her depo yanıt verdi"
+
+msgid "An official APK install requires plain package names."
+msgstr "Resmî bir APK kurulumu için salt paket adları gerekir."
+
+msgid "No official APK repositories are enabled."
+msgstr "Etkin resmî APK deposu yok."
+
+msgid "creating official APK repository list"
+msgstr "resmî APK depo listesi oluşturma"
+
+msgid "writing official APK repository list"
+msgstr "resmî APK depo listesi yazma"
+
+msgid "apk is not on this system, so nothing can be installed or removed."
+msgstr ""
+"apk bu sistemde bulunmuyor; bu yüzden hiçbir şey kurulamaz ya da "
+"kaldırılamaz."
+
+msgid "starting apk"
+msgstr "apk başlatma"
+
+msgid ""
+"apk was still going after half an hour and was stopped. Run it by hand to "
+"see what it is waiting for."
+msgstr ""
+"apk yarım saat sonra hâlâ bitmemişti ve durduruldu. Neyi beklediğini görmek "
+"için elle çalıştırın."
+
+msgid "waiting for apk"
+msgstr "apk için bekleme"
+
+msgid "apk"
+msgstr "apk"
+
+msgid "Another copy of the store's system service already owns its bus name."
+msgstr ""
+"Mağazanın sistem hizmetinin bir başka örneği bu veriyolu adını zaten "
+"kullanıyor."
+
+msgid "starting the store's refresh helper"
+msgstr "mağazanın yenileme yardımcısını başlatma"
+
+msgid ""
+"The store's refresh helper stopped before it finished. Its own output says "
+"what it was fetching."
+msgstr "Mağazanın yenileme yardımcısı tamamlanmadan durdu. Kendi çıktısı, ne getirmekte olduğunu gösteriyor."
+
+msgid "Nothing happened."
+msgstr "Bir şey olmadı."
+
+msgid "The answer could not be written."
+msgstr "Yanıt yazılamadı."
+
+msgid ""
+"The store's system service has to be activated as root, because none of what "
+"it does can be done without."
+msgstr ""
+"Mağazanın sistem hizmeti root olarak etkinleştirilmeli; çünkü yaptığı "
+"işlerin hiçbiri onsuz yapılamıyor."
+
+msgid "The call came with no request in it, so nothing was changed."
+msgstr "Gelen çağrıda istek yoktu, bu nedenle hiçbir şey değiştirilmedi."
+
+msgid "That request is too large to be a list of packages."
+msgstr "Bu istek bir paket listesi olmak için fazla büyük."
+
+msgid "Invalid installation file request."
+msgstr "Geçersiz kurulum dosyası isteği."
+
+msgid "The Flatpak reference changed after review."
+msgstr "Flatpak referansı incelemeden sonra değişti."
+
+msgid "creating private APK directory"
+msgstr "özel APK dizini oluşturma"
+
+msgid "Alpine could not verify the package signature."
+msgstr "Alpine paket imzasını doğrulayamadı."
+
+msgid ""
+"The bus would not say who is asking, so the refresh cannot run as anybody."
+msgstr "Veriyolu kimin istediğini söylemedi, bu yüzden yenileme herhangi bir kullanıcı olarak çalıştırılamıyor."
+
+msgid "The store's worker stopped while the job was running."
+msgstr "Mağazanın işçisi görev sürerken durdu."
 
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
@@ -69,6 +162,18 @@ msgstr "sunucu {status} yanıtını verdi"
 #, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "resim göndermek yerine {type} dedi"
+
+msgid "creating artwork cache"
+msgstr "görsel önbelleği oluşturma"
+
+msgid "staging artwork"
+msgstr "görselleri hazırlama"
+
+msgid "writing artwork"
+msgstr "görselleri yazma"
+
+msgid "publishing artwork"
+msgstr "görselleri yayımlama"
 
 msgid "Tasks"
 msgstr "Görevler"
@@ -246,6 +351,12 @@ msgstr "Yüklü uygulamalar yenileniyor"
 
 msgid "Finishing…"
 msgstr "Tamamlanıyor…"
+
+msgid "creating APK review directory"
+msgstr "APK inceleme dizini oluşturma"
+
+msgid "reading Alpine architecture"
+msgstr "Alpine mimarisini okuma"
 
 #, rust-format
 msgid "This APK is built for {architecture}."
@@ -510,7 +621,9 @@ msgstr "Katalog güncellenemedi. {reason}"
 msgid ""
 "One place for applications and system tools, whether they come from apk "
 "repositories or from flatpak."
-msgstr "apk depolarından ya da flatpak'tan gelmesi fark etmeksizin, uygulamalar ve sistem araçları için tek yer."
+msgstr ""
+"apk depolarından ya da flatpak'tan gelmesi fark etmeksizin, uygulamalar ve "
+"sistem araçları için tek yer."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Application"
@@ -604,7 +717,8 @@ msgid "Refresh Catalogue"
 msgstr "Kataloğu Yenile"
 
 msgid "This is taking longer than usual. A mirror may be slow or offline."
-msgstr "Her zamankinden uzun sürüyor. Bir ayna yavaş ya da çevrimdışı olabilir."
+msgstr ""
+"Her zamankinden uzun sürüyor. Bir ayna yavaş ya da çevrimdışı olabilir."
 
 msgid "No applications found"
 msgstr "Uygulama bulunamadı"
@@ -639,7 +753,9 @@ msgstr "Katalog henüz oluşturulmadı"
 msgid ""
 "The store reads one file that a first refresh writes. Nothing has been "
 "downloaded and nothing has been installed yet."
-msgstr "Mağaza, ilk yenilemenin yazdığı tek bir dosyayı okur. Henüz hiçbir şey indirilmedi ve kurulmadı."
+msgstr ""
+"Mağaza, ilk yenilemenin yazdığı tek bir dosyayı okur. Henüz hiçbir şey "
+"indirilmedi ve kurulmadı."
 
 msgid "Build the catalogue now"
 msgstr "Kataloğu şimdi oluştur"
@@ -772,6 +888,15 @@ msgstr ""
 "yenileme yardımcısı {path} konumunda yüklü değil; bu nedenle katalog yeniden "
 "oluşturulamıyor"
 
+msgid "starting the refresh helper"
+msgstr "yenileme yardımcısını başlatma"
+
+msgid "reading refresh report"
+msgstr "yenileme raporunu okuma"
+
+msgid "waiting for the refresh helper"
+msgstr "yenileme yardımcısını bekleme"
+
 #, rust-format
 msgid "the refresh helper exited with {status}"
 msgstr "yenileme yardımcısı {status} koduyla çıktı"
@@ -819,6 +944,12 @@ msgstr "Sistem yardımcısı kullanılamıyor."
 msgid "Invalid reply from the system helper."
 msgstr "Sistem yardımcısından geçersiz yanıt."
 
+msgid "done"
+msgstr "tamamlandı"
+
+msgid "the helper gave no reason"
+msgstr "yardımcı bir gerekçe belirtmedi"
+
 msgid "no system flatpak applications to update"
 msgstr "güncellenecek sistem flatpak uygulaması yok"
 
@@ -835,6 +966,116 @@ msgid ""
 msgstr ""
 "{bus} sistem veri yolunda değil: değişiklik yapmak için uflinux-software-"
 "system paketini yükleyin"
+
+msgid "the authentication was declined, so nothing was changed"
+msgstr "kimlik doğrulama reddedildi, bu nedenle hiçbir şey değiştirilmedi"
+
+msgid "running apk"
+msgstr "apk çalıştırma"
+
+msgid "opening installation file"
+msgstr "kurulum dosyasını açma"
+
+msgid "reading file information"
+msgstr "dosya bilgilerini okuma"
+
+msgid "creating package snapshot"
+msgstr "paket anlık görüntüsü oluşturma"
+
+msgid "There is not enough space to stage this APK."
+msgstr "Bu APK'yı hazırlamak için yeterli alan yok."
+
+msgid "reading package bytes"
+msgstr "paket baytlarını okuma"
+
+msgid "staging package bytes"
+msgstr "paket baytlarını hazırlama"
+
+msgid "finishing package snapshot"
+msgstr "paket anlık görüntüsünü tamamlama"
+
+msgid "reading Flatpak reference"
+msgstr "Flatpak referansını okuma"
+
+msgid "running apk verify"
+msgstr "apk verify çalıştırma"
+
+msgid "checking package integrity"
+msgstr "paket bütünlüğünü denetleme"
+
+msgid "reading APK metadata"
+msgstr "APK meta verilerini okuma"
+
+msgid "decoding APK metadata"
+msgstr "APK meta verilerini çözümleme"
+
+msgid "This file is not a single Alpine package."
+msgstr "Bu dosya tek bir Alpine paketi değil."
+
+msgid "creating the directory for the store's files"
+msgstr "mağaza dosyaları için dizin oluşturma"
+
+msgid "opening a temporary file"
+msgstr "geçici dosya açma"
+
+msgid "writing a temporary file"
+msgstr "geçici dosya yazma"
+
+msgid "flushing a temporary file"
+msgstr "geçici dosyayı diske aktarma"
+
+msgid "replacing the file"
+msgstr "dosyayı değiştirme"
+
+msgid "This operation is not authorised for the current session."
+msgstr "Bu işleme geçerli oturumda izin verilmedi."
+
+msgid "Another transaction is still running."
+msgstr "Başka bir işlem hâlâ çalışıyor."
+
+#, rust-format
+msgid "No such {what}."
+msgstr "Böyle bir {what} yok."
+
+msgid "Third party"
+msgstr "Üçüncü taraf"
+
+msgid "flatpak appstream"
+msgstr "flatpak appstream"
+
+msgid "Flatpak repository descriptors must use HTTPS."
+msgstr "Flatpak depo tanımlayıcıları HTTPS kullanmalı."
+
+msgid ""
+"The official Flatpak source is disabled, missing, or could not be verified."
+msgstr "Resmî Flatpak kaynağı devre dışı, eksik veya doğrulanamadı."
+
+msgid ""
+"An app or runtime would come from a Flatpak source outside the official list."
+msgstr ""
+"Bir uygulama veya çalışma zamanı resmî liste dışındaki bir Flatpak "
+"kaynağından gelecek."
+
+msgid "The Flatpak reference uses an unsupported repository URL."
+msgstr "Flatpak referansı desteklenmeyen bir depo URL'si kullanıyor."
+
+msgid "software cache"
+msgstr "yazılım önbelleği"
+
+msgid "catalogue"
+msgstr "katalog"
+
+msgid "APK index"
+msgstr "APK dizini"
+
+msgid "staging APKv3 index"
+msgstr "APKv3 dizini hazırlama"
+
+msgid "writing APKv3 index"
+msgstr "APKv3 dizini yazma"
+
+msgid "search index"
+msgstr "arama dizini"
 
 msgid "App store"
 msgstr "Uygulama mağazası"

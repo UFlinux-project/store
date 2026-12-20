@@ -12,8 +12,94 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+msgid "Reading Flatpak sources"
+msgstr "正在讀取 Flatpak 參照檔"
+
+msgid "Building the search index"
+msgstr "正在建立搜尋索引"
+
+msgid "Finishing catalogue refresh"
+msgstr "正在完成目錄重新整理"
+
 msgid "every repository answered"
 msgstr "所有套件庫皆已回應"
+
+msgid "An official APK install requires plain package names."
+msgstr "官方 APK 安裝需要單純的套件名稱。"
+
+msgid "No official APK repositories are enabled."
+msgstr "未啟用任何官方 APK 套件庫。"
+
+msgid "creating official APK repository list"
+msgstr "正在建立官方 APK 套件庫清單"
+
+msgid "writing official APK repository list"
+msgstr "正在寫入官方 APK 套件庫清單"
+
+msgid "apk is not on this system, so nothing can be installed or removed."
+msgstr "此系統上沒有 apk，因此無法安裝或移除任何項目。"
+
+msgid "starting apk"
+msgstr "正在啟動 apk"
+
+msgid ""
+"apk was still going after half an hour and was stopped. Run it by hand to "
+"see what it is waiting for."
+msgstr "半小時後 apk 仍未結束，已將它停止。請手動執行，以檢視它在等待什麼。"
+
+msgid "waiting for apk"
+msgstr "正在等待 apk"
+
+msgid "apk"
+msgstr "apk"
+
+msgid "Another copy of the store's system service already owns its bus name."
+msgstr "商店系統服務的另一個實例已佔用其匯流排名稱。"
+
+msgid "starting the store's refresh helper"
+msgstr "正在啟動商店的重新整理輔助程式"
+
+msgid ""
+"The store's refresh helper stopped before it finished. Its own output says "
+"what it was fetching."
+msgstr "商店的重新整理輔助程式在完成前就已停止。它的輸出會說明它正在取得什麼。"
+
+msgid "Nothing happened."
+msgstr "什麼都沒有發生。"
+
+msgid "The answer could not be written."
+msgstr "無法寫入回應。"
+
+msgid ""
+"The store's system service has to be activated as root, because none of what "
+"it does can be done without."
+msgstr ""
+"商店的系統服務必須以 root 身分啟用，因為缺少它就無法完成其中的任何作業。"
+
+msgid "The call came with no request in it, so nothing was changed."
+msgstr "呼叫中沒有包含請求，因此未變更任何內容。"
+
+msgid "That request is too large to be a list of packages."
+msgstr "該請求太大，不可能是套件清單。"
+
+msgid "Invalid installation file request."
+msgstr "安裝檔案請求無效。"
+
+msgid "The Flatpak reference changed after review."
+msgstr "Flatpak 參照檔在審核後產生了變更。"
+
+msgid "creating private APK directory"
+msgstr "正在建立私人 APK 目錄"
+
+msgid "Alpine could not verify the package signature."
+msgstr "Alpine 無法驗證此套件簽章。"
+
+msgid ""
+"The bus would not say who is asking, so the refresh cannot run as anybody."
+msgstr "匯流排未說明提出要求的是誰，因此無法以任何使用者身分執行重新整理。"
+
+msgid "The store's worker stopped while the job was running."
+msgstr "商店的工作程序在任務進行期間停止。"
 
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
@@ -62,6 +148,18 @@ msgstr "伺服器回應 {status}"
 #, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "回傳了 {type}，而非傳送圖片"
+
+msgid "creating artwork cache"
+msgstr "正在建立圖像快取"
+
+msgid "staging artwork"
+msgstr "正在準備圖像"
+
+msgid "writing artwork"
+msgstr "正在寫入圖像"
+
+msgid "publishing artwork"
+msgstr "正在發布圖像"
 
 msgid "Tasks"
 msgstr "任務"
@@ -234,6 +332,12 @@ msgstr "正在重新整理已安裝的應用程式"
 
 msgid "Finishing…"
 msgstr "正在完成…"
+
+msgid "creating APK review directory"
+msgstr "正在建立 APK 審核目錄"
+
+msgid "reading Alpine architecture"
+msgstr "正在讀取 Alpine 架構"
 
 #, rust-format
 msgid "This APK is built for {architecture}."
@@ -730,6 +834,15 @@ msgid ""
 "rebuilt"
 msgstr "重新整理輔助程式未安裝於 {path}，因此無法重建目錄"
 
+msgid "starting the refresh helper"
+msgstr "正在啟動重新整理輔助程式"
+
+msgid "reading refresh report"
+msgstr "正在讀取重新整理報告"
+
+msgid "waiting for the refresh helper"
+msgstr "正在等待重新整理輔助程式"
+
 #, rust-format
 msgid "the refresh helper exited with {status}"
 msgstr "重新整理輔助程式以狀態 {status} 結束"
@@ -775,6 +888,12 @@ msgstr "系統輔助程式無法使用。"
 msgid "Invalid reply from the system helper."
 msgstr "來自系統輔助程式的無效回應。"
 
+msgid "done"
+msgstr "已完成"
+
+msgid "the helper gave no reason"
+msgstr "輔助程式未說明原因"
+
 msgid "no system flatpak applications to update"
 msgstr "沒有要更新的系統 flatpak 應用程式"
 
@@ -788,6 +907,114 @@ msgid ""
 "{bus} is not on the system bus: install uflinux-software-system to make "
 "changes"
 msgstr "{bus} 不在 system bus 上：安裝 uflinux-software-system 以進行變更"
+
+msgid "the authentication was declined, so nothing was changed"
+msgstr "身分驗證遭拒，因此未變更任何內容"
+
+msgid "running apk"
+msgstr "正在執行 apk"
+
+msgid "opening installation file"
+msgstr "正在開啟安裝檔案"
+
+msgid "reading file information"
+msgstr "正在讀取檔案資訊"
+
+msgid "creating package snapshot"
+msgstr "正在建立套件快照"
+
+msgid "There is not enough space to stage this APK."
+msgstr "空間不足，無法暫存此 APK。"
+
+msgid "reading package bytes"
+msgstr "正在讀取套件位元組"
+
+msgid "staging package bytes"
+msgstr "正在暫存套件位元組"
+
+msgid "finishing package snapshot"
+msgstr "正在完成套件快照"
+
+msgid "reading Flatpak reference"
+msgstr "正在讀取 Flatpak 參照檔"
+
+msgid "running apk verify"
+msgstr "正在執行 apk verify"
+
+msgid "checking package integrity"
+msgstr "正在檢查套件完整性"
+
+msgid "reading APK metadata"
+msgstr "正在讀取 APK 中繼資料"
+
+msgid "decoding APK metadata"
+msgstr "正在解碼 APK 中繼資料"
+
+msgid "This file is not a single Alpine package."
+msgstr "此檔案不是單一 Alpine 套件。"
+
+msgid "creating the directory for the store's files"
+msgstr "正在建立存放商店檔案的目錄"
+
+msgid "opening a temporary file"
+msgstr "正在開啟暫存檔"
+
+msgid "writing a temporary file"
+msgstr "正在寫入暫存檔"
+
+msgid "flushing a temporary file"
+msgstr "正在將暫存檔寫入磁碟"
+
+msgid "replacing the file"
+msgstr "正在取代檔案"
+
+msgid "This operation is not authorised for the current session."
+msgstr "目前工作階段未獲授權執行此操作。"
+
+msgid "Another transaction is still running."
+msgstr "另一項交易仍在進行中。"
+
+#, rust-format
+msgid "No such {what}."
+msgstr "沒有所要求的{what}。"
+
+msgid "Third party"
+msgstr "第三方"
+
+msgid "flatpak appstream"
+msgstr "flatpak appstream"
+
+msgid "Flatpak repository descriptors must use HTTPS."
+msgstr "Flatpak 套件庫描述檔必須使用 HTTPS。"
+
+msgid ""
+"The official Flatpak source is disabled, missing, or could not be verified."
+msgstr "官方 Flatpak 來源已停用、遺失，或無法驗證。"
+
+msgid ""
+"An app or runtime would come from a Flatpak source outside the official list."
+msgstr "某個應用程式或執行環境將取自官方清單以外的 Flatpak 來源。"
+
+msgid "The Flatpak reference uses an unsupported repository URL."
+msgstr "該 Flatpak 參照檔使用了不支援的套件庫 URL。"
+
+msgid "software cache"
+msgstr "軟體快取"
+
+msgid "catalogue"
+msgstr "目錄"
+
+msgid "APK index"
+msgstr "APK 索引"
+
+msgid "staging APKv3 index"
+msgstr "正在暫存 APKv3 索引"
+
+msgid "writing APKv3 index"
+msgstr "正在寫入 APKv3 索引"
+
+msgid "search index"
+msgstr "搜尋索引"
 
 msgid "App store"
 msgstr "應用程式商店"

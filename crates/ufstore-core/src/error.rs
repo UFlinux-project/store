@@ -9,6 +9,18 @@ use std::io;
 
 pub type Result<T> = std::result::Result<T, Error>;
 
+/// Hands one of the store's own sentences to the extractors, unchanged.
+///
+/// The store's libraries are linked into the shell and into the privileged helper, and neither
+/// knows the user's language at the moment a call fails: the helper runs as root, and a D-Bus
+/// reply is built before the desktop's locale is in play. A sentence is therefore only *marked*
+/// here and translated where it is shown, by [`Error::message_in`]. A marker returns its argument
+/// as it was written, which is why adding one cannot change what a user reads until a catalog
+/// holds that sentence.
+pub const fn mark(text: &'static str) -> &'static str {
+    text
+}
+
 #[derive(Debug)]
 pub enum Error {
     /// Filesystem or process I/O, with the operation that failed.
@@ -89,6 +101,33 @@ impl Error {
             Self::Unsupported { what } => what.clone(),
         }
     }
+
+    /// The same sentence with the store's own wording rendered by `tr`, for the widgets that show
+    /// it. `message` stays the English form the logs, the D-Bus replies and the comparisons are
+    /// written against, and `message_in` is what a page puts on screen.
+    ///
+    /// Only wording this project wrote goes through `tr`. A URL, a path, a bus name and the
+    /// operating system's own reason are left as they came: a half-translated line reads worse
+    /// than an English one, and those four are most of what a failed download or a full disk says.
+    pub fn message_in(&self, tr: impl Fn(&str) -> String) -> String {
+        match self {
+            Self::Io { context, source } => format!("{}: {source}", tr(context)),
+            Self::Http { url, message } => format!("{url}: {message}"),
+            Self::Parse { what, message } => format!("{what}: {message}"),
+            Self::Config { path, message } => format!("{path}: {message}"),
+            Self::Bus { name, message } => {
+                if message.is_empty() {
+                    name.clone()
+                } else {
+                    format!("{name}: {}", tr(message))
+                }
+            }
+            Self::Denied => tr("This operation is not authorised for the current session."),
+            Self::Busy => tr("Another transaction is still running."),
+            Self::NotFound { what } => tr("No such {what}.").replace("{what}", what),
+            Self::Unsupported { what } => tr(what),
+        }
+    }
 }
 
 impl fmt::Display for Error {
@@ -146,6 +185,36 @@ mod tests {
         for error in errors {
             assert!(!error.message().trim().is_empty(), "{error:?}");
         }
+    }
+
+    /// A catalog with nothing in it must leave every line exactly as `message` writes it, so that
+    /// marking a sentence cannot change the running system before its translation exists.
+    #[test]
+    fn translating_through_an_empty_catalog_changes_nothing() {
+        let errors = vec![
+            Error::io("writing a temporary file", io::Error::other("nope")),
+            Error::Denied,
+            Error::Busy,
+            Error::NotFound {
+                what: "repository".to_string(),
+            },
+            Error::unsupported("apk is not on this system"),
+        ];
+        for error in errors {
+            assert_eq!(error.message_in(|text| text.to_string()), error.message());
+        }
+    }
+
+    #[test]
+    fn a_bus_message_is_translated_and_a_bus_name_is_not() {
+        let error = Error::Bus {
+            name: "org.uflinux.Software.Error.Busy".to_string(),
+            message: "Another transaction is still running.".to_string(),
+        };
+        assert_eq!(
+            error.message_in(|text| format!("[{text}]")),
+            "org.uflinux.Software.Error.Busy: [Another transaction is still running.]"
+        );
     }
 
     #[test]

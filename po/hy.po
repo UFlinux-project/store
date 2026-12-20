@@ -12,8 +12,99 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
+msgid "Reading Flatpak sources"
+msgstr "Flatpak հղումը կարդում"
+
+msgid "Building the search index"
+msgstr "վորոնման ինդեքս"
+
+msgid "Finishing catalogue refresh"
+msgstr "փաթեթի պաթկենի ավարծում"
+
 msgid "every repository answered"
 msgstr "յուրաքանչյուր պահոց պատասխանեց"
+
+msgid "An official APK install requires plain package names."
+msgstr "Պաշտոնական APK-ի տեղադրումը պահանջում է փաթեթների պարզ անուններ."
+
+msgid "No official APK repositories are enabled."
+msgstr "Պաշտոնական APK պահոցները միացված չեն."
+
+msgid "creating official APK repository list"
+msgstr "պաշտոնական APK պահոցների ծանցի ստեղծում"
+
+msgid "writing official APK repository list"
+msgstr "պաշտոնական APK պահոցների ծանցի գրում"
+
+msgid "apk is not on this system, so nothing can be installed or removed."
+msgstr ""
+"apkը այս համակարգում չկա, ոուստի վոճըպ տեղադրել, վոճըպ հեռացնել հնարավոր չկա."
+
+msgid "starting apk"
+msgstr "apkը սկսում"
+
+msgid ""
+"apk was still going after half an hour and was stopped. Run it by hand to "
+"see what it is waiting for."
+msgstr ""
+"apkը կորեկ ջամ հետո ել գործարկում եր եվ դադարեցվեց. Գործարկեցրեկ' նրաը "
+"ջեուկ'ով, տենելի համար վորը սպասում է."
+
+msgid "waiting for apk"
+msgstr "apk-ի սպասում"
+
+msgid "apk"
+msgstr "apk"
+
+msgid "Another copy of the store's system service already owns its bus name."
+msgstr ""
+"Խանութի համակարգի շերճումը մեկ այլ պաթկենը արդեն զաջում է բուսի անջունը."
+
+msgid "starting the store's refresh helper"
+msgstr "Խանութի թարմացման ոժանդակը սկսում"
+
+msgid ""
+"The store's refresh helper stopped before it finished. Its own output says "
+"what it was fetching."
+msgstr "Խանութի թարմացման օժանդակը կանգ առավ աշխատանքը չավարտած։ Իր սեփական ելքից երևում է, թե ինչ էր բեռնվում։"
+
+msgid "Nothing happened."
+msgstr "Ոչինչ չպատահեց."
+
+msgid "The answer could not be written."
+msgstr "Հնարավոր չեղավ գրել պատասխանը."
+
+msgid ""
+"The store's system service has to be activated as root, because none of what "
+"it does can be done without."
+msgstr ""
+"Խանութի համակարգի շերճումը պետկ է միացնել rootը պով, ոուստի նրա "
+"գործողությունները արող rootը հնարավոր չեն."
+
+msgid "The call came with no request in it, so nothing was changed."
+msgstr "Զանգը հարցում չպարունակում էր, ուստի ոչինչ չփոխվեց։"
+
+msgid "That request is too large to be a list of packages."
+msgstr "Այդ հարցումը չափազանց մեծ է փաթեթների ցուցակ լինելու համար։"
+
+msgid "Invalid installation file request."
+msgstr "Տեղադրման ֆայլի անվավեր հարցում։"
+
+msgid "The Flatpak reference changed after review."
+msgstr "Flatpak հղումը սթուգման հետո վորոշված է."
+
+msgid "creating private APK directory"
+msgstr "սեպական APK ժողովագրի ստեղծում"
+
+msgid "Alpine could not verify the package signature."
+msgstr "Alpine չկարոաղված սթուգնել փաթեթի ստորագրությունը."
+
+msgid ""
+"The bus would not say who is asking, so the refresh cannot run as anybody."
+msgstr "Հաղորդիչը չհայտնեց, թե ով է դիմում, ուստի թարմացումը հնարավոր չէ կատարել որևէ անձի անունից։"
+
+msgid "The store's worker stopped while the job was running."
+msgstr "Խանութի աշխատողը կանգ առավ, երբ առաջադրանքը դեռ ընթանում էր։"
 
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
@@ -66,6 +157,18 @@ msgstr "սերվերը պատասխանեց {status}"
 msgid "said {type} rather than sending a picture"
 msgstr "{type} է ասել, նկար ուղարկելու փոխարեն"
 
+msgid "creating artwork cache"
+msgstr "պատկերների քեշի ստեղծում"
+
+msgid "staging artwork"
+msgstr "պատկերները վորակայնում"
+
+msgid "writing artwork"
+msgstr "պատկերները գրում"
+
+msgid "publishing artwork"
+msgstr "պատկերները տասնարկում"
+
 msgid "Tasks"
 msgstr "Առաջադրանքներ"
 
@@ -84,7 +187,7 @@ msgid "Tasks · Loading catalogue"
 msgstr "Առաջադրանքներ · կատալոգ-ի բերնում"
 
 msgid "No operations in progress"
-msgstr "Ոdelays գdelays ընթdelays"
+msgstr "Ընթացքում գործողություններ չկան"
 
 msgid "The operation stopped unexpectedly."
 msgstr "Գործողությունը անսպասելիորեն դադարեցվեց։"
@@ -240,6 +343,12 @@ msgstr "Նորացվում են տեղադրված հավելվածները"
 msgid "Finishing…"
 msgstr "Ավարտվում է…"
 
+msgid "creating APK review directory"
+msgstr "APK սթուգման ժողովագրի ստեղծում"
+
+msgid "reading Alpine architecture"
+msgstr "Alpine-ի արխիտեկտուրաը կարդում"
+
 #, rust-format
 msgid "This APK is built for {architecture}."
 msgstr "Այս APK-ը նախատեսված է {architecture}-ի համար։"
@@ -329,7 +438,8 @@ msgid "App Overview"
 msgstr "Հավելվածների ակնարկ"
 
 msgid "Some repositories could not be refreshed. Results may be out of date."
-msgstr "Վոս ռեպոզիտորիաներ չաջողվեծ թարմացնել. արդյունկները միավոր անջնանվել են."
+msgstr ""
+"Վոս ռեպոզիտորիաներ չաջողվեծ թարմացնել. արդյունկները միավոր անջնանվել են."
 
 msgid "Retry"
 msgstr "Վերափորձ"
@@ -342,7 +452,9 @@ msgstr ""
 "{reason}"
 
 msgid "The system service is unavailable. System-wide changes are disabled."
-msgstr "Համակարգի շերճումը հասանելի վոը ե. համակարգի մաշտաբով պոկհումները անջածված են."
+msgstr ""
+"Համակարգի շերճումը հասանելի վոը ե. համակարգի մաշտաբով պոկհումները անջածված "
+"են."
 
 msgid ""
 "This app is already installed or unavailable from the configured sources."
@@ -362,13 +474,13 @@ msgid "Apps and Packages"
 msgstr "Գործառույթներ և փաթեթներ"
 
 msgid "Search installed software"
-msgstr "Ոdelays տdelays ծdelays"
+msgstr "Որոնել տեղադրված ծրագրերը"
 
 msgid "Search apps and packages"
-msgstr "Ոdelays ծրdelays և փdelays"
+msgstr "Որոնել ծրագրեր և փաթեթներ"
 
 msgid "Search apps"
-msgstr "Ոdelays ծրագdelays"
+msgstr "Որոնել ծրագրեր"
 
 msgid "Search Results"
 msgstr "Փնտրում-ի արդյունկներ"
@@ -499,7 +611,9 @@ msgstr "Հնարավոր չեկադ թարմացնել կատալոգը։ {reaso
 msgid ""
 "One place for applications and system tools, whether they come from apk "
 "repositories or from flatpak."
-msgstr "Մեկ վայր ծրագիրների և համակարգի գորցիքների համար, անթես դա լինու apk հանդեսանքներից, թե ք flatpak-ից։"
+msgstr ""
+"Մեկ վայր ծրագիրների և համակարգի գորցիքների համար, անթես դա լինու apk "
+"հանդեսանքներից, թե ք flatpak-ից։"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Application"
@@ -622,7 +736,9 @@ msgstr "Կատալո"
 msgid ""
 "The store reads one file that a first refresh writes. Nothing has been "
 "downloaded and nothing has been installed yet."
-msgstr "Խանութը կառքում է մեկ ֆայլը, որը գրվում է առաջին թառմանումը։ Մի ուչ է բեռվել եվ ուչ է տեղադրված։"
+msgstr ""
+"Խանութը կառքում է մեկ ֆայլը, որը գրվում է առաջին թառմանումը։ Մի ուչ է բեռվել "
+"եվ ուչ է տեղադրված։"
 
 msgid "Build the catalogue now"
 msgstr "Հիմա կազմիր կատալոգը"
@@ -692,11 +808,11 @@ msgid "Managed by UFlinux · enabled"
 msgstr "Կառավարվում է UFlinux-ի · միացված"
 
 msgid "Managed by UFlinux · off"
-msgstr "Կառավdelays UFlinux-ի · անջdelays"
+msgstr "Կառավարում է UFlinux-ը · անջատված"
 
 #, rust-format
 msgid "{key} · {origin} · managed by the system"
-msgstr "{key} · {origin} · կառdelays հdelays կdelays"
+msgstr "{key} · {origin} · կառավարում է համակարգը"
 
 msgid "Flatpak installs"
 msgstr "Flatpak տեղադրում"
@@ -720,7 +836,7 @@ msgid "The next refresh will tell you if that stops being true."
 msgstr "Հառորդական նորոգումը ձեզ աղեքում է, թե այդ չկա։"
 
 msgid "Update All"
-msgstr "Թdelays բdelays"
+msgstr "Թարմացնել բոլորը"
 
 msgid "No updates confirmed"
 msgstr "Թարմացումներ չեն հաստատվել"
@@ -750,6 +866,15 @@ msgid ""
 "rebuilt"
 msgstr ""
 "թարմացման օժանդակը {path}-ում չի տեղադրվել, ոուստի կատալոգը չի վերակառուցվի"
+
+msgid "starting the refresh helper"
+msgstr "թարմացման ոժանդակը սկսում"
+
+msgid "reading refresh report"
+msgstr "թարմացման հակոսմի կարդում"
+
+msgid "waiting for the refresh helper"
+msgstr "թարմացման ոժանդակի սպասում"
 
 #, rust-format
 msgid "the refresh helper exited with {status}"
@@ -801,6 +926,12 @@ msgstr "Համակարգի ուգնականը հասանելի չէ։"
 msgid "Invalid reply from the system helper."
 msgstr "Սխալ պատասխան համակարգի ուգնականից։"
 
+msgid "done"
+msgstr "կատարված է"
+
+msgid "the helper gave no reason"
+msgstr "օժանդակը պատճառ չնշեց"
+
 msgid "no system flatpak applications to update"
 msgstr "համակարգային flatpak ծրագրեր թարմացման կարիք չունեն"
 
@@ -816,6 +947,114 @@ msgid ""
 "changes"
 msgstr ""
 "{bus}-ը համակարգում չկա. փոփոխումների համար տեղադրեք uflinux-software-system"
+
+msgid "the authentication was declined, so nothing was changed"
+msgstr "նույնականացումը մերժված եր, ոուստի վոճըչ փոփոխված չկա."
+
+msgid "running apk"
+msgstr "apkը գործարկում"
+
+msgid "opening installation file"
+msgstr "տեղադման ֆայլի բացում"
+
+msgid "reading file information"
+msgstr "ֆայլի մետատվյալները կարդում"
+
+msgid "creating package snapshot"
+msgstr "փաթեթի պաթկենի ստեղծում"
+
+msgid "There is not enough space to stage this APK."
+msgstr "Այս APK-ի վորակայման համարը տարացկը բավախար չկա."
+
+msgid "reading package bytes"
+msgstr "փաթեթի բայթերը կարդում"
+
+msgid "staging package bytes"
+msgstr "փաթեթի բայթերը վորակայնում"
+
+msgid "finishing package snapshot"
+msgstr "փաթեթի պաթկենի ավարծում"
+
+msgid "reading Flatpak reference"
+msgstr "Flatpak հղումը կարդում"
+
+msgid "running apk verify"
+msgstr "apk verify գործարկում"
+
+msgid "checking package integrity"
+msgstr "փաթեթի ջողովրդության սթուգնում"
+
+msgid "reading APK metadata"
+msgstr "APK մետատվյալները կարդում"
+
+msgid "decoding APK metadata"
+msgstr "APK մետատվյալները պակում"
+
+msgid "This file is not a single Alpine package."
+msgstr "Այս ֆայլը մեկ Alpine փաթեթ չկա."
+
+msgid "creating the directory for the store's files"
+msgstr "Խանութի ֆայլերի համար ժողովագրի ստեղծում"
+
+msgid "opening a temporary file"
+msgstr "ժամանակավոր ֆայլի բացում"
+
+msgid "writing a temporary file"
+msgstr "ժամանակավոր ֆայլի գրում"
+
+msgid "flushing a temporary file"
+msgstr "ժամանակավոր ֆայլի հարծում"
+
+msgid "replacing the file"
+msgstr "ֆայլի վորոշում"
+
+msgid "This operation is not authorised for the current session."
+msgstr "Այս գործողությունը այս սեսիաի համար լիազորդված չկա."
+
+msgid "Another transaction is still running."
+msgstr "Մեկ այլ փոփոխություն դեռ ընթանում է։"
+
+#, rust-format
+msgid "No such {what}."
+msgstr "Վոճըպ {what} գտնված չկա."
+
+msgid "Third party"
+msgstr "Երրորդ կողմ"
+
+msgid "flatpak appstream"
+msgstr "flatpak appstream"
+
+msgid "Flatpak repository descriptors must use HTTPS."
+msgstr "Flatpak պահոցների ներկայացումները պահանջում է HTTPSը պովըել."
+
+msgid ""
+"The official Flatpak source is disabled, missing, or could not be verified."
+msgstr "Պաշտոնական Flatpak աղբյուրը անջացված է, չկա, կամ չկարոաղված սթուգնելը."
+
+msgid ""
+"An app or runtime would come from a Flatpak source outside the official list."
+msgstr "Հավելվածը կամ runtimeը պաշտոնական ծանցիծ դուրս Flatpak աղբյուրիծ է."
+
+msgid "The Flatpak reference uses an unsupported repository URL."
+msgstr "Flatpak հղումը պովըում է պահոցի URL, վորը համապատասխան չա."
+
+msgid "software cache"
+msgstr "ծրագրային ապահովմի քեշ"
+
+msgid "catalogue"
+msgstr "Կատալոգ"
+
+msgid "APK index"
+msgstr "APK index"
+
+msgid "staging APKv3 index"
+msgstr "APKv3 ինդեքսի վորակայնում"
+
+msgid "writing APKv3 index"
+msgstr "APKv3 ինդեքսի գրում"
+
+msgid "search index"
+msgstr "վորոնման ինդեքս"
 
 msgid "App store"
 msgstr "Հավելվածների խանութ"

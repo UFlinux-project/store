@@ -13,8 +13,98 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 "
 ">= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 1 : 2;\n"
 
+msgid "Reading Flatpak sources"
+msgstr "Čytannie krynic Flatpak"
+
+msgid "Building the search index"
+msgstr "Pabudova pošukavaha indieksu"
+
+msgid "Finishing catalogue refresh"
+msgstr "Zaviaršennie abnaŭłiennia katałoha"
+
 msgid "every repository answered"
 msgstr "kožny repazitoryj adkazaŭ"
+
+msgid "An official APK install requires plain package names."
+msgstr "Aficyjnaja ŭstanoŭka APK patrabuje prostyja nazvy pakietaŭ."
+
+msgid "No official APK repositories are enabled."
+msgstr "Nijakija aficyjnyja schoviščy APK nie ŭkłiučany."
+
+msgid "creating official APK repository list"
+msgstr "stvarennie spisu aficyjnych schoviščaŭ APK"
+
+msgid "writing official APK repository list"
+msgstr "zapis spisu aficyjnych schoviščaŭ APK"
+
+msgid "apk is not on this system, so nothing can be installed or removed."
+msgstr ""
+"apk niama na hetaj sistemie, tamu ničoha niełha ŭstałiavac abo vydałic."
+
+msgid "starting apk"
+msgstr "zapusk apk"
+
+msgid ""
+"apk was still going after half an hour and was stopped. Run it by hand to "
+"see what it is waiting for."
+msgstr ""
+"apk usio iašče pracavaŭ praz paŭhadziny i byŭ spynieny. Zapuscicie iaho "
+"ŭručnuju, kab ubačyc, čaho ion čakaje."
+
+msgid "waiting for apk"
+msgstr "čakannie apk"
+
+msgid "apk"
+msgstr "apk"
+
+msgid "Another copy of the store's system service already owns its bus name."
+msgstr "Inšaja kopija sistemnaj słužby kramy ŭžo vałodaje hetym imiem u šиnie."
+
+msgid "starting the store's refresh helper"
+msgstr "zapusk dapamožnika abnaŭłiennia kramy"
+
+msgid ""
+"The store's refresh helper stopped before it finished. Its own output says "
+"what it was fetching."
+msgstr "Dapamožnik abnaŭłiennia kramy spyniŭsia, nie skončyŭšy pracu. IAho ŭłasnaja vyvieska pakazvaje, što ion spampoŭvaŭ."
+
+msgid "Nothing happened."
+msgstr "Ničoha nie adbyłosia."
+
+msgid "The answer could not be written."
+msgstr "Adkaz nie ŭdałosia zapisac."
+
+msgid ""
+"The store's system service has to be activated as root, because none of what "
+"it does can be done without."
+msgstr ""
+"Sistemnuju słužbu kramy treba zapuskac ad root, tamu što ničoha z taho, što "
+"iana robic, biez hetaha niełha."
+
+msgid "The call came with no request in it, so nothing was changed."
+msgstr "Vykłik nie ŭtrymłivaŭ zapytu, tamu ničoha nie zmianiłasia."
+
+msgid "That request is too large to be a list of packages."
+msgstr "Hety zapyt zanadta viałiki, kab byc spisam pakietaŭ."
+
+msgid "Invalid installation file request."
+msgstr "Niapraviłny zapyt na fajł ustałiavannia."
+
+msgid "The Flatpak reference changed after review."
+msgstr "Spasyłka Flatpak zmianiłasia pasłia pravierki."
+
+msgid "creating private APK directory"
+msgstr "stvarennie pryvatnaha katałoha APK"
+
+msgid "Alpine could not verify the package signature."
+msgstr "Alpine nie zmoh pravieryc podpis pakieta."
+
+msgid ""
+"The bus would not say who is asking, so the refresh cannot run as anybody."
+msgstr "Šyna nie paviedamiła, chto robic zapyt, tamu abnaŭłiennie niemahčyma zapuscic ad imia łiuboha karystałnika."
+
+msgid "The store's worker stopped while the job was running."
+msgstr "Rabotnik kramy spyniŭsia padčas vykanannia zadačy."
 
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
@@ -45,7 +135,8 @@ msgstr ""
 
 #, rust-format
 msgid "This store shows one application at a time, so {list} was left closed."
-msgstr "Hetaja krama pakazvaje pa adnoj prahramie, tamu {list} zastałasia zakrytaj."
+msgstr ""
+"Hetaja krama pakazvaje pa adnoj prahramie, tamu {list} zastałasia zakrytaj."
 
 #, rust-format
 msgid "{word} is not an option this store has; --help lists the ones it does."
@@ -55,7 +146,9 @@ msgstr "{word} — nie paramietr hetaj kramy; --help pakazvaje spis dastupnych."
 msgid ""
 "{flag} names an application and needs one after it, as in {flag} "
 "org.gimp.GIMP."
-msgstr "{flag} nazyvaje prahramu i patrabuje jaje pasla siabie, naprykład {flag} org.gimp.GIMP."
+msgstr ""
+"{flag} nazyvaje prahramu i patrabuje jaje pasla siabie, naprykład {flag} "
+"org.gimp.GIMP."
 
 #, rust-format
 msgid "the server answered {status}"
@@ -64,6 +157,18 @@ msgstr "siervier adkazaŭ {status}"
 #, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "pakazaŭ {type} zamiest taho kab dasłać vyjavu"
+
+msgid "creating artwork cache"
+msgstr "stvarennie kešu iłiustracyj"
+
+msgid "staging artwork"
+msgstr "padrychtoŭka iłiustracyj"
+
+msgid "writing artwork"
+msgstr "zapis iłiustracyj"
+
+msgid "publishing artwork"
+msgstr "pubłikacyja iłiustracyj"
 
 msgid "Tasks"
 msgstr "Zadanni"
@@ -243,6 +348,12 @@ msgstr "Abnaŭlennie ŭstalavanych prahram"
 msgid "Finishing…"
 msgstr "Zaviaršennie…"
 
+msgid "creating APK review directory"
+msgstr "stvarennie katałoha pravierki APK"
+
+msgid "reading Alpine architecture"
+msgstr "čytannie architektury Alpine"
+
 #, rust-format
 msgid "This APK is built for {architecture}."
 msgstr "Hety APK sabrany dla {architecture}."
@@ -253,7 +364,11 @@ msgid ""
 "Install for all users\n"
 "\n"
 "{summary}"
-msgstr "Pakiet Alpine {version} ({architecture})\nUstalavać dla ŭsich karystalnikaŭ\n\n{summary}"
+msgstr ""
+"Pakiet Alpine {version} ({architecture})\n"
+"Ustalavać dla ŭsich karystalnikaŭ\n"
+"\n"
+"{summary}"
 
 #, rust-format
 msgid ""
@@ -262,7 +377,12 @@ msgid ""
 "\n"
 "The install may add this repository:\n"
 "{url}"
-msgstr "Halina Flatpak {branch}\nUstalavać dla {location}\n\nUstalavannie moža dadać hety repazitoryj:\n{url}"
+msgstr ""
+"Halina Flatpak {branch}\n"
+"Ustalavać dla {location}\n"
+"\n"
+"Ustalavannie moža dadać hety repazitoryj:\n"
+"{url}"
 
 #, rust-format
 msgid ""
@@ -270,7 +390,11 @@ msgid ""
 "\n"
 "The install may also add this runtime repository:\n"
 "{runtime}"
-msgstr "\n\nUstalavannie moža taksama dadać hety repazitoryj asiaroddzia vykanannia:\n{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Ustalavannie moža taksama dadać hety repazitoryj asiaroddzia vykanannia:\n"
+"{runtime}"
 
 #, rust-format
 msgid ""
@@ -278,7 +402,11 @@ msgid ""
 "\n"
 "The runtime repository could not be reviewed:\n"
 "{runtime}"
-msgstr "\n\nNie ŭdałosia prahledzieć repazitoryj asiaroddzia vykanannia:\n{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Nie ŭdałosia prahledzieć repazitoryj asiaroddzia vykanannia:\n"
+"{runtime}"
 
 msgid "Choose an Alpine .apk or a .flatpakref file."
 msgstr "Abiarycie fajł Alpine .apk abo .flatpakref."
@@ -315,7 +443,8 @@ msgid "App Overview"
 msgstr "Ahlad prahramy"
 
 msgid "Some repositories could not be refreshed. Results may be out of date."
-msgstr "Niekatoryja repazitoryi nie ŭdałosia abnavić. Vyniki mohuć być sastarełymi."
+msgstr ""
+"Niekatoryja repazitoryi nie ŭdałosia abnavić. Vyniki mohuć być sastarełymi."
 
 msgid "Retry"
 msgstr "Paŭtaryć"
@@ -323,7 +452,9 @@ msgstr "Paŭtaryć"
 #, rust-format
 msgid ""
 "The preferences file could not be read, so the defaults are in use: {reason}"
-msgstr "Nie ŭdałosia pračytać fajł naład, tamu vykarystoŭvajucca značenni pa zmaŭčanni: {reason}"
+msgstr ""
+"Nie ŭdałosia pračytać fajł naład, tamu vykarystoŭvajucca značenni pa "
+"zmaŭčanni: {reason}"
 
 msgid "The system service is unavailable. System-wide changes are disabled."
 msgstr "Sistemnaja słužba niedastupnaja. Sistemnyja zmieny adklučanyja."
@@ -431,7 +562,10 @@ msgid ""
 "{apps} apps · {packages} packages · {installed} installed · {updates} "
 "updates\n"
 "{size} on disk"
-msgstr "{apps} prahram · {packages} pakietaŭ · {installed} ustalavana · {updates} abnaŭlenniaŭ\n{size} na dysku"
+msgstr ""
+"{apps} prahram · {packages} pakietaŭ · {installed} ustalavana · {updates} "
+"abnaŭlenniaŭ\n"
+"{size} na dysku"
 
 #, rust-format
 msgid "Catalog updated {date} at {time}"
@@ -481,7 +615,9 @@ msgstr "Nie ŭdałosia abnavić katałoh. {reason}"
 msgid ""
 "One place for applications and system tools, whether they come from apk "
 "repositories or from flatpak."
-msgstr "Adno miesca dla prahram i sistemnych srodkaŭ, niachaj jany z repazitoryjaŭ apk ci z flatpak."
+msgstr ""
+"Adno miesca dla prahram i sistemnych srodkaŭ, niachaj jany z repazitoryjaŭ "
+"apk ci z flatpak."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Application"
@@ -574,7 +710,9 @@ msgid "Refresh Catalogue"
 msgstr "Abnavić katałoh"
 
 msgid "This is taking longer than usual. A mirror may be slow or offline."
-msgstr "Heta doŭžycca daŭžej, čym zvyčajna. Lusterka moža pavolna adkazvać abo być niedastupnym."
+msgstr ""
+"Heta doŭžycca daŭžej, čym zvyčajna. Lusterka moža pavolna adkazvać abo być "
+"niedastupnym."
 
 msgid "No applications found"
 msgstr "Prahramy nie znojdzieny"
@@ -594,7 +732,9 @@ msgstr "Pakul ničoha nie ŭstalavana"
 msgid ""
 "Applications you install appear here, with the version that is on the "
 "machine."
-msgstr "Ustalavanyja prahramy buduć pakazvacca tut z viersijaj, jakaja josć na kampjutary."
+msgstr ""
+"Ustalavanyja prahramy buduć pakazvacca tut z viersijaj, jakaja josć na "
+"kampjutary."
 
 # Matched against installed GNOME translation catalogs.
 msgid "No Results Found"
@@ -609,7 +749,9 @@ msgstr "Katałoh jašče nie stvorany"
 msgid ""
 "The store reads one file that a first refresh writes. Nothing has been "
 "downloaded and nothing has been installed yet."
-msgstr "Krama čytaje adzin fajł, jaki zapisvaje pieršaje abnaŭlennie. Pakul ničoha nie spampoŭana i ničoha nie ŭstalavana."
+msgstr ""
+"Krama čytaje adzin fajł, jaki zapisvaje pieršaje abnaŭlennie. Pakul ničoha "
+"nie spampoŭana i ničoha nie ŭstalavana."
 
 msgid "Build the catalogue now"
 msgstr "Stvaryć katałoh zaraz"
@@ -731,7 +873,8 @@ msgstr "{base} · {sources} nie adkazali"
 
 #, rust-format
 msgid "{entries} entries · {updates} with an update · {size} read · {took}"
-msgstr "{entries} zapisaŭ · {updates} z abnaŭlenniem · {size} pračytana · {took}"
+msgstr ""
+"{entries} zapisaŭ · {updates} z abnaŭlenniem · {size} pračytana · {took}"
 
 msgid "Refresh failed"
 msgstr "Nie ŭdałosia abnavić"
@@ -740,7 +883,18 @@ msgstr "Nie ŭdałosia abnavić"
 msgid ""
 "the refresh helper is not installed at {path}, so the catalogue cannot be "
 "rebuilt"
-msgstr "srodkak abnaŭlennia nie ŭstalavany pa {path}, tamu katałoh nielha pierabudavać"
+msgstr ""
+"srodkak abnaŭlennia nie ŭstalavany pa {path}, tamu katałoh nielha "
+"pierabudavać"
+
+msgid "starting the refresh helper"
+msgstr "zapusk dapamožnika abnaŭłiennia"
+
+msgid "reading refresh report"
+msgstr "čytannie spravazdačy ab abnaŭłienni"
+
+msgid "waiting for the refresh helper"
+msgstr "čakannie dapamožnika abnaŭłiennia"
 
 #, rust-format
 msgid "the refresh helper exited with {status}"
@@ -761,7 +915,8 @@ msgstr "viersija {version} · {size} dla spampoŭvannia · {origin} · {scope}"
 #, rust-format
 msgid ""
 "version {installed} installed{installation} · {available} available · {size}"
-msgstr "viersija {installed} ustalavana{installation} · {available} dastupna · {size}"
+msgstr ""
+"viersija {installed} ustalavana{installation} · {available} dastupna · {size}"
 
 #, rust-format
 msgid "version {installed} installed{installation} · {size} on disk"
@@ -780,13 +935,21 @@ msgstr "Pošuk prahram"
 #, rust-format
 msgid ""
 "cannot reach the privileged helper ({reason}), so nothing can be installed"
-msgstr "niemahčyma dasiahnuć pryvilejavanaha srodku ({reason}), tamu ničoha nielha ŭstalavać"
+msgstr ""
+"niemahčyma dasiahnuć pryvilejavanaha srodku ({reason}), tamu ničoha nielha "
+"ŭstalavać"
 
 msgid "The system helper is unavailable."
 msgstr "Sistemny dapamožnik niedastupny."
 
 msgid "Invalid reply from the system helper."
 msgstr "Niapravilny adkaz ad sistemnaha dapamožnika."
+
+msgid "done"
+msgstr "hatova"
+
+msgid "the helper gave no reason"
+msgstr "dapamožnik nie daŭ pryčyny"
 
 msgid "no system flatpak applications to update"
 msgstr "niama sistemnych flatpak-prahram dla abnaŭlennia"
@@ -802,7 +965,121 @@ msgstr[2] "Abnoŭlena {count} sistemnaja prahrama flatpak"
 msgid ""
 "{bus} is not on the system bus: install uflinux-software-system to make "
 "changes"
-msgstr "{bus} nie znachodzicca ŭ sistemnaj šynie: ustalajcie uflinux-software-system, kab unosić zmieny"
+msgstr ""
+"{bus} nie znachodzicca ŭ sistemnaj šynie: ustalajcie uflinux-software-"
+"system, kab unosić zmieny"
+
+msgid "the authentication was declined, so nothing was changed"
+msgstr "pacviardžennie adchiłiena, tamu ničoha nie zmieniena"
+
+msgid "running apk"
+msgstr "vykanannie apk"
+
+msgid "opening installation file"
+msgstr "adkryccio fajła ŭstanoŭki"
+
+msgid "reading file information"
+msgstr "čytannie zviestak pra fajł"
+
+msgid "creating package snapshot"
+msgstr "stvarennie znimka pakieta"
+
+msgid "There is not enough space to stage this APK."
+msgstr "Niedastatkova miesca, kab padrychtavac hety APK."
+
+msgid "reading package bytes"
+msgstr "čytannie bajtaŭ pakieta"
+
+msgid "staging package bytes"
+msgstr "padrychtoŭka bajtaŭ pakieta"
+
+msgid "finishing package snapshot"
+msgstr "zaviaršennie znimka pakieta"
+
+msgid "reading Flatpak reference"
+msgstr "čytannie spasyłki Flatpak"
+
+msgid "running apk verify"
+msgstr "vykanannie apk verify"
+
+msgid "checking package integrity"
+msgstr "pravierka cełasnasci pakieta"
+
+msgid "reading APK metadata"
+msgstr "čytannie mietadanych APK"
+
+msgid "decoding APK metadata"
+msgstr "dekadziravannie mietadanych APK"
+
+msgid "This file is not a single Alpine package."
+msgstr "Hety fajł nie z'jaŭłiajecca adnym pakietam Alpine."
+
+msgid "creating the directory for the store's files"
+msgstr "stvarennie katałoha dłia fajłaŭ kramy"
+
+msgid "opening a temporary file"
+msgstr "adkryccio časovanaha fajła"
+
+msgid "writing a temporary file"
+msgstr "zapis časovanaha fajła"
+
+msgid "flushing a temporary file"
+msgstr "ačystka časovanaha fajła"
+
+msgid "replacing the file"
+msgstr "zamiena fajła"
+
+msgid "This operation is not authorised for the current session."
+msgstr "Hetaja apieracyja nie dazvołiena dłia biahučaj siesii."
+
+msgid "Another transaction is still running."
+msgstr "Inšaja tranzakcyja iašče vykonvajecca."
+
+#, rust-format
+msgid "No such {what}."
+msgstr "{what} nie znojdziena."
+
+msgid "Third party"
+msgstr "Staronniaja"
+
+msgid "flatpak appstream"
+msgstr "flatpak appstream"
+
+msgid "Flatpak repository descriptors must use HTTPS."
+msgstr "Deskryptary schoviščaŭ Flatpak pavinny vykarystoŭvac HTTPS."
+
+msgid ""
+"The official Flatpak source is disabled, missing, or could not be verified."
+msgstr ""
+"Aficyjnaja krynica Flatpak vykłiučana, adsutničaje abo iaje nie ŭdałosia "
+"pravieryc."
+
+msgid ""
+"An app or runtime would come from a Flatpak source outside the official list."
+msgstr ""
+"Prahrama abo asiaroddzie vykanannia ŭziałisia b z krynicy Flatpak pa-za "
+"aficyjnym spisam."
+
+msgid "The Flatpak reference uses an unsupported repository URL."
+msgstr "Spasyłka Flatpak vykarystoŭvaje niepadtrymoŭvany URL schovišča."
+
+msgid "software cache"
+msgstr "keš prahram"
+
+msgid "catalogue"
+msgstr "katałoh"
+
+msgid "APK index"
+msgstr "indeks APK"
+
+msgid "staging APKv3 index"
+msgstr "padrychtoŭka indeksa APKv3"
+
+msgid "writing APKv3 index"
+msgstr "zapis indeksa APKv3"
+
+msgid "search index"
+msgstr "indeks pošuku"
 
 msgid "App store"
 msgstr "Krama prahram"

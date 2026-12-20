@@ -13,8 +13,100 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n == 0 || n != 1 && n % 100 "
 ">= 1 && n % 100 <= 19 ? 1 : 2);\n"
 
+msgid "Reading Flatpak sources"
+msgstr "Se citesc sursele Flatpak"
+
+msgid "Building the search index"
+msgstr "Se construiește indexul de căutare"
+
+msgid "Finishing catalogue refresh"
+msgstr "Se finalizează reîmprospătarea catalogului"
+
 msgid "every repository answered"
 msgstr "toate depozitele au răspuns"
+
+msgid "An official APK install requires plain package names."
+msgstr "Instalarea APK oficială necesită nume simple de pachete."
+
+msgid "No official APK repositories are enabled."
+msgstr "Niciun depozit APK oficial nu este activat."
+
+msgid "creating official APK repository list"
+msgstr "se creează lista de depozite APK oficiale"
+
+msgid "writing official APK repository list"
+msgstr "se scrie lista de depozite APK oficiale"
+
+msgid "apk is not on this system, so nothing can be installed or removed."
+msgstr ""
+"apk nu există în acest sistem, deci nu se poate instala sau elimina nimic."
+
+msgid "starting apk"
+msgstr "se pornește apk"
+
+msgid ""
+"apk was still going after half an hour and was stopped. Run it by hand to "
+"see what it is waiting for."
+msgstr ""
+"După jumătate de oră, apk încă rula și a fost oprit. Rulați-l manual pentru "
+"a vedea ce așteaptă."
+
+msgid "waiting for apk"
+msgstr "se așteaptă apk"
+
+msgid "apk"
+msgstr "apk"
+
+msgid "Another copy of the store's system service already owns its bus name."
+msgstr ""
+"O altă copie a serviciului de sistem al Magazinului deține deja numele său "
+"pe magistrală."
+
+msgid "starting the store's refresh helper"
+msgstr "se pornește utilitarul de reîmprospătare al Magazinului"
+
+msgid ""
+"The store's refresh helper stopped before it finished. Its own output says "
+"what it was fetching."
+msgstr "Utilitarul de reîmprospătare al Magazinului s-a oprit înainte de a termina. Propria sa ieșire arată ce obținea."
+
+msgid "Nothing happened."
+msgstr "Nu s-a întâmplat nimic."
+
+msgid "The answer could not be written."
+msgstr "Nu s-a putut scrie răspunsul."
+
+msgid ""
+"The store's system service has to be activated as root, because none of what "
+"it does can be done without."
+msgstr ""
+"Serviciul de sistem al Magazinului trebuie activat ca root, deoarece altfel "
+"niciuna dintre acțiunile sale nu poate fi realizată."
+
+msgid "The call came with no request in it, so nothing was changed."
+msgstr "Apelul a venit fără nicio cerere, deci nu s-a modificat nimic."
+
+msgid "That request is too large to be a list of packages."
+msgstr "Cererea este prea mare pentru a fi o listă de pachete."
+
+msgid "Invalid installation file request."
+msgstr "Cerere nevalidă de fișier de instalare."
+
+msgid "The Flatpak reference changed after review."
+msgstr "Referința Flatpak s-a modificat după verificare."
+
+msgid "creating private APK directory"
+msgstr "se creează directorul privat APK"
+
+msgid "Alpine could not verify the package signature."
+msgstr "Alpine nu a putut verifica semnătura pachetului."
+
+msgid ""
+"The bus would not say who is asking, so the refresh cannot run as anybody."
+msgstr "Magistrala nu a indicat cine face cererea, așa că reîmprospătarea nu poate fi executată în numele niciunui utilizator."
+
+msgid "The store's worker stopped while the job was running."
+msgstr "Procesul Magazinului s-a oprit în timp ce sarcina era în desfășurare."
 
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
@@ -69,6 +161,18 @@ msgstr "serverul a răspuns {status}"
 #, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "a indicat {type} în loc să trimită o imagine"
+
+msgid "creating artwork cache"
+msgstr "se creează cache-ul resurselor grafice"
+
+msgid "staging artwork"
+msgstr "se pregătesc resursele grafice"
+
+msgid "writing artwork"
+msgstr "se scriu resursele grafice"
+
+msgid "publishing artwork"
+msgstr "se publică resursele grafice"
 
 msgid "Tasks"
 msgstr "Sarcini"
@@ -248,6 +352,12 @@ msgstr "Se reîmprospătează aplicațiile instalate"
 msgid "Finishing…"
 msgstr "Se finalizează…"
 
+msgid "creating APK review directory"
+msgstr "se creează directorul de verificare APK"
+
+msgid "reading Alpine architecture"
+msgstr "se citește arhitectura Alpine"
+
 #, rust-format
 msgid "This APK is built for {architecture}."
 msgstr "Acest APK este creat pentru {architecture}."
@@ -339,7 +449,8 @@ msgid "App Overview"
 msgstr "Prezentarea aplicației"
 
 msgid "Some repositories could not be refreshed. Results may be out of date."
-msgstr "Unele depozite nu au putut fi reîmprospătate. Rezultatele pot fi depășite."
+msgstr ""
+"Unele depozite nu au putut fi reîmprospătate. Rezultatele pot fi depășite."
 
 msgid "Retry"
 msgstr "Reîncearcă"
@@ -352,7 +463,9 @@ msgstr ""
 "implicite: {reason}"
 
 msgid "The system service is unavailable. System-wide changes are disabled."
-msgstr "Serviciul de sistem nu este disponibil. Modificările la nivel de sistem sunt dezactivate."
+msgstr ""
+"Serviciul de sistem nu este disponibil. Modificările la nivel de sistem sunt "
+"dezactivate."
 
 msgid ""
 "This app is already installed or unavailable from the configured sources."
@@ -513,7 +626,9 @@ msgstr "Catalogul nu a putut fi actualizat. {reason}"
 msgid ""
 "One place for applications and system tools, whether they come from apk "
 "repositories or from flatpak."
-msgstr "Un singur loc pentru aplicații și unelte de sistem, indiferent dacă vin din depozite apk sau din flatpak."
+msgstr ""
+"Un singur loc pentru aplicații și unelte de sistem, indiferent dacă vin din "
+"depozite apk sau din flatpak."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Application"
@@ -608,7 +723,8 @@ msgid "Refresh Catalogue"
 msgstr "Reîmprospătează Catalogul"
 
 msgid "This is taking longer than usual. A mirror may be slow or offline."
-msgstr "Durează mai mult decât de obicei. O oglindă poate fi lentă sau offline."
+msgstr ""
+"Durează mai mult decât de obicei. O oglindă poate fi lentă sau offline."
 
 msgid "No applications found"
 msgstr "Nicio aplicație găsită"
@@ -644,7 +760,9 @@ msgstr "Catalogul nu a fost încă construit"
 msgid ""
 "The store reads one file that a first refresh writes. Nothing has been "
 "downloaded and nothing has been installed yet."
-msgstr "Magazinul citește un singur fișier, scris la prima reîmprospătare. Nimic nu a fost descărcat sau instalat deocamdată."
+msgstr ""
+"Magazinul citește un singur fișier, scris la prima reîmprospătare. Nimic nu "
+"a fost descărcat sau instalat deocamdată."
 
 msgid "Build the catalogue now"
 msgstr "Construiește catalogul acum"
@@ -781,6 +899,15 @@ msgstr ""
 "utilitarul de reîmprospătare nu este instalat în {path}, așa că catalogul nu "
 "poate fi recreat"
 
+msgid "starting the refresh helper"
+msgstr "se pornește utilitarul de reîmprospătare"
+
+msgid "reading refresh report"
+msgstr "se citește raportul de reîmprospătare"
+
+msgid "waiting for the refresh helper"
+msgstr "se așteaptă utilitarul de reîmprospătare"
+
 #, rust-format
 msgid "the refresh helper exited with {status}"
 msgstr "utilitarul de reîmprospătare s-a încheiat cu starea {status}"
@@ -831,6 +958,12 @@ msgstr "Utilitarul de sistem nu este disponibil."
 msgid "Invalid reply from the system helper."
 msgstr "Răspuns nevalid de la utilitarul de sistem."
 
+msgid "done"
+msgstr "gata"
+
+msgid "the helper gave no reason"
+msgstr "utilitarul nu a indicat niciun motiv"
+
 msgid "no system flatpak applications to update"
 msgstr "nu există aplicații Flatpak de sistem de actualizat"
 
@@ -848,6 +981,118 @@ msgid ""
 msgstr ""
 "{bus} nu este pe magistrala de sistem: instalează uflinux-software-system "
 "pentru a face modificări"
+
+msgid "the authentication was declined, so nothing was changed"
+msgstr "autentificarea a fost respinsă, deci nu s-a modificat nimic"
+
+msgid "running apk"
+msgstr "se rulează apk"
+
+msgid "opening installation file"
+msgstr "se deschide fișierul de instalare"
+
+msgid "reading file information"
+msgstr "se citesc informațiile despre fișier"
+
+msgid "creating package snapshot"
+msgstr "se creează instantaneul pachetului"
+
+msgid "There is not enough space to stage this APK."
+msgstr "Nu există suficient spațiu pentru a pregăti acest APK."
+
+msgid "reading package bytes"
+msgstr "se citesc octeții pachetului"
+
+msgid "staging package bytes"
+msgstr "se pregătesc octeții pachetului"
+
+msgid "finishing package snapshot"
+msgstr "se finalizează instantaneul pachetului"
+
+msgid "reading Flatpak reference"
+msgstr "se citește referința Flatpak"
+
+msgid "running apk verify"
+msgstr "se rulează apk verify"
+
+msgid "checking package integrity"
+msgstr "se verifică integritatea pachetului"
+
+msgid "reading APK metadata"
+msgstr "se citesc metadatele APK"
+
+msgid "decoding APK metadata"
+msgstr "se decodifică metadatele APK"
+
+msgid "This file is not a single Alpine package."
+msgstr "Acest fișier nu este un singur pachet Alpine."
+
+msgid "creating the directory for the store's files"
+msgstr "se creează directorul pentru fișierele Magazinului"
+
+msgid "opening a temporary file"
+msgstr "se deschide un fișier temporar"
+
+msgid "writing a temporary file"
+msgstr "se scrie un fișier temporar"
+
+msgid "flushing a temporary file"
+msgstr "se golește fișierul temporar"
+
+msgid "replacing the file"
+msgstr "se înlocuiește fișierul"
+
+msgid "This operation is not authorised for the current session."
+msgstr "Această operație nu este autorizată pentru sesiunea curentă."
+
+msgid "Another transaction is still running."
+msgstr "O altă tranzacție este încă în curs de execuție."
+
+#, rust-format
+msgid "No such {what}."
+msgstr "Nu există: {what}."
+
+msgid "Third party"
+msgstr "Terță parte"
+
+msgid "flatpak appstream"
+msgstr "flatpak appstream"
+
+msgid "Flatpak repository descriptors must use HTTPS."
+msgstr "Descriptorii de depozite Flatpak trebuie să utilizeze HTTPS."
+
+msgid ""
+"The official Flatpak source is disabled, missing, or could not be verified."
+msgstr ""
+"Sursa Flatpak oficială este dezactivată, lipsește sau nu a putut fi "
+"verificată."
+
+msgid ""
+"An app or runtime would come from a Flatpak source outside the official list."
+msgstr ""
+"O aplicație sau un runtime ar proveni dintr-o sursă Flatpak din afara listei "
+"oficiale."
+
+msgid "The Flatpak reference uses an unsupported repository URL."
+msgstr "Referința Flatpak utilizează un URL de depozit care nu este acceptat."
+
+msgid "software cache"
+msgstr "cache software"
+
+msgid "catalogue"
+msgstr "catalog"
+
+msgid "APK index"
+msgstr "APK index"
+
+msgid "staging APKv3 index"
+msgstr "se pregătește indexul APKv3"
+
+msgid "writing APKv3 index"
+msgstr "se scrie indexul APKv3"
+
+msgid "search index"
+msgstr "index de căutare"
 
 msgid "App store"
 msgstr "Magazin de aplicații"

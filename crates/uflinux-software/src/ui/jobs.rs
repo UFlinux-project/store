@@ -279,7 +279,7 @@ impl Jobs {
                     match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| work(progress)))
                     {
                         Ok(Ok(words)) => (true, words),
-                        Ok(Err(error)) => (false, error.message()),
+                        Ok(Err(error)) => (false, error.message_in(crate::tr)),
                         Err(_) => (false, crate::tr("The operation stopped unexpectedly.")),
                     };
                 sender.send(Message::Done(serial, ok, words));

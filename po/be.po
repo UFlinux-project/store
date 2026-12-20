@@ -13,8 +13,97 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 "
 ">= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 1 : 2;\n"
 
+msgid "Reading Flatpak sources"
+msgstr "Чытанне крыніц Flatpak"
+
+msgid "Building the search index"
+msgstr "Пабудова пошукавага індексу"
+
+msgid "Finishing catalogue refresh"
+msgstr "Завяршэнне абнаўлення каталога"
+
 msgid "every repository answered"
 msgstr "кожны рэпазіторый адказаў"
+
+msgid "An official APK install requires plain package names."
+msgstr "Афіцыйная ўстаноўка APK патрабуе простыя назвы пакетаў."
+
+msgid "No official APK repositories are enabled."
+msgstr "Ніякія афіцыйныя сховішчы APK не ўключаны."
+
+msgid "creating official APK repository list"
+msgstr "стварэнне спісу афіцыйных сховішчаў APK"
+
+msgid "writing official APK repository list"
+msgstr "запіс спісу афіцыйных сховішчаў APK"
+
+msgid "apk is not on this system, so nothing can be installed or removed."
+msgstr "apk няма на гэтай сістэме, таму нічога нельга ўсталяваць або выдаліць."
+
+msgid "starting apk"
+msgstr "запуск apk"
+
+msgid ""
+"apk was still going after half an hour and was stopped. Run it by hand to "
+"see what it is waiting for."
+msgstr ""
+"apk усё яшчэ працаваў праз паўгадзіны і быў спынены. Запусціце яго ўручную, "
+"каб убачыць, чаго ён чакае."
+
+msgid "waiting for apk"
+msgstr "чаканне apk"
+
+msgid "apk"
+msgstr "apk"
+
+msgid "Another copy of the store's system service already owns its bus name."
+msgstr "Іншая копія сістэмнай службы крамы ўжо валодае гэтым імем у шине."
+
+msgid "starting the store's refresh helper"
+msgstr "запуск дапаможніка абнаўлення крамы"
+
+msgid ""
+"The store's refresh helper stopped before it finished. Its own output says "
+"what it was fetching."
+msgstr "Дапаможнік абнаўлення крамы спыніўся, не скончыўшы працу. Яго ўласная вывеска паказвае, што ён спампоўваў."
+
+msgid "Nothing happened."
+msgstr "Нічога не адбылося."
+
+msgid "The answer could not be written."
+msgstr "Адказ не ўдалося запісаць."
+
+msgid ""
+"The store's system service has to be activated as root, because none of what "
+"it does can be done without."
+msgstr ""
+"Сістэмную службу крамы трэба запускаць ад root, таму што нічога з таго, што "
+"яна робіць, без гэтага нельга."
+
+msgid "The call came with no request in it, so nothing was changed."
+msgstr "Выклік не ўтрымліваў запыту, таму нічога не змянілася."
+
+msgid "That request is too large to be a list of packages."
+msgstr "Гэты запыт занадта вялікі, каб быць спісам пакетаў."
+
+msgid "Invalid installation file request."
+msgstr "Няправільны запыт на файл усталявання."
+
+msgid "The Flatpak reference changed after review."
+msgstr "Спасылка Flatpak змянілася пасля праверкі."
+
+msgid "creating private APK directory"
+msgstr "стварэнне прыватнага каталога APK"
+
+msgid "Alpine could not verify the package signature."
+msgstr "Alpine не змог праверыць подпіс пакета."
+
+msgid ""
+"The bus would not say who is asking, so the refresh cannot run as anybody."
+msgstr "Шына не паведаміла, хто робіць запыт, таму абнаўленне немагчыма запусціць ад імя любога карыстальніка."
+
+msgid "The store's worker stopped while the job was running."
+msgstr "Работнік крамы спыніўся падчас выканання задачы."
 
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
@@ -67,6 +156,18 @@ msgstr "сервер адказаў {status}"
 #, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "паказаў {type} замест таго каб даслаць выяву"
+
+msgid "creating artwork cache"
+msgstr "стварэнне кэшу ілюстрацый"
+
+msgid "staging artwork"
+msgstr "падрыхтоўка ілюстрацый"
+
+msgid "writing artwork"
+msgstr "запіс ілюстрацый"
+
+msgid "publishing artwork"
+msgstr "публікацыя ілюстрацый"
 
 msgid "Tasks"
 msgstr "Заданні"
@@ -245,6 +346,12 @@ msgstr "Абнаўленне ўсталяваных праграм"
 msgid "Finishing…"
 msgstr "Завяршэнне…"
 
+msgid "creating APK review directory"
+msgstr "стварэнне каталога праверкі APK"
+
+msgid "reading Alpine architecture"
+msgstr "чытанне архітэктуры Alpine"
+
 #, rust-format
 msgid "This APK is built for {architecture}."
 msgstr "Гэты APK сабраны для {architecture}."
@@ -335,7 +442,8 @@ msgid "App Overview"
 msgstr "Агляд праграмы"
 
 msgid "Some repositories could not be refreshed. Results may be out of date."
-msgstr "Некаторыя рэпазіторыі не ўдалося абнавіць. Вынікі могуць быць састарэлымі."
+msgstr ""
+"Некаторыя рэпазіторыі не ўдалося абнавіць. Вынікі могуць быць састарэлымі."
 
 msgid "Retry"
 msgstr "Паўтарыць"
@@ -508,7 +616,9 @@ msgstr "Не ўдалося абнавіць каталог. {reason}"
 msgid ""
 "One place for applications and system tools, whether they come from apk "
 "repositories or from flatpak."
-msgstr "Адно месца для праграм і сістэмных сродкаў, няхай яны з рэпазіторыяў apk ці з flatpak."
+msgstr ""
+"Адно месца для праграм і сістэмных сродкаў, няхай яны з рэпазіторыяў apk ці "
+"з flatpak."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Application"
@@ -603,7 +713,9 @@ msgid "Refresh Catalogue"
 msgstr "Абнавіць каталог"
 
 msgid "This is taking longer than usual. A mirror may be slow or offline."
-msgstr "Гэта доўжыцца даўжэй, чым звычайна. Люстэрка можа павольна адказваць або быць недаступным."
+msgstr ""
+"Гэта доўжыцца даўжэй, чым звычайна. Люстэрка можа павольна адказваць або "
+"быць недаступным."
 
 msgid "No applications found"
 msgstr "Праграмы не знойдзены"
@@ -640,7 +752,9 @@ msgstr "Каталог яшчэ не створаны"
 msgid ""
 "The store reads one file that a first refresh writes. Nothing has been "
 "downloaded and nothing has been installed yet."
-msgstr "Крама чытае адзін файл, які запісвае першае абнаўленне. Пакуль нічога не спампоўана і нічога не ўсталявана."
+msgstr ""
+"Крама чытае адзін файл, які запісвае першае абнаўленне. Пакуль нічога не "
+"спампоўана і нічога не ўсталявана."
 
 msgid "Build the catalogue now"
 msgstr "Стварыць каталог зараз"
@@ -774,6 +888,15 @@ msgid ""
 msgstr ""
 "сродкак абнаўлення не ўсталяваны па {path}, таму каталог нельга перабудаваць"
 
+msgid "starting the refresh helper"
+msgstr "запуск дапаможніка абнаўлення"
+
+msgid "reading refresh report"
+msgstr "чытанне справаздачы аб абнаўленні"
+
+msgid "waiting for the refresh helper"
+msgstr "чаканне дапаможніка абнаўлення"
+
 #, rust-format
 msgid "the refresh helper exited with {status}"
 msgstr "сродкак абнаўлення выйшаў са {status}"
@@ -823,6 +946,12 @@ msgstr "Сістэмны дапаможнік недаступны."
 msgid "Invalid reply from the system helper."
 msgstr "Няправільны адказ ад сістэмнага дапаможніка."
 
+msgid "done"
+msgstr "гатова"
+
+msgid "the helper gave no reason"
+msgstr "дапаможнік не даў прычыны"
+
 msgid "no system flatpak applications to update"
 msgstr "няма сістэмных flatpak-праграм для абнаўлення"
 
@@ -840,6 +969,117 @@ msgid ""
 msgstr ""
 "{bus} не знаходзіцца ў сістэмнай шыне: усталяйце uflinux-software-system, "
 "каб уносіць змены"
+
+msgid "the authentication was declined, so nothing was changed"
+msgstr "пацвярджэнне адхілена, таму нічога не зменена"
+
+msgid "running apk"
+msgstr "выкананне apk"
+
+msgid "opening installation file"
+msgstr "адкрыццё файла ўстаноўкі"
+
+msgid "reading file information"
+msgstr "чытанне звестак пра файл"
+
+msgid "creating package snapshot"
+msgstr "стварэнне знімка пакета"
+
+msgid "There is not enough space to stage this APK."
+msgstr "Недастаткова месца, каб падрыхтаваць гэты APK."
+
+msgid "reading package bytes"
+msgstr "чытанне байтаў пакета"
+
+msgid "staging package bytes"
+msgstr "падрыхтоўка байтаў пакета"
+
+msgid "finishing package snapshot"
+msgstr "завяршэнне знімка пакета"
+
+msgid "reading Flatpak reference"
+msgstr "чытанне спасылкі Flatpak"
+
+msgid "running apk verify"
+msgstr "выкананне apk verify"
+
+msgid "checking package integrity"
+msgstr "праверка цэласнасці пакета"
+
+msgid "reading APK metadata"
+msgstr "чытанне метаданых APK"
+
+msgid "decoding APK metadata"
+msgstr "дэкадзіраванне метаданых APK"
+
+msgid "This file is not a single Alpine package."
+msgstr "Гэты файл не з'яўляецца адным пакетам Alpine."
+
+msgid "creating the directory for the store's files"
+msgstr "стварэнне каталога для файлаў крамы"
+
+msgid "opening a temporary file"
+msgstr "адкрыццё часованага файла"
+
+msgid "writing a temporary file"
+msgstr "запіс часованага файла"
+
+msgid "flushing a temporary file"
+msgstr "ачыстка часованага файла"
+
+msgid "replacing the file"
+msgstr "замена файла"
+
+msgid "This operation is not authorised for the current session."
+msgstr "Гэтая аперацыя не дазволена для бягучай сесіі."
+
+msgid "Another transaction is still running."
+msgstr "Іншая транзакцыя яшчэ выконваецца."
+
+#, rust-format
+msgid "No such {what}."
+msgstr "{what} не знойдзена."
+
+msgid "Third party"
+msgstr "Старонняя"
+
+msgid "flatpak appstream"
+msgstr "flatpak appstream"
+
+msgid "Flatpak repository descriptors must use HTTPS."
+msgstr "Дэскрыптары сховішчаў Flatpak павінны выкарыстоўваць HTTPS."
+
+msgid ""
+"The official Flatpak source is disabled, missing, or could not be verified."
+msgstr ""
+"Афіцыйная крыніца Flatpak выключана, адсутнічае або яе не ўдалося праверыць."
+
+msgid ""
+"An app or runtime would come from a Flatpak source outside the official list."
+msgstr ""
+"Праграма або асяроддзе выканання ўзяліся б з крыніцы Flatpak па-за афіцыйным "
+"спісам."
+
+msgid "The Flatpak reference uses an unsupported repository URL."
+msgstr "Спасылка Flatpak выкарыстоўвае непадтрымоўваны URL сховішча."
+
+msgid "software cache"
+msgstr "кэш праграм"
+
+msgid "catalogue"
+msgstr "каталог"
+
+msgid "APK index"
+msgstr "індэкс APK"
+
+msgid "staging APKv3 index"
+msgstr "падрыхтоўка індэкса APKv3"
+
+msgid "writing APKv3 index"
+msgstr "запіс індэкса APKv3"
+
+msgid "search index"
+msgstr "індэкс пошуку"
 
 msgid "App store"
 msgstr "Крама праграм"

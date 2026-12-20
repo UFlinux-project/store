@@ -228,7 +228,7 @@ fn run_with(options: &[&str], mut progress: impl FnMut(String)) -> Result<Report
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
         .spawn()
-        .map_err(|error| Error::io("starting the refresh helper", error))?;
+        .map_err(|error| Error::io(ufstore_core::mark("starting the refresh helper"), error))?;
     let mut stdout = child.stdout.take().expect("piped stdout");
     let stderr = child.stderr.take().expect("piped stderr");
     let (text, stderr) = std::thread::scope(|scope| {
@@ -242,7 +242,7 @@ fn run_with(options: &[&str], mut progress: impl FnMut(String)) -> Result<Report
             .map_while(std::result::Result::ok)
         {
             if let Some(step) = line.strip_prefix("store-progress: ") {
-                progress(step.to_owned());
+                progress(crate::tr(step));
             } else {
                 errors.push(line);
             }
@@ -252,10 +252,11 @@ fn run_with(options: &[&str], mut progress: impl FnMut(String)) -> Result<Report
             errors.join("\n"),
         )
     });
-    let text = text.map_err(|error| Error::io("reading refresh report", error))?;
+    let text =
+        text.map_err(|error| Error::io(ufstore_core::mark("reading refresh report"), error))?;
     let status = child
         .wait()
-        .map_err(|error| Error::io("waiting for the refresh helper", error))?;
+        .map_err(|error| Error::io(ufstore_core::mark("waiting for the refresh helper"), error))?;
     let mut report = parse(&text)?;
     if !status.success() && report.failures().next().is_none() {
         // Non-zero with nothing named: the helper itself failed, and whatever it printed is

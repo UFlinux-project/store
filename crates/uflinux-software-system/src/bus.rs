@@ -118,9 +118,9 @@ pub fn request_name(connection: &gio::DBusConnection, name: &str) -> Result<()> 
             message: error.message().to_string(),
         })?;
     if reply.get::<(u32,)>() != Some((1,)) {
-        return Err(Error::unsupported(
+        return Err(Error::unsupported(ufstore_core::mark(
             "Another copy of the store's system service already owns its bus name.",
-        ));
+        )));
     }
     Ok(())
 }

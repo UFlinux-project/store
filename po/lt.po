@@ -14,8 +14,99 @@ msgstr ""
 "19) ? 0 : n % 10 >= 2 && n % 10 <= 9 && (n % 100 < 11 || n % 100 > 19) ? 1 : "
 "2;\n"
 
+msgid "Reading Flatpak sources"
+msgstr "Flatpak nuorodos skaitymas"
+
+msgid "Building the search index"
+msgstr "Kuriamas paieškos indeksas"
+
+msgid "Finishing catalogue refresh"
+msgstr "Užbaigiamas katalogo atnaujinimas"
+
 msgid "every repository answered"
 msgstr "visi saugyklos atsakė"
+
+msgid "An official APK install requires plain package names."
+msgstr "Oficialiam APK diegimui reikia paprastų paketų pavadinimų."
+
+msgid "No official APK repositories are enabled."
+msgstr "Nėra įjungta jokių oficialių APK saugyklų."
+
+msgid "creating official APK repository list"
+msgstr "oficialių APK saugyklų sąrašo kūrimas"
+
+msgid "writing official APK repository list"
+msgstr "oficialių APK saugyklų sąrašo įrašymas"
+
+msgid "apk is not on this system, so nothing can be installed or removed."
+msgstr "šioje sistemoje nėra apk, todėl nieko įdiegti ar pašalinti negalima."
+
+msgid "starting apk"
+msgstr "apk paleidimas"
+
+msgid ""
+"apk was still going after half an hour and was stopped. Run it by hand to "
+"see what it is waiting for."
+msgstr ""
+"apk po pusės valandos vis dar veikė, todėl buvo sustabdytas. Paleiskite jį "
+"rankiniu būdu ir pamatysite, ko jis laukia."
+
+msgid "waiting for apk"
+msgstr "laukiama apk"
+
+msgid "apk"
+msgstr "apk"
+
+msgid "Another copy of the store's system service already owns its bus name."
+msgstr ""
+"Kita parduotuvės sistemos tarnybos kopija jau perėmė jos magistralės "
+"pavadinimą."
+
+msgid "starting the store's refresh helper"
+msgstr "parduotuvės atnaujinimo pagalbinės programos paleidimas"
+
+msgid ""
+"The store's refresh helper stopped before it finished. Its own output says "
+"what it was fetching."
+msgstr "Parduotuvės atnaujinimo pagalbinė programa sustojo nebaigusi. Jos pačios išvestis rodo, ką ji tuo metu siuntėsi."
+
+msgid "Nothing happened."
+msgstr "Nieko neįvyko."
+
+msgid "The answer could not be written."
+msgstr "Atsakymo įrašyti nepavyko."
+
+msgid ""
+"The store's system service has to be activated as root, because none of what "
+"it does can be done without."
+msgstr ""
+"Parduotuvės sistemos tarnyba turi būti aktyvuota kaip root, nes nė vieno jos "
+"veiksmo be to padaryti negalima."
+
+msgid "The call came with no request in it, so nothing was changed."
+msgstr "Iškvietimas atėjo be užklausos, todėl jokių pakeitimų nepadarita."
+
+msgid "That request is too large to be a list of packages."
+msgstr "Ši užklausa per didelė, kad būtų paketu sąrašas."
+
+msgid "Invalid installation file request."
+msgstr "Netinkama diegimo failo užklausa."
+
+msgid "The Flatpak reference changed after review."
+msgstr "Flatpak nuoroda po peržiūros pasikeitė."
+
+msgid "creating private APK directory"
+msgstr "privataus APK katalogo kūrimas"
+
+msgid "Alpine could not verify the package signature."
+msgstr "Alpine nepavyko patvirtinti pakuotės parašo."
+
+msgid ""
+"The bus would not say who is asking, so the refresh cannot run as anybody."
+msgstr "Magistralė nepasakė, kas prašo, todėl atnaujinimas negali vykti jokio naudotojo vardu."
+
+msgid "The store's worker stopped while the job was running."
+msgstr "Parduotuvės procesas sustojo, kai darbas buvo vykdomas."
 
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
@@ -70,6 +161,18 @@ msgstr "serveris atsakė {status}"
 #, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "nurodė {type} užuot atsiuntęs atvaizdą"
+
+msgid "creating artwork cache"
+msgstr "grafikos podėlio kūrimas"
+
+msgid "staging artwork"
+msgstr "grafikos laikinasis talpinimas"
+
+msgid "writing artwork"
+msgstr "grafikos įrašymas"
+
+msgid "publishing artwork"
+msgstr "grafikos skelbimas"
 
 msgid "Tasks"
 msgstr "Užduotys"
@@ -248,6 +351,12 @@ msgstr "Atnaujinami įdiegti programos"
 
 msgid "Finishing…"
 msgstr "Baigiama…"
+
+msgid "creating APK review directory"
+msgstr "APK peržiūros katalogo kūrimas"
+
+msgid "reading Alpine architecture"
+msgstr "Alpine architektūros skaitymas"
 
 #, rust-format
 msgid "This APK is built for {architecture}."
@@ -512,7 +621,9 @@ msgstr "Nepavyko atnaujinti katalogo. {reason}"
 msgid ""
 "One place for applications and system tools, whether they come from apk "
 "repositories or from flatpak."
-msgstr "Viena vieta programėlėms ir sistemos įrankiams, nesvarbu, ar jie iš apk saugyklų, ar iš flatpak."
+msgstr ""
+"Viena vieta programėlėms ir sistemos įrankiams, nesvarbu, ar jie iš apk "
+"saugyklų, ar iš flatpak."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Application"
@@ -607,7 +718,8 @@ msgid "Refresh Catalogue"
 msgstr "Atnaujinti katalogą"
 
 msgid "This is taking longer than usual. A mirror may be slow or offline."
-msgstr "Užtrunkama ilgiau nei įprastai. Veidrodis gali būti lėtas arba nepasiekiamas."
+msgstr ""
+"Užtrunkama ilgiau nei įprastai. Veidrodis gali būti lėtas arba nepasiekiamas."
 
 msgid "No applications found"
 msgstr "Programų nerasta"
@@ -641,7 +753,9 @@ msgstr "Katalogas dar nebuvo sukurtas"
 msgid ""
 "The store reads one file that a first refresh writes. Nothing has been "
 "downloaded and nothing has been installed yet."
-msgstr "Parduotuvė skaito vieną failą, kurį sukuria pirmas atnaujinimas. Dar niekas neatsisiųsta ir neįdiegta."
+msgstr ""
+"Parduotuvė skaito vieną failą, kurį sukuria pirmas atnaujinimas. Dar niekas "
+"neatsisiųsta ir neįdiegta."
 
 msgid "Build the catalogue now"
 msgstr "Sukurti katalogą dabar"
@@ -780,6 +894,15 @@ msgstr ""
 "atnaujinimo pagalbinė programa neįdiegta į {path}, todėl katalogo negalima "
 "atkurti"
 
+msgid "starting the refresh helper"
+msgstr "atnaujinimo pagalbinės programos paleidimas"
+
+msgid "reading refresh report"
+msgstr "atnaujinimo ataskaitos skaitymas"
+
+msgid "waiting for the refresh helper"
+msgstr "laukiama atnaujinimo pagalbinės programos"
+
 #, rust-format
 msgid "the refresh helper exited with {status}"
 msgstr "atnaujinimo pagalbinė programa baigė darbą su {status}"
@@ -829,6 +952,12 @@ msgstr "Sistemos pagalbininkas nepasiekiamas."
 msgid "Invalid reply from the system helper."
 msgstr "Neteisingas atsakymas iš sistemos pagalbininko."
 
+msgid "done"
+msgstr "atlikta"
+
+msgid "the helper gave no reason"
+msgstr "pagalbinė programa nepateikė priežasties"
+
 msgid "no system flatpak applications to update"
 msgstr "nėra atnaujintinų sistemos flatpak programų"
 
@@ -846,6 +975,117 @@ msgid ""
 msgstr ""
 "{bus} nėra sistemos magistralėje: įdiekite uflinux-software-system, kad "
 "galėtumėte keisti"
+
+msgid "the authentication was declined, so nothing was changed"
+msgstr "autentifikavimas atmestas, todėl jokių pakeitimų nepadarita"
+
+msgid "running apk"
+msgstr "apk vykdymas"
+
+msgid "opening installation file"
+msgstr "diegimo failo atidarymas"
+
+msgid "reading file information"
+msgstr "failo informacijos skaitymas"
+
+msgid "creating package snapshot"
+msgstr "pakuotės momentinės nuotraukos kūrimas"
+
+msgid "There is not enough space to stage this APK."
+msgstr "Nepakanka vietos šiai APK laikinai patalpinti."
+
+msgid "reading package bytes"
+msgstr "pakuotės baitų skaitymas"
+
+msgid "staging package bytes"
+msgstr "pakuotės baitų laikinasis talpinimas"
+
+msgid "finishing package snapshot"
+msgstr "pakuotės momentinės nuotraukos užbaigimas"
+
+msgid "reading Flatpak reference"
+msgstr "Flatpak nuorodos skaitymas"
+
+msgid "running apk verify"
+msgstr "apk verify vykdymas"
+
+msgid "checking package integrity"
+msgstr "pakuotės vientisumo tikrinimas"
+
+msgid "reading APK metadata"
+msgstr "APK metaduomenų skaitymas"
+
+msgid "decoding APK metadata"
+msgstr "APK metaduomenų dešifravimas"
+
+msgid "This file is not a single Alpine package."
+msgstr "Šis failas nėra viena Alpine pakuotė."
+
+msgid "creating the directory for the store's files"
+msgstr "parduotuvės failų katalogo kūrimas"
+
+msgid "opening a temporary file"
+msgstr "laikinojo failo atidarymas"
+
+msgid "writing a temporary file"
+msgstr "laikinojo failo įrašymas"
+
+msgid "flushing a temporary file"
+msgstr "laikinojo failo duomenų įrašymas į diską"
+
+msgid "replacing the file"
+msgstr "failo keitimas"
+
+msgid "This operation is not authorised for the current session."
+msgstr "Šiam veiksmui dabartinėje sesijoje leidimo nėra."
+
+msgid "Another transaction is still running."
+msgstr "Vis dar vykdoma kita transakcija."
+
+#, rust-format
+msgid "No such {what}."
+msgstr "{what} nėra."
+
+msgid "Third party"
+msgstr "Trečioji šalis"
+
+msgid "flatpak appstream"
+msgstr "flatpak appstream"
+
+msgid "Flatpak repository descriptors must use HTTPS."
+msgstr "Flatpak saugyklų aprašai privalo naudoti HTTPS."
+
+msgid ""
+"The official Flatpak source is disabled, missing, or could not be verified."
+msgstr ""
+"Oficialus Flatpak šaltinis išjungtas, nerastas arba jo nepavyko patvirtinti."
+
+msgid ""
+"An app or runtime would come from a Flatpak source outside the official list."
+msgstr ""
+"Programa arba vykdymo aplinka bus gauta iš Flatpak šaltinio, esančio ne "
+"oficialiame sąraše."
+
+msgid "The Flatpak reference uses an unsupported repository URL."
+msgstr "Flatpak nuoroda naudoja nepalaikomą saugyklos URL."
+
+msgid "software cache"
+msgstr "programinės įrangos podėlis"
+
+msgid "catalogue"
+msgstr "katalogas"
+
+msgid "APK index"
+msgstr "APK indeksas"
+
+msgid "staging APKv3 index"
+msgstr "APKv3 indekso laikinasis talpinimas"
+
+msgid "writing APKv3 index"
+msgstr "APKv3 indekso įrašymas"
+
+msgid "search index"
+msgstr "paieškos indeksas"
 
 msgid "App store"
 msgstr "Programų parduotuvė"

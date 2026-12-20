@@ -26,6 +26,7 @@ pub use apkversion::ApkVersion;
 pub use cancel::Cancel;
 pub use error::Error;
 pub use error::Result;
+pub use error::mark;
 pub use ids::ComponentId;
 pub use ids::casefold_key;
 pub use prefs::Preferences;

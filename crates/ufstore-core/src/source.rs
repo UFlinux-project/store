@@ -61,7 +61,7 @@ impl Origin {
             Self::Alpine => "Alpine Linux",
             Self::Flathub => "Flathub",
             Self::Flatpark => "FlatPark",
-            Self::ThirdParty => "Third party",
+            Self::ThirdParty => crate::mark("Third party"),
         }
     }
 

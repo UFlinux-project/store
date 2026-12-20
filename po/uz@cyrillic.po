@@ -12,8 +12,101 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Reading Flatpak sources"
+msgstr "Флатпак ҳаволасини ўқиш"
+
+msgid "Building the search index"
+msgstr "Қидирув индексини қуриш"
+
+msgid "Finishing catalogue refresh"
+msgstr "Каталогни йангилашни йакунлаш"
+
 msgid "every repository answered"
 msgstr "ҳар bir repozitoriy javob berdi"
+
+msgid "An official APK install requires plain package names."
+msgstr "Расмий АПК ўрнатиш учун фақат пакет номлари керак."
+
+msgid "No official APK repositories are enabled."
+msgstr "Ҳеч бир расмий АПК репозиторийаси йоқилмаган."
+
+msgid "creating official APK repository list"
+msgstr "расмий АПК репозиторийалари рўйхатини йаратиш"
+
+msgid "writing official APK repository list"
+msgstr "расмий АПК репозиторийалари рўйхатини йозиш"
+
+msgid "apk is not on this system, so nothing can be installed or removed."
+msgstr ""
+"апк ушбу тизимда йўқ, шунинг учун ҳеч нарса ўрнатиб йоки олиб ташлаб "
+"бўлмайди."
+
+msgid "starting apk"
+msgstr "апк ни ишга тушириш"
+
+msgid ""
+"apk was still going after half an hour and was stopped. Run it by hand to "
+"see what it is waiting for."
+msgstr ""
+"апк йарим соатдан кейин ҳам ишламоқда еди ва тўхтатилди. Нима кутайотганини "
+"кўриш учун уни қўлда ишга туширинг."
+
+msgid "waiting for apk"
+msgstr "апк ни кутиш"
+
+msgid "apk"
+msgstr "апк"
+
+msgid "Another copy of the store's system service already owns its bus name."
+msgstr ""
+"Дўкон тизим хизматининг йана бир нусқаси аллақачон унинг автобус номини "
+"егаллаб турибди."
+
+msgid "starting the store's refresh helper"
+msgstr "дўконнинг йангилаш йордамчисини ишга тушириш"
+
+msgid ""
+"The store's refresh helper stopped before it finished. Its own output says "
+"what it was fetching."
+msgstr "Дўконнинг йангилаш йордамчиси йакунланмай тўхтади. Унинг ўзи чиқарган хабар нимани олайотганини кўрсатади."
+
+msgid "Nothing happened."
+msgstr "Ҳеч нарса бўлмади."
+
+msgid "The answer could not be written."
+msgstr "Жавобни йозиб бўлмади."
+
+msgid ""
+"The store's system service has to be activated as root, because none of what "
+"it does can be done without."
+msgstr ""
+"Дўконнинг тизим хизмати роот сифатида фаоллаштирилиши керак, чунки унинг "
+"бирор ишини ҳам унсиз бажариб бўлмайди."
+
+msgid "The call came with no request in it, so nothing was changed."
+msgstr "Қўнғироқ сўровсиз келди, шунинг учун ҳеч нарса ўзгармади."
+
+msgid "That request is too large to be a list of packages."
+msgstr "Бу сўров пакетлар рўйхати бўлиши учун жуда катта."
+
+msgid "Invalid installation file request."
+msgstr "Ўрнатиш файли сўрови нотўғри."
+
+msgid "The Flatpak reference changed after review."
+msgstr "Флатпак ҳаволаси кўрикдан сўнг ўзгарди."
+
+msgid "creating private APK directory"
+msgstr "шахсий АПК каталогини йаратиш"
+
+msgid "Alpine could not verify the package signature."
+msgstr "Алпине пакет имзосини тасдиқлай олмади."
+
+msgid ""
+"The bus would not say who is asking, so the refresh cannot run as anybody."
+msgstr "Автобус ким мурожаат қилайотганини айтмади, шунинг учун йангилашни ҳеч қандай фойдаланувчи номидан бажариб бўлмайди."
+
+msgid "The store's worker stopped while the job was running."
+msgstr "Дўконнинг ишчи жарайони вазифа бажарилайотганда тўхтади."
 
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
@@ -44,17 +137,22 @@ msgstr ""
 
 #, rust-format
 msgid "This store shows one application at a time, so {list} was left closed."
-msgstr "Бу дўкон бир вақтда фақат битта иловани кўрсатади, шу сабабли {list} ёпиқ қолдирилди."
+msgstr ""
+"Бу дўкон бир вақтда фақат битта иловани кўрсатади, шу сабабли {list} ёпиқ "
+"қолдирилди."
 
 #, rust-format
 msgid "{word} is not an option this store has; --help lists the ones it does."
-msgstr "{word} бу дўкондаги параметр эмас; мавжуд параметрлар --help да келтирилган."
+msgstr ""
+"{word} бу дўкондаги параметр эмас; мавжуд параметрлар --help да келтирилган."
 
 #, rust-format
 msgid ""
 "{flag} names an application and needs one after it, as in {flag} "
 "org.gimp.GIMP."
-msgstr "{flag} илова номини билдиради ва ундан кейин ном келиши керак, масалан, {flag} org.gimp.GIMP."
+msgstr ""
+"{flag} илова номини билдиради ва ундан кейин ном келиши керак, масалан, "
+"{flag} org.gimp.GIMP."
 
 #, rust-format
 msgid "the server answered {status}"
@@ -63,6 +161,18 @@ msgstr "сервер жавоби: {status}"
 #, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "расм юбориш ўрнига {type} деди"
+
+msgid "creating artwork cache"
+msgstr "тасвирлар кешини йаратиш"
+
+msgid "staging artwork"
+msgstr "тасвирларни таййорлаш"
+
+msgid "writing artwork"
+msgstr "тасвирларни йозиш"
+
+msgid "publishing artwork"
+msgstr "тасвирларни елон қилиш"
 
 msgid "Tasks"
 msgstr "Вазифалар"
@@ -241,6 +351,12 @@ msgstr "Ўрнатилган иловаларни янгилаш"
 msgid "Finishing…"
 msgstr "Якунланмоқда…"
 
+msgid "creating APK review directory"
+msgstr "АПК кўрик каталогини йаратиш"
+
+msgid "reading Alpine architecture"
+msgstr "Алпине архитектурасини ўқиш"
+
 #, rust-format
 msgid "This APK is built for {architecture}."
 msgstr "Бу APK {architecture} учун тузилган."
@@ -251,7 +367,11 @@ msgid ""
 "Install for all users\n"
 "\n"
 "{summary}"
-msgstr "Alpine пакети {version} ({architecture})\nБарча фойдаланувчилар учун ўрнатиш\n\n{summary}"
+msgstr ""
+"Alpine пакети {version} ({architecture})\n"
+"Барча фойдаланувчилар учун ўрнатиш\n"
+"\n"
+"{summary}"
 
 #, rust-format
 msgid ""
@@ -260,7 +380,12 @@ msgid ""
 "\n"
 "The install may add this repository:\n"
 "{url}"
-msgstr "Flatpak тармоғи {branch}\n{location} учун ўрнатиш\n\nЎрнатиш қуйидаги омборни қўшиши мумкин:\n{url}"
+msgstr ""
+"Flatpak тармоғи {branch}\n"
+"{location} учун ўрнатиш\n"
+"\n"
+"Ўрнатиш қуйидаги омборни қўшиши мумкин:\n"
+"{url}"
 
 #, rust-format
 msgid ""
@@ -268,7 +393,11 @@ msgid ""
 "\n"
 "The install may also add this runtime repository:\n"
 "{runtime}"
-msgstr "\n\nЎрнатиш қуйидаги бажарилиш муҳити омборини ҳам қўшиши мумкин:\n{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Ўрнатиш қуйидаги бажарилиш муҳити омборини ҳам қўшиши мумкин:\n"
+"{runtime}"
 
 #, rust-format
 msgid ""
@@ -276,7 +405,11 @@ msgid ""
 "\n"
 "The runtime repository could not be reviewed:\n"
 "{runtime}"
-msgstr "\n\nБажарилиш муҳити омборини текшириб бўлмади:\n{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Бажарилиш муҳити омборини текшириб бўлмади:\n"
+"{runtime}"
 
 msgid "Choose an Alpine .apk or a .flatpakref file."
 msgstr "Alpine .apk ёки .flatpakреф файлини танланг."
@@ -320,7 +453,9 @@ msgstr "Қайта уриниш"
 #, rust-format
 msgid ""
 "The preferences file could not be read, so the defaults are in use: {reason}"
-msgstr "Афзалликлар файлини ўқиб бўлмади, шу сабабли стандарт созламалар ишлатилмоқда: {reason}"
+msgstr ""
+"Афзалликлар файлини ўқиб бўлмади, шу сабабли стандарт созламалар "
+"ишлатилмоқда: {reason}"
 
 msgid "The system service is unavailable. System-wide changes are disabled."
 msgstr "Тизим хизмати мавжуд эмас. Тизим даражасидаги ўзгаришлар ўчирилган."
@@ -361,7 +496,9 @@ msgstr "{name} олиб ташлансинми?"
 
 #, rust-format
 msgid "Remove {name} from {source}? Other installed copies will be kept."
-msgstr "{name} {source} манбасидан олиб ташлансинми? Ўрнатилган бошқа нусхалар сақланади."
+msgstr ""
+"{name} {source} манбасидан олиб ташлансинми? Ўрнатилган бошқа нусхалар "
+"сақланади."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Remove"
@@ -428,7 +565,10 @@ msgid ""
 "{apps} apps · {packages} packages · {installed} installed · {updates} "
 "updates\n"
 "{size} on disk"
-msgstr "{apps} та илова · {packages} та пакет · {installed} та ўрнатилган · {updates} та янгиланиш\nДискда {size}"
+msgstr ""
+"{apps} та илова · {packages} та пакет · {installed} та ўрнатилган · "
+"{updates} та янгиланиш\n"
+"Дискда {size}"
 
 #, rust-format
 msgid "Catalog updated {date} at {time}"
@@ -476,7 +616,9 @@ msgstr "Каталогни янгилаб бўлмади. {reason}"
 msgid ""
 "One place for applications and system tools, whether they come from apk "
 "repositories or from flatpak."
-msgstr "Иловалар ва тизим воситалари учун битта жой, улар apk репозиторияларидан ёки flatpak дан келишидан қатъи назар."
+msgstr ""
+"Иловалар ва тизим воситалари учун битта жой, улар apk репозиторияларидан ёки "
+"flatpak дан келишидан қатъи назар."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Application"
@@ -565,7 +707,8 @@ msgid "Refresh Catalogue"
 msgstr "Каталогни янгилаш"
 
 msgid "This is taking longer than usual. A mirror may be slow or offline."
-msgstr "Бу одатдагидан кўп вақт олмоқда. Ойна секин ишлаши ёки ўчиқ бўлиши мумкин."
+msgstr ""
+"Бу одатдагидан кўп вақт олмоқда. Ойна секин ишлаши ёки ўчиқ бўлиши мумкин."
 
 msgid "No applications found"
 msgstr "Ҳеч қандай илова топилмади"
@@ -585,7 +728,8 @@ msgstr "Ҳали ҳеч нарса ўрнатилмаган"
 msgid ""
 "Applications you install appear here, with the version that is on the "
 "machine."
-msgstr "Ўрнатган иловаларингиз, қурилмада мавжуд версияси билан, шу ерда кўринади."
+msgstr ""
+"Ўрнатган иловаларингиз, қурилмада мавжуд версияси билан, шу ерда кўринади."
 
 msgid "No Results Found"
 msgstr "Ҳеч қандай натижа топилмади"
@@ -599,7 +743,9 @@ msgstr "Каталог ҳали тузилмаган"
 msgid ""
 "The store reads one file that a first refresh writes. Nothing has been "
 "downloaded and nothing has been installed yet."
-msgstr "Дўкон биринчи янгилаш ёзадиган битта файлни ўқийди. Ҳозирча ҳеч нарса юклаб олинмаган ва ўрнатилмаган."
+msgstr ""
+"Дўкон биринчи янгилаш ёзадиган битта файлни ўқийди. Ҳозирча ҳеч нарса юклаб "
+"олинмаган ва ўрнатилмаган."
 
 msgid "Build the catalogue now"
 msgstr "Каталогни ҳозир яратинг"
@@ -719,7 +865,8 @@ msgstr "{base} · {sources} жавоб бермади"
 
 #, rust-format
 msgid "{entries} entries · {updates} with an update · {size} read · {took}"
-msgstr "{entries} та ёзув · {updates} тасида янгиланиш бор · {size} ўқилди · {took}"
+msgstr ""
+"{entries} та ёзув · {updates} тасида янгиланиш бор · {size} ўқилди · {took}"
 
 msgid "Refresh failed"
 msgstr "Янгилаш амалга ошмади"
@@ -728,7 +875,18 @@ msgstr "Янгилаш амалга ошмади"
 msgid ""
 "the refresh helper is not installed at {path}, so the catalogue cannot be "
 "rebuilt"
-msgstr "янгилаш ёрдамчиси {path} манзилида ўрнатилмаган, шу боис каталогни қайта тузиб бўлмайди"
+msgstr ""
+"янгилаш ёрдамчиси {path} манзилида ўрнатилмаган, шу боис каталогни қайта "
+"тузиб бўлмайди"
+
+msgid "starting the refresh helper"
+msgstr "йангилаш йордамчисини ишга тушириш"
+
+msgid "reading refresh report"
+msgstr "йангилаш ҳисоботини ўқиш"
+
+msgid "waiting for the refresh helper"
+msgstr "йангилаш йордамчисини кутиш"
 
 #, rust-format
 msgid "the refresh helper exited with {status}"
@@ -749,7 +907,8 @@ msgstr "{version} версия · юклаб олиш учун {size} · {origin
 #, rust-format
 msgid ""
 "version {installed} installed{installation} · {available} available · {size}"
-msgstr "{installed} версия ўрнатилган{installation} · {available} мавжуд · {size}"
+msgstr ""
+"{installed} версия ўрнатилган{installation} · {available} мавжуд · {size}"
 
 #, rust-format
 msgid "version {installed} installed{installation} · {size} on disk"
@@ -767,13 +926,21 @@ msgstr "иловаларни қидиринг"
 #, rust-format
 msgid ""
 "cannot reach the privileged helper ({reason}), so nothing can be installed"
-msgstr "имтиёзли ёрдамчига ({reason}) уланиб бўлмади, шунинг учун ҳеч нарса ўрнатиб бўлмайди"
+msgstr ""
+"имтиёзли ёрдамчига ({reason}) уланиб бўлмади, шунинг учун ҳеч нарса ўрнатиб "
+"бўлмайди"
 
 msgid "The system helper is unavailable."
 msgstr "Тизим ёрдамчиси мавжуд эмас."
 
 msgid "Invalid reply from the system helper."
 msgstr "Тизим ёрдамчисидан нотўғри жавоб."
+
+msgid "done"
+msgstr "йакунланди"
+
+msgid "the helper gave no reason"
+msgstr "йордамчи сабаб билдирмади"
 
 msgid "no system flatpak applications to update"
 msgstr "янгиланадиган тизим flatpak иловалари йўқ"
@@ -788,7 +955,120 @@ msgstr[1] "{count} та тизим flatpak иловаси янгиланди"
 msgid ""
 "{bus} is not on the system bus: install uflinux-software-system to make "
 "changes"
-msgstr "{bus} тизим автобусида эмас: ўзгартириш киритиш учун uflinux-software-system ни ўрнатинг"
+msgstr ""
+"{bus} тизим автобусида эмас: ўзгартириш киритиш учун uflinux-software-system "
+"ни ўрнатинг"
+
+msgid "the authentication was declined, so nothing was changed"
+msgstr "идентификатсийа рад етилган, шунинг учун ҳеч нарса ўзгармади"
+
+msgid "running apk"
+msgstr "апк ни бажариш"
+
+msgid "opening installation file"
+msgstr "ўрнатиш файлини очиш"
+
+msgid "reading file information"
+msgstr "файл малумотларини ўқиш"
+
+msgid "creating package snapshot"
+msgstr "пакет нусхасини йаратиш"
+
+msgid "There is not enough space to stage this APK."
+msgstr "Ушбу АПК ни таййорлаш учун жой йетишмайди."
+
+msgid "reading package bytes"
+msgstr "пакет байтларини ўқиш"
+
+msgid "staging package bytes"
+msgstr "пакет байтларини таййорлаш"
+
+msgid "finishing package snapshot"
+msgstr "пакет нусхасини йакунлаш"
+
+msgid "reading Flatpak reference"
+msgstr "Флатпак ҳаволасини ўқиш"
+
+msgid "running apk verify"
+msgstr "апк верифй ни бажариш"
+
+msgid "checking package integrity"
+msgstr "пакет бутунлигини текшириш"
+
+msgid "reading APK metadata"
+msgstr "АПК мета малумотларини ўқиш"
+
+msgid "decoding APK metadata"
+msgstr "АПК мета малумотларини коддан чиқариш"
+
+msgid "This file is not a single Alpine package."
+msgstr "Ушбу файл битта Алпине пакети емас."
+
+msgid "creating the directory for the store's files"
+msgstr "дўкон файллари учун каталог йаратиш"
+
+msgid "opening a temporary file"
+msgstr "вақтинчалик файл очиш"
+
+msgid "writing a temporary file"
+msgstr "вақтинчалик файл йозиш"
+
+msgid "flushing a temporary file"
+msgstr "вақтинчалик файлни дискка йозиш"
+
+msgid "replacing the file"
+msgstr "файлни алмаштириш"
+
+msgid "This operation is not authorised for the current session."
+msgstr "Жорий сессийага ушбу амал учун рухсат берилмаган."
+
+msgid "Another transaction is still running."
+msgstr "Бошқа транзаксийа ҳали ҳам бажарилмоқда."
+
+#, rust-format
+msgid "No such {what}."
+msgstr "Бундай {what} йўқ."
+
+msgid "Third party"
+msgstr "Учинчи томон"
+
+msgid "flatpak appstream"
+msgstr "флатпак аппстреам"
+
+msgid "Flatpak repository descriptors must use HTTPS."
+msgstr "Флатпак репозиторийа тавсифлагичлари ҲТТПС ишлатиши шарт."
+
+msgid ""
+"The official Flatpak source is disabled, missing, or could not be verified."
+msgstr "Расмий Флатпак манбаси ўчирилган, йўқ йоки уни тасдиқлаб бўлмади."
+
+msgid ""
+"An app or runtime would come from a Flatpak source outside the official list."
+msgstr ""
+"Бирор илова йоки ишга тушириш муҳити расмий рўйхатдан ташқари Флатпак "
+"манбасидан келади."
+
+msgid "The Flatpak reference uses an unsupported repository URL."
+msgstr ""
+"Флатпак ҳаволаси қўллаб-қувватланмайдиган репозиторийа УРЛидан фойдаланади."
+
+msgid "software cache"
+msgstr "дастурий таминот кеши"
+
+msgid "catalogue"
+msgstr "каталог"
+
+msgid "APK index"
+msgstr "АПК индекси"
+
+msgid "staging APKv3 index"
+msgstr "АПКв3 индексини таййорлаш"
+
+msgid "writing APKv3 index"
+msgstr "АПКв3 индексини йозиш"
+
+msgid "search index"
+msgstr "қидирув индекси"
 
 msgid "App store"
 msgstr "илова дўкони"

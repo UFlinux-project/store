@@ -214,7 +214,7 @@ pub fn version_line(offering: &Offering) -> String {
             crate::tr("version {version} · {size} to download · {origin} · {scope}")
                 .replace("{version}", &offering.version.to_string())
                 .replace("{size}", &size)
-                .replace("{origin}", &offering.origin_label())
+                .replace("{origin}", &crate::tr(offering.origin_label()))
                 .replace("{scope}", &scope_label(offering.scope.unwrap_or_default()))
         }
     }

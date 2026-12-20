@@ -12,8 +12,100 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
+msgid "Reading Flatpak sources"
+msgstr "Famakiana ny fanondroana Flatpak"
+
+msgid "Building the search index"
+msgstr "Mamorona ny index fikarohana"
+
+msgid "Finishing catalogue refresh"
+msgstr "Famarana ny fanavaozana ny katalaogy"
+
 msgid "every repository answered"
 msgstr "Nisy tahiry rehetra namaly"
+
+msgid "An official APK install requires plain package names."
+msgstr "Mila anaran'ny pakety tsotra ny fametrahana APK ofisialy."
+
+msgid "No official APK repositories are enabled."
+msgstr "Tsy misy tahiry APK ofisialy voavela."
+
+msgid "creating official APK repository list"
+msgstr "famoronana ny lisitry ny tahiry APK ofisialy"
+
+msgid "writing official APK repository list"
+msgstr "fanoratana ny lisitry ny tahiry APK ofisialy"
+
+msgid "apk is not on this system, so nothing can be installed or removed."
+msgstr ""
+"tsy eo amin'ity rafitra ity ny apk, ka tsy misy azo ampetraka na esory."
+
+msgid "starting apk"
+msgstr "fanombohana ny apk"
+
+msgid ""
+"apk was still going after half an hour and was stopped. Run it by hand to "
+"see what it is waiting for."
+msgstr ""
+"mbola nandeha ny apk taorian'ny antsasaky ora ka nojanona. Ampandehàvonao "
+"manokana izay mba ho hitanao ny zavatra andrasany."
+
+msgid "waiting for apk"
+msgstr "fandrasana ny apk"
+
+msgid "apk"
+msgstr "apk"
+
+msgid "Another copy of the store's system service already owns its bus name."
+msgstr ""
+"Efa manana ny anaran'ny lalana raikitra ny sampan'ny serivisy rafitry ny "
+"fivarotana."
+
+msgid "starting the store's refresh helper"
+msgstr "fanombohana ny mpamonjy fanavaozana ny fivarotana"
+
+msgid ""
+"The store's refresh helper stopped before it finished. Its own output says "
+"what it was fetching."
+msgstr "Nijanona vao tapitra ny mpamonjy fanavaozana ny fivarotana. Ny vazaka navoakany no milaza ny zavatra nentiny."
+
+msgid "Nothing happened."
+msgstr "Tsy nisy zavatra nata."
+
+msgid "The answer could not be written."
+msgstr "Tsy azo soratana ny valiny."
+
+msgid ""
+"The store's system service has to be activated as root, because none of what "
+"it does can be done without."
+msgstr ""
+"Tsy maintsy hampiharina ho root ny serivisy rafitry ny fivarotana, satria "
+"tsy misy amin'ny asany azo atao raha tsy izany."
+
+msgid "The call came with no request in it, so nothing was changed."
+msgstr "Naty fangatahana ny antso, ka tsy nisy fanovana natao."
+
+msgid "That request is too large to be a list of packages."
+msgstr "Lehibe loatra ilay fangatahana mba ho lisitry ny pakety."
+
+msgid "Invalid installation file request."
+msgstr "Tsy mety ny fangatahana rakitra fametrahana."
+
+msgid "The Flatpak reference changed after review."
+msgstr "Niova taorian'ny fanamarihana ny fanondroana Flatpak."
+
+msgid "creating private APK directory"
+msgstr "famoronana ny fotodrahitra miaika ho an'ny APK"
+
+msgid "Alpine could not verify the package signature."
+msgstr "Tsy afaka namamarina ny sonian'ny pakety i Alpine."
+
+msgid ""
+"The bus would not say who is asking, so the refresh cannot run as anybody."
+msgstr "Tsy nolazain'ny lalana raikitra izay mangataka, ka tsy azo atao ho an'olona na iza na iza ny fanavaozana."
+
+msgid "The store's worker stopped while the job was running."
+msgstr "Nijanona ny mpanampin'ny fivarotana ny asa mbola mandeha."
 
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
@@ -69,6 +161,18 @@ msgstr "namaly {status} ny servera"
 #, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "nanao hoe {type} fa tsy sary no nalefa"
+
+msgid "creating artwork cache"
+msgstr "famoronana ny cache ho an'ny sary"
+
+msgid "staging artwork"
+msgstr "fandrafitana ny sary"
+
+msgid "writing artwork"
+msgstr "fanoratana ny sary"
+
+msgid "publishing artwork"
+msgstr "famoahana ny sary"
 
 msgid "Tasks"
 msgstr "Asa"
@@ -246,6 +350,12 @@ msgstr "Manavao ny rindranasa efa napetraka"
 msgid "Finishing…"
 msgstr "Manfarany…"
 
+msgid "creating APK review directory"
+msgstr "famoronana ny fotodrahitra fanaovana fanamarihana ny APK"
+
+msgid "reading Alpine architecture"
+msgstr "famakiana ny rafitry ny Alpine"
+
 #, rust-format
 msgid "This APK is built for {architecture}."
 msgstr "Vita ho an'ny {architecture} ity APK ity."
@@ -334,7 +444,8 @@ msgid "App Overview"
 msgstr "Fijery ny fampiharana"
 
 msgid "Some repositories could not be refreshed. Results may be out of date."
-msgstr "Tsy azo havaozina ny sasany amin'ny fitehirizana. Mety efa ela ny vokatra."
+msgstr ""
+"Tsy azo havaozina ny sasany amin'ny fitehirizana. Mety efa ela ny vokatra."
 
 msgid "Retry"
 msgstr "Andramo indray"
@@ -346,7 +457,8 @@ msgstr ""
 "Tsy azo vakina ny rakitra safidy, ka ny safidy saha no ampiasaina: {reason}"
 
 msgid "The system service is unavailable. System-wide changes are disabled."
-msgstr "Tsy azo ny serivisy rafitra. Voafatotra ny fanovana manerana ny rafitra."
+msgstr ""
+"Tsy azo ny serivisy rafitra. Voafatotra ny fanovana manerana ny rafitra."
 
 msgid ""
 "This app is already installed or unavailable from the configured sources."
@@ -501,7 +613,9 @@ msgstr "Tsy azo havaozina ny catalogue. {reason}"
 msgid ""
 "One place for applications and system tools, whether they come from apk "
 "repositories or from flatpak."
-msgstr "Toerana tokana ho an'ny rindranasa sy ny fitaovanan'ny rafitra, na avy amin'ny repository apk na avy amin'ny flatpak."
+msgstr ""
+"Toerana tokana ho an'ny rindranasa sy ny fitaovanan'ny rafitra, na avy "
+"amin'ny repository apk na avy amin'ny flatpak."
 
 msgid "Application"
 msgstr "Rindranasa"
@@ -588,7 +702,8 @@ msgid "Refresh Catalogue"
 msgstr "Havaozina ny katalaogy"
 
 msgid "This is taking longer than usual. A mirror may be slow or offline."
-msgstr "Mihamitaka noho ny mahazatra. Mety ho mihamitaka na tsy mifandray ny spegy."
+msgstr ""
+"Mihamitaka noho ny mahazatra. Mety ho mihamitaka na tsy mifandray ny spegy."
 
 msgid "No applications found"
 msgstr "Tsy nisy rindranasa hita"
@@ -623,7 +738,9 @@ msgstr "Tsy mbola naorina ny katalaogy"
 msgid ""
 "The store reads one file that a first refresh writes. Nothing has been "
 "downloaded and nothing has been installed yet."
-msgstr "Mamaky rakitra iray ny fampiharana izay soratin'ny fanavaozana voalohany. Tsy mbola nalaina na nampidirina na inona na inona."
+msgstr ""
+"Mamaky rakitra iray ny fampiharana izay soratin'ny fanavaozana voalohany. "
+"Tsy mbola nalaina na nampidirina na inona na inona."
 
 msgid "Build the catalogue now"
 msgstr "Naorina ny katalaogy izao"
@@ -757,6 +874,15 @@ msgstr ""
 "tsy voampetraka ao amin'ny {path} ny mpamonjy fanavaozana, ka tsy azo "
 "averina ny catalogue"
 
+msgid "starting the refresh helper"
+msgstr "fanombohana ny mpamonjy fanavaozana"
+
+msgid "reading refresh report"
+msgstr "famakiana ny tatitra fanavaozana"
+
+msgid "waiting for the refresh helper"
+msgstr "fandrasana ny mpamonjy fanavaozana"
+
 #, rust-format
 msgid "the refresh helper exited with {status}"
 msgstr "niala tamin'ny {status} ny mpamonjy fanavaozana"
@@ -807,6 +933,12 @@ msgstr "Tsy azo ny mpanampy ny rafitra."
 msgid "Invalid reply from the system helper."
 msgstr "Valiny tsy mety avy amin'ny mpanampy ny rafitra."
 
+msgid "done"
+msgstr "vita"
+
+msgid "the helper gave no reason"
+msgstr "tsy nampiseho antony ny mpamonjy"
+
 msgid "no system flatpak applications to update"
 msgstr "tsy misy fampiharana flatpak raikitra ho ovaina"
 
@@ -823,6 +955,118 @@ msgid ""
 msgstr ""
 "tsy eo amin'ny lalana raikitra ny {bus}: ampidio ny uflinux-software-system "
 "raha hanova"
+
+msgid "the authentication was declined, so nothing was changed"
+msgstr "tsy neken'ny mpampiasa ny fanamarinana, ka tsy nisy fanovana natao"
+
+msgid "running apk"
+msgstr "fampandehanana ny apk"
+
+msgid "opening installation file"
+msgstr "fisokafana ny rakitra fametrahana"
+
+msgid "reading file information"
+msgstr "famakiana ny mombamomba ny rakitra"
+
+msgid "creating package snapshot"
+msgstr "famoronana ny dikan'ny pakety"
+
+msgid "There is not enough space to stage this APK."
+msgstr "Tsy ampy ny toerana handrafitana ity APK ity."
+
+msgid "reading package bytes"
+msgstr "famakiana ny baikan'ny pakety"
+
+msgid "staging package bytes"
+msgstr "fandrafitana ny baikan'ny pakety"
+
+msgid "finishing package snapshot"
+msgstr "famarana ny dikan'ny pakety"
+
+msgid "reading Flatpak reference"
+msgstr "famakiana ny fanondroana Flatpak"
+
+msgid "running apk verify"
+msgstr "fampandehanana ny apk verify"
+
+msgid "checking package integrity"
+msgstr "fijerena ny fahamarinan'ny pakety"
+
+msgid "reading APK metadata"
+msgstr "famakiana ny metadata amin'ny APK"
+
+msgid "decoding APK metadata"
+msgstr "famahana kaody ny metadata amin'ny APK"
+
+msgid "This file is not a single Alpine package."
+msgstr "Ity rakitra ity dia tsy pakety Alpine tokana."
+
+msgid "creating the directory for the store's files"
+msgstr "famoronana ny fotodrahitra ho an'ny rakitry ny fivarotana"
+
+msgid "opening a temporary file"
+msgstr "fisokafana rakitra vonjimaika"
+
+msgid "writing a temporary file"
+msgstr "fanoratana rakitra vonjimaika"
+
+msgid "flushing a temporary file"
+msgstr "fandefasana ny angona ao amin'ny rakitra vonjimaika ho amin'ny diska"
+
+msgid "replacing the file"
+msgstr "fanoloana ny rakitra"
+
+msgid "This operation is not authorised for the current session."
+msgstr "Tsy nahazo alalana amin'ity sesiona ity ny asa."
+
+msgid "Another transaction is still running."
+msgstr "Mbola mandeha ny asa iray hafa."
+
+#, rust-format
+msgid "No such {what}."
+msgstr "Tsy misy {what}."
+
+msgid "Third party"
+msgstr "Ampahatelo"
+
+msgid "flatpak appstream"
+msgstr "flatpak appstream"
+
+msgid "Flatpak repository descriptors must use HTTPS."
+msgstr "Tsy maintsy mampiasa HTTPS ny pamaritan'ny tahiry Flatpak."
+
+msgid ""
+"The official Flatpak source is disabled, missing, or could not be verified."
+msgstr ""
+"Voafatotra, tsy hita, na tsy azo voamarina ny loharano Flatpak ofisialy."
+
+msgid ""
+"An app or runtime would come from a Flatpak source outside the official list."
+msgstr ""
+"Ho avy amin'ny loharano Flatpak ivelan'ny lisitra ofisialy ny rindranasa na "
+"ny runtime."
+
+msgid "The Flatpak reference uses an unsupported repository URL."
+msgstr ""
+"Mampiasa URL an'ny tahiry tsy manana fanohanana ny fanondroana Flatpak."
+
+msgid "software cache"
+msgstr "cache amin'ny rindranasa"
+
+msgid "catalogue"
+msgstr "katalaogy"
+
+msgid "APK index"
+msgstr "index APK"
+
+msgid "staging APKv3 index"
+msgstr "fandrafitana ny index APKv3"
+
+msgid "writing APKv3 index"
+msgstr "fanoratana ny index APKv3"
+
+msgid "search index"
+msgstr "index fikarohana"
 
 msgid "App store"
 msgstr "Fivarotana fampiharana"

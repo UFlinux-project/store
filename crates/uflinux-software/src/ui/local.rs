@@ -115,7 +115,7 @@ impl Store {
                 Err(error) => {
                     let dialog = adw::AlertDialog::new(
                         Some(&crate::tr("File Could Not Be Opened")),
-                        Some(&error.message()),
+                        Some(&error.message_in(crate::tr)),
                     );
                     dialog.add_response("close", &crate::tr("Close"));
                     dialog.set_close_response("close");
@@ -291,8 +291,9 @@ fn inspect(path: PathBuf, scope: Scope) -> Result<Review> {
     if extension.eq_ignore_ascii_case("apk") {
         let input = local::open(&path)?;
         let program = local::executable()?;
-        let snapshot = tempfile::tempdir()
-            .map_err(|error| Error::io("creating APK review directory", error))?;
+        let snapshot = tempfile::tempdir().map_err(|error| {
+            Error::io(ufstore_core::mark("creating APK review directory"), error)
+        })?;
         let target = snapshot.path().join("package.apk");
         let digest = local::stage(&input, &target)?;
         let trusted = local::verification(&program, &target)?;
@@ -301,7 +302,7 @@ fn inspect(path: PathBuf, scope: Scope) -> Result<Review> {
         let current = std::process::Command::new(program)
             .arg("--print-arch")
             .output()
-            .map_err(|error| Error::io("reading Alpine architecture", error))?;
+            .map_err(|error| Error::io(ufstore_core::mark("reading Alpine architecture"), error))?;
         if architecture != "noarch"
             && architecture != String::from_utf8_lossy(&current.stdout).trim()
         {

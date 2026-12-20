@@ -12,8 +12,101 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Reading Flatpak sources"
+msgstr "Flatpak havolasini oʻqish"
+
+msgid "Building the search index"
+msgstr "Qidiruv indeksini qurish"
+
+msgid "Finishing catalogue refresh"
+msgstr "Katalogni yangilashni yakunlash"
+
 msgid "every repository answered"
 msgstr "har bir repozitoriy javob berdi"
+
+msgid "An official APK install requires plain package names."
+msgstr "Rasmiy APK oʻrnatish uchun faqat paket nomlari kerak."
+
+msgid "No official APK repositories are enabled."
+msgstr "Hech bir rasmiy APK repozitoriyasi yoqilmagan."
+
+msgid "creating official APK repository list"
+msgstr "rasmiy APK repozitoriyalari roʻyxatini yaratish"
+
+msgid "writing official APK repository list"
+msgstr "rasmiy APK repozitoriyalari roʻyxatini yozish"
+
+msgid "apk is not on this system, so nothing can be installed or removed."
+msgstr ""
+"apk ushbu tizimda yoʻq, shuning uchun hech narsa oʻrnatib yoki olib tashlab "
+"boʻlmaydi."
+
+msgid "starting apk"
+msgstr "apk ni ishga tushirish"
+
+msgid ""
+"apk was still going after half an hour and was stopped. Run it by hand to "
+"see what it is waiting for."
+msgstr ""
+"apk yarim soatdan keyin ham ishlamoqda edi va toʻxtatildi. Nima "
+"kutayotganini koʻrish uchun uni qoʻlda ishga tushiring."
+
+msgid "waiting for apk"
+msgstr "apk ni kutish"
+
+msgid "apk"
+msgstr "apk"
+
+msgid "Another copy of the store's system service already owns its bus name."
+msgstr ""
+"Doʻkon tizim xizmatining yana bir nusqasi allaqachon uning avtobus nomini "
+"egallab turibdi."
+
+msgid "starting the store's refresh helper"
+msgstr "doʻkonning yangilash yordamchisini ishga tushirish"
+
+msgid ""
+"The store's refresh helper stopped before it finished. Its own output says "
+"what it was fetching."
+msgstr "Doʻkonning yangilash yordamchisi yakunlanmay toʻxtadi. Uning oʻzi chiqargan xabar nimani olayotganini koʻrsatadi."
+
+msgid "Nothing happened."
+msgstr "Hech narsa boʻlmadi."
+
+msgid "The answer could not be written."
+msgstr "Javobni yozib boʻlmadi."
+
+msgid ""
+"The store's system service has to be activated as root, because none of what "
+"it does can be done without."
+msgstr ""
+"Doʻkonning tizim xizmati root sifatida faollashtirilishi kerak, chunki uning "
+"biror ishini ham unsiz bajarib boʻlmaydi."
+
+msgid "The call came with no request in it, so nothing was changed."
+msgstr "Qoʻngʻiroq soʻrovsiz keldi, shuning uchun hech narsa oʻzgarmadi."
+
+msgid "That request is too large to be a list of packages."
+msgstr "Bu soʻrov paketlar roʻyxati boʻlishi uchun juda katta."
+
+msgid "Invalid installation file request."
+msgstr "Oʻrnatish fayli soʻrovi notoʻgʻri."
+
+msgid "The Flatpak reference changed after review."
+msgstr "Flatpak havolasi koʻrikdan soʻng oʻzgardi."
+
+msgid "creating private APK directory"
+msgstr "shaxsiy APK katalogini yaratish"
+
+msgid "Alpine could not verify the package signature."
+msgstr "Alpine paket imzosini tasdiqlay olmadi."
+
+msgid ""
+"The bus would not say who is asking, so the refresh cannot run as anybody."
+msgstr "Avtobus kim murojaat qilayotganini aytmadi, shuning uchun yangilashni hech qanday foydalanuvchi nomidan bajarib boʻlmaydi."
+
+msgid "The store's worker stopped while the job was running."
+msgstr "Doʻkonning ishchi jarayoni vazifa bajarilayotganda toʻxtadi."
 
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
@@ -68,6 +161,18 @@ msgstr "server javobi: {status}"
 #, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "rasm yuborish o‘rniga {type} dedi"
+
+msgid "creating artwork cache"
+msgstr "tasvirlar keshini yaratish"
+
+msgid "staging artwork"
+msgstr "tasvirlarni tayyorlash"
+
+msgid "writing artwork"
+msgstr "tasvirlarni yozish"
+
+msgid "publishing artwork"
+msgstr "tasvirlarni eʼlon qilish"
 
 msgid "Tasks"
 msgstr "Vazifalar"
@@ -247,6 +352,12 @@ msgstr "O'rnatilgan ilovalarni yangilash"
 msgid "Finishing…"
 msgstr "Yakunlanmoqda…"
 
+msgid "creating APK review directory"
+msgstr "APK koʻrik katalogini yaratish"
+
+msgid "reading Alpine architecture"
+msgstr "Alpine arxitekturasini oʻqish"
+
 #, rust-format
 msgid "This APK is built for {architecture}."
 msgstr "Bu APK {architecture} uchun tuzilgan."
@@ -337,7 +448,8 @@ msgid "App Overview"
 msgstr "Ilova haqida qisqacha"
 
 msgid "Some repositories could not be refreshed. Results may be out of date."
-msgstr "Ba'zi omborlarni yangilab bo'lmadi. Natijalar eskirgan bo'lishi mumkin."
+msgstr ""
+"Ba'zi omborlarni yangilab bo'lmadi. Natijalar eskirgan bo'lishi mumkin."
 
 msgid "Retry"
 msgstr "Qayta urinish"
@@ -350,7 +462,8 @@ msgstr ""
 "ishlatilmoqda: {reason}"
 
 msgid "The system service is unavailable. System-wide changes are disabled."
-msgstr "Tizim xizmati mavjud emas. Tizim darajasidagi o'zgarishlar o'chirilgan."
+msgstr ""
+"Tizim xizmati mavjud emas. Tizim darajasidagi o'zgarishlar o'chirilgan."
 
 msgid ""
 "This app is already installed or unavailable from the configured sources."
@@ -511,7 +624,9 @@ msgstr "Katalogni yangilab bo‘lmadi. {reason}"
 msgid ""
 "One place for applications and system tools, whether they come from apk "
 "repositories or from flatpak."
-msgstr "Ilovalar va tizim vositalari uchun bitta joy, ular apk repozitoriyalaridan yoki flatpak dan kelishidan qat'i nazar."
+msgstr ""
+"Ilovalar va tizim vositalari uchun bitta joy, ular apk repozitoriyalaridan "
+"yoki flatpak dan kelishidan qat'i nazar."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Application"
@@ -604,7 +719,9 @@ msgid "Refresh Catalogue"
 msgstr "Katalogni yangilash"
 
 msgid "This is taking longer than usual. A mirror may be slow or offline."
-msgstr "Bu odatdagidan ko'p vaqt olmoqda. Oyna sekin ishlashi yoki o'chiq bo'lishi mumkin."
+msgstr ""
+"Bu odatdagidan ko'p vaqt olmoqda. Oyna sekin ishlashi yoki o'chiq bo'lishi "
+"mumkin."
 
 msgid "No applications found"
 msgstr "Hech qanday ilova topilmadi"
@@ -643,7 +760,9 @@ msgstr "Katalog hali tuzilmagan"
 msgid ""
 "The store reads one file that a first refresh writes. Nothing has been "
 "downloaded and nothing has been installed yet."
-msgstr "Do'kon birinchi yangilash yozadigan bitta faylni o'qiydi. Hozircha hech narsa yuklab olinmagan va o'rnatilmagan."
+msgstr ""
+"Do'kon birinchi yangilash yozadigan bitta faylni o'qiydi. Hozircha hech "
+"narsa yuklab olinmagan va o'rnatilmagan."
 
 msgid "Build the catalogue now"
 msgstr "Katalogni hozir yarating"
@@ -778,6 +897,15 @@ msgstr ""
 "yangilash yordamchisi {path} manzilida o‘rnatilmagan, shu bois katalogni "
 "qayta tuzib bo‘lmaydi"
 
+msgid "starting the refresh helper"
+msgstr "yangilash yordamchisini ishga tushirish"
+
+msgid "reading refresh report"
+msgstr "yangilash hisobotini oʻqish"
+
+msgid "waiting for the refresh helper"
+msgstr "yangilash yordamchisini kutish"
+
 #, rust-format
 msgid "the refresh helper exited with {status}"
 msgstr "yangilash yordamchisi {status} bilan yakunlandi"
@@ -827,6 +955,12 @@ msgstr "Tizim yordamchisi mavjud emas."
 msgid "Invalid reply from the system helper."
 msgstr "Tizim yordamchisidan noto'g'ri javob."
 
+msgid "done"
+msgstr "yakunlandi"
+
+msgid "the helper gave no reason"
+msgstr "yordamchi sabab bildirmadi"
+
 msgid "no system flatpak applications to update"
 msgstr "yangilanadigan tizim flatpak ilovalari yo‘q"
 
@@ -843,6 +977,117 @@ msgid ""
 msgstr ""
 "{bus} tizim avtobusida emas: o‘zgartirish kiritish uchun uflinux-software-"
 "system ni o‘rnating"
+
+msgid "the authentication was declined, so nothing was changed"
+msgstr "identifikatsiya rad etilgan, shuning uchun hech narsa oʻzgarmadi"
+
+msgid "running apk"
+msgstr "apk ni bajarish"
+
+msgid "opening installation file"
+msgstr "oʻrnatish faylini ochish"
+
+msgid "reading file information"
+msgstr "fayl maʼlumotlarini oʻqish"
+
+msgid "creating package snapshot"
+msgstr "paket nusxasini yaratish"
+
+msgid "There is not enough space to stage this APK."
+msgstr "Ushbu APK ni tayyorlash uchun joy yetishmaydi."
+
+msgid "reading package bytes"
+msgstr "paket baytlarini oʻqish"
+
+msgid "staging package bytes"
+msgstr "paket baytlarini tayyorlash"
+
+msgid "finishing package snapshot"
+msgstr "paket nusxasini yakunlash"
+
+msgid "reading Flatpak reference"
+msgstr "Flatpak havolasini oʻqish"
+
+msgid "running apk verify"
+msgstr "apk verify ni bajarish"
+
+msgid "checking package integrity"
+msgstr "paket butunligini tekshirish"
+
+msgid "reading APK metadata"
+msgstr "APK meta maʼlumotlarini oʻqish"
+
+msgid "decoding APK metadata"
+msgstr "APK meta maʼlumotlarini koddan chiqarish"
+
+msgid "This file is not a single Alpine package."
+msgstr "Ushbu fayl bitta Alpine paketi emas."
+
+msgid "creating the directory for the store's files"
+msgstr "doʻkon fayllari uchun katalog yaratish"
+
+msgid "opening a temporary file"
+msgstr "vaqtinchalik fayl ochish"
+
+msgid "writing a temporary file"
+msgstr "vaqtinchalik fayl yozish"
+
+msgid "flushing a temporary file"
+msgstr "vaqtinchalik faylni diskka yozish"
+
+msgid "replacing the file"
+msgstr "faylni almashtirish"
+
+msgid "This operation is not authorised for the current session."
+msgstr "Joriy sessiyaga ushbu amal uchun ruxsat berilmagan."
+
+msgid "Another transaction is still running."
+msgstr "Boshqa tranzaksiya hali ham bajarilmoqda."
+
+#, rust-format
+msgid "No such {what}."
+msgstr "Bunday {what} yoʻq."
+
+msgid "Third party"
+msgstr "Uchinchi tomon"
+
+msgid "flatpak appstream"
+msgstr "flatpak appstream"
+
+msgid "Flatpak repository descriptors must use HTTPS."
+msgstr "Flatpak repozitoriya tavsiflagichlari HTTPS ishlatishi shart."
+
+msgid ""
+"The official Flatpak source is disabled, missing, or could not be verified."
+msgstr "Rasmiy Flatpak manbasi oʻchirilgan, yoʻq yoki uni tasdiqlab boʻlmadi."
+
+msgid ""
+"An app or runtime would come from a Flatpak source outside the official list."
+msgstr ""
+"Biror ilova yoki ishga tushirish muhiti rasmiy roʻyxatdan tashqari Flatpak "
+"manbasidan keladi."
+
+msgid "The Flatpak reference uses an unsupported repository URL."
+msgstr ""
+"Flatpak havolasi qoʻllab-quvvatlanmaydigan repozitoriya URLidan foydalanadi."
+
+msgid "software cache"
+msgstr "dasturiy taʼminot keshi"
+
+msgid "catalogue"
+msgstr "katalog"
+
+msgid "APK index"
+msgstr "APK indeksi"
+
+msgid "staging APKv3 index"
+msgstr "APKv3 indeksini tayyorlash"
+
+msgid "writing APKv3 index"
+msgstr "APKv3 indeksini yozish"
+
+msgid "search index"
+msgstr "qidiruv indeksi"
 
 msgid "App store"
 msgstr "ilova do‘koni"

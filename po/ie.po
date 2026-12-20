@@ -12,8 +12,99 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Reading Flatpak sources"
+msgstr "Lection del fontes Flatpak"
+
+msgid "Building the search index"
+msgstr "Construction del indice de recerca"
+
+msgid "Finishing catalogue refresh"
+msgstr "Finition del renovation del catalogo"
+
 msgid "every repository answered"
 msgstr "omne repository respondeva"
+
+msgid "An official APK install requires plain package names."
+msgstr "Un installation APK official require simplic nomes de pacchetto."
+
+msgid "No official APK repositories are enabled."
+msgstr "Null repository APK official es activat."
+
+msgid "creating official APK repository list"
+msgstr "creant li liste de repositories APK official"
+
+msgid "writing official APK repository list"
+msgstr "scribent li liste de repositories APK official"
+
+msgid "apk is not on this system, so nothing can be installed or removed."
+msgstr "apk ne es in ti sistema, thus nihil pote esser installat o removet."
+
+msgid "starting apk"
+msgstr "comenciant apk"
+
+msgid ""
+"apk was still going after half an hour and was stopped. Run it by hand to "
+"see what it is waiting for."
+msgstr ""
+"apk esset ancora activ pos un medi hor e esset stoppat. Executa it con man "
+"por vider quo it attende."
+
+msgid "waiting for apk"
+msgstr "attendente apk"
+
+msgid "apk"
+msgstr "apk"
+
+msgid "Another copy of the store's system service already owns its bus name."
+msgstr ""
+"Un altri copie del service del sistema del magazin ja possede su nómine de "
+"bus."
+
+msgid "starting the store's refresh helper"
+msgstr "comenciant li adjutor de renovation del magazin"
+
+msgid ""
+"The store's refresh helper stopped before it finished. Its own output says "
+"what it was fetching."
+msgstr "Li adjutor de renovation del magazin cessava ante finir. Su propri output dice quo it obtenet."
+
+msgid "Nothing happened."
+msgstr "Nihil hat evenit."
+
+msgid "The answer could not be written."
+msgstr "Li response ne esset scriptionabil."
+
+msgid ""
+"The store's system service has to be activated as root, because none of what "
+"it does can be done without."
+msgstr ""
+"Li service del sistema del magazin deve esser activat quam root, nam nihil "
+"quo it face es possibil sin it."
+
+msgid "The call came with no request in it, so nothing was changed."
+msgstr "Li appello arrivat sin request, thus nihil esset changat."
+
+msgid "That request is too large to be a list of packages."
+msgstr "Ti request es tro grand por esser un liste de pacchettos."
+
+msgid "Invalid installation file request."
+msgstr "Li request de file de installation ne es valid."
+
+msgid "The Flatpak reference changed after review."
+msgstr "Li referentie Flatpak ha changat pos li examination."
+
+msgid "creating private APK directory"
+msgstr "creant li directorio privat de APK"
+
+msgid "Alpine could not verify the package signature."
+msgstr "Alpine ne ha potet verificar li signature del pacchetto."
+
+msgid ""
+"The bus would not say who is asking, so the refresh cannot run as anybody."
+msgstr "Li bus ne ha volut indicar qui fa li request, por to li renovation ne posse essar executat quam alcun usator."
+
+msgid "The store's worker stopped while the job was running."
+msgstr "Li laborator del magazin cessava dum li tache esset in execution."
 
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
@@ -67,6 +158,18 @@ msgstr "li servitor respondet {status}"
 #, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "dict {type} plu tosto que trimpar un picture"
+
+msgid "creating artwork cache"
+msgstr "creant li cache de imagens"
+
+msgid "staging artwork"
+msgstr "preparant li imagens"
+
+msgid "writing artwork"
+msgstr "scribent li imagens"
+
+msgid "publishing artwork"
+msgstr "publicant li imagens"
 
 msgid "Tasks"
 msgstr "Tascas"
@@ -245,6 +348,12 @@ msgstr "Actualisar le applicationes installate"
 msgid "Finishing…"
 msgstr "Finalisation…"
 
+msgid "creating APK review directory"
+msgstr "creant li directorio de examination de APK"
+
+msgid "reading Alpine architecture"
+msgstr "legent li architectura Alpine"
+
 #, rust-format
 msgid "This APK is built for {architecture}."
 msgstr "Ti APK es constructet por {architecture}."
@@ -335,7 +444,8 @@ msgid "App Overview"
 msgstr "Visu del applicationes"
 
 msgid "Some repositories could not be refreshed. Results may be out of date."
-msgstr "Alcui repositories ne esset actualisabil. Li resultatus vell esser desuet."
+msgstr ""
+"Alcui repositories ne esset actualisabil. Li resultatus vell esser desuet."
 
 msgid "Retry"
 msgstr "Retentar"
@@ -348,7 +458,9 @@ msgstr ""
 "es usat: {reason}"
 
 msgid "The system service is unavailable. System-wide changes are disabled."
-msgstr "Li service del sistema ne es disponibil. Changes por li tot sistema es deactivat."
+msgstr ""
+"Li service del sistema ne es disponibil. Changes por li tot sistema es "
+"deactivat."
 
 msgid ""
 "This app is already installed or unavailable from the configured sources."
@@ -506,7 +618,9 @@ msgstr "Li catalog ne esset actualisabil. {reason}"
 msgid ""
 "One place for applications and system tools, whether they come from apk "
 "repositories or from flatpak."
-msgstr "Un loc por applicationes e instrumentes del sistema, veniente ex li repositories apk o ex li flatpak."
+msgstr ""
+"Un loc por applicationes e instrumentes del sistema, veniente ex li "
+"repositories apk o ex li flatpak."
 
 msgid "Application"
 msgstr "Application"
@@ -600,7 +714,9 @@ msgid "Refresh Catalogue"
 msgstr "Actualisar le catalogo"
 
 msgid "This is taking longer than usual. A mirror may be slow or offline."
-msgstr "Toi prend plu tempor quam usualmen. Un speglu posse esser lent o for del linea."
+msgstr ""
+"Toi prend plu tempor quam usualmen. Un speglu posse esser lent o for del "
+"linea."
 
 msgid "No applications found"
 msgstr "Nul applicationes trovate"
@@ -636,7 +752,9 @@ msgstr "Le catalogo non ha essite construite ancora"
 msgid ""
 "The store reads one file that a first refresh writes. Nothing has been "
 "downloaded and nothing has been installed yet."
-msgstr "Li magazin lege un sol file que li prim renovation scribe. Nihil ha esset descargat e nihil ha esset installat yet."
+msgstr ""
+"Li magazin lege un sol file que li prim renovation scribe. Nihil ha esset "
+"descargat e nihil ha esset installat yet."
 
 msgid "Build the catalogue now"
 msgstr "Construer le catalogo ora"
@@ -771,6 +889,15 @@ msgstr ""
 "li adjutor de renovation ne es installat in {path}, por to li catalog ne "
 "posse essar reconstruct"
 
+msgid "starting the refresh helper"
+msgstr "comenciant li adjutor de renovation"
+
+msgid "reading refresh report"
+msgstr "legent li report de renovation"
+
+msgid "waiting for the refresh helper"
+msgstr "attendente li adjutor de renovation"
+
 #, rust-format
 msgid "the refresh helper exited with {status}"
 msgstr "li adjutor de renovation exivet con {status}"
@@ -820,6 +947,12 @@ msgstr "Le adjutor de systema non es disponibile."
 msgid "Invalid reply from the system helper."
 msgstr "Respons non valide del adjutor de systema."
 
+msgid "done"
+msgstr "farct"
+
+msgid "the helper gave no reason"
+msgstr "li adjutor ne ha dat un ration"
+
 msgid "no system flatpak applications to update"
 msgstr "null application flatpak del sistema por actualisar"
 
@@ -836,6 +969,117 @@ msgid ""
 msgstr ""
 "{bus} ne es sur li bus del sistema: instala uflinux-software-system por fac "
 "changes"
+
+msgid "the authentication was declined, so nothing was changed"
+msgstr "li authentication esset refusat, thus nihil esset changat"
+
+msgid "running apk"
+msgstr "executante apk"
+
+msgid "opening installation file"
+msgstr "aperient li file de installation"
+
+msgid "reading file information"
+msgstr "legent li information del file"
+
+msgid "creating package snapshot"
+msgstr "creant li snapshot del pacchetto"
+
+msgid "There is not enough space to stage this APK."
+msgstr "Li spacie ne es suficient por preparar ti APK."
+
+msgid "reading package bytes"
+msgstr "legent li bytes del pacchetto"
+
+msgid "staging package bytes"
+msgstr "preparant li bytes del pacchetto"
+
+msgid "finishing package snapshot"
+msgstr "finent li snapshot del pacchetto"
+
+msgid "reading Flatpak reference"
+msgstr "legent li referentie Flatpak"
+
+msgid "running apk verify"
+msgstr "executante apk verify"
+
+msgid "checking package integrity"
+msgstr "verificant li integritá del pacchetto"
+
+msgid "reading APK metadata"
+msgstr "legent li metadatos de APK"
+
+msgid "decoding APK metadata"
+msgstr "decodent li metadatos de APK"
+
+msgid "This file is not a single Alpine package."
+msgstr "Ti file ne es un sol pacchetto Alpine."
+
+msgid "creating the directory for the store's files"
+msgstr "creant li directorio por li files del magazin"
+
+msgid "opening a temporary file"
+msgstr "aperient un file temporari"
+
+msgid "writing a temporary file"
+msgstr "scribent un file temporari"
+
+msgid "flushing a temporary file"
+msgstr "evacuant un file temporari"
+
+msgid "replacing the file"
+msgstr "substituent li file"
+
+msgid "This operation is not authorised for the current session."
+msgstr "Ti operation ne es autorisat por li session actual."
+
+msgid "Another transaction is still running."
+msgstr "Un altere modification es ancora in execution."
+
+#, rust-format
+msgid "No such {what}."
+msgstr "Nul {what} esset trovat."
+
+msgid "Third party"
+msgstr "Triesim parte"
+
+msgid "flatpak appstream"
+msgstr "flatpak appstream"
+
+msgid "Flatpak repository descriptors must use HTTPS."
+msgstr "Li descriptors de repository Flatpak deve usar HTTPS."
+
+msgid ""
+"The official Flatpak source is disabled, missing, or could not be verified."
+msgstr ""
+"Li fonte official de Flatpak es deactivat, mancat, o ne esset verificabil."
+
+msgid ""
+"An app or runtime would come from a Flatpak source outside the official list."
+msgstr ""
+"Un application o runtime vell venir de un fonte Flatpak extra li liste "
+"official."
+
+msgid "The Flatpak reference uses an unsupported repository URL."
+msgstr "Li referentie Flatpak usa un URL de repository ne suportat."
+
+msgid "software cache"
+msgstr "cache de software"
+
+msgid "catalogue"
+msgstr "catalogo"
+
+msgid "APK index"
+msgstr "APK index"
+
+msgid "staging APKv3 index"
+msgstr "preparant li indice APKv3"
+
+msgid "writing APKv3 index"
+msgstr "scribent li indice APKv3"
+
+msgid "search index"
+msgstr "indice de recerca"
 
 msgid "App store"
 msgstr "Magasin de applicationes"

@@ -252,7 +252,10 @@ fn run(args: &Arguments) -> Result<bool, String> {
                 None
             } else {
                 if args.json && std::env::var_os("UFLINUX_STORE_REPORT_PROGRESS").is_some() {
-                    eprintln!("store-progress: Reading Flatpak sources");
+                    eprintln!(
+                        "store-progress: {}",
+                        ufstore_core::mark("Reading Flatpak sources")
+                    );
                 }
                 Some(scan_installations(cache.root().to_path_buf(), args.offline))
             };
@@ -519,8 +522,10 @@ fn printer(json: bool) -> impl FnMut(Event) {
                 let step = match event {
                     Event::Checking { key } => format!("Checking {key}"),
                     Event::Parsed { key, .. } => format!("Reading {key}"),
-                    Event::Catalog { .. } => "Building the search index".into(),
-                    Event::Indexed { .. } => "Finishing catalogue refresh".into(),
+                    Event::Catalog { .. } => ufstore_core::mark("Building the search index").into(),
+                    Event::Indexed { .. } => {
+                        ufstore_core::mark("Finishing catalogue refresh").into()
+                    }
                     _ => return,
                 };
                 eprintln!("store-progress: {step}");

@@ -13,8 +13,100 @@ msgstr ""
 "Plural-Forms: nplurals=5; plural=(n == 1 ? 0 : n == 2 ? 1 : n >= 3 && n <= "
 "6 ? 2 : n >= 7 && n <= 10 ? 3 : 4);\n"
 
+msgid "Reading Flatpak sources"
+msgstr "tagairt Flatpak á léamh"
+
+msgid "Building the search index"
+msgstr "innéacs cuardaigh"
+
+msgid "Finishing catalogue refresh"
+msgstr "amharcphictiúr an phacáiste á chríochnú"
+
 msgid "every repository answered"
 msgstr "freagair gach stóras"
+
+msgid "An official APK install requires plain package names."
+msgstr ""
+"Teastaíonn gnáthainmneacha pacáiste le haghaidh suiteáil oifigiúil APK."
+
+msgid "No official APK repositories are enabled."
+msgstr "Níl aon stóras oifigiúil APK cumasaithe."
+
+msgid "creating official APK repository list"
+msgstr "ag cruthú liosta na stóras oifigiúil APK"
+
+msgid "writing official APK repository list"
+msgstr "ag scríobh liosta na stóras oifigiúil APK"
+
+msgid "apk is not on this system, so nothing can be installed or removed."
+msgstr ""
+"Níl apk ar an gcóras seo, mar sin ní féidir faic a shuiteáil ná a bhaint."
+
+msgid "starting apk"
+msgstr "apk á thosú"
+
+msgid ""
+"apk was still going after half an hour and was stopped. Run it by hand to "
+"see what it is waiting for."
+msgstr ""
+"Stopadh apk toisc go raibh sé ag rith i gcónaí tar éis leath uaire an "
+"chloig. Rith de láimh é chun a fheiceáil céard a bhfuil sé ag fanacht leis."
+
+msgid "waiting for apk"
+msgstr "ag fanacht le apk"
+
+msgid "apk"
+msgstr "apk"
+
+msgid "Another copy of the store's system service already owns its bus name."
+msgstr ""
+"Tá ainm an bus glactha ag cóip eile de sheirbhís córais an tSiopa cheana."
+
+msgid "starting the store's refresh helper"
+msgstr "cúntóir athnuachana an tSiopa á thosú"
+
+msgid ""
+"The store's refresh helper stopped before it finished. Its own output says "
+"what it was fetching."
+msgstr "Stop cúntóir athnuachana an tSiopa sular chríochnaigh sé. Deir a aschur féin cad a bhí á fháil aige."
+
+msgid "Nothing happened."
+msgstr "Níor tharla aon rud."
+
+msgid "The answer could not be written."
+msgstr "Níorbh fhéidir an freagra a scríobh."
+
+msgid ""
+"The store's system service has to be activated as root, because none of what "
+"it does can be done without."
+msgstr ""
+"Ní mór seirbhís córais an tSiopa a ghníomhachtú mar root, toisc nach féidir "
+"aon chuid dá bhfuil le déanamh aige a dhéanamh gan é."
+
+msgid "The call came with no request in it, so nothing was changed."
+msgstr "Ní raibh aon iarratas sa ghlao, mar sin níor athraíodh faic."
+
+msgid "That request is too large to be a list of packages."
+msgstr "Tá an t-iarratas sin rómhór chun a bheith ina liosta pacáistí."
+
+msgid "Invalid installation file request."
+msgstr "Iarratas neamhbhailí ar chomhad suiteála."
+
+msgid "The Flatpak reference changed after review."
+msgstr "Athraíodh an tagairt Flatpak tar éis an athbhreithnithe."
+
+msgid "creating private APK directory"
+msgstr "comhadla príobháideach APK á chruthú"
+
+msgid "Alpine could not verify the package signature."
+msgstr "Níorbh fhéidir le Alpine comhartha an phacáiste a fhíorú."
+
+msgid ""
+"The bus would not say who is asking, so the refresh cannot run as anybody."
+msgstr "Níor dúirt an bus cé atá ag iarraidh, mar sin ní féidir an nuashonrú a rith mar dhuine ar bith."
+
+msgid "The store's worker stopped while the job was running."
+msgstr "Stop próiseas an tSiopa agus an tasc ar siúl."
 
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
@@ -71,6 +163,18 @@ msgstr "d'fhreagair an freastalaí {status}"
 #, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "dúirt sé {type} seachas pictiúr a sheoladh"
+
+msgid "creating artwork cache"
+msgstr "taisce na healaíne á cruthú"
+
+msgid "staging artwork"
+msgstr "ag ullmhú na healaíne"
+
+msgid "writing artwork"
+msgstr "ag scríobh na healaíne"
+
+msgid "publishing artwork"
+msgstr "ag foillsiú na healaíne"
 
 msgid "Tasks"
 msgstr "Tascanna"
@@ -252,6 +356,12 @@ msgstr "Ag nuashonrú na feidhmchlár suiteáilte"
 msgid "Finishing…"
 msgstr "Á chríochnú…"
 
+msgid "creating APK review directory"
+msgstr "comhadla athbhreithnithe APK á chruthú"
+
+msgid "reading Alpine architecture"
+msgstr "ailtireacht Alpine á léamh"
+
 #, rust-format
 msgid "This APK is built for {architecture}."
 msgstr "Tógadh an APK seo le haghaidh {architecture}."
@@ -341,7 +451,9 @@ msgid "App Overview"
 msgstr "Forbhreathnú an aip"
 
 msgid "Some repositories could not be refreshed. Results may be out of date."
-msgstr "Níorbh fhéidir roinnt storlann a nuashonrú. B’fhéidir go bhfuil na torthaí as dáta."
+msgstr ""
+"Níorbh fhéidir roinnt storlann a nuashonrú. B’fhéidir go bhfuil na torthaí "
+"as dáta."
 
 msgid "Retry"
 msgstr "Barr arís"
@@ -354,7 +466,9 @@ msgstr ""
 "in úsáid: {reason}"
 
 msgid "The system service is unavailable. System-wide changes are disabled."
-msgstr "Níl an tseirbhís córais ar fáil. Cuireadh cosc ar athruithe ar fud an chórais."
+msgstr ""
+"Níl an tseirbhís córais ar fáil. Cuireadh cosc ar athruithe ar fud an "
+"chórais."
 
 msgid ""
 "This app is already installed or unavailable from the configured sources."
@@ -515,7 +629,9 @@ msgstr "Níorbh fhéidir an chatalóg a nuashonrú. {reason}"
 msgid ""
 "One place for applications and system tools, whether they come from apk "
 "repositories or from flatpak."
-msgstr "Aon áit amháin d’fheidhmchláir agus d’uirlisí an chórais, is cuma ó stóras apk nó ó flatpak a thagann siad."
+msgstr ""
+"Aon áit amháin d’fheidhmchláir agus d’uirlisí an chórais, is cuma ó stóras "
+"apk nó ó flatpak a thagann siad."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Application"
@@ -608,7 +724,9 @@ msgid "Refresh Catalogue"
 msgstr "Nuashonraigh an Catalóg"
 
 msgid "This is taking longer than usual. A mirror may be slow or offline."
-msgstr "Tá sé seo ag tógáil níos mó ama ná mar is gnách. B’fhéidir go bhfuil scáthán mall nó as líne."
+msgstr ""
+"Tá sé seo ag tógáil níos mó ama ná mar is gnách. B’fhéidir go bhfuil scáthán "
+"mall nó as líne."
 
 msgid "No applications found"
 msgstr "Níor aimsíodh aon fheidhmchlár"
@@ -644,7 +762,9 @@ msgstr "Níor tógadh an catalóg fós"
 msgid ""
 "The store reads one file that a first refresh writes. Nothing has been "
 "downloaded and nothing has been installed yet."
-msgstr "Léann an anlann comhad amháin a scríobann an chéad nuashonrú. Níl aon rud íoslódáilte ná suiteáilte fós."
+msgstr ""
+"Léann an anlann comhad amháin a scríobann an chéad nuashonrú. Níl aon rud "
+"íoslódáilte ná suiteáilte fós."
 
 msgid "Build the catalogue now"
 msgstr "Tóg an catalóg anois"
@@ -787,6 +907,15 @@ msgstr ""
 "níl an cúntóir athnuachana suiteáilte ag {path}, mar sin ní féidir an "
 "chatalóg a athchruthú"
 
+msgid "starting the refresh helper"
+msgstr "an cúntóir athnuachana á thosú"
+
+msgid "reading refresh report"
+msgstr "tuairisc athnuachana á léamh"
+
+msgid "waiting for the refresh helper"
+msgstr "ag fanacht leis an gcúntóir athnuachana"
+
 #, rust-format
 msgid "the refresh helper exited with {status}"
 msgstr "d'éirigh an cúntóir athnuachana as le {status}"
@@ -836,6 +965,12 @@ msgstr "Níl cúntóir an chórais ar fáil."
 msgid "Invalid reply from the system helper."
 msgstr "Freagra neamhbhailí ó chúntóir an chórais."
 
+msgid "done"
+msgstr "déanta"
+
+msgid "the helper gave no reason"
+msgstr "níor thug an cúntóir aon chúis"
+
 msgid "no system flatpak applications to update"
 msgstr "níl feidhmchláir Flatpak córais le nuashonrú"
 
@@ -855,6 +990,118 @@ msgid ""
 msgstr ""
 "Níl {bus} ar bhus an chórais: suiteáil uflinux-software-system chun "
 "athruithe a dhéanamh"
+
+msgid "the authentication was declined, so nothing was changed"
+msgstr "diúltaíodh don fhíordheimhniú, mar sin níor athraíodh faic"
+
+msgid "running apk"
+msgstr "apk á rith"
+
+msgid "opening installation file"
+msgstr "comhad suiteála á oscailt"
+
+msgid "reading file information"
+msgstr "eolas an chomhaid á léamh"
+
+msgid "creating package snapshot"
+msgstr "amharcphictiúr an phacáiste á chruthú"
+
+msgid "There is not enough space to stage this APK."
+msgstr "Níl go leor spáise ann chun an APK seo a ullmhú."
+
+msgid "reading package bytes"
+msgstr "bytes an phacáiste á léamh"
+
+msgid "staging package bytes"
+msgstr "bytes an phacáiste á n-ullmhú"
+
+msgid "finishing package snapshot"
+msgstr "amharcphictiúr an phacáiste á chríochnú"
+
+msgid "reading Flatpak reference"
+msgstr "tagairt Flatpak á léamh"
+
+msgid "running apk verify"
+msgstr "apk verify á rith"
+
+msgid "checking package integrity"
+msgstr "sláine an phacáiste á seiceáil"
+
+msgid "reading APK metadata"
+msgstr "meiteashonraí APK á léamh"
+
+msgid "decoding APK metadata"
+msgstr "meiteashonraí APK á dhíchódú"
+
+msgid "This file is not a single Alpine package."
+msgstr "Ní aon phacáiste Alpine amháin é an comhad seo."
+
+msgid "creating the directory for the store's files"
+msgstr "an comhadla do chomhaid an tSiopa á chruthú"
+
+msgid "opening a temporary file"
+msgstr "comhad sealadach á oscailt"
+
+msgid "writing a temporary file"
+msgstr "comhad sealadach á scríobh"
+
+msgid "flushing a temporary file"
+msgstr "comhad sealadach á shruthlú"
+
+msgid "replacing the file"
+msgstr "an comhad á athsholáthar"
+
+msgid "This operation is not authorised for the current session."
+msgstr "Níl an oibríocht seo údaraithe don seisiún reatha."
+
+msgid "Another transaction is still running."
+msgstr "Tá athrú eile fós ag rith."
+
+#, rust-format
+msgid "No such {what}."
+msgstr "Níl a leithéid de {what} ann."
+
+msgid "Third party"
+msgstr "Tríú páirtí"
+
+msgid "flatpak appstream"
+msgstr "flatpak appstream"
+
+msgid "Flatpak repository descriptors must use HTTPS."
+msgstr "Caithfidh comhaid cur síos stórais Flatpak HTTPS a úsáid."
+
+msgid ""
+"The official Flatpak source is disabled, missing, or could not be verified."
+msgstr ""
+"Tá an fhoinse oifigiúil Flatpak faoi mhíchumas, in easnamh, nó níorbh "
+"fhéidir í a fhíorú."
+
+msgid ""
+"An app or runtime would come from a Flatpak source outside the official list."
+msgstr ""
+"Thiocfadh feidhmchlár nó am rite ó fhoinse Flatpak lasmuigh den liosta "
+"oifigiúil."
+
+msgid "The Flatpak reference uses an unsupported repository URL."
+msgstr "Úsáideann an tagairt Flatpak URL stórais nach dtacaítear leis."
+
+msgid "software cache"
+msgstr "taisce bogearraí"
+
+msgid "catalogue"
+msgstr "Catalóg"
+
+msgid "APK index"
+msgstr "innéacs APK"
+
+msgid "staging APKv3 index"
+msgstr "innéacs APKv3 á ullmhú"
+
+msgid "writing APKv3 index"
+msgstr "innéacs APKv3 á scríobh"
+
+msgid "search index"
+msgstr "innéacs cuardaigh"
 
 msgid "App store"
 msgstr "Anlann feidhmchlár"

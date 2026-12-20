@@ -445,7 +445,7 @@ impl Reply {
         let sentence = {
             let given = message.into();
             if given.trim().is_empty() {
-                "Nothing happened.".to_string()
+                ufstore_core::mark("Nothing happened.").to_string()
             } else {
                 given
             }
@@ -494,8 +494,12 @@ impl Reply {
 fn write(fields: &Map<String, Value>) -> String {
     serde_json::to_string(fields).unwrap_or_else(|_| {
         // Only a value that cannot be serialised gets here, which is a bug rather
-        // than a condition, and a page reading it should still see a failure.
-        "{\"ok\":false,\"error\":\"The answer could not be written.\"}".to_string()
+        // than a condition, and a page reading it should still see a failure. The
+        // sentence is marked because a page shows what this field holds.
+        format!(
+            "{{\"ok\":false,\"error\":\"{}\"}}",
+            ufstore_core::mark("The answer could not be written.")
+        )
     })
 }
 

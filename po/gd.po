@@ -13,8 +13,101 @@ msgstr ""
 "Plural-Forms: nplurals=4; plural=(n == 1 || n == 11) ? 0 : (n == 2 || n == "
 "12) ? 1 : (n >= 3 && n <= 10 || n >= 13 && n <= 19) ? 2 : 3;\n"
 
+msgid "Reading Flatpak sources"
+msgstr "a' leughadh iomradh Flatpak"
+
+msgid "Building the search index"
+msgstr "clàr-innse rannsachaidh"
+
+msgid "Finishing catalogue refresh"
+msgstr "a' crìochnachadh snapshot a' phacaid"
+
 msgid "every repository answered"
 msgstr "fhreagair gach tasglann"
+
+msgid "An official APK install requires plain package names."
+msgstr "Tha stàladh oifigeil APK ag iarraidh ainmean pasgain lom."
+
+msgid "No official APK repositories are enabled."
+msgstr "Cha deach stòr oifigeil APK sam bith a chur an comas."
+
+msgid "creating official APK repository list"
+msgstr "a' cruthachadh liosta nan stòran APK oifigeil"
+
+msgid "writing official APK repository list"
+msgstr "a' sgrìobhadh liosta nan stòran APK oifigeil"
+
+msgid "apk is not on this system, so nothing can be installed or removed."
+msgstr ""
+"Chan eil apk air an t-siostam seo, mar sin cha gus dad a stàladh no a thoirt "
+"air falbh."
+
+msgid "starting apk"
+msgstr "a' tòiseachadh apk"
+
+msgid ""
+"apk was still going after half an hour and was stopped. Run it by hand to "
+"see what it is waiting for."
+msgstr ""
+"Bha apk fhathast a' ruith an dèidh leth uair a thìde agus chaidh a stad. "
+"Ruith le làimh e gus faicinn dè a tha e a' feitheamh ris."
+
+msgid "waiting for apk"
+msgstr "a' feitheamh air apk"
+
+msgid "apk"
+msgstr "apk"
+
+msgid "Another copy of the store's system service already owns its bus name."
+msgstr ""
+"Tha leth-bhreac eile de sheirbheis siostaim na Bùth an t-ainm bus aige aig "
+"mu thràth."
+
+msgid "starting the store's refresh helper"
+msgstr "a' tòiseachadh inneal ùrachaidh na Bùth"
+
+msgid ""
+"The store's refresh helper stopped before it finished. Its own output says "
+"what it was fetching."
+msgstr "Sguir inneal ùrachaidh na Bùth mus do chrìochnaich e. Tha a thoradh fhèin ag innse dè bha e a' faighinn."
+
+msgid "Nothing happened."
+msgstr "Cha do thachair dad."
+
+msgid "The answer could not be written."
+msgstr "Cha b' urrainn dhuinn an fhreagairt a sgrìobhadh."
+
+msgid ""
+"The store's system service has to be activated as root, because none of what "
+"it does can be done without."
+msgstr ""
+"Feumaidh seirbheis siostaim na Bùth a bhith air a gnìomhachadh mar root, oir "
+"chan urrainnear dad de na nì i a dhèanamh às aonais."
+
+msgid "The call came with no request in it, so nothing was changed."
+msgstr "Cha robh iarrtas sam bith sa ghairm, mar sin cha deach dad atharrachadh."
+
+msgid "That request is too large to be a list of packages."
+msgstr "Tha an t-iarrtas seo ro mhòr gus a bhith na liosta de phasgain."
+
+msgid "Invalid installation file request."
+msgstr "Iarrtas mì-dhligheach air faidhle stàlaidh."
+
+msgid "The Flatpak reference changed after review."
+msgstr "Dh'atharraich an t-iomradh Flatpak an dèidh an ath-sgrùdaidh."
+
+msgid "creating private APK directory"
+msgstr "a' cruthachadh pasgan prìobhaideach APK"
+
+msgid "Alpine could not verify the package signature."
+msgstr "Cha b' urrainn dha Alpine soidhne na pacaid a dhearbhadh."
+
+msgid ""
+"The bus would not say who is asking, so the refresh cannot run as anybody."
+msgstr "Cha do dh'innis am bus cò tha ag iarraidh, mar sin cha gus an t-ùrachadh a ruith mar neach sam bith."
+
+msgid "The store's worker stopped while the job was running."
+msgstr "Sguir obraiche na Bùth fhad 's a bha an gnìomh ga ruith."
 
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
@@ -70,6 +163,18 @@ msgstr "fhreagair am frithealaiche {status}"
 #, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "thuirt e {type} seach dealbh a chur"
+
+msgid "creating artwork cache"
+msgstr "a' cruthachadh casga nan dealbhan-ealain"
+
+msgid "staging artwork"
+msgstr "ag ullachadh nan dealbhan-ealain"
+
+msgid "writing artwork"
+msgstr "a' sgrìobhadh nan dealbhan-ealain"
+
+msgid "publishing artwork"
+msgstr "a' foillseachadh nan dealbhan-ealain"
 
 msgid "Tasks"
 msgstr "Gnìomhan"
@@ -250,6 +355,12 @@ msgstr "A' ùrachadh aplacaidean a chaidh an stàladh"
 msgid "Finishing…"
 msgstr "’Ga crìochnachadh…"
 
+msgid "creating APK review directory"
+msgstr "a' cruthachadh pasgan ath-sgrùdaidh APK"
+
+msgid "reading Alpine architecture"
+msgstr "a' leughadh ailtireachd Alpine"
+
 #, rust-format
 msgid "This APK is built for {architecture}."
 msgstr "Tha an APK seo air a thogail airson {architecture}."
@@ -340,7 +451,9 @@ msgid "App Overview"
 msgstr "Geàrr-chunntas na h-aplaid"
 
 msgid "Some repositories could not be refreshed. Results may be out of date."
-msgstr "Cha do chaidh cuid de na stòran an ùrachadh. Faodaidh nach eil na toraidhean gnàthach."
+msgstr ""
+"Cha do chaidh cuid de na stòran an ùrachadh. Faodaidh nach eil na toraidhean "
+"gnàthach."
 
 msgid "Retry"
 msgstr "Ath-fheuchainn"
@@ -353,7 +466,9 @@ msgstr ""
 "cleachdadh nan roghainnean bunaiteach: {reason}"
 
 msgid "The system service is unavailable. System-wide changes are disabled."
-msgstr "Chan eil an t-seirbheis siostaim ri fhaighinn. Chaidh atharrachaidhean air feadh an t-siostaim a chur à comas."
+msgstr ""
+"Chan eil an t-seirbheis siostaim ri fhaighinn. Chaidh atharrachaidhean air "
+"feadh an t-siostaim a chur à comas."
 
 msgid ""
 "This app is already installed or unavailable from the configured sources."
@@ -514,7 +629,9 @@ msgstr "Cha b’ urrainn dhuinn an catalog ùrachadh. {reason}"
 msgid ""
 "One place for applications and system tools, whether they come from apk "
 "repositories or from flatpak."
-msgstr "Aon àite airson aplacaidean is innealan an t-siostaim, ge b’ e an tig iad bho stòrasan apk no bho flatpak."
+msgstr ""
+"Aon àite airson aplacaidean is innealan an t-siostaim, ge b’ e an tig iad "
+"bho stòrasan apk no bho flatpak."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Application"
@@ -607,7 +724,9 @@ msgid "Refresh Catalogue"
 msgstr "Ùraich a' Chatalog"
 
 msgid "This is taking longer than usual. A mirror may be slow or offline."
-msgstr "Tha seo a’ toirt barrachd ùine na àbhaist. Dh’fhaoidte gu bheil sgàthan mall no dheth."
+msgstr ""
+"Tha seo a’ toirt barrachd ùine na àbhaist. Dh’fhaoidte gu bheil sgàthan mall "
+"no dheth."
 
 msgid "No applications found"
 msgstr "Cha deach aplacaid a lorg"
@@ -644,7 +763,9 @@ msgstr "Cha deach an catalog a thogail fhathast"
 msgid ""
 "The store reads one file that a first refresh writes. Nothing has been "
 "downloaded and nothing has been installed yet."
-msgstr "Leugh a’ bhùth aon fhaidhle a sgrìobhas a’ chiad ùrachadh. Cha deach dad a luchdachadh a-nuas agus cha deach dad a stàladh fhathast."
+msgstr ""
+"Leugh a’ bhùth aon fhaidhle a sgrìobhas a’ chiad ùrachadh. Cha deach dad a "
+"luchdachadh a-nuas agus cha deach dad a stàladh fhathast."
 
 msgid "Build the catalogue now"
 msgstr "Tog an catalog a-nis"
@@ -786,6 +907,15 @@ msgstr ""
 "chan eil an t-inneal ùrachaidh stàlaichte aig {path}, mar sin chan urrainn "
 "dhuinn an catalog ath-thogail"
 
+msgid "starting the refresh helper"
+msgstr "a' tòiseachadh inneal ùrachaidh"
+
+msgid "reading refresh report"
+msgstr "a' leughadh aithris an ùrachaidh"
+
+msgid "waiting for the refresh helper"
+msgstr "a' feitheamh air an inneal ùrachaidh"
+
 #, rust-format
 msgid "the refresh helper exited with {status}"
 msgstr "sguir an t-inneal ùrachaidh le {status}"
@@ -835,6 +965,12 @@ msgstr "Chan eil cobhair an t-siostaim ri fhaighinn."
 msgid "Invalid reply from the system helper."
 msgstr "Freagairt mhì-dhligheach o chobhair an t-siostaim."
 
+msgid "done"
+msgstr "crìochnaichte"
+
+msgid "the helper gave no reason"
+msgstr "cha do thug an t-inneal-cuideachaidh adhbhar sam bith"
+
 msgid "no system flatpak applications to update"
 msgstr "chan eil aplacaidean Flatpak an t-siostaim ann airson ùrachadh"
 
@@ -853,6 +989,118 @@ msgid ""
 msgstr ""
 "Chan eil {bus} air bus an t-siostaim: stàlaich uflinux-software-system gus "
 "atharraichean a dhèanamh"
+
+msgid "the authentication was declined, so nothing was changed"
+msgstr "chaidh an dearbhadh a dhiùltadh, mar sin cha deach dad atharrachadh"
+
+msgid "running apk"
+msgstr "a' ruith apk"
+
+msgid "opening installation file"
+msgstr "a' fosgladh faidhle stàlaidh"
+
+msgid "reading file information"
+msgstr "a' leughadh fiosrachadh an fhaidhle"
+
+msgid "creating package snapshot"
+msgstr "a' cruthachadh snapshot a' phacaid"
+
+msgid "There is not enough space to stage this APK."
+msgstr "Chan eil àite gu leòr ann airson an APK seo a chur air dòigh."
+
+msgid "reading package bytes"
+msgstr "a' leughadh bytes a' phacaid"
+
+msgid "staging package bytes"
+msgstr "ag ullachadh bytes a' phacaid"
+
+msgid "finishing package snapshot"
+msgstr "a' crìochnachadh snapshot a' phacaid"
+
+msgid "reading Flatpak reference"
+msgstr "a' leughadh iomradh Flatpak"
+
+msgid "running apk verify"
+msgstr "a' ruith apk verify"
+
+msgid "checking package integrity"
+msgstr "a' sgrùdadh coileantachd na pacaid"
+
+msgid "reading APK metadata"
+msgstr "a' leughadh meata-dàta APK"
+
+msgid "decoding APK metadata"
+msgstr "a' dì-chòdadh meata-dàta APK"
+
+msgid "This file is not a single Alpine package."
+msgstr "Chan e aon phacaid Alpine a th' san fhaidhle seo."
+
+msgid "creating the directory for the store's files"
+msgstr "a' cruthachadh pasgan faidhlichean na Bùth"
+
+msgid "opening a temporary file"
+msgstr "a' fosgladh faidhle sealach"
+
+msgid "writing a temporary file"
+msgstr "a' sgrìobhadh faidhle sealach"
+
+msgid "flushing a temporary file"
+msgstr "a' sruthladh faidhle sealach"
+
+msgid "replacing the file"
+msgstr "a' cur an fhaidhle na àite"
+
+msgid "This operation is not authorised for the current session."
+msgstr "Chan eil an gnìomh seo ceadaichte don t-seisean làithreach."
+
+msgid "Another transaction is still running."
+msgstr "Tha atharrachadh eile fhathast a' ruith."
+
+#, rust-format
+msgid "No such {what}."
+msgstr "Chan eil leithid de {what} ann."
+
+msgid "Third party"
+msgstr "Treas phàrtaidh"
+
+msgid "flatpak appstream"
+msgstr "flatpak appstream"
+
+msgid "Flatpak repository descriptors must use HTTPS."
+msgstr "Feumaidh tuairisgeulan stòr Flatpak HTTPS a chleachdadh."
+
+msgid ""
+"The official Flatpak source is disabled, missing, or could not be verified."
+msgstr ""
+"Tha am bun-tùs oifigeil Flatpak à comas, a dhìth, no cha b' urrainn dhuinn a "
+"dhearbhadh."
+
+msgid ""
+"An app or runtime would come from a Flatpak source outside the official list."
+msgstr ""
+"Thigeadh aplacaid no àm ruith bho bhun-tùs Flatpak nach eil air an liosta "
+"oifigeil."
+
+msgid "The Flatpak reference uses an unsupported repository URL."
+msgstr "Tha iomradh Flatpak a' cleachdadh URL stòir nach fhaigh taic."
+
+msgid "software cache"
+msgstr "casga bathar-bog"
+
+msgid "catalogue"
+msgstr "Catalog"
+
+msgid "APK index"
+msgstr "clàr-innse APK"
+
+msgid "staging APKv3 index"
+msgstr "ag ullachadh clàr-innse APKv3"
+
+msgid "writing APKv3 index"
+msgstr "a' sgrìobhadh clàr-innse APKv3"
+
+msgid "search index"
+msgstr "clàr-innse rannsachaidh"
 
 msgid "App store"
 msgstr "Bùth aplacaidean"

@@ -50,15 +50,16 @@ pub fn store(url: &str, response: &ufstore_http::Response) -> Result<PathBuf> {
     let path = cache_path(url);
     use std::io::Write as _;
     let directory = paths::icon_cache_dir();
-    fs::create_dir_all(&directory).map_err(|error| Error::io("creating artwork cache", error))?;
+    fs::create_dir_all(&directory)
+        .map_err(|error| Error::io(ufstore_core::mark("creating artwork cache"), error))?;
     let mut temporary = tempfile::NamedTempFile::new_in(&directory)
-        .map_err(|error| Error::io("staging artwork", error))?;
+        .map_err(|error| Error::io(ufstore_core::mark("staging artwork"), error))?;
     temporary
         .write_all(&response.bytes)
-        .map_err(|error| Error::io("writing artwork", error))?;
+        .map_err(|error| Error::io(ufstore_core::mark("writing artwork"), error))?;
     temporary
         .persist(&path)
-        .map_err(|error| Error::io("publishing artwork", error.error))?;
+        .map_err(|error| Error::io(ufstore_core::mark("publishing artwork"), error.error))?;
     account_download(&directory, response.bytes.len() as u64);
     Ok(path)
 }

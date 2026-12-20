@@ -123,9 +123,9 @@ fn status_fields(
 
 pub fn run() -> Result<()> {
     if unsafe { libc::geteuid() } != 0 {
-        return Err(Error::unsupported(
+        return Err(Error::unsupported(ufstore_core::mark(
             "The store's system service has to be activated as root, because none of what it does can be done without.",
-        ));
+        )));
     }
     let context = glib::MainContext::default();
     let (_connection, mainloop) = context.block_on(async {
@@ -186,14 +186,18 @@ fn dispatch(
     let Some((raw,)) = parameters.get::<(String,)>() else {
         answer(
             &invocation,
-            Reply::failed("The call came with no request in it, so nothing was changed."),
+            Reply::failed(ufstore_core::mark(
+                "The call came with no request in it, so nothing was changed.",
+            )),
         );
         return;
     };
     if raw.len() > MAX_REQUEST {
         answer(
             &invocation,
-            Reply::failed("That request is too large to be a list of packages."),
+            Reply::failed(ufstore_core::mark(
+                "That request is too large to be a list of packages.",
+            )),
         );
         return;
     }
@@ -281,7 +285,7 @@ fn install_file(
     let (Some((options, file)), Some(sender)) = (input, sender.map(str::to_owned)) else {
         answer(
             &invocation,
-            Reply::failed("Invalid installation file request."),
+            Reply::failed(ufstore_core::mark("Invalid installation file request.")),
         );
         return;
     };
@@ -321,24 +325,24 @@ fn execute_file(options: &FileOptions, file: &std::fs::File, report: &bus::Repor
     if options.kind == "flatpakref" {
         let bytes = local::ref_bytes(file)?;
         if local::digest(&bytes) != options.digest {
-            return Err(Error::unsupported(
+            return Err(Error::unsupported(ufstore_core::mark(
                 "The Flatpak reference changed after review.",
-            ));
+            )));
         }
         return flatpak::install_ref(&bytes, options.runtime_url.clone(), report.clone());
     }
 
-    let stage =
-        tempfile::tempdir().map_err(|error| Error::io("creating private APK directory", error))?;
+    let stage = tempfile::tempdir()
+        .map_err(|error| Error::io(ufstore_core::mark("creating private APK directory"), error))?;
     let path = stage.path().join("package.apk");
     if local::stage(file, &path)? != options.digest {
         return Err(Error::unsupported("The APK changed after review."));
     }
     let trusted = local::verification(&local::executable()?, &path)?;
     if !trusted && !options.unverified {
-        return Err(Error::unsupported(
+        return Err(Error::unsupported(ufstore_core::mark(
             "Alpine could not verify the package signature.",
-        ));
+        )));
     }
     let _ = local::inspect(&local::executable()?, &path)?;
     apk::install_file(&path, !trusted, report)
@@ -373,9 +377,9 @@ async fn handle(
     }
     if method == "Refresh" {
         return match bus::caller_uid(connection, sender).await {
-            None => Reply::failed(
+            None => Reply::failed(ufstore_core::mark(
                 "The bus would not say who is asking, so the refresh cannot run as anybody.",
-            ),
+            )),
             Some(uid) => match refresh::start(uid, report) {
                 Ok(()) => Reply::ok().with("uid", i64::from(uid)),
                 Err(error) => Reply::from_error(&error),
@@ -387,7 +391,9 @@ async fn handle(
         Ok(Ok(extra)) => Reply::ok().also(extra),
         Ok(Err(error)) => Reply::from_error(&error),
         // The worker thread itself went away, which leaves no reason a page could show.
-        Err(_) => Reply::failed("The store's worker stopped while the job was running."),
+        Err(_) => Reply::failed(ufstore_core::mark(
+            "The store's worker stopped while the job was running.",
+        )),
     }
 }
 

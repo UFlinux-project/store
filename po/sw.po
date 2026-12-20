@@ -12,8 +12,101 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Reading Flatpak sources"
+msgstr "Kusoma katalogi za Flatpak"
+
+msgid "Building the search index"
+msgstr "Kujenga fahirisi ya utafutaji"
+
+msgid "Finishing catalogue refresh"
+msgstr "Kukamilisha kusasisha katalogi"
+
 msgid "every repository answered"
 msgstr "kila hifadhi ilijibu"
+
+msgid "An official APK install requires plain package names."
+msgstr "Usakinishaji rasmi wa APK unahitaji majina sahili ya paketi."
+
+msgid "No official APK repositories are enabled."
+msgstr "Hakuna hifadhidata rasmi za APK zilizowashwa."
+
+msgid "creating official APK repository list"
+msgstr "kuunda orodha ya hifadhidata rasmi za APK"
+
+msgid "writing official APK repository list"
+msgstr "kuandika orodha ya hifadhidata rasmi za APK"
+
+msgid "apk is not on this system, so nothing can be installed or removed."
+msgstr ""
+"apk haipo kwenye mfumo huu, kwa hivyo hakuna kinachoweza kusakinishwa au "
+"kuondolewa."
+
+msgid "starting apk"
+msgstr "kuanza apk"
+
+msgid ""
+"apk was still going after half an hour and was stopped. Run it by hand to "
+"see what it is waiting for."
+msgstr ""
+"apk ilibaki ikiendelea baada ya nusu saa na ikasimamishwa. Iendeshe wewe "
+"mwenye ili uone inasubiri nini."
+
+msgid "waiting for apk"
+msgstr "kusubiri apk"
+
+msgid "apk"
+msgstr "apk"
+
+msgid "Another copy of the store's system service already owns its bus name."
+msgstr ""
+"Nakala nyingine ya huduma ya mfumo ya duka tayari inamiliki jina lake la "
+"basi."
+
+msgid "starting the store's refresh helper"
+msgstr "kuanza msaidizi wa kuonyesha upya wa duka"
+
+msgid ""
+"The store's refresh helper stopped before it finished. Its own output says "
+"what it was fetching."
+msgstr "Msaidizi wa kuonyesha upya wa duka alisimama kabla ya kumaliza. Matokeo yake yenyewe yanaonyesha alichokuwa anakopaka."
+
+msgid "Nothing happened."
+msgstr "Hakuna kilichotokea."
+
+msgid "The answer could not be written."
+msgstr "Jibu halikuweza kuandikwa."
+
+msgid ""
+"The store's system service has to be activated as root, because none of what "
+"it does can be done without."
+msgstr ""
+"Huduma ya mfumo ya duka lazima ianzishwe kama root, kwa sababu hakuna kati "
+"ya kazi zake kinachoweza kufanyika bila hivyo."
+
+msgid "The call came with no request in it, so nothing was changed."
+msgstr "Wito ulifika bila ombi ndani yake, kwa hivyo hakuna kilichobadilishwa."
+
+msgid "That request is too large to be a list of packages."
+msgstr "Ombi hilo ni kubwa mno kuwa orodha ya vifurushi."
+
+msgid "Invalid installation file request."
+msgstr "Ombi batili kuhusu faili la usakinishaji."
+
+msgid "The Flatpak reference changed after review."
+msgstr "Rejea ya Flatpak ilibadilika baada ya kukaguliwa."
+
+msgid "creating private APK directory"
+msgstr "kuunda saraka ya faragha ya APK"
+
+msgid "Alpine could not verify the package signature."
+msgstr "Alpine haikuweza kuthibitisha saini ya paketi."
+
+msgid ""
+"The bus would not say who is asking, so the refresh cannot run as anybody."
+msgstr "Basi halikusema ni nani anayeomba, kwa hivyo kuonyesha upya hakuweza kutekelezwa kwa mtu yeyote."
+
+msgid "The store's worker stopped while the job was running."
+msgstr "Mchakato wa duka ulisimama kazi bado ikiendelea."
 
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
@@ -67,6 +160,18 @@ msgstr "seva ilijibu {status}"
 #, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "ilisema {type} badala ya kutuma picha"
+
+msgid "creating artwork cache"
+msgstr "kuunda hifadhi ya muda ya picha"
+
+msgid "staging artwork"
+msgstr "kuandaa picha"
+
+msgid "writing artwork"
+msgstr "kuandika picha"
+
+msgid "publishing artwork"
+msgstr "kuchapisha picha"
 
 msgid "Tasks"
 msgstr "Kazi"
@@ -246,6 +351,12 @@ msgstr "Kusasisha programu zilizowekwa"
 msgid "Finishing…"
 msgstr "Inakamilisha…"
 
+msgid "creating APK review directory"
+msgstr "kuunda saraka ya kukagua APK"
+
+msgid "reading Alpine architecture"
+msgstr "kusoma muundo wa Alpine"
+
 #, rust-format
 msgid "This APK is built for {architecture}."
 msgstr "APK hii imeundwa kwa ajili ya {architecture}."
@@ -334,7 +445,9 @@ msgid "App Overview"
 msgstr "Muhtasari wa Programu"
 
 msgid "Some repositories could not be refreshed. Results may be out of date."
-msgstr "Baadhi ya hifadhidata hakuweza kuonyeshwa upya. Matokeo yanaweza kuwa ya zamani."
+msgstr ""
+"Baadhi ya hifadhidata hakuweza kuonyeshwa upya. Matokeo yanaweza kuwa ya "
+"zamani."
 
 msgid "Retry"
 msgstr "Jaribu tena"
@@ -504,7 +617,9 @@ msgstr "Katalogi haikuweza kusasishwa. {reason}"
 msgid ""
 "One place for applications and system tools, whether they come from apk "
 "repositories or from flatpak."
-msgstr "Mahali pamoja kwa programu na zana za mfumo, zikitoka kwenye hifadhidata za apk au kwenye flatpak."
+msgstr ""
+"Mahali pamoja kwa programu na zana za mfumo, zikitoka kwenye hifadhidata za "
+"apk au kwenye flatpak."
 
 msgid "Application"
 msgstr "Programu"
@@ -594,7 +709,9 @@ msgid "Refresh Catalogue"
 msgstr "Sasisha Orodha"
 
 msgid "This is taking longer than usual. A mirror may be slow or offline."
-msgstr "Hii inachukua muda mrefu kuliko kawaida. Kioo kinaweza kuwa cha polepole au kimezimika."
+msgstr ""
+"Hii inachukua muda mrefu kuliko kawaida. Kioo kinaweza kuwa cha polepole au "
+"kimezimika."
 
 msgid "No applications found"
 msgstr "Hakuna programu zilizopatikana"
@@ -630,7 +747,9 @@ msgstr "Katalogi bado haijajengwa"
 msgid ""
 "The store reads one file that a first refresh writes. Nothing has been "
 "downloaded and nothing has been installed yet."
-msgstr "Duka linasoma faili moja ambalo kusasisha kwa mara ya kwanza huandika. Hakuna kilichopakuliwa wala kilichosakinishwa bado."
+msgstr ""
+"Duka linasoma faili moja ambalo kusasisha kwa mara ya kwanza huandika. "
+"Hakuna kilichopakuliwa wala kilichosakinishwa bado."
 
 msgid "Build the catalogue now"
 msgstr "Jenga katalogi sasa"
@@ -764,6 +883,15 @@ msgstr ""
 "msaidizi wa kuonyesha upya hajasakinishwa kwenye {path}, kwa hivyo katalogi "
 "haiwezi kujengwa upya"
 
+msgid "starting the refresh helper"
+msgstr "kuanza msaidizi wa kuonyesha upya"
+
+msgid "reading refresh report"
+msgstr "kusoma ripoti ya kuonyesha upya"
+
+msgid "waiting for the refresh helper"
+msgstr "kusubiri msaidizi wa kuonyesha upya"
+
 #, rust-format
 msgid "the refresh helper exited with {status}"
 msgstr "msaidizi wa kuonyesha upya amemaliza kwa hali {status}"
@@ -814,6 +942,12 @@ msgstr "Msaidizi wa mfumo hapatikani."
 msgid "Invalid reply from the system helper."
 msgstr "Jibu batili kutoka kwa msaidizi wa mfumo."
 
+msgid "done"
+msgstr "imekamilika"
+
+msgid "the helper gave no reason"
+msgstr "msaidizi hakutoa sababu yoyote"
+
 msgid "no system flatpak applications to update"
 msgstr "hakuna programu za Flatpak za mfumo za kusasisha"
 
@@ -830,6 +964,118 @@ msgid ""
 msgstr ""
 "{bus} haipo kwenye basi la mfumo: sakinisha uflinux-software-system ili "
 "kufanya mabadiliko"
+
+msgid "the authentication was declined, so nothing was changed"
+msgstr "uthibitishaji ulikataliwa, kwa hivyo hakuna kilichobadilishwa"
+
+msgid "running apk"
+msgstr "kuendesha apk"
+
+msgid "opening installation file"
+msgstr "kufungua faili ya usakinishaji"
+
+msgid "reading file information"
+msgstr "kusoma maelezo ya faili"
+
+msgid "creating package snapshot"
+msgstr "kuunda nakala ya paketi"
+
+msgid "There is not enough space to stage this APK."
+msgstr "Hakuna nafasi ya kutosha kuandaa APK hii."
+
+msgid "reading package bytes"
+msgstr "kusoma baiti za paketi"
+
+msgid "staging package bytes"
+msgstr "kuandaa baiti za paketi"
+
+msgid "finishing package snapshot"
+msgstr "kukamilisha nakala ya paketi"
+
+msgid "reading Flatpak reference"
+msgstr "kusoma rejea ya Flatpak"
+
+msgid "running apk verify"
+msgstr "kuendesha apk verify"
+
+msgid "checking package integrity"
+msgstr "kukagua usalama wa paketi"
+
+msgid "reading APK metadata"
+msgstr "kusoma metada za APK"
+
+msgid "decoding APK metadata"
+msgstr "kutafsiri metada za APK"
+
+msgid "This file is not a single Alpine package."
+msgstr "Faili hii si paketi moja ya Alpine."
+
+msgid "creating the directory for the store's files"
+msgstr "kuunda saraka ya mfaili ya duka"
+
+msgid "opening a temporary file"
+msgstr "kufungua faili ya muda"
+
+msgid "writing a temporary file"
+msgstr "kuandika faili ya muda"
+
+msgid "flushing a temporary file"
+msgstr "kuosha faili ya muda"
+
+msgid "replacing the file"
+msgstr "kubadilisha faili"
+
+msgid "This operation is not authorised for the current session."
+msgstr "Uendeshaji huu haujaidhinishwa kwa sesheni ya sasa."
+
+msgid "Another transaction is still running."
+msgstr "Mabadiliko mengine bado yanaendelea."
+
+#, rust-format
+msgid "No such {what}."
+msgstr "Hakuna {what}."
+
+msgid "Third party"
+msgstr "Upande wa tatu"
+
+msgid "flatpak appstream"
+msgstr "flatpak appstream"
+
+msgid "Flatpak repository descriptors must use HTTPS."
+msgstr "Maelezo ya hifadhidata za Flatpak lazima yatumie HTTPS."
+
+msgid ""
+"The official Flatpak source is disabled, missing, or could not be verified."
+msgstr ""
+"Chanzo rasmi cha Flatpak kimezimwa, hakipatikani, au hakikuweza "
+"kuthibitishwa."
+
+msgid ""
+"An app or runtime would come from a Flatpak source outside the official list."
+msgstr ""
+"Programu au mazingira ya utekelezaji yangekutoka chanzo cha Flatpak nje ya "
+"orodha rasmi."
+
+msgid "The Flatpak reference uses an unsupported repository URL."
+msgstr "Rejea ya Flatpak inatumia URL ya hifadhidata ambayo haiungwi mkono."
+
+msgid "software cache"
+msgstr "hifadhi ya muda ya programu-jalizi"
+
+msgid "catalogue"
+msgstr "katalogi"
+
+msgid "APK index"
+msgstr "APK index"
+
+msgid "staging APKv3 index"
+msgstr "kuandaa fahirisi ya APKv3"
+
+msgid "writing APKv3 index"
+msgstr "kuandika fahirisi ya APKv3"
+
+msgid "search index"
+msgstr "fahirisi ya utafutaji"
 
 msgid "App store"
 msgstr "Duka la programu"

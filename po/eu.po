@@ -12,8 +12,98 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Reading Flatpak sources"
+msgstr "Flatpak iturburuak irakurtzen"
+
+msgid "Building the search index"
+msgstr "Bilaketa-zerrenda eraikitzen"
+
+msgid "Finishing catalogue refresh"
+msgstr "Katalogoaren freskatzea amaitzen"
+
 msgid "every repository answered"
 msgstr "erpozitorio guztiak erantzun du"
+
+msgid "An official APK install requires plain package names."
+msgstr "APK ofizial bat instalatzeko pakete-izen arruntak behar dira."
+
+msgid "No official APK repositories are enabled."
+msgstr "Ez dago APK biltegi ofizialik gaituta."
+
+msgid "creating official APK repository list"
+msgstr "APK biltegi ofizialen zerrenda sortzen"
+
+msgid "writing official APK repository list"
+msgstr "APK biltegi ofizialen zerrenda idazten"
+
+msgid "apk is not on this system, so nothing can be installed or removed."
+msgstr "apk ez dago sistema honetan, beraz, ezin da ezer instalatu edo kendu."
+
+msgid "starting apk"
+msgstr "apk abiarazten"
+
+msgid ""
+"apk was still going after half an hour and was stopped. Run it by hand to "
+"see what it is waiting for."
+msgstr ""
+"apk oraindik exekutatzen ari zen ordu erdira, eta gelditu egin da. Exekutatu "
+"eskuz, zer zain dagoen ikusteko."
+
+msgid "waiting for apk"
+msgstr "apk-ren zain"
+
+msgid "apk"
+msgstr "apk"
+
+msgid "Another copy of the store's system service already owns its bus name."
+msgstr ""
+"Dendaren sistema-zerbitzuaren beste kopia bat jada bere bus-izena hartuta du."
+
+msgid "starting the store's refresh helper"
+msgstr "dendaren freskatze-laguntzailea abiarazten"
+
+msgid ""
+"The store's refresh helper stopped before it finished. Its own output says "
+"what it was fetching."
+msgstr "Dendaren freskatze-laguntzailea gelditu da amaitu baino lehen. Bere irteerak zer ari zen eskuratzen adierazten du."
+
+msgid "Nothing happened."
+msgstr "Ezer ez da gertatu."
+
+msgid "The answer could not be written."
+msgstr "Erantzuna ezin izan da idatzi."
+
+msgid ""
+"The store's system service has to be activated as root, because none of what "
+"it does can be done without."
+msgstr ""
+"Dendaren sistema-zerbitzua root gisa abiarazi behar da, egiten duen ezer "
+"ezin delako hori gabe egin."
+
+msgid "The call came with no request in it, so nothing was changed."
+msgstr "Deiak ez zuen eskarerik barne, eta beraz ez da ezer aldatu."
+
+msgid "That request is too large to be a list of packages."
+msgstr "Eskaera hori handiegia da pakete-zerrenda bat izateko."
+
+msgid "Invalid installation file request."
+msgstr "Instalazio-fitxategiaren eskaera baliogabea da."
+
+msgid "The Flatpak reference changed after review."
+msgstr "Flatpak erreferentzia aldatu egin da berrikusi ondoren."
+
+msgid "creating private APK directory"
+msgstr "APK karpeta pribatua sortzen"
+
+msgid "Alpine could not verify the package signature."
+msgstr "Alpinek ezin izan du paketearen sinadura egiaztatu."
+
+msgid ""
+"The bus would not say who is asking, so the refresh cannot run as anybody."
+msgstr "Bus-ak ez du esan nor ari den eskatzen, beraz ezin da freskatzea inor gisa exekutatu."
+
+msgid "The store's worker stopped while the job was running."
+msgstr "Dendaren langilea gelditu da lana exekutatzen ari zen bitartean."
 
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
@@ -68,6 +158,18 @@ msgstr "zerbitzariak {status} erantzun du"
 #, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "{type} adierazi du irudi bat bidali beharrean"
+
+msgid "creating artwork cache"
+msgstr "artelanaren cache-a sortzen"
+
+msgid "staging artwork"
+msgstr "artelana prestatzen"
+
+msgid "writing artwork"
+msgstr "artelana idazten"
+
+msgid "publishing artwork"
+msgstr "artelana argitaratzen"
 
 msgid "Tasks"
 msgstr "Zereginak"
@@ -248,6 +350,12 @@ msgstr "Instalatutako aplikazioak berritzen"
 msgid "Finishing…"
 msgstr "Amaitzen…"
 
+msgid "creating APK review directory"
+msgstr "APK berrikusteko karpeta sortzen"
+
+msgid "reading Alpine architecture"
+msgstr "Alpine arkitektura irakurtzen"
+
 #, rust-format
 msgid "This APK is built for {architecture}."
 msgstr "APK hau {architecture} arkitekturarako eraiki da."
@@ -339,7 +447,9 @@ msgid "App Overview"
 msgstr "Aplikazioaren gainbegirada"
 
 msgid "Some repositories could not be refreshed. Results may be out of date."
-msgstr "Ezin izan dira erpozitorio batzuk freskatu. Emaitzak zaharkituta egon daitezke."
+msgstr ""
+"Ezin izan dira erpozitorio batzuk freskatu. Emaitzak zaharkituta egon "
+"daitezke."
 
 msgid "Retry"
 msgstr "Saiatu berriro"
@@ -352,7 +462,9 @@ msgstr ""
 "erabiltzen dira: {reason}"
 
 msgid "The system service is unavailable. System-wide changes are disabled."
-msgstr "Sistema-zerbitzua ez dago erabilgarri. Sistema osoko aldaketak desgaituta daude."
+msgstr ""
+"Sistema-zerbitzua ez dago erabilgarri. Sistema osoko aldaketak desgaituta "
+"daude."
 
 msgid ""
 "This app is already installed or unavailable from the configured sources."
@@ -514,7 +626,9 @@ msgstr "Ezin izan da katalogoa eguneratu. {reason}"
 msgid ""
 "One place for applications and system tools, whether they come from apk "
 "repositories or from flatpak."
-msgstr "Aplikazioetarako eta sistema-tresnetarako leku bakarra, apk errepoositoetatik edo flatpaktik datozela."
+msgstr ""
+"Aplikazioetarako eta sistema-tresnetarako leku bakarra, apk "
+"errepoositoetatik edo flatpaktik datozela."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Application"
@@ -610,7 +724,9 @@ msgid "Refresh Catalogue"
 msgstr "Eguneratu katalogoa"
 
 msgid "This is taking longer than usual. A mirror may be slow or offline."
-msgstr "Honek ohikoa baino denbora gehiago behar du. Ispilu bat motela edo lineaz kanpo egon daiteke."
+msgstr ""
+"Honek ohikoa baino denbora gehiago behar du. Ispilu bat motela edo lineaz "
+"kanpo egon daiteke."
 
 msgid "No applications found"
 msgstr "Ez da aplikaziorik aurkitu"
@@ -647,7 +763,9 @@ msgstr "Katalogoa oraindik ez da eraiki"
 msgid ""
 "The store reads one file that a first refresh writes. Nothing has been "
 "downloaded and nothing has been installed yet."
-msgstr "Dendak lehenengo freskatzeak idazten duen fitxategi bat irakurtzen du. Oraindik ez da ezer deskargatu eta ez da ezer instalatu."
+msgstr ""
+"Dendak lehenengo freskatzeak idazten duen fitxategi bat irakurtzen du. "
+"Oraindik ez da ezer deskargatu eta ez da ezer instalatu."
 
 msgid "Build the catalogue now"
 msgstr "Eraiki katalogoa orain"
@@ -782,6 +900,15 @@ msgstr ""
 "freskatze-laguntzailea ez dago {path} kokalekuan instalatuta; beraz, ezin da "
 "katalogoa berreraiki"
 
+msgid "starting the refresh helper"
+msgstr "freskatze-laguntzailea abiarazten"
+
+msgid "reading refresh report"
+msgstr "freskatze-txostena irakurtzen"
+
+msgid "waiting for the refresh helper"
+msgstr "freskatze-laguntzailearen zain"
+
 #, rust-format
 msgid "the refresh helper exited with {status}"
 msgstr "freskatze-laguntzailea {status} egoerarekin amaitu da"
@@ -832,6 +959,12 @@ msgstr "Sistemaren laguntzailea ez dago erabilgarri."
 msgid "Invalid reply from the system helper."
 msgstr "Sistemaren laguntzailearen erantzuna baliogabea da."
 
+msgid "done"
+msgstr "eginda"
+
+msgid "the helper gave no reason"
+msgstr "laguntzaileak ez du arrazoirik eman"
+
 msgid "no system flatpak applications to update"
 msgstr "ez dago eguneratzeko sistemako Flatpak aplikaziorik"
 
@@ -848,6 +981,118 @@ msgid ""
 msgstr ""
 "{bus} ez dago sistemako bus-ean: instalatu uflinux-software-system aldaketak "
 "egiteko"
+
+msgid "the authentication was declined, so nothing was changed"
+msgstr "autentifikazioa baztertu egin da, eta beraz ez da ezer aldatu"
+
+msgid "running apk"
+msgstr "apk exekutatzen"
+
+msgid "opening installation file"
+msgstr "instalazio-fitxategia irekitzen"
+
+msgid "reading file information"
+msgstr "fitxategiaren informazioa irakurtzen"
+
+msgid "creating package snapshot"
+msgstr "paketeen uneko irudia sortzen"
+
+msgid "There is not enough space to stage this APK."
+msgstr "Ez dago nahikoa leku APK hau prestatzeko."
+
+msgid "reading package bytes"
+msgstr "paketearen byteak irakurtzen"
+
+msgid "staging package bytes"
+msgstr "paketearen byteak prestatzen"
+
+msgid "finishing package snapshot"
+msgstr "paketeen uneko irudia amaitzen"
+
+msgid "reading Flatpak reference"
+msgstr "Flatpak erreferentzia irakurtzen"
+
+msgid "running apk verify"
+msgstr "apk verify exekutatzen"
+
+msgid "checking package integrity"
+msgstr "paketearen osotasuna egiaztatzen"
+
+msgid "reading APK metadata"
+msgstr "APK metadatuak irakurtzen"
+
+msgid "decoding APK metadata"
+msgstr "APK metadatuak deskodetzen"
+
+msgid "This file is not a single Alpine package."
+msgstr "Fitxategi hau ez da Alpine pakete bakarra."
+
+msgid "creating the directory for the store's files"
+msgstr "dendaren fitxategientzako karpeta sortzen"
+
+msgid "opening a temporary file"
+msgstr "behin-behineko fitxategi bat irekitzen"
+
+msgid "writing a temporary file"
+msgstr "behin-behineko fitxategi bat idazten"
+
+msgid "flushing a temporary file"
+msgstr "behin-behineko fitxategia diskora idazten"
+
+msgid "replacing the file"
+msgstr "fitxategia ordezkatzen"
+
+msgid "This operation is not authorised for the current session."
+msgstr "Eragiketa hau ez dago baimenduta uneko saioarentzat."
+
+msgid "Another transaction is still running."
+msgstr "Beste transazio bat exekutatzen ari da oraindik."
+
+#, rust-format
+msgid "No such {what}."
+msgstr "Ez dago halako {what}-ik."
+
+msgid "Third party"
+msgstr "Hirugarren alderdia"
+
+msgid "flatpak appstream"
+msgstr "flatpak appstream"
+
+msgid "Flatpak repository descriptors must use HTTPS."
+msgstr "Flatpak biltegien deskriptoreek HTTPS erabili behar dute."
+
+msgid ""
+"The official Flatpak source is disabled, missing, or could not be verified."
+msgstr ""
+"Flatpak iturburu ofiziala desgaituta dago, falta da, edo ezin izan da "
+"egiaztatu."
+
+msgid ""
+"An app or runtime would come from a Flatpak source outside the official list."
+msgstr ""
+"Aplikazio bat edo exekuzio-ingurune bat zerrenda ofizialetik kanpo dagoen "
+"Flatpak iturburu batetik etorriko litzateke."
+
+msgid "The Flatpak reference uses an unsupported repository URL."
+msgstr "Flatpak erreferentziak onartzen ez den biltegi URL bat erabiltzen du."
+
+msgid "software cache"
+msgstr "software cache-a"
+
+msgid "catalogue"
+msgstr "katalogoa"
+
+msgid "APK index"
+msgstr "APK zerrenda"
+
+msgid "staging APKv3 index"
+msgstr "APKv3 zerrenda prestatzen"
+
+msgid "writing APKv3 index"
+msgstr "APKv3 zerrenda idazten"
+
+msgid "search index"
+msgstr "bilaketa-zerrenda"
 
 msgid "App store"
 msgstr "Aplikazio-denda"

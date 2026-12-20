@@ -13,8 +13,99 @@ msgstr ""
 "Plural-Forms: nplurals=6; plural=(n == 0 ? 0 : n == 1 ? 1 : n == 2 ? 2 : n "
 "== 3 ? 3 : n == 6 ? 4 : 5);\n"
 
+msgid "Reading Flatpak sources"
+msgstr "Darllen ffynonellau Flatpak"
+
+msgid "Building the search index"
+msgstr "Adeiladu'r mynegai chwilio"
+
+msgid "Finishing catalogue refresh"
+msgstr "Gorffen adnewyddu'r catalog"
+
 msgid "every repository answered"
 msgstr "atebodd pob storfa"
+
+msgid "An official APK install requires plain package names."
+msgstr "Mae gosodiad APK swyddogol yn gofyn am enwau pecynnau syml."
+
+msgid "No official APK repositories are enabled."
+msgstr "Does dim storfa APK swyddogol wedi'i galluogi."
+
+msgid "creating official APK repository list"
+msgstr "creu'r rhestr o storfeidd APK swyddogol"
+
+msgid "writing official APK repository list"
+msgstr "ysgrifennu'r rhestr o storfeidd APK swyddogol"
+
+msgid "apk is not on this system, so nothing can be installed or removed."
+msgstr "Nid yw apk ar y system hon, felly ni ellir gosod na dim."
+
+msgid "starting apk"
+msgstr "cychwyn apk"
+
+msgid ""
+"apk was still going after half an hour and was stopped. Run it by hand to "
+"see what it is waiting for."
+msgstr ""
+"Roedd apk yn dal i redeg ar ôl hanner awr ac fe'i ataliwyd. Rhedwch ef â "
+"llaw i weld beth mae'n aros amdano."
+
+msgid "waiting for apk"
+msgstr "aros am apk"
+
+msgid "apk"
+msgstr "apk"
+
+msgid "Another copy of the store's system service already owns its bus name."
+msgstr ""
+"Mae copi arall o wasanaeth system y Siop eisoes yn berchen ar yr enw bus "
+"hwnnw."
+
+msgid "starting the store's refresh helper"
+msgstr "cychwyn cynorthwyydd ail-lwytho'r Siop"
+
+msgid ""
+"The store's refresh helper stopped before it finished. Its own output says "
+"what it was fetching."
+msgstr "Stopiodd cynorthwyydd ail-lwytho'r Siop cyn gorffen. Mae ei allbwn ei hun yn dweud beth oedd yn ei lawrlwytho."
+
+msgid "Nothing happened."
+msgstr "Ni ddigwyddodd dim."
+
+msgid "The answer could not be written."
+msgstr "Methwyd ysgrifennu'r ateb."
+
+msgid ""
+"The store's system service has to be activated as root, because none of what "
+"it does can be done without."
+msgstr ""
+"Rhaid cychwyn gwasanaeth system y Siop fel root, achos ni ellir gwneud dim "
+"o'r hyn mae'n ei wneud hebddo."
+
+msgid "The call came with no request in it, so nothing was changed."
+msgstr "Daeth y galwad heb gais yn ei fewn, felly ni newidiwyd dim."
+
+msgid "That request is too large to be a list of packages."
+msgstr "Mae'r cais hon yn rhy fawr i fod yn restr o becynnau."
+
+msgid "Invalid installation file request."
+msgstr "Cais ffeil osod annilys."
+
+msgid "The Flatpak reference changed after review."
+msgstr "Newidiodd y cyfeiriad Flatpak ar ôl yr adolygiad."
+
+msgid "creating private APK directory"
+msgstr "creu'r gyferiadell APK breifat"
+
+msgid "Alpine could not verify the package signature."
+msgstr "Ni allodd Alpine wirio llofnod y pecyn."
+
+msgid ""
+"The bus would not say who is asking, so the refresh cannot run as anybody."
+msgstr "Na wnaeth y bws ddweud pwy sy'n gofyn, felly ni ellir rhedeg yr ail-lwytho fel neb."
+
+msgid "The store's worker stopped while the job was running."
+msgstr "Stopiodd gweithwr y Siop tra'r oedd y dasg yn rhedeg."
 
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
@@ -69,6 +160,18 @@ msgstr "atebodd y gweinydd {status}"
 #, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "dywedodd {type} yn hytrach nag anfon llun"
+
+msgid "creating artwork cache"
+msgstr "creu'r gelwfan darluniau"
+
+msgid "staging artwork"
+msgstr "paratoi'r darluniau"
+
+msgid "writing artwork"
+msgstr "ysgrifennu'r darluniau"
+
+msgid "publishing artwork"
+msgstr "cyhoeddi'r darluniau"
 
 msgid "Tasks"
 msgstr "Tasgau"
@@ -245,6 +348,12 @@ msgstr "Adnewyddu apiau sydd wedi'u gosod"
 msgid "Finishing…"
 msgstr "Yn gorffen…"
 
+msgid "creating APK review directory"
+msgstr "creu'r gyferiadell adolygu APK"
+
+msgid "reading Alpine architecture"
+msgstr "darllen pensaernïaeth Alpine"
+
 #, rust-format
 msgid "This APK is built for {architecture}."
 msgstr "Adeiladwyd yr APK hwn ar gyfer {architecture}."
@@ -346,7 +455,8 @@ msgstr ""
 "{reason}"
 
 msgid "The system service is unavailable. System-wide changes are disabled."
-msgstr "Nid yw'r gwasanaeth system ar gael. Analluogwyd newidiadau system-eang."
+msgstr ""
+"Nid yw'r gwasanaeth system ar gael. Analluogwyd newidiadau system-eang."
 
 msgid ""
 "This app is already installed or unavailable from the configured sources."
@@ -506,7 +616,9 @@ msgstr "Methodd diweddaru'r catalog. {reason}"
 msgid ""
 "One place for applications and system tools, whether they come from apk "
 "repositories or from flatpak."
-msgstr "Un lle ar gyfer rhaglenni ac offer system, paill fo’n dod o storfa apk neu o flatpak."
+msgstr ""
+"Un lle ar gyfer rhaglenni ac offer system, paill fo’n dod o storfa apk neu o "
+"flatpak."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Application"
@@ -595,7 +707,9 @@ msgid "Refresh Catalogue"
 msgstr "Adnewyddu Catalog"
 
 msgid "This is taking longer than usual. A mirror may be slow or offline."
-msgstr "Mae hyn yn cymryd mwy o amser nag arfer. Efallai bod adlewyrchydd yn araf neu all-lein."
+msgstr ""
+"Mae hyn yn cymryd mwy o amser nag arfer. Efallai bod adlewyrchydd yn araf "
+"neu all-lein."
 
 msgid "No applications found"
 msgstr "Heb ganfod unrhyw apiau"
@@ -631,7 +745,9 @@ msgstr "Nid yw'r catalog wedi'i adeiladu eto"
 msgid ""
 "The store reads one file that a first refresh writes. Nothing has been "
 "downloaded and nothing has been installed yet."
-msgstr "Mae’r siop yn darllen un ffeil mae’r adnewyddiad cyntaf yn ei ysgrifennu. Nid oes dim wedi’i lawrlwytho na’i osod eto."
+msgstr ""
+"Mae’r siop yn darllen un ffeil mae’r adnewyddiad cyntaf yn ei ysgrifennu. "
+"Nid oes dim wedi’i lawrlwytho na’i osod eto."
 
 msgid "Build the catalogue now"
 msgstr "Adeiladu'r catalog nawr"
@@ -775,6 +891,15 @@ msgstr ""
 "nid yw'r cynorthwydd adnewyddu wedi'i osod yn {path}, felly ni ellir ail-"
 "adeiladu'r catalog"
 
+msgid "starting the refresh helper"
+msgstr "cychwyn y cynorthwyydd ail-lwytho"
+
+msgid "reading refresh report"
+msgstr "darllen adroddiad ail-lwytho"
+
+msgid "waiting for the refresh helper"
+msgstr "aros am y cynorthwyydd ail-lwytho"
+
 #, rust-format
 msgid "the refresh helper exited with {status}"
 msgstr "gadaesodd y cynorthwydd adnewyddu gyda {status}"
@@ -823,6 +948,12 @@ msgstr "Nid yw cynorthwyydd y system ar gael."
 msgid "Invalid reply from the system helper."
 msgstr "Ateb annilys gan gynorthwyydd y system."
 
+msgid "done"
+msgstr "gorffeddig"
+
+msgid "the helper gave no reason"
+msgstr "ni roddodd y cynorthwyydd reswm"
+
 msgid "no system flatpak applications to update"
 msgstr "does dim cymwysiadau flatpak system i'w diweddaru"
 
@@ -843,6 +974,118 @@ msgid ""
 msgstr ""
 "Nid yw {bus} ar fwys y system: gosodwch uflinux-software-system i wneud "
 "newidiadau"
+
+msgid "the authentication was declined, so nothing was changed"
+msgstr "gwrthodwyd yr dilysu, felly ni newidiwyd dim"
+
+msgid "running apk"
+msgstr "rhedeg apk"
+
+msgid "opening installation file"
+msgstr "agor y ffeil gosod"
+
+msgid "reading file information"
+msgstr "darllen gwybodaeth y ffeil"
+
+msgid "creating package snapshot"
+msgstr "creu cipiad o'r pecyn"
+
+msgid "There is not enough space to stage this APK."
+msgstr "Does dim digon o le i baratoi'r APK hwn."
+
+msgid "reading package bytes"
+msgstr "darllen beitiau'r pecyn"
+
+msgid "staging package bytes"
+msgstr "paratoi beitiau'r pecyn"
+
+msgid "finishing package snapshot"
+msgstr "gorffen cipiad y pecyn"
+
+msgid "reading Flatpak reference"
+msgstr "darllen y cyfeiriad Flatpak"
+
+msgid "running apk verify"
+msgstr "rhedeg apk verify"
+
+msgid "checking package integrity"
+msgstr "gwirio cyfanrwydd y pecyn"
+
+msgid "reading APK metadata"
+msgstr "darllen metadatau APK"
+
+msgid "decoding APK metadata"
+msgstr "dadgodio metadatau APK"
+
+msgid "This file is not a single Alpine package."
+msgstr "Nid yw'r ffeil hon yn becyn Alpine sengl."
+
+msgid "creating the directory for the store's files"
+msgstr "creu'r gyferiadell ar gyfer ffeiliau'r Siop"
+
+msgid "opening a temporary file"
+msgstr "agor ffeil dros dro"
+
+msgid "writing a temporary file"
+msgstr "ysgrifennu ffeil dros dro"
+
+msgid "flushing a temporary file"
+msgstr "clirio'r ffeil dros dro"
+
+msgid "replacing the file"
+msgstr "amnewid y ffeil"
+
+msgid "This operation is not authorised for the current session."
+msgstr "Nid yw'r weithred hon wedi'i hawdurdodi ar gyfer y sesiwn gyfredol."
+
+msgid "Another transaction is still running."
+msgstr "Mae trafodiad arall yn dal i redeg."
+
+#, rust-format
+msgid "No such {what}."
+msgstr "Heb ganfod {what}."
+
+msgid "Third party"
+msgstr "Trydydd parti"
+
+msgid "flatpak appstream"
+msgstr "flatpak appstream"
+
+msgid "Flatpak repository descriptors must use HTTPS."
+msgstr "Rhaid i ddisgrifwyr storfa Flatpak ddefnyddio HTTPS."
+
+msgid ""
+"The official Flatpak source is disabled, missing, or could not be verified."
+msgstr ""
+"Mae'r ffynhonnell Flatpak swyddogol wedi'i diffodd, ar goll, neu methwyd ei "
+"gwirio."
+
+msgid ""
+"An app or runtime would come from a Flatpak source outside the official list."
+msgstr ""
+"Byddai ap neu amgylchedd rhedeg yn dod o ffynhonnell Flatpak y tu allan i'r "
+"rhestr swyddogol."
+
+msgid "The Flatpak reference uses an unsupported repository URL."
+msgstr "Mae'r cyfeiriad Flatpak yn defnyddio URL storfa heb ei chynnal."
+
+msgid "software cache"
+msgstr "gelwfan meddalwedd"
+
+msgid "catalogue"
+msgstr "catalog"
+
+msgid "APK index"
+msgstr "mynegec APK"
+
+msgid "staging APKv3 index"
+msgstr "paratoi mynegec APKv3"
+
+msgid "writing APKv3 index"
+msgstr "ysgrifennu mynegec APKv3"
+
+msgid "search index"
+msgstr "mynegec chwilio"
 
 msgid "App store"
 msgstr "Siop apiau"

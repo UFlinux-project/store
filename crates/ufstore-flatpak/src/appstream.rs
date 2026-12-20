@@ -53,7 +53,8 @@ fn find_tag(text: &str, from: usize, tag: &str) -> Option<usize> {
 /// `source` is the string to record as where each component came from - the remote name -
 /// so a page can say "Flathub" next to a description the store did not write.
 pub fn read_catalogue(path: &Path, source: &str) -> Result<Vec<ComponentMeta>> {
-    let raw = std::fs::read(path).map_err(|error| Error::io("flatpak appstream", error))?;
+    let raw = std::fs::read(path)
+        .map_err(|error| Error::io(ufstore_core::mark("flatpak appstream"), error))?;
     decode_catalogue(&raw, source)
 }
 

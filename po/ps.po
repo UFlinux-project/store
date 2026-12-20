@@ -12,8 +12,97 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Reading Flatpak sources"
+msgstr "د Flatpak سرچینو لوستل"
+
+msgid "Building the search index"
+msgstr "د لټون انډکس جوړول"
+
+msgid "Finishing catalogue refresh"
+msgstr "د کتلاګ تازه کول پای ته رسول"
+
 msgid "every repository answered"
 msgstr "هره زېرمه ځواب ورکړ"
+
+msgid "An official APK install requires plain package names."
+msgstr "د رسمي APK نصبول یوازې ساده د پیکج نومونه غواړي."
+
+msgid "No official APK repositories are enabled."
+msgstr "هېڅ رسمي APK ریپوزیټوري فعال نه دی."
+
+msgid "creating official APK repository list"
+msgstr "د رسمي APK د ریپوزیټري لړلیک جوړول"
+
+msgid "writing official APK repository list"
+msgstr "د رسمي APK د ریپوزیټري لړلیک لیکل"
+
+msgid "apk is not on this system, so nothing can be installed or removed."
+msgstr "په دې سیستم کې apk نشته، نو هیڅ شی نه شي نصبېدای یا لرې کېدای."
+
+msgid "starting apk"
+msgstr "د apk پیل کول"
+
+msgid ""
+"apk was still going after half an hour and was stopped. Run it by hand to "
+"see what it is waiting for."
+msgstr ""
+"نیم ساعت وروسته apk لا هم روان و، نو ودروول شو. خپله یې چلوه ترڅو وګورې چې "
+"څه ته انتظار کوي."
+
+msgid "waiting for apk"
+msgstr "د apk انتظار"
+
+msgid "apk"
+msgstr "apk"
+
+msgid "Another copy of the store's system service already owns its bus name."
+msgstr "د پلورنځي د سیستم خدمت بله کاپي دمخه د بس نوم خپل کړی دی."
+
+msgid "starting the store's refresh helper"
+msgstr "د پلورنځي د تازه کولو مرستندوی پیل کول"
+
+msgid ""
+"The store's refresh helper stopped before it finished. Its own output says "
+"what it was fetching."
+msgstr "د پلورنځي د تازه کولو مرستندوی له پای ته رسېدو مخکې ودرېد. د هغه خپل وتنی وايي چې کوم څه راوړل کېدل."
+
+msgid "Nothing happened."
+msgstr "هېڅ ونه شول."
+
+msgid "The answer could not be written."
+msgstr "ځواب وليکل نه شو."
+
+msgid ""
+"The store's system service has to be activated as root, because none of what "
+"it does can be done without."
+msgstr ""
+"د پلورنځي د سیستم خدمت باید د root په توګه فعال شي، ځکه پرته له هغه د هغه "
+"هیڅ کار نشي کېدای."
+
+msgid "The call came with no request in it, so nothing was changed."
+msgstr "بل له غوښتنې پرته راغی، نو هیڅ څه ونه بدله شول."
+
+msgid "That request is too large to be a list of packages."
+msgstr "دا غوښتنه د پیکجونو د لیست کېدو لپاره ډېره لویه ده."
+
+msgid "Invalid installation file request."
+msgstr "د نصب فایل غوښتنه ناسمه ده."
+
+msgid "The Flatpak reference changed after review."
+msgstr "د بیاکتنې وروسته Flatpak مرجع بدله شوه."
+
+msgid "creating private APK directory"
+msgstr "د شخصي APK ډایرکټرۍ جوړول"
+
+msgid "Alpine could not verify the package signature."
+msgstr "Alpine د پیکج لاسلیک ونه شوای تاییدول."
+
+msgid ""
+"The bus would not say who is asking, so the refresh cannot run as anybody."
+msgstr "بس و نه ویل چې څوک غوښتنه کوي، نو تازه کول د هیڅ چا په توګه نشي ترسره کېدای."
+
+msgid "The store's worker stopped while the job was running."
+msgstr "د پلورنځي وړونکی د دندې د ترسره کېدو پر مهال ودرېد."
 
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
@@ -65,6 +154,18 @@ msgstr "پالنګر {status} ځواب ورکړ"
 #, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "د انځور پر ځای یې {type} وویل"
+
+msgid "creating artwork cache"
+msgstr "د انځورونو د کیش جوړول"
+
+msgid "staging artwork"
+msgstr "د انځورونو چمتو کول"
+
+msgid "writing artwork"
+msgstr "د انځورونو لیکل"
+
+msgid "publishing artwork"
+msgstr "د انځورونو خپرول"
 
 msgid "Tasks"
 msgstr "دندې"
@@ -239,6 +340,12 @@ msgstr "نصب شوې اپلیکیشنونه تازه کوم"
 
 msgid "Finishing…"
 msgstr "پای ته رسول…"
+
+msgid "creating APK review directory"
+msgstr "د APK د بیاکتنې ډایرکټرۍ جوړول"
+
+msgid "reading Alpine architecture"
+msgstr "د Alpine جوړښت لوستل"
 
 #, rust-format
 msgid "This APK is built for {architecture}."
@@ -493,7 +600,9 @@ msgstr "لړلیک تازه کېدای نه شو. {reason}"
 msgid ""
 "One place for applications and system tools, whether they come from apk "
 "repositories or from flatpak."
-msgstr "د اپلیکیشنونو او د سیسټم وسایلو لپاره یو ځای، که د apk ریپوزیټوریونو څخه وي که د flatpak څخه."
+msgstr ""
+"د اپلیکیشنونو او د سیسټم وسایلو لپاره یو ځای، که د apk ریپوزیټوریونو څخه وي "
+"که د flatpak څخه."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Application"
@@ -618,7 +727,9 @@ msgstr "کټلاګ لا تر اوسه جوړ نه دی شوی"
 msgid ""
 "The store reads one file that a first refresh writes. Nothing has been "
 "downloaded and nothing has been installed yet."
-msgstr "پلورنځی یو داسې فایل لولي چې لومړنی تازه‌کول یې لیکي. تر اوسه هیڅ ښکته شوی او هیڅ نصب شوی نه دی."
+msgstr ""
+"پلورنځی یو داسې فایل لولي چې لومړنی تازه‌کول یې لیکي. تر اوسه هیڅ ښکته شوی او "
+"هیڅ نصب شوی نه دی."
 
 msgid "Build the catalogue now"
 msgstr "اوس کټلاګ جوړ کړئ"
@@ -747,6 +858,15 @@ msgid ""
 msgstr ""
 "د تازه کولو مرستندوی په {path} کې نه دی لګېدلی، نو لړلیک بیا نه شي جوړېدای"
 
+msgid "starting the refresh helper"
+msgstr "د تازه کولو مرستندوی پیل کول"
+
+msgid "reading refresh report"
+msgstr "د تازه کولو راپور لوستل"
+
+msgid "waiting for the refresh helper"
+msgstr "د تازه کولو مرستندوی ته انتظار"
+
 #, rust-format
 msgid "the refresh helper exited with {status}"
 msgstr "د تازه کولو مرستندوی له {status} حالت سره ووت"
@@ -794,6 +914,12 @@ msgstr "سیسټمي مرستندوی شتون نلري."
 msgid "Invalid reply from the system helper."
 msgstr "د سیسټمي مرستندوي څخه ناسم ځواب."
 
+msgid "done"
+msgstr "بشپړ شو"
+
+msgid "the helper gave no reason"
+msgstr "مرستندوی کوم دلیل نه دی ورکړی"
+
 msgid "no system flatpak applications to update"
 msgstr "د تازه کولو لپاره سیسټمي Flatpak غوښتنلیکونه نشته"
 
@@ -809,6 +935,114 @@ msgid ""
 "changes"
 msgstr ""
 "{bus} د سیسټم پر بس نشته: د بدلونونو لپاره uflinux-software-system ولګوئ"
+
+msgid "the authentication was declined, so nothing was changed"
+msgstr "تصدیق ونه منل شوه، نو هیڅ څه ونه بدله شول"
+
+msgid "running apk"
+msgstr "د apk چلول"
+
+msgid "opening installation file"
+msgstr "د نصب فایل پرانیستل"
+
+msgid "reading file information"
+msgstr "د فایل د معلوماتو لوستل"
+
+msgid "creating package snapshot"
+msgstr "د پیکج د ثبت جوړول"
+
+msgid "There is not enough space to stage this APK."
+msgstr "د دې APK د چمتو کولو لپاره کافي ځای نشته."
+
+msgid "reading package bytes"
+msgstr "د پیکج بایټونه لوستل"
+
+msgid "staging package bytes"
+msgstr "د پیکج د بایټونو چمتو کول"
+
+msgid "finishing package snapshot"
+msgstr "د پیکج د ثبت پای ته رسول"
+
+msgid "reading Flatpak reference"
+msgstr "د Flatpak مرجع لوستل"
+
+msgid "running apk verify"
+msgstr "د apk verify چلول"
+
+msgid "checking package integrity"
+msgstr "د پیکج بشپړتیا کتل"
+
+msgid "reading APK metadata"
+msgstr "د APK میټاډاټا لوستل"
+
+msgid "decoding APK metadata"
+msgstr "د APK میټاډاټا کوډ پرانیستل"
+
+msgid "This file is not a single Alpine package."
+msgstr "دا فایل یو واحد Alpine پیکج نه دی."
+
+msgid "creating the directory for the store's files"
+msgstr "د پلورنځي د فایلونو لپاره ډایرکټرۍ جوړول"
+
+msgid "opening a temporary file"
+msgstr "د واقيتي فایل پرانیستل"
+
+msgid "writing a temporary file"
+msgstr "د واقيتي فایل لیکل"
+
+msgid "flushing a temporary file"
+msgstr "د واقيتي فایل تخلیه کول"
+
+msgid "replacing the file"
+msgstr "د فایل ځای پر ځای کول"
+
+msgid "This operation is not authorised for the current session."
+msgstr "دا عملیه د اوسني سیشن لپاره اجازه نه لري."
+
+msgid "Another transaction is still running."
+msgstr "بل ترامل لا هم روان دی."
+
+#, rust-format
+msgid "No such {what}."
+msgstr "شتون نلري: {what}."
+
+msgid "Third party"
+msgstr "درېیم اړخ"
+
+msgid "flatpak appstream"
+msgstr "flatpak appstream"
+
+msgid "Flatpak repository descriptors must use HTTPS."
+msgstr "د Flatpak د ریپوزیټري تشریح کوونکي باید HTTPS وکاروي."
+
+msgid ""
+"The official Flatpak source is disabled, missing, or could not be verified."
+msgstr "رسمي Flatpak سرچینه غیر فعاله ده، شتون نلري، یا یې تاییدول ونه شوای."
+
+msgid ""
+"An app or runtime would come from a Flatpak source outside the official list."
+msgstr "یو اپ یا رنټایم به د رسمي لړلیک څخه بهرې Flatpak سرچینې څخه راځي."
+
+msgid "The Flatpak reference uses an unsupported repository URL."
+msgstr "Flatpak مرجع د ریپوزیټري داسې URL کاروي چې ملاتړ یې نه کېږي."
+
+msgid "software cache"
+msgstr "د سافټویر کیش"
+
+msgid "catalogue"
+msgstr "کتلاګ"
+
+msgid "APK index"
+msgstr "APK index"
+
+msgid "staging APKv3 index"
+msgstr "د APKv3 انډکس چمتو کول"
+
+msgid "writing APKv3 index"
+msgstr "د APKv3 انډکس لیکل"
+
+msgid "search index"
+msgstr "د لټون انډکس"
 
 msgid "App store"
 msgstr "د اپل پلورنځی"

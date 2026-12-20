@@ -315,6 +315,8 @@ impl System {
             },
             Err(error) => Self {
                 connection: None,
+                // GLib's own words about a socket it could not open: technical, and translated
+                // they would read worse than English, so this one stays as it came.
                 problem: Some(error.message().to_string()),
             },
         }
@@ -479,9 +481,9 @@ fn outcome_from(text: &str) -> Outcome {
                 value.get("updated").and_then(Value::as_u64).map_or_else(
                     || {
                         if ok {
-                            "done".to_string()
+                            crate::tr("done")
                         } else {
-                            "the helper gave no reason".to_string()
+                            crate::tr("the helper gave no reason")
                         }
                     },
                     |count| {
@@ -501,7 +503,9 @@ fn outcome_from(text: &str) -> Outcome {
                     },
                 )
             },
-            ToString::to_string,
+            // Sentences the service wrote itself are marked and come back translated; a line
+            // quoted from `apk` or `flatpak` has no entry and passes through as it stands.
+            |sentence| crate::tr(sentence),
         );
     Outcome { ok, words }
 }
@@ -517,7 +521,7 @@ fn helper_said(error: &glib::Error) -> String {
         .replace("{bus}", paths::SYSTEM_BUS_NAME);
     }
     if text.contains("org.freedesktop.PolicyKit") || text.contains("not authorized") {
-        return "the authentication was declined, so nothing was changed".to_string();
+        return crate::tr("the authentication was declined, so nothing was changed");
     }
     text
 }

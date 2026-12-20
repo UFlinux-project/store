@@ -12,8 +12,98 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Reading Flatpak sources"
+msgstr "Läser Flatpak-kataloger"
+
+msgid "Building the search index"
+msgstr "Bygger sökindex"
+
+msgid "Finishing catalogue refresh"
+msgstr "Slutför uppdatering av katalogen"
+
 msgid "every repository answered"
 msgstr "svarade alla arkiv"
+
+msgid "An official APK install requires plain package names."
+msgstr "En officiell APK-installation kräver vanliga paketnamn."
+
+msgid "No official APK repositories are enabled."
+msgstr "Inga officiella APK-förråd är aktiverade."
+
+msgid "creating official APK repository list"
+msgstr "skapar lista över officiella APK-förråd"
+
+msgid "writing official APK repository list"
+msgstr "skriver listan över officiella APK-förråd"
+
+msgid "apk is not on this system, so nothing can be installed or removed."
+msgstr ""
+"apk finns inte på det här systemet, så inget kan installeras eller tas bort."
+
+msgid "starting apk"
+msgstr "startar apk"
+
+msgid ""
+"apk was still going after half an hour and was stopped. Run it by hand to "
+"see what it is waiting for."
+msgstr ""
+"apk höll fortfarande på efter en halvtimme och stoppades. Kör det för hand "
+"för att se vad det väntar på."
+
+msgid "waiting for apk"
+msgstr "väntar på apk"
+
+msgid "apk"
+msgstr "apk"
+
+msgid "Another copy of the store's system service already owns its bus name."
+msgstr "En annan kopia av butikens systemtjänst har redan tagit busnamnet."
+
+msgid "starting the store's refresh helper"
+msgstr "startar butikens uppdateringshjälp"
+
+msgid ""
+"The store's refresh helper stopped before it finished. Its own output says "
+"what it was fetching."
+msgstr "Butikens uppdateringshjälp stoppade innan den slutfördes. Dess egen utdata visar vad den hämtade."
+
+msgid "Nothing happened."
+msgstr "Ingenting hände."
+
+msgid "The answer could not be written."
+msgstr "Svaret kunde inte skrivas."
+
+msgid ""
+"The store's system service has to be activated as root, because none of what "
+"it does can be done without."
+msgstr ""
+"Butikens systemtjänst måste aktiveras som root, eftersom inget av det den "
+"gör går att utföra utan det."
+
+msgid "The call came with no request in it, so nothing was changed."
+msgstr "Anropet kom utan någon begäran, så ingenting ändrades."
+
+msgid "That request is too large to be a list of packages."
+msgstr "Begäran är för stor för att vara en lista med paket."
+
+msgid "Invalid installation file request."
+msgstr "Ogiltig begäran om installationsfil."
+
+msgid "The Flatpak reference changed after review."
+msgstr "Flatpak-referensen ändrades efter granskningen."
+
+msgid "creating private APK directory"
+msgstr "skapar privat APK-katalog"
+
+msgid "Alpine could not verify the package signature."
+msgstr "Alpine kunde inte verifiera paketets signatur."
+
+msgid ""
+"The bus would not say who is asking, so the refresh cannot run as anybody."
+msgstr "Bussen ville inte säga vem som frågar, så kan uppdateringen inte köras som någon."
+
+msgid "The store's worker stopped while the job was running."
+msgstr "Butikens process stoppade medan jobbet pågick."
 
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
@@ -67,6 +157,18 @@ msgstr "servern svarade {status}"
 #, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "angav {type} i stället för att skicka en bild"
+
+msgid "creating artwork cache"
+msgstr "skapar cache för grafiken"
+
+msgid "staging artwork"
+msgstr "lagrar grafiken tillfälligt"
+
+msgid "writing artwork"
+msgstr "skriver grafiken"
+
+msgid "publishing artwork"
+msgstr "publicerar grafiken"
 
 msgid "Tasks"
 msgstr "Uppgifter"
@@ -244,6 +346,12 @@ msgstr "Uppdaterar installerade appar"
 msgid "Finishing…"
 msgstr "Slutför…"
 
+msgid "creating APK review directory"
+msgstr "skapar katalog för granskning av APK"
+
+msgid "reading Alpine architecture"
+msgstr "läser Alpine-arkitektur"
+
 #, rust-format
 msgid "This APK is built for {architecture}."
 msgstr "Det här APK-paketet är byggt för {architecture}."
@@ -347,7 +455,9 @@ msgstr ""
 "Det gick inte att läsa inställningsfilen, så standardvärden används: {reason}"
 
 msgid "The system service is unavailable. System-wide changes are disabled."
-msgstr "Systemtjänsten är inte tillgänglig. Ändringar som gäller hela systemet är inaktiverade."
+msgstr ""
+"Systemtjänsten är inte tillgänglig. Ändringar som gäller hela systemet är "
+"inaktiverade."
 
 msgid ""
 "This app is already installed or unavailable from the configured sources."
@@ -506,7 +616,9 @@ msgstr "Det gick inte att uppdatera katalogen. {reason}"
 msgid ""
 "One place for applications and system tools, whether they come from apk "
 "repositories or from flatpak."
-msgstr "Ett ställe för program och systemverktyg, oavsett om de kommer från apk-förråd eller från flatpak."
+msgstr ""
+"Ett ställe för program och systemverktyg, oavsett om de kommer från apk-"
+"förråd eller från flatpak."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Application"
@@ -600,7 +712,8 @@ msgid "Refresh Catalogue"
 msgstr "Uppdatera katalogen"
 
 msgid "This is taking longer than usual. A mirror may be slow or offline."
-msgstr "Det tar längre tid än vanligt. En spegel kan vara långsam eller otillgänglig."
+msgstr ""
+"Det tar längre tid än vanligt. En spegel kan vara långsam eller otillgänglig."
 
 msgid "No applications found"
 msgstr "Inga program hittades"
@@ -635,7 +748,9 @@ msgstr "Katalogen har inte skapats ännu"
 msgid ""
 "The store reads one file that a first refresh writes. Nothing has been "
 "downloaded and nothing has been installed yet."
-msgstr "Butiken läser en fil som en första uppdatering skriver. Inget har hämtats och inget har installerats ännu."
+msgstr ""
+"Butiken läser en fil som en första uppdatering skriver. Inget har hämtats "
+"och inget har installerats ännu."
 
 msgid "Build the catalogue now"
 msgstr "Skapa katalogen nu"
@@ -766,6 +881,15 @@ msgstr ""
 "uppdateringshjälpen är inte installerad på {path}, så katalogen kan inte "
 "byggas om"
 
+msgid "starting the refresh helper"
+msgstr "startar uppdateringshjälpen"
+
+msgid "reading refresh report"
+msgstr "läser uppdateringsrapporten"
+
+msgid "waiting for the refresh helper"
+msgstr "väntar på uppdateringshjälpen"
+
 #, rust-format
 msgid "the refresh helper exited with {status}"
 msgstr "uppdateringshjälpen avslutades med status {status}"
@@ -815,6 +939,12 @@ msgstr "Systemhjälpen är inte tillgänglig."
 msgid "Invalid reply from the system helper."
 msgstr "Ogiltigt svar från systemhjälpen."
 
+msgid "done"
+msgstr "klar"
+
+msgid "the helper gave no reason"
+msgstr "hjälpen angav ingen anledning"
+
 msgid "no system flatpak applications to update"
 msgstr "inga systemomfattande Flatpak-program att uppdatera"
 
@@ -831,6 +961,120 @@ msgid ""
 msgstr ""
 "{bus} finns inte på systembussen: installera uflinux-software-system för att "
 "göra ändringar"
+
+msgid "the authentication was declined, so nothing was changed"
+msgstr "autentiseringen avvisades, så ingenting ändrades"
+
+msgid "running apk"
+msgstr "kör apk"
+
+msgid "opening installation file"
+msgstr "öppnar installationsfilen"
+
+msgid "reading file information"
+msgstr "läser filinformation"
+
+msgid "creating package snapshot"
+msgstr "skapar ögonblicksbild av paketet"
+
+msgid "There is not enough space to stage this APK."
+msgstr ""
+"Det finns inte tillräckligt med utrymme för att lagra den här APK:n "
+"tillfälligt."
+
+msgid "reading package bytes"
+msgstr "läser paketets byte"
+
+msgid "staging package bytes"
+msgstr "lagrar paketets byte tillfälligt"
+
+msgid "finishing package snapshot"
+msgstr "slutför ögonblicksbilden av paketet"
+
+msgid "reading Flatpak reference"
+msgstr "läser Flatpak-referensen"
+
+msgid "running apk verify"
+msgstr "kör apk verify"
+
+msgid "checking package integrity"
+msgstr "kontrollerar paketets integritet"
+
+msgid "reading APK metadata"
+msgstr "läser APK-metadata"
+
+msgid "decoding APK metadata"
+msgstr "avkodar APK-metadata"
+
+msgid "This file is not a single Alpine package."
+msgstr "Den här filen är inte ett enda Alpine-paket."
+
+msgid "creating the directory for the store's files"
+msgstr "skapar katalogen för butikens filer"
+
+msgid "opening a temporary file"
+msgstr "öppnar en tillfällig fil"
+
+msgid "writing a temporary file"
+msgstr "skriver en tillfällig fil"
+
+msgid "flushing a temporary file"
+msgstr "spolar en tillfällig fil"
+
+msgid "replacing the file"
+msgstr "ersätter filen"
+
+msgid "This operation is not authorised for the current session."
+msgstr "Åtgärden är inte behörig för den aktuella sessionen."
+
+msgid "Another transaction is still running."
+msgstr "En annan ändring pågår fortfarande."
+
+#, rust-format
+msgid "No such {what}."
+msgstr "Det gick inte att hitta {what}."
+
+msgid "Third party"
+msgstr "Tredjepart"
+
+msgid "flatpak appstream"
+msgstr "flatpak appstream"
+
+msgid "Flatpak repository descriptors must use HTTPS."
+msgstr "Deskriptorer för Flatpak-förråd måste använda HTTPS."
+
+msgid ""
+"The official Flatpak source is disabled, missing, or could not be verified."
+msgstr ""
+"Den officiella Flatpak-källan är inaktiverad, saknas eller kunde inte "
+"verifieras."
+
+msgid ""
+"An app or runtime would come from a Flatpak source outside the official list."
+msgstr ""
+"En app eller runtime skulle komma från en Flatpak-källa utanför den "
+"officiella listan."
+
+msgid "The Flatpak reference uses an unsupported repository URL."
+msgstr "Flatpak-referensen använder en URL till ett förråd som inte stöds."
+
+msgid "software cache"
+msgstr "programvarucache"
+
+msgid "catalogue"
+msgstr "katalog"
+
+msgid "APK index"
+msgstr "APK index"
+
+msgid "staging APKv3 index"
+msgstr "lagrar APKv3-index tillfälligt"
+
+msgid "writing APKv3 index"
+msgstr "skriver APKv3-index"
+
+msgid "search index"
+msgstr "sökindex"
 
 msgid "App store"
 msgstr "Appbutik"

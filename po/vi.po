@@ -12,8 +12,99 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+msgid "Reading Flatpak sources"
+msgstr "Đang đọc tham chiếu Flatpak"
+
+msgid "Building the search index"
+msgstr "Đang xây dựng chỉ mục tìm kiếm"
+
+msgid "Finishing catalogue refresh"
+msgstr "Đang hoàn tất làm mới danh mục"
+
 msgid "every repository answered"
 msgstr "mọi kho đã phản hồi"
+
+msgid "An official APK install requires plain package names."
+msgstr "Việc cài đặt APK chính thức chỉ chấp nhận tên gói thuần."
+
+msgid "No official APK repositories are enabled."
+msgstr "Không có kho APK chính thức nào được bật."
+
+msgid "creating official APK repository list"
+msgstr "đang tạo danh sách kho APK chính thức"
+
+msgid "writing official APK repository list"
+msgstr "đang ghi danh sách kho APK chính thức"
+
+msgid "apk is not on this system, so nothing can be installed or removed."
+msgstr "apk không có trên hệ thống này, nên không thể cài đặt hay gỡ bỏ gì."
+
+msgid "starting apk"
+msgstr "đang khởi động apk"
+
+msgid ""
+"apk was still going after half an hour and was stopped. Run it by hand to "
+"see what it is waiting for."
+msgstr ""
+"apk vẫn chạy sau nửa giờ và đã bị dừng. Hãy tự chạy lại nó để xem nó đang "
+"chờ gì."
+
+msgid "waiting for apk"
+msgstr "đang đợi apk"
+
+msgid "apk"
+msgstr "apk"
+
+msgid "Another copy of the store's system service already owns its bus name."
+msgstr ""
+"Một bản sao khác trong số các dịch vụ hệ thống của Cửa hàng đã chiếm tên bus "
+"của dịch vụ này."
+
+msgid "starting the store's refresh helper"
+msgstr "đang khởi động công cụ làm mới của Cửa hàng"
+
+msgid ""
+"The store's refresh helper stopped before it finished. Its own output says "
+"what it was fetching."
+msgstr "Công cụ làm mới của Cửa hàng đã dừng trước khi hoàn tất. Đầu ra của chính nó cho biết nó đang lấy gì."
+
+msgid "Nothing happened."
+msgstr "Không có gì xảy ra."
+
+msgid "The answer could not be written."
+msgstr "Không thể ghi câu trả lời."
+
+msgid ""
+"The store's system service has to be activated as root, because none of what "
+"it does can be done without."
+msgstr ""
+"Dịch vụ hệ thống của Cửa hàng phải được kích hoạt với tư cách root, vì không "
+"thao tác nào của nó có thể thực hiện được nếu thiếu nó."
+
+msgid "The call came with no request in it, so nothing was changed."
+msgstr "Cuộc gọi đến không kèm yêu cầu nào, nên không có gì thay đổi."
+
+msgid "That request is too large to be a list of packages."
+msgstr "Yêu cầu này quá lớn để có thể là danh sách gói."
+
+msgid "Invalid installation file request."
+msgstr "Yêu cầu tệp cài đặt không hợp lệ."
+
+msgid "The Flatpak reference changed after review."
+msgstr "Tham chiếu Flatpak đã thay đổi sau khi xem xét."
+
+msgid "creating private APK directory"
+msgstr "đang tạo thư mục APK riêng tư"
+
+msgid "Alpine could not verify the package signature."
+msgstr "Alpine không thể xác minh chữ ký của gói."
+
+msgid ""
+"The bus would not say who is asking, so the refresh cannot run as anybody."
+msgstr "Bus không cho biết ai đang yêu cầu, nên không thể chạy làm mới với tư cách bất kỳ người dùng nào."
+
+msgid "The store's worker stopped while the job was running."
+msgstr "Tiến trình của Cửa hàng đã dừng trong khi nhiệm vụ đang chạy."
 
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
@@ -66,6 +157,18 @@ msgstr "máy chủ trả lời {status}"
 #, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "trả về {type} thay vì gửi hình ảnh"
+
+msgid "creating artwork cache"
+msgstr "đang tạo bộ nhớ đệm hình ảnh"
+
+msgid "staging artwork"
+msgstr "đang chuẩn bị hình ảnh"
+
+msgid "writing artwork"
+msgstr "đang ghi hình ảnh"
+
+msgid "publishing artwork"
+msgstr "đang công bố hình ảnh"
 
 msgid "Tasks"
 msgstr "Nhiệm vụ"
@@ -242,6 +345,12 @@ msgstr "Đang làm mới các ứng dụng đã cài đặt"
 
 msgid "Finishing…"
 msgstr "Đang hoàn tất…"
+
+msgid "creating APK review directory"
+msgstr "đang tạo thư mục xem xét APK"
+
+msgid "reading Alpine architecture"
+msgstr "đang đọc kiến trúc Alpine"
 
 #, rust-format
 msgid "This APK is built for {architecture}."
@@ -502,7 +611,9 @@ msgstr "Không thể cập nhật danh mục. {reason}"
 msgid ""
 "One place for applications and system tools, whether they come from apk "
 "repositories or from flatpak."
-msgstr "Một chỗ duy nhất cho ứng dụng và công cụ hệ thống, dù đến từ kho apk hay từ flatpak."
+msgstr ""
+"Một chỗ duy nhất cho ứng dụng và công cụ hệ thống, dù đến từ kho apk hay từ "
+"flatpak."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Application"
@@ -598,7 +709,9 @@ msgid "Refresh Catalogue"
 msgstr "Làm mới danh mục"
 
 msgid "This is taking longer than usual. A mirror may be slow or offline."
-msgstr "Việc này mất nhiều thời gian hơn thường lệ. Một mirror nào đó có thể chậm hoặc ngoại tuyến."
+msgstr ""
+"Việc này mất nhiều thời gian hơn thường lệ. Một mirror nào đó có thể chậm "
+"hoặc ngoại tuyến."
 
 msgid "No applications found"
 msgstr "Không tìm thấy ứng dụng nào"
@@ -635,7 +748,9 @@ msgstr "Danh mục chưa được xây dựng"
 msgid ""
 "The store reads one file that a first refresh writes. Nothing has been "
 "downloaded and nothing has been installed yet."
-msgstr "Cửa hàng đọc một tệp do lần làm mới đầu tiên ghi ra. Chưa tải về và chưa cài đặt gì."
+msgstr ""
+"Cửa hàng đọc một tệp do lần làm mới đầu tiên ghi ra. Chưa tải về và chưa cài "
+"đặt gì."
 
 msgid "Build the catalogue now"
 msgstr "Xây dựng danh mục ngay bây giờ"
@@ -763,6 +878,15 @@ msgid ""
 msgstr ""
 "công cụ làm mới chưa được cài tại {path}, vì vậy không thể dựng lại danh mục"
 
+msgid "starting the refresh helper"
+msgstr "đang khởi động công cụ làm mới"
+
+msgid "reading refresh report"
+msgstr "đang đọc báo cáo làm mới"
+
+msgid "waiting for the refresh helper"
+msgstr "đang chờ công cụ làm mới"
+
 #, rust-format
 msgid "the refresh helper exited with {status}"
 msgstr "công cụ làm mới kết thúc với mã {status}"
@@ -812,6 +936,12 @@ msgstr "Trợ giúp hệ thống không khả dụng."
 msgid "Invalid reply from the system helper."
 msgstr "Phản hồi không hợp lệ từ trợ giúp hệ thống."
 
+msgid "done"
+msgstr "Hoàn tất"
+
+msgid "the helper gave no reason"
+msgstr "trình trợ giúp không cho biết lý do"
+
 msgid "no system flatpak applications to update"
 msgstr "không có ứng dụng flatpak hệ thống nào cần cập nhật"
 
@@ -827,6 +957,117 @@ msgid ""
 msgstr ""
 "{bus} không có trên system bus: cài đặt uflinux-software-system để thực hiện "
 "thay đổi"
+
+msgid "the authentication was declined, so nothing was changed"
+msgstr "việc xác thực bị từ chối, nên không có gì thay đổi"
+
+msgid "running apk"
+msgstr "đang chạy apk"
+
+msgid "opening installation file"
+msgstr "đang mở tệp cài đặt"
+
+msgid "reading file information"
+msgstr "đang đọc thông tin tệp"
+
+msgid "creating package snapshot"
+msgstr "đang tạo bản chụp gói"
+
+msgid "There is not enough space to stage this APK."
+msgstr "Không đủ dung lượng để chuẩn bị APK này."
+
+msgid "reading package bytes"
+msgstr "đang đọc các byte của gói"
+
+msgid "staging package bytes"
+msgstr "đang chuẩn bị các byte của gói"
+
+msgid "finishing package snapshot"
+msgstr "đang hoàn tất bản chụp gói"
+
+msgid "reading Flatpak reference"
+msgstr "đang đọc tham chiếu Flatpak"
+
+msgid "running apk verify"
+msgstr "đang chạy apk verify"
+
+msgid "checking package integrity"
+msgstr "đang kiểm tra tính toàn vẹn của gói"
+
+msgid "reading APK metadata"
+msgstr "đang đọc siêu dữ liệu APK"
+
+msgid "decoding APK metadata"
+msgstr "đang giải mã siêu dữ liệu APK"
+
+msgid "This file is not a single Alpine package."
+msgstr "Tệp này không phải là một gói Alpine đơn lẻ."
+
+msgid "creating the directory for the store's files"
+msgstr "đang tạo thư mục cho các tệp của Cửa hàng"
+
+msgid "opening a temporary file"
+msgstr "đang mở một tệp tạm"
+
+msgid "writing a temporary file"
+msgstr "đang ghi một tệp tạm"
+
+msgid "flushing a temporary file"
+msgstr "đang chuyển một tệp tạm xuống đĩa"
+
+msgid "replacing the file"
+msgstr "đang thay thế tệp"
+
+msgid "This operation is not authorised for the current session."
+msgstr "Phiên hiện tại không được ủy quyền cho thao tác này."
+
+msgid "Another transaction is still running."
+msgstr "Một giao dịch khác vẫn đang chạy."
+
+#, rust-format
+msgid "No such {what}."
+msgstr "Không có {what} nào như vậy."
+
+msgid "Third party"
+msgstr "Bên thứ ba"
+
+msgid "flatpak appstream"
+msgstr "flatpak appstream"
+
+msgid "Flatpak repository descriptors must use HTTPS."
+msgstr "Các mô tả kho Flatpak phải sử dụng HTTPS."
+
+msgid ""
+"The official Flatpak source is disabled, missing, or could not be verified."
+msgstr ""
+"Nguồn Flatpak chính thức đã bị tắt, bị thiếu, hoặc không xác minh được."
+
+msgid ""
+"An app or runtime would come from a Flatpak source outside the official list."
+msgstr ""
+"Một ứng dụng hoặc môi trường thời gian chạy sẽ đến từ nguồn Flatpak nằm "
+"ngoài danh sách chính thức."
+
+msgid "The Flatpak reference uses an unsupported repository URL."
+msgstr "Tham chiếu Flatpak sử dụng URL kho không được hỗ trợ."
+
+msgid "software cache"
+msgstr "bộ nhớ đệm phần mềm"
+
+msgid "catalogue"
+msgstr "danh mục"
+
+msgid "APK index"
+msgstr "chỉ mục APK"
+
+msgid "staging APKv3 index"
+msgstr "đang chuẩn bị chỉ mục APKv3"
+
+msgid "writing APKv3 index"
+msgstr "đang ghi chỉ mục APKv3"
+
+msgid "search index"
+msgstr "chỉ mục tìm kiếm"
 
 msgid "App store"
 msgstr "Cửa hàng ứng dụng"

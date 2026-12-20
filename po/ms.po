@@ -12,8 +12,98 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+msgid "Reading Flatpak sources"
+msgstr "Membaca sumber Flatpak"
+
+msgid "Building the search index"
+msgstr "Membina indeks carian"
+
+msgid "Finishing catalogue refresh"
+msgstr "Menyelesaikan penyegaran katalog"
+
 msgid "every repository answered"
 msgstr "setiap repositori menjawab"
+
+msgid "An official APK install requires plain package names."
+msgstr "Pemasangan APK rasmi memerlukan nama pakej biasa."
+
+msgid "No official APK repositories are enabled."
+msgstr "Tiada repositori APK rasmi didayakan."
+
+msgid "creating official APK repository list"
+msgstr "mewujud senarai repositori APK rasmi"
+
+msgid "writing official APK repository list"
+msgstr "menulis senarai repositori APK rasmi"
+
+msgid "apk is not on this system, so nothing can be installed or removed."
+msgstr "apk tiada pada sistem ini, jadi tiada apa dapat dipasang atau dibuang."
+
+msgid "starting apk"
+msgstr "memulakan apk"
+
+msgid ""
+"apk was still going after half an hour and was stopped. Run it by hand to "
+"see what it is waiting for."
+msgstr ""
+"apk masih berjalan selepas setengah jam dan telah dihentikan. Jalankan ia "
+"secara manual untuk melihat apa yang sedang ditunggunya."
+
+msgid "waiting for apk"
+msgstr "menunggu apk"
+
+msgid "apk"
+msgstr "apk"
+
+msgid "Another copy of the store's system service already owns its bus name."
+msgstr ""
+"Satu lagi salinan perkhidmatan sistem Kedai sudah memiliki nama basnya."
+
+msgid "starting the store's refresh helper"
+msgstr "memulakan pembantu penyegaran Kedai"
+
+msgid ""
+"The store's refresh helper stopped before it finished. Its own output says "
+"what it was fetching."
+msgstr "Pembantu penyegaran Kedai berhenti sebelum ia selesai. Outputnya sendiri menyatakan apa yang sedang diambilnya."
+
+msgid "Nothing happened."
+msgstr "Tiada apa-apa berlaku."
+
+msgid "The answer could not be written."
+msgstr "Jawapan tidak dapat ditulis."
+
+msgid ""
+"The store's system service has to be activated as root, because none of what "
+"it does can be done without."
+msgstr ""
+"Perkhidmatan sistem Kedai mesti diaktifkan sebagai root, kerana tiada apa "
+"yang dilakukannya boleh dilakukan tanpa itu."
+
+msgid "The call came with no request in it, so nothing was changed."
+msgstr "Panggilan tiba tanpa sebarang permintaan, jadi tiada apa diubah."
+
+msgid "That request is too large to be a list of packages."
+msgstr "Permintaan itu terlalu besar untuk menjadi senarai pakej."
+
+msgid "Invalid installation file request."
+msgstr "Permintaan fail pemasangan tidak sah."
+
+msgid "The Flatpak reference changed after review."
+msgstr "Rujukan Flatpak berubah selepas disemak."
+
+msgid "creating private APK directory"
+msgstr "mewujud direktori APK peribadi"
+
+msgid "Alpine could not verify the package signature."
+msgstr "Alpine tidak dapat mengesahkan tanda tangan pakej."
+
+msgid ""
+"The bus would not say who is asking, so the refresh cannot run as anybody."
+msgstr "Bas enggan menyatakan siapa yang meminta, jadi penyegaran tidak dapat dijalankan sebagai sesiapa."
+
+msgid "The store's worker stopped while the job was running."
+msgstr "Proses Kedai berhenti ketika kerja sedang berjalan."
 
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
@@ -69,6 +159,18 @@ msgstr "pelayan menjawab {status}"
 #, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "menyatakan {type} dan bukan menghantar gambar"
+
+msgid "creating artwork cache"
+msgstr "mewujud cache gambar"
+
+msgid "staging artwork"
+msgstr "menyediakan gambar"
+
+msgid "writing artwork"
+msgstr "menulis gambar"
+
+msgid "publishing artwork"
+msgstr "menerbitkan gambar"
 
 msgid "Tasks"
 msgstr "Tugasan"
@@ -248,6 +350,12 @@ msgstr "Menyegarkan aplikasi yang dipasang"
 msgid "Finishing…"
 msgstr "Menyiapkan…"
 
+msgid "creating APK review directory"
+msgstr "mewujud direktori semakan APK"
+
+msgid "reading Alpine architecture"
+msgstr "membaca seni bina Alpine"
+
 #, rust-format
 msgid "This APK is built for {architecture}."
 msgstr "APK ini dibina untuk {architecture}."
@@ -339,7 +447,8 @@ msgid "App Overview"
 msgstr "Ringkasan Aplikasi"
 
 msgid "Some repositories could not be refreshed. Results may be out of date."
-msgstr "Sesetengah repositori tidak dapat disegarkan. Keputusan mungkin sudah lapuk."
+msgstr ""
+"Sesetengah repositori tidak dapat disegarkan. Keputusan mungkin sudah lapuk."
 
 msgid "Retry"
 msgstr "Cuba lagi"
@@ -351,7 +460,8 @@ msgstr ""
 "Fail keutamaan tidak dapat dibaca, jadi nilai lalai digunakan: {reason}"
 
 msgid "The system service is unavailable. System-wide changes are disabled."
-msgstr "Perkhidmatan sistem tidak tersedia. Perubahan seluruh sistem dimatikan."
+msgstr ""
+"Perkhidmatan sistem tidak tersedia. Perubahan seluruh sistem dimatikan."
 
 msgid ""
 "This app is already installed or unavailable from the configured sources."
@@ -509,7 +619,9 @@ msgstr "Katalog tidak dapat dikemas kini. {reason}"
 msgid ""
 "One place for applications and system tools, whether they come from apk "
 "repositories or from flatpak."
-msgstr "Satu tempat untuk aplikasi dan alatan sistem, sama ada ia berasal daripada repositori apk atau flatpak."
+msgstr ""
+"Satu tempat untuk aplikasi dan alatan sistem, sama ada ia berasal daripada "
+"repositori apk atau flatpak."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Application"
@@ -606,7 +718,9 @@ msgid "Refresh Catalogue"
 msgstr "Muat semula katalog"
 
 msgid "This is taking longer than usual. A mirror may be slow or offline."
-msgstr "Ia mengambil masa lebih lama daripada biasa. Sebuah cermin mungkin perlahan atau luar talian."
+msgstr ""
+"Ia mengambil masa lebih lama daripada biasa. Sebuah cermin mungkin perlahan "
+"atau luar talian."
 
 msgid "No applications found"
 msgstr "Tiada aplikasi ditemui"
@@ -643,7 +757,9 @@ msgstr "Katalog belum dibina lagi"
 msgid ""
 "The store reads one file that a first refresh writes. Nothing has been "
 "downloaded and nothing has been installed yet."
-msgstr "Kedai membaca satu fail yang ditulis oleh penyegaran pertama. Belum ada yang dimuat turun dan belum ada yang dipasang."
+msgstr ""
+"Kedai membaca satu fail yang ditulis oleh penyegaran pertama. Belum ada yang "
+"dimuat turun dan belum ada yang dipasang."
 
 msgid "Build the catalogue now"
 msgstr "Bina katalog sekarang"
@@ -775,6 +891,15 @@ msgstr ""
 "pembantu penyegaran tidak dipasang pada {path}, jadi katalog tidak dapat "
 "dibina semula"
 
+msgid "starting the refresh helper"
+msgstr "memulakan pembantu penyegaran"
+
+msgid "reading refresh report"
+msgstr "membaca laporan penyegaran"
+
+msgid "waiting for the refresh helper"
+msgstr "menunggu pembantu penyegaran"
+
 #, rust-format
 msgid "the refresh helper exited with {status}"
 msgstr "pembantu penyegaran keluar dengan {status}"
@@ -824,6 +949,12 @@ msgstr "Pembantu sistem tidak tersedia."
 msgid "Invalid reply from the system helper."
 msgstr "Respons tidak sah daripada pembantu sistem."
 
+msgid "done"
+msgstr "Selesai"
+
+msgid "the helper gave no reason"
+msgstr "pembantu tidak memberi sebab"
+
 msgid "no system flatpak applications to update"
 msgstr "tiada aplikasi flatpak sistem untuk dikemas kini"
 
@@ -839,6 +970,115 @@ msgid ""
 msgstr ""
 "{bus} tiada pada bas sistem: pasang uflinux-software-system untuk membuat "
 "perubahan"
+
+msgid "the authentication was declined, so nothing was changed"
+msgstr "pengesahan ditolak, jadi tiada apa diubah"
+
+msgid "running apk"
+msgstr "menjalankan apk"
+
+msgid "opening installation file"
+msgstr "membuka fail pemasangan"
+
+msgid "reading file information"
+msgstr "membaca maklumat fail"
+
+msgid "creating package snapshot"
+msgstr "mewujud snapshot pakej"
+
+msgid "There is not enough space to stage this APK."
+msgstr "Tiada ruang yang cukup untuk menyediakan APK ini."
+
+msgid "reading package bytes"
+msgstr "membaca bait pakej"
+
+msgid "staging package bytes"
+msgstr "menyediakan bait pakej"
+
+msgid "finishing package snapshot"
+msgstr "menyelesaikan snapshot pakej"
+
+msgid "reading Flatpak reference"
+msgstr "membaca rujukan Flatpak"
+
+msgid "running apk verify"
+msgstr "menjalankan apk verify"
+
+msgid "checking package integrity"
+msgstr "menyemak integriti pakej"
+
+msgid "reading APK metadata"
+msgstr "membaca metadata APK"
+
+msgid "decoding APK metadata"
+msgstr "menyahkod metadata APK"
+
+msgid "This file is not a single Alpine package."
+msgstr "Fail ini bukan satu pakej Alpine."
+
+msgid "creating the directory for the store's files"
+msgstr "mewujud direktori untuk fail Kedai"
+
+msgid "opening a temporary file"
+msgstr "membuka fail sementara"
+
+msgid "writing a temporary file"
+msgstr "menulis fail sementara"
+
+msgid "flushing a temporary file"
+msgstr "mengalirkan fail sementara"
+
+msgid "replacing the file"
+msgstr "menggantikan fail"
+
+msgid "This operation is not authorised for the current session."
+msgstr "Operasi ini tidak dibenarkan untuk sesi semasa."
+
+msgid "Another transaction is still running."
+msgstr "Transaksi lain masih berjalan."
+
+#, rust-format
+msgid "No such {what}."
+msgstr "Tiada {what} sedemikian."
+
+msgid "Third party"
+msgstr "Pihak ketiga"
+
+msgid "flatpak appstream"
+msgstr "flatpak appstream"
+
+msgid "Flatpak repository descriptors must use HTTPS."
+msgstr "Penerang repositori Flatpak mesti menggunakan HTTPS."
+
+msgid ""
+"The official Flatpak source is disabled, missing, or could not be verified."
+msgstr "Sumber Flatpak rasmi dimatikan, tiada, atau tidak dapat disahkan."
+
+msgid ""
+"An app or runtime would come from a Flatpak source outside the official list."
+msgstr ""
+"Apl atau runtime akan berasal daripada sumber Flatpak di luar senarai rasmi."
+
+msgid "The Flatpak reference uses an unsupported repository URL."
+msgstr "Rujukan Flatpak ini menggunakan URL repositori yang tidak disokong."
+
+msgid "software cache"
+msgstr "cache perisian"
+
+msgid "catalogue"
+msgstr "katalog"
+
+msgid "APK index"
+msgstr "APK index"
+
+msgid "staging APKv3 index"
+msgstr "menyediakan APKv3 index"
+
+msgid "writing APKv3 index"
+msgstr "menulis APKv3 index"
+
+msgid "search index"
+msgstr "indeks carian"
 
 msgid "App store"
 msgstr "Kedai aplikasi"

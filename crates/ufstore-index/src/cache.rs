@@ -81,8 +81,9 @@ impl CacheLayout {
 
     /// Creates the root, so a first run does not need a separate step.
     pub fn ensure(&self) -> Result<()> {
-        std::fs::create_dir_all(&self.root)
-            .map_err(|error| ufstore_core::Error::io("software cache", error))?;
+        std::fs::create_dir_all(&self.root).map_err(|error| {
+            ufstore_core::Error::io(ufstore_core::mark("software cache"), error)
+        })?;
         Ok(())
     }
 

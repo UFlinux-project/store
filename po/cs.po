@@ -12,8 +12,97 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
 
+msgid "Reading Flatpak sources"
+msgstr "Čtou se zdroje Flatpak"
+
+msgid "Building the search index"
+msgstr "Vytváří se vyhledávací index"
+
+msgid "Finishing catalogue refresh"
+msgstr "Dokončuje se obnova katalogu"
+
 msgid "every repository answered"
 msgstr "Všechny repozitáře odpověděly"
+
+msgid "An official APK install requires plain package names."
+msgstr "Oficiální instalace APK vyžaduje jednoduché názvy balíčků."
+
+msgid "No official APK repositories are enabled."
+msgstr "Není povolen žádný oficiální repozitář APK."
+
+msgid "creating official APK repository list"
+msgstr "vytváření seznamu oficiálních repozitářů APK"
+
+msgid "writing official APK repository list"
+msgstr "zápis seznamu oficiálních repozitářů APK"
+
+msgid "apk is not on this system, so nothing can be installed or removed."
+msgstr "apk na tomto systému není, takže nic nelze nainstalovat ani odebrat."
+
+msgid "starting apk"
+msgstr "spouštění apk"
+
+msgid ""
+"apk was still going after half an hour and was stopped. Run it by hand to "
+"see what it is waiting for."
+msgstr ""
+"apk po půl hodině ještě běželo a bylo zastaveno. Spusťte ho ručně a uvidíte, "
+"na co čeká."
+
+msgid "waiting for apk"
+msgstr "čekání na apk"
+
+msgid "apk"
+msgstr "apk"
+
+msgid "Another copy of the store's system service already owns its bus name."
+msgstr "Jiná kopie systémové služby Obchodu už ten název na sběrnici drží."
+
+msgid "starting the store's refresh helper"
+msgstr "spouštění obnovovacího pomocníka Obchodu"
+
+msgid ""
+"The store's refresh helper stopped before it finished. Its own output says "
+"what it was fetching."
+msgstr "Obnovovací pomocník Obchodu se zastavil dřív, než dokončil práci. Jeho vlastní výstup říká, co právě stahoval."
+
+msgid "Nothing happened."
+msgstr "Nic se nestalo."
+
+msgid "The answer could not be written."
+msgstr "Odpověď se nepodařilo zapsat."
+
+msgid ""
+"The store's system service has to be activated as root, because none of what "
+"it does can be done without."
+msgstr ""
+"Systémová služba Obchodu se musí spouštět jako root, protože nic z toho, co "
+"dělá, bez toho nejde."
+
+msgid "The call came with no request in it, so nothing was changed."
+msgstr "Volání přišlo bez požadavku, takže se nic nezměnilo."
+
+msgid "That request is too large to be a list of packages."
+msgstr "Ten požadavek je příliš velký na to, aby šlo o seznam balíčků."
+
+msgid "Invalid installation file request."
+msgstr "Neplatný požadavek na instalační soubor."
+
+msgid "The Flatpak reference changed after review."
+msgstr "Odkaz Flatpak se po zkontrolování změnil."
+
+msgid "creating private APK directory"
+msgstr "vytváření soukromé složky APK"
+
+msgid "Alpine could not verify the package signature."
+msgstr "Alpine nemohl ověřit podpis balíčku."
+
+msgid ""
+"The bus would not say who is asking, so the refresh cannot run as anybody."
+msgstr "Sběrnice nechtěla říct, kdo žádá, takže obnovení nelze spustit pod nikým."
+
+msgid "The store's worker stopped while the job was running."
+msgstr "Pracovník Obchodu se zastavil, zatímco úloha ještě běžela."
 
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
@@ -66,6 +155,18 @@ msgstr "server odpověděl {status}"
 #, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "řekl {type} místo odeslání obrázku"
+
+msgid "creating artwork cache"
+msgstr "vytváření mezipaměti obrázků"
+
+msgid "staging artwork"
+msgstr "příprava obrázků"
+
+msgid "writing artwork"
+msgstr "zápis obrázků"
+
+msgid "publishing artwork"
+msgstr "zveřejňování obrázků"
 
 msgid "Tasks"
 msgstr "Úlohy"
@@ -239,6 +340,12 @@ msgstr "Obnovují se nainstalované aplikace"
 
 msgid "Finishing…"
 msgstr "Dokončuje se…"
+
+msgid "creating APK review directory"
+msgstr "vytváření složky pro revizi APK"
+
+msgid "reading Alpine architecture"
+msgstr "čtení architektury Alpine"
 
 #, rust-format
 msgid "This APK is built for {architecture}."
@@ -760,6 +867,15 @@ msgstr ""
 "pomocník pro obnovu není nainstalován v {path}, katalog proto nelze znovu "
 "sestavit"
 
+msgid "starting the refresh helper"
+msgstr "spouštění obnovovacího pomocníka"
+
+msgid "reading refresh report"
+msgstr "čtení hlášení o obnovení"
+
+msgid "waiting for the refresh helper"
+msgstr "čekání na obnovovacího pomocníka"
+
 #, rust-format
 msgid "the refresh helper exited with {status}"
 msgstr "pomocník pro obnovení skončil s {status}"
@@ -808,6 +924,12 @@ msgstr "Systémový pomocník není dostupný."
 msgid "Invalid reply from the system helper."
 msgstr "Neplatná odpověď systémového pomocníka."
 
+msgid "done"
+msgstr "hotovo"
+
+msgid "the helper gave no reason"
+msgstr "pomocník neuvedl žádný důvod"
+
 msgid "no system flatpak applications to update"
 msgstr "žádné systémové aplikace flatpak k aktualizaci"
 
@@ -825,6 +947,117 @@ msgid ""
 msgstr ""
 "{bus} není na systémové sběrnici: pro jakékoli změny nainstalujte uflinux-"
 "software-system"
+
+msgid "the authentication was declined, so nothing was changed"
+msgstr "ověření bylo zamítnuto, takže se nic nezměnilo"
+
+msgid "running apk"
+msgstr "spouštění apk"
+
+msgid "opening installation file"
+msgstr "otevírání instalačního souboru"
+
+msgid "reading file information"
+msgstr "čtení informací o souboru"
+
+msgid "creating package snapshot"
+msgstr "vytváření snímku balíčku"
+
+msgid "There is not enough space to stage this APK."
+msgstr "Není dost místa na připravení tohoto APK."
+
+msgid "reading package bytes"
+msgstr "čtení bajtů balíčku"
+
+msgid "staging package bytes"
+msgstr "příprava bajtů balíčku"
+
+msgid "finishing package snapshot"
+msgstr "dokončování snímku balíčku"
+
+msgid "reading Flatpak reference"
+msgstr "čtení odkazu Flatpak"
+
+msgid "running apk verify"
+msgstr "spouštění apk verify"
+
+msgid "checking package integrity"
+msgstr "kontrola integrity balíčku"
+
+msgid "reading APK metadata"
+msgstr "čtení metadat APK"
+
+msgid "decoding APK metadata"
+msgstr "dekódování metadat APK"
+
+msgid "This file is not a single Alpine package."
+msgstr "Tento soubor není jeden balíček Alpine."
+
+msgid "creating the directory for the store's files"
+msgstr "vytváření složky pro soubory Obchodu"
+
+msgid "opening a temporary file"
+msgstr "otevírání dočasného souboru"
+
+msgid "writing a temporary file"
+msgstr "zápis dočasného souboru"
+
+msgid "flushing a temporary file"
+msgstr "vyprázdnění dočasného souboru"
+
+msgid "replacing the file"
+msgstr "nahrazení souboru"
+
+msgid "This operation is not authorised for the current session."
+msgstr "Tato operace není pro aktuální relaci povolena."
+
+msgid "Another transaction is still running."
+msgstr "Jiná transakce ještě běží."
+
+#, rust-format
+msgid "No such {what}."
+msgstr "{what} nenalezeno."
+
+msgid "Third party"
+msgstr "Třetí strana"
+
+msgid "flatpak appstream"
+msgstr "flatpak appstream"
+
+msgid "Flatpak repository descriptors must use HTTPS."
+msgstr "Popisovače repozitářů Flatpak musí používat HTTPS."
+
+msgid ""
+"The official Flatpak source is disabled, missing, or could not be verified."
+msgstr ""
+"Oficiální zdroj Flatpak je vypnutý, chybí, nebo se nepodařilo ho ověřit."
+
+msgid ""
+"An app or runtime would come from a Flatpak source outside the official list."
+msgstr ""
+"Aplikace nebo běhové prostředí by přišlo ze zdroje Flatpak mimo oficiální "
+"seznam."
+
+msgid "The Flatpak reference uses an unsupported repository URL."
+msgstr "Odkaz Flatpak používá nepodporovanou URL repozitáře."
+
+msgid "software cache"
+msgstr "mezipaměť softwaru"
+
+msgid "catalogue"
+msgstr "katalog"
+
+msgid "APK index"
+msgstr "index APK"
+
+msgid "staging APKv3 index"
+msgstr "příprava indexu APKv3"
+
+msgid "writing APKv3 index"
+msgstr "zápis indexu APKv3"
+
+msgid "search index"
+msgstr "vyhledávací index"
 
 msgid "App store"
 msgstr "Obchod s aplikacemi"

@@ -494,17 +494,17 @@ pub fn add_remote(remote: &RemoteEntry) -> Result<()> {
     let handle = match &remote.url {
         Some(url) if url.ends_with(".flatpakrepo") => {
             if !url.starts_with("https://") {
-                return Err(Error::unsupported(
+                return Err(Error::unsupported(ufstore_core::mark(
                     "Flatpak repository descriptors must use HTTPS.",
-                ));
+                )));
             }
             let response = ufstore_http::Fetch::new()
                 .get(url, None, 1024 * 1024)
                 .map_err(Error::from)?;
             if !response.url.starts_with("https://") {
-                return Err(Error::unsupported(
+                return Err(Error::unsupported(ufstore_core::mark(
                     "Flatpak repository descriptors must use HTTPS.",
-                ));
+                )));
             }
             FlatpakRemote::from_file(&remote.name, &glib::Bytes::from_owned(response.bytes))
                 .map_err(|error| Error::parse("flatpak repository", error.message()))?

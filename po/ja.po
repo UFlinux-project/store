@@ -12,8 +12,98 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+msgid "Reading Flatpak sources"
+msgstr "Flatpak ソースの読み取り中"
+
+msgid "Building the search index"
+msgstr "検索インデックスの構築中"
+
+msgid "Finishing catalogue refresh"
+msgstr "カタログ更新の仕上げ中"
+
 msgid "every repository answered"
 msgstr "すべてのリポジトリが応答しました"
+
+msgid "An official APK install requires plain package names."
+msgstr "公式の APK をインストールするには、シンプルなパッケージ名が必要です。"
+
+msgid "No official APK repositories are enabled."
+msgstr "公式の APK リポジトリが有効になっていません。"
+
+msgid "creating official APK repository list"
+msgstr "公式 APK リポジトリ一覧の作成中"
+
+msgid "writing official APK repository list"
+msgstr "公式 APK リポジトリ一覧の書き込み中"
+
+msgid "apk is not on this system, so nothing can be installed or removed."
+msgstr "apk はこのシステムにないため、インストールも削除もできません。"
+
+msgid "starting apk"
+msgstr "apk の開始中"
+
+msgid ""
+"apk was still going after half an hour and was stopped. Run it by hand to "
+"see what it is waiting for."
+msgstr ""
+"apk は 30 分経過しても終了しなかったため、停止しました。手動で実行して、何を"
+"待っているか確認してください。"
+
+msgid "waiting for apk"
+msgstr "apk の待機中"
+
+msgid "apk"
+msgstr "apk"
+
+msgid "Another copy of the store's system service already owns its bus name."
+msgstr ""
+"ストアのシステム サービスの別のコピーが、すでにバス名を確保しています。"
+
+msgid "starting the store's refresh helper"
+msgstr "ストアの更新用ヘルパーの開始中"
+
+msgid ""
+"The store's refresh helper stopped before it finished. Its own output says "
+"what it was fetching."
+msgstr "ストアの更新用ヘルパーが完了する前に停止しました。ヘルパー自身の出力から、何が取得中だったか分かります。"
+
+msgid "Nothing happened."
+msgstr "何も起きませんでした。"
+
+msgid "The answer could not be written."
+msgstr "応答を書き込めませんでした。"
+
+msgid ""
+"The store's system service has to be activated as root, because none of what "
+"it does can be done without."
+msgstr ""
+"ストアのシステム サービスは、root として起動する必要があります。これ無しでは"
+"何も行えません。"
+
+msgid "The call came with no request in it, so nothing was changed."
+msgstr "呼び出しに要求が含まれていなかったため、何も変更されませんでした。"
+
+msgid "That request is too large to be a list of packages."
+msgstr "その要求はパッケージのリストとしては大きすぎます。"
+
+msgid "Invalid installation file request."
+msgstr "インストール ファイルの要求が無効です。"
+
+msgid "The Flatpak reference changed after review."
+msgstr "検証後に Flatpak 参照が変更されました。"
+
+msgid "creating private APK directory"
+msgstr "専用 APK ディレクトリの作成中"
+
+msgid "Alpine could not verify the package signature."
+msgstr "Alpine はパッケージの署名を検証できませんでした。"
+
+msgid ""
+"The bus would not say who is asking, so the refresh cannot run as anybody."
+msgstr "バスが呼び出し元を返さなかったため、更新をいずれかのユーザーとして実行できません。"
+
+msgid "The store's worker stopped while the job was running."
+msgstr "ストアのワーカーがタスクの実行中に停止しました。"
 
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
@@ -69,6 +159,18 @@ msgstr "サーバーは {status} を返しました"
 #, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "画像を送らずに {type} を返しました"
+
+msgid "creating artwork cache"
+msgstr "アートワーク キャッシュの作成中"
+
+msgid "staging artwork"
+msgstr "アートワークの準備中"
+
+msgid "writing artwork"
+msgstr "アートワークの書き込み中"
+
+msgid "publishing artwork"
+msgstr "アートワークの公開中"
 
 msgid "Tasks"
 msgstr "タスク"
@@ -246,6 +348,12 @@ msgstr "インストール済みアプリを更新中"
 msgid "Finishing…"
 msgstr "仕上げ中…"
 
+msgid "creating APK review directory"
+msgstr "APK 検証用ディレクトリの作成中"
+
+msgid "reading Alpine architecture"
+msgstr "Alpine アーキテクチャの読み取り中"
+
 #, rust-format
 msgid "This APK is built for {architecture}."
 msgstr "この APK は {architecture} 向けにビルドされています。"
@@ -336,7 +444,8 @@ msgid "App Overview"
 msgstr "アプリ一覧"
 
 msgid "Some repositories could not be refreshed. Results may be out of date."
-msgstr "一部のリポジトリを更新できませんでした。結果は最新ではない可能性があります。"
+msgstr ""
+"一部のリポジトリを更新できませんでした。結果は最新ではない可能性があります。"
 
 msgid "Retry"
 msgstr "再試行"
@@ -347,7 +456,8 @@ msgid ""
 msgstr "設定ファイルを読み込めなかったため、既定値を使用しています: {reason}"
 
 msgid "The system service is unavailable. System-wide changes are disabled."
-msgstr "システム サービスを利用できません。システム全体に関わる変更は無効です。"
+msgstr ""
+"システム サービスを利用できません。システム全体に関わる変更は無効です。"
 
 msgid ""
 "This app is already installed or unavailable from the configured sources."
@@ -508,7 +618,9 @@ msgstr "カタログを更新できませんでした。{reason}"
 msgid ""
 "One place for applications and system tools, whether they come from apk "
 "repositories or from flatpak."
-msgstr "apk リポジトリでも flatpak でも、アプリもシステムツールも、すべてを一円にまとめます。"
+msgstr ""
+"apk リポジトリでも flatpak でも、アプリもシステムツールも、すべてを一円にまと"
+"めます。"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Application"
@@ -600,7 +712,8 @@ msgid "Refresh Catalogue"
 msgstr "カタログを更新"
 
 msgid "This is taking longer than usual. A mirror may be slow or offline."
-msgstr "通常よりも時間がかっています。ミラーが遅いか、オフラインの可能性があります。"
+msgstr ""
+"通常よりも時間がかっています。ミラーが遅いか、オフラインの可能性があります。"
 
 msgid "No applications found"
 msgstr "アプリが見つかりませんでした"
@@ -637,7 +750,9 @@ msgstr "カタログはまだ作成されていません"
 msgid ""
 "The store reads one file that a first refresh writes. Nothing has been "
 "downloaded and nothing has been installed yet."
-msgstr "ストアは、初回の更新で書き出される1つのファイルを読み込みます。まだ何もダウンロードされておらず、インストールもされていません。"
+msgstr ""
+"ストアは、初回の更新で書き出される1つのファイルを読み込みます。まだ何もダウン"
+"ロードされておらず、インストールもされていません。"
 
 msgid "Build the catalogue now"
 msgstr "今すぐカタログを作成"
@@ -767,6 +882,15 @@ msgstr ""
 "更新用ヘルパーが {path} にインストールされていないため、カタログを再構築でき"
 "ません"
 
+msgid "starting the refresh helper"
+msgstr "更新用ヘルパーの開始中"
+
+msgid "reading refresh report"
+msgstr "更新レポートの読み取り中"
+
+msgid "waiting for the refresh helper"
+msgstr "更新用ヘルパーの待機中"
+
 #, rust-format
 msgid "the refresh helper exited with {status}"
 msgstr "更新用ヘルパーは {status} で終了しました"
@@ -816,6 +940,12 @@ msgstr "システムヘルパーを利用できません。"
 msgid "Invalid reply from the system helper."
 msgstr "システムヘルパーから不正な応答がありました。"
 
+msgid "done"
+msgstr "完了"
+
+msgid "the helper gave no reason"
+msgstr "ヘルパーから理由が示されませんでした"
+
 msgid "no system flatpak applications to update"
 msgstr "更新可能なシステム flatpak アプリはありません"
 
@@ -831,6 +961,116 @@ msgid ""
 msgstr ""
 "{bus} はシステムバス上にありません。変更するには uflinux-software-system をイ"
 "ンストールしてください"
+
+msgid "the authentication was declined, so nothing was changed"
+msgstr "認証が拒否されたため、何も変更されませんでした"
+
+msgid "running apk"
+msgstr "apk の実行中"
+
+msgid "opening installation file"
+msgstr "インストール ファイルの開信中"
+
+msgid "reading file information"
+msgstr "ファイル情報の読み取り中"
+
+msgid "creating package snapshot"
+msgstr "パッケージのスナップショットの作成中"
+
+msgid "There is not enough space to stage this APK."
+msgstr "この APK を準備するための空き容量がありません。"
+
+msgid "reading package bytes"
+msgstr "パッケージのバイトの読み取り中"
+
+msgid "staging package bytes"
+msgstr "パッケージのバイトの準備中"
+
+msgid "finishing package snapshot"
+msgstr "パッケージのスナップショットの仕上げ中"
+
+msgid "reading Flatpak reference"
+msgstr "Flatpak 参照の読み取り中"
+
+msgid "running apk verify"
+msgstr "apk verify の実行中"
+
+msgid "checking package integrity"
+msgstr "パッケージの整合性の確認中"
+
+msgid "reading APK metadata"
+msgstr "APK メタデータの読み取り中"
+
+msgid "decoding APK metadata"
+msgstr "APK メタデータのデコード中"
+
+msgid "This file is not a single Alpine package."
+msgstr "このファイルは 1 つの Alpine パッケージではありません。"
+
+msgid "creating the directory for the store's files"
+msgstr "ストアのファイル用ディレクトリの作成中"
+
+msgid "opening a temporary file"
+msgstr "一時ファイルの開信中"
+
+msgid "writing a temporary file"
+msgstr "一時ファイルの書き込み中"
+
+msgid "flushing a temporary file"
+msgstr "一時ファイルのフラッシュ中"
+
+msgid "replacing the file"
+msgstr "ファイルの置き換え中"
+
+msgid "This operation is not authorised for the current session."
+msgstr "この操作は現在のセッションでは許可されていません。"
+
+msgid "Another transaction is still running."
+msgstr "別の処理がまだ実行中です。"
+
+#, rust-format
+msgid "No such {what}."
+msgstr "そのような {what} はありません。"
+
+msgid "Third party"
+msgstr "サードパーティ"
+
+msgid "flatpak appstream"
+msgstr "flatpak appstream"
+
+msgid "Flatpak repository descriptors must use HTTPS."
+msgstr "Flatpak リポジトリの説明子は HTTPS を使用する必要があります。"
+
+msgid ""
+"The official Flatpak source is disabled, missing, or could not be verified."
+msgstr "公式の Flatpak ソースが無効か、見つからないか、検証できませんでした。"
+
+msgid ""
+"An app or runtime would come from a Flatpak source outside the official list."
+msgstr ""
+"アプリまたはランタイムが、公式一覧以外の Flatpak ソースから提供されようとして"
+"います。"
+
+msgid "The Flatpak reference uses an unsupported repository URL."
+msgstr "Flatpak 参照は、対応していないリポジトリの URL を使用しています。"
+
+msgid "software cache"
+msgstr "ソフトウェア キャッシュ"
+
+msgid "catalogue"
+msgstr "カタログ"
+
+msgid "APK index"
+msgstr "APK index"
+
+msgid "staging APKv3 index"
+msgstr "APKv3 インデックスの準備中"
+
+msgid "writing APKv3 index"
+msgstr "APKv3 インデックスの書き込み中"
+
+msgid "search index"
+msgstr "検索インデックス"
 
 msgid "App store"
 msgstr "アプリストア"

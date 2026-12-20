@@ -60,9 +60,9 @@ pub fn install_official(remote: &str, triple: &str, progress: ProgressFn) -> Res
         .filter(|name| official_remote(&installation, name).unwrap_or(false))
         .collect();
     if !allowed.contains(&remote) {
-        return Err(Error::unsupported(
+        return Err(Error::unsupported(ufstore_core::mark(
             "The official Flatpak source is disabled, missing, or could not be verified.",
-        ));
+        )));
     }
     let transaction = new_transaction(&installation)?;
     transaction.connect_add_new_remote(|_, _, _, _, _| false);
@@ -95,9 +95,9 @@ pub fn install_official(remote: &str, triple: &str, progress: ProgressFn) -> Res
         .map_err(|error| Error::parse("flatpak install", error.message()))?;
     let result = run(transaction, progress);
     if rejected.get() {
-        return Err(Error::unsupported(
+        return Err(Error::unsupported(ufstore_core::mark(
             "An app or runtime would come from a Flatpak source outside the official list.",
-        ));
+        )));
     }
     result
 }
@@ -301,9 +301,9 @@ pub fn preview_ref(bytes: &[u8], scope: Scope) -> Result<RefPreview> {
     let runtime_repo = field("RuntimeRepo").ok();
     for url in std::iter::once(&url).chain(runtime_repo.iter()) {
         if !allowed_ref_url(url, scope) {
-            return Err(Error::unsupported(
+            return Err(Error::unsupported(ufstore_core::mark(
                 "The Flatpak reference uses an unsupported repository URL.",
-            ));
+            )));
         }
     }
     Ok(RefPreview {

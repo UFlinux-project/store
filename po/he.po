@@ -12,8 +12,97 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n == 2 ? 1 : 2);\n"
 
+msgid "Reading Flatpak sources"
+msgstr "קריאת הפניית ה-Flatpak"
+
+msgid "Building the search index"
+msgstr "אינדקס חיפוש"
+
+msgid "Finishing catalogue refresh"
+msgstr "סיום תמונת המצב של החבילה"
+
 msgid "every repository answered"
 msgstr "כל מאגר ענה"
+
+msgid "An official APK install requires plain package names."
+msgstr "התקנה רשמית של APK דורשת שמות חבילות פשוטים."
+
+msgid "No official APK repositories are enabled."
+msgstr "אף מאגר APK רשמי אינו מופעל."
+
+msgid "creating official APK repository list"
+msgstr "יצירת רשימת מאגרי ה-APK הרשמיים"
+
+msgid "writing official APK repository list"
+msgstr "כתיבת רשימת מאגרי ה-APK הרשמיים"
+
+msgid "apk is not on this system, so nothing can be installed or removed."
+msgstr "apk אינו קיים במערכת הזאת, ולכן לא ניתן להתקין או להסיר דבר."
+
+msgid "starting apk"
+msgstr "הפעלת apk"
+
+msgid ""
+"apk was still going after half an hour and was stopped. Run it by hand to "
+"see what it is waiting for."
+msgstr ""
+"apk עדיין פעל אחרי חצי שעה ולכן הופסק. יש להריץ אותו ידנית כדי לראות על מה "
+"הוא מחכה."
+
+msgid "waiting for apk"
+msgstr "המתנה ל-apk"
+
+msgid "apk"
+msgstr "apk"
+
+msgid "Another copy of the store's system service already owns its bus name."
+msgstr "עותק אחר של שירות המערכת של החנות מחזיק כבר בשם האוטובוס שלו."
+
+msgid "starting the store's refresh helper"
+msgstr "הפעלת כלי העדכון של החנות"
+
+msgid ""
+"The store's refresh helper stopped before it finished. Its own output says "
+"what it was fetching."
+msgstr "כלי העדכון של החנות נעצר לפני שסיים. הפלט שלו עצמו מציין מה הוא היה שולף."
+
+msgid "Nothing happened."
+msgstr "שום דבר לא קרה."
+
+msgid "The answer could not be written."
+msgstr "לא ניתן לכתוב את התשובה."
+
+msgid ""
+"The store's system service has to be activated as root, because none of what "
+"it does can be done without."
+msgstr ""
+"יש להפעיל את שירות המערכת של החנות כ-root, מכיוון שאף אחד מתפקודיו לא יכול "
+"להתבצע בלעדיו."
+
+msgid "The call came with no request in it, so nothing was changed."
+msgstr "הקריאה הגיעה בלי בקשה, ולכן לא בוצע שום שינוי."
+
+msgid "That request is too large to be a list of packages."
+msgstr "הבקשה גדולה מכדי להיות רשימת חבילות."
+
+msgid "Invalid installation file request."
+msgstr "בקשת קובץ ההתקנה אינה תקינה."
+
+msgid "The Flatpak reference changed after review."
+msgstr "הפניית ה-Flatpak השתנתה אחרי הביקורת."
+
+msgid "creating private APK directory"
+msgstr "יצירת תיקיית APK פרטית"
+
+msgid "Alpine could not verify the package signature."
+msgstr "ל-Alpine לא הייתה אפשרות לאמת את חתימת החבילה."
+
+msgid ""
+"The bus would not say who is asking, so the refresh cannot run as anybody."
+msgstr "האוטובוס סירב לציין מי מבקש, ולכן לא ניתן להריץ את הרענון כמשתמש כלשהו."
+
+msgid "The store's worker stopped while the job was running."
+msgstr "תהליך העבודה של החנות נעצר בזמן ריצת המשימה."
 
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
@@ -62,6 +151,18 @@ msgstr "השרת השיב {status}"
 #, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "ציין {type} במקום לשלוח תמונה"
+
+msgid "creating artwork cache"
+msgstr "יצירת מטמון הגרפיקה"
+
+msgid "staging artwork"
+msgstr "הכנת הגרפיקה"
+
+msgid "writing artwork"
+msgstr "כתיבת הגרפיקה"
+
+msgid "publishing artwork"
+msgstr "הפצת הגרפיקה"
 
 msgid "Tasks"
 msgstr "משימות"
@@ -238,6 +339,12 @@ msgstr "מסנכר את היישומים המותקנים"
 
 msgid "Finishing…"
 msgstr "מסיים…"
+
+msgid "creating APK review directory"
+msgstr "יצירת תיקיית ביקורת ה-APK"
+
+msgid "reading Alpine architecture"
+msgstr "קריאת ארכיטקטורת Alpine"
 
 #, rust-format
 msgid "This APK is built for {architecture}."
@@ -501,7 +608,8 @@ msgstr "לא ניתן לעדכן את הקטלוג. {reason}"
 msgid ""
 "One place for applications and system tools, whether they come from apk "
 "repositories or from flatpak."
-msgstr "מקום אחד ליישומים וכלי מערכת, בין אם הם מגיעים ממאגרי apk ובין אם מ־flatpak."
+msgstr ""
+"מקום אחד ליישומים וכלי מערכת, בין אם הם מגיעים ממאגרי apk ובין אם מ־flatpak."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Application"
@@ -763,6 +871,15 @@ msgid ""
 "rebuilt"
 msgstr "כלי העדכון אינו מותקן ב־{path}, לכן לא ניתן לבנות מחדש את הקטלוג"
 
+msgid "starting the refresh helper"
+msgstr "הפעלת כלי העדכון"
+
+msgid "reading refresh report"
+msgstr "קריאת דוח העדכון"
+
+msgid "waiting for the refresh helper"
+msgstr "המתנה לכלי העדכון"
+
 #, rust-format
 msgid "the refresh helper exited with {status}"
 msgstr "כלי העדכון הסתיים עם {status}"
@@ -809,6 +926,12 @@ msgstr "כלי העזר של המערכת אינו זמין."
 msgid "Invalid reply from the system helper."
 msgstr "תגובה לא תקינה מכלי העזר של המערכת."
 
+msgid "done"
+msgstr "בוצע"
+
+msgid "the helper gave no reason"
+msgstr "כלי העזר לא ציין סיבה"
+
 msgid "no system flatpak applications to update"
 msgstr "אין יישומי Flatpak של המערכת לעדכון"
 
@@ -825,6 +948,114 @@ msgid ""
 "changes"
 msgstr ""
 "{bus} אינו באפיק המערכת: יש להתקין uflinux-software-system כדי לבצע שינויים"
+
+msgid "the authentication was declined, so nothing was changed"
+msgstr "האימות נדחה, לכן לא בוצע שום שינוי"
+
+msgid "running apk"
+msgstr "הרצת apk"
+
+msgid "opening installation file"
+msgstr "פתיחת קובץ ההתקנה"
+
+msgid "reading file information"
+msgstr "קריאת פרטי הקובץ"
+
+msgid "creating package snapshot"
+msgstr "יצירת תמונת מצב של החבילה"
+
+msgid "There is not enough space to stage this APK."
+msgstr "אין מספיק מקום להכנת ה-APK הזה."
+
+msgid "reading package bytes"
+msgstr "קריאת בתי החבילה"
+
+msgid "staging package bytes"
+msgstr "הכנת בתי החבילה"
+
+msgid "finishing package snapshot"
+msgstr "סיום תמונת המצב של החבילה"
+
+msgid "reading Flatpak reference"
+msgstr "קריאת הפניית ה-Flatpak"
+
+msgid "running apk verify"
+msgstr "הרצת apk verify"
+
+msgid "checking package integrity"
+msgstr "בדיקת שלמות החבילה"
+
+msgid "reading APK metadata"
+msgstr "קריאת מטא־נתוני ה-APK"
+
+msgid "decoding APK metadata"
+msgstr "פיענוח מטא־נתוני ה-APK"
+
+msgid "This file is not a single Alpine package."
+msgstr "הקובץ הזה אינו חבילת Alpine בודדת."
+
+msgid "creating the directory for the store's files"
+msgstr "יצירת התיקייה לקבצי החנות"
+
+msgid "opening a temporary file"
+msgstr "פתיחת קובץ זמני"
+
+msgid "writing a temporary file"
+msgstr "כתיבת קובץ זמני"
+
+msgid "flushing a temporary file"
+msgstr "שפיכת קובץ זמני"
+
+msgid "replacing the file"
+msgstr "החלפת הקובץ"
+
+msgid "This operation is not authorised for the current session."
+msgstr "הפעולה הזאת אינה מורשית בסשן הנוכחי."
+
+msgid "Another transaction is still running."
+msgstr "שינוי אחר עדיין רץ."
+
+#, rust-format
+msgid "No such {what}."
+msgstr "אין {what} כזה."
+
+msgid "Third party"
+msgstr "צד שלישי"
+
+msgid "flatpak appstream"
+msgstr "flatpak appstream"
+
+msgid "Flatpak repository descriptors must use HTTPS."
+msgstr "מתארי מאגרי Flatpak חייבים להשתמש ב-HTTPS."
+
+msgid ""
+"The official Flatpak source is disabled, missing, or could not be verified."
+msgstr "מקור ה-Flatpak הרשמי מושבת, חסר, או שלא ניתן היה לאמת אותו."
+
+msgid ""
+"An app or runtime would come from a Flatpak source outside the official list."
+msgstr "יישום או זמן ריצה עשויים להגיע ממקור Flatpak שאינו ברשימה הרשמית."
+
+msgid "The Flatpak reference uses an unsupported repository URL."
+msgstr "פניית ה-Flatpak משתמשת בכתובת מאגר שאינה נתמכת."
+
+msgid "software cache"
+msgstr "מטמון התוכנה"
+
+msgid "catalogue"
+msgstr "קטלוג"
+
+msgid "APK index"
+msgstr "אינדקס APK"
+
+msgid "staging APKv3 index"
+msgstr "הכנת אינדקס APKv3"
+
+msgid "writing APKv3 index"
+msgstr "כתיבת אינדקס APKv3"
+
+msgid "search index"
+msgstr "אינדקס חיפוש"
 
 msgid "App store"
 msgstr "חנות יישומים"

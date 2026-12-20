@@ -12,8 +12,98 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Reading Flatpak sources"
+msgstr "Flatpak-ის წყაროების წაკითხვა"
+
+msgid "Building the search index"
+msgstr "ძიების ინდექსის აგება"
+
+msgid "Finishing catalogue refresh"
+msgstr "კატალოგის განახლების დასრულება"
+
 msgid "every repository answered"
 msgstr "ყველა რეპოზიტორიამ უპასუხა"
+
+msgid "An official APK install requires plain package names."
+msgstr "ოფიციალური APK-ის დაყენებას სჭირდება პაკეტების მარტივი სახელები."
+
+msgid "No official APK repositories are enabled."
+msgstr "ოფიციალური APK-ის რეპოზიტორიები ჩართული არ არის."
+
+msgid "creating official APK repository list"
+msgstr "ოფიციალური APK-ის რეპოზიტორიების სიის შექმნა"
+
+msgid "writing official APK repository list"
+msgstr "ოფიციალური APK-ის რეპოზიტორიების სიის ჩაწერა"
+
+msgid "apk is not on this system, so nothing can be installed or removed."
+msgstr ""
+"apk ამ სისტემაში არ არის, ამიტომ არაფრის დაყენება ან წაშლა არ შეიძლება."
+
+msgid "starting apk"
+msgstr "apk-ის გაშვება"
+
+msgid ""
+"apk was still going after half an hour and was stopped. Run it by hand to "
+"see what it is waiting for."
+msgstr ""
+"apk ნახევარი საათის შემდეგაც მუშაობდა და შეაჩერეს. გაუშვით ხელით, რომ ნახოთ, "
+"რის მოლოდინშია."
+
+msgid "waiting for apk"
+msgstr "apk-ის მოლოდინი"
+
+msgid "apk"
+msgstr "apk"
+
+msgid "Another copy of the store's system service already owns its bus name."
+msgstr "მაღაზიის სისტემური სერვისის სხვა ასლი უკვე ფლობს მის სახელს ბუსზე."
+
+msgid "starting the store's refresh helper"
+msgstr "მაღაზიის განმახლებელი დამხმარე პროგრამის გაშვება"
+
+msgid ""
+"The store's refresh helper stopped before it finished. Its own output says "
+"what it was fetching."
+msgstr "მაღაზიის განმახლებელი დამხმარე პროგრამა დასრულებამდე შეწყდა. მისივე შეტყობინებებიდან ჩანს, რას იღებდა."
+
+msgid "Nothing happened."
+msgstr "არაფერი მოხდა."
+
+msgid "The answer could not be written."
+msgstr "პასუხის ჩაწერა ვერ მოხერხდა."
+
+msgid ""
+"The store's system service has to be activated as root, because none of what "
+"it does can be done without."
+msgstr ""
+"მაღაზიის სისტემური სერვისი root-ად უნდა გაიშვას, რადგან მისი არც ერთი "
+"მოქმედება ამის გარეშე შეუძლებელია."
+
+msgid "The call came with no request in it, so nothing was changed."
+msgstr "გამოძახება მოთხოვნის გარეშე მოვიდა, ამიტომ არაფერი შეცვლილა."
+
+msgid "That request is too large to be a list of packages."
+msgstr "მოთხოვნა ზედმეტად დიდია, რომ პაკეტების სია იყოს."
+
+msgid "Invalid installation file request."
+msgstr "დაყენების ფაილის არასწორი მოთხოვნა."
+
+msgid "The Flatpak reference changed after review."
+msgstr "Flatpak-ის მითითება მიმოხილვის შემდეგ შეიცვალა."
+
+msgid "creating private APK directory"
+msgstr "პირადი APK-ის დირექტორიის შექმნა"
+
+msgid "Alpine could not verify the package signature."
+msgstr "Alpine-მა ვერ დაადასტურა პაკეტის ხელმოწერა."
+
+msgid ""
+"The bus would not say who is asking, so the refresh cannot run as anybody."
+msgstr "ბუსმა არ თქვა, ვინ ითხოვს, ამიტომ განახლება რომელიმე მომხმარებლად ვერ გაეშვება."
+
+msgid "The store's worker stopped while the job was running."
+msgstr "მაღაზიის პროცესი დავალების შესრულებისას შეწყდა."
 
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
@@ -68,6 +158,18 @@ msgstr "სერვერმა უპასუხა {status}"
 #, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "{type} თქვა, სურათის გაგების ნაცვლად"
+
+msgid "creating artwork cache"
+msgstr "გრაფიკის ქეშის შექმნა"
+
+msgid "staging artwork"
+msgstr "გრაფიკის მომზადება"
+
+msgid "writing artwork"
+msgstr "გრაფიკის ჩაწერა"
+
+msgid "publishing artwork"
+msgstr "გრაფიკის გამოქვეყნება"
 
 msgid "Tasks"
 msgstr "დავალებები"
@@ -247,6 +349,12 @@ msgstr "მონტაჟებული აპლიკაციების �
 msgid "Finishing…"
 msgstr "დასრულება…"
 
+msgid "creating APK review directory"
+msgstr "APK-ის მიმოხილვის დირექტორიის შექმნა"
+
+msgid "reading Alpine architecture"
+msgstr "Alpine-ის არქიტექტურის წაკითხვა"
+
 #, rust-format
 msgid "This APK is built for {architecture}."
 msgstr "ეს APK აგებულია {architecture}-თვის."
@@ -336,7 +444,8 @@ msgid "App Overview"
 msgstr "აპლიკაციების მიმოხილვა"
 
 msgid "Some repositories could not be refreshed. Results may be out of date."
-msgstr "ზოგი რეპოზიტორიის განახლება ვერ მოხერხდა. შედეგები შესაძლოა მოძველებულია."
+msgstr ""
+"ზოგი რეპოზიტორიის განახლება ვერ მოხერხდა. შედეგები შესაძლოა მოძველებულია."
 
 msgid "Retry"
 msgstr "ხელახლა ცდა"
@@ -507,7 +616,9 @@ msgstr "კატალოგის განახლება ვერ მო
 msgid ""
 "One place for applications and system tools, whether they come from apk "
 "repositories or from flatpak."
-msgstr "აპლიკაციებისა და სისტემის ხელსამოხლების ერთი ადგი — არ არის, საიტი აფს apk რეპოზიტორიიდან თუა flatpak-იდან."
+msgstr ""
+"აპლიკაციებისა და სისტემის ხელსამოხლების ერთი ადგი — არ არის, საიტი აფს apk "
+"რეპოზიტორიიდან თუა flatpak-იდან."
 
 msgid "Application"
 msgstr "აპლიკაცია"
@@ -599,7 +710,8 @@ msgid "Refresh Catalogue"
 msgstr "კატალოგის განახლება"
 
 msgid "This is taking longer than usual. A mirror may be slow or offline."
-msgstr "ეს ხვეულებრივზე დიდხანს გრძელდება. სარკე შეიძლება ნელი ან გამორთული იყოს."
+msgstr ""
+"ეს ხვეულებრივზე დიდხანს გრძელდება. სარკე შეიძლება ნელი ან გამორთული იყოს."
 
 msgid "No applications found"
 msgstr "აპლიკაციები ვერ მოიძებნა"
@@ -634,7 +746,9 @@ msgstr "კატალოგი ჯერ არ შეიქმნა"
 msgid ""
 "The store reads one file that a first refresh writes. Nothing has been "
 "downloaded and nothing has been installed yet."
-msgstr "მაგაზია იკითებს ერტ ფაილს, რომელსაც პირველი განახლება წერს. ჯერ არაფრი ხდირთია და არაფრი დაუსა."
+msgstr ""
+"მაგაზია იკითებს ერტ ფაილს, რომელსაც პირველი განახლება წერს. ჯერ არაფრი "
+"ხდირთია და არაფრი დაუსა."
 
 msgid "Build the catalogue now"
 msgstr "შექმენით კატალოგი ახლავე"
@@ -767,6 +881,15 @@ msgstr ""
 "განმახლებელი დამხმარე პროგრამა {path}-ში არ არის დაყენებული, ამიტომ "
 "კატალოგის თავიდან აგება შეუძლებელია"
 
+msgid "starting the refresh helper"
+msgstr "განმახლებელი დამხმარე პროგრამის გაშვება"
+
+msgid "reading refresh report"
+msgstr "განახლების ანგარიშის წაკითხვა"
+
+msgid "waiting for the refresh helper"
+msgstr "განმახლებელი დამხმარე პროგრამის მოლოდინი"
+
 #, rust-format
 msgid "the refresh helper exited with {status}"
 msgstr "განმახლებელი დამხმარე პროგრამა დასრულდა {status}"
@@ -816,6 +939,12 @@ msgstr "სისტემის დამხმარე პროგრამ�
 msgid "Invalid reply from the system helper."
 msgstr "სისტემის დამხმარე პროგრამიდან მიღებული პასუხი არასწორია."
 
+msgid "done"
+msgstr "შესრულდა"
+
+msgid "the helper gave no reason"
+msgstr "დამხმარე პროგრამამ მიზეზი არ დაასახელა"
+
 msgid "no system flatpak applications to update"
 msgstr "გასაახლებელი სისტემური flatpak აპლიკაცია არ არის"
 
@@ -832,6 +961,116 @@ msgid ""
 msgstr ""
 "{bus} სისტემურ გზანში არ არის: ცვლილებებისთვის დააყენეთ uflinux-software-"
 "system"
+
+msgid "the authentication was declined, so nothing was changed"
+msgstr "აუტენტიფიკაცია უარყოფილია, ამიტომ არაფერი შეცვლილა"
+
+msgid "running apk"
+msgstr "apk-ის შესრულება"
+
+msgid "opening installation file"
+msgstr "დაყენების ფაილის გახსნა"
+
+msgid "reading file information"
+msgstr "ფაილის ინფორმაციის წაკითხვა"
+
+msgid "creating package snapshot"
+msgstr "პაკეტის მომენტური ასლის შექმნა"
+
+msgid "There is not enough space to stage this APK."
+msgstr "ამ APK-ის მოსამზადებლად ადგილი არ არის საკმარისი."
+
+msgid "reading package bytes"
+msgstr "პაკეტის ბაიტების წაკითხვა"
+
+msgid "staging package bytes"
+msgstr "პაკეტის ბაიტების მომზადება"
+
+msgid "finishing package snapshot"
+msgstr "პაკეტის მომენტური ასლის დასრულება"
+
+msgid "reading Flatpak reference"
+msgstr "Flatpak-ის მითითების წაკითხვა"
+
+msgid "running apk verify"
+msgstr "apk verify-ის გაშვება"
+
+msgid "checking package integrity"
+msgstr "პაკეტის მთლიანობის შემოწმება"
+
+msgid "reading APK metadata"
+msgstr "APK-ის მეტა მონაცემების წაკითხვა"
+
+msgid "decoding APK metadata"
+msgstr "APK-ის მეტა მონაცემების ამოხსნა"
+
+msgid "This file is not a single Alpine package."
+msgstr "ეს ფაილი ერთი Alpine პაკეტი არ არის."
+
+msgid "creating the directory for the store's files"
+msgstr "მაღაზიის ფაილების დირექტორიის შექმნა"
+
+msgid "opening a temporary file"
+msgstr "დროებითი ფაილის გახსნა"
+
+msgid "writing a temporary file"
+msgstr "დროებითი ფაილის ჩაწერა"
+
+msgid "flushing a temporary file"
+msgstr "დროებითი ფაილის გასუფთავება"
+
+msgid "replacing the file"
+msgstr "ფაილის ჩანაცვლება"
+
+msgid "This operation is not authorised for the current session."
+msgstr "ეს ოპერაცია არ არის ნებადართული მიმდინარე სესიისთვის."
+
+msgid "Another transaction is still running."
+msgstr "სხვა ცვლილება ჯერ კიდევ მიმდინარეობს."
+
+#, rust-format
+msgid "No such {what}."
+msgstr "ასეთი {what} არ არსებობს."
+
+msgid "Third party"
+msgstr "მესამე მხარე"
+
+msgid "flatpak appstream"
+msgstr "flatpak appstream"
+
+msgid "Flatpak repository descriptors must use HTTPS."
+msgstr "Flatpak-ის რეპოზიტორიის აღწერები უნდა იყენებდეს HTTPS-ს."
+
+msgid ""
+"The official Flatpak source is disabled, missing, or could not be verified."
+msgstr "ოფიციალური Flatpak-ის წყარო გამორთულია, აკლია, ან ვერ დადასტურდა."
+
+msgid ""
+"An app or runtime would come from a Flatpak source outside the official list."
+msgstr ""
+"აპლიკაცია ან runtime ოფიციალური სიის გარეთ მყოფი Flatpak-ის წყაროდან "
+"მოვიდოდა."
+
+msgid "The Flatpak reference uses an unsupported repository URL."
+msgstr "Flatpak-ის მითითება მხარდაუჭერელ რეპოზიტორიის URL-ს იყენებს."
+
+msgid "software cache"
+msgstr "პროგრამული უზრუნველყოფის ქეში"
+
+msgid "catalogue"
+msgstr "კატალოგი"
+
+msgid "APK index"
+msgstr "APK index"
+
+msgid "staging APKv3 index"
+msgstr "APKv3-ის ინდექსის მომზადება"
+
+msgid "writing APKv3 index"
+msgstr "APKv3-ის ინდექსის ჩაწერა"
+
+msgid "search index"
+msgstr "ძიების ინდექსი"
 
 msgid "App store"
 msgstr "აპლიკაციების მაღაზია"

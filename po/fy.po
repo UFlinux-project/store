@@ -12,8 +12,101 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Reading Flatpak sources"
+msgstr "Flatpak-boarnen lêze"
+
+msgid "Building the search index"
+msgstr "Sykyndeks opbouwe"
+
+msgid "Finishing catalogue refresh"
+msgstr "Fernijen fan 'e katalogus ôfrûnje"
+
 msgid "every repository answered"
 msgstr "Elke repository hat antwurd"
+
+msgid "An official APK install requires plain package names."
+msgstr "Foar in offisjele APK-ynstallaasje binne gewoane pakketsnammen nedich."
+
+msgid "No official APK repositories are enabled."
+msgstr "Der binne gjin offisjele APK-repositories ynskeakele."
+
+msgid "creating official APK repository list"
+msgstr "list fan offisjele APK-repositories oanmeitsje"
+
+msgid "writing official APK repository list"
+msgstr "list fan offisjele APK-repositories skriuwe"
+
+msgid "apk is not on this system, so nothing can be installed or removed."
+msgstr ""
+"apk is net op dit systeem, dêrom kin der neat ynstallearre of fuortsmiten "
+"wurde."
+
+msgid "starting apk"
+msgstr "apk starte"
+
+msgid ""
+"apk was still going after half an hour and was stopped. Run it by hand to "
+"see what it is waiting for."
+msgstr ""
+"apk wie nei in heal oere noch oan 'e gang en is dêrnei stoppe. Fier it mei "
+"de hân út om te sjen wat it wachtet."
+
+msgid "waiting for apk"
+msgstr "wachtsje op apk"
+
+msgid "apk"
+msgstr "apk"
+
+msgid "Another copy of the store's system service already owns its bus name."
+msgstr ""
+"In oar eksimplaar fan 'e systeemtsjinst fan 'e Winkel hat de busnamme al yn "
+"besit."
+
+msgid "starting the store's refresh helper"
+msgstr "ferfarskhelp fan 'e Winkel starte"
+
+msgid ""
+"The store's refresh helper stopped before it finished. Its own output says "
+"what it was fetching."
+msgstr "De ferfarskhelp fan 'e Winkel is stoppe foardat er klear wie. Syn eigen útfier seit wat er oan it opheljen wie."
+
+msgid "Nothing happened."
+msgstr "Der is neat bard."
+
+msgid "The answer could not be written."
+msgstr "It antwurd koe net skreaun wurde."
+
+msgid ""
+"The store's system service has to be activated as root, because none of what "
+"it does can be done without."
+msgstr ""
+"De systeemtsjinst fan 'e Winkel moat as root aktyfearre wurde, om't gjin "
+"inkele taak der sûnder ôfkunt."
+
+msgid "The call came with no request in it, so nothing was changed."
+msgstr "De oproep kaam sûnder fersyk, dêrom is der neat feroare."
+
+msgid "That request is too large to be a list of packages."
+msgstr "Dat fersyk is te grut om in list fan pakketten te wêzen."
+
+msgid "Invalid installation file request."
+msgstr "Unjildich fersyk foar in ynstallaasjebestân."
+
+msgid "The Flatpak reference changed after review."
+msgstr "De Flatpak-ferwizing is nei it kontrolearre feroare."
+
+msgid "creating private APK directory"
+msgstr "privémap foar APK oanmeitsje"
+
+msgid "Alpine could not verify the package signature."
+msgstr "Alpine koe de ûndertekening fan it pakket net befêstigje."
+
+msgid ""
+"The bus would not say who is asking, so the refresh cannot run as anybody."
+msgstr "De bus woe net fertelle wa't it frege, dêrom kin de fernijing net as ienige brûker útfierd wurde."
+
+msgid "The store's worker stopped while the job was running."
+msgstr "De wurker fan 'e Winkel is stoppe wylst de taak oan 'e gong wie."
 
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
@@ -66,6 +159,18 @@ msgstr "de tsjinner antwurde {status}"
 #, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "joech {type} oan ynstee fan in ôfbylding te ferstjoeren"
+
+msgid "creating artwork cache"
+msgstr "cache fan byldmateriaal oanmeitsje"
+
+msgid "staging artwork"
+msgstr "byldmateriaal klearsette"
+
+msgid "writing artwork"
+msgstr "byldmateriaal skriuwe"
+
+msgid "publishing artwork"
+msgstr "byldmateriaal publisearje"
 
 msgid "Tasks"
 msgstr "Taken"
@@ -245,6 +350,12 @@ msgstr "Ynstallearre apps wurdt opnij laden"
 msgid "Finishing…"
 msgstr "Ofmeitsje…"
 
+msgid "creating APK review directory"
+msgstr "map foar APK-kontrôle oanmeitsje"
+
+msgid "reading Alpine architecture"
+msgstr "Alpine-arsjitektuer lêze"
+
 #, rust-format
 msgid "This APK is built for {architecture}."
 msgstr "Dizze APK is boud foar {architecture}."
@@ -333,7 +444,9 @@ msgid "App Overview"
 msgstr "App-oersjoch"
 
 msgid "Some repositories could not be refreshed. Results may be out of date."
-msgstr "Guon repositories koene net fernijd wurde. De resultaten binne mooglik ferâldere."
+msgstr ""
+"Guon repositories koene net fernijd wurde. De resultaten binne mooglik "
+"ferâldere."
 
 msgid "Retry"
 msgstr "Opnij besykje"
@@ -346,7 +459,8 @@ msgstr ""
 "{reason}"
 
 msgid "The system service is unavailable. System-wide changes are disabled."
-msgstr "De systeemtsjinst is net beskikber. Systeemwide wizigingen binne útskeakele."
+msgstr ""
+"De systeemtsjinst is net beskikber. Systeemwide wizigingen binne útskeakele."
 
 msgid ""
 "This app is already installed or unavailable from the configured sources."
@@ -504,7 +618,9 @@ msgstr "De katalogus koe net bywurke wurde. {reason}"
 msgid ""
 "One place for applications and system tools, whether they come from apk "
 "repositories or from flatpak."
-msgstr "Ien plak foar applikaasjes en systeemgerei, of se no út apk-arkiven of út flatpak komme."
+msgstr ""
+"Ien plak foar applikaasjes en systeemgerei, of se no út apk-arkiven of út "
+"flatpak komme."
 
 msgid "Application"
 msgstr "Programma"
@@ -628,7 +744,9 @@ msgstr "De katalogus is noch net makke"
 msgid ""
 "The store reads one file that a first refresh writes. Nothing has been "
 "downloaded and nothing has been installed yet."
-msgstr "De winkel lêst ien bestân dat troch de earste fernijing skreaun wurdt. Der is noch neat download en neat ynstallearre."
+msgstr ""
+"De winkel lêst ien bestân dat troch de earste fernijing skreaun wurdt. Der "
+"is noch neat download en neat ynstallearre."
 
 msgid "Build the catalogue now"
 msgstr "Makke de katalogus no"
@@ -760,6 +878,15 @@ msgstr ""
 "de ferfarskhelp is net ynstallearre op {path}, dus de katalogus kin net "
 "opnij makke wurde"
 
+msgid "starting the refresh helper"
+msgstr "ferfarskhelp starte"
+
+msgid "reading refresh report"
+msgstr "ferfarskrapport lêze"
+
+msgid "waiting for the refresh helper"
+msgstr "wachtsje op de ferfarskhelp"
+
 #, rust-format
 msgid "the refresh helper exited with {status}"
 msgstr "de ferfarskhelp is ôfsletten mei {status}"
@@ -810,6 +937,12 @@ msgstr "De systeemhelper is net beskikber."
 msgid "Invalid reply from the system helper."
 msgstr "Unjildich antwurd fan de systeemhelper."
 
+msgid "done"
+msgstr "klear"
+
+msgid "the helper gave no reason"
+msgstr "de helper joech gjin reden"
+
 msgid "no system flatpak applications to update"
 msgstr "gjin systeem-Flatpak-apps om by te wurkjen"
 
@@ -826,6 +959,118 @@ msgid ""
 msgstr ""
 "{bus} sit net op de systeembus: ynstallearje uflinux-software-system om "
 "wizigingen te meitsjen"
+
+msgid "the authentication was declined, so nothing was changed"
+msgstr "de autentikaasje is wegere, dêrom is der neat feroare"
+
+msgid "running apk"
+msgstr "apk útfiere"
+
+msgid "opening installation file"
+msgstr "ynstallaasjebestân iepenje"
+
+msgid "reading file information"
+msgstr "bestânsynformaasje lêze"
+
+msgid "creating package snapshot"
+msgstr "snapshot fan it pakket oanmeitsje"
+
+msgid "There is not enough space to stage this APK."
+msgstr "Der is net genôch romte om dizze APK klear te setten."
+
+msgid "reading package bytes"
+msgstr "bytes fan it pakket lêze"
+
+msgid "staging package bytes"
+msgstr "bytes fan it pakket klearsette"
+
+msgid "finishing package snapshot"
+msgstr "snapshot fan it pakket ôfrûnje"
+
+msgid "reading Flatpak reference"
+msgstr "Flatpak-ferwizing lêze"
+
+msgid "running apk verify"
+msgstr "apk verify útfiere"
+
+msgid "checking package integrity"
+msgstr "yntegriteit fan it pakket kontrolearje"
+
+msgid "reading APK metadata"
+msgstr "metadata fan APK lêze"
+
+msgid "decoding APK metadata"
+msgstr "metadata fan APK dekodearje"
+
+msgid "This file is not a single Alpine package."
+msgstr "Dit bestân is net ien Alpine-pakket."
+
+msgid "creating the directory for the store's files"
+msgstr "map foar de bestannen fan 'e Winkel oanmeitsje"
+
+msgid "opening a temporary file"
+msgstr "in tijdelik bestân iepenje"
+
+msgid "writing a temporary file"
+msgstr "in tijdelik bestân skriuwe"
+
+msgid "flushing a temporary file"
+msgstr "in tijdelik bestân trochspylje"
+
+msgid "replacing the file"
+msgstr "it bestân ferfange"
+
+msgid "This operation is not authorised for the current session."
+msgstr "Dizze operaasje is net autorisearre foar de hjoeddeistige sesje."
+
+msgid "Another transaction is still running."
+msgstr "In oare feroaring is noch altyd oan 'e gang."
+
+#, rust-format
+msgid "No such {what}."
+msgstr "Der is gjin {what}."
+
+msgid "Third party"
+msgstr "Tredde partij"
+
+msgid "flatpak appstream"
+msgstr "flatpak appstream"
+
+msgid "Flatpak repository descriptors must use HTTPS."
+msgstr "Flatpak-repositorybeskriuwingen moatte HTTPS brûke."
+
+msgid ""
+"The official Flatpak source is disabled, missing, or could not be verified."
+msgstr ""
+"De offisjele Flatpak-boarne is útskeakele, ûntbrekt, of koe net befêstige "
+"wurde."
+
+msgid ""
+"An app or runtime would come from a Flatpak source outside the official list."
+msgstr ""
+"In app of runtime soe fan in Flatpak-boarne komme dy't net op 'e offisjele "
+"list stiet."
+
+msgid "The Flatpak reference uses an unsupported repository URL."
+msgstr "De Flatpak-ferwizing brûkt in repository-URL dy't net stipe wurdt."
+
+msgid "software cache"
+msgstr "softwarecache"
+
+msgid "catalogue"
+msgstr "Katalogus"
+
+msgid "APK index"
+msgstr "APK-yndeks"
+
+msgid "staging APKv3 index"
+msgstr "APKv3-yndeks klearsette"
+
+msgid "writing APKv3 index"
+msgstr "APKv3-yndeks skriuwe"
+
+msgid "search index"
+msgstr "sykyndeks"
 
 msgid "App store"
 msgstr "Programma-winkel"

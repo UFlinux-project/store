@@ -385,7 +385,7 @@ impl Store {
                 crate::tr(
                     "The preferences file could not be read, so the defaults are in use: {reason}",
                 )
-                .replace("{reason}", &error.message()),
+                .replace("{reason}", &error.message_in(crate::tr)),
             );
         }
         if !self.system.borrow().available() {
@@ -1181,11 +1181,13 @@ impl Store {
                 let mut words = Vec::new();
                 let apk = helper_said(system.call(&Call::UpdateAll { kind: "apk" }));
                 words.push(apk.unwrap_or_else(|error| {
-                    crate::tr("Packages: {reason}").replace("{reason}", &error.message())
+                    crate::tr("Packages: {reason}")
+                        .replace("{reason}", &error.message_in(crate::tr))
                 }));
                 let flatpak = helper_said(system.call(&Call::UpdateAll { kind: "flatpak" }));
                 words.push(flatpak.unwrap_or_else(|error| {
-                    crate::tr("System Flatpak: {reason}").replace("{reason}", &error.message())
+                    crate::tr("System Flatpak: {reason}")
+                        .replace("{reason}", &error.message_in(crate::tr))
                 }));
                 // The flatpak half's own words go to the strip as steps; what is left to say is
                 // how many applications it moved.
@@ -1203,9 +1205,8 @@ impl Store {
                         "{count}",
                         &ufstore_catalog::regional::number(count as f64, 0),
                     ),
-                    Err(error) => {
-                        crate::tr("flatpak: {reason}").replace("{reason}", &error.message())
-                    }
+                    Err(error) => crate::tr("flatpak: {reason}")
+                        .replace("{reason}", &error.message_in(crate::tr)),
                 });
                 let mut status = sink.clone();
                 status.send(Event::Words("Refreshing installed apps".into()));
@@ -1502,7 +1503,7 @@ impl Store {
     /// An error, in the words the error was built with. Every variant of `Error` already carries a
     /// sentence about what to do, so nothing is added here.
     pub fn fail(&self, error: &Error) {
-        let toast = adw::Toast::new(&crate::tr(&error.message()));
+        let toast = adw::Toast::new(&error.message_in(crate::tr));
         toast.set_priority(adw::ToastPriority::High);
         self.toasts.add_toast(toast);
     }

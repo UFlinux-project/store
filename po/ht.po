@@ -12,8 +12,97 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=(0);\n"
 
+msgid "Reading Flatpak sources"
+msgstr "li referans Flatpak la"
+
+msgid "Building the search index"
+msgstr "endeks rechèch"
+
+msgid "Finishing catalogue refresh"
+msgstr "feni enstantane pake a"
+
 msgid "every repository answered"
 msgstr "chak repozitwa reponn"
+
+msgid "An official APK install requires plain package names."
+msgstr "Enstalasyon APK ofisyèl mande non pake senp."
+
+msgid "No official APK repositories are enabled."
+msgstr "Pa gen okenn depozitwa APK ofisyèl ki aktive."
+
+msgid "creating official APK repository list"
+msgstr "kreye lis depozitwa APK ofisyèl yo"
+
+msgid "writing official APK repository list"
+msgstr "ekri lis depozitwa APK ofisyèl yo"
+
+msgid "apk is not on this system, so nothing can be installed or removed."
+msgstr "apk pa sou sistèm sa a, konsa yo pa ka enstale ni retire anyen."
+
+msgid "starting apk"
+msgstr "kòmanse apk"
+
+msgid ""
+"apk was still going after half an hour and was stopped. Run it by hand to "
+"see what it is waiting for."
+msgstr ""
+"Apre yon demi èdtan, apk te toujou ap kouri e yo te kanpe l. Egzekite l men "
+"pou w wè sa l ap tann."
+
+msgid "waiting for apk"
+msgstr "tann apk"
+
+msgid "apk"
+msgstr "apk"
+
+msgid "Another copy of the store's system service already owns its bus name."
+msgstr "Yon lòt kopi sèvis sistèm Boutik la posede non bus li a deja."
+
+msgid "starting the store's refresh helper"
+msgstr "kòmanse zouti rafrechisman Boutik la"
+
+msgid ""
+"The store's refresh helper stopped before it finished. Its own output says "
+"what it was fetching."
+msgstr "Zouti rafrechisman Boutik la kanpe anvan li t fini. Pwòp rezilta li yo di sa l te ap ranmase."
+
+msgid "Nothing happened."
+msgstr "Anyen pa pase."
+
+msgid "The answer could not be written."
+msgstr "Yo pa t kapab ekri repons lan."
+
+msgid ""
+"The store's system service has to be activated as root, because none of what "
+"it does can be done without."
+msgstr ""
+"Fòk ou aktive sèvis sistèm Boutik la kòm root, paske okenn nan sa li fè yo "
+"pa ka fèt san sa."
+
+msgid "The call came with no request in it, so nothing was changed."
+msgstr "Apèl la pa t gen okenn demann ladan l, konsa yo pa t chanje anyen."
+
+msgid "That request is too large to be a list of packages."
+msgstr "Demann nan twò gwo pou l se yon lis pakè."
+
+msgid "Invalid installation file request."
+msgstr "Demann fichye enstalasyon an envalid."
+
+msgid "The Flatpak reference changed after review."
+msgstr "Referans Flatpak la te chanje apre revizyon an."
+
+msgid "creating private APK directory"
+msgstr "kreye dosye prive APK la"
+
+msgid "Alpine could not verify the package signature."
+msgstr "Alpine pa t kapab verifye siyati pake a."
+
+msgid ""
+"The bus would not say who is asking, so the refresh cannot run as anybody."
+msgstr "Bus la pa t vle di k ap fè demann nan, konsa rafrechisman an pa ka kouri kòm nenpòt itilizatè."
+
+msgid "The store's worker stopped while the job was running."
+msgstr "Travayè Boutik la kanpe pandan travay la t ap kouri."
 
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
@@ -67,6 +156,18 @@ msgstr "sèvè a reponn {status}"
 #, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "te di {type} olye li voye yon imaj"
+
+msgid "creating artwork cache"
+msgstr "kreye kach imaj yo"
+
+msgid "staging artwork"
+msgstr "pare imaj yo"
+
+msgid "writing artwork"
+msgstr "ekri imaj yo"
+
+msgid "publishing artwork"
+msgstr "pibliye imaj yo"
 
 msgid "Tasks"
 msgstr "Tas"
@@ -240,6 +341,12 @@ msgstr "Ranfrachi aplikasyon ki enstale yo"
 
 msgid "Finishing…"
 msgstr "Fini…"
+
+msgid "creating APK review directory"
+msgstr "kreye dosye revizyon APK la"
+
+msgid "reading Alpine architecture"
+msgstr "li achitekti Alpine a"
 
 #, rust-format
 msgid "This APK is built for {architecture}."
@@ -495,7 +602,9 @@ msgstr "Nou pa t kapab mete katalòg la ajou. {reason}"
 msgid ""
 "One place for applications and system tools, whether they come from apk "
 "repositories or from flatpak."
-msgstr "Yon sèl kote pou aplikasyon ak zouti sistèm, kit yo soti nan depo apk yo oswa nan flatpak."
+msgstr ""
+"Yon sèl kote pou aplikasyon ak zouti sistèm, kit yo soti nan depo apk yo "
+"oswa nan flatpak."
 
 msgid "Application"
 msgstr "Applikasyon"
@@ -582,7 +691,8 @@ msgid "Refresh Catalogue"
 msgstr "Ranouvle Katalòg la"
 
 msgid "This is taking longer than usual. A mirror may be slow or offline."
-msgstr "Sa ap pran plis tan pase dabitid. Yon mi ka ralanti oswa li pa konekte."
+msgstr ""
+"Sa ap pran plis tan pase dabitid. Yon mi ka ralanti oswa li pa konekte."
 
 msgid "No applications found"
 msgstr "Pa gen aplikasyon ki jwenn"
@@ -616,7 +726,9 @@ msgstr "Katalòg la poko bati"
 msgid ""
 "The store reads one file that a first refresh writes. Nothing has been "
 "downloaded and nothing has been installed yet."
-msgstr "Magazen an li yon sèl fichye yon premye rafrechisman ekri. Anyen poko telechaje epi anyen poko enstale."
+msgstr ""
+"Magazen an li yon sèl fichye yon premye rafrechisman ekri. Anyen poko "
+"telechaje epi anyen poko enstale."
 
 msgid "Build the catalogue now"
 msgstr "Bati katalòg la kounye a"
@@ -743,6 +855,15 @@ msgstr ""
 "zouti rafrechisman an pa enstale nan {path}, kidonk nou pa kapab rebati "
 "katalòg la"
 
+msgid "starting the refresh helper"
+msgstr "kòmanse zouti rafrechisman an"
+
+msgid "reading refresh report"
+msgstr "li rapò rafrechisman an"
+
+msgid "waiting for the refresh helper"
+msgstr "tann zouti rafrechisman an"
+
 #, rust-format
 msgid "the refresh helper exited with {status}"
 msgstr "zouti rafrechisman an soti ak {status}"
@@ -791,6 +912,12 @@ msgstr "Ede sistèm nan pa disponib."
 msgid "Invalid reply from the system helper."
 msgstr "Repons envalid soti nan ede sistèm nan."
 
+msgid "done"
+msgstr "feni"
+
+msgid "the helper gave no reason"
+msgstr "zouti a pa t bay okenn rezon"
+
 msgid "no system flatpak applications to update"
 msgstr "pa gen aplikasyon Flatpak sistèm pou mete ajou"
 
@@ -805,6 +932,116 @@ msgid ""
 "changes"
 msgstr ""
 "{bus} pa sou bus sistèm nan: enstale uflinux-software-system pou fè chanjman"
+
+msgid "the authentication was declined, so nothing was changed"
+msgstr "yo refize otantifikasyon an, konsa yo pa t chanje anyen"
+
+msgid "running apk"
+msgstr "egzekite apk"
+
+msgid "opening installation file"
+msgstr "louvri fichye enstalasyon an"
+
+msgid "reading file information"
+msgstr "li enfòmasyon fichye a"
+
+msgid "creating package snapshot"
+msgstr "kreye enstantane pake a"
+
+msgid "There is not enough space to stage this APK."
+msgstr "Pa gen espas ase pou pare APK sa a."
+
+msgid "reading package bytes"
+msgstr "li bit pake yo"
+
+msgid "staging package bytes"
+msgstr "pare bit pake yo"
+
+msgid "finishing package snapshot"
+msgstr "feni enstantane pake a"
+
+msgid "reading Flatpak reference"
+msgstr "li referans Flatpak la"
+
+msgid "running apk verify"
+msgstr "egzekite apk verify"
+
+msgid "checking package integrity"
+msgstr "tcheke entegrite pake a"
+
+msgid "reading APK metadata"
+msgstr "li metadata APK yo"
+
+msgid "decoding APK metadata"
+msgstr "dekode metadata APK yo"
+
+msgid "This file is not a single Alpine package."
+msgstr "Fichye sa a pa yon sèl pake Alpine."
+
+msgid "creating the directory for the store's files"
+msgstr "kreye dosye pou fichye Boutik la yo"
+
+msgid "opening a temporary file"
+msgstr "louvri yon fichye tanpòtè"
+
+msgid "writing a temporary file"
+msgstr "ekri yon fichye tanpòtè"
+
+msgid "flushing a temporary file"
+msgstr "vidye yon fichye tanpòtè"
+
+msgid "replacing the file"
+msgstr "ranplase fichye a"
+
+msgid "This operation is not authorised for the current session."
+msgstr "Operasyon sa a pa otorize pou sesyon aktyèl la."
+
+msgid "Another transaction is still running."
+msgstr "Yon lòt chanjman ap toujou kouri."
+
+#, rust-format
+msgid "No such {what}."
+msgstr "Pa gen okenn {what} konsa."
+
+msgid "Third party"
+msgstr "Twazyèm pati"
+
+msgid "flatpak appstream"
+msgstr "flatpak appstream"
+
+msgid "Flatpak repository descriptors must use HTTPS."
+msgstr "Deskriptè depozitwa Flatpak yo dwe itilize HTTPS."
+
+msgid ""
+"The official Flatpak source is disabled, missing, or could not be verified."
+msgstr "Sous Flatpak ofisyèl la bloke, manke, oswa yo pa t kapab verifye l."
+
+msgid ""
+"An app or runtime would come from a Flatpak source outside the official list."
+msgstr ""
+"Yon app oswa anviwònman egzekisyon ta soti nan yon sous Flatpak ki pa sou "
+"lis ofisyèl la."
+
+msgid "The Flatpak reference uses an unsupported repository URL."
+msgstr "Referans Flatpak la itilize yon URL depozitwa ki pa sipòte."
+
+msgid "software cache"
+msgstr "kach lojisyèl"
+
+msgid "catalogue"
+msgstr "Katalòg"
+
+msgid "APK index"
+msgstr "endeks APK"
+
+msgid "staging APKv3 index"
+msgstr "pare endeks APKv3 la"
+
+msgid "writing APKv3 index"
+msgstr "ekri endeks APKv3 la"
+
+msgid "search index"
+msgstr "endeks rechèch"
 
 msgid "App store"
 msgstr "Boutik aplikasyon"

@@ -12,8 +12,99 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Reading Flatpak sources"
+msgstr "Flatpak эх сурвалжуудыг уншиж байна"
+
+msgid "Building the search index"
+msgstr "Хайлтын индексийг бүтээж байна"
+
+msgid "Finishing catalogue refresh"
+msgstr "Каталогын шинэчлэлийг гүйцээж байна"
+
 msgid "every repository answered"
 msgstr "бүх сан хөмрөг хариулсан"
+
+msgid "An official APK install requires plain package names."
+msgstr "Албан ёсны APK суулгахад зөвхөн пакетийн нэрийг бичнэ."
+
+msgid "No official APK repositories are enabled."
+msgstr "Албан ёсны APK репозитори идэвхжүүлээгүй байна."
+
+msgid "creating official APK repository list"
+msgstr "албан ёсны APK репозиторийн жагсаалт үүсгэх"
+
+msgid "writing official APK repository list"
+msgstr "албан ёсны APK репозиторийн жагсаалт бичих"
+
+msgid "apk is not on this system, so nothing can be installed or removed."
+msgstr "энэ системд apk байхгүй тул юу ч суулгаж, устгаж болохгүй."
+
+msgid "starting apk"
+msgstr "apk эхлүүлэх"
+
+msgid ""
+"apk was still going after half an hour and was stopped. Run it by hand to "
+"see what it is waiting for."
+msgstr ""
+"Хагас цаг өнгөрсөн ч apk ажилсаар байсан тул зогсоов. Юу хүлээж байгааг "
+"харахын тулд гараар ажиллуулна уу."
+
+msgid "waiting for apk"
+msgstr "apk-г хүлээх"
+
+msgid "apk"
+msgstr "apk"
+
+msgid "Another copy of the store's system service already owns its bus name."
+msgstr ""
+"Дэлгүүрийн системийн үйлчилгээний өөр хувилбар тэрхүү нэрийг аль хэдийн "
+"эзэлсэн байна."
+
+msgid "starting the store's refresh helper"
+msgstr "дэлгүүрийн шинэчлэгч туслахыг эхлүүлэх"
+
+msgid ""
+"The store's refresh helper stopped before it finished. Its own output says "
+"what it was fetching."
+msgstr "Дэлгүүрийн шинэчлэгч туслах дуусахаас нь өмнө зогссон. Юуг татаж байсныг өөрийн гаргасан мэдээлэл нь харуулна."
+
+msgid "Nothing happened."
+msgstr "Юу ч болоогүй."
+
+msgid "The answer could not be written."
+msgstr "Хариуг бичиж чадсангүй."
+
+msgid ""
+"The store's system service has to be activated as root, because none of what "
+"it does can be done without."
+msgstr ""
+"Дэлгүүрийн системийн үйлчилгээг root эрхээр идэвхжүүлэх ёстой, учир нь "
+"түүний хийдэг зүйлсийн аль нь ч root-гүйгээр боломжгүй."
+
+msgid "The call came with no request in it, so nothing was changed."
+msgstr "Дуудлага хүсэлтгүй ирсэн тул юу ч өөрчлөгдөөгүй."
+
+msgid "That request is too large to be a list of packages."
+msgstr "Энэ хүсэлт пакет нэрсийн жагсаалт байхаар хэтэрхий том байна."
+
+msgid "Invalid installation file request."
+msgstr "Суулгалтын файлын хүсэлт хүчингүй байна."
+
+msgid "The Flatpak reference changed after review."
+msgstr "Шалгалтын дараа Flatpak лавлагаа өөрчлөгдсөн."
+
+msgid "creating private APK directory"
+msgstr "хувийн APK лавлах үүсгэх"
+
+msgid "Alpine could not verify the package signature."
+msgstr "Alpine пакетийн гарын үсгийг баталгаажуулж чадсангүй."
+
+msgid ""
+"The bus would not say who is asking, so the refresh cannot run as anybody."
+msgstr "Хэн хүсэлт гаргаж байгааг бас мэдээлээгүй тул шинэчлэлтийг ямар нэг хэрэглэгчийн нэрээр гүйцэтгэх боломжгүй."
+
+msgid "The store's worker stopped while the job was running."
+msgstr "Дэлгүүрийн процесс ажил явагдаж байх үед зогссон."
 
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
@@ -67,6 +158,18 @@ msgstr "сервер {status} хариулав"
 #, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "зураг илгээхгүйгээр {type} гэж хэлэв"
+
+msgid "creating artwork cache"
+msgstr "дүрсний кэш үүсгэх"
+
+msgid "staging artwork"
+msgstr "дүрс түр байрлуулах"
+
+msgid "writing artwork"
+msgstr "дүрс бичих"
+
+msgid "publishing artwork"
+msgstr "дүрс нийтлэх"
 
 msgid "Tasks"
 msgstr "Даалгаврууд"
@@ -243,6 +346,12 @@ msgstr "Суулгагдсан аппуудыг шинэчлэж байна"
 msgid "Finishing…"
 msgstr "Дуусаж байна…"
 
+msgid "creating APK review directory"
+msgstr "APK шалгах лавлах үүсгэх"
+
+msgid "reading Alpine architecture"
+msgstr "Alpine архитектурыг унших"
+
 #, rust-format
 msgid "This APK is built for {architecture}."
 msgstr "Энэ APK нь {architecture}-д зориулан бүтээгдсэн."
@@ -331,7 +440,8 @@ msgid "App Overview"
 msgstr "Аппликэйшны тойм"
 
 msgid "Some repositories could not be refreshed. Results may be out of date."
-msgstr "Зарим агуулахыг шинэчлэх боломжгүй байсан. Үр дүн хуучирсан байж болно."
+msgstr ""
+"Зарим агуулахыг шинэчлэх боломжгүй байсан. Үр дүн хуучирсан байж болно."
 
 msgid "Retry"
 msgstr "Дахин оролдох"
@@ -498,7 +608,9 @@ msgstr "Каталогыг шинэчилж чадсангүй. {reason}"
 msgid ""
 "One place for applications and system tools, whether they come from apk "
 "repositories or from flatpak."
-msgstr "Аппликешн болон системийн хэрэгслүүдэд зориулсан нэг газар — apk репозиторос ч, flatpak-аас ч ирсэн байж болно."
+msgstr ""
+"Аппликешн болон системийн хэрэгслүүдэд зориулсан нэг газар — apk репозиторос "
+"ч, flatpak-аас ч ирсэн байж болно."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Application"
@@ -588,7 +700,9 @@ msgid "Refresh Catalogue"
 msgstr "Каталогыг шинэчлэх"
 
 msgid "This is taking longer than usual. A mirror may be slow or offline."
-msgstr "Энэ хэвийнээс удаан үргэлжилж байна. Тусгай толь удаан эсвэл унтарсан байж болно."
+msgstr ""
+"Энэ хэвийнээс удаан үргэлжилж байна. Тусгай толь удаан эсвэл унтарсан байж "
+"болно."
 
 msgid "No applications found"
 msgstr "Програм олдсонгүй"
@@ -623,7 +737,9 @@ msgstr "Каталог одоохондоо бүрдээгүй байна"
 msgid ""
 "The store reads one file that a first refresh writes. Nothing has been "
 "downloaded and nothing has been installed yet."
-msgstr "Дэлгүүр эхний шинэчлэл бичдэг нэг л файлыг уншина. Одоогоор юу ч татаагүй бөгөөд юу ч суулгаагүй байна."
+msgstr ""
+"Дэлгүүр эхний шинэчлэл бичдэг нэг л файлыг уншина. Одоогоор юу ч татаагүй "
+"бөгөөд юу ч суулгаагүй байна."
 
 msgid "Build the catalogue now"
 msgstr "Каталогыг одоо бүрдүүл"
@@ -752,6 +868,15 @@ msgid ""
 msgstr ""
 "шинэчлэгч туслах {path} дээр суугаагүй тул каталогыг дахин байгуулж болохгүй"
 
+msgid "starting the refresh helper"
+msgstr "шинэчлэгч туслахыг эхлүүлэх"
+
+msgid "reading refresh report"
+msgstr "шинэчлэлийн тайланг унших"
+
+msgid "waiting for the refresh helper"
+msgstr "шинэчлэгч туслахаа хүлээх"
+
 #, rust-format
 msgid "the refresh helper exited with {status}"
 msgstr "шинэчлэгч туслах {status} кодоор гарлаа"
@@ -800,6 +925,12 @@ msgstr "Системийн туслах боломжгүй."
 msgid "Invalid reply from the system helper."
 msgstr "Системийн туслахаас хүчингүй хариу ирсэн."
 
+msgid "done"
+msgstr "Дууссан"
+
+msgid "the helper gave no reason"
+msgstr "туслах ямар ч шалтгаан заагаагүй"
+
 msgid "no system flatpak applications to update"
 msgstr "шинэчлэх системийн flatpak програм алга"
 
@@ -816,6 +947,116 @@ msgid ""
 msgstr ""
 "{bus} системийн зам дээр алга: өөрчлөлт хийхийн тулд uflinux-software-system "
 "суулгана уу"
+
+msgid "the authentication was declined, so nothing was changed"
+msgstr "баталгаажуулалтыг татгалзсан тул юу ч өөрчлөгдөөгүй"
+
+msgid "running apk"
+msgstr "apk ажиллуулах"
+
+msgid "opening installation file"
+msgstr "суулгалтын файлыг нээх"
+
+msgid "reading file information"
+msgstr "файлын мэдээллийг унших"
+
+msgid "creating package snapshot"
+msgstr "пакетийн хуулбар үүсгэх"
+
+msgid "There is not enough space to stage this APK."
+msgstr "Энэ APK-г түр байрлуулах хангалттай зай алга."
+
+msgid "reading package bytes"
+msgstr "пакетийн байтуудыг унших"
+
+msgid "staging package bytes"
+msgstr "пакетийн байтуудыг түр байрлуулах"
+
+msgid "finishing package snapshot"
+msgstr "пакетийн хуулбарыг гүйцээх"
+
+msgid "reading Flatpak reference"
+msgstr "Flatpak лавлагааг унших"
+
+msgid "running apk verify"
+msgstr "apk verify ажиллуулах"
+
+msgid "checking package integrity"
+msgstr "пакетийн бүрэн бүтэн байдлыг шалгах"
+
+msgid "reading APK metadata"
+msgstr "APK метадатаг унших"
+
+msgid "decoding APK metadata"
+msgstr "APK метадатаг задлах"
+
+msgid "This file is not a single Alpine package."
+msgstr "Энэ файл нэг Alpine пакет биш."
+
+msgid "creating the directory for the store's files"
+msgstr "дэлгүүрийн файлуудын лавлахыг үүсгэх"
+
+msgid "opening a temporary file"
+msgstr "түр файлыг нээх"
+
+msgid "writing a temporary file"
+msgstr "түр файл бичих"
+
+msgid "flushing a temporary file"
+msgstr "түр файлыг дискэнд бичих"
+
+msgid "replacing the file"
+msgstr "файлыг солих"
+
+msgid "This operation is not authorised for the current session."
+msgstr "Одоогийн сессияд энэ үйлдэл зөвшөөрөгдөөгүй."
+
+msgid "Another transaction is still running."
+msgstr "Өөр нэг гүйлгээ одоо ч явагдаж байна."
+
+#, rust-format
+msgid "No such {what}."
+msgstr "Ийм {what} алга."
+
+msgid "Third party"
+msgstr "Гуравдагч тал"
+
+msgid "flatpak appstream"
+msgstr "flatpak appstream"
+
+msgid "Flatpak repository descriptors must use HTTPS."
+msgstr "Flatpak репозиторийн тодорхойлогч HTTPS ашиглах ёстой."
+
+msgid ""
+"The official Flatpak source is disabled, missing, or could not be verified."
+msgstr "Албан ёсны Flatpak эх сурвалж идэвхгүй, алга, эсвэл баталгаажаагүй."
+
+msgid ""
+"An app or runtime would come from a Flatpak source outside the official list."
+msgstr ""
+"Апп эсвэл ажиллах орчин албан ёсны жагсаалтын гаднах Flatpak эх сурвалжаас "
+"ирэхээр байна."
+
+msgid "The Flatpak reference uses an unsupported repository URL."
+msgstr "Энэ Flatpak лавлагаа дэмжигдээгүй репозиторийн URL ашиглаж байна."
+
+msgid "software cache"
+msgstr "софтын кэш"
+
+msgid "catalogue"
+msgstr "Каталог"
+
+msgid "APK index"
+msgstr "APK index"
+
+msgid "staging APKv3 index"
+msgstr "APKv3 index-ийг түр байрлуулах"
+
+msgid "writing APKv3 index"
+msgstr "APKv3 index бичих"
+
+msgid "search index"
+msgstr "хайлтын индекс"
 
 msgid "App store"
 msgstr "Аппликейшний дэлгүүр"

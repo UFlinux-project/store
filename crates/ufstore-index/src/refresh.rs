@@ -349,7 +349,7 @@ impl<'a> Refresh<'a> {
         // moment, and checks that the published file can be opened by a reader.
         drop(entries);
         let catalog = std::fs::read(self.cache.catalog_path())
-            .map_err(|error| Error::io("catalogue", error))?;
+            .map_err(|error| Error::io(ufstore_core::mark("catalogue"), error))?;
         let view = ufstore_catalog::read(&catalog)?;
         let index = ufstore_search::build_from_catalog(&self.cache.search_dir(), &view)?;
         progress(Event::Indexed { bytes: index.bytes });
@@ -637,7 +637,8 @@ fn read_index(path: &Path) -> Result<ApkIndex> {
     if path.extension().is_some_and(|extension| extension == "adb") {
         ApkIndex::from_adb(path)
     } else {
-        let bytes = std::fs::read(path).map_err(|error| Error::io("APK index", error))?;
+        let bytes = std::fs::read(path)
+            .map_err(|error| Error::io(ufstore_core::mark("APK index"), error))?;
         ApkIndex::from_tar_gz(&bytes)
     }
 }
@@ -648,15 +649,16 @@ fn read_index(path: &Path) -> Result<ApkIndex> {
 /// index intact rather than a truncated one that would then be reported as damaged.
 fn write_index(file: &Path, bytes: &[u8]) -> Result<()> {
     if let Some(parent) = file.parent() {
-        std::fs::create_dir_all(parent).map_err(|error| Error::io("software cache", error))?;
+        std::fs::create_dir_all(parent)
+            .map_err(|error| Error::io(ufstore_core::mark("software cache"), error))?;
     }
     if file.extension().is_some_and(|extension| extension == "adb") {
         let staging = tempfile::Builder::new()
             .suffix(".adb")
             .tempfile_in(file.parent().unwrap_or_else(|| Path::new(".")))
-            .map_err(|error| Error::io("staging APKv3 index", error))?;
+            .map_err(|error| Error::io(ufstore_core::mark("staging APKv3 index"), error))?;
         std::fs::write(staging.path(), bytes)
-            .map_err(|error| Error::io("writing APKv3 index", error))?;
+            .map_err(|error| Error::io(ufstore_core::mark("writing APKv3 index"), error))?;
         read_index(staging.path())?;
     } else {
         ApkIndex::from_tar_gz(bytes)?;

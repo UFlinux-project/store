@@ -13,8 +13,98 @@ msgstr ""
 "Plural-Forms: nplurals=4; plural=n % 100 == 1 ? 0 : n % 100 == 2 ? 1 : (n % "
 "100 == 3 || n % 100 == 4) ? 2 : 3;\n"
 
+msgid "Reading Flatpak sources"
+msgstr "Branje virov Flatpak"
+
+msgid "Building the search index"
+msgstr "Izgradnja iskalnega indeksa"
+
+msgid "Finishing catalogue refresh"
+msgstr "Dokončevanje osvežitve kataloga"
+
 msgid "every repository answered"
 msgstr "Vsaka repozitorij je odgovorila"
+
+msgid "An official APK install requires plain package names."
+msgstr "Uradna namestitev APK zahteva preprosta imena paketov."
+
+msgid "No official APK repositories are enabled."
+msgstr "Noben uradni repozitorij APK ni omogočen."
+
+msgid "creating official APK repository list"
+msgstr "ustvarjanje seznama uradnih repozitorjev APK"
+
+msgid "writing official APK repository list"
+msgstr "zapisovanje seznama uradnih repozitorjev APK"
+
+msgid "apk is not on this system, so nothing can be installed or removed."
+msgstr "apk v tem sistemu ni, zato ni mogoče nič namestiti ali odstraniti."
+
+msgid "starting apk"
+msgstr "zagon apk"
+
+msgid ""
+"apk was still going after half an hour and was stopped. Run it by hand to "
+"see what it is waiting for."
+msgstr ""
+"Po pol ure je apk še vedno tekel in je bil ustavljen. Zaženite ga ročno, da "
+"vidite, na kaj čaka."
+
+msgid "waiting for apk"
+msgstr "čakanje na apk"
+
+msgid "apk"
+msgstr "apk"
+
+msgid "Another copy of the store's system service already owns its bus name."
+msgstr ""
+"Druga instanca sistemske storitve trgovine že poseduje svoje ime vodila."
+
+msgid "starting the store's refresh helper"
+msgstr "zagon pomožnega programa za osveževanje trgovine"
+
+msgid ""
+"The store's refresh helper stopped before it finished. Its own output says "
+"what it was fetching."
+msgstr "Pomožni program trgovine za osveževanje se je ustavil pred koncem. Njegov lasten izpis pove, kaj je prav takrat pridobival."
+
+msgid "Nothing happened."
+msgstr "Nič se ni zgodilo."
+
+msgid "The answer could not be written."
+msgstr "Odgovora ni bilo mogoče zapisati."
+
+msgid ""
+"The store's system service has to be activated as root, because none of what "
+"it does can be done without."
+msgstr ""
+"Sistemsko storitev trgovine je treba zagnati kot root, ker brez tega ni "
+"mogoče storiti ničesar od tega, kar počne."
+
+msgid "The call came with no request in it, so nothing was changed."
+msgstr "Klic je prišel brez zahteve, zato nič ni bilo spremenjeno."
+
+msgid "That request is too large to be a list of packages."
+msgstr "Zahteva je prevelika, da bi bila seznam paketov."
+
+msgid "Invalid installation file request."
+msgstr "Neveljavna zahteva datoteke za namestitev."
+
+msgid "The Flatpak reference changed after review."
+msgstr "Referenca Flatpak se je po pregledu spremenila."
+
+msgid "creating private APK directory"
+msgstr "ustvarjanje zasebnega imenika APK"
+
+msgid "Alpine could not verify the package signature."
+msgstr "Alpine ni mogel preveriti podpisa paketa."
+
+msgid ""
+"The bus would not say who is asking, so the refresh cannot run as anybody."
+msgstr "Vodilo ni povedalo, kdo je poslal zahtevo, zato osvežitve ni mogoče zagnati v imenu katerega koli uporabnika."
+
+msgid "The store's worker stopped while the job was running."
+msgstr "Opravilo trgovine se je ustavilo med izvajanjem naloge."
 
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
@@ -68,6 +158,18 @@ msgstr "strežnik je odgovoril {status}"
 #, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "je navedel {type} namesto poslal sliko"
+
+msgid "creating artwork cache"
+msgstr "ustvarjanje predpomnilnika grafik"
+
+msgid "staging artwork"
+msgstr "priprava grafik"
+
+msgid "writing artwork"
+msgstr "zapisovanje grafik"
+
+msgid "publishing artwork"
+msgstr "objavljanje grafik"
 
 msgid "Tasks"
 msgstr "Naloge"
@@ -246,6 +348,12 @@ msgstr "Osveževanje nameščenih aplikacij"
 msgid "Finishing…"
 msgstr "Dokončevanje…"
 
+msgid "creating APK review directory"
+msgstr "ustvarjanje imenika pregleda APK"
+
+msgid "reading Alpine architecture"
+msgstr "branje arhitekture Alpine"
+
 #, rust-format
 msgid "This APK is built for {architecture}."
 msgstr "Ta APK je izdelan za arhitekturo {architecture}."
@@ -336,7 +444,9 @@ msgid "App Overview"
 msgstr "Pregled aplikacije"
 
 msgid "Some repositories could not be refreshed. Results may be out of date."
-msgstr "Nekaterih repozitorijev ni bilo mogoče osvežiti. Rezultati morda niso posodobljeni."
+msgstr ""
+"Nekaterih repozitorijev ni bilo mogoče osvežiti. Rezultati morda niso "
+"posodobljeni."
 
 msgid "Retry"
 msgstr "Poskusi znova"
@@ -509,7 +619,9 @@ msgstr "Kataloga ni bilo mogoče posodobiti. {reason}"
 msgid ""
 "One place for applications and system tools, whether they come from apk "
 "repositories or from flatpak."
-msgstr "Eno mesto za aplikacije in sistemska orodja, pridejo lahko iz repozitorijev apk ali iz flatpak."
+msgstr ""
+"Eno mesto za aplikacije in sistemska orodja, pridejo lahko iz repozitorijev "
+"apk ali iz flatpak."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Application"
@@ -640,7 +752,9 @@ msgstr "Katalog še ni bil sestavljen"
 msgid ""
 "The store reads one file that a first refresh writes. Nothing has been "
 "downloaded and nothing has been installed yet."
-msgstr "Trgovina bere eno samo datoteko, ki jo zapiše prva osvežitev. Nič še ni prenesenega ali nameščenega."
+msgstr ""
+"Trgovina bere eno samo datoteko, ki jo zapiše prva osvežitev. Nič še ni "
+"prenesenega ali nameščenega."
 
 msgid "Build the catalogue now"
 msgstr "Sestavi katalog zdaj"
@@ -778,6 +892,15 @@ msgstr ""
 "pomožni program za osveževanje ni nameščen v {path}, zato kataloga ni mogoče "
 "znova ustvariti"
 
+msgid "starting the refresh helper"
+msgstr "zagon pomožnega programa za osveževanje"
+
+msgid "reading refresh report"
+msgstr "branje poročila o osvežitvi"
+
+msgid "waiting for the refresh helper"
+msgstr "čakanje na pomožni program za osveževanje"
+
 #, rust-format
 msgid "the refresh helper exited with {status}"
 msgstr "pomožni program za osveževanje se je končal s stanjem {status}"
@@ -827,6 +950,12 @@ msgstr "Sistemski pomožni program ni na voljo."
 msgid "Invalid reply from the system helper."
 msgstr "Neveljaven odgovor sistemskega pomožnega programa."
 
+msgid "done"
+msgstr "opravljeno"
+
+msgid "the helper gave no reason"
+msgstr "pomožni program ni podal razloga"
+
 msgid "no system flatpak applications to update"
 msgstr "ni sistemskih aplikacij Flatpak za posodobitev"
 
@@ -845,6 +974,117 @@ msgid ""
 msgstr ""
 "{bus} ni na sistemskem vodilu: za spreminjanje namestite uflinux-software-"
 "system"
+
+msgid "the authentication was declined, so nothing was changed"
+msgstr "preverjanje pristnosti je bilo zavrnjeno, zato nič ni bilo spremenjeno"
+
+msgid "running apk"
+msgstr "izvajanje apk"
+
+msgid "opening installation file"
+msgstr "odpiranje datoteke za namestitev"
+
+msgid "reading file information"
+msgstr "branje podatkov o datoteki"
+
+msgid "creating package snapshot"
+msgstr "ustvarjanje posnetka paketa"
+
+msgid "There is not enough space to stage this APK."
+msgstr "Ni dovolj prostora za pripravo tega APK."
+
+msgid "reading package bytes"
+msgstr "branje bajtov paketa"
+
+msgid "staging package bytes"
+msgstr "priprava bajtov paketa"
+
+msgid "finishing package snapshot"
+msgstr "dokončevanje posnetka paketa"
+
+msgid "reading Flatpak reference"
+msgstr "branje reference Flatpak"
+
+msgid "running apk verify"
+msgstr "izvajanje apk verify"
+
+msgid "checking package integrity"
+msgstr "preverjanje celovitosti paketa"
+
+msgid "reading APK metadata"
+msgstr "branje metapodatkov APK"
+
+msgid "decoding APK metadata"
+msgstr "dekodiranje metapodatkov APK"
+
+msgid "This file is not a single Alpine package."
+msgstr "Ta datoteka ni posamezen paket Alpine."
+
+msgid "creating the directory for the store's files"
+msgstr "ustvarjanje imenika za datoteke trgovine"
+
+msgid "opening a temporary file"
+msgstr "odpiranje začasne datoteke"
+
+msgid "writing a temporary file"
+msgstr "zapisovanje začasne datoteke"
+
+msgid "flushing a temporary file"
+msgstr "spraznjenje začasne datoteke"
+
+msgid "replacing the file"
+msgstr "zamenjava datoteke"
+
+msgid "This operation is not authorised for the current session."
+msgstr "Ta operacija v trenutni seji ni pooblaščena."
+
+msgid "Another transaction is still running."
+msgstr "Druga transakcija še poteka."
+
+#, rust-format
+msgid "No such {what}."
+msgstr "Ne obstaja: {what}."
+
+msgid "Third party"
+msgstr "Tretja oseba"
+
+msgid "flatpak appstream"
+msgstr "flatpak appstream"
+
+msgid "Flatpak repository descriptors must use HTTPS."
+msgstr "Opisniki repozitorjev Flatpak morajo uporabljati HTTPS."
+
+msgid ""
+"The official Flatpak source is disabled, missing, or could not be verified."
+msgstr ""
+"Uradni vir Flatpak je onemogočen, ga ni ali ga ni bilo mogoče preveriti."
+
+msgid ""
+"An app or runtime would come from a Flatpak source outside the official list."
+msgstr ""
+"Aplikacija ali okolje za izvajanje bi prihajalo iz vira Flatpak zunaj "
+"uradnega seznama."
+
+msgid "The Flatpak reference uses an unsupported repository URL."
+msgstr "Referenca Flatpak uporablja URL repozitorija, ki ni podprt."
+
+msgid "software cache"
+msgstr "predpomnilnik programske opreme"
+
+msgid "catalogue"
+msgstr "katalog"
+
+msgid "APK index"
+msgstr "APK index"
+
+msgid "staging APKv3 index"
+msgstr "priprava indeksa APKv3"
+
+msgid "writing APKv3 index"
+msgstr "zapisovanje indeksa APKv3"
+
+msgid "search index"
+msgstr "iskalni indeks"
 
 msgid "App store"
 msgstr "Trgovina z aplikacijami"

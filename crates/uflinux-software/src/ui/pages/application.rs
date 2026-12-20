@@ -644,7 +644,7 @@ pub(crate) fn source_label(offering: &Offering) -> String {
         ),
         None => format!(
             "APK · {} · {source} · {} {}",
-            offering.origin_label(),
+            crate::tr(offering.origin_label()),
             offering.package,
             offering.version
         ),

@@ -13,8 +13,101 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1 && n != 2 && n != 3 && (n % 10 == 4 "
 "|| n % 10 == 6 || n % 10 == 9);\n"
 
+msgid "Reading Flatpak sources"
+msgstr "Binabasa ang mga pinagmumulan ng Flatpak"
+
+msgid "Building the search index"
+msgstr "Binubuo ang index sa paghahanap"
+
+msgid "Finishing catalogue refresh"
+msgstr "Tinatapos ang refresh ng katalogo"
+
 msgid "every repository answered"
 msgstr "sumagot ang bawat repository"
+
+msgid "An official APK install requires plain package names."
+msgstr ""
+"Ang opisyal na pag-install ng APK ay nangangailangan ng simpleng mga "
+"pangalan ng package."
+
+msgid "No official APK repositories are enabled."
+msgstr "Walang pinaganang opisyal na APK repository."
+
+msgid "creating official APK repository list"
+msgstr "lumilikha ng listahan ng opisyal na mga APK repository"
+
+msgid "writing official APK repository list"
+msgstr "sinusulat ang listahan ng opisyal na mga APK repository"
+
+msgid "apk is not on this system, so nothing can be installed or removed."
+msgstr "walang apk sa sistemang ito, kaya walang ma-i-install o maaalis."
+
+msgid "starting apk"
+msgstr "iniilunsad ang apk"
+
+msgid ""
+"apk was still going after half an hour and was stopped. Run it by hand to "
+"see what it is waiting for."
+msgstr ""
+"Pagkatapos ng kalahating oras ay tumatakbo pa rin ang apk at itinigil ito. "
+"Patakbuhin ito sa kamay para makita kung ano ang hinihintay nito."
+
+msgid "waiting for apk"
+msgstr "hinihintay ang apk"
+
+msgid "apk"
+msgstr "apk"
+
+msgid "Another copy of the store's system service already owns its bus name."
+msgstr ""
+"May pangalawang kopya ng serbisyo ng sistema ng tindahan ang pag-aari na ang "
+"pangalan nito sa bus."
+
+msgid "starting the store's refresh helper"
+msgstr "iniilunsad ang refresh helper ng tindahan"
+
+msgid ""
+"The store's refresh helper stopped before it finished. Its own output says "
+"what it was fetching."
+msgstr "Huminto ang refresh helper ng tindahan bago ito natapos. Sinasabi ng sarili nitong output kung ano ang kinukunin nito."
+
+msgid "Nothing happened."
+msgstr "Walang nangyari."
+
+msgid "The answer could not be written."
+msgstr "Hindi maisulat ang sagot."
+
+msgid ""
+"The store's system service has to be activated as root, because none of what "
+"it does can be done without."
+msgstr ""
+"Kailangang paganahin ang serbisyo ng sistema ng tindahan bilang root, dahil "
+"wala sa mga ginagawa nito ang magagawa nang wala ito."
+
+msgid "The call came with no request in it, so nothing was changed."
+msgstr "Walang request ang dating tawag, kaya walang nabago."
+
+msgid "That request is too large to be a list of packages."
+msgstr "Masyadong malaki ang request na iyan para maging listahan ng mga package."
+
+msgid "Invalid installation file request."
+msgstr "Di-wastong request sa file ng pag-install."
+
+msgid "The Flatpak reference changed after review."
+msgstr "Nagbago ang Flatpak reference pagkatapos ng pagsusuri."
+
+msgid "creating private APK directory"
+msgstr "lumilikha ng pribadong folder ng APK"
+
+msgid "Alpine could not verify the package signature."
+msgstr "Hindi ma-verify ng Alpine ang signature ng package."
+
+msgid ""
+"The bus would not say who is asking, so the refresh cannot run as anybody."
+msgstr "Ayaw sabihin ng bus kung sino ang humihingi, kaya hindi maipatakbo ang refresh bilang kahit sinong user."
+
+msgid "The store's worker stopped while the job was running."
+msgstr "Huminto ang worker ng tindahan habang tumatakbo pa ang trabaho."
 
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
@@ -70,6 +163,18 @@ msgstr "sumagot ang server ng {status}"
 #, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "nagbigay ng {type} sa halip na magpadala ng larawan"
+
+msgid "creating artwork cache"
+msgstr "lumilikha ng cache ng artwork"
+
+msgid "staging artwork"
+msgstr "inihahanda ang artwork"
+
+msgid "writing artwork"
+msgstr "sinusulat ang artwork"
+
+msgid "publishing artwork"
+msgstr "ipinapalaganap ang artwork"
 
 msgid "Tasks"
 msgstr "Mga Gawain"
@@ -152,13 +257,15 @@ msgid "GNU Lesser General Public License v2.1"
 msgstr "Mas Maliit na Lisensyang Pangkalahatang Pampubliko ng GNU v2.1"
 
 msgid "GNU Lesser General Public License v2.1 or later"
-msgstr "Mas Maliit na Lisensyang Pangkalahatang Pampubliko ng GNU v2.1 o mas bago"
+msgstr ""
+"Mas Maliit na Lisensyang Pangkalahatang Pampubliko ng GNU v2.1 o mas bago"
 
 msgid "GNU Lesser General Public License v3.0"
 msgstr "Mas Maliit na Lisensyang Pangkalahatang Pampubliko ng GNU v3.0"
 
 msgid "GNU Lesser General Public License v3.0 or later"
-msgstr "Mas Maliit na Lisensyang Pangkalahatang Pampubliko ng GNU v3.0 o mas bago"
+msgstr ""
+"Mas Maliit na Lisensyang Pangkalahatang Pampubliko ng GNU v3.0 o mas bago"
 
 msgid "MIT License"
 msgstr "Lisensya ng MIT"
@@ -246,6 +353,12 @@ msgstr "Ina-refresh ang mga naka-install na app"
 
 msgid "Finishing…"
 msgstr "Tinatapos…"
+
+msgid "creating APK review directory"
+msgstr "lumilikha ng folder para sa pagsusuri ng APK"
+
+msgid "reading Alpine architecture"
+msgstr "binabasa ang arkitektura ng Alpine"
 
 #, rust-format
 msgid "This APK is built for {architecture}."
@@ -350,7 +463,9 @@ msgstr ""
 "{reason}"
 
 msgid "The system service is unavailable. System-wide changes are disabled."
-msgstr "Hindi available ang serbisyo ng sistema. Nakadisable ang mga pagbabago sa buong sistema."
+msgstr ""
+"Hindi available ang serbisyo ng sistema. Nakadisable ang mga pagbabago sa "
+"buong sistema."
 
 msgid ""
 "This app is already installed or unavailable from the configured sources."
@@ -506,7 +621,9 @@ msgstr "Hindi ma-update ang katalogo. {reason}"
 msgid ""
 "One place for applications and system tools, whether they come from apk "
 "repositories or from flatpak."
-msgstr "Isang lugar para sa mga app at tool ng sistema, mula man sa mga apk repository o sa flatpak."
+msgstr ""
+"Isang lugar para sa mga app at tool ng sistema, mula man sa mga apk "
+"repository o sa flatpak."
 
 msgid "Application"
 msgstr "Application"
@@ -593,7 +710,8 @@ msgid "Refresh Catalogue"
 msgstr "I-refresh ang Katalogo"
 
 msgid "This is taking longer than usual. A mirror may be slow or offline."
-msgstr "Matagal ito kaysa sa karaniwan. Maaaring mabagal o offline ang isang mirror."
+msgstr ""
+"Matagal ito kaysa sa karaniwan. Maaaring mabagal o offline ang isang mirror."
 
 msgid "No applications found"
 msgstr "Walang nahanap na aplikasyon"
@@ -632,7 +750,9 @@ msgstr "Hindi pa nakabuo ang katalogo"
 msgid ""
 "The store reads one file that a first refresh writes. Nothing has been "
 "downloaded and nothing has been installed yet."
-msgstr "Binabasa ng tindahan ang isang file na isinusulat ng unang refresh. Wala pang na-download at wala pang na-install."
+msgstr ""
+"Binabasa ng tindahan ang isang file na isinusulat ng unang refresh. Wala "
+"pang na-download at wala pang na-install."
 
 msgid "Build the catalogue now"
 msgstr "Gumawa ng katalogo ngayon"
@@ -765,6 +885,15 @@ msgstr ""
 "Hindi naka-install ang refresh helper sa {path}, kaya hindi mabubuo muli ang "
 "katalogo"
 
+msgid "starting the refresh helper"
+msgstr "iniilunsad ang refresh helper"
+
+msgid "reading refresh report"
+msgstr "binabasa ang ulatan ng refresh"
+
+msgid "waiting for the refresh helper"
+msgstr "hinihintay ang refresh helper"
+
 #, rust-format
 msgid "the refresh helper exited with {status}"
 msgstr "Lumabas ang refresh helper na may status na {status}"
@@ -812,6 +941,12 @@ msgstr "Hindi available ang system helper."
 msgid "Invalid reply from the system helper."
 msgstr "Di-wastong tugon mula sa system helper."
 
+msgid "done"
+msgstr "tapos"
+
+msgid "the helper gave no reason"
+msgstr "walang ibinigay na dahilan ang helper"
+
 msgid "no system flatpak applications to update"
 msgstr "walang system Flatpak app na ia-update"
 
@@ -828,6 +963,118 @@ msgid ""
 msgstr ""
 "Wala sa system bus ang {bus}: i-install ang uflinux-software-system para "
 "makagawa ng mga pagbabago"
+
+msgid "the authentication was declined, so nothing was changed"
+msgstr "tinanggihan ang pagpapatunay, kaya walang nabago"
+
+msgid "running apk"
+msgstr "tumatakbo ng apk"
+
+msgid "opening installation file"
+msgstr "binubuksan ang file ng pag-install"
+
+msgid "reading file information"
+msgstr "binabasa ang impormasyon ng file"
+
+msgid "creating package snapshot"
+msgstr "lumilikha ng snapshot ng mga package"
+
+msgid "There is not enough space to stage this APK."
+msgstr "Walang sapat na espasyo para ihanda ang APK na ito."
+
+msgid "reading package bytes"
+msgstr "binabasa ang mga byte ng package"
+
+msgid "staging package bytes"
+msgstr "inihahanda ang mga byte ng package"
+
+msgid "finishing package snapshot"
+msgstr "tinatapos ang snapshot ng mga package"
+
+msgid "reading Flatpak reference"
+msgstr "binabasa ang Flatpak reference"
+
+msgid "running apk verify"
+msgstr "tumatakbo ng apk verify"
+
+msgid "checking package integrity"
+msgstr "sinusuri ang integridad ng package"
+
+msgid "reading APK metadata"
+msgstr "binabasa ang metadata ng APK"
+
+msgid "decoding APK metadata"
+msgstr "hinihimaslag ang metadata ng APK"
+
+msgid "This file is not a single Alpine package."
+msgstr "Hindi iisang Alpine package ang file na ito."
+
+msgid "creating the directory for the store's files"
+msgstr "lumilikha ng folder para sa mga file ng tindahan"
+
+msgid "opening a temporary file"
+msgstr "binubuksan ang pansamantalang file"
+
+msgid "writing a temporary file"
+msgstr "sinusulat ang pansamantalang file"
+
+msgid "flushing a temporary file"
+msgstr "iniflush ang pansamantalang file"
+
+msgid "replacing the file"
+msgstr "pinapalit ang file"
+
+msgid "This operation is not authorised for the current session."
+msgstr "Hindi awtorisado ang operasyong ito para sa kasalukuyang sesyon."
+
+msgid "Another transaction is still running."
+msgstr "May tumatakbo pa ring ibang transaksyon."
+
+#, rust-format
+msgid "No such {what}."
+msgstr "Walang {what}."
+
+msgid "Third party"
+msgstr "Ikatlong partido"
+
+msgid "flatpak appstream"
+msgstr "flatpak appstream"
+
+msgid "Flatpak repository descriptors must use HTTPS."
+msgstr "Ang mga descriptor ng Flatpak repository ay dapat gumamit ng HTTPS."
+
+msgid ""
+"The official Flatpak source is disabled, missing, or could not be verified."
+msgstr ""
+"Ang opisyal na Flatpak source ay nakadisable, nawawala, o hindi maverify."
+
+msgid ""
+"An app or runtime would come from a Flatpak source outside the official list."
+msgstr ""
+"Ang isang app o runtime ay magmula sa Flatpak source na wala sa opisyal na "
+"listahan."
+
+msgid "The Flatpak reference uses an unsupported repository URL."
+msgstr ""
+"Gumagamit ang Flatpak reference ng hindi suportadong URL ng repository."
+
+msgid "software cache"
+msgstr "cache ng software"
+
+msgid "catalogue"
+msgstr "katalogo"
+
+msgid "APK index"
+msgstr "index ng APK"
+
+msgid "staging APKv3 index"
+msgstr "inihahanda ang index ng APKv3"
+
+msgid "writing APKv3 index"
+msgstr "sinusulat ang index ng APKv3"
+
+msgid "search index"
+msgstr "index sa paghahanap"
 
 msgid "App store"
 msgstr "Tindahan ng aplikasyon"

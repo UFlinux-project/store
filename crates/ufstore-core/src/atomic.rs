@@ -21,8 +21,12 @@ use crate::Result;
 pub fn write(path: &Path, bytes: &[u8], mode: u32) -> Result<()> {
     let parent = path.parent().filter(|p| !p.as_os_str().is_empty());
     if let Some(parent) = parent {
-        std::fs::create_dir_all(parent)
-            .map_err(|e| Error::io("creating the directory for the store's files", e))?;
+        std::fs::create_dir_all(parent).map_err(|e| {
+            Error::io(
+                crate::mark("creating the directory for the store's files"),
+                e,
+            )
+        })?;
     }
 
     let temp = temp_path(path);
@@ -39,15 +43,15 @@ fn write_and_rename(temp: &Path, path: &Path, bytes: &[u8], mode: u32) -> Result
         .create(true)
         .truncate(true)
         .open(temp)
-        .map_err(|e| Error::io("opening a temporary file", e))?;
+        .map_err(|e| Error::io(crate::mark("opening a temporary file"), e))?;
     file.write_all(bytes)
-        .map_err(|e| Error::io("writing a temporary file", e))?;
+        .map_err(|e| Error::io(crate::mark("writing a temporary file"), e))?;
     set_mode(temp, mode);
     file.sync_all()
-        .map_err(|e| Error::io("flushing a temporary file", e))?;
+        .map_err(|e| Error::io(crate::mark("flushing a temporary file"), e))?;
     drop(file);
 
-    std::fs::rename(temp, path).map_err(|e| Error::io("replacing the file", e))?;
+    std::fs::rename(temp, path).map_err(|e| Error::io(crate::mark("replacing the file"), e))?;
 
     if let Some(parent) = path.parent().filter(|p| !p.as_os_str().is_empty())
         && let Ok(dir) = File::open(parent)

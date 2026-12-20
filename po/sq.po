@@ -12,8 +12,101 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Reading Flatpak sources"
+msgstr "Duke lexuar kataloget Flatpak"
+
+msgid "Building the search index"
+msgstr "Duke ndërtuar indeksin e kërkimit"
+
+msgid "Finishing catalogue refresh"
+msgstr "Duke përfunduar rifreskimin e katalogut"
+
 msgid "every repository answered"
 msgstr "përgjigjet çdo depozitë"
+
+msgid "An official APK install requires plain package names."
+msgstr "Një instalim zyrtar APK kërkon emra të thjeshtë paketash."
+
+msgid "No official APK repositories are enabled."
+msgstr "Asnjë depozitë zyrtare APK nuk është e aktivizuar."
+
+msgid "creating official APK repository list"
+msgstr "Duke krijuar listën e depozitave zyrtare APK"
+
+msgid "writing official APK repository list"
+msgstr "Duke shkruar listën e depozitave zyrtare APK"
+
+msgid "apk is not on this system, so nothing can be installed or removed."
+msgstr ""
+"apk nuk ndodhet në këtë sistem, prandaj asgjë nuk mund të instalohet ose të "
+"hiqet."
+
+msgid "starting apk"
+msgstr "Duke nisur apk"
+
+msgid ""
+"apk was still going after half an hour and was stopped. Run it by hand to "
+"see what it is waiting for."
+msgstr ""
+"apk po vazhdonte pas gjysmë ore dhe u ndal. Ekzekutoje me dorë për të parë "
+"se çka po pret."
+
+msgid "waiting for apk"
+msgstr "Duke pritur apk"
+
+msgid "apk"
+msgstr "apk"
+
+msgid "Another copy of the store's system service already owns its bus name."
+msgstr ""
+"Një kopje tjetër e shërbimit të sistemit të dyqanit e zë tashmë emrin e bus-"
+"it."
+
+msgid "starting the store's refresh helper"
+msgstr "Duke nisur ndihmësin e rifreskimit të dyqanit"
+
+msgid ""
+"The store's refresh helper stopped before it finished. Its own output says "
+"what it was fetching."
+msgstr "Ndihmësi i rifreskimit të dyqanit u ndal para se të përfundonte. Vetë dalja e tregon se çfarë po shkarkonte."
+
+msgid "Nothing happened."
+msgstr "Asgjë nuk ndodhi."
+
+msgid "The answer could not be written."
+msgstr "Përgjigja nuk mund të shkruhej."
+
+msgid ""
+"The store's system service has to be activated as root, because none of what "
+"it does can be done without."
+msgstr ""
+"Shërbimi i sistemit të dyqanit duhet të aktivizohet si root, sepse asnjë nga "
+"ato që bën nuk mund të bëhet pa të."
+
+msgid "The call came with no request in it, so nothing was changed."
+msgstr "Thirrja erdhi pa asnjë kërkesë brenda, ndaj nuk u ndryshua asgjë."
+
+msgid "That request is too large to be a list of packages."
+msgstr "Kjo kërkesë është tepër e madhe për të qenë një listë paketash."
+
+msgid "Invalid installation file request."
+msgstr "Kërkesë e pavlefshme për skedarin e instalimit."
+
+msgid "The Flatpak reference changed after review."
+msgstr "Referenca Flatpak ndryshoi pas shqyrtimit."
+
+msgid "creating private APK directory"
+msgstr "Duke krijuar drejtorinë private të APK"
+
+msgid "Alpine could not verify the package signature."
+msgstr "Alpine nuk mund të verifikonte nënshkrimin e paketës."
+
+msgid ""
+"The bus would not say who is asking, so the refresh cannot run as anybody."
+msgstr "Bus-i nuk tregoi se kush po kërkon, ndaj rifreskimi nuk mund të ekzekutohet si ndokush."
+
+msgid "The store's worker stopped while the job was running."
+msgstr "Punuesi i dyqanit u ndal ndërsa detyra po ekzekutohej."
 
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
@@ -67,6 +160,18 @@ msgstr "serveri u përgjigj {status}"
 #, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "tha {type} në vend që të dërgonte një figurë"
+
+msgid "creating artwork cache"
+msgstr "Duke krijuar kuftizën e grafikut"
+
+msgid "staging artwork"
+msgstr "Duke përgatitur grafikut"
+
+msgid "writing artwork"
+msgstr "Duke shkruar grafikut"
+
+msgid "publishing artwork"
+msgstr "Duke publikuar grafikut"
 
 msgid "Tasks"
 msgstr "Detyrat"
@@ -246,6 +351,12 @@ msgstr "Duke rifreskuar aplikativët e instaluar"
 msgid "Finishing…"
 msgstr "Po përfundon…"
 
+msgid "creating APK review directory"
+msgstr "Duke krijuar drejtorinë e shqyrtimit të APK"
+
+msgid "reading Alpine architecture"
+msgstr "Duke lexuar arkitekturën Alpine"
+
 #, rust-format
 msgid "This APK is built for {architecture}."
 msgstr "Ky APK është ndërtuar për {architecture}."
@@ -334,7 +445,8 @@ msgid "App Overview"
 msgstr "Përmbledhje e Zbatimit"
 
 msgid "Some repositories could not be refreshed. Results may be out of date."
-msgstr "Disa depozita nuk u rifreskuan dot. Rezultatet mund të jenë të vjetruara."
+msgstr ""
+"Disa depozita nuk u rifreskuan dot. Rezultatet mund të jenë të vjetruara."
 
 msgid "Retry"
 msgstr "Ripërpito"
@@ -347,7 +459,9 @@ msgstr ""
 "parazgjedhje: {reason}"
 
 msgid "The system service is unavailable. System-wide changes are disabled."
-msgstr "Shërbimi i sistemit nuk është i disponueshëm. Ndryshimet në gjithë sistemin janë çaktivizuar."
+msgstr ""
+"Shërbimi i sistemit nuk është i disponueshëm. Ndryshimet në gjithë sistemin "
+"janë çaktivizuar."
 
 msgid ""
 "This app is already installed or unavailable from the configured sources."
@@ -505,7 +619,9 @@ msgstr "Katalogu nuk mund të përditësohej. {reason}"
 msgid ""
 "One place for applications and system tools, whether they come from apk "
 "repositories or from flatpak."
-msgstr "Një vend i vetëm për aplikativet dhe mjetet e sistemit, pa marrë parasysh në vijnë nga depozitat apk ose nga flatpak."
+msgstr ""
+"Një vend i vetëm për aplikativet dhe mjetet e sistemit, pa marrë parasysh në "
+"vijnë nga depozitat apk ose nga flatpak."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Application"
@@ -594,7 +710,9 @@ msgid "Refresh Catalogue"
 msgstr "Rifresko Katalogun"
 
 msgid "This is taking longer than usual. A mirror may be slow or offline."
-msgstr "Kjo po merr më shumë kohë se zakonisht. Një pasqyrë mund të jetë e ngadaltë ose pa lidhje."
+msgstr ""
+"Kjo po merr më shumë kohë se zakonisht. Një pasqyrë mund të jetë e ngadaltë "
+"ose pa lidhje."
 
 msgid "No applications found"
 msgstr "Nuk u gjet asnjë aplikativ"
@@ -629,7 +747,9 @@ msgstr "Katalogu ende nuk është ndërtuar"
 msgid ""
 "The store reads one file that a first refresh writes. Nothing has been "
 "downloaded and nothing has been installed yet."
-msgstr "Dyqani lexon një skedar të vetëm që shkruhet nga rifreskimi i parë. Asgjë nuk është shkarkuar ose instaluar ende."
+msgstr ""
+"Dyqani lexon një skedar të vetëm që shkruhet nga rifreskimi i parë. Asgjë "
+"nuk është shkarkuar ose instaluar ende."
 
 msgid "Build the catalogue now"
 msgstr "Ndërto katalogun tani"
@@ -759,6 +879,15 @@ msgstr ""
 "ndihmësi i rifreskimit nuk është instaluar te {path}, ndaj katalogu nuk mund "
 "të rindërtohet"
 
+msgid "starting the refresh helper"
+msgstr "Duke nisur ndihmësin e rifreskimit"
+
+msgid "reading refresh report"
+msgstr "Duke lexuar raportin e rifreskimit"
+
+msgid "waiting for the refresh helper"
+msgstr "Duke pritur ndihmësin e rifreskimit"
+
 #, rust-format
 msgid "the refresh helper exited with {status}"
 msgstr "ndihmësi i rifreskimit doli me gjendjen {status}"
@@ -809,6 +938,12 @@ msgstr "Ndihmësi i sistemit nuk është i disponueshëm."
 msgid "Invalid reply from the system helper."
 msgstr "Përgjigje e pavlefshme nga ndihmësi i sistemit."
 
+msgid "done"
+msgstr "u krye"
+
+msgid "the helper gave no reason"
+msgstr "ndihmësi nuk dha asnjë arsye"
+
 msgid "no system flatpak applications to update"
 msgstr "nuk ka aplikacione Flatpak të sistemit për përditësim"
 
@@ -825,6 +960,118 @@ msgid ""
 msgstr ""
 "{bus} nuk është në bus-in e sistemit: instalo uflinux-software-system për të "
 "bërë ndryshime"
+
+msgid "the authentication was declined, so nothing was changed"
+msgstr "vërtetimi u refuzua, prandaj nuk u ndryshua asgjë"
+
+msgid "running apk"
+msgstr "Duke ekzekutuar apk"
+
+msgid "opening installation file"
+msgstr "Duke hapur skedarin e instalimit"
+
+msgid "reading file information"
+msgstr "Duke lexuar të dhënat e skedarit"
+
+msgid "creating package snapshot"
+msgstr "Duke krijuar pasqyrën e paketës"
+
+msgid "There is not enough space to stage this APK."
+msgstr "Nuk ka mjaft hapësirë për të përgatitur këtë APK."
+
+msgid "reading package bytes"
+msgstr "Duke lexuar bajtet e paketës"
+
+msgid "staging package bytes"
+msgstr "Duke përgatitur bajtet e paketës"
+
+msgid "finishing package snapshot"
+msgstr "Duke përfunduar pasqyrën e paketës"
+
+msgid "reading Flatpak reference"
+msgstr "Duke lexuar referencën Flatpak"
+
+msgid "running apk verify"
+msgstr "Duke ekzekutuar apk verify"
+
+msgid "checking package integrity"
+msgstr "Duke kontrolluar integritetin e paketës"
+
+msgid "reading APK metadata"
+msgstr "Duke lexuar meta-të dhënat e APK"
+
+msgid "decoding APK metadata"
+msgstr "Duke dekoduar meta-të dhënat e APK"
+
+msgid "This file is not a single Alpine package."
+msgstr "Ky skedar nuk është një paketë e vetme Alpine."
+
+msgid "creating the directory for the store's files"
+msgstr "Duke krijuar drejtorinë për skedarët e dyqanit"
+
+msgid "opening a temporary file"
+msgstr "Duke hapur një skedar të përkohshëm"
+
+msgid "writing a temporary file"
+msgstr "Duke shkruar një skedar të përkohshëm"
+
+msgid "flushing a temporary file"
+msgstr "Duke fiksur një skedar të përkohshëm"
+
+msgid "replacing the file"
+msgstr "Duke zëvendësuar skedarin"
+
+msgid "This operation is not authorised for the current session."
+msgstr "Ky veprim nuk është i autorizuar për sesionin aktual."
+
+msgid "Another transaction is still running."
+msgstr "Një ndryshim tjetër është ende duke ekzekutuar."
+
+#, rust-format
+msgid "No such {what}."
+msgstr "Nuk ka {what}."
+
+msgid "Third party"
+msgstr "Palë e tretë"
+
+msgid "flatpak appstream"
+msgstr "flatpak appstream"
+
+msgid "Flatpak repository descriptors must use HTTPS."
+msgstr "Përshkruesit e depozitave Flatpak duhet të përdorin HTTPS."
+
+msgid ""
+"The official Flatpak source is disabled, missing, or could not be verified."
+msgstr ""
+"Burimi zyrtar Flatpak është i çaktivizuar, mungon, ose nuk mund të "
+"verifikohet."
+
+msgid ""
+"An app or runtime would come from a Flatpak source outside the official list."
+msgstr ""
+"Një aplikacion ose mjedis ekzekutimi do të vinte nga një burim Flatpak "
+"jashtë listës zyrtare."
+
+msgid "The Flatpak reference uses an unsupported repository URL."
+msgstr "Referenca Flatpak përdor një URL depozite që nuk mbështetet."
+
+msgid "software cache"
+msgstr "kuftiza e softuerit"
+
+msgid "catalogue"
+msgstr "katalogu"
+
+msgid "APK index"
+msgstr "APK index"
+
+msgid "staging APKv3 index"
+msgstr "Duke përgatitur indeksin APKv3"
+
+msgid "writing APKv3 index"
+msgstr "Duke shkruar indeksin APKv3"
+
+msgid "search index"
+msgstr "indeksi i kërkimit"
 
 msgid "App store"
 msgstr "Dyqani i aplikacioneve"

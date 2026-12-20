@@ -165,7 +165,7 @@ pub fn start(uid: u32, report: &Reporter) -> Result<()> {
     // shows the page has to be found.
     let mut child = command.spawn().map_err(|error| {
         Error::io(
-            "starting the store's refresh helper",
+            ufstore_core::mark("starting the store's refresh helper"),
             std::io::Error::other(format!("{}: {error}", program.display())),
         )
     })?;
@@ -173,9 +173,9 @@ pub fn start(uid: u32, report: &Reporter) -> Result<()> {
     spawn(move || {
         let reply = match child.wait() {
             Ok(status) if status.success() => Reply::ok(),
-            Ok(_) => Reply::failed(
+            Ok(_) => Reply::failed(ufstore_core::mark(
                 "The store's refresh helper stopped before it finished. Its own output says what it was fetching.",
-            ),
+            )),
             Err(error) => Reply::failed(format!(
                 "The refresh helper could not be waited for: {error}"
             )),
