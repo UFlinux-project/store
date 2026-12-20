@@ -130,9 +130,7 @@ msgstr ""
 
 #, rust-format
 msgid "This store shows one application at a time, so {list} was left closed."
-msgstr ""
-"Aquesta botiga mostra una aplicació alhora, així que {list} ha quedat "
-"tancada."
+msgstr "Aquesta botiga mostra una aplicació alhora, així que {list} ha quedat tancada."
 
 #, rust-format
 msgid "{word} is not an option this store has; --help lists the ones it does."
@@ -142,9 +140,7 @@ msgstr "{word} no és una opció d'aquesta botiga; --help llista les que hi ha."
 msgid ""
 "{flag} names an application and needs one after it, as in {flag} "
 "org.gimp.GIMP."
-msgstr ""
-"{flag} anomena una aplicació i en necessita una darrere, com en {flag} "
-"org.gimp.GIMP."
+msgstr "{flag} anomena una aplicació i en necessita una darrere, com en {flag} org.gimp.GIMP."
 
 #, rust-format
 msgid "the server answered {status}"
@@ -165,6 +161,10 @@ msgstr "escrivint les il·lustracions"
 
 msgid "publishing artwork"
 msgstr "publicant les il·lustracions"
+
+#, rust-format
+msgid "Estimated download including dependencies: {size}"
+msgstr "Descarrega estimada, incloses les dependències: {size}"
 
 msgid "Tasks"
 msgstr "Tasques"
@@ -314,17 +314,13 @@ msgid ""
 "Alpine could not verify this signature. Installing gives the package system "
 "access. Continue only if you trust its origin. Any dependencies must already "
 "be installed."
-msgstr ""
-"Alpine no ha pogut verificar aquesta signatura. Instal·lar-lo atorga accés "
-"al sistema de paquets. Continueu només si us fieu de la seva procedència. "
-"Les dependències han de ser ja instal·lades."
+msgstr "Alpine no ha pogut verificar aquesta signatura. Instal·lar-lo atorga accés al sistema de paquets. Continueu només si us fieu de la seva procedència. Les dependències han de ser ja instal·lades."
 
 msgid "Install Unverified Package"
 msgstr "Instal·la el paquet no verificat"
 
 msgid "Another change is running. Try opening the file again when it finishes."
-msgstr ""
-"S'està executant un altre canvi. Intenteu obrir el fitxer de nou quan acabi."
+msgstr "S'està executant un altre canvi. Intenteu obrir el fitxer de nou quan acabi."
 
 #, rust-format
 msgid "Installing {name}"
@@ -369,13 +365,13 @@ msgstr ""
 #, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
-"Install for {location}\n"
+"Install {location}\n"
 "\n"
 "The install may add this repository:\n"
 "{url}"
 msgstr ""
-"Branca Flatpak {branch}\n"
-"Instal·la per a {location}\n"
+"Branca de Flatpak {branch}\n"
+"Instal·la {location}\n"
 "\n"
 "La instal·lació pot afegir aquest repositori:\n"
 "{url}"
@@ -441,9 +437,7 @@ msgid "App Overview"
 msgstr "Resum de l'aplicació"
 
 msgid "Some repositories could not be refreshed. Results may be out of date."
-msgstr ""
-"No s'han pogut actualitzar alguns repositoris. Els resultats poden estar "
-"desactualitzats."
+msgstr "No s'han pogut actualitzar alguns repositoris. Els resultats poden estar desactualitzats."
 
 msgid "Retry"
 msgstr "Torna-ho a provar"
@@ -451,20 +445,14 @@ msgstr "Torna-ho a provar"
 #, rust-format
 msgid ""
 "The preferences file could not be read, so the defaults are in use: {reason}"
-msgstr ""
-"No s'ha pogut llegir el fitxer de preferències, així que s'usen els valors "
-"predeterminats: {reason}"
+msgstr "No s'ha pogut llegir el fitxer de preferències, així que s'usen els valors predeterminats: {reason}"
 
 msgid "The system service is unavailable. System-wide changes are disabled."
-msgstr ""
-"El servei del sistema no és disponible. Els canvis a tot el sistema estan "
-"inhabilitats."
+msgstr "El servei del sistema no és disponible. Els canvis a tot el sistema estan inhabilitats."
 
 msgid ""
 "This app is already installed or unavailable from the configured sources."
-msgstr ""
-"Aquesta aplicació ja està instal·lada o no està disponible des de les fonts "
-"configurades."
+msgstr "Aquesta aplicació ja està instal·lada o no està disponible des de les fonts configurades."
 
 #, rust-format
 msgid "No application named {name} is known to this catalogue."
@@ -478,6 +466,12 @@ msgstr "Actualitza per construir el catàleg."
 
 msgid "Apps and Packages"
 msgstr "Aplicacions i paquets"
+
+msgid "Fewer categories"
+msgstr "Menys categories"
+
+msgid "More categories"
+msgstr "Més categories"
 
 msgid "Search installed software"
 msgstr "Cerca programari instal·lat"
@@ -498,9 +492,7 @@ msgstr "Voleu suprimir {name}?"
 
 #, rust-format
 msgid "Remove {name} from {source}? Other installed copies will be kept."
-msgstr ""
-"Voleu suprimir {name} de {source}? Es conservaran les altres còpies "
-"instal·lades."
+msgstr "Voleu suprimir {name} de {source}? Es conservaran les altres còpies instal·lades."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Remove"
@@ -508,6 +500,12 @@ msgstr "Suprimeix"
 
 msgid "Another change is still running."
 msgstr "Una altra modificació s'està executant encara."
+
+msgid "Add this Flatpak source for your user account before installing."
+msgstr "Afegeix aquesta font Flatpak per al teu compte d'usuari abans d'instal·lar."
+
+msgid "Updating everything"
+msgstr "Actualitzant-ho tot"
 
 #, rust-format
 msgid "Packages: {reason}"
@@ -534,6 +532,9 @@ msgstr "flatpak: {reason}"
 msgid "Something else is still running."
 msgstr "Una altra cosa s'està executant encara."
 
+msgid "Refreshing the catalogue"
+msgstr "Actualitzant el catàleg"
+
 #, rust-format
 msgid "Adding {url}"
 msgstr "S'està afegint {url}"
@@ -553,6 +554,14 @@ msgstr "S'està suprimint {name}"
 #, rust-format
 msgid "{name} removed from your own installation"
 msgstr "{name} s'ha suprimit de la vostra pròpia instal·lació"
+
+#, rust-format
+msgid "Enabling {url}"
+msgstr "Activant {url}"
+
+#, rust-format
+msgid "Disabling {url}"
+msgstr "Desactivant {url}"
 
 msgid "Could not save preferences."
 msgstr "No s'han pogut desar les preferències."
@@ -614,6 +623,50 @@ msgstr "Sistema"
 msgid "Sound and video"
 msgstr "So i vídeo"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Updating"
+msgstr "Actualitzar"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Removing"
+msgstr "Suprimint"
+
+#, rust-format
+msgid "Installing {name} for this user only"
+msgstr "Instal·lant {name} només per a aquest usuari"
+
+#, rust-format
+msgid "Updating {name}"
+msgstr "Actualitzant {name}"
+
+#, rust-format
+msgid "Updating {name} for this user only"
+msgstr "Actualitzant {name} només per a aquest usuari"
+
+#, rust-format
+msgid "Removing {name} for this user only"
+msgstr "S'està suprimint {name} només per a aquest usuari"
+
+#, rust-format
+msgid "{name} installed for this user only"
+msgstr "{name} instal·lat només per a aquest usuari"
+
+#, rust-format
+msgid "{name} updated"
+msgstr "{name} actualitzat"
+
+#, rust-format
+msgid "{name} updated for this user only"
+msgstr "{name} actualitzat només per a aquest usuari"
+
+#, rust-format
+msgid "{name} removed"
+msgstr "{name} suprimit"
+
+#, rust-format
+msgid "{name} removed for this user only"
+msgstr "{name} suprimit només per a aquest usuari"
+
 #, rust-format
 msgid "The catalogue could not be updated. {reason}"
 msgstr "No s'ha pogut actualitzar el catàleg. {reason}"
@@ -621,9 +674,7 @@ msgstr "No s'ha pogut actualitzar el catàleg. {reason}"
 msgid ""
 "One place for applications and system tools, whether they come from apk "
 "repositories or from flatpak."
-msgstr ""
-"Un sol lloc per a aplicacions i eines del sistema, vinguin dels repositoris "
-"apk o de flatpak."
+msgstr "Un sol lloc per a aplicacions i eines del sistema, vinguin dels repositoris apk o de flatpak."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Application"
@@ -719,9 +770,7 @@ msgid "Refresh Catalogue"
 msgstr "Actualitza el catàleg"
 
 msgid "This is taking longer than usual. A mirror may be slow or offline."
-msgstr ""
-"Això està trigant més del que és habitual. Un mirall pot ser lent o estar "
-"fora de línia."
+msgstr "Això està trigant més del que és habitual. Un mirall pot ser lent o estar fora de línia."
 
 # Matched against installed GNOME translation catalogs.
 msgid "No applications found"
@@ -742,9 +791,7 @@ msgstr "Encara no hi ha res instal·lat"
 msgid ""
 "Applications you install appear here, with the version that is on the "
 "machine."
-msgstr ""
-"Les aplicacions que instal·leu apareixeran aquí amb la versió que hi ha a "
-"l'ordinador."
+msgstr "Les aplicacions que instal·leu apareixeran aquí amb la versió que hi ha a l'ordinador."
 
 # Matched against installed GNOME translation catalogs.
 msgid "No Results Found"
@@ -759,9 +806,7 @@ msgstr "El catàleg encara no s'ha construït"
 msgid ""
 "The store reads one file that a first refresh writes. Nothing has been "
 "downloaded and nothing has been installed yet."
-msgstr ""
-"La botiga llegeix un fitxer que escriu la primera actualització. Encara no "
-"s’ha descarregat ni instal·lat res."
+msgstr "La botiga llegeix un fitxer que escriu la primera actualització. Encara no s’ha descarregat ni instal·lat res."
 
 msgid "Build the catalogue now"
 msgstr "Construïu el catàleg ara"
@@ -823,16 +868,13 @@ msgid "Catalogue status"
 msgstr "Estat del catàleg"
 
 msgid "Fetch repository indexes and rebuild the catalogue and search index"
-msgstr ""
-"Obtén els índexs del repositori i reconstrueix el catàleg i l'índex de cerca"
+msgstr "Obtén els índexs del repositori i reconstrueix el catàleg i l'índex de cerca"
 
 msgid "Check for updates in the background"
 msgstr "Comprova les actualitzacions en segon pla"
 
 msgid "At login, once you’re online. You can also refresh manually."
-msgstr ""
-"En iniciar la sessió, un cop estiguis en línia. També pots actualitzar "
-"manualment."
+msgstr "En iniciar la sessió, un cop estiguis en línia. També pots actualitzar manualment."
 
 msgid "Managed by UFlinux · enabled"
 msgstr "Gestionat per UFlinux · activat"
@@ -886,9 +928,7 @@ msgstr "{base} · {sources} no han respost"
 
 #, rust-format
 msgid "{entries} entries · {updates} with an update · {size} read · {took}"
-msgstr ""
-"{entries} entrades · {updates} amb una actualització · {size} llegits · "
-"{took}"
+msgstr "{entries} entrades · {updates} amb una actualització · {size} llegits · {took}"
 
 msgid "Refresh failed"
 msgstr "No s'ha pogut actualitzar"
@@ -897,9 +937,7 @@ msgstr "No s'ha pogut actualitzar"
 msgid ""
 "the refresh helper is not installed at {path}, so the catalogue cannot be "
 "rebuilt"
-msgstr ""
-"l'ajudant d'actualització no està instal·lat a {path}, així que el catàleg "
-"no es pot reconstruir"
+msgstr "l'ajudant d'actualització no està instal·lat a {path}, així que el catàleg no es pot reconstruir"
 
 msgid "starting the refresh helper"
 msgstr "iniciant l'assistent d'actualització"
@@ -923,15 +961,15 @@ msgid "version {version} · {size} to download · {origin}"
 msgstr "versió {version} · {size} per descarregar · {origin}"
 
 #, rust-format
-msgid "version {version} · {size} to download · {origin} · {scope}"
-msgstr "versió {version} · {size} per descarregar · {origin} · {scope}"
+msgid ""
+"version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
+"add to the download."
+msgstr "versió {version} · {size} per a l'aplicació · {origin} · {scope}. Els entorns d'execució poden afegir-se a la descàrrega."
 
 #, rust-format
 msgid ""
 "version {installed} installed{installation} · {available} available · {size}"
-msgstr ""
-"versió {installed} instal·lada{installation} · {available} disponible · "
-"{size}"
+msgstr "versió {installed} instal·lada{installation} · {available} disponible · {size}"
 
 #, rust-format
 msgid "version {installed} installed{installation} · {size} on disk"
@@ -944,15 +982,19 @@ msgstr "Eina del sistema"
 msgid "Component"
 msgstr "Component"
 
+msgid "for all users"
+msgstr "per a tots els usuaris"
+
+msgid "for this user only"
+msgstr "només per a aquest usuari"
+
 msgid "Search applications"
 msgstr "Cerca aplicacions"
 
 #, rust-format
 msgid ""
 "cannot reach the privileged helper ({reason}), so nothing can be installed"
-msgstr ""
-"no es pot accedir a l'ajudant privilegiat ({reason}), així que no es pot "
-"instal·lar res"
+msgstr "no es pot accedir a l'ajudant privilegiat ({reason}), així que no es pot instal·lar res"
 
 msgid "The system helper is unavailable."
 msgstr "L'auxiliar del sistema no està disponible."
@@ -980,9 +1022,7 @@ msgstr[2] "{count} aplicacions flatpak del sistema actualitzades"
 msgid ""
 "{bus} is not on the system bus: install uflinux-software-system to make "
 "changes"
-msgstr ""
-"{bus} no és al bus del sistema: instal·leu uflinux-software-system per fer "
-"canvis"
+msgstr "{bus} no és al bus del sistema: instal·leu uflinux-software-system per fer canvis"
 
 msgid "the authentication was declined, so nothing was changed"
 msgstr "s'ha rebutjat l'autenticació, així que no s'ha canviat res"
@@ -1071,6 +1111,13 @@ msgid ""
 "An app or runtime would come from a Flatpak source outside the official list."
 msgstr "Una aplicació o entorn d'execució vindria d'una font Flatpak fora de la llista oficial."
 
+msgid "Unknown built-in Flatpak source."
+msgstr "Font Flatpak integrada desconeguda."
+
+msgid ""
+"The personal Flatpak source is disabled or differs from the shipped source."
+msgstr "La font Flatpak personal està desactivada o és diferent de la font inclosa."
+
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "La referència Flatpak usa un URL de repositori no admès."
 
@@ -1099,9 +1146,7 @@ msgid "Find, install and update applications"
 msgstr "Troba, instal·la i actualitza aplicacions"
 
 msgid "app;store;install;update;upgrade;package;software;repository;"
-msgstr ""
-"aplicació;botiga;instal·lar;actualitzar;pujar de "
-"versió;paquet;programari;repositori;"
+msgstr "aplicació;botiga;instal·lar;actualitzar;pujar de versió;paquet;programari;repositori;"
 
 msgid "Install applications and the packages they need"
 msgstr "Instal·la aplicacions i els paquets que necessiten"
@@ -1132,8 +1177,7 @@ msgstr "Afegeix, desactiva o suprimeix un repositori de programari"
 
 msgid ""
 "Authentication is required to change which repositories this machine uses"
-msgstr ""
-"Cal autenticació per canviar els repositoris que utilitza aquest ordinador"
+msgstr "Cal autenticació per canviar els repositoris que utilitza aquest ordinador"
 
 msgid "Install an Alpine package with an unverified signature"
 msgstr "Instal·la un paquet d'Alpine amb una signatura no verificada"
@@ -1141,9 +1185,7 @@ msgstr "Instal·la un paquet d'Alpine amb una signatura no verificada"
 msgid ""
 "Administrator authorization is required to install an unverified Alpine "
 "package"
-msgstr ""
-"Cal autorització d'administrador per instal·lar un paquet d'Alpine no "
-"verificat"
+msgstr "Cal autorització d'administrador per instal·lar un paquet d'Alpine no verificat"
 
 msgid "Find, install and update applications on UFlinux"
 msgstr "Troba, instal·la i actualitza aplicacions a UFlinux"
@@ -1153,11 +1195,7 @@ msgid ""
 "from. An application offered by more than one source is one entry with a "
 "choice of where to take it, and the entry says which source it would use and "
 "why."
-msgstr ""
-"Una llista de tot el que es pot instal·lar en aquest ordinador, "
-"independentment del repositori d'origen. Una aplicació ofegida per més d'una "
-"font és una entrada amb l'opció d'on obtenir-la, i l'entrada indica quina "
-"font s'utilitzaria i per què."
+msgstr "Una llista de tot el que es pot instal·lar en aquest ordinador, independentment del repositori d'origen. Una aplicació ofegida per més d'una font és una entrada amb l'opció d'on obtenir-la, i l'entrada indica quina font s'utilitzaria i per què."
 
 msgid ""
 "The store answers appstream:// links. A link naming a component id, from a "
@@ -1165,52 +1203,35 @@ msgid ""
 "than being handed to a browser, and the command line takes the same "
 "reference; an id this machine's catalogue does not know is answered by "
 "saying so, on the page you were already looking at."
-msgstr ""
-"La botiga respon als enllaços appstream://. Un enllaç que nomena un "
-"identificador de component, des d'un lloc web o d'un altre programa, obre la "
-"pàgina d'aquesta aplicació aquí en lloc de passar-se a un navegador, i la "
-"línia d'ordres accepta la mateixa referència; un identificador que el "
-"catàleg d'aquest ordinador no coneix es respon dient-ho, a la pàgina que ja "
-"estaves mirant."
+msgstr "La botiga respon als enllaços appstream://. Un enllaç que nomena un identificador de component, des d'un lloc web o d'un altre programa, obre la pàgina d'aquesta aplicació aquí en lloc de passar-se a un navegador, i la línia d'ordres accepta la mateixa referència; un identificador que el catàleg d'aquest ordinador no coneix es respon dient-ho, a la pàgina que ja estaves mirant."
 
 msgid ""
 "Search over the apk repositories in /etc/apk/repositories and over the "
 "configured flatpak remotes, with results as you type"
-msgstr ""
-"Cerca als repositoris apk de /etc/apk/repositories i als remots flatpak "
-"configurats, amb resultats mentre escrius"
+msgstr "Cerca als repositoris apk de /etc/apk/repositories i als remots flatpak configurats, amb resultats mentre escrius"
 
 msgid ""
 "Install, remove and update apk and machine-wide flatpaks through a root "
 "helper that is asked for authorisation per operation"
-msgstr ""
-"Instal·la, suprimeix i actualitza paquets apk i flatpaks de tot el sistema "
-"mitjançant un ajudant d'arrel que demana autorització per operació"
+msgstr "Instal·la, suprimeix i actualitza paquets apk i flatpaks de tot el sistema mitjançant un ajudant d'arrel que demana autorització per operació"
 
 msgid ""
 "A flatpak application can instead be installed for the current user only, in "
 "that user's own installation, with no authorisation asked for"
-msgstr ""
-"Una aplicació flatpak es pot instal·lar només per a l'usuari actual, a la "
-"seva pròpia instal·lació, sense demanar autorització"
+msgstr "Una aplicació flatpak es pot instal·lar només per a l'usuari actual, a la seva pròpia instal·lació, sense demanar autorització"
 
 msgid "An updates page listing what has a newer version and where from"
-msgstr ""
-"Una pàgina d'actualitzacions que llista què té una versió més nova i d'on"
+msgstr "Una pàgina d'actualitzacions que llista què té una versió més nova i d'on"
 
 msgid ""
 "A per-application choice of source, and an ordered list of sources for "
 "everything else"
-msgstr ""
-"Una elecció de font per aplicació, i una llista ordenada de fonts per a la "
-"resta"
+msgstr "Una elecció de font per aplicació, i una llista ordenada de fonts per a la resta"
 
 msgid ""
 "System tools and libraries kept out of the way, since neither is a thing a "
 "person picks"
-msgstr ""
-"Eines i biblioteques de sistema mantingudes fora de l'abast, ja que cap "
-"d'elles és una cosa que triï una persona"
+msgstr "Eines i biblioteques de sistema mantingudes fora de l'abast, ja que cap d'elles és una cosa que triï una persona"
 
 msgid "app store"
 msgstr "Botiga d'aplicacions"

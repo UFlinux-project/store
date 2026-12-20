@@ -66,7 +66,9 @@ msgstr "aviament dal assistent pal inzornament de buteche"
 msgid ""
 "The store's refresh helper stopped before it finished. Its own output says "
 "what it was fetching."
-msgstr "L'assistent pal inzornament de buteghe si è fermât prime di finî. Il so stessi output al dîs ce che al stave otignint."
+msgstr ""
+"L'assistent pal inzornament de buteghe si è fermât prime di finî. Il so "
+"stessi output al dîs ce che al stave otignint."
 
 msgid "Nothing happened."
 msgstr "Nol è sucjessit nuie."
@@ -101,10 +103,14 @@ msgstr "Alpine no à podût verificâ la firme dal pacot."
 
 msgid ""
 "The bus would not say who is asking, so the refresh cannot run as anybody."
-msgstr "Il bus nol à volût dî cui che al domandave, cussì l'inzornament no si pues eseguî come nissun utent."
+msgstr ""
+"Il bus nol à volût dî cui che al domandave, cussì l'inzornament no si pues "
+"eseguî come nissun utent."
 
 msgid "The store's worker stopped while the job was running."
-msgstr "Il process di lavôr de buteghe si è fermât intant che il compit al jere in cors."
+msgstr ""
+"Il process di lavôr de buteghe si è fermât intant che il compit al jere in "
+"cors."
 
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
@@ -172,6 +178,10 @@ msgstr "scriture dai grafics"
 
 msgid "publishing artwork"
 msgstr "publicazion dai grafics"
+
+#, rust-format
+msgid "Estimated download including dependencies: {size}"
+msgstr "Discjariament stimât, dipendencis includudis: {size}"
 
 msgid "Tasks"
 msgstr "Lavoris"
@@ -376,15 +386,15 @@ msgstr ""
 #, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
-"Install for {location}\n"
+"Install {location}\n"
 "\n"
 "The install may add this repository:\n"
 "{url}"
 msgstr ""
-"Ram Flatpak {branch}\n"
-"Instale par {location}\n"
+"Branche Flatpak {branch}\n"
+"Installe {location}\n"
 "\n"
-"La instalazion e pues zontâ chest dipuesit:\n"
+"La instalazion e pues zontâ chest depositòri:\n"
 "{url}"
 
 #, rust-format
@@ -485,6 +495,12 @@ msgstr "Inzorne par creâ il catalog."
 msgid "Apps and Packages"
 msgstr "Aplicazions e pacots"
 
+msgid "Fewer categories"
+msgstr "Mancul categoriis"
+
+msgid "More categories"
+msgstr "Plui categoriis"
+
 msgid "Search installed software"
 msgstr "Cîr programari instalât"
 
@@ -515,6 +531,12 @@ msgstr "Gjave"
 msgid "Another change is still running."
 msgstr "Un altre cambiament al è ancjemò in cors."
 
+msgid "Add this Flatpak source for your user account before installing."
+msgstr "Zonte cheste sorzint Flatpak pal to cont utent prime di instalâ."
+
+msgid "Updating everything"
+msgstr "Daûr a inzornâ dut"
+
 #, rust-format
 msgid "Packages: {reason}"
 msgstr "Pachets: {reason}"
@@ -539,6 +561,9 @@ msgstr "flatpak: {reason}"
 msgid "Something else is still running."
 msgstr "Altri al è ancjemò in cors."
 
+msgid "Refreshing the catalogue"
+msgstr "Daûr a inzornâ il catalogo"
+
 #, rust-format
 msgid "Adding {url}"
 msgstr "Daûr a zontâ {url}"
@@ -558,6 +583,14 @@ msgstr "Daûr a gjavâ {name}"
 #, rust-format
 msgid "{name} removed from your own installation"
 msgstr "{name} gjavât de tô instalazion personâl"
+
+#, rust-format
+msgid "Enabling {url}"
+msgstr "Activazion di {url}"
+
+#, rust-format
+msgid "Disabling {url}"
+msgstr "Disativazion di {url}"
 
 msgid "Could not save preferences."
 msgstr "No si son podûts salvâ lis preferencis."
@@ -618,6 +651,50 @@ msgstr "Sisteme"
 
 msgid "Sound and video"
 msgstr "Sun e video"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Updating"
+msgstr "Aggiornamento"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Removing"
+msgstr "Daûr a gjavâ"
+
+#, rust-format
+msgid "Installing {name} for this user only"
+msgstr "Instalazion di {name} dome par chest utent"
+
+#, rust-format
+msgid "Updating {name}"
+msgstr "Daûr a inzornâ {name}"
+
+#, rust-format
+msgid "Updating {name} for this user only"
+msgstr "Daûr a inzornâ {name} dome par chest utent"
+
+#, rust-format
+msgid "Removing {name} for this user only"
+msgstr "Daûr a gjavâ {name} dome par chest utent"
+
+#, rust-format
+msgid "{name} installed for this user only"
+msgstr "{name} instalât dome par chest utent"
+
+#, rust-format
+msgid "{name} updated"
+msgstr "{name} inzornât"
+
+#, rust-format
+msgid "{name} updated for this user only"
+msgstr "{name} inzornât dome par chest utent"
+
+#, rust-format
+msgid "{name} removed"
+msgstr "{name} gjavât"
+
+#, rust-format
+msgid "{name} removed for this user only"
+msgstr "{name} gjavât dome par chest utent"
 
 #, rust-format
 msgid "The catalogue could not be updated. {reason}"
@@ -922,8 +999,10 @@ msgid "version {version} · {size} to download · {origin}"
 msgstr "version {version} · {size} di discjariâ · {origin}"
 
 #, rust-format
-msgid "version {version} · {size} to download · {origin} · {scope}"
-msgstr "version {version} · {size} di discjariâ · {origin} · {scope}"
+msgid ""
+"version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
+"add to the download."
+msgstr "version {version} · {size} par la aplicazion · {origin} · {scope}. I runtime a podaress aumentâ il discjariament."
 
 #, rust-format
 msgid ""
@@ -941,6 +1020,12 @@ msgstr "Eina di sisteme"
 
 msgid "Component"
 msgstr "Component"
+
+msgid "for all users"
+msgstr "par ducj i utents"
+
+msgid "for this user only"
+msgstr "dome par chest utent"
 
 msgid "Search applications"
 msgstr "Cjate aplicazions"
@@ -1071,6 +1156,13 @@ msgid ""
 msgstr ""
 "Une aplicazion o un ambient di esecuzion a vignarissin di une sorzint "
 "Flatpak fûr de liste uficiâl."
+
+msgid "Unknown built-in Flatpak source."
+msgstr "Sorzint Flatpak integrate sconossude."
+
+msgid ""
+"The personal Flatpak source is disabled or differs from the shipped source."
+msgstr "La sorzint Flatpak personâl e je disativade o e je divierse de sorzint incluse."
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "Il riferiment Flatpak al dopre un URL dal repository no supportât."

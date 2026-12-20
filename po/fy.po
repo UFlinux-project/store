@@ -68,7 +68,9 @@ msgstr "ferfarskhelp fan 'e Winkel starte"
 msgid ""
 "The store's refresh helper stopped before it finished. Its own output says "
 "what it was fetching."
-msgstr "De ferfarskhelp fan 'e Winkel is stoppe foardat er klear wie. Syn eigen útfier seit wat er oan it opheljen wie."
+msgstr ""
+"De ferfarskhelp fan 'e Winkel is stoppe foardat er klear wie. Syn eigen "
+"útfier seit wat er oan it opheljen wie."
 
 msgid "Nothing happened."
 msgstr "Der is neat bard."
@@ -103,7 +105,9 @@ msgstr "Alpine koe de ûndertekening fan it pakket net befêstigje."
 
 msgid ""
 "The bus would not say who is asking, so the refresh cannot run as anybody."
-msgstr "De bus woe net fertelle wa't it frege, dêrom kin de fernijing net as ienige brûker útfierd wurde."
+msgstr ""
+"De bus woe net fertelle wa't it frege, dêrom kin de fernijing net as ienige "
+"brûker útfierd wurde."
 
 msgid "The store's worker stopped while the job was running."
 msgstr "De wurker fan 'e Winkel is stoppe wylst de taak oan 'e gong wie."
@@ -171,6 +175,10 @@ msgstr "byldmateriaal skriuwe"
 
 msgid "publishing artwork"
 msgstr "byldmateriaal publisearje"
+
+#, rust-format
+msgid "Estimated download including dependencies: {size}"
+msgstr "Ferwachte download ynklusyf ôfhinklikheden: {size}"
 
 msgid "Tasks"
 msgstr "Taken"
@@ -375,15 +383,15 @@ msgstr ""
 #, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
-"Install for {location}\n"
+"Install {location}\n"
 "\n"
 "The install may add this repository:\n"
 "{url}"
 msgstr ""
 "Flatpak-tûke {branch}\n"
-"Ynstallearje foar {location}\n"
+"Ynstallearje {location}\n"
 "\n"
-"De ynstallaasje kin dizze repository tafoegje:\n"
+"De ynstallaasje foegjet dit repository miskien ta:\n"
 "{url}"
 
 #, rust-format
@@ -480,6 +488,12 @@ msgstr "Fernij om de katalogus op te bouwen."
 msgid "Apps and Packages"
 msgstr "Apps en Pakketten"
 
+msgid "Fewer categories"
+msgstr "Minder kategoryen"
+
+msgid "More categories"
+msgstr "Meer kategoryen"
+
 msgid "Search installed software"
 msgstr "Sykje nei ynstallearre software"
 
@@ -509,6 +523,12 @@ msgstr "Fuortsmite"
 msgid "Another change is still running."
 msgstr "In oare feroaring is noch altyd oan 'e gang."
 
+msgid "Add this Flatpak source for your user account before installing."
+msgstr "Foegje dit Flatpak-boarne ta foar jo brûkersakcount foardat jo it ynstallearje."
+
+msgid "Updating everything"
+msgstr "Alles wurdt bywurke"
+
 #, rust-format
 msgid "Packages: {reason}"
 msgstr "Pakketten: {reason}"
@@ -533,6 +553,9 @@ msgstr "flatpak: {reason}"
 msgid "Something else is still running."
 msgstr "Iets oars is noch altyd oan 'e gang."
 
+msgid "Refreshing the catalogue"
+msgstr "De katalogus wurdt fernijd"
+
 #, rust-format
 msgid "Adding {url}"
 msgstr "{url} tafoegje"
@@ -552,6 +575,14 @@ msgstr "{name} fuortsmite"
 #, rust-format
 msgid "{name} removed from your own installation"
 msgstr "{name} fuorthelle út jo eigen ynstallaasje"
+
+#, rust-format
+msgid "Enabling {url}"
+msgstr "{url} ynskeakelje"
+
+#, rust-format
+msgid "Disabling {url}"
+msgstr "{url} útskeakelje"
 
 msgid "Could not save preferences."
 msgstr "Foarkarren koe net bewarre wurde."
@@ -610,6 +641,49 @@ msgstr "Systeem"
 
 msgid "Sound and video"
 msgstr "Lûd en video"
+
+msgid "Updating"
+msgstr "Bywurkjen"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Removing"
+msgstr "Fuortsmite"
+
+#, rust-format
+msgid "Installing {name} for this user only"
+msgstr "{name} wurdt allinnich foar dizze brûker ynstallearre"
+
+#, rust-format
+msgid "Updating {name}"
+msgstr "{name} wurdt bywurke"
+
+#, rust-format
+msgid "Updating {name} for this user only"
+msgstr "{name} wurdt allinnich foar dizze brûker bywurke"
+
+#, rust-format
+msgid "Removing {name} for this user only"
+msgstr "{name} wurdt allinnich foar dizze brûker fuortsmiten"
+
+#, rust-format
+msgid "{name} installed for this user only"
+msgstr "{name} ynstallearre allinnich foar dizze brûker"
+
+#, rust-format
+msgid "{name} updated"
+msgstr "{name} bywurke"
+
+#, rust-format
+msgid "{name} updated for this user only"
+msgstr "{name} bywurke allinnich foar dizze brûker"
+
+#, rust-format
+msgid "{name} removed"
+msgstr "{name} fuorthelle"
+
+#, rust-format
+msgid "{name} removed for this user only"
+msgstr "{name} fuorthelle allinnich foar dizze brûker"
 
 #, rust-format
 msgid "The catalogue could not be updated. {reason}"
@@ -900,8 +974,10 @@ msgid "version {version} · {size} to download · {origin}"
 msgstr "ferzje {version} · {size} te downloaden · {origin}"
 
 #, rust-format
-msgid "version {version} · {size} to download · {origin} · {scope}"
-msgstr "ferzje {version} · {size} te downloaden · {origin} · {scope}"
+msgid ""
+"version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
+"add to the download."
+msgstr "ferzje {version} · {size} foar de app · {origin} · {scope}. Runtime-modules kinne de download fergrutsje."
 
 #, rust-format
 msgid ""
@@ -920,6 +996,12 @@ msgstr "Systeemhulpmiddel"
 
 msgid "Component"
 msgstr "Komponent"
+
+msgid "for all users"
+msgstr "foar alle brûkers"
+
+msgid "for this user only"
+msgstr "allinnich foar dizze brûker"
 
 msgid "Search applications"
 msgstr "Sykje programma's"
@@ -1050,6 +1132,13 @@ msgid ""
 msgstr ""
 "In app of runtime soe fan in Flatpak-boarne komme dy't net op 'e offisjele "
 "list stiet."
+
+msgid "Unknown built-in Flatpak source."
+msgstr "Ynboud Flatpak-boarne ûnbekend."
+
+msgid ""
+"The personal Flatpak source is disabled or differs from the shipped source."
+msgstr "It persoanlike Flatpak-boarne is útskeakele of ferskilt fan it meilevere boarne."
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "De Flatpak-ferwizing brûkt in repository-URL dy't net stipe wurdt."

@@ -65,7 +65,9 @@ msgstr "ストアの更新用ヘルパーの開始中"
 msgid ""
 "The store's refresh helper stopped before it finished. Its own output says "
 "what it was fetching."
-msgstr "ストアの更新用ヘルパーが完了する前に停止しました。ヘルパー自身の出力から、何が取得中だったか分かります。"
+msgstr ""
+"ストアの更新用ヘルパーが完了する前に停止しました。ヘルパー自身の出力から、何"
+"が取得中だったか分かります。"
 
 msgid "Nothing happened."
 msgstr "何も起きませんでした。"
@@ -100,7 +102,9 @@ msgstr "Alpine はパッケージの署名を検証できませんでした。"
 
 msgid ""
 "The bus would not say who is asking, so the refresh cannot run as anybody."
-msgstr "バスが呼び出し元を返さなかったため、更新をいずれかのユーザーとして実行できません。"
+msgstr ""
+"バスが呼び出し元を返さなかったため、更新をいずれかのユーザーとして実行できま"
+"せん。"
 
 msgid "The store's worker stopped while the job was running."
 msgstr "ストアのワーカーがタスクの実行中に停止しました。"
@@ -171,6 +175,10 @@ msgstr "アートワークの書き込み中"
 
 msgid "publishing artwork"
 msgstr "アートワークの公開中"
+
+#, rust-format
+msgid "Estimated download including dependencies: {size}"
+msgstr "依存関係を含む推定ダウンロードサイズ: {size}"
 
 msgid "Tasks"
 msgstr "タスク"
@@ -373,15 +381,15 @@ msgstr ""
 #, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
-"Install for {location}\n"
+"Install {location}\n"
 "\n"
 "The install may add this repository:\n"
 "{url}"
 msgstr ""
 "Flatpak ブランチ {branch}\n"
-"{location} にインストール\n"
+"{location}にインストール\n"
 "\n"
-"インストール時にこのリポジトリが追加される場合があります:\n"
+"このインストールで次のリポジトリが追加される場合があります:\n"
 "{url}"
 
 #, rust-format
@@ -478,6 +486,12 @@ msgstr "更新してカタログを作成してください。"
 msgid "Apps and Packages"
 msgstr "アプリとパッケージ"
 
+msgid "Fewer categories"
+msgstr "カテゴリを閉じる"
+
+msgid "More categories"
+msgstr "その他のカテゴリ"
+
 msgid "Search installed software"
 msgstr "インストール済みソフトウェアを検索"
 
@@ -507,6 +521,12 @@ msgstr "削除"
 msgid "Another change is still running."
 msgstr "別の処理がまだ実行中です。"
 
+msgid "Add this Flatpak source for your user account before installing."
+msgstr "インストールする前に、この Flatpak ソースをユーザーアカウントに追加してください。"
+
+msgid "Updating everything"
+msgstr "すべてを更新中"
+
 #, rust-format
 msgid "Packages: {reason}"
 msgstr "パッケージ: {reason}"
@@ -530,6 +550,9 @@ msgstr "flatpak: {reason}"
 msgid "Something else is still running."
 msgstr "別の処理がまだ実行中です。"
 
+msgid "Refreshing the catalogue"
+msgstr "カタログを更新中"
+
 #, rust-format
 msgid "Adding {url}"
 msgstr "{url} を追加中"
@@ -549,6 +572,14 @@ msgstr "{name} を削除中"
 #, rust-format
 msgid "{name} removed from your own installation"
 msgstr "{name} をユーザー側のインストールから削除しました"
+
+#, rust-format
+msgid "Enabling {url}"
+msgstr "{url} を有効化中"
+
+#, rust-format
+msgid "Disabling {url}"
+msgstr "{url} を無効化中"
 
 msgid "Could not save preferences."
 msgstr "設定を保存できませんでした。"
@@ -610,6 +641,50 @@ msgstr "システム"
 
 msgid "Sound and video"
 msgstr "サウンドと動画"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Updating"
+msgstr "更新"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Removing"
+msgstr "削除中"
+
+#, rust-format
+msgid "Installing {name} for this user only"
+msgstr "{name} をこのユーザー専用にインストール中"
+
+#, rust-format
+msgid "Updating {name}"
+msgstr "{name} を更新中"
+
+#, rust-format
+msgid "Updating {name} for this user only"
+msgstr "{name} をこのユーザー専用に更新中"
+
+#, rust-format
+msgid "Removing {name} for this user only"
+msgstr "{name} をこのユーザー専用に削除中"
+
+#, rust-format
+msgid "{name} installed for this user only"
+msgstr "{name} をこのユーザー専用にインストールしました"
+
+#, rust-format
+msgid "{name} updated"
+msgstr "{name} を更新しました"
+
+#, rust-format
+msgid "{name} updated for this user only"
+msgstr "{name} をこのユーザー専用に更新しました"
+
+#, rust-format
+msgid "{name} removed"
+msgstr "{name} を削除しました"
+
+#, rust-format
+msgid "{name} removed for this user only"
+msgstr "{name} をこのユーザー専用に削除しました"
 
 #, rust-format
 msgid "The catalogue could not be updated. {reason}"
@@ -904,8 +979,10 @@ msgid "version {version} · {size} to download · {origin}"
 msgstr "バージョン {version} · ダウンロード量 {size} · {origin}"
 
 #, rust-format
-msgid "version {version} · {size} to download · {origin} · {scope}"
-msgstr "バージョン {version} · ダウンロード量 {size} · {origin} · {scope}"
+msgid ""
+"version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
+"add to the download."
+msgstr "バージョン {version} · アプリ {size} · {origin} · {scope}。ランタイムによりダウンロード量が増えることがあります。"
 
 #, rust-format
 msgid ""
@@ -925,6 +1002,12 @@ msgstr "システム ツール"
 
 msgid "Component"
 msgstr "コンポーネント"
+
+msgid "for all users"
+msgstr "すべてのユーザー用"
+
+msgid "for this user only"
+msgstr "このユーザー専用"
 
 msgid "Search applications"
 msgstr "アプリを検索"
@@ -1050,6 +1133,13 @@ msgid ""
 msgstr ""
 "アプリまたはランタイムが、公式一覧以外の Flatpak ソースから提供されようとして"
 "います。"
+
+msgid "Unknown built-in Flatpak source."
+msgstr "不明な組み込み Flatpak ソースです。"
+
+msgid ""
+"The personal Flatpak source is disabled or differs from the shipped source."
+msgstr "個人用 Flatpak ソースが無効になっているか、同梱されているソースと異なります。"
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "Flatpak 参照は、対応していないリポジトリの URL を使用しています。"

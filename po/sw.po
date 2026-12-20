@@ -68,7 +68,9 @@ msgstr "kuanza msaidizi wa kuonyesha upya wa duka"
 msgid ""
 "The store's refresh helper stopped before it finished. Its own output says "
 "what it was fetching."
-msgstr "Msaidizi wa kuonyesha upya wa duka alisimama kabla ya kumaliza. Matokeo yake yenyewe yanaonyesha alichokuwa anakopaka."
+msgstr ""
+"Msaidizi wa kuonyesha upya wa duka alisimama kabla ya kumaliza. Matokeo yake "
+"yenyewe yanaonyesha alichokuwa anakopaka."
 
 msgid "Nothing happened."
 msgstr "Hakuna kilichotokea."
@@ -103,7 +105,9 @@ msgstr "Alpine haikuweza kuthibitisha saini ya paketi."
 
 msgid ""
 "The bus would not say who is asking, so the refresh cannot run as anybody."
-msgstr "Basi halikusema ni nani anayeomba, kwa hivyo kuonyesha upya hakuweza kutekelezwa kwa mtu yeyote."
+msgstr ""
+"Basi halikusema ni nani anayeomba, kwa hivyo kuonyesha upya hakuweza "
+"kutekelezwa kwa mtu yeyote."
 
 msgid "The store's worker stopped while the job was running."
 msgstr "Mchakato wa duka ulisimama kazi bado ikiendelea."
@@ -172,6 +176,10 @@ msgstr "kuandika picha"
 
 msgid "publishing artwork"
 msgstr "kuchapisha picha"
+
+#, rust-format
+msgid "Estimated download including dependencies: {size}"
+msgstr "Kadirio la upakuaji ikiwa ni pamoja na tegemezi: {size}"
 
 msgid "Tasks"
 msgstr "Kazi"
@@ -376,15 +384,15 @@ msgstr ""
 #, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
-"Install for {location}\n"
+"Install {location}\n"
 "\n"
 "The install may add this repository:\n"
 "{url}"
 msgstr ""
 "Tawi la Flatpak {branch}\n"
-"Sakinisha kwa {location}\n"
+"Sakinisha {location}\n"
 "\n"
-"Usakinishaji unaweza kuongeza hazina hii:\n"
+"Usakinishaji huu unaweza kuongeza hifadhidata hii:\n"
 "{url}"
 
 #, rust-format
@@ -480,6 +488,12 @@ msgstr "Onyesha upya ili kujenga katalogi."
 msgid "Apps and Packages"
 msgstr "Programu na Paketi"
 
+msgid "Fewer categories"
+msgstr "Makundi machache"
+
+msgid "More categories"
+msgstr "Makundi zaidi"
+
 msgid "Search installed software"
 msgstr "Tafuta programu zilizowekwa"
 
@@ -507,6 +521,12 @@ msgstr "Ondoa"
 msgid "Another change is still running."
 msgstr "Mabadiliko mengine bado yanaendelea."
 
+msgid "Add this Flatpak source for your user account before installing."
+msgstr "Ongeza chanzo hiki cha Flatpak kwa akaunti yako ya mtumiaji kabla ya kusakinisha."
+
+msgid "Updating everything"
+msgstr "Inasasisha kila kitu"
+
 #, rust-format
 msgid "Packages: {reason}"
 msgstr "Vifurushi: {reason}"
@@ -531,6 +551,9 @@ msgstr "flatpak: {reason}"
 msgid "Something else is still running."
 msgstr "Kitu kingine bado kinaendelea."
 
+msgid "Refreshing the catalogue"
+msgstr "Inasasisha katalogi"
+
 #, rust-format
 msgid "Adding {url}"
 msgstr "Inaongeza {url}"
@@ -550,6 +573,14 @@ msgstr "Inaondoa {name}"
 #, rust-format
 msgid "{name} removed from your own installation"
 msgstr "{name} imeondolewa kwenye usakinishaji wako binafsi"
+
+#, rust-format
+msgid "Enabling {url}"
+msgstr "Inawasha {url}"
+
+#, rust-format
+msgid "Disabling {url}"
+msgstr "Inazima {url}"
 
 msgid "Could not save preferences."
 msgstr "Haikuwezekana huhifadhi mapendeleo."
@@ -609,6 +640,48 @@ msgstr "Mfumo"
 
 msgid "Sound and video"
 msgstr "Sauti na video"
+
+msgid "Updating"
+msgstr "Kusasisha"
+
+msgid "Removing"
+msgstr "Inaondoa"
+
+#, rust-format
+msgid "Installing {name} for this user only"
+msgstr "Kuweka {name} kwa mtumiaji huyu pekee"
+
+#, rust-format
+msgid "Updating {name}"
+msgstr "Inasasisha {name}"
+
+#, rust-format
+msgid "Updating {name} for this user only"
+msgstr "Inasasisha {name} kwa mtumiaji huyu pekee"
+
+#, rust-format
+msgid "Removing {name} for this user only"
+msgstr "Inaondoa {name} kwa mtumiaji huyu pekee"
+
+#, rust-format
+msgid "{name} installed for this user only"
+msgstr "{name} kimewekwa kwa mtumiaji huyu pekee"
+
+#, rust-format
+msgid "{name} updated"
+msgstr "{name} imesasishwa"
+
+#, rust-format
+msgid "{name} updated for this user only"
+msgstr "{name} imesasishwa kwa mtumiaji huyu pekee"
+
+#, rust-format
+msgid "{name} removed"
+msgstr "{name} imeondolewa"
+
+#, rust-format
+msgid "{name} removed for this user only"
+msgstr "{name} imeondolewa kwa mtumiaji huyu pekee"
 
 #, rust-format
 msgid "The catalogue could not be updated. {reason}"
@@ -905,8 +978,10 @@ msgid "version {version} · {size} to download · {origin}"
 msgstr "toleo {version} · {size} la kupakua · {origin}"
 
 #, rust-format
-msgid "version {version} · {size} to download · {origin} · {scope}"
-msgstr "toleo {version} · {size} la kupakua · {origin} · {scope}"
+msgid ""
+"version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
+"add to the download."
+msgstr "toleo {version} · {size} kwa programu · {origin} · {scope}. Runtimes zinaweza kuongeza upakuaji."
 
 #, rust-format
 msgid ""
@@ -925,6 +1000,12 @@ msgstr "Zana ya mfumo"
 
 msgid "Component"
 msgstr "Kipengele"
+
+msgid "for all users"
+msgstr "kwa watumiaji wote"
+
+msgid "for this user only"
+msgstr "kwa mtumiaji huyu pekee"
 
 msgid "Search applications"
 msgstr "Tafuta programu"
@@ -1055,6 +1136,13 @@ msgid ""
 msgstr ""
 "Programu au mazingira ya utekelezaji yangekutoka chanzo cha Flatpak nje ya "
 "orodha rasmi."
+
+msgid "Unknown built-in Flatpak source."
+msgstr "Chanzo kilichojengwa ndani cha Flatpak haujulikani."
+
+msgid ""
+"The personal Flatpak source is disabled or differs from the shipped source."
+msgstr "Chanzo binafsi cha Flatpak kimezimwa au kinatofautiana na chanzo kilichojumuishwa."
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "Rejea ya Flatpak inatumia URL ya hifadhidata ambayo haiungwi mkono."

@@ -66,7 +66,9 @@ msgstr "дэлгүүрийн шинэчлэгч туслахыг эхлүүлэ�
 msgid ""
 "The store's refresh helper stopped before it finished. Its own output says "
 "what it was fetching."
-msgstr "Дэлгүүрийн шинэчлэгч туслах дуусахаас нь өмнө зогссон. Юуг татаж байсныг өөрийн гаргасан мэдээлэл нь харуулна."
+msgstr ""
+"Дэлгүүрийн шинэчлэгч туслах дуусахаас нь өмнө зогссон. Юуг татаж байсныг "
+"өөрийн гаргасан мэдээлэл нь харуулна."
 
 msgid "Nothing happened."
 msgstr "Юу ч болоогүй."
@@ -101,7 +103,9 @@ msgstr "Alpine пакетийн гарын үсгийг баталгаажуул
 
 msgid ""
 "The bus would not say who is asking, so the refresh cannot run as anybody."
-msgstr "Хэн хүсэлт гаргаж байгааг бас мэдээлээгүй тул шинэчлэлтийг ямар нэг хэрэглэгчийн нэрээр гүйцэтгэх боломжгүй."
+msgstr ""
+"Хэн хүсэлт гаргаж байгааг бас мэдээлээгүй тул шинэчлэлтийг ямар нэг "
+"хэрэглэгчийн нэрээр гүйцэтгэх боломжгүй."
 
 msgid "The store's worker stopped while the job was running."
 msgstr "Дэлгүүрийн процесс ажил явагдаж байх үед зогссон."
@@ -170,6 +174,10 @@ msgstr "дүрс бичих"
 
 msgid "publishing artwork"
 msgstr "дүрс нийтлэх"
+
+#, rust-format
+msgid "Estimated download including dependencies: {size}"
+msgstr "Орлуулгуудыг багтаасан таамаглаж буй татах хэмжээ: {size}"
 
 msgid "Tasks"
 msgstr "Даалгаврууд"
@@ -371,13 +379,13 @@ msgstr ""
 #, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
-"Install for {location}\n"
+"Install {location}\n"
 "\n"
 "The install may add this repository:\n"
 "{url}"
 msgstr ""
 "Flatpak салбар {branch}\n"
-"{location}-д суулгах\n"
+"{location} суулгах\n"
 "\n"
 "Суулгалтаар энэ агуулах нэмэгдэж болно:\n"
 "{url}"
@@ -474,6 +482,12 @@ msgstr "Каталог үүсгэхийн тулд шинэчилнэ үү."
 msgid "Apps and Packages"
 msgstr "Аппууд ба пакетууд"
 
+msgid "Fewer categories"
+msgstr "Цөөн ангилал"
+
+msgid "More categories"
+msgstr "Илүү ангилал"
+
 msgid "Search installed software"
 msgstr "Суулгасан програмууд хайх"
 
@@ -500,6 +514,12 @@ msgstr "Устгах"
 msgid "Another change is still running."
 msgstr "Өөр нэг өөрчлөлт одоо ч явагдаж байна."
 
+msgid "Add this Flatpak source for your user account before installing."
+msgstr "Суулгахаас өмнө энэхүү Flatpak эх сурвалжийг хэрэглэгчийн бүртгэлдээ нэмнэ үү."
+
+msgid "Updating everything"
+msgstr "Бүх зүйлийг шинэчилж байна"
+
 #, rust-format
 msgid "Packages: {reason}"
 msgstr "Багцууд: {reason}"
@@ -524,6 +544,9 @@ msgstr "flatpak: {reason}"
 msgid "Something else is still running."
 msgstr "Өөр нэг зүйл одоо ч ажиллаж байна."
 
+msgid "Refreshing the catalogue"
+msgstr "Каталоги шинэчлэгдэж байна"
+
 #, rust-format
 msgid "Adding {url}"
 msgstr "{url} нэмж байна"
@@ -543,6 +566,14 @@ msgstr "{name}-г устгаж байна"
 #, rust-format
 msgid "{name} removed from your own installation"
 msgstr "{name} таны хувийн суулгалтаас устгагдлаа"
+
+#, rust-format
+msgid "Enabling {url}"
+msgstr "{url}-г идэвхжүүлж байна"
+
+#, rust-format
+msgid "Disabling {url}"
+msgstr "{url}-г идэвхгүй болгож байна"
 
 msgid "Could not save preferences."
 msgstr "Сонголтуудыг хадгалах боломжгүй боллоо."
@@ -600,6 +631,48 @@ msgstr "Систем"
 
 msgid "Sound and video"
 msgstr "Дуу ба видео"
+
+msgid "Updating"
+msgstr "Шинэчлэх"
+
+msgid "Removing"
+msgstr "Устгаж байна"
+
+#, rust-format
+msgid "Installing {name} for this user only"
+msgstr "{name}-г зөвхөн энэ хэрэглэгчид суулгаж байна"
+
+#, rust-format
+msgid "Updating {name}"
+msgstr "{name}-г шинэчилж байна"
+
+#, rust-format
+msgid "Updating {name} for this user only"
+msgstr "{name}-г зөвхөн энэ хэрэглэгчид шинэчилж байна"
+
+#, rust-format
+msgid "Removing {name} for this user only"
+msgstr "{name}-г зөвхөн энэ хэрэглэгчээс устгаж байна"
+
+#, rust-format
+msgid "{name} installed for this user only"
+msgstr "{name} зөвхөн энэ хэрэглэгчид суугдлаа"
+
+#, rust-format
+msgid "{name} updated"
+msgstr "{name} шинэчлэгдлээ"
+
+#, rust-format
+msgid "{name} updated for this user only"
+msgstr "{name} зөвхөн энэ хэрэглэгчид шинэчлэгдлээ"
+
+#, rust-format
+msgid "{name} removed"
+msgstr "{name} устгагдлаа"
+
+#, rust-format
+msgid "{name} removed for this user only"
+msgstr "{name} зөвхөн энэ хэрэглэгчээс устгагдлаа"
 
 #, rust-format
 msgid "The catalogue could not be updated. {reason}"
@@ -890,8 +963,10 @@ msgid "version {version} · {size} to download · {origin}"
 msgstr "хувилбар {version} · татах {size} · {origin}"
 
 #, rust-format
-msgid "version {version} · {size} to download · {origin} · {scope}"
-msgstr "хувилбар {version} · татах {size} · {origin} · {scope}"
+msgid ""
+"version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
+"add to the download."
+msgstr "хувилбар {version} · {size} апп-д · {origin} · {scope}. Рантаймүүд татах хэмжээг нэмж болно."
 
 #, rust-format
 msgid ""
@@ -909,6 +984,12 @@ msgstr "Системийн хэрэгсэл"
 
 msgid "Component"
 msgstr "Бүрэлдэхүүн"
+
+msgid "for all users"
+msgstr "бүх хэрэглэгчид"
+
+msgid "for this user only"
+msgstr "зөвхөн энэ хэрэглэгчид"
 
 msgid "Search applications"
 msgstr "Аппликейшнуудыг хай"
@@ -1036,6 +1117,13 @@ msgid ""
 msgstr ""
 "Апп эсвэл ажиллах орчин албан ёсны жагсаалтын гаднах Flatpak эх сурвалжаас "
 "ирэхээр байна."
+
+msgid "Unknown built-in Flatpak source."
+msgstr "Үл мэдэгдэх багтсан Flatpak эх сурвалж."
+
+msgid ""
+"The personal Flatpak source is disabled or differs from the shipped source."
+msgstr "Хувийн Flatpak эх сурвалж идэвхгүй эсвэл багцад буй эх сурвалжаасаа ялгаатай."
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "Энэ Flatpak лавлагаа дэмжигдээгүй репозиторийн URL ашиглаж байна."

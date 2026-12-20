@@ -65,7 +65,9 @@ msgstr "запуск засобу оновлення магазину"
 msgid ""
 "The store's refresh helper stopped before it finished. Its own output says "
 "what it was fetching."
-msgstr "Засіб оновлення магазину зупинився, не завершивши роботу. Його власне виведення показує, що саме він отримував."
+msgstr ""
+"Засіб оновлення магазину зупинився, не завершивши роботу. Його власне "
+"виведення показує, що саме він отримував."
 
 msgid "Nothing happened."
 msgstr "Нічого не сталося."
@@ -100,7 +102,9 @@ msgstr "Alpine не змогла перевірити підпис пакета.
 
 msgid ""
 "The bus would not say who is asking, so the refresh cannot run as anybody."
-msgstr "Шина не повідомила, хто надіслав запит, тому оновлення не можна виконати від імені жодного користувача."
+msgstr ""
+"Шина не повідомила, хто надіслав запит, тому оновлення не можна виконати від "
+"імені жодного користувача."
 
 msgid "The store's worker stopped while the job was running."
 msgstr "Робочий процес магазину зупинився під час виконання завдання."
@@ -170,6 +174,10 @@ msgstr "запис зображень"
 
 msgid "publishing artwork"
 msgstr "оприлюднення зображень"
+
+#, rust-format
+msgid "Estimated download including dependencies: {size}"
+msgstr "Очікуване завантаження із залежностями: {size}"
 
 msgid "Tasks"
 msgstr "Завдання"
@@ -373,15 +381,15 @@ msgstr ""
 #, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
-"Install for {location}\n"
+"Install {location}\n"
 "\n"
 "The install may add this repository:\n"
 "{url}"
 msgstr ""
 "Гілка Flatpak {branch}\n"
-"Встановити для {location}\n"
+"Встановити {location}\n"
 "\n"
-"Під час встановлення може бути додано цей репозиторій:\n"
+"Під час встановлення може бути додано це сховище:\n"
 "{url}"
 
 #, rust-format
@@ -478,6 +486,12 @@ msgstr "Оновіть, щоб зібрати каталог."
 msgid "Apps and Packages"
 msgstr "Програми та пакети"
 
+msgid "Fewer categories"
+msgstr "Менше категорій"
+
+msgid "More categories"
+msgstr "Більше категорій"
+
 msgid "Search installed software"
 msgstr "Пошук встановлених програм"
 
@@ -506,6 +520,12 @@ msgstr "Вилучити"
 msgid "Another change is still running."
 msgstr "Інша зміна все ще виконується."
 
+msgid "Add this Flatpak source for your user account before installing."
+msgstr "Додайте це джерело Flatpak для свого облікового запису перед встановленням."
+
+msgid "Updating everything"
+msgstr "Оновлення усього"
+
 #, rust-format
 msgid "Packages: {reason}"
 msgstr "Пакунки: {reason}"
@@ -531,6 +551,9 @@ msgstr "flatpak: {reason}"
 msgid "Something else is still running."
 msgstr "Щось інше все ще виконується."
 
+msgid "Refreshing the catalogue"
+msgstr "Оновлення каталогу"
+
 #, rust-format
 msgid "Adding {url}"
 msgstr "Додавання {url}"
@@ -550,6 +573,14 @@ msgstr "Вилучення {name}"
 #, rust-format
 msgid "{name} removed from your own installation"
 msgstr "{name} вилучено з вашого особистого встановлення"
+
+#, rust-format
+msgid "Enabling {url}"
+msgstr "Увімкнення {url}"
+
+#, rust-format
+msgid "Disabling {url}"
+msgstr "Вимкнення {url}"
 
 msgid "Could not save preferences."
 msgstr "Не вдалося зберегти параметри."
@@ -611,6 +642,50 @@ msgstr "Система"
 
 msgid "Sound and video"
 msgstr "Звук і відео"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Updating"
+msgstr "Оновлення"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Removing"
+msgstr "Вилучення"
+
+#, rust-format
+msgid "Installing {name} for this user only"
+msgstr "Встановлення {name} лише для цього користувача"
+
+#, rust-format
+msgid "Updating {name}"
+msgstr "Оновлення {name}"
+
+#, rust-format
+msgid "Updating {name} for this user only"
+msgstr "Оновлення {name} лише для цього користувача"
+
+#, rust-format
+msgid "Removing {name} for this user only"
+msgstr "Вилучення {name} лише для цього користувача"
+
+#, rust-format
+msgid "{name} installed for this user only"
+msgstr "{name} встановлено лише для цього користувача"
+
+#, rust-format
+msgid "{name} updated"
+msgstr "{name} оновлено"
+
+#, rust-format
+msgid "{name} updated for this user only"
+msgstr "{name} оновлено лише для цього користувача"
+
+#, rust-format
+msgid "{name} removed"
+msgstr "{name} вилучено"
+
+#, rust-format
+msgid "{name} removed for this user only"
+msgstr "{name} вилучено лише для цього користувача"
 
 #, rust-format
 msgid "The catalogue could not be updated. {reason}"
@@ -912,8 +987,10 @@ msgid "version {version} · {size} to download · {origin}"
 msgstr "версія {version} · завантажити {size} · {origin}"
 
 #, rust-format
-msgid "version {version} · {size} to download · {origin} · {scope}"
-msgstr "версія {version} · завантажити {size} · {origin} · {scope}"
+msgid ""
+"version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
+"add to the download."
+msgstr "версія {version} · {size} для програми · {origin} · {scope}. Середовища виконання можуть збільшити обсяг завантаження."
 
 #, rust-format
 msgid ""
@@ -931,6 +1008,12 @@ msgstr "Системна утиліта"
 
 msgid "Component"
 msgstr "Компонент"
+
+msgid "for all users"
+msgstr "для всіх користувачів"
+
+msgid "for this user only"
+msgstr "лише для цього користувача"
 
 msgid "Search applications"
 msgstr "Пошук програм"
@@ -1061,6 +1144,13 @@ msgid ""
 msgstr ""
 "Програма або середовище виконання походитиме з джерела Flatpak поза "
 "офіційним списком."
+
+msgid "Unknown built-in Flatpak source."
+msgstr "Невідоме вбудоване джерело Flatpak."
+
+msgid ""
+"The personal Flatpak source is disabled or differs from the shipped source."
+msgstr "Особисте джерело Flatpak вимкнено або воно відрізняється від наданого джерела."
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "Посилання Flatpak використовує URL сховища, який не підтримується."

@@ -67,7 +67,9 @@ msgstr "asenker n tallalt n usmel n uneggaru"
 msgid ""
 "The store's refresh helper stopped before it finished. Its own output says "
 "what it was fetching."
-msgstr "Tallalt n usmel n uneggaru tfuk uqbel ad temmed. Ayen i d-teffɣen yin-d acu i tella tettwi."
+msgstr ""
+"Tallalt n usmel n uneggaru tfuk uqbel ad temmed. Ayen i d-teffɣen yin-d acu "
+"i tella tettwi."
 
 msgid "Nothing happened."
 msgstr "Ur yeḍri wacḥu."
@@ -102,7 +104,9 @@ msgstr "Alpine ur izmir ara ad isenqed signature n upakis."
 
 msgid ""
 "The bus would not say who is asking, so the refresh cannot run as anybody."
-msgstr "Ubasuṣ ur d-inni ara anwa i yesutren, dɣa usmel ur izmir ara ad iddu am yal aseqdac."
+msgstr ""
+"Ubasuṣ ur d-inni ara anwa i yesutren, dɣa usmel ur izmir ara ad iddu am yal "
+"aseqdac."
 
 msgid "The store's worker stopped while the job was running."
 msgstr "Amahal n uneggaru yeḥbes mi yella uɣawas itteddu."
@@ -170,6 +174,10 @@ msgstr "tirra n tignawin"
 
 msgid "publishing artwork"
 msgstr "asuffeɣ n tignawin"
+
+#, rust-format
+msgid "Estimated download including dependencies: {size}"
+msgstr "Asader ittwaxnan akked yizugaren: {size}"
 
 msgid "Tasks"
 msgstr "Kompiti"
@@ -372,13 +380,13 @@ msgstr ""
 #, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
-"Install for {location}\n"
+"Install {location}\n"
 "\n"
 "The install may add this repository:\n"
 "{url}"
 msgstr ""
 "Agcum Flatpak {branch}\n"
-"Sebded i {location}\n"
+"Sebded {location}\n"
 "\n"
 "Asbeded izmer ad yernu akabar-a:\n"
 "{url}"
@@ -478,6 +486,12 @@ msgstr "Aleed akken ad yebnu uzigzawal."
 msgid "Apps and Packages"
 msgstr "Applikazzjonijiet u Paketti"
 
+msgid "Fewer categories"
+msgstr "Drus n kategoriji"
+
+msgid "More categories"
+msgstr "Aṭas n kategoriji"
+
 msgid "Search installed software"
 msgstr "Nadi aɣawas yettwasebdren"
 
@@ -506,6 +520,12 @@ msgstr "Kkes"
 msgid "Another change is still running."
 msgstr "Bidla oħra għadha għaddejja."
 
+msgid "Add this Flatpak source for your user account before installing."
+msgstr "Rnu aɣbalu Flatpak-a i umuɣ n useqdac-ik send usebded."
+
+msgid "Updating everything"
+msgstr "Aġġorn n krayellan"
+
 #, rust-format
 msgid "Packages: {reason}"
 msgstr "Ipakisen: {reason}"
@@ -530,6 +550,9 @@ msgstr "flatpak: {reason}"
 msgid "Something else is still running."
 msgstr "Xi ħaġa oħra għadha għaddejja."
 
+msgid "Refreshing the catalogue"
+msgstr "Asmiren n uzigzawal"
+
 #, rust-format
 msgid "Adding {url}"
 msgstr "Terni n {url}"
@@ -549,6 +572,14 @@ msgstr "Tukkes n {name}"
 #, rust-format
 msgid "{name} removed from your own installation"
 msgstr "{name} yettwakkes seg usebded-ik"
+
+#, rust-format
+msgid "Enabling {url}"
+msgstr "Armed n {url}"
+
+#, rust-format
+msgid "Disabling {url}"
+msgstr "Urmid n {url}"
 
 msgid "Could not save preferences."
 msgstr "Ma daretx nsejjer il-preferenzi."
@@ -609,6 +640,50 @@ msgstr "Anagraw"
 
 msgid "Sound and video"
 msgstr "Ħoss u vidjo"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Updating"
+msgstr "Aġġornament"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Removing"
+msgstr "Tukkes"
+
+#, rust-format
+msgid "Installing {name} for this user only"
+msgstr "Asbeded n {name} i useqdac-a kan"
+
+#, rust-format
+msgid "Updating {name}"
+msgstr "Aġġorn n {name}"
+
+#, rust-format
+msgid "Updating {name} for this user only"
+msgstr "Aġġorn n {name} i useqdac-a kan"
+
+#, rust-format
+msgid "Removing {name} for this user only"
+msgstr "Tukkes n {name} i useqdac-a kan"
+
+#, rust-format
+msgid "{name} installed for this user only"
+msgstr "{name} yettwasebded i useqdac-a kan"
+
+#, rust-format
+msgid "{name} updated"
+msgstr "{name} yettwaġgorn"
+
+#, rust-format
+msgid "{name} updated for this user only"
+msgstr "{name} yettwaġgorn i useqdac-a kan"
+
+#, rust-format
+msgid "{name} removed"
+msgstr "{name} yettwakkes"
+
+#, rust-format
+msgid "{name} removed for this user only"
+msgstr "{name} yettwakkes i useqdac-a kan"
 
 #, rust-format
 msgid "The catalogue could not be updated. {reason}"
@@ -910,8 +985,10 @@ msgid "version {version} · {size} to download · {origin}"
 msgstr "version {version} · {size} i sader · {origin}"
 
 #, rust-format
-msgid "version {version} · {size} to download · {origin} · {scope}"
-msgstr "version {version} · {size} i sader · {origin} · {scope}"
+msgid ""
+"version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
+"add to the download."
+msgstr "lqem {version} · {size} i usnas · {origin} · {scope}. Imsuddsen zemren ad rnum ɣef uṣader."
 
 #, rust-format
 msgid ""
@@ -929,6 +1006,12 @@ msgstr "Afecku n unagraw"
 
 msgid "Component"
 msgstr "Ibudder"
+
+msgid "for all users"
+msgstr "i wiseqdacen akk"
+
+msgid "for this user only"
+msgstr "i useqdac-a kan"
 
 msgid "Search applications"
 msgstr "Fittex applikazzjonijiet"
@@ -1056,6 +1139,13 @@ msgstr ""
 msgid ""
 "An app or runtime would come from a Flatpak source outside the official list."
 msgstr "Asnas neɣ runtime ad d-yekka s aɣbalu Flatpak senneɣ lista unṣib."
+
+msgid "Unknown built-in Flatpak source."
+msgstr "Aɣbalu Flatpak alammas ur nettwassin ara."
+
+msgid ""
+"The personal Flatpak source is disabled or differs from the shipped source."
+msgstr "Aɣbalu Flatpak uṭṭib ur irmid ara neɣ yegmeḍ ɣef uɣbalu yettwaznen."
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "Referenza n Flatpak tsenmar URL n ucabar ur yettusferken ara."

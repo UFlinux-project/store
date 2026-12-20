@@ -65,7 +65,9 @@ msgstr "მაღაზიის განმახლებელი დამ�
 msgid ""
 "The store's refresh helper stopped before it finished. Its own output says "
 "what it was fetching."
-msgstr "მაღაზიის განმახლებელი დამხმარე პროგრამა დასრულებამდე შეწყდა. მისივე შეტყობინებებიდან ჩანს, რას იღებდა."
+msgstr ""
+"მაღაზიის განმახლებელი დამხმარე პროგრამა დასრულებამდე შეწყდა. მისივე "
+"შეტყობინებებიდან ჩანს, რას იღებდა."
 
 msgid "Nothing happened."
 msgstr "არაფერი მოხდა."
@@ -100,7 +102,9 @@ msgstr "Alpine-მა ვერ დაადასტურა პაკეტ�
 
 msgid ""
 "The bus would not say who is asking, so the refresh cannot run as anybody."
-msgstr "ბუსმა არ თქვა, ვინ ითხოვს, ამიტომ განახლება რომელიმე მომხმარებლად ვერ გაეშვება."
+msgstr ""
+"ბუსმა არ თქვა, ვინ ითხოვს, ამიტომ განახლება რომელიმე მომხმარებლად ვერ "
+"გაეშვება."
 
 msgid "The store's worker stopped while the job was running."
 msgstr "მაღაზიის პროცესი დავალების შესრულებისას შეწყდა."
@@ -170,6 +174,10 @@ msgstr "გრაფიკის ჩაწერა"
 
 msgid "publishing artwork"
 msgstr "გრაფიკის გამოქვეყნება"
+
+#, rust-format
+msgid "Estimated download including dependencies: {size}"
+msgstr "დაახლოებითი ჩამოსატვირთი მოცულობა დამოკიდებულებებით: {size}"
 
 msgid "Tasks"
 msgstr "დავალებები"
@@ -374,13 +382,13 @@ msgstr ""
 #, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
-"Install for {location}\n"
+"Install {location}\n"
 "\n"
 "The install may add this repository:\n"
 "{url}"
 msgstr ""
 "Flatpak ტოტი {branch}\n"
-"დაყენება: {location}\n"
+"დაყენება {location}\n"
 "\n"
 "დაყენებამ შეიძლება ეს საწყობიც დაამატოს:\n"
 "{url}"
@@ -477,6 +485,12 @@ msgstr "განაახლეთ კატალოგის შესად�
 msgid "Apps and Packages"
 msgstr "აპლიკაციები და პაკეტები"
 
+msgid "Fewer categories"
+msgstr "ნაკლები კატეგორია"
+
+msgid "More categories"
+msgstr "მეტი კატეგორია"
+
 msgid "Search installed software"
 msgstr "დაყენებული პროგრამების ძიება"
 
@@ -505,6 +519,12 @@ msgstr "წაშლა"
 msgid "Another change is still running."
 msgstr "სხვა ცვლილება ჯერ კიდევ მიმდინარეობს."
 
+msgid "Add this Flatpak source for your user account before installing."
+msgstr "დაამატეთ ეს Flatpak წყარო თქვენს მომხმარებლის ანგარიშს დაყენებამდე."
+
+msgid "Updating everything"
+msgstr "ყველაფრის განახლება"
+
 #, rust-format
 msgid "Packages: {reason}"
 msgstr "პაკეტები: {reason}"
@@ -529,6 +549,9 @@ msgstr "flatpak: {reason}"
 msgid "Something else is still running."
 msgstr "სხვა რამ ჯერ კიდევ მიმდინარეობს."
 
+msgid "Refreshing the catalogue"
+msgstr "კატალოგის განახლება"
+
 #, rust-format
 msgid "Adding {url}"
 msgstr "{url}-ის დამატება"
@@ -548,6 +571,14 @@ msgstr "{name}-ის ამოღება"
 #, rust-format
 msgid "{name} removed from your own installation"
 msgstr "{name} ამოღებულია თქვენი პირადი ინსტალიაციიდან"
+
+#, rust-format
+msgid "Enabling {url}"
+msgstr "{url}-ის ჩართვა"
+
+#, rust-format
+msgid "Disabling {url}"
+msgstr "{url}-ის გამორთვა"
 
 msgid "Could not save preferences."
 msgstr "პარამეტრების შენახვა ვერ მოხერხდა."
@@ -608,6 +639,50 @@ msgstr "სისტემა"
 
 msgid "Sound and video"
 msgstr "ხმაური და ვიდეო"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Updating"
+msgstr "განახლება"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Removing"
+msgstr "ამოღება"
+
+#, rust-format
+msgid "Installing {name} for this user only"
+msgstr "{name}-ის დაყენება მხოლოდ ამ მომხმარებლისთვის"
+
+#, rust-format
+msgid "Updating {name}"
+msgstr "{name}-ის განახლება"
+
+#, rust-format
+msgid "Updating {name} for this user only"
+msgstr "{name}-ის განახლება მხოლოდ ამ მომხმარებლისთვის"
+
+#, rust-format
+msgid "Removing {name} for this user only"
+msgstr "{name}-ის ამოღება მხოლოდ ამ მომხმარებლისთვის"
+
+#, rust-format
+msgid "{name} installed for this user only"
+msgstr "{name} დაყენებულია მხოლოდ ამ მომხმარებლისთვის"
+
+#, rust-format
+msgid "{name} updated"
+msgstr "{name} განახლებულია"
+
+#, rust-format
+msgid "{name} updated for this user only"
+msgstr "{name} განახლებულია მხოლოდ ამ მომხმარებლისთვის"
+
+#, rust-format
+msgid "{name} removed"
+msgstr "{name} ამოღებულია"
+
+#, rust-format
+msgid "{name} removed for this user only"
+msgstr "{name} ამოღებულია მხოლოდ ამ მომხმარებლისთვის"
 
 #, rust-format
 msgid "The catalogue could not be updated. {reason}"
@@ -903,8 +978,10 @@ msgid "version {version} · {size} to download · {origin}"
 msgstr "ვერსია {version} · {size} ჩამოსასვლელი · {origin}"
 
 #, rust-format
-msgid "version {version} · {size} to download · {origin} · {scope}"
-msgstr "ვერსია {version} · {size} ჩამოსასვლელი · {origin} · {scope}"
+msgid ""
+"version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
+"add to the download."
+msgstr "ვერსია {version} · {size} აპლიკაციისთვის · {origin} · {scope}. გაშვების გარემოებამ შეიძლება გაზარდოს ჩამოსატვირთი."
 
 #, rust-format
 msgid ""
@@ -922,6 +999,12 @@ msgstr "სისტემის ხელსაწყო"
 
 msgid "Component"
 msgstr "კომპონენტი"
+
+msgid "for all users"
+msgstr "ყველა მომხმარებლისთვის"
+
+msgid "for this user only"
+msgstr "მხოლოდ ამ მომხმარებლისთვის"
 
 msgid "Search applications"
 msgstr "აპლიკაციების ძიება"
@@ -1050,6 +1133,13 @@ msgid ""
 msgstr ""
 "აპლიკაცია ან runtime ოფიციალური სიის გარეთ მყოფი Flatpak-ის წყაროდან "
 "მოვიდოდა."
+
+msgid "Unknown built-in Flatpak source."
+msgstr "უცნობი ჩაშენებული Flatpak წყარო."
+
+msgid ""
+"The personal Flatpak source is disabled or differs from the shipped source."
+msgstr "პირადი Flatpak წყარო გამორთულია ან განსხვავდება შეფუთული წყაროსგან."
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "Flatpak-ის მითითება მხარდაუჭერელ რეპოზიტორიის URL-ს იყენებს."

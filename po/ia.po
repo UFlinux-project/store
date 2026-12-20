@@ -68,7 +68,9 @@ msgstr "initio del adjutor de refrescamento de Negocio"
 msgid ""
 "The store's refresh helper stopped before it finished. Its own output says "
 "what it was fetching."
-msgstr "Le adjutor de refrescamento de Negocio ha cessate ante de finir. Su proprie output dice lo que illo retracteva."
+msgstr ""
+"Le adjutor de refrescamento de Negocio ha cessate ante de finir. Su proprie "
+"output dice lo que illo retracteva."
 
 msgid "Nothing happened."
 msgstr "Nihil ha occurrite."
@@ -103,10 +105,13 @@ msgstr "Alpine non ha potite verificar le signature del pacchetto."
 
 msgid ""
 "The bus would not say who is asking, so the refresh cannot run as anybody."
-msgstr "Le bus non ha volite dicir qui face le request, dunque le refrescamento non pote functionar como alcun usator."
+msgstr ""
+"Le bus non ha volite dicir qui face le request, dunque le refrescamento non "
+"pote functionar como alcun usator."
 
 msgid "The store's worker stopped while the job was running."
-msgstr "Le travaliator de Negocio ha cessate durante que le tacho se executava."
+msgstr ""
+"Le travaliator de Negocio ha cessate durante que le tacho se executava."
 
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
@@ -172,6 +177,10 @@ msgstr "scriptura del imagines"
 
 msgid "publishing artwork"
 msgstr "publication del imagines"
+
+#, rust-format
+msgid "Estimated download including dependencies: {size}"
+msgstr "Discarga estimate includente dependentias: {size}"
 
 msgid "Tasks"
 msgstr "Tascas"
@@ -377,13 +386,13 @@ msgstr ""
 #, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
-"Install for {location}\n"
+"Install {location}\n"
 "\n"
 "The install may add this repository:\n"
 "{url}"
 msgstr ""
 "Ramo Flatpak {branch}\n"
-"Installar pro {location}\n"
+"Installar {location}\n"
 "\n"
 "Le installation pote adder iste repositorio:\n"
 "{url}"
@@ -485,6 +494,12 @@ msgstr "Actualisa pro construer le catalogo."
 msgid "Apps and Packages"
 msgstr "Applicationes e pacchettos"
 
+msgid "Fewer categories"
+msgstr "Minus categorias"
+
+msgid "More categories"
+msgstr "Plus categorias"
+
 msgid "Search installed software"
 msgstr "Cercar software installate"
 
@@ -514,6 +529,12 @@ msgstr "Remover"
 msgid "Another change is still running."
 msgstr "Un altere modification es ancora in execution."
 
+msgid "Add this Flatpak source for your user account before installing."
+msgstr "Adde iste fonte Flatpak a tu conto de usator ante de installar."
+
+msgid "Updating everything"
+msgstr "Actualisation de toto"
+
 #, rust-format
 msgid "Packages: {reason}"
 msgstr "Pacchettos: {reason}"
@@ -538,6 +559,9 @@ msgstr "flatpak: {reason}"
 msgid "Something else is still running."
 msgstr "Alcun altere cosa es ancora in execution."
 
+msgid "Refreshing the catalogue"
+msgstr "Actualisation del catalogo"
+
 #, rust-format
 msgid "Adding {url}"
 msgstr "Addition de {url}"
@@ -557,6 +581,14 @@ msgstr "Remotion de {name}"
 #, rust-format
 msgid "{name} removed from your own installation"
 msgstr "{name} removite de vostre proprie installation"
+
+#, rust-format
+msgid "Enabling {url}"
+msgstr "Activante {url}"
+
+#, rust-format
+msgid "Disabling {url}"
+msgstr "Disactivante {url}"
 
 msgid "Could not save preferences."
 msgstr "Non poteva salvar le preferentias."
@@ -616,6 +648,49 @@ msgstr "Systema"
 
 msgid "Sound and video"
 msgstr "Sono e video"
+
+msgid "Updating"
+msgstr "Actualizando"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Removing"
+msgstr "Removente"
+
+#, rust-format
+msgid "Installing {name} for this user only"
+msgstr "Installante {name} solmente pro iste usator"
+
+#, rust-format
+msgid "Updating {name}"
+msgstr "Actualisante {name}"
+
+#, rust-format
+msgid "Updating {name} for this user only"
+msgstr "Actualisante {name} solmente pro iste usator"
+
+#, rust-format
+msgid "Removing {name} for this user only"
+msgstr "Removente {name} solmente pro iste usator"
+
+#, rust-format
+msgid "{name} installed for this user only"
+msgstr "{name} installate solmente pro iste usator"
+
+#, rust-format
+msgid "{name} updated"
+msgstr "{name} actualisate"
+
+#, rust-format
+msgid "{name} updated for this user only"
+msgstr "{name} actualisate solmente pro iste usator"
+
+#, rust-format
+msgid "{name} removed"
+msgstr "{name} removite"
+
+#, rust-format
+msgid "{name} removed for this user only"
+msgstr "{name} removite solmente pro iste usator"
 
 #, rust-format
 msgid "The catalogue could not be updated. {reason}"
@@ -914,8 +989,10 @@ msgid "version {version} · {size} to download · {origin}"
 msgstr "version {version} · {size} a discargar · {origin}"
 
 #, rust-format
-msgid "version {version} · {size} to download · {origin} · {scope}"
-msgstr "version {version} · {size} a discargar · {origin} · {scope}"
+msgid ""
+"version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
+"add to the download."
+msgstr "version {version} · {size} pro le application · {origin} · {scope}. Ambientes de execution pote augmentar le discarga."
 
 #, rust-format
 msgid ""
@@ -934,6 +1011,12 @@ msgstr "Instrumento de systema"
 
 msgid "Component"
 msgstr "Componente"
+
+msgid "for all users"
+msgstr "pro tote le usatores"
+
+msgid "for this user only"
+msgstr "solmente pro iste usator"
 
 msgid "Search applications"
 msgstr "Cercar applicationes"
@@ -1064,6 +1147,13 @@ msgid ""
 msgstr ""
 "Un application o runtime venirea de un source Flatpak que non es in le lista "
 "official."
+
+msgid "Unknown built-in Flatpak source."
+msgstr "Fonte Flatpak integrate incognite."
+
+msgid ""
+"The personal Flatpak source is disabled or differs from the shipped source."
+msgstr "Le fonte personal de Flatpak es disactivate o differ de le fonte livrate."
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "Le referentia Flatpak usa un URL de repository non supportate."

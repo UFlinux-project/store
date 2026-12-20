@@ -69,7 +69,9 @@ msgstr "a' tòiseachadh inneal ùrachaidh na Bùth"
 msgid ""
 "The store's refresh helper stopped before it finished. Its own output says "
 "what it was fetching."
-msgstr "Sguir inneal ùrachaidh na Bùth mus do chrìochnaich e. Tha a thoradh fhèin ag innse dè bha e a' faighinn."
+msgstr ""
+"Sguir inneal ùrachaidh na Bùth mus do chrìochnaich e. Tha a thoradh fhèin ag "
+"innse dè bha e a' faighinn."
 
 msgid "Nothing happened."
 msgstr "Cha do thachair dad."
@@ -85,7 +87,8 @@ msgstr ""
 "chan urrainnear dad de na nì i a dhèanamh às aonais."
 
 msgid "The call came with no request in it, so nothing was changed."
-msgstr "Cha robh iarrtas sam bith sa ghairm, mar sin cha deach dad atharrachadh."
+msgstr ""
+"Cha robh iarrtas sam bith sa ghairm, mar sin cha deach dad atharrachadh."
 
 msgid "That request is too large to be a list of packages."
 msgstr "Tha an t-iarrtas seo ro mhòr gus a bhith na liosta de phasgain."
@@ -104,7 +107,9 @@ msgstr "Cha b' urrainn dha Alpine soidhne na pacaid a dhearbhadh."
 
 msgid ""
 "The bus would not say who is asking, so the refresh cannot run as anybody."
-msgstr "Cha do dh'innis am bus cò tha ag iarraidh, mar sin cha gus an t-ùrachadh a ruith mar neach sam bith."
+msgstr ""
+"Cha do dh'innis am bus cò tha ag iarraidh, mar sin cha gus an t-ùrachadh a "
+"ruith mar neach sam bith."
 
 msgid "The store's worker stopped while the job was running."
 msgstr "Sguir obraiche na Bùth fhad 's a bha an gnìomh ga ruith."
@@ -175,6 +180,10 @@ msgstr "a' sgrìobhadh nan dealbhan-ealain"
 
 msgid "publishing artwork"
 msgstr "a' foillseachadh nan dealbhan-ealain"
+
+#, rust-format
+msgid "Estimated download including dependencies: {size}"
+msgstr "Tuairmse an luchdaidh, urraichean gabhail a-steach: {size}"
 
 msgid "Tasks"
 msgstr "Gnìomhan"
@@ -380,15 +389,15 @@ msgstr ""
 #, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
-"Install for {location}\n"
+"Install {location}\n"
 "\n"
 "The install may add this repository:\n"
 "{url}"
 msgstr ""
 "Meur Flatpak {branch}\n"
-"Stàlaich airson {location}\n"
+"Stàlaich {location}\n"
 "\n"
-"Dh’fhaoidte gun cuir an stàladh an tasgadh seo ris:\n"
+"Dh'fhaoidte gun cuir an stàladh an tasgadh seo ris:\n"
 "{url}"
 
 #, rust-format
@@ -489,6 +498,12 @@ msgstr "Ùraich gus an catalòg a thogail."
 msgid "Apps and Packages"
 msgstr "Aplacaidean agus Pacaidean"
 
+msgid "Fewer categories"
+msgstr "Nas lugha de roinnean"
+
+msgid "More categories"
+msgstr "Barrachd roinnean"
+
 msgid "Search installed software"
 msgstr "Lorg bathar-bog air a stàladh"
 
@@ -519,6 +534,12 @@ msgstr "Thoir air falbh"
 msgid "Another change is still running."
 msgstr "Tha atharrachadh eile fhathast a' ruith."
 
+msgid "Add this Flatpak source for your user account before installing."
+msgstr "Cuir tùs Flatpak seo ris a' chunnta chleachdaiche agad mus stàlaich."
+
+msgid "Updating everything"
+msgstr "A' nuadhachadh a h-uile rud"
+
 #, rust-format
 msgid "Packages: {reason}"
 msgstr "Pacaidean: {reason}"
@@ -545,6 +566,9 @@ msgstr "flatpak: {reason}"
 msgid "Something else is still running."
 msgstr "Tha rudeigin eile fhathast a' ruith."
 
+msgid "Refreshing the catalogue"
+msgstr "Ag ùrachadh a' chatalòig"
+
 #, rust-format
 msgid "Adding {url}"
 msgstr "A’ cur {url} ris"
@@ -564,6 +588,14 @@ msgstr "A’ toirt {name} air falbh"
 #, rust-format
 msgid "{name} removed from your own installation"
 msgstr "Chaidh {name} a thoirt air falbh on stàladh agad fhèin"
+
+#, rust-format
+msgid "Enabling {url}"
+msgstr "A' cur {url} an comas"
+
+#, rust-format
+msgid "Disabling {url}"
+msgstr "A' cur {url} à comas"
 
 msgid "Could not save preferences."
 msgstr "Cha deach roghainnean a shàbhaladh."
@@ -621,6 +653,50 @@ msgstr "Siostam"
 
 msgid "Sound and video"
 msgstr "Fuaim agus bhidio"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Updating"
+msgstr "Ùrachadh"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Removing"
+msgstr "Toirt air falbh"
+
+#, rust-format
+msgid "Installing {name} for this user only"
+msgstr "A' stàladh {name} airson a' chleachdaiche seo a-mhàin"
+
+#, rust-format
+msgid "Updating {name}"
+msgstr "A' nuadhachadh {name}"
+
+#, rust-format
+msgid "Updating {name} for this user only"
+msgstr "A' nuadhachadh {name} airson a' chleachdaiche seo a-mhàin"
+
+#, rust-format
+msgid "Removing {name} for this user only"
+msgstr "A' toirt {name} air falbh airson a' chleachdaiche seo a-mhàin"
+
+#, rust-format
+msgid "{name} installed for this user only"
+msgstr "{name} air a stàladh airson a' chleachdaiche seo a-mhàin"
+
+#, rust-format
+msgid "{name} updated"
+msgstr "{name} air a nuadhachadh"
+
+#, rust-format
+msgid "{name} updated for this user only"
+msgstr "{name} air a nuadhachadh airson a' chleachdaiche seo a-mhàin"
+
+#, rust-format
+msgid "{name} removed"
+msgstr "{name} air a thoirt air falbh"
+
+#, rust-format
+msgid "{name} removed for this user only"
+msgstr "{name} air a thoirt air falbh airson a' chleachdaiche seo a-mhàin"
 
 #, rust-format
 msgid "The catalogue could not be updated. {reason}"
@@ -929,8 +1005,10 @@ msgid "version {version} · {size} to download · {origin}"
 msgstr "tionndadh {version} · {size} ri luchdadh a-nuas · {origin}"
 
 #, rust-format
-msgid "version {version} · {size} to download · {origin} · {scope}"
-msgstr "tionndadh {version} · {size} ri luchdadh a-nuas · {origin} · {scope}"
+msgid ""
+"version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
+"add to the download."
+msgstr "tionndadh {version} · {size} don aplacaid · {origin} · {scope}. Dh'fhaoidte gun cuir ruith-ùinean ris an luchdadh."
 
 #, rust-format
 msgid ""
@@ -948,6 +1026,12 @@ msgstr "Inneal-siostaim"
 
 msgid "Component"
 msgstr "Co-phàirt"
+
+msgid "for all users"
+msgstr "airson gach cleachdaiche"
+
+msgid "for this user only"
+msgstr "airson a' chleachdaiche seo a-mhàin"
 
 msgid "Search applications"
 msgstr "Tagraidhean rannsachaidh"
@@ -1080,6 +1164,13 @@ msgid ""
 msgstr ""
 "Thigeadh aplacaid no àm ruith bho bhun-tùs Flatpak nach eil air an liosta "
 "oifigeil."
+
+msgid "Unknown built-in Flatpak source."
+msgstr "Tùs Flatpak a-staigh neo-aithnichte."
+
+msgid ""
+"The personal Flatpak source is disabled or differs from the shipped source."
+msgstr "Tha tùs pearsanta Flatpak à comas, no eadar-dhealaichte bhon tùs a thàinig leis."
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "Tha iomradh Flatpak a' cleachdadh URL stòir nach fhaigh taic."

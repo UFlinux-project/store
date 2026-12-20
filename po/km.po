@@ -64,7 +64,8 @@ msgstr "កំពុងចាប់ផ្តើមម៉ាស៊ីនជំន
 msgid ""
 "The store's refresh helper stopped before it finished. Its own output says "
 "what it was fetching."
-msgstr "ម៉ាស៊ីនជំនួយផ្ទុកឡើងវិញរបស់ Store បានឈប់មុននឹងបញ្ចប់។ លទ្ធផលបញ្ចេញរបស់វាបង្ហាញថាវាកំពុងទាញយកអ្វី។"
+msgstr ""
+"ម៉ាស៊ីនជំនួយផ្ទុកឡើងវិញរបស់ Store បានឈប់មុននឹងបញ្ចប់។ លទ្ធផលបញ្ចេញរបស់វាបង្ហាញថាវាកំពុងទាញយកអ្វី។"
 
 msgid "Nothing happened."
 msgstr "គ្មានអ្វីកើតឡើងទេ។"
@@ -99,7 +100,8 @@ msgstr "Alpine មិនអាចផ្ទៀងផ្ទាត់ហត្ថ�
 
 msgid ""
 "The bus would not say who is asking, so the refresh cannot run as anybody."
-msgstr "bus មិនប្រាប់ថាអ្នកណាជាអ្នកស្នើ ដូច្នេះការធ្វើបច្ចុប្បន្នភាពមិនអាចដំណើរការក្នុងនាមអ្នកណាបានទេ។"
+msgstr ""
+"bus មិនប្រាប់ថាអ្នកណាជាអ្នកស្នើ ដូច្នេះការធ្វើបច្ចុប្បន្នភាពមិនអាចដំណើរការក្នុងនាមអ្នកណាបានទេ។"
 
 msgid "The store's worker stopped while the job was running."
 msgstr "ដំណើរការការងាររបស់ Store បានឈប់ខណៈដែលកិច្ចការកំពុងដំណើរការ។"
@@ -163,6 +165,10 @@ msgstr "កំពុងសរសេររូបភាព"
 
 msgid "publishing artwork"
 msgstr "កំពុងបញ្ចេញរូបភាព"
+
+#, rust-format
+msgid "Estimated download including dependencies: {size}"
+msgstr "ទំហំទាញយកប៉ាន់ស្មាន រួមទាំងភាពអាស្រ័យ: {size}"
 
 msgid "Tasks"
 msgstr "ភារកិច្ច"
@@ -365,13 +371,13 @@ msgstr ""
 #, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
-"Install for {location}\n"
+"Install {location}\n"
 "\n"
 "The install may add this repository:\n"
 "{url}"
 msgstr ""
-"សាខា Flatpak {branch}\n"
-"ដំឡើងសម្រាប់ {location}\n"
+"Flatpak សាខា {branch}\n"
+"ដំឡើង {location}\n"
 "\n"
 "ការដំឡើងអាចបន្ថែមឃ្លាំងនេះ:\n"
 "{url}"
@@ -465,6 +471,12 @@ msgstr "ធ្វើបច្ចុប្បន្នភាពដើម្បី
 msgid "Apps and Packages"
 msgstr "កម្មវិធី និងកញ្ចប់"
 
+msgid "Fewer categories"
+msgstr "ប្រភេទតិចជាង"
+
+msgid "More categories"
+msgstr "ប្រភេទច្រើនទៀត"
+
 msgid "Search installed software"
 msgstr "ស្វែងរកកម្មវិធីដែលបានដំឡើង"
 
@@ -493,6 +505,12 @@ msgstr "យកចេញ"
 msgid "Another change is still running."
 msgstr "ការផ្លាស់ប្តូរមួយទៀតកំពុងដំណើរការនៅឡើយ។"
 
+msgid "Add this Flatpak source for your user account before installing."
+msgstr "បន្ថែមប្រភព Flatpak នេះទៅគណនីអ្នកប្រើមុនពេលដំឡើង។"
+
+msgid "Updating everything"
+msgstr "កំពុងធ្វើបច្ចុប្បន្នភាពទាំងអស់"
+
 #, rust-format
 msgid "Packages: {reason}"
 msgstr "កញ្ចប់: {reason}"
@@ -516,6 +534,9 @@ msgstr "flatpak: {reason}"
 msgid "Something else is still running."
 msgstr "មានអ្វីផ្សេងទៀតកំពុងដំណើរការនៅឡើយ។"
 
+msgid "Refreshing the catalogue"
+msgstr "កំពុងធ្វើឱ្យកាតាឡុកស្រស់"
+
 #, rust-format
 msgid "Adding {url}"
 msgstr "កំពុងបន្ថែម {url}"
@@ -535,6 +556,14 @@ msgstr "កំពុងដក {name} ចេញ"
 #, rust-format
 msgid "{name} removed from your own installation"
 msgstr "បានដក {name} ចេញពីការដំឡើងផ្ទាល់ខ្លួនរបស់អ្នក"
+
+#, rust-format
+msgid "Enabling {url}"
+msgstr "កំពុងបើក {url}"
+
+#, rust-format
+msgid "Disabling {url}"
+msgstr "កំពុងបិទ {url}"
 
 msgid "Could not save preferences."
 msgstr "មិនអាចរក្សាទុកចំណូលចិត្តបានទេ។"
@@ -591,6 +620,50 @@ msgstr "ប្រព័ន្ធ"
 
 msgid "Sound and video"
 msgstr "សំឡេង និងវីដេអូ"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Updating"
+msgstr "ការធ្វើបច្ចុប្បន្នភាព"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Removing"
+msgstr "កំពុងយកចេញ"
+
+#, rust-format
+msgid "Installing {name} for this user only"
+msgstr "កំពុងដំឡើង {name} សម្រាប់តែអ្នកប្រើនេះ"
+
+#, rust-format
+msgid "Updating {name}"
+msgstr "កំពុងធ្វើបច្ចុប្បន្នភាព {name}"
+
+#, rust-format
+msgid "Updating {name} for this user only"
+msgstr "កំពុងធ្វើបច្ចុប្បន្នភាព {name} សម្រាប់តែអ្នកប្រើនេះ"
+
+#, rust-format
+msgid "Removing {name} for this user only"
+msgstr "កំពុងយក {name} ចេញសម្រាប់តែអ្នកប្រើនេះ"
+
+#, rust-format
+msgid "{name} installed for this user only"
+msgstr "បានដំឡើង {name} សម្រាប់តែអ្នកប្រើនេះ"
+
+#, rust-format
+msgid "{name} updated"
+msgstr "បានធ្វើបច្ចុប្បន្នភាព {name}"
+
+#, rust-format
+msgid "{name} updated for this user only"
+msgstr "បានធ្វើបច្ចុប្បន្នភាព {name} សម្រាប់តែអ្នកប្រើនេះ"
+
+#, rust-format
+msgid "{name} removed"
+msgstr "បានយក {name} ចេញ"
+
+#, rust-format
+msgid "{name} removed for this user only"
+msgstr "បានយក {name} ចេញសម្រាប់តែអ្នកប្រើនេះ"
 
 #, rust-format
 msgid "The catalogue could not be updated. {reason}"
@@ -878,8 +951,10 @@ msgid "version {version} · {size} to download · {origin}"
 msgstr "កំណែ {version} · ទំហំទាញយក {size} · {origin}"
 
 #, rust-format
-msgid "version {version} · {size} to download · {origin} · {scope}"
-msgstr "កំណែ {version} · ទំហំទាញយក {size} · {origin} · {scope}"
+msgid ""
+"version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
+"add to the download."
+msgstr "កំណែ {version} · {size} សម្រាប់កម្មវិធី · {origin} · {scope}។ បរិស្ថានដំណើរការអាចបន្ថែមទំហំទាញយក។"
 
 #, rust-format
 msgid ""
@@ -896,6 +971,12 @@ msgstr "ឧបករណ៍ប្រព័ន្ធ"
 
 msgid "Component"
 msgstr "សមាសធាតុ"
+
+msgid "for all users"
+msgstr "សម្រាប់អ្នកប្រើទាំងអស់"
+
+msgid "for this user only"
+msgstr "សម្រាប់តែអ្នកប្រើនេះ"
 
 msgid "Search applications"
 msgstr "ស្វែងរកកម្មវិធី"
@@ -1017,6 +1098,13 @@ msgstr "ប្រភព Flatpak ផ្លូវការត្រូវបាន
 msgid ""
 "An app or runtime would come from a Flatpak source outside the official list."
 msgstr "កម្មវិធី ឬ runtime នឹងមកពីប្រភព Flatpak ក្រៅបញ្ជីផ្លូវការ។"
+
+msgid "Unknown built-in Flatpak source."
+msgstr "មិនស្គាល់ប្រភព Flatpak ដែលមានស្រាប់ទេ។"
+
+msgid ""
+"The personal Flatpak source is disabled or differs from the shipped source."
+msgstr "ប្រភព Flatpak ផ្ទាល់ខ្លួនត្រូវបានបិទ ឬខុសពីប្រភពដែលបានផ្ដល់ជូន។"
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "ការយោង Flatpak ប្រើ URL ឃ្លាំងដែលមិនត្រូវបានគាំទ្រ។"

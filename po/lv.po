@@ -66,7 +66,9 @@ msgstr "veikala atsvaidzināšanas palīga palaišana"
 msgid ""
 "The store's refresh helper stopped before it finished. Its own output says "
 "what it was fetching."
-msgstr "Veikala atsvaidzināšanas palīgs apstājās, pirms bija pabeidzis. Tā paša izvade rāda, ko tas tobrīd ieguva."
+msgstr ""
+"Veikala atsvaidzināšanas palīgs apstājās, pirms bija pabeidzis. Tā paša "
+"izvade rāda, ko tas tobrīd ieguva."
 
 msgid "Nothing happened."
 msgstr "Nekas nenotika."
@@ -101,7 +103,9 @@ msgstr "Alpine nevarēja pārbaudīt pakotnes parakstu."
 
 msgid ""
 "The bus would not say who is asking, so the refresh cannot run as anybody."
-msgstr "Kopne nepateica, kas prasa, tāpēc atsvaidzināšana nevar notikt neviena lietotāja vārdā."
+msgstr ""
+"Kopne nepateica, kas prasa, tāpēc atsvaidzināšana nevar notikt neviena "
+"lietotāja vārdā."
 
 msgid "The store's worker stopped while the job was running."
 msgstr "Veikala process apstājās, kamēr darbs tika veikts."
@@ -171,6 +175,10 @@ msgstr "grafikas rakstīšana"
 
 msgid "publishing artwork"
 msgstr "grafikas publicēšana"
+
+#, rust-format
+msgid "Estimated download including dependencies: {size}"
+msgstr "Aptuvenais lejupielādes apjoms kopā ar atkarībām: {size}"
 
 msgid "Tasks"
 msgstr "Uzdevumi"
@@ -375,13 +383,13 @@ msgstr ""
 #, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
-"Install for {location}\n"
+"Install {location}\n"
 "\n"
 "The install may add this repository:\n"
 "{url}"
 msgstr ""
 "Flatpak atzars {branch}\n"
-"Instalēt: {location}\n"
+"Instalēt {location}\n"
 "\n"
 "Instalēšana var pievienot šo repozitoriju:\n"
 "{url}"
@@ -480,6 +488,12 @@ msgstr "Atjauniniet, lai izveidotu katalogu."
 msgid "Apps and Packages"
 msgstr "Lietotnes un pakotnes"
 
+msgid "Fewer categories"
+msgstr "Mazāk kategoriju"
+
+msgid "More categories"
+msgstr "Vairāk kategoriju"
+
 msgid "Search installed software"
 msgstr "Meklēt instalēto programmatūru"
 
@@ -508,6 +522,12 @@ msgstr "Izņemt"
 msgid "Another change is still running."
 msgstr "Vēl notiek cita izmaiņa."
 
+msgid "Add this Flatpak source for your user account before installing."
+msgstr "Pirms instalēšanas pievienojiet šo Flatpak avotu savam lietotāja kontam."
+
+msgid "Updating everything"
+msgstr "Atjaunina visu"
+
 #, rust-format
 msgid "Packages: {reason}"
 msgstr "Pakotnes: {reason}"
@@ -533,6 +553,9 @@ msgstr "flatpak: {reason}"
 msgid "Something else is still running."
 msgstr "Vēl notiek cits process."
 
+msgid "Refreshing the catalogue"
+msgstr "Kataloga atjaunināšana"
+
 #, rust-format
 msgid "Adding {url}"
 msgstr "Pievieno {url}"
@@ -552,6 +575,14 @@ msgstr "Noņem {name}"
 #, rust-format
 msgid "{name} removed from your own installation"
 msgstr "{name} noņemta no jūsu personīgās instalācijas"
+
+#, rust-format
+msgid "Enabling {url}"
+msgstr "Ieslēdz {url}"
+
+#, rust-format
+msgid "Disabling {url}"
+msgstr "Atslēdz {url}"
 
 msgid "Could not save preferences."
 msgstr "Nevarēja saglabāt iestatījumus."
@@ -612,6 +643,50 @@ msgstr "Sistēma"
 
 msgid "Sound and video"
 msgstr "Skaņa un video"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Updating"
+msgstr "Atjaunināšana"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Removing"
+msgstr "Noņem"
+
+#, rust-format
+msgid "Installing {name} for this user only"
+msgstr "{name} instalēšana tikai šim lietotājam"
+
+#, rust-format
+msgid "Updating {name}"
+msgstr "{name} atjaunināšana"
+
+#, rust-format
+msgid "Updating {name} for this user only"
+msgstr "{name} atjaunināšana tikai šim lietotājam"
+
+#, rust-format
+msgid "Removing {name} for this user only"
+msgstr "{name} noņemšana tikai šim lietotājam"
+
+#, rust-format
+msgid "{name} installed for this user only"
+msgstr "{name} instalēts tikai šim lietotājam"
+
+#, rust-format
+msgid "{name} updated"
+msgstr "{name} atjaunināts"
+
+#, rust-format
+msgid "{name} updated for this user only"
+msgstr "{name} atjaunināts tikai šim lietotājam"
+
+#, rust-format
+msgid "{name} removed"
+msgstr "{name} noņemts"
+
+#, rust-format
+msgid "{name} removed for this user only"
+msgstr "{name} noņemts tikai šim lietotājam"
 
 #, rust-format
 msgid "The catalogue could not be updated. {reason}"
@@ -916,8 +991,10 @@ msgid "version {version} · {size} to download · {origin}"
 msgstr "versija {version} · lejupielādēt {size} · {origin}"
 
 #, rust-format
-msgid "version {version} · {size} to download · {origin} · {scope}"
-msgstr "versija {version} · lejupielādēt {size} · {origin} · {scope}"
+msgid ""
+"version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
+"add to the download."
+msgstr "versija {version} · {size} lietotnei · {origin} · {scope}. Izpildlaiki var palielināt lejupielādes apjomu."
 
 #, rust-format
 msgid ""
@@ -935,6 +1012,12 @@ msgstr "Sistēmas rīks"
 
 msgid "Component"
 msgstr "Komponente"
+
+msgid "for all users"
+msgstr "visiem lietotājiem"
+
+msgid "for this user only"
+msgstr "tikai šim lietotājam"
 
 msgid "Search applications"
 msgstr "Meklēt lietotnes"
@@ -1064,6 +1147,13 @@ msgid ""
 "An app or runtime would come from a Flatpak source outside the official list."
 msgstr ""
 "Lietotne vai izpildlaiks nāktu no Flatpak avota, kas nav oficiālajā sarakstā."
+
+msgid "Unknown built-in Flatpak source."
+msgstr "Nezināms iebūvēts Flatpak avots."
+
+msgid ""
+"The personal Flatpak source is disabled or differs from the shipped source."
+msgstr "Personīgais Flatpak avots ir atslēgts vai atšķiras no komplektā iekļautā avota."
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "Flatpak atsauce izmanto neatbalstītu repozitorija URL."

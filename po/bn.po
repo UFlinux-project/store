@@ -64,7 +64,9 @@ msgstr "দোকানের রিফ্রেশ সহায়ক চাল
 msgid ""
 "The store's refresh helper stopped before it finished. Its own output says "
 "what it was fetching."
-msgstr "স্টোরের রিফ্রেশ সহায়কটি শেষ হওয়ার আগেই থেমে গেছে। এর নিজস্ব আউটপুটে এটি কী আনছিল তা বলা আছে।"
+msgstr ""
+"স্টোরের রিফ্রেশ সহায়কটি শেষ হওয়ার আগেই থেমে গেছে। এর নিজস্ব আউটপুটে এটি কী আনছিল "
+"তা বলা আছে।"
 
 msgid "Nothing happened."
 msgstr "কিছুই হয়নি।"
@@ -99,7 +101,9 @@ msgstr "Alpine প্যাকেজের স্বাক্ষর যাচা
 
 msgid ""
 "The bus would not say who is asking, so the refresh cannot run as anybody."
-msgstr "বাসটি কে অনুরোধ করছে তা জানায়নি, তাই কোনো ব্যবহারকারীর পক্ষেই রিফ্রেশ চালানো যায় না।"
+msgstr ""
+"বাসটি কে অনুরোধ করছে তা জানায়নি, তাই কোনো ব্যবহারকারীর পক্ষেই রিফ্রেশ চালানো যায় "
+"না।"
 
 msgid "The store's worker stopped while the job was running."
 msgstr "স্টোরের কর্মীটি কাজটি চলার সময় থেমে গেছে।"
@@ -166,6 +170,10 @@ msgstr "ছবি লেখা হচ্ছে"
 
 msgid "publishing artwork"
 msgstr "ছবি প্রকাশ হচ্ছে"
+
+#, rust-format
+msgid "Estimated download including dependencies: {size}"
+msgstr "নির্ভরতা সহ আনুমানিক ডাউনলোড: {size}"
 
 msgid "Tasks"
 msgstr "কাজসমূহ"
@@ -367,15 +375,15 @@ msgstr ""
 #, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
-"Install for {location}\n"
+"Install {location}\n"
 "\n"
 "The install may add this repository:\n"
 "{url}"
 msgstr ""
 "Flatpak শাখা {branch}\n"
-"{location}-এর জন্য ইনস্টল করুন\n"
+"{location} ইনস্টল করুন\n"
 "\n"
-"ইনস্টলেশনে এই ভাণ্ডার যোগ হতে পারে:\n"
+"ইনস্টলেশনে এই রিপোজিটরি যোগ হতে পারে:\n"
 "{url}"
 
 #, rust-format
@@ -467,6 +475,12 @@ msgstr "ক্যাটালগ তৈরি করতে রিফ্রেশ
 msgid "Apps and Packages"
 msgstr "অ্যাপ ও প্যাকেজ"
 
+msgid "Fewer categories"
+msgstr "কম বিভাগ"
+
+msgid "More categories"
+msgstr "আরও বিভাগ"
+
 msgid "Search installed software"
 msgstr "ইনস্টল করা সফটওয়্যার খুঁজুন"
 
@@ -493,6 +507,12 @@ msgstr "মুছে ফেলুন"
 msgid "Another change is still running."
 msgstr "আরেকটি পরিবর্তন এখনও চলছে।"
 
+msgid "Add this Flatpak source for your user account before installing."
+msgstr "ইনস্টল করার আগে আপনার ব্যবহারকারী অ্যাকাউন্টের জন্য এই Flatpak সোর্সটি যোগ করুন।"
+
+msgid "Updating everything"
+msgstr "সবকিছু আপডেট করা হচ্ছে"
+
 #, rust-format
 msgid "Packages: {reason}"
 msgstr "প্যাকেজ: {reason}"
@@ -517,6 +537,9 @@ msgstr "flatpak: {reason}"
 msgid "Something else is still running."
 msgstr "কিছু অন্য কিছু এখনও চলছে।"
 
+msgid "Refreshing the catalogue"
+msgstr "তালিকা রিফ্রেশ করা হচ্ছে"
+
 #, rust-format
 msgid "Adding {url}"
 msgstr "{url} যোগ করা হচ্ছে"
@@ -536,6 +559,14 @@ msgstr "{name} সরানো হচ্ছে"
 #, rust-format
 msgid "{name} removed from your own installation"
 msgstr "{name} আপনার নিজস্ব ইনস্টলেশন থেকে সরানো হয়েছে"
+
+#, rust-format
+msgid "Enabling {url}"
+msgstr "{url} সক্রিয় করা হচ্ছে"
+
+#, rust-format
+msgid "Disabling {url}"
+msgstr "{url} নিষ্ক্রিয় করা হচ্ছে"
 
 msgid "Could not save preferences."
 msgstr "পছন্দসমূহ সংরক্ষণ করা যায়নি।"
@@ -593,6 +624,48 @@ msgstr "সিস্টেম"
 
 msgid "Sound and video"
 msgstr "শব্দ এবং ভিডিও"
+
+msgid "Updating"
+msgstr "আপডেট করা"
+
+msgid "Removing"
+msgstr "সরানো হচ্ছে"
+
+#, rust-format
+msgid "Installing {name} for this user only"
+msgstr "শুধু এই ব্যবহারকারীর জন্য {name} ইনস্টল হচ্ছে"
+
+#, rust-format
+msgid "Updating {name}"
+msgstr "{name} আপডেট করা হচ্ছে"
+
+#, rust-format
+msgid "Updating {name} for this user only"
+msgstr "শুধু এই ব্যবহারকারীর জন্য {name} আপডেট করা হচ্ছে"
+
+#, rust-format
+msgid "Removing {name} for this user only"
+msgstr "শুধু এই ব্যবহারকারীর জন্য {name} সরানো হচ্ছে"
+
+#, rust-format
+msgid "{name} installed for this user only"
+msgstr "{name} শুধু এই ব্যবহারকারীর জন্য ইনস্টল করা হয়েছে"
+
+#, rust-format
+msgid "{name} updated"
+msgstr "{name} আপডেট হয়েছে"
+
+#, rust-format
+msgid "{name} updated for this user only"
+msgstr "{name} শুধু এই ব্যবহারকারীর নিজস্ব ইনস্টলেশনে আপডেট হয়েছে"
+
+#, rust-format
+msgid "{name} removed"
+msgstr "{name} সরানো হয়েছে"
+
+#, rust-format
+msgid "{name} removed for this user only"
+msgstr "{name} শুধু এই ব্যবহারকারীর নিজস্ব ইনস্টলেশন থেকে সরানো হয়েছে"
 
 #, rust-format
 msgid "The catalogue could not be updated. {reason}"
@@ -882,8 +955,10 @@ msgid "version {version} · {size} to download · {origin}"
 msgstr "সংস্করণ {version} · ডাউনলোড {size} · {origin}"
 
 #, rust-format
-msgid "version {version} · {size} to download · {origin} · {scope}"
-msgstr "সংস্করণ {version} · ডাউনলোড {size} · {origin} · {scope}"
+msgid ""
+"version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
+"add to the download."
+msgstr "সংস্করণ {version} · অ্যাপের জন্য {size} · {origin} · {scope}। রানটাইম ডাউনলোড বাড়াতে পারে।"
 
 #, rust-format
 msgid ""
@@ -901,6 +976,12 @@ msgstr "সিস্টেম ইউটিলিটি"
 
 msgid "Component"
 msgstr "উপাদান"
+
+msgid "for all users"
+msgstr "সকল ব্যবহারকারীর জন্য"
+
+msgid "for this user only"
+msgstr "শুধু এই ব্যবহারকারীর জন্য"
 
 msgid "Search applications"
 msgstr "অ্যাপ্লিকেশন অনুসন্ধান করুন"
@@ -1025,6 +1106,13 @@ msgstr "আনুষ্ঠানিক Flatpak উৎস নিষ্ক্র�
 msgid ""
 "An app or runtime would come from a Flatpak source outside the official list."
 msgstr "একটি অ্যাপ বা রানটাইম আনুষ্ঠানিক তালিকার বাইরের Flatpak উৎস থেকে আসবে।"
+
+msgid "Unknown built-in Flatpak source."
+msgstr "অজানা অন্তর্ভুক্ত Flatpak সোর্স।"
+
+msgid ""
+"The personal Flatpak source is disabled or differs from the shipped source."
+msgstr "ব্যক্তিগত Flatpak সোর্স নিষ্ক্রিয় বা সংযুক্ত সোর্স থেকে ভিন্ন।"
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "Flatpak রেফারেন্স অসমর্থিত সংগ্রহস্থল URL ব্যবহার করে।"

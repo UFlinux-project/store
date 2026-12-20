@@ -70,7 +70,9 @@ msgstr "pagsimula ng refresh helper ng tindahan"
 msgid ""
 "The store's refresh helper stopped before it finished. Its own output says "
 "what it was fetching."
-msgstr "Huminto ang refresh helper ng tindahan bago matapos. Sinasabi ng sarili nitong output kung ano ang kinukunin nito."
+msgstr ""
+"Huminto ang refresh helper ng tindahan bago matapos. Sinasabi ng sarili "
+"nitong output kung ano ang kinukunin nito."
 
 msgid "Nothing happened."
 msgstr "Walang nangyari."
@@ -89,7 +91,8 @@ msgid "The call came with no request in it, so nothing was changed."
 msgstr "Walang kasamang kahilingan ang tawag, kaya walang nabago."
 
 msgid "That request is too large to be a list of packages."
-msgstr "Masyadong malaki ang kahilingang iyan para maging listahan ng mga package."
+msgstr ""
+"Masyadong malaki ang kahilingang iyan para maging listahan ng mga package."
 
 msgid "Invalid installation file request."
 msgstr "Di-wasto ang kahilingan sa installation file."
@@ -105,7 +108,9 @@ msgstr "Hindi ma-verify ng Alpine ang signature ng package."
 
 msgid ""
 "The bus would not say who is asking, so the refresh cannot run as anybody."
-msgstr "Ayaw sabihin ng bus kung sino ang humihingi, kaya hindi maipatakbo ang pag-refresh bilang kahit sinong user."
+msgstr ""
+"Ayaw sabihin ng bus kung sino ang humihingi, kaya hindi maipatakbo ang pag-"
+"refresh bilang kahit sinong user."
 
 msgid "The store's worker stopped while the job was running."
 msgstr "Huminto ang tagtuki ng tindahan habang tumatakbo pa ang gawain."
@@ -176,6 +181,10 @@ msgstr "pagsulat ng mga larawan"
 
 msgid "publishing artwork"
 msgstr "paglalathala ng mga larawan"
+
+#, rust-format
+msgid "Estimated download including dependencies: {size}"
+msgstr "Tantyang laki ng download kasama ang mga dependency: {size}"
 
 msgid "Tasks"
 msgstr "Mga Gawain"
@@ -378,15 +387,15 @@ msgstr ""
 #, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
-"Install for {location}\n"
+"Install {location}\n"
 "\n"
 "The install may add this repository:\n"
 "{url}"
 msgstr ""
-"Flatpak branch {branch}\n"
-"I-install para sa {location}\n"
+"Branch ng Flatpak {branch}\n"
+"I-install {location}\n"
 "\n"
-"Maaaring idagdag ng pag-install ang repositoryong ito:\n"
+"Maaaring magdagdag ang pag-install na ito ng repository na ito:\n"
 "{url}"
 
 #, rust-format
@@ -483,6 +492,12 @@ msgstr "I-refresh upang buuin ang katalogo."
 msgid "Apps and Packages"
 msgstr "Mga App at Package"
 
+msgid "Fewer categories"
+msgstr "Mas kaunting kategorya"
+
+msgid "More categories"
+msgstr "Mas maraming kategorya"
+
 msgid "Search installed software"
 msgstr "Maghanap ng nailagay na software"
 
@@ -511,6 +526,12 @@ msgstr "Alisin"
 msgid "Another change is still running."
 msgstr "May tumatakbo pa ring ibang pagbabago."
 
+msgid "Add this Flatpak source for your user account before installing."
+msgstr "Idagdag ang Flatpak source na ito sa iyong account ng user bago i-install."
+
+msgid "Updating everything"
+msgstr "Pag-update ng lahat"
+
 #, rust-format
 msgid "Packages: {reason}"
 msgstr "Mga package: {reason}"
@@ -535,6 +556,9 @@ msgstr "flatpak: {reason}"
 msgid "Something else is still running."
 msgstr "May tumatakbo pa ring ibang bagay."
 
+msgid "Refreshing the catalogue"
+msgstr "Pag-refresh ng katalogo"
+
 #, rust-format
 msgid "Adding {url}"
 msgstr "Idinadagdag ang {url}"
@@ -554,6 +578,14 @@ msgstr "Inaalis ang {name}"
 #, rust-format
 msgid "{name} removed from your own installation"
 msgstr "Inalis ang {name} sa sarili mong installation"
+
+#, rust-format
+msgid "Enabling {url}"
+msgstr "Pagpapagana ng {url}"
+
+#, rust-format
+msgid "Disabling {url}"
+msgstr "Pag-disable ng {url}"
 
 msgid "Could not save preferences."
 msgstr "Hindi ma-save ang mga kagustuhan."
@@ -610,6 +642,48 @@ msgstr "Sistema"
 
 msgid "Sound and video"
 msgstr "Tunog at Video"
+
+msgid "Updating"
+msgstr "Pag-update"
+
+msgid "Removing"
+msgstr "Pag-aalis"
+
+#, rust-format
+msgid "Installing {name} for this user only"
+msgstr "Ina-install ang {name} para sa user na ito lamang"
+
+#, rust-format
+msgid "Updating {name}"
+msgstr "Ina-update ang {name}"
+
+#, rust-format
+msgid "Updating {name} for this user only"
+msgstr "Ina-update ang {name} para sa user na ito lamang"
+
+#, rust-format
+msgid "Removing {name} for this user only"
+msgstr "Inaalis ang {name} para sa user na ito lamang"
+
+#, rust-format
+msgid "{name} installed for this user only"
+msgstr "{name} ang naka-install para sa user na ito lamang"
+
+#, rust-format
+msgid "{name} updated"
+msgstr "{name} ang na-update"
+
+#, rust-format
+msgid "{name} updated for this user only"
+msgstr "{name} ang na-update para sa user na ito lamang"
+
+#, rust-format
+msgid "{name} removed"
+msgstr "{name} ang naalis"
+
+#, rust-format
+msgid "{name} removed for this user only"
+msgstr "{name} ang naalis para sa user na ito lamang"
 
 #, rust-format
 msgid "The catalogue could not be updated. {reason}"
@@ -903,8 +977,10 @@ msgid "version {version} · {size} to download · {origin}"
 msgstr "bersyong {version} · {size} ida-download · {origin}"
 
 #, rust-format
-msgid "version {version} · {size} to download · {origin} · {scope}"
-msgstr "bersyong {version} · {size} ida-download · {origin} · {scope}"
+msgid ""
+"version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
+"add to the download."
+msgstr "bersyon {version} · {size} para sa app · {origin} · {scope}. Maaaring magdagdag ang mga runtime sa download."
 
 #, rust-format
 msgid ""
@@ -922,6 +998,12 @@ msgstr "Tool ng sistema"
 
 msgid "Component"
 msgstr "Komponente"
+
+msgid "for all users"
+msgstr "para sa lahat ng user"
+
+msgid "for this user only"
+msgstr "para sa user na ito lamang"
 
 msgid "Search applications"
 msgstr "Maghanap ng mga aplikasyon"
@@ -1048,6 +1130,13 @@ msgid ""
 msgstr ""
 "Manggagaling sa Flatpak source na wala sa opisyal na listahan ang isang app "
 "o runtime."
+
+msgid "Unknown built-in Flatpak source."
+msgstr "Hindi nakikilalang built-in na Flatpak source."
+
+msgid ""
+"The personal Flatpak source is disabled or differs from the shipped source."
+msgstr "Naka-disable o naiiba sa kasamang source ang personal na Flatpak source."
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr ""

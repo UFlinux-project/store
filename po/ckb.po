@@ -65,7 +65,9 @@ msgstr "دەستپێکردنی یارمەتیدەری نوێکردنەوەی ف�
 msgid ""
 "The store's refresh helper stopped before it finished. Its own output says "
 "what it was fetching."
-msgstr "یارمەتیدەری نوێکردنەوەی فرۆشگا پێش ئەوەی تەواو ببێت وەستا. دەرهێنراوە خۆیەکەی دەڵێت چی دەگیرا."
+msgstr ""
+"یارمەتیدەری نوێکردنەوەی فرۆشگا پێش ئەوەی تەواو ببێت وەستا. دەرهێنراوە "
+"خۆیەکەی دەڵێت چی دەگیرا."
 
 msgid "Nothing happened."
 msgstr "هیچێک ڕوونەدا."
@@ -100,7 +102,9 @@ msgstr "Alpine نەیتوانی واژووی پێڕستەکە پشتڕاست ب�
 
 msgid ""
 "The bus would not say who is asking, so the refresh cannot run as anybody."
-msgstr "باس نەیویست بڵێت کێ داوا دەکات، بۆیە نوێکردنەوەکە بەهیچ بەکارهێنەرێکەوە ناکرێت."
+msgstr ""
+"باس نەیویست بڵێت کێ داوا دەکات، بۆیە نوێکردنەوەکە بەهیچ بەکارهێنەرێکەوە "
+"ناکرێت."
 
 msgid "The store's worker stopped while the job was running."
 msgstr "کارمەندی فرۆشگا لە کاتی جێبەجێکردنی ئەرکەکەدا وەستا."
@@ -169,6 +173,10 @@ msgstr "نووسینی وێنەکان"
 
 msgid "publishing artwork"
 msgstr "بڵاوکردنەوەی وێنەکان"
+
+#, rust-format
+msgid "Estimated download including dependencies: {size}"
+msgstr "داگرتنی خەملێنراو لەگەڵ پێویستییەکانەوە: {size}"
 
 msgid "Tasks"
 msgstr "ئەرکەکان"
@@ -373,13 +381,13 @@ msgstr ""
 #, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
-"Install for {location}\n"
+"Install {location}\n"
 "\n"
 "The install may add this repository:\n"
 "{url}"
 msgstr ""
 "لقی Flatpak {branch}\n"
-"دامەزراندن بۆ {location}\n"
+"دامەزراندن {location}\n"
 "\n"
 "دامەزراندن لەوانەیە ئەم کۆگایە زیاد بکات:\n"
 "{url}"
@@ -473,6 +481,12 @@ msgstr "نوێ بکەوە بۆ دروستکردنی کەتەلۆگ."
 msgid "Apps and Packages"
 msgstr "ئەپەکان و پاکێجەکان"
 
+msgid "Fewer categories"
+msgstr "پۆلێکی کەمتر"
+
+msgid "More categories"
+msgstr "پۆلێکی زیاتر"
+
 msgid "Search installed software"
 msgstr "گەڕان بۆ نەرمەکاڵای دامەزراو"
 
@@ -501,6 +515,12 @@ msgstr "سڕینەوە"
 msgid "Another change is still running."
 msgstr "گۆڕانکارییەکی تر هێشتا لە کاردایە."
 
+msgid "Add this Flatpak source for your user account before installing."
+msgstr "پێش دامەزراندن ئەم سەرچاوەی Flatpakە بۆ هەژماری بەکارهێنەرەکەت زیاد بکە."
+
+msgid "Updating everything"
+msgstr "هەموو شتێک نوێ دەکرێتەوە"
+
 #, rust-format
 msgid "Packages: {reason}"
 msgstr "پاکێجەکان: {reason}"
@@ -525,6 +545,9 @@ msgstr "flatpak: {reason}"
 msgid "Something else is still running."
 msgstr "شتێکی تر هێشتا لە کاردایە."
 
+msgid "Refreshing the catalogue"
+msgstr "کەتەلۆگ نوێ دەکرێتەوە"
+
 #, rust-format
 msgid "Adding {url}"
 msgstr "{url} زیاد دەکرێت"
@@ -544,6 +567,14 @@ msgstr "{name} لادەبرێت"
 #, rust-format
 msgid "{name} removed from your own installation"
 msgstr "{name} لە دامەزراندنی کەسی خۆت لابرا"
+
+#, rust-format
+msgid "Enabling {url}"
+msgstr "{url} چالاک دەکرێت"
+
+#, rust-format
+msgid "Disabling {url}"
+msgstr "{url} ناچالاک دەکرێت"
 
 msgid "Could not save preferences."
 msgstr "نەتوانرا پرەفێرەنسەکان پاشەکەوت بکرێن."
@@ -602,6 +633,49 @@ msgstr "سیسته‌م"
 
 msgid "Sound and video"
 msgstr "دەنگ و ڤیدیۆ"
+
+msgid "Updating"
+msgstr "نوێکردنەوە"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Removing"
+msgstr "لابردن"
+
+#, rust-format
+msgid "Installing {name} for this user only"
+msgstr "دامەزراندنی {name} تەنها بۆ ئەم بەکارهێنەرە"
+
+#, rust-format
+msgid "Updating {name}"
+msgstr "نوێکردنەوەی {name}"
+
+#, rust-format
+msgid "Updating {name} for this user only"
+msgstr "نوێکردنەوەی {name} تەنها بۆ ئەم بەکارهێنەرە"
+
+#, rust-format
+msgid "Removing {name} for this user only"
+msgstr "لابردنی {name} تەنها بۆ ئەم بەکارهێنەرە"
+
+#, rust-format
+msgid "{name} installed for this user only"
+msgstr "{name} تەنها بۆ ئەم بەکارهێنەرە دامەزرا"
+
+#, rust-format
+msgid "{name} updated"
+msgstr "{name} نوێ بووەوە"
+
+#, rust-format
+msgid "{name} updated for this user only"
+msgstr "{name} تەنها بۆ ئەم بەکارهێنەرە نوێ بووەوە"
+
+#, rust-format
+msgid "{name} removed"
+msgstr "{name} لابرا"
+
+#, rust-format
+msgid "{name} removed for this user only"
+msgstr "{name} تەنها بۆ ئەم بەکارهێنەرە لابرا"
 
 #, rust-format
 msgid "The catalogue could not be updated. {reason}"
@@ -899,8 +973,10 @@ msgid "version {version} · {size} to download · {origin}"
 msgstr "وەشانی {version} · {size} بۆ داگرتن · {origin}"
 
 #, rust-format
-msgid "version {version} · {size} to download · {origin} · {scope}"
-msgstr "وەشانی {version} · {size} بۆ داگرتن · {origin} · {scope}"
+msgid ""
+"version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
+"add to the download."
+msgstr "وەشانی {version} · {size} بۆ ئەپەکە · {origin} · {scope}. ڕەنتایمەکان لەوانەیە بە داگرتن زیاد بکەن."
 
 #, rust-format
 msgid ""
@@ -918,6 +994,12 @@ msgstr "ئامێری سیستەم"
 
 msgid "Component"
 msgstr "پێکهاتە"
+
+msgid "for all users"
+msgstr "بۆ هەموو بەکارهێنەران"
+
+msgid "for this user only"
+msgstr "تەنها بۆ ئەم بەکارهێنەرە"
 
 msgid "Search applications"
 msgstr "گەڕان لە بەرنامەکاندا"
@@ -1045,6 +1127,13 @@ msgid ""
 msgstr ""
 "ئەپێک یان ژینگەی جێبەجێکردن لە سەرچاوەیەکی Flatpak ـی دەرەوەی لیستی فەرمی "
 "دەگات."
+
+msgid "Unknown built-in Flatpak source."
+msgstr "سەرچاوەی ناوەکی Flatpak نەزانراوە."
+
+msgid ""
+"The personal Flatpak source is disabled or differs from the shipped source."
+msgstr "سەرچاوەی کەسی Flatpak ناچالاکە یان لەگەڵ سەرچاوە فەرمییەکەی ناگونجێت."
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "سەرنجی Flatpak بەستەری ئامبارێکی پشتگیرینەکراو بەکار دەهێنێت."

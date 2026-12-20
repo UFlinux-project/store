@@ -69,7 +69,9 @@ msgstr "bilowga caawiyaha cusboonaysiinta ee dukaanka"
 msgid ""
 "The store's refresh helper stopped before it finished. Its own output says "
 "what it was fetching."
-msgstr "Caawiyaha cusboonaysiinta ee dukaanka wuu istaagay uusan dhammaanin. Wuxuu soo saaray ayaa sheegaya wixii uu soo dejinayay."
+msgstr ""
+"Caawiyaha cusboonaysiinta ee dukaanka wuu istaagay uusan dhammaanin. Wuxuu "
+"soo saaray ayaa sheegaya wixii uu soo dejinayay."
 
 msgid "Nothing happened."
 msgstr "Waxba ma dhicin."
@@ -85,7 +87,9 @@ msgstr ""
 "shaqooyinkiisa oo dhan la'aanteed ma qaban karo."
 
 msgid "The call came with no request in it, so nothing was changed."
-msgstr "Wicitaanku wuxuu yimid isagoon wax codsi ah sidan, sidaas darteed waxba lama beddelin."
+msgstr ""
+"Wicitaanku wuxuu yimid isagoon wax codsi ah sidan, sidaas darteed waxba lama "
+"beddelin."
 
 msgid "That request is too large to be a list of packages."
 msgstr "Codsigaas aad buu u weyn yahay, liis xirmooyin ah ma noqon karo."
@@ -104,7 +108,9 @@ msgstr "Alpine ma awoodin inuu xaqiijiyo saxeexa xirmada."
 
 msgid ""
 "The bus would not say who is asking, so the refresh cannot run as anybody."
-msgstr "Bus-ku ma sheegin cida codsanaysa, sidaas darteed cusboonaysiintu cid ahaan ma socon karto."
+msgstr ""
+"Bus-ku ma sheegin cida codsanaysa, sidaas darteed cusboonaysiintu cid ahaan "
+"ma socon karto."
 
 msgid "The store's worker stopped while the job was running."
 msgstr "Howlgalka dukaanka ayaa istaagay xilli shaqadu socotay."
@@ -175,6 +181,10 @@ msgstr "qorista sawirada"
 
 msgid "publishing artwork"
 msgstr "daabicidda sawirada"
+
+#, rust-format
+msgid "Estimated download including dependencies: {size}"
+msgstr "Qiyaasta soo dejinta oo ay ku jiraan ku-tiirsanaanta: {size}"
 
 msgid "Tasks"
 msgstr "Hawlo"
@@ -376,15 +386,15 @@ msgstr ""
 #, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
-"Install for {location}\n"
+"Install {location}\n"
 "\n"
 "The install may add this repository:\n"
 "{url}"
 msgstr ""
 "Laanta Flatpak {branch}\n"
-"Ku rakib {location}\n"
+"Rakib {location}\n"
 "\n"
-"Rakibiddu waxay ku dari kartaa kaydkan:\n"
+"Rakibiddani waxay laga yaabaa inay ku darto kaydkan:\n"
 "{url}"
 
 #, rust-format
@@ -479,6 +489,12 @@ msgstr "Cusbooneysii si kataloogga loo dhiso."
 msgid "Apps and Packages"
 msgstr "Abka iyo Xirmooyinka"
 
+msgid "Fewer categories"
+msgstr "Qaybo yar"
+
+msgid "More categories"
+msgstr "Qaybo dheeraad"
+
 msgid "Search installed software"
 msgstr "Raadi softiweerka la rakibay"
 
@@ -506,6 +522,12 @@ msgstr "Ka saar"
 msgid "Another change is still running."
 msgstr "Isbeddel kale wali wuu socdaa."
 
+msgid "Add this Flatpak source for your user account before installing."
+msgstr "Ku dar ilaha Flatpak-kan akoonkaaga isticmaale ka hor inta aan la rakibin."
+
+msgid "Updating everything"
+msgstr "Cusboonaysiin wax walba"
+
 #, rust-format
 msgid "Packages: {reason}"
 msgstr "Xirmooyinka: {reason}"
@@ -530,6 +552,9 @@ msgstr "flatpak: {reason}"
 msgid "Something else is still running."
 msgstr "Wax kale wali wuu socdaa."
 
+msgid "Refreshing the catalogue"
+msgstr "Dib u cusboonaysiinta kataloogga"
+
 #, rust-format
 msgid "Adding {url}"
 msgstr "Waxaa lagu darayaa {url}"
@@ -549,6 +574,14 @@ msgstr "Waxaa la saarayaa {name}"
 #, rust-format
 msgid "{name} removed from your own installation"
 msgstr "{name} waxaa laga saaray rakibiddaada gaarka ah"
+
+#, rust-format
+msgid "Enabling {url}"
+msgstr "Shidda {url}"
+
+#, rust-format
+msgid "Disabling {url}"
+msgstr "Daminta {url}"
 
 msgid "Could not save preferences."
 msgstr "Lama kaydin karin doorbidyada."
@@ -605,6 +638,48 @@ msgstr "Nidaamka"
 
 msgid "Sound and video"
 msgstr "Codka iyo fiidyaha"
+
+msgid "Updating"
+msgstr "Cusboonaysiin"
+
+msgid "Removing"
+msgstr "Ka saarid"
+
+#, rust-format
+msgid "Installing {name} for this user only"
+msgstr "Rakibidda {name} adiga oo keliya"
+
+#, rust-format
+msgid "Updating {name}"
+msgstr "Cusboonaysiin {name}"
+
+#, rust-format
+msgid "Updating {name} for this user only"
+msgstr "Cusboonaysiin {name} adiga oo keliya"
+
+#, rust-format
+msgid "Removing {name} for this user only"
+msgstr "Waxaa la saarayaa {name} adiga oo keliya"
+
+#, rust-format
+msgid "{name} installed for this user only"
+msgstr "{name} waa la rakibay adiga oo keliya"
+
+#, rust-format
+msgid "{name} updated"
+msgstr "{name} waa la cusbooneysiiyay"
+
+#, rust-format
+msgid "{name} updated for this user only"
+msgstr "{name} waa la cusbooneysiiyay adiga oo keliya"
+
+#, rust-format
+msgid "{name} removed"
+msgstr "{name} waa laga saaray"
+
+#, rust-format
+msgid "{name} removed for this user only"
+msgstr "{name} waxaa laga saaray adiga oo keliya"
 
 #, rust-format
 msgid "The catalogue could not be updated. {reason}"
@@ -898,8 +973,10 @@ msgid "version {version} · {size} to download · {origin}"
 msgstr "nooca {version} · {size} la soo dejinayo · {origin}"
 
 #, rust-format
-msgid "version {version} · {size} to download · {origin} · {scope}"
-msgstr "nooca {version} · {size} la soo dejinayo · {origin} · {scope}"
+msgid ""
+"version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
+"add to the download."
+msgstr "nooca {version} · {size} abka · {origin} · {scope}. Runtimes-ka waxay laga yaabaa inay ku daraan soo dejinta."
 
 #, rust-format
 msgid ""
@@ -916,6 +993,12 @@ msgstr "Qalab nidaamka ah"
 
 msgid "Component"
 msgstr "Qayb"
+
+msgid "for all users"
+msgstr "isticmaalayaasha oo dhan"
+
+msgid "for this user only"
+msgstr "adiga oo keliya"
 
 msgid "Search applications"
 msgstr "Raadi barnaamijyada"
@@ -1045,6 +1128,13 @@ msgid ""
 "An app or runtime would come from a Flatpak source outside the official list."
 msgstr ""
 "Ab ama runtime waxa uu ka imanayaa il Flatpak oo ka baxsan liiska rasmiga ah."
+
+msgid "Unknown built-in Flatpak source."
+msgstr "Ilaha Flatpak ee ku jira aan la aqoon."
+
+msgid ""
+"The personal Flatpak source is disabled or differs from the shipped source."
+msgstr "Ilaha Flatpak-ga gaarka ah waa la damiyay ama wuu ka duwan yahay ilaha la socda."
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "Tixraaca Flatpak wuxuu isticmaalaa URL kayd oo aan la taageerin."

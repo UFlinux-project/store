@@ -65,7 +65,9 @@ msgstr "സ്റ്റോറിന്റെ പുതുക്കൽ സഹാ�
 msgid ""
 "The store's refresh helper stopped before it finished. Its own output says "
 "what it was fetching."
-msgstr "പൂർത്തിയാകുന്നതിന് മുമ്പേ സ്റ്റോറിന്റെ പുതുക്കൽ സഹായി നിന്നുപോയി. അത് എന്താണ് ഡൗൺലോഡ് ചെയ്യുകയായിരുന്നത് എന്ന് അതിന്റെ ഔട്ട്പുട്ട് പറയുന്നു."
+msgstr ""
+"പൂർത്തിയാകുന്നതിന് മുമ്പേ സ്റ്റോറിന്റെ പുതുക്കൽ സഹായി നിന്നുപോയി. അത് എന്താണ് ഡൗൺലോഡ് "
+"ചെയ്യുകയായിരുന്നത് എന്ന് അതിന്റെ ഔട്ട്പുട്ട് പറയുന്നു."
 
 msgid "Nothing happened."
 msgstr "ഒന്നും സംഭവിച്ചില്ല."
@@ -168,6 +170,10 @@ msgstr "ചിത്രം എഴുതൽ"
 
 msgid "publishing artwork"
 msgstr "ചിത്രം പ്രസിദ്ധീകരണം"
+
+#, rust-format
+msgid "Estimated download including dependencies: {size}"
+msgstr "ആശ്രിതങ്ങൾ ഉൾപ്പെടെ ഏകദേശ ഡൗൺലോഡ്: {size}"
 
 msgid "Tasks"
 msgstr "ജോലികൾ"
@@ -370,15 +376,15 @@ msgstr ""
 #, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
-"Install for {location}\n"
+"Install {location}\n"
 "\n"
 "The install may add this repository:\n"
 "{url}"
 msgstr ""
 "Flatpak ശാഖ {branch}\n"
-"{location}-നായി ഇൻസ്റ്റാൾ ചെയ്യുക\n"
+"{location} ഇൻസ്റ്റാൾ ചെയ്യുക\n"
 "\n"
-"ഇൻസ്റ്റാളിനിടെ ഈ റിപ്പോസിറ്ററി ചേരിച്ചേക്കാം:\n"
+"ഇൻസ്റ്റാളേഷൻ ഈ റിപ്പോസിറ്ററി ചേർത്തേക്കാം:\n"
 "{url}"
 
 #, rust-format
@@ -473,6 +479,12 @@ msgstr "കാറ്റലോഗ് നിർമ്മിക്കാൻ പു�
 msgid "Apps and Packages"
 msgstr "ആപ്പുകളും പാക്കേജുകളും"
 
+msgid "Fewer categories"
+msgstr "കുറച്ച് വിഭാഗങ്ങൾ"
+
+msgid "More categories"
+msgstr "കൂടുതൽ വിഭാഗങ്ങൾ"
+
 msgid "Search installed software"
 msgstr "ഇൻസ്റ്റാൾ ചെയ്ത സോഫ്റ്റ്‌വെയർ തിരയുക"
 
@@ -502,6 +514,12 @@ msgstr "നീക്കം ചെയ്യുക"
 msgid "Another change is still running."
 msgstr "മറ്റൊരു മാറ്റം ഇപ്പോഴും നടക്കുകയാണ്."
 
+msgid "Add this Flatpak source for your user account before installing."
+msgstr "ഇൻസ്റ്റാൾ ചെയ്യുന്നതിന് മുമ്പ് നിങ്ങളുടെ ഉപയോക്തൃ അക്കൗണ്ടിന് ഈ Flatpak സ്രോതസ്സ് ചേർക്കുക."
+
+msgid "Updating everything"
+msgstr "എല്ലാം അപ്ഡേറ്റ് ചെയ്യുന്നു"
+
 #, rust-format
 msgid "Packages: {reason}"
 msgstr "പാക്കേജുകൾ: {reason}"
@@ -526,6 +544,9 @@ msgstr "flatpak: {reason}"
 msgid "Something else is still running."
 msgstr "മറ്റെന്തോ ഇപ്പോഴും നടക്കുകയാണ്."
 
+msgid "Refreshing the catalogue"
+msgstr "കാറ്റലോഗ് പുതുക്കുന്നു"
+
 #, rust-format
 msgid "Adding {url}"
 msgstr "{url} ചേർക്കുന്നു"
@@ -545,6 +566,14 @@ msgstr "{name} നീക്കംചെയ്യുന്നു"
 #, rust-format
 msgid "{name} removed from your own installation"
 msgstr "നിങ്ങളുടെ സ്വന്തം ഇൻസ്റ്റാളേഷനിൽ നിന്ന് {name} നീക്കംചെയ്തു"
+
+#, rust-format
+msgid "Enabling {url}"
+msgstr "{url} ഓണാക്കുന്നു"
+
+#, rust-format
+msgid "Disabling {url}"
+msgstr "{url} ഓഫാക്കുന്നു"
 
 msgid "Could not save preferences."
 msgstr "മുൻഗണനകൾ സേവ് ചെയ്യാൻ കഴിഞ്ഞില്ല."
@@ -602,6 +631,50 @@ msgstr "സിസ്റ്റം"
 
 msgid "Sound and video"
 msgstr "ശബ്ദവും വീഡിയോയും"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Updating"
+msgstr "അപ്ഡേറ്റ് ചെയ്യൽ"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Removing"
+msgstr "നീക്കംചെയ്യുന്നു"
+
+#, rust-format
+msgid "Installing {name} for this user only"
+msgstr "ഈ ഉപയോക്താവിന് മാത്രം {name} ഇൻസ്റ്റാൾ ചെയ്യുന്നു"
+
+#, rust-format
+msgid "Updating {name}"
+msgstr "{name} അപ്ഡേറ്റ് ചെയ്യുന്നു"
+
+#, rust-format
+msgid "Updating {name} for this user only"
+msgstr "ഈ ഉപയോക്താവിന് മാത്രം {name} അപ്ഡേറ്റ് ചെയ്യുന്നു"
+
+#, rust-format
+msgid "Removing {name} for this user only"
+msgstr "ഈ ഉപയോക്താവിന് മാത്രം {name} നീക്കംചെയ്യുന്നു"
+
+#, rust-format
+msgid "{name} installed for this user only"
+msgstr "{name} ഈ ഉപയോക്താവിന് മാത്രം ഇൻസ്റ്റാൾ ചെയ്തു"
+
+#, rust-format
+msgid "{name} updated"
+msgstr "{name} അപ്ഡേറ്റ് ചെയ്തു"
+
+#, rust-format
+msgid "{name} updated for this user only"
+msgstr "{name} ഈ ഉപയോക്താവിന്റെ സ്വന്തം ഇൻസ്റ്റാളേഷനിൽ അപ്ഡേറ്റ് ചെയ്തു"
+
+#, rust-format
+msgid "{name} removed"
+msgstr "{name} നീക്കംചെയ്തു"
+
+#, rust-format
+msgid "{name} removed for this user only"
+msgstr "{name} ഈ ഉപയോക്താവിന്റെ സ്വന്തം ഇൻസ്റ്റാളേഷനിൽ നിന്ന് നീക്കംചെയ്തു"
 
 #, rust-format
 msgid "The catalogue could not be updated. {reason}"
@@ -897,8 +970,10 @@ msgid "version {version} · {size} to download · {origin}"
 msgstr "പതിപ്പ് {version} · ഡൗൺലോഡ് {size} · {origin}"
 
 #, rust-format
-msgid "version {version} · {size} to download · {origin} · {scope}"
-msgstr "പതിപ്പ് {version} · ഡൗൺലോഡ് {size} · {origin} · {scope}"
+msgid ""
+"version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
+"add to the download."
+msgstr "പതിപ്പ് {version} · ആപ്പിന് {size} · {origin} · {scope}. റൺടൈമുകൾ ഡൗൺലോഡിൽ കൂട്ടിയേക്കാം."
 
 #, rust-format
 msgid ""
@@ -916,6 +991,12 @@ msgstr "സിസ്റ്റം ഉപകരണം"
 
 msgid "Component"
 msgstr "ഘടകം"
+
+msgid "for all users"
+msgstr "എല്ലാ ഉപയോക്താക്കൾക്കും"
+
+msgid "for this user only"
+msgstr "ഈ ഉപയോക്താവിന് മാത്രം"
 
 msgid "Search applications"
 msgstr "തിരയൽ ആപ്ലിക്കേഷനുകൾ"
@@ -1042,6 +1123,13 @@ msgstr ""
 msgid ""
 "An app or runtime would come from a Flatpak source outside the official list."
 msgstr "ഔദ്യോഗിക പട്ടികയ്ക്ക് പുറത്തുള്ള Flatpak സ്രോതസ്സിൽ നിന്നാണ് ആപ്പോ റൺടൈമോ വരിക."
+
+msgid "Unknown built-in Flatpak source."
+msgstr "അറിയാത്ത ഉൾപ്പെടുത്തിയിട്ടുള്ള Flatpak സ്രോതസ്സ്."
+
+msgid ""
+"The personal Flatpak source is disabled or differs from the shipped source."
+msgstr "വ്യക്തിഗത Flatpak സ്രോതസ്സ് ഓഫാക്കിയിരിക്കുന്നു അല്ലെങ്കിൽ ഒപ്പം വന്ന സ്രോതസ്സിൽ നിന്ന് വ്യത്യസ്തമാണ്."
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "ഈ Flatpak റഫറൻസിൽ പിന്തുണയില്ലാത്ത റിപ്പോസിറ്ററി URL ആണ് ഉപയോഗിച്ചിരിക്കുന്നത്."

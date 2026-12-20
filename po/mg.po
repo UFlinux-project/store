@@ -67,7 +67,9 @@ msgstr "fanombohana ny mpamonjy fanavaozana ny fivarotana"
 msgid ""
 "The store's refresh helper stopped before it finished. Its own output says "
 "what it was fetching."
-msgstr "Nijanona vao tapitra ny mpamonjy fanavaozana ny fivarotana. Ny vazaka navoakany no milaza ny zavatra nentiny."
+msgstr ""
+"Nijanona vao tapitra ny mpamonjy fanavaozana ny fivarotana. Ny vazaka "
+"navoakany no milaza ny zavatra nentiny."
 
 msgid "Nothing happened."
 msgstr "Tsy nisy zavatra nata."
@@ -102,7 +104,9 @@ msgstr "Tsy afaka namamarina ny sonian'ny pakety i Alpine."
 
 msgid ""
 "The bus would not say who is asking, so the refresh cannot run as anybody."
-msgstr "Tsy nolazain'ny lalana raikitra izay mangataka, ka tsy azo atao ho an'olona na iza na iza ny fanavaozana."
+msgstr ""
+"Tsy nolazain'ny lalana raikitra izay mangataka, ka tsy azo atao ho an'olona "
+"na iza na iza ny fanavaozana."
 
 msgid "The store's worker stopped while the job was running."
 msgstr "Nijanona ny mpanampin'ny fivarotana ny asa mbola mandeha."
@@ -173,6 +177,10 @@ msgstr "fanoratana ny sary"
 
 msgid "publishing artwork"
 msgstr "famoahana ny sary"
+
+#, rust-format
+msgid "Estimated download including dependencies: {size}"
+msgstr "Antombana ny downloadraharana miaraka amin'ny dependency: {size}"
 
 msgid "Tasks"
 msgstr "Asa"
@@ -375,15 +383,15 @@ msgstr ""
 #, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
-"Install for {location}\n"
+"Install {location}\n"
 "\n"
 "The install may add this repository:\n"
 "{url}"
 msgstr ""
 "Sampan'ny Flatpak {branch}\n"
-"Hametraka ho an'ny {location}\n"
+"Apetraka {location}\n"
 "\n"
-"Azo ampiana amin'ny fametrahana ity depô ity:\n"
+"Mety hanampy ity tahiry ity ny fametrahana:\n"
 "{url}"
 
 #, rust-format
@@ -477,6 +485,12 @@ msgstr "Havaozina mba hamoronana ny katalaogy."
 msgid "Apps and Packages"
 msgstr "Apps sy Packages"
 
+msgid "Fewer categories"
+msgstr "Kely kokoa ny sokajy"
+
+msgid "More categories"
+msgstr "Be kokoa ny sokajy"
+
 msgid "Search installed software"
 msgstr "Hikaroka rindrambaiko voadina"
 
@@ -505,6 +519,12 @@ msgstr "Esory"
 msgid "Another change is still running."
 msgstr "Mbola mandeha ny fanovana hafa iray."
 
+msgid "Add this Flatpak source for your user account before installing."
+msgstr "Ampidiro ny loharano Flatpak ito ho an'ny kaontin'ny mpampiasa anao alohan'ny fametrahana."
+
+msgid "Updating everything"
+msgstr "Fanavaozana ny rehetra"
+
 #, rust-format
 msgid "Packages: {reason}"
 msgstr "Pakety: {reason}"
@@ -529,6 +549,9 @@ msgstr "flatpak: {reason}"
 msgid "Something else is still running."
 msgstr "Mbola mandeha zavatra hafa iray."
 
+msgid "Refreshing the catalogue"
+msgstr "Fanavaozana ny katalaogy"
+
 #, rust-format
 msgid "Adding {url}"
 msgstr "Ampidina ny {url}"
@@ -548,6 +571,14 @@ msgstr "Esorina ny {name}"
 #, rust-format
 msgid "{name} removed from your own installation"
 msgstr "{name} voaesotra tao amin'ny fametrahana anao manokana"
+
+#, rust-format
+msgid "Enabling {url}"
+msgstr "Famelanana ny {url}"
+
+#, rust-format
+msgid "Disabling {url}"
+msgstr "Fahamanana ny {url}"
 
 msgid "Could not save preferences."
 msgstr "Tsy afaka nitehirizana ny preferences."
@@ -605,6 +636,49 @@ msgstr "Rafitra"
 
 msgid "Sound and video"
 msgstr "Feo sy video"
+
+msgid "Updating"
+msgstr "Fanavaozana"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Removing"
+msgstr "Fesorana"
+
+#, rust-format
+msgid "Installing {name} for this user only"
+msgstr "Mametraka {name} ho an'ity mpampiasa ity ihany"
+
+#, rust-format
+msgid "Updating {name}"
+msgstr "Havaozy ny {name}"
+
+#, rust-format
+msgid "Updating {name} for this user only"
+msgstr "Havaozy ny {name} ho an'ity mpampiasa ity ihany"
+
+#, rust-format
+msgid "Removing {name} for this user only"
+msgstr "Esorina ny {name} ho an'ity mpampiasa ity ihany"
+
+#, rust-format
+msgid "{name} installed for this user only"
+msgstr "{name} efa napetraka ho an'ity mpampiasa ity ihany"
+
+#, rust-format
+msgid "{name} updated"
+msgstr "{name} voavaozy"
+
+#, rust-format
+msgid "{name} updated for this user only"
+msgstr "{name} voavaozy ho an'ity mpampiasa ity ihany"
+
+#, rust-format
+msgid "{name} removed"
+msgstr "{name} voaesotra"
+
+#, rust-format
+msgid "{name} removed for this user only"
+msgstr "{name} voaesotra ho an'ity mpampiasa ity ihany"
 
 #, rust-format
 msgid "The catalogue could not be updated. {reason}"
@@ -896,8 +970,10 @@ msgid "version {version} · {size} to download · {origin}"
 msgstr "versiona {version} · {size} ho alaina · {origin}"
 
 #, rust-format
-msgid "version {version} · {size} to download · {origin} · {scope}"
-msgstr "versiona {version} · {size} ho alaina · {origin} · {scope}"
+msgid ""
+"version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
+"add to the download."
+msgstr "version {version} · {size} ho an'ny rindranasa · {origin} · {scope}. Mety hanampy amin'ny downloadraharana ny runtime."
 
 #, rust-format
 msgid ""
@@ -916,6 +992,12 @@ msgstr "Fitaovanan'ny rafitra"
 
 msgid "Component"
 msgstr "Ampahany"
+
+msgid "for all users"
+msgstr "ho an'ny mpampiasa rehetra"
+
+msgid "for this user only"
+msgstr "ho an'ity mpampiasa ity ihany"
 
 msgid "Search applications"
 msgstr "Mikaroka fampiharana"
@@ -1045,6 +1127,13 @@ msgid ""
 msgstr ""
 "Ho avy amin'ny loharano Flatpak ivelan'ny lisitra ofisialy ny rindranasa na "
 "ny runtime."
+
+msgid "Unknown built-in Flatpak source."
+msgstr "Tsy fantatra ny loharano Flatpak anatiny."
+
+msgid ""
+"The personal Flatpak source is disabled or differs from the shipped source."
+msgstr "Mihidy na samihafa amin'ny tahiry voatendry ny loharano Flatpak ananao."
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr ""

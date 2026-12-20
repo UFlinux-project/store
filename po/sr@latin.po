@@ -68,7 +68,9 @@ msgstr "Pokretanje pomoćnog programa za osvežavanje prodavnice"
 msgid ""
 "The store's refresh helper stopped before it finished. Its own output says "
 "what it was fetching."
-msgstr "Pomoćni program za osvežavanje prodavnice se zaustavio pre nego što je završio. NJegov sopstveni izlaz kaže šta je preuzimao."
+msgstr ""
+"Pomoćni program za osvežavanje prodavnice se zaustavio pre nego što je "
+"završio. NJegov sopstveni izlaz kaže šta je preuzimao."
 
 msgid "Nothing happened."
 msgstr "Ništa se nije desilo."
@@ -103,7 +105,9 @@ msgstr "Alpine nije mogao da verifikuje potpis paketa."
 
 msgid ""
 "The bus would not say who is asking, so the refresh cannot run as anybody."
-msgstr "Magistrala nije rekla ko traži, pa osvežavanje ne može da se izvrši kao bilo ko."
+msgstr ""
+"Magistrala nije rekla ko traži, pa osvežavanje ne može da se izvrši kao bilo "
+"ko."
 
 msgid "The store's worker stopped while the job was running."
 msgstr "Program prodavnice se zaustavio dok je posao bio u toku."
@@ -172,6 +176,10 @@ msgstr "Upisivanje grafike"
 
 msgid "publishing artwork"
 msgstr "Objavljivanje grafike"
+
+#, rust-format
+msgid "Estimated download including dependencies: {size}"
+msgstr "Procenjeno preuzimanje sa zavisnostima: {size}"
 
 msgid "Tasks"
 msgstr "Zadaci"
@@ -377,15 +385,15 @@ msgstr ""
 #, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
-"Install for {location}\n"
+"Install {location}\n"
 "\n"
 "The install may add this repository:\n"
 "{url}"
 msgstr ""
-"Flatpak grana {branch}\n"
-"Instaliraj za {location}\n"
+"Grana Flatpak {branch}\n"
+"Instaliraj {location}\n"
 "\n"
-"Instalacija može da doda ovo spremište:\n"
+"Instalacija može dodati ovaj repozitorijum:\n"
 "{url}"
 
 #, rust-format
@@ -482,6 +490,12 @@ msgstr "Osvežite da bi katalog bio izgrađen."
 msgid "Apps and Packages"
 msgstr "Aplikacije i paketi"
 
+msgid "Fewer categories"
+msgstr "Manje kategorija"
+
+msgid "More categories"
+msgstr "Više kategorija"
+
 msgid "Search installed software"
 msgstr "Pretraži instalirane programe"
 
@@ -510,6 +524,12 @@ msgstr "Ukloni"
 msgid "Another change is still running."
 msgstr "Još jedna promena se izvodi."
 
+msgid "Add this Flatpak source for your user account before installing."
+msgstr "Dodajte ovaj izvor Flatpak za svoj nalog pre instaliranja."
+
+msgid "Updating everything"
+msgstr "Ažuriranje svega"
+
 #, rust-format
 msgid "Packages: {reason}"
 msgstr "Paketi: {reason}"
@@ -535,6 +555,9 @@ msgstr "flatpak: {reason}"
 msgid "Something else is still running."
 msgstr "Nešto drugo se još uvek izvodi."
 
+msgid "Refreshing the catalogue"
+msgstr "Osvežavanje kataloga"
+
 #, rust-format
 msgid "Adding {url}"
 msgstr "Dodavanje {url}"
@@ -554,6 +577,14 @@ msgstr "Uklanjanje {name}"
 #, rust-format
 msgid "{name} removed from your own installation"
 msgstr "{name} je uklonjen iz vaše lične instalacije"
+
+#, rust-format
+msgid "Enabling {url}"
+msgstr "Omogućavanje {url}"
+
+#, rust-format
+msgid "Disabling {url}"
+msgstr "Onemogućavanje {url}"
 
 msgid "Could not save preferences."
 msgstr "Nije bilo moguće sačuvati preferencije."
@@ -614,6 +645,50 @@ msgstr "Sistem"
 
 msgid "Sound and video"
 msgstr "Zvuk i video"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Updating"
+msgstr "Ažuriranje"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Removing"
+msgstr "Uklanjanje"
+
+#, rust-format
+msgid "Installing {name} for this user only"
+msgstr "Instaliranje {name} samo za ovog korisnika"
+
+#, rust-format
+msgid "Updating {name}"
+msgstr "Ažuriranje {name}"
+
+#, rust-format
+msgid "Updating {name} for this user only"
+msgstr "Ažuriranje {name} samo za ovog korisnika"
+
+#, rust-format
+msgid "Removing {name} for this user only"
+msgstr "Uklanjanje {name} samo za ovog korisnika"
+
+#, rust-format
+msgid "{name} installed for this user only"
+msgstr "{name} instalirano samo za ovog korisnika"
+
+#, rust-format
+msgid "{name} updated"
+msgstr "{name} ažurirano"
+
+#, rust-format
+msgid "{name} updated for this user only"
+msgstr "{name} ažurirano samo za ovog korisnika"
+
+#, rust-format
+msgid "{name} removed"
+msgstr "{name} uklonjeno"
+
+#, rust-format
+msgid "{name} removed for this user only"
+msgstr "{name} uklonjeno samo za ovog korisnika"
 
 #, rust-format
 msgid "The catalogue could not be updated. {reason}"
@@ -919,8 +994,10 @@ msgid "version {version} · {size} to download · {origin}"
 msgstr "verzija {version} · za preuzimanje {size} · {origin}"
 
 #, rust-format
-msgid "version {version} · {size} to download · {origin} · {scope}"
-msgstr "verzija {version} · za preuzimanje {size} · {origin} · {scope}"
+msgid ""
+"version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
+"add to the download."
+msgstr "verzija {version} · {size} za program · {origin} · {scope}. Izvršna okruženja mogu povećati preuzimanje."
 
 #, rust-format
 msgid ""
@@ -939,6 +1016,12 @@ msgstr "Sistemska alatka"
 
 msgid "Component"
 msgstr "Komponenta"
+
+msgid "for all users"
+msgstr "za sve korisnike"
+
+msgid "for this user only"
+msgstr "samo za ovog korisnika"
 
 msgid "Search applications"
 msgstr "Pretraži aplikacije"
@@ -1070,6 +1153,13 @@ msgid ""
 msgstr ""
 "Aplikacija ili okruženje izvršavanja dolazili bi iz Flatpak izvora koji nije "
 "na zvaničnom spisku."
+
+msgid "Unknown built-in Flatpak source."
+msgstr "Nepoznat ugrađeni izvor Flatpak."
+
+msgid ""
+"The personal Flatpak source is disabled or differs from the shipped source."
+msgstr "Lični izvor Flatpak je onemogućen ili se razlikuje od isporučenog izvora."
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "Flatpak referenca koristi URL repozitorijuma koji nije podržan."

@@ -65,7 +65,9 @@ msgstr "Оғози ёвари навсозии мағоза"
 msgid ""
 "The store's refresh helper stopped before it finished. Its own output says "
 "what it was fetching."
-msgstr "Ёвари навсозии мағоза пеш аз анҷом қатъ шуд. Баромади худи он мегӯяд, ки чӣ боргирӣ мешуд."
+msgstr ""
+"Ёвари навсозии мағоза пеш аз анҷом қатъ шуд. Баромади худи он мегӯяд, ки чӣ "
+"боргирӣ мешуд."
 
 msgid "Nothing happened."
 msgstr "Ҳеҷ чиз рух надод."
@@ -100,7 +102,9 @@ msgstr "Alpine натавонист имзои бастаро тасдиқ ку�
 
 msgid ""
 "The bus would not say who is asking, so the refresh cannot run as anybody."
-msgstr "Шина нагуфт, ки кӣ дархост мекунад, бинобар ин навсозиро ҳамчун касе иҷро кардан имкон надорад."
+msgstr ""
+"Шина нагуфт, ки кӣ дархост мекунад, бинобар ин навсозиро ҳамчун касе иҷро "
+"кардан имкон надорад."
 
 msgid "The store's worker stopped while the job was running."
 msgstr "Раванди мағоза ҳангоми иҷрои кор қатъ шуд."
@@ -168,6 +172,10 @@ msgstr "Навиштани тасвирҳо"
 
 msgid "publishing artwork"
 msgstr "Нашри тасвирҳо"
+
+#, rust-format
+msgid "Estimated download including dependencies: {size}"
+msgstr "Боргирӣ тахминан бо вобастагиҳо: {size}"
 
 msgid "Tasks"
 msgstr "Вазифаҳо"
@@ -373,13 +381,13 @@ msgstr ""
 #, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
-"Install for {location}\n"
+"Install {location}\n"
 "\n"
 "The install may add this repository:\n"
 "{url}"
 msgstr ""
 "Шохаи Flatpak {branch}\n"
-"Барои {location} насб кунед\n"
+"{location} насб кунед\n"
 "\n"
 "Насб метавонад ин анборро илова кунад:\n"
 "{url}"
@@ -478,6 +486,12 @@ msgstr "Барои сохтани каталог навсозӣ кунед."
 msgid "Apps and Packages"
 msgstr "Барномаҳо ва бастаҳо"
 
+msgid "Fewer categories"
+msgstr "Категорияҳои камтар"
+
+msgid "More categories"
+msgstr "Категорияҳои бештар"
+
 msgid "Search installed software"
 msgstr "Ҷустуҷӯи нармафзори насбшуда"
 
@@ -508,6 +522,12 @@ msgstr "Тоза кардан"
 msgid "Another change is still running."
 msgstr "Тағйироти дигар ҳанӯз идома дорад."
 
+msgid "Add this Flatpak source for your user account before installing."
+msgstr "Пеш аз насб ин манбаи Flatpak-ро барои ҳисоби корбарии худ илова кунед."
+
+msgid "Updating everything"
+msgstr "Ҳама навсозӣ мешавад"
+
 #, rust-format
 msgid "Packages: {reason}"
 msgstr "Бастаҳо: {reason}"
@@ -532,6 +552,9 @@ msgstr "flatpak: {reason}"
 msgid "Something else is still running."
 msgstr "Чизи дигар ҳанӯз идома дорад."
 
+msgid "Refreshing the catalogue"
+msgstr "Навсозии каталог"
+
 #, rust-format
 msgid "Adding {url}"
 msgstr "Илова кардани {url}"
@@ -551,6 +574,14 @@ msgstr "Хориҷ кардани {name}"
 #, rust-format
 msgid "{name} removed from your own installation"
 msgstr "{name} аз насби шахсии шумо хориҷ шуд"
+
+#, rust-format
+msgid "Enabling {url}"
+msgstr "Фаъол кардани {url}"
+
+#, rust-format
+msgid "Disabling {url}"
+msgstr "Ғайрифаъол кардани {url}"
 
 msgid "Could not save preferences."
 msgstr "Тавонистани тағйироти танзимот имконнопазир буд."
@@ -608,6 +639,50 @@ msgstr "Система"
 
 msgid "Sound and video"
 msgstr "Садо ва видео"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Updating"
+msgstr "Навсозӣ"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Removing"
+msgstr "Хориҷ кардан"
+
+#, rust-format
+msgid "Installing {name} for this user only"
+msgstr "Насби {name} танҳо барои ин корбар"
+
+#, rust-format
+msgid "Updating {name}"
+msgstr "Навсозии {name}"
+
+#, rust-format
+msgid "Updating {name} for this user only"
+msgstr "Навсозии {name} танҳо барои ин корбар"
+
+#, rust-format
+msgid "Removing {name} for this user only"
+msgstr "Хориҷ кардани {name} танҳо барои ин корбар"
+
+#, rust-format
+msgid "{name} installed for this user only"
+msgstr "{name} танҳо барои ин корбар насб шуд"
+
+#, rust-format
+msgid "{name} updated"
+msgstr "{name} навсозӣ шуд"
+
+#, rust-format
+msgid "{name} updated for this user only"
+msgstr "{name} танҳо барои ин корбар навсозӣ шуд"
+
+#, rust-format
+msgid "{name} removed"
+msgstr "{name} хориҷ шуд"
+
+#, rust-format
+msgid "{name} removed for this user only"
+msgstr "{name} танҳо барои ин корбар хориҷ шуд"
 
 #, rust-format
 msgid "The catalogue could not be updated. {reason}"
@@ -912,8 +987,10 @@ msgid "version {version} · {size} to download · {origin}"
 msgstr "версияи {version} · барои боргирӣ {size} · {origin}"
 
 #, rust-format
-msgid "version {version} · {size} to download · {origin} · {scope}"
-msgstr "версияи {version} · барои боргирӣ {size} · {origin} · {scope}"
+msgid ""
+"version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
+"add to the download."
+msgstr "версияи {version} · {size} барои барнома · {origin} · {scope}. Муҳити иҷро метавонад ба ҳаҷми боргирӣ илова кунанд."
 
 #, rust-format
 msgid ""
@@ -930,6 +1007,12 @@ msgstr "Абзори системавӣ"
 
 msgid "Component"
 msgstr "Қисм"
+
+msgid "for all users"
+msgstr "барои ҳамаи корбарон"
+
+msgid "for this user only"
+msgstr "танҳо барои ин корбар"
 
 msgid "Search applications"
 msgstr "Барномаҳоро ҷустуҷӯ кунед"
@@ -1060,6 +1143,13 @@ msgid ""
 msgstr ""
 "Барнома ё муҳити иҷроӣ аз манбаъи Flatpak-е меомад, ки дар рӯйхати расмӣ "
 "нест."
+
+msgid "Unknown built-in Flatpak source."
+msgstr "Манбаи дохилии Flatpak номаълум."
+
+msgid ""
+"The personal Flatpak source is disabled or differs from the shipped source."
+msgstr "Манбаи шахсии Flatpak ғайрифаъол аст ё аз манбаи фиристодашуда фарқ мекунад."
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr ""

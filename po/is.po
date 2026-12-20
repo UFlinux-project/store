@@ -67,7 +67,9 @@ msgstr "ræsi endurskipunartól verslunarinnar"
 msgid ""
 "The store's refresh helper stopped before it finished. Its own output says "
 "what it was fetching."
-msgstr "Endurskipunartól verslunarinnar hætti áður en því lauk. Úttak þess sjálfs segir hvað það var að sækja."
+msgstr ""
+"Endurskipunartól verslunarinnar hætti áður en því lauk. Úttak þess sjálfs "
+"segir hvað það var að sækja."
 
 msgid "Nothing happened."
 msgstr "Ekkert gerðist."
@@ -102,7 +104,9 @@ msgstr "Alpine gat ekki staðfest undirritun pakkans."
 
 msgid ""
 "The bus would not say who is asking, so the refresh cannot run as anybody."
-msgstr "Kerfisrásin vildi ekki segja hver biður, svo endurskipunin getur ekki keyrt sem nokkur notandi."
+msgstr ""
+"Kerfisrásin vildi ekki segja hver biður, svo endurskipunin getur ekki keyrt "
+"sem nokkur notandi."
 
 msgid "The store's worker stopped while the job was running."
 msgstr "Þjónn verslunarinnar stöðvaði á meðan verkefnið var í gangi."
@@ -173,6 +177,10 @@ msgstr "skrifa myndir"
 
 msgid "publishing artwork"
 msgstr "gef myndir út"
+
+#, rust-format
+msgid "Estimated download including dependencies: {size}"
+msgstr "Áætlað niðurhal að meðtöldum ósjálfstæðum: {size}"
 
 msgid "Tasks"
 msgstr "Verkefni"
@@ -377,15 +385,15 @@ msgstr ""
 #, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
-"Install for {location}\n"
+"Install {location}\n"
 "\n"
 "The install may add this repository:\n"
 "{url}"
 msgstr ""
 "Flatpak-grein {branch}\n"
-"Setja upp fyrir {location}\n"
+"Setja upp {location}\n"
 "\n"
-"Uppsetningin kann að bæta þessu safni við:\n"
+"Uppsetningin gæti bætt þessari pakkauppsprettu við:\n"
 "{url}"
 
 #, rust-format
@@ -480,6 +488,12 @@ msgstr "Endurlesðu til að byggja vörulistann."
 msgid "Apps and Packages"
 msgstr "Forrit og pakkar"
 
+msgid "Fewer categories"
+msgstr "Færri flokkar"
+
+msgid "More categories"
+msgstr "Fleiri flokkar"
+
 msgid "Search installed software"
 msgstr "Leita að uppsettum hugbúnaði"
 
@@ -508,6 +522,12 @@ msgstr "Fjarlægja"
 msgid "Another change is still running."
 msgstr "Önnur breyting er enn í gangi."
 
+msgid "Add this Flatpak source for your user account before installing."
+msgstr "Bættu þessari Flatpak-uppsprettu við notandaaðganginn þinn áður en þú setur upp."
+
+msgid "Updating everything"
+msgstr "Uppfæri allt"
+
 #, rust-format
 msgid "Packages: {reason}"
 msgstr "Pakkar: {reason}"
@@ -532,6 +552,9 @@ msgstr "flatpak: {reason}"
 msgid "Something else is still running."
 msgstr "Nokkuð annað er enn í gangi."
 
+msgid "Refreshing the catalogue"
+msgstr "Endurles vörulistann"
+
 #, rust-format
 msgid "Adding {url}"
 msgstr "Bæti við {url}"
@@ -551,6 +574,14 @@ msgstr "Fjarlægi {name}"
 #, rust-format
 msgid "{name} removed from your own installation"
 msgstr "{name} fjarlægt úr þína eigin uppsetningu"
+
+#, rust-format
+msgid "Enabling {url}"
+msgstr "Geri {url} virka"
+
+#, rust-format
+msgid "Disabling {url}"
+msgstr "Geri {url} óvirka"
 
 msgid "Could not save preferences."
 msgstr "Gat ekki vistað kjörstillingar."
@@ -609,6 +640,50 @@ msgstr "Kerfið"
 
 msgid "Sound and video"
 msgstr "Hljóð og mynd"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Updating"
+msgstr "Að uppfæra"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Removing"
+msgstr "Fjarlægja"
+
+#, rust-format
+msgid "Installing {name} for this user only"
+msgstr "Set {name} aðeins upp fyrir þennan notanda"
+
+#, rust-format
+msgid "Updating {name}"
+msgstr "Uppfæri {name}"
+
+#, rust-format
+msgid "Updating {name} for this user only"
+msgstr "Uppfæri {name} aðeins fyrir þennan notanda"
+
+#, rust-format
+msgid "Removing {name} for this user only"
+msgstr "Fjarlægi {name} aðeins fyrir þennan notanda"
+
+#, rust-format
+msgid "{name} installed for this user only"
+msgstr "{name} sett upp aðeins fyrir þennan notanda"
+
+#, rust-format
+msgid "{name} updated"
+msgstr "{name} uppfært"
+
+#, rust-format
+msgid "{name} updated for this user only"
+msgstr "{name} uppfært aðeins fyrir þennan notanda"
+
+#, rust-format
+msgid "{name} removed"
+msgstr "{name} fjarlægt"
+
+#, rust-format
+msgid "{name} removed for this user only"
+msgstr "{name} fjarlægt aðeins fyrir þennan notanda"
 
 #, rust-format
 msgid "The catalogue could not be updated. {reason}"
@@ -911,8 +986,10 @@ msgid "version {version} · {size} to download · {origin}"
 msgstr "útgáfa {version} · {size} til að sækja · {origin}"
 
 #, rust-format
-msgid "version {version} · {size} to download · {origin} · {scope}"
-msgstr "útgáfa {version} · {size} til að sækja · {origin} · {scope}"
+msgid ""
+"version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
+"add to the download."
+msgstr "útgáfa {version} · {size} fyrir forritið · {origin} · {scope}. Keyrsluumhverfi geta aukið niðurhalið."
 
 #, rust-format
 msgid ""
@@ -928,6 +1005,12 @@ msgstr "Kerfisverkfæri"
 
 msgid "Component"
 msgstr "Iðja"
+
+msgid "for all users"
+msgstr "fyrir alla notendur"
+
+msgid "for this user only"
+msgstr "aðeins fyrir þennan notanda"
 
 msgid "Search applications"
 msgstr "Leita að forritum"
@@ -1053,6 +1136,13 @@ msgstr ""
 msgid ""
 "An app or runtime would come from a Flatpak source outside the official list."
 msgstr "Forrit eða keyslutími kæmi frá Flatpak-upptaki utan opinberrar listar."
+
+msgid "Unknown built-in Flatpak source."
+msgstr "Óþekkt innbyggð Flatpak-uppspretta."
+
+msgid ""
+"The personal Flatpak source is disabled or differs from the shipped source."
+msgstr "Persónulega Flatpak-uppsprettan er óvirk eða frábrugðin uppsprettunni sem fylgir með."
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "Tilvísunin í Flatpak notar vörusafns-URL sem ekki er stutt."

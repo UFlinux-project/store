@@ -64,7 +64,9 @@ msgstr "kòmanse zouti rafrechisman Boutik la"
 msgid ""
 "The store's refresh helper stopped before it finished. Its own output says "
 "what it was fetching."
-msgstr "Zouti rafrechisman Boutik la kanpe anvan li t fini. Pwòp rezilta li yo di sa l te ap ranmase."
+msgstr ""
+"Zouti rafrechisman Boutik la kanpe anvan li t fini. Pwòp rezilta li yo di sa "
+"l te ap ranmase."
 
 msgid "Nothing happened."
 msgstr "Anyen pa pase."
@@ -99,7 +101,9 @@ msgstr "Alpine pa t kapab verifye siyati pake a."
 
 msgid ""
 "The bus would not say who is asking, so the refresh cannot run as anybody."
-msgstr "Bus la pa t vle di k ap fè demann nan, konsa rafrechisman an pa ka kouri kòm nenpòt itilizatè."
+msgstr ""
+"Bus la pa t vle di k ap fè demann nan, konsa rafrechisman an pa ka kouri kòm "
+"nenpòt itilizatè."
 
 msgid "The store's worker stopped while the job was running."
 msgstr "Travayè Boutik la kanpe pandan travay la t ap kouri."
@@ -168,6 +172,10 @@ msgstr "ekri imaj yo"
 
 msgid "publishing artwork"
 msgstr "pibliye imaj yo"
+
+#, rust-format
+msgid "Estimated download including dependencies: {size}"
+msgstr "Telechajman estimativ ki gen depandans yo: {size}"
 
 msgid "Tasks"
 msgstr "Tas"
@@ -367,13 +375,13 @@ msgstr ""
 #, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
-"Install for {location}\n"
+"Install {location}\n"
 "\n"
 "The install may add this repository:\n"
 "{url}"
 msgstr ""
 "Branch Flatpak {branch}\n"
-"Enstale pou {location}\n"
+"Enstale {location}\n"
 "\n"
 "Enstalasyon an ka ajoute depo sa a:\n"
 "{url}"
@@ -470,6 +478,12 @@ msgstr "Ranfrèch pou bati katalòg la."
 msgid "Apps and Packages"
 msgstr "Aplikasyon ak Pake"
 
+msgid "Fewer categories"
+msgstr "Mwens kategori"
+
+msgid "More categories"
+msgstr "Plis kategori"
+
 msgid "Search installed software"
 msgstr "Chèche lojisyèl enstale"
 
@@ -496,6 +510,12 @@ msgstr "Retire"
 msgid "Another change is still running."
 msgstr "Yon lòt chanjman ap toujou kouri."
 
+msgid "Add this Flatpak source for your user account before installing."
+msgstr "Ajoute sous Flatpak sa a pou kont itilizatè ou an anvan ou enstale."
+
+msgid "Updating everything"
+msgstr "N ap mete tout bagay ajou"
+
 #, rust-format
 msgid "Packages: {reason}"
 msgstr "Pakè yo: {reason}"
@@ -519,6 +539,9 @@ msgstr "flatpak: {reason}"
 msgid "Something else is still running."
 msgstr "Yon lòt bagay ap toujou kouri."
 
+msgid "Refreshing the catalogue"
+msgstr "N ap rafrechi katalog la"
+
 #, rust-format
 msgid "Adding {url}"
 msgstr "Ajoute {url}"
@@ -538,6 +561,14 @@ msgstr "Retire {name}"
 #, rust-format
 msgid "{name} removed from your own installation"
 msgstr "{name} retire nan enstalasyon pa ou"
+
+#, rust-format
+msgid "Enabling {url}"
+msgstr "N ap aktive {url}"
+
+#, rust-format
+msgid "Disabling {url}"
+msgstr "N ap dezaktive {url}"
 
 msgid "Could not save preferences."
 msgstr "Pa t kapab anrejistre preferans yo."
@@ -594,6 +625,48 @@ msgstr "Sistèm"
 
 msgid "Sound and video"
 msgstr "Son ak videyo"
+
+msgid "Updating"
+msgstr "Mizajou"
+
+msgid "Removing"
+msgstr "N ap retire"
+
+#, rust-format
+msgid "Installing {name} for this user only"
+msgstr "N ap enstale {name} pou itilizatè sa a sèlman"
+
+#, rust-format
+msgid "Updating {name}"
+msgstr "N ap mete {name} ajou"
+
+#, rust-format
+msgid "Updating {name} for this user only"
+msgstr "N ap mete {name} ajou pou itilizatè sa a sèlman"
+
+#, rust-format
+msgid "Removing {name} for this user only"
+msgstr "N ap retire {name} pou itilizatè sa a sèlman"
+
+#, rust-format
+msgid "{name} installed for this user only"
+msgstr "{name} enstale pou itilizatè sa a sèlman"
+
+#, rust-format
+msgid "{name} updated"
+msgstr "{name} mete ajou"
+
+#, rust-format
+msgid "{name} updated for this user only"
+msgstr "{name} mete ajou pou itilizatè sa a sèlman"
+
+#, rust-format
+msgid "{name} removed"
+msgstr "{name} retire"
+
+#, rust-format
+msgid "{name} removed for this user only"
+msgstr "{name} retire pou itilizatè sa a sèlman"
 
 #, rust-format
 msgid "The catalogue could not be updated. {reason}"
@@ -877,8 +950,10 @@ msgid "version {version} · {size} to download · {origin}"
 msgstr "vèsyon {version} · {size} pou telechaje · {origin}"
 
 #, rust-format
-msgid "version {version} · {size} to download · {origin} · {scope}"
-msgstr "vèsyon {version} · {size} pou telechaje · {origin} · {scope}"
+msgid ""
+"version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
+"add to the download."
+msgstr "vèsyon {version} · {size} pou aplikasyon an · {origin} · {scope}. Anvironnman egzekisyon yo ka ajoute ak telechajman an."
 
 #, rust-format
 msgid ""
@@ -895,6 +970,12 @@ msgstr "Zouti sistèm"
 
 msgid "Component"
 msgstr "Konpozan"
+
+msgid "for all users"
+msgstr "pou tout itilizatè"
+
+msgid "for this user only"
+msgstr "pou itilizatè sa a sèlman"
 
 msgid "Search applications"
 msgstr "Chèche aplikasyon"
@@ -1021,6 +1102,13 @@ msgid ""
 msgstr ""
 "Yon app oswa anviwònman egzekisyon ta soti nan yon sous Flatpak ki pa sou "
 "lis ofisyèl la."
+
+msgid "Unknown built-in Flatpak source."
+msgstr "Sous Flatpak entèn enkoni."
+
+msgid ""
+"The personal Flatpak source is disabled or differs from the shipped source."
+msgstr "Sous Flatpak pèsonèl la bloke oswa li diferan de sous ki te livere a."
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "Referans Flatpak la itilize yon URL depozitwa ki pa sipòte."

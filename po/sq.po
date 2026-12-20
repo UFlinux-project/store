@@ -68,7 +68,9 @@ msgstr "Duke nisur ndihmësin e rifreskimit të dyqanit"
 msgid ""
 "The store's refresh helper stopped before it finished. Its own output says "
 "what it was fetching."
-msgstr "Ndihmësi i rifreskimit të dyqanit u ndal para se të përfundonte. Vetë dalja e tregon se çfarë po shkarkonte."
+msgstr ""
+"Ndihmësi i rifreskimit të dyqanit u ndal para se të përfundonte. Vetë dalja "
+"e tregon se çfarë po shkarkonte."
 
 msgid "Nothing happened."
 msgstr "Asgjë nuk ndodhi."
@@ -103,7 +105,9 @@ msgstr "Alpine nuk mund të verifikonte nënshkrimin e paketës."
 
 msgid ""
 "The bus would not say who is asking, so the refresh cannot run as anybody."
-msgstr "Bus-i nuk tregoi se kush po kërkon, ndaj rifreskimi nuk mund të ekzekutohet si ndokush."
+msgstr ""
+"Bus-i nuk tregoi se kush po kërkon, ndaj rifreskimi nuk mund të ekzekutohet "
+"si ndokush."
 
 msgid "The store's worker stopped while the job was running."
 msgstr "Punuesi i dyqanit u ndal ndërsa detyra po ekzekutohej."
@@ -172,6 +176,10 @@ msgstr "Duke shkruar grafikut"
 
 msgid "publishing artwork"
 msgstr "Duke publikuar grafikut"
+
+#, rust-format
+msgid "Estimated download including dependencies: {size}"
+msgstr "Shkarkimi i vlerësuar bashkë me varësitë: {size}"
 
 msgid "Tasks"
 msgstr "Detyrat"
@@ -376,13 +384,13 @@ msgstr ""
 #, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
-"Install for {location}\n"
+"Install {location}\n"
 "\n"
 "The install may add this repository:\n"
 "{url}"
 msgstr ""
 "Dega Flatpak {branch}\n"
-"Instalo për {location}\n"
+"Instalo {location}\n"
 "\n"
 "Instalimi mund të shtojë këtë depo:\n"
 "{url}"
@@ -482,6 +490,12 @@ msgstr "Rifresko që katalogu të ndërtohet."
 msgid "Apps and Packages"
 msgstr "Aplikativet dhe Paketat"
 
+msgid "Fewer categories"
+msgstr "Më pak kategori"
+
+msgid "More categories"
+msgstr "Më shumë kategori"
+
 msgid "Search installed software"
 msgstr "Kërko software të instaluar"
 
@@ -511,6 +525,12 @@ msgstr "Hiq"
 msgid "Another change is still running."
 msgstr "Një ndryshim tjetër është ende duke ekzekutuar."
 
+msgid "Add this Flatpak source for your user account before installing."
+msgstr "Shtoeni këtë burim Flatpak për llogarinë tuaj të përdoruesit përpara instalimit."
+
+msgid "Updating everything"
+msgstr "Përditësoji gjithçka"
+
 #, rust-format
 msgid "Packages: {reason}"
 msgstr "Paketat: {reason}"
@@ -535,6 +555,9 @@ msgstr "flatpak: {reason}"
 msgid "Something else is still running."
 msgstr "Diçka tjetër është ende duke ekzekutuar."
 
+msgid "Refreshing the catalogue"
+msgstr "Rifreskimi i katalogut"
+
 #, rust-format
 msgid "Adding {url}"
 msgstr "Po shtohet {url}"
@@ -554,6 +577,14 @@ msgstr "Po hiqet {name}"
 #, rust-format
 msgid "{name} removed from your own installation"
 msgstr "{name} u hoq nga instalimi yt personal"
+
+#, rust-format
+msgid "Enabling {url}"
+msgstr "Po aktivizohet {url}"
+
+#, rust-format
+msgid "Disabling {url}"
+msgstr "Po çaktivizohet {url}"
 
 msgid "Could not save preferences."
 msgstr "Parapëlqimet nuk mund të ruhen."
@@ -611,6 +642,49 @@ msgstr "Sistemi"
 
 msgid "Sound and video"
 msgstr "Zëri dhe videoja"
+
+msgid "Updating"
+msgstr "Përditësimi"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Removing"
+msgstr "Po hiqet"
+
+#, rust-format
+msgid "Installing {name} for this user only"
+msgstr "Duke instaluar {name} vetëm për këtë përdorues"
+
+#, rust-format
+msgid "Updating {name}"
+msgstr "Duke përditësuar {name}"
+
+#, rust-format
+msgid "Updating {name} for this user only"
+msgstr "Duke përditësuar {name} vetëm për këtë përdorues"
+
+#, rust-format
+msgid "Removing {name} for this user only"
+msgstr "Po hiqet {name} vetëm për këtë përdorues"
+
+#, rust-format
+msgid "{name} installed for this user only"
+msgstr "{name} u instalua vetëm për këtë përdorues"
+
+#, rust-format
+msgid "{name} updated"
+msgstr "{name} u përditësua"
+
+#, rust-format
+msgid "{name} updated for this user only"
+msgstr "{name} u përditësua vetëm për këtë përdorues"
+
+#, rust-format
+msgid "{name} removed"
+msgstr "{name} u hoq"
+
+#, rust-format
+msgid "{name} removed for this user only"
+msgstr "{name} u hoq vetëm për këtë përdorues"
 
 #, rust-format
 msgid "The catalogue could not be updated. {reason}"
@@ -901,8 +975,10 @@ msgid "version {version} · {size} to download · {origin}"
 msgstr "versioni {version} · {size} për shkarkim · {origin}"
 
 #, rust-format
-msgid "version {version} · {size} to download · {origin} · {scope}"
-msgstr "versioni {version} · {size} për shkarkim · {origin} · {scope}"
+msgid ""
+"version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
+"add to the download."
+msgstr "versioni {version} · {size} për aplikacionin · {origin} · {scope}. Mjediset e ekzekutimit mund ta rrisin shkarkimin."
 
 #, rust-format
 msgid ""
@@ -921,6 +997,12 @@ msgstr "Mjet sistemi"
 
 msgid "Component"
 msgstr "Përbërës"
+
+msgid "for all users"
+msgstr "për të gjithë përdoruesit"
+
+msgid "for this user only"
+msgstr "vetëm për këtë përdorues"
 
 msgid "Search applications"
 msgstr "Kërko aplikacione"
@@ -1051,6 +1133,13 @@ msgid ""
 msgstr ""
 "Një aplikacion ose mjedis ekzekutimi do të vinte nga një burim Flatpak "
 "jashtë listës zyrtare."
+
+msgid "Unknown built-in Flatpak source."
+msgstr "Burim i brendshëm Flatpak i panjohur."
+
+msgid ""
+"The personal Flatpak source is disabled or differs from the shipped source."
+msgstr "Burimi personal Flatpak është i çaktivizuar ose ndryshon nga burimi i dërguar."
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "Referenca Flatpak përdor një URL depozite që nuk mbështetet."

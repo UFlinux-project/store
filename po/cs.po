@@ -64,7 +64,9 @@ msgstr "spouštění obnovovacího pomocníka Obchodu"
 msgid ""
 "The store's refresh helper stopped before it finished. Its own output says "
 "what it was fetching."
-msgstr "Obnovovací pomocník Obchodu se zastavil dřív, než dokončil práci. Jeho vlastní výstup říká, co právě stahoval."
+msgstr ""
+"Obnovovací pomocník Obchodu se zastavil dřív, než dokončil práci. Jeho "
+"vlastní výstup říká, co právě stahoval."
 
 msgid "Nothing happened."
 msgstr "Nic se nestalo."
@@ -99,7 +101,8 @@ msgstr "Alpine nemohl ověřit podpis balíčku."
 
 msgid ""
 "The bus would not say who is asking, so the refresh cannot run as anybody."
-msgstr "Sběrnice nechtěla říct, kdo žádá, takže obnovení nelze spustit pod nikým."
+msgstr ""
+"Sběrnice nechtěla říct, kdo žádá, takže obnovení nelze spustit pod nikým."
 
 msgid "The store's worker stopped while the job was running."
 msgstr "Pracovník Obchodu se zastavil, zatímco úloha ještě běžela."
@@ -167,6 +170,10 @@ msgstr "zápis obrázků"
 
 msgid "publishing artwork"
 msgstr "zveřejňování obrázků"
+
+#, rust-format
+msgid "Estimated download including dependencies: {size}"
+msgstr "Odhadované stahování včetně závislostí: {size}"
 
 msgid "Tasks"
 msgstr "Úlohy"
@@ -366,13 +373,13 @@ msgstr ""
 #, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
-"Install for {location}\n"
+"Install {location}\n"
 "\n"
 "The install may add this repository:\n"
 "{url}"
 msgstr ""
-"Větev flatpak {branch}\n"
-"Nainstalovat pro {location}\n"
+"Větev Flatpak {branch}\n"
+"Instalovat {location}\n"
 "\n"
 "Instalace může přidat tento repozitář:\n"
 "{url}"
@@ -471,6 +478,12 @@ msgstr "Katalog obnovte, aby se sestavil."
 msgid "Apps and Packages"
 msgstr "Aplikace a balíčky"
 
+msgid "Fewer categories"
+msgstr "Méně kategorií"
+
+msgid "More categories"
+msgstr "Více kategorií"
+
 msgid "Search installed software"
 msgstr "Prohledat instalovaný software"
 
@@ -499,6 +512,12 @@ msgstr "Odstranit"
 msgid "Another change is still running."
 msgstr "Stále probíhá jiná změna."
 
+msgid "Add this Flatpak source for your user account before installing."
+msgstr "Před instalací přidejte tento zdroj Flatpak pro svůj uživatelský účet."
+
+msgid "Updating everything"
+msgstr "Aktualizace všeho"
+
 #, rust-format
 msgid "Packages: {reason}"
 msgstr "Balíčky: {reason}"
@@ -524,6 +543,9 @@ msgstr "flatpak: {reason}"
 msgid "Something else is still running."
 msgstr "Stále probíhá jiná operace."
 
+msgid "Refreshing the catalogue"
+msgstr "Obnovování katalogu"
+
 #, rust-format
 msgid "Adding {url}"
 msgstr "Přidávání {url}"
@@ -543,6 +565,14 @@ msgstr "Odebírání {name}"
 #, rust-format
 msgid "{name} removed from your own installation"
 msgstr "{name} odebráno z vaší vlastní instalace"
+
+#, rust-format
+msgid "Enabling {url}"
+msgstr "Povolování {url}"
+
+#, rust-format
+msgid "Disabling {url}"
+msgstr "Zakazování {url}"
 
 msgid "Could not save preferences."
 msgstr "Předvolby nelze uložit."
@@ -599,6 +629,48 @@ msgstr "Systém"
 
 msgid "Sound and video"
 msgstr "Zvuk a video"
+
+msgid "Updating"
+msgstr "Aktualizace"
+
+msgid "Removing"
+msgstr "Odebírání"
+
+#, rust-format
+msgid "Installing {name} for this user only"
+msgstr "Instalace {name} pouze pro tohoto uživatele"
+
+#, rust-format
+msgid "Updating {name}"
+msgstr "Aktualizace {name}"
+
+#, rust-format
+msgid "Updating {name} for this user only"
+msgstr "Aktualizace {name} pouze pro tohoto uživatele"
+
+#, rust-format
+msgid "Removing {name} for this user only"
+msgstr "Odebírání {name} pouze pro tohoto uživatele"
+
+#, rust-format
+msgid "{name} installed for this user only"
+msgstr "Instalace aplikace {name} byla dokončena pouze pro tohoto uživatele"
+
+#, rust-format
+msgid "{name} updated"
+msgstr "Aplikace {name} byla aktualizována"
+
+#, rust-format
+msgid "{name} updated for this user only"
+msgstr "Aplikace {name} byla aktualizována pouze pro tohoto uživatele"
+
+#, rust-format
+msgid "{name} removed"
+msgstr "Aplikace {name} byla odebrána"
+
+#, rust-format
+msgid "{name} removed for this user only"
+msgstr "Aplikace {name} byla odebrána pouze pro tohoto uživatele"
 
 #, rust-format
 msgid "The catalogue could not be updated. {reason}"
@@ -889,8 +961,10 @@ msgid "version {version} · {size} to download · {origin}"
 msgstr "verze {version} · {size} ke stažení · {origin}"
 
 #, rust-format
-msgid "version {version} · {size} to download · {origin} · {scope}"
-msgstr "verze {version} · {size} ke stažení · {origin} · {scope}"
+msgid ""
+"version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
+"add to the download."
+msgstr "verze {version} · {size} pro aplikaci · {origin} · {scope}. Běhová prostředí mohou zvětšit stahování."
 
 #, rust-format
 msgid ""
@@ -907,6 +981,12 @@ msgstr "Systémový nástroj"
 
 msgid "Component"
 msgstr "Komponenta"
+
+msgid "for all users"
+msgstr "pro všechny uživatele"
+
+msgid "for this user only"
+msgstr "pouze pro tohoto uživatele"
 
 msgid "Search applications"
 msgstr "Hledat aplikace"
@@ -1037,6 +1117,13 @@ msgid ""
 msgstr ""
 "Aplikace nebo běhové prostředí by přišlo ze zdroje Flatpak mimo oficiální "
 "seznam."
+
+msgid "Unknown built-in Flatpak source."
+msgstr "Neznámý vestavěný zdroj Flatpak."
+
+msgid ""
+"The personal Flatpak source is disabled or differs from the shipped source."
+msgstr "Osobní zdroj Flatpak je zakázán nebo se liší od dodaného zdroje."
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "Odkaz Flatpak používá nepodporovanou URL repozitáře."

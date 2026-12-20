@@ -65,7 +65,9 @@ msgstr "dendaren freskatze-laguntzailea abiarazten"
 msgid ""
 "The store's refresh helper stopped before it finished. Its own output says "
 "what it was fetching."
-msgstr "Dendaren freskatze-laguntzailea gelditu da amaitu baino lehen. Bere irteerak zer ari zen eskuratzen adierazten du."
+msgstr ""
+"Dendaren freskatze-laguntzailea gelditu da amaitu baino lehen. Bere irteerak "
+"zer ari zen eskuratzen adierazten du."
 
 msgid "Nothing happened."
 msgstr "Ezer ez da gertatu."
@@ -100,7 +102,9 @@ msgstr "Alpinek ezin izan du paketearen sinadura egiaztatu."
 
 msgid ""
 "The bus would not say who is asking, so the refresh cannot run as anybody."
-msgstr "Bus-ak ez du esan nor ari den eskatzen, beraz ezin da freskatzea inor gisa exekutatu."
+msgstr ""
+"Bus-ak ez du esan nor ari den eskatzen, beraz ezin da freskatzea inor gisa "
+"exekutatu."
 
 msgid "The store's worker stopped while the job was running."
 msgstr "Dendaren langilea gelditu da lana exekutatzen ari zen bitartean."
@@ -170,6 +174,10 @@ msgstr "artelana idazten"
 
 msgid "publishing artwork"
 msgstr "artelana argitaratzen"
+
+#, rust-format
+msgid "Estimated download including dependencies: {size}"
+msgstr "Deskarga estimatua menpekotasunak barne: {size}"
 
 msgid "Tasks"
 msgstr "Zereginak"
@@ -375,15 +383,15 @@ msgstr ""
 #, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
-"Install for {location}\n"
+"Install {location}\n"
 "\n"
 "The install may add this repository:\n"
 "{url}"
 msgstr ""
-"Flatpak-en {branch} adarra\n"
-"Instalatu {location} kokalekurako\n"
+"Flatpak adarra {branch}\n"
+"Instalatu {location}\n"
 "\n"
-"Instalazioak biltegi hau gehi dezake:\n"
+"Instalazioak errepositorio hau gehi dezake:\n"
 "{url}"
 
 #, rust-format
@@ -485,6 +493,12 @@ msgstr "Freskatu katalogoa eraikitzeko."
 msgid "Apps and Packages"
 msgstr "Aplikazioak eta Paketeak"
 
+msgid "Fewer categories"
+msgstr "Kategoria gutxiago"
+
+msgid "More categories"
+msgstr "Kategoria gehiago"
+
 msgid "Search installed software"
 msgstr "Bilatu instalatutako softwarea"
 
@@ -515,6 +529,12 @@ msgstr "Kendu"
 msgid "Another change is still running."
 msgstr "Aldaketa bat exekutatzen ari da oraindik."
 
+msgid "Add this Flatpak source for your user account before installing."
+msgstr "Gehitu Flatpak iturburu hau zure erabiltzaile-kontuan instalatu aurretik."
+
+msgid "Updating everything"
+msgstr "Dena eguneratzen"
+
 #, rust-format
 msgid "Packages: {reason}"
 msgstr "Paketeak: {reason}"
@@ -539,6 +559,9 @@ msgstr "flatpak: {reason}"
 msgid "Something else is still running."
 msgstr "Beste zerbait exekutatzen ari da oraindik."
 
+msgid "Refreshing the catalogue"
+msgstr "Katalogoa freskatzen"
+
 #, rust-format
 msgid "Adding {url}"
 msgstr "{url} gehitzen"
@@ -558,6 +581,14 @@ msgstr "{name} kentzen"
 #, rust-format
 msgid "{name} removed from your own installation"
 msgstr "{name} zure instalazio pertsonaletik kendu da"
+
+#, rust-format
+msgid "Enabling {url}"
+msgstr "{url} aktibatzen"
+
+#, rust-format
+msgid "Disabling {url}"
+msgstr "{url} desaktibatzen"
 
 msgid "Could not save preferences."
 msgstr "Ezin izan dira hobespenak gorde."
@@ -618,6 +649,50 @@ msgstr "Sistema"
 
 msgid "Sound and video"
 msgstr "Soinua eta bideoa"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Updating"
+msgstr "Eguneratzea"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Removing"
+msgstr "Kentzen"
+
+#, rust-format
+msgid "Installing {name} for this user only"
+msgstr "{name} instalatzen erabiltzaile honentzat bakarrik"
+
+#, rust-format
+msgid "Updating {name}"
+msgstr "{name} eguneratzen"
+
+#, rust-format
+msgid "Updating {name} for this user only"
+msgstr "{name} eguneratzen erabiltzaile honentzat bakarrik"
+
+#, rust-format
+msgid "Removing {name} for this user only"
+msgstr "{name} kentzen erabiltzaile honentzat bakarrik"
+
+#, rust-format
+msgid "{name} installed for this user only"
+msgstr "{name} instalatuta erabiltzaile honentzat bakarrik"
+
+#, rust-format
+msgid "{name} updated"
+msgstr "{name} eguneratuta"
+
+#, rust-format
+msgid "{name} updated for this user only"
+msgstr "{name} eguneratuta erabiltzaile honentzat bakarrik"
+
+#, rust-format
+msgid "{name} removed"
+msgstr "{name} kenduta"
+
+#, rust-format
+msgid "{name} removed for this user only"
+msgstr "{name} kenduta erabiltzaile honentzat bakarrik"
 
 #, rust-format
 msgid "The catalogue could not be updated. {reason}"
@@ -922,8 +997,10 @@ msgid "version {version} · {size} to download · {origin}"
 msgstr "{version} bertsioa · deskargatzeko {size} · {origin}"
 
 #, rust-format
-msgid "version {version} · {size} to download · {origin} · {scope}"
-msgstr "{version} bertsioa · deskargatzeko {size} · {origin} · {scope}"
+msgid ""
+"version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
+"add to the download."
+msgstr "bertsioa {version} · {size} aplikazioarentzat · {origin} · {scope}. Exekuzio-garaiek deskargari gehi diezaiokete."
 
 #, rust-format
 msgid ""
@@ -942,6 +1019,12 @@ msgstr "Sistema-tresna"
 
 msgid "Component"
 msgstr "Osagaia"
+
+msgid "for all users"
+msgstr "erabiltzaile guztientzat"
+
+msgid "for this user only"
+msgstr "erabiltzaile honentzat bakarrik"
 
 msgid "Search applications"
 msgstr "Bilatu aplikazioak"
@@ -1072,6 +1155,13 @@ msgid ""
 msgstr ""
 "Aplikazio bat edo exekuzio-ingurune bat zerrenda ofizialetik kanpo dagoen "
 "Flatpak iturburu batetik etorriko litzateke."
+
+msgid "Unknown built-in Flatpak source."
+msgstr "Barneko Flatpak iturburu ezezaguna."
+
+msgid ""
+"The personal Flatpak source is disabled or differs from the shipped source."
+msgstr "Flatpak iturburu pertsonala desaktibatuta dago, edo barne-datorren iturburuarekin bat ez dator."
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "Flatpak erreferentziak onartzen ez den biltegi URL bat erabiltzen du."

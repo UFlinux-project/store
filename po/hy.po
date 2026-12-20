@@ -66,7 +66,9 @@ msgstr "Խանութի թարմացման ոժանդակը սկսում"
 msgid ""
 "The store's refresh helper stopped before it finished. Its own output says "
 "what it was fetching."
-msgstr "Խանութի թարմացման օժանդակը կանգ առավ աշխատանքը չավարտած։ Իր սեփական ելքից երևում է, թե ինչ էր բեռնվում։"
+msgstr ""
+"Խանութի թարմացման օժանդակը կանգ առավ աշխատանքը չավարտած։ Իր սեփական ելքից "
+"երևում է, թե ինչ էր բեռնվում։"
 
 msgid "Nothing happened."
 msgstr "Ոչինչ չպատահեց."
@@ -101,7 +103,9 @@ msgstr "Alpine չկարոաղված սթուգնել փաթեթի ստորագր
 
 msgid ""
 "The bus would not say who is asking, so the refresh cannot run as anybody."
-msgstr "Հաղորդիչը չհայտնեց, թե ով է դիմում, ուստի թարմացումը հնարավոր չէ կատարել որևէ անձի անունից։"
+msgstr ""
+"Հաղորդիչը չհայտնեց, թե ով է դիմում, ուստի թարմացումը հնարավոր չէ կատարել "
+"որևէ անձի անունից։"
 
 msgid "The store's worker stopped while the job was running."
 msgstr "Խանութի աշխատողը կանգ առավ, երբ առաջադրանքը դեռ ընթանում էր։"
@@ -168,6 +172,10 @@ msgstr "պատկերները գրում"
 
 msgid "publishing artwork"
 msgstr "պատկերները տասնարկում"
+
+#, rust-format
+msgid "Estimated download including dependencies: {size}"
+msgstr "Ներբեռնման մոտավոր չափը՝ ներառյալ կախվածությունները․ {size}"
 
 msgid "Tasks"
 msgstr "Առաջադրանքներ"
@@ -368,15 +376,15 @@ msgstr ""
 #, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
-"Install for {location}\n"
+"Install {location}\n"
 "\n"
 "The install may add this repository:\n"
 "{url}"
 msgstr ""
-"Flatpak ճյուղ {branch}\n"
-"տեղադրել {location}\n"
+"Flatpak-ի ճյուղը՝ {branch}\n"
+"Տեղադրել {location}\n"
 "\n"
-"տեղադրումը կարօգ է ավելացնել այս պահոցը։\n"
+"Տեղադրումը կարող է ավելացնել այս պահոցը՝\n"
 "{url}"
 
 #, rust-format
@@ -473,6 +481,12 @@ msgstr "Թարմացնել կատալոգը ստեղծել հավում."
 msgid "Apps and Packages"
 msgstr "Գործառույթներ և փաթեթներ"
 
+msgid "Fewer categories"
+msgstr "Ավելի քիչ կատեգորիաներ"
+
+msgid "More categories"
+msgstr "Ավելի շատ կատեգորիաներ"
+
 msgid "Search installed software"
 msgstr "Որոնել տեղադրված ծրագրերը"
 
@@ -501,6 +515,12 @@ msgstr "Հեռացնել"
 msgid "Another change is still running."
 msgstr "Մեկ այլ փոփոխություն դեռ ընթանում է։"
 
+msgid "Add this Flatpak source for your user account before installing."
+msgstr "Տեղադրելուց առաջ ավելացրեք այս Flatpak աղբյուրը ձեր օգտահաշվին։"
+
+msgid "Updating everything"
+msgstr "Ամեն ինչի թարմացում"
+
 #, rust-format
 msgid "Packages: {reason}"
 msgstr "փաթեթներ: {reason}"
@@ -525,6 +545,9 @@ msgstr "flatpak: {reason}"
 msgid "Something else is still running."
 msgstr "Եվս մի բան դեռ ընթանում է։"
 
+msgid "Refreshing the catalogue"
+msgstr "Կատալոգի թարմացում"
+
 #, rust-format
 msgid "Adding {url}"
 msgstr "{url}-ի ավելացում"
@@ -544,6 +567,14 @@ msgstr "{name}-ի հեռացում"
 #, rust-format
 msgid "{name} removed from your own installation"
 msgstr "{name}-ը հեռացվեց ձեր անհատական տեղադրումից"
+
+#, rust-format
+msgid "Enabling {url}"
+msgstr "Միացվում է {url}"
+
+#, rust-format
+msgid "Disabling {url}"
+msgstr "Անջատվում է {url}"
 
 msgid "Could not save preferences."
 msgstr "Հնարավոր չեղավ պահպանել նախընտրությունները։"
@@ -603,6 +634,49 @@ msgstr "Համակարգ"
 
 msgid "Sound and video"
 msgstr "Ձայն և տեսանյութ"
+
+msgid "Updating"
+msgstr "Թարմացում"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Removing"
+msgstr "Հեռացում"
+
+#, rust-format
+msgid "Installing {name} for this user only"
+msgstr "{name}-ը տեղադրվում է միայն այս օգտատիրոջ համար"
+
+#, rust-format
+msgid "Updating {name}"
+msgstr "{name}-ի թարմացում"
+
+#, rust-format
+msgid "Updating {name} for this user only"
+msgstr "{name}-ը թարմացվում է միայն այս օգտատիրոջ համար"
+
+#, rust-format
+msgid "Removing {name} for this user only"
+msgstr "{name}-ը հեռացվում է միայն այս օգտատիրոջ համար"
+
+#, rust-format
+msgid "{name} installed for this user only"
+msgstr "{name}-ը տեղադրվել է միայն այս օգտատիրոջ համար"
+
+#, rust-format
+msgid "{name} updated"
+msgstr "{name}-ը թարմացվել է"
+
+#, rust-format
+msgid "{name} updated for this user only"
+msgstr "{name}-ը թարմացվել է միայն այս օգտատիրոջ համար"
+
+#, rust-format
+msgid "{name} removed"
+msgstr "{name}-ը հեռացվել է"
+
+#, rust-format
+msgid "{name} removed for this user only"
+msgstr "{name}-ը հեռացվել է միայն այս օգտատիրոջ համար"
 
 #, rust-format
 msgid "The catalogue could not be updated. {reason}"
@@ -889,8 +963,10 @@ msgid "version {version} · {size} to download · {origin}"
 msgstr "տարբերակ {version} · բերնման {size} · {origin}"
 
 #, rust-format
-msgid "version {version} · {size} to download · {origin} · {scope}"
-msgstr "տարբերակ {version} · բերնման {size} · {origin} · {scope}"
+msgid ""
+"version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
+"add to the download."
+msgstr "տարբերակ {version} · {size} հավելվածի համար · {origin} · {scope}։ Կատարման միջավայրերը կարող են ավելացնել ներբեռնման չափը։"
 
 #, rust-format
 msgid ""
@@ -909,6 +985,12 @@ msgstr "համակարգ-ի գրեվոր"
 
 msgid "Component"
 msgstr "Բաժմաշավոր"
+
+msgid "for all users"
+msgstr "բոլոր օգտատերերի համար"
+
+msgid "for this user only"
+msgstr "միայն այս օգտատիրոջ համար"
 
 msgid "Search applications"
 msgstr "Որոնել հավելվածներ"
@@ -1034,6 +1116,13 @@ msgstr "Պաշտոնական Flatpak աղբյուրը անջացված է, չկ�
 msgid ""
 "An app or runtime would come from a Flatpak source outside the official list."
 msgstr "Հավելվածը կամ runtimeը պաշտոնական ծանցիծ դուրս Flatpak աղբյուրիծ է."
+
+msgid "Unknown built-in Flatpak source."
+msgstr "Ներկառուցված Flatpak աղբյուրը անհայտ է։"
+
+msgid ""
+"The personal Flatpak source is disabled or differs from the shipped source."
+msgstr "Անձնական Flatpak աղբյուրն անջատված է կամ տարբերվում է տրամադրված աղբյուրից։"
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "Flatpak հղումը պովըում է պահոցի URL, վորը համապատասխան չա."

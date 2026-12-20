@@ -66,7 +66,9 @@ msgstr "אָנהייבן דעם דערפריש־העלפֿער פֿון שטאָ
 msgid ""
 "The store's refresh helper stopped before it finished. Its own output says "
 "what it was fetching."
-msgstr "דער דערפריש־העלפֿער פֿון שטאָר איז אָפּגעשטעלט געוואָרן איידער ער האָט זיך פֿאַרענדיקט. זײַן אייגענער בעריכט זאָגט וואָס ער האָט געלאָדן."
+msgstr ""
+"דער דערפריש־העלפֿער פֿון שטאָר איז אָפּגעשטעלט געוואָרן איידער ער האָט זיך "
+"פֿאַרענדיקט. זײַן אייגענער בעריכט זאָגט וואָס ער האָט געלאָדן."
 
 msgid "Nothing happened."
 msgstr "גאָרנישט איז נישט געשען."
@@ -82,7 +84,8 @@ msgstr ""
 "טאָגט קען מען נישט טאָן אָן זי."
 
 msgid "The call came with no request in it, so nothing was changed."
-msgstr "דער אָנרופּ איז געקומען אָן קײן אָנפֿרעג, דעריבער איז גאָרנישט געענדערט געוואָרן."
+msgstr ""
+"דער אָנרופּ איז געקומען אָן קײן אָנפֿרעג, דעריבער איז גאָרנישט געענדערט געוואָרן."
 
 msgid "That request is too large to be a list of packages."
 msgstr "די אָנפֿרעג איז צו גרויס צו זײַן אַ ליסטע פֿון פּאַקעטן."
@@ -101,10 +104,14 @@ msgstr "Alpine האָט נישט געקענט באַשטעטיקן די חתימ
 
 msgid ""
 "The bus would not say who is asking, so the refresh cannot run as anybody."
-msgstr "דער בוס האָט נישט געוואָלט זאָגן ווער פֿרעגט, דעריבער קען די דערפרישונג נישט לויפֿן ווי קײן באַניצער."
+msgstr ""
+"דער בוס האָט נישט געוואָלט זאָגן ווער פֿרעגט, דעריבער קען די דערפרישונג נישט "
+"לויפֿן ווי קײן באַניצער."
 
 msgid "The store's worker stopped while the job was running."
-msgstr "דער אַרבעטער־פּראָצעס פֿון שטאָר איז אָפּגעשטעלט געוואָרן ווען די אויפגאַב איז נאָך געלאָפֿן."
+msgstr ""
+"דער אַרבעטער־פּראָצעס פֿון שטאָר איז אָפּגעשטעלט געוואָרן ווען די אויפגאַב איז נאָך "
+"געלאָפֿן."
 
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
@@ -169,6 +176,10 @@ msgstr "שרײַבן די בילדער"
 
 msgid "publishing artwork"
 msgstr "פֿאַרעפֿנטלעכן די בילדער"
+
+#, rust-format
+msgid "Estimated download including dependencies: {size}"
+msgstr "געשאַצטער דאַונלאָוד אינקלוזיוו אָפּהענגיקייטן: {size}"
 
 msgid "Tasks"
 msgstr "אויפגאַבן"
@@ -370,13 +381,13 @@ msgstr ""
 #, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
-"Install for {location}\n"
+"Install {location}\n"
 "\n"
 "The install may add this repository:\n"
 "{url}"
 msgstr ""
 "Flatpak צווייג {branch}\n"
-"ינסטאַלירן פֿאַר {location}\n"
+"אינסטאַלירן {location}\n"
 "\n"
 "די אינסטאַלאַציע קען צולייגן דעם ריפּאַזיטאָרי:\n"
 "{url}"
@@ -473,6 +484,12 @@ msgstr "דערנײַטן צו שאַפֿן דעם קאַטאַלאָג."
 msgid "Apps and Packages"
 msgstr "אַפּס און פּאַקעטן"
 
+msgid "Fewer categories"
+msgstr "ווייניקער קאַטעגאָריעס"
+
+msgid "More categories"
+msgstr "מער קאַטעגאָריעס"
+
 msgid "Search installed software"
 msgstr "זוכן אינגעריכטע ווייכוואַרע"
 
@@ -499,6 +516,12 @@ msgstr "אַוועקנעמען"
 msgid "Another change is still running."
 msgstr "נאָך אַ ענדערונג לויפֿט נאָך."
 
+msgid "Add this Flatpak source for your user account before installing."
+msgstr "לייגט דעם Flatpak־מקור צו צום באַניצער־קאָנטאָ איידער איר אינסטאַלירט."
+
+msgid "Updating everything"
+msgstr "דערהיינטיקן אַלץ"
+
 #, rust-format
 msgid "Packages: {reason}"
 msgstr "פּעקלעך: {reason}"
@@ -523,6 +546,9 @@ msgstr "flatpak: {reason}"
 msgid "Something else is still running."
 msgstr "עפּעס אַנדערש לויפֿט נאָך."
 
+msgid "Refreshing the catalogue"
+msgstr "דערנײַטן דעם קאַטאַלאָג"
+
 #, rust-format
 msgid "Adding {url}"
 msgstr "צולייגן {url}"
@@ -542,6 +568,14 @@ msgstr "אַראָפּנעמען {name}"
 #, rust-format
 msgid "{name} removed from your own installation"
 msgstr "{name} אַראָפּגענומען פֿון אײַער אייגענער אינסטאַלאַציע"
+
+#, rust-format
+msgid "Enabling {url}"
+msgstr "אַקטיווירן {url}"
+
+#, rust-format
+msgid "Disabling {url}"
+msgstr "אַוועקשטעלן {url}"
 
 msgid "Could not save preferences."
 msgstr "האָב נישט געקענט שפּאַרן פּרעפֿערענצן."
@@ -598,6 +632,48 @@ msgstr "סיסטעם"
 
 msgid "Sound and video"
 msgstr "קלאַנג און ווידעאָ"
+
+msgid "Updating"
+msgstr "דערהיינטיקן"
+
+msgid "Removing"
+msgstr "אַוועקנעמען"
+
+#, rust-format
+msgid "Installing {name} for this user only"
+msgstr "אינסטאַלירן {name} בלויז פֿאַר דעם באַניצער"
+
+#, rust-format
+msgid "Updating {name}"
+msgstr "דערהיינטיקן {name}"
+
+#, rust-format
+msgid "Updating {name} for this user only"
+msgstr "דערהיינטיקן {name} בלויז פֿאַר דעם באַניצער"
+
+#, rust-format
+msgid "Removing {name} for this user only"
+msgstr "אַוועקנעמען {name} בלויז פֿאַר דעם באַניצער"
+
+#, rust-format
+msgid "{name} installed for this user only"
+msgstr "{name} אינסטאַלירט בלויז פֿאַר דעם באַניצער"
+
+#, rust-format
+msgid "{name} updated"
+msgstr "{name} דערהיינטיקט"
+
+#, rust-format
+msgid "{name} updated for this user only"
+msgstr "{name} דערהיינטיקט בלויז פֿאַר דעם באַניצער"
+
+#, rust-format
+msgid "{name} removed"
+msgstr "{name} אַראָפּגענומען"
+
+#, rust-format
+msgid "{name} removed for this user only"
+msgstr "{name} אַראָפּגענומען בלויז פֿאַר דעם באַניצער"
 
 #, rust-format
 msgid "The catalogue could not be updated. {reason}"
@@ -888,8 +964,10 @@ msgid "version {version} · {size} to download · {origin}"
 msgstr "ווערסיע {version} · {size} צו דאַונלאָודן · {origin}"
 
 #, rust-format
-msgid "version {version} · {size} to download · {origin} · {scope}"
-msgstr "ווערסיע {version} · {size} צו דאַונלאָודן · {origin} · {scope}"
+msgid ""
+"version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
+"add to the download."
+msgstr "ווערסיע {version} · {size} פֿאַר דער אַפּ · {origin} · {scope}. די לאָפֿע־ומגעבונגען קען צולייגן צום דאַונלאָוד."
 
 #, rust-format
 msgid ""
@@ -906,6 +984,12 @@ msgstr "סיסטעם־הילפֿסמיטל"
 
 msgid "Component"
 msgstr "באַשטאַנדטייל"
+
+msgid "for all users"
+msgstr "פֿאַר אַלע באַניצער"
+
+msgid "for this user only"
+msgstr "בלויז פֿאַר דעם באַניצער"
 
 msgid "Search applications"
 msgstr "זוכן אַפּליקאַציעס"
@@ -1037,6 +1121,13 @@ msgid ""
 msgstr ""
 "אַן אַפּ אָדער אַ לאָפֿצײַט־סביבה וואָלט געקומען פֿון אַ Flatpak־מקור וואָס איז נישט "
 "אויפֿן אַפֿיציעלן ליסט."
+
+msgid "Unknown built-in Flatpak source."
+msgstr "אומבאַקאַנטער איינגעבויטער Flatpak־מקור."
+
+msgid ""
+"The personal Flatpak source is disabled or differs from the shipped source."
+msgstr "דער פּערזענלעכער Flatpak־מקור איז אַוועקגעשטעלט, אָדער איז אַנדערש פֿון דעם געשיקטן מקור."
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "די Flatpak־רעפֿערענץ ניצט אַ רעפּאָזיטאָריע־URL וואָס ווערט נישט געטרייט."

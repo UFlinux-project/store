@@ -68,7 +68,9 @@ msgstr "az áruház frissítő segédprogramjának indítása"
 msgid ""
 "The store's refresh helper stopped before it finished. Its own output says "
 "what it was fetching."
-msgstr "Az áruház frissítő segédprogramja a befejezés előtt leállt. A saját kimenete megmondja, hogy mit töltött le."
+msgstr ""
+"Az áruház frissítő segédprogramja a befejezés előtt leállt. A saját kimenete "
+"megmondja, hogy mit töltött le."
 
 msgid "Nothing happened."
 msgstr "Semmi nem történt."
@@ -103,7 +105,9 @@ msgstr "Az Alpine nem tudta ellenőrizni a csomag aláírását."
 
 msgid ""
 "The bus would not say who is asking, so the refresh cannot run as anybody."
-msgstr "A busz nem mondta meg, hogy ki kérte, ezért a frissítés nem futtatható bármelyik felhasználóként."
+msgstr ""
+"A busz nem mondta meg, hogy ki kérte, ezért a frissítés nem futtatható "
+"bármelyik felhasználóként."
 
 msgid "The store's worker stopped while the job was running."
 msgstr "Az áruház folyamata leállt, miközben a feladat futott."
@@ -174,6 +178,10 @@ msgstr "a grafika írása"
 
 msgid "publishing artwork"
 msgstr "a grafika közzététele"
+
+#, rust-format
+msgid "Estimated download including dependencies: {size}"
+msgstr "Becsült letöltési méret a függőségekkel együtt: {size}"
 
 msgid "Tasks"
 msgstr "Feladatok"
@@ -377,13 +385,13 @@ msgstr ""
 #, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
-"Install for {location}\n"
+"Install {location}\n"
 "\n"
 "The install may add this repository:\n"
 "{url}"
 msgstr ""
 "Flatpak-ág {branch}\n"
-"Telepítés ide: {location}\n"
+"Telepítés {location}\n"
 "\n"
 "A telepítés hozzáadhatja ezt a tárolót:\n"
 "{url}"
@@ -485,6 +493,12 @@ msgstr "Frissítse a katalógus felépítéséhez."
 msgid "Apps and Packages"
 msgstr "Alkalmazások és csomagok"
 
+msgid "Fewer categories"
+msgstr "Kevesebb kategória"
+
+msgid "More categories"
+msgstr "Több kategória"
+
 msgid "Search installed software"
 msgstr "Telepített szoftverek keresése"
 
@@ -515,6 +529,12 @@ msgstr "Eltávolítás"
 msgid "Another change is still running."
 msgstr "Egy másik módosítás még fut."
 
+msgid "Add this Flatpak source for your user account before installing."
+msgstr "Adja hozzá ezt a Flatpak-forrást a felhasználói fiókjához a telepítés előtt."
+
+msgid "Updating everything"
+msgstr "Minden frissítése"
+
 #, rust-format
 msgid "Packages: {reason}"
 msgstr "Csomagok: {reason}"
@@ -539,6 +559,9 @@ msgstr "flatpak: {reason}"
 msgid "Something else is still running."
 msgstr "Valami más még fut."
 
+msgid "Refreshing the catalogue"
+msgstr "A katalógus frissítése"
+
 #, rust-format
 msgid "Adding {url}"
 msgstr "{url} hozzáadása"
@@ -558,6 +581,14 @@ msgstr "A(z) {name} eltávolítása"
 #, rust-format
 msgid "{name} removed from your own installation"
 msgstr "A(z) {name} eltávolítva a saját telepítéséből"
+
+#, rust-format
+msgid "Enabling {url}"
+msgstr "{url} engedélyezése"
+
+#, rust-format
+msgid "Disabling {url}"
+msgstr "{url} letiltása"
 
 msgid "Could not save preferences."
 msgstr "Nem sikerült menteni a beállításokat."
@@ -617,6 +648,50 @@ msgstr "Rendszer"
 
 msgid "Sound and video"
 msgstr "Hang és videó"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Updating"
+msgstr "Frissítés"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Removing"
+msgstr "Eltávolítás"
+
+#, rust-format
+msgid "Installing {name} for this user only"
+msgstr "A(z) {name} telepítése csak ennek a felhasználónak"
+
+#, rust-format
+msgid "Updating {name}"
+msgstr "A(z) {name} frissítése"
+
+#, rust-format
+msgid "Updating {name} for this user only"
+msgstr "A(z) {name} frissítése csak ennek a felhasználónak"
+
+#, rust-format
+msgid "Removing {name} for this user only"
+msgstr "A(z) {name} eltávolítása csak ennek a felhasználónak"
+
+#, rust-format
+msgid "{name} installed for this user only"
+msgstr "A(z) {name} telepítve csak ennek a felhasználónak"
+
+#, rust-format
+msgid "{name} updated"
+msgstr "A(z) {name} frissítve"
+
+#, rust-format
+msgid "{name} updated for this user only"
+msgstr "A(z) {name} frissítve csak ennek a felhasználónak"
+
+#, rust-format
+msgid "{name} removed"
+msgstr "A(z) {name} eltávolítva"
+
+#, rust-format
+msgid "{name} removed for this user only"
+msgstr "A(z) {name} eltávolítva csak ettől a felhasználótól"
 
 #, rust-format
 msgid "The catalogue could not be updated. {reason}"
@@ -915,8 +990,10 @@ msgid "version {version} · {size} to download · {origin}"
 msgstr "{version} verzió · {size} letöltendő · {origin}"
 
 #, rust-format
-msgid "version {version} · {size} to download · {origin} · {scope}"
-msgstr "{version} verzió · {size} letöltendő · {origin} · {scope}"
+msgid ""
+"version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
+"add to the download."
+msgstr "{version} verzió · {size} az alkalmazás részére · {origin} · {scope}. A futtatókörnyezetek növelhetik a letöltési méretet."
 
 #, rust-format
 msgid ""
@@ -933,6 +1010,12 @@ msgstr "Rendszersegédprogram"
 
 msgid "Component"
 msgstr "Komponens"
+
+msgid "for all users"
+msgstr "minden felhasználónak"
+
+msgid "for this user only"
+msgstr "csak ennek a felhasználónak"
 
 msgid "Search applications"
 msgstr "Alkalmazások keresése"
@@ -1063,6 +1146,13 @@ msgid ""
 msgstr ""
 "Egy alkalmazás vagy futtatókörnyezet a hivatalos listán kívüli Flatpak-"
 "forrásból származna."
+
+msgid "Unknown built-in Flatpak source."
+msgstr "Ismeretlen beépített Flatpak-forrás."
+
+msgid ""
+"The personal Flatpak source is disabled or differs from the shipped source."
+msgstr "A személyes Flatpak-forrás le van tiltva, vagy eltér a telepített forrástól."
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "A Flatpak-hivatkozás nem támogatott tároló URL-t használ."

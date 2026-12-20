@@ -67,7 +67,9 @@ msgstr "дүкөндүн жаңылоочу жардамчысын баштоо"
 msgid ""
 "The store's refresh helper stopped before it finished. Its own output says "
 "what it was fetching."
-msgstr "Дүкөндүн жаңылоочу жардамчысы аяктабай токтоду. Анын өзүнөн чыккан билдирүүлөр эмне алып жатканын айтып турат."
+msgstr ""
+"Дүкөндүн жаңылоочу жардамчысы аяктабай токтоду. Анын өзүнөн чыккан "
+"билдирүүлөр эмне алып жатканын айтып турат."
 
 msgid "Nothing happened."
 msgstr "Эч нерсе болгон жок."
@@ -102,7 +104,9 @@ msgstr "Alpine пакеттин кол коюусун тастыктай алг�
 
 msgid ""
 "The bus would not say who is asking, so the refresh cannot run as anybody."
-msgstr "Шоо ким сурап жатканын айткан жок, ошондуктан жаңыртуу эч кимдин атынан иштей албайт."
+msgstr ""
+"Шоо ким сурап жатканын айткан жок, ошондуктан жаңыртуу эч кимдин атынан "
+"иштей албайт."
 
 msgid "The store's worker stopped while the job was running."
 msgstr "Жумуш жүрүп жатканда дүкөндүн процесси токтоду."
@@ -172,6 +176,10 @@ msgstr "сүрөттөрдү жазуу"
 
 msgid "publishing artwork"
 msgstr "сүрөттөрдү жарыялоо"
+
+#, rust-format
+msgid "Estimated download including dependencies: {size}"
+msgstr "Көз карандылыктары менен болжолдуу жүктөө: {size}"
 
 msgid "Tasks"
 msgstr "Тапшырмалар"
@@ -375,13 +383,13 @@ msgstr ""
 #, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
-"Install for {location}\n"
+"Install {location}\n"
 "\n"
 "The install may add this repository:\n"
 "{url}"
 msgstr ""
 "Flatpak бутагы {branch}\n"
-"{location} үчүн орнотуу\n"
+"{location} орнотуңуз\n"
 "\n"
 "Орнотуу бул репозиторийди кошушу мүмкүн:\n"
 "{url}"
@@ -478,6 +486,12 @@ msgstr "Каталогду түзүү үчүн жаңыртыңыз."
 msgid "Apps and Packages"
 msgstr "Колдонмолор жана пакеттер"
 
+msgid "Fewer categories"
+msgstr "Категориялар азыраак"
+
+msgid "More categories"
+msgstr "Категориялар көбүрөөк"
+
 msgid "Search installed software"
 msgstr "Орнотулган программалардан издөө"
 
@@ -507,6 +521,12 @@ msgstr "Өчүрүү"
 msgid "Another change is still running."
 msgstr "Дагы бир өзгөртүү дагы эле иштеп жатат."
 
+msgid "Add this Flatpak source for your user account before installing."
+msgstr "Орнотуудан мурун бул Flatpak булагын колдонуучу эсебине кошуңуз."
+
+msgid "Updating everything"
+msgstr "Баары жаңыартылууда"
+
 #, rust-format
 msgid "Packages: {reason}"
 msgstr "Пакеттер: {reason}"
@@ -531,6 +551,9 @@ msgstr "flatpak: {reason}"
 msgid "Something else is still running."
 msgstr "Башка бир нерсе дагы эле иштеп жатат."
 
+msgid "Refreshing the catalogue"
+msgstr "Каталог жаңыартылууда"
+
 #, rust-format
 msgid "Adding {url}"
 msgstr "{url} кошулууда"
@@ -550,6 +573,14 @@ msgstr "{name} өчүрүлүүдө"
 #, rust-format
 msgid "{name} removed from your own installation"
 msgstr "{name} сиздин жеке орнотуңуздан өчүрүлдү"
+
+#, rust-format
+msgid "Enabling {url}"
+msgstr "{url} күйгүзүлүүдө"
+
+#, rust-format
+msgid "Disabling {url}"
+msgstr "{url} өчүрүлүүдө"
 
 msgid "Could not save preferences."
 msgstr "Жеке жөндөөлөрдү сактоо мүмкүн болгон жок."
@@ -606,6 +637,49 @@ msgstr "Система"
 
 msgid "Sound and video"
 msgstr "Үн жана видео"
+
+msgid "Updating"
+msgstr "Жаңыртуу"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Removing"
+msgstr "Өчүрүлүүдө"
+
+#, rust-format
+msgid "Installing {name} for this user only"
+msgstr "{name} ушул колдонуучу үчүн гана орнотулууда"
+
+#, rust-format
+msgid "Updating {name}"
+msgstr "{name} жаңыартылууда"
+
+#, rust-format
+msgid "Updating {name} for this user only"
+msgstr "{name} ушул колдонуучу үчүн гана жаңыартылууда"
+
+#, rust-format
+msgid "Removing {name} for this user only"
+msgstr "{name} ушул колдонуучу үчүн гана өчүрүлүүдө"
+
+#, rust-format
+msgid "{name} installed for this user only"
+msgstr "{name} ушул колдонуучу үчүн гана орнотулду"
+
+#, rust-format
+msgid "{name} updated"
+msgstr "{name} жаңыартылды"
+
+#, rust-format
+msgid "{name} updated for this user only"
+msgstr "{name} ушул колдонуучу үчүн гана жаңыартылды"
+
+#, rust-format
+msgid "{name} removed"
+msgstr "{name} өчүрүлдү"
+
+#, rust-format
+msgid "{name} removed for this user only"
+msgstr "{name} ушул колдонуучудан гана өчүрүлдү"
 
 #, rust-format
 msgid "The catalogue could not be updated. {reason}"
@@ -900,10 +974,10 @@ msgid "version {version} · {size} to download · {origin}"
 msgstr "версиясы {version} · жүктөлөчү көлөмү {size} · булагы {origin}"
 
 #, rust-format
-msgid "version {version} · {size} to download · {origin} · {scope}"
-msgstr ""
-"версиясы {version} · жүктөлөчү көлөмү {size} · булагы {origin} · камтымы "
-"{scope}"
+msgid ""
+"version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
+"add to the download."
+msgstr "версиясы {version} · тиркемеге {size} · {origin} · {scope}. Аткаруу чөйрөлөрү жүктөмдү көбөйтүшү мүмкүн."
 
 #, rust-format
 msgid ""
@@ -921,6 +995,12 @@ msgstr "Системалык курал"
 
 msgid "Component"
 msgstr "Компонент"
+
+msgid "for all users"
+msgstr "бардык колдонуучулар үчүн"
+
+msgid "for this user only"
+msgstr "ушул колдонуучу үчүн гана"
 
 msgid "Search applications"
 msgstr "Колдонмолорду издөө"
@@ -1047,6 +1127,13 @@ msgstr "Расмий Flatpak булагы өчүрүлгөн, табылбайт
 msgid ""
 "An app or runtime would come from a Flatpak source outside the official list."
 msgstr "Колдонмо же рантайм расмий тизмеден тышкары Flatpak булагынан келет."
+
+msgid "Unknown built-in Flatpak source."
+msgstr "Белгисиз ички Flatpak булагы."
+
+msgid ""
+"The personal Flatpak source is disabled or differs from the shipped source."
+msgstr "Жеке Flatpak булагы өчүрүлгөн же кошо берилген булагдан айырмаланат."
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "Flatpak шилтемеси колдоого ээ болбогон репозиторий дарегин колдонот."

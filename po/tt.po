@@ -67,7 +67,9 @@ msgstr "магазинның яңарту ярдәмчесен башлау"
 msgid ""
 "The store's refresh helper stopped before it finished. Its own output says "
 "what it was fetching."
-msgstr "Магазинның яңарту ярдәмчесе тәмамланmadan туктады. Үз чыгарган хәбәрендә нәрсә алынуы язылган."
+msgstr ""
+"Магазинның яңарту ярдәмчесе тәмамланmadan туктады. Үз чыгарган хәбәрендә "
+"нәрсә алынуы язылган."
 
 msgid "Nothing happened."
 msgstr "Берни булмады."
@@ -102,7 +104,9 @@ msgstr "Alpine пакет имзасын тикшерә алмады."
 
 msgid ""
 "The bus would not say who is asking, so the refresh cannot run as anybody."
-msgstr "Автобус кем сораганын әйтмәде, шуңа күрә яңартуны бернинди кулланучы исеменнән дә эшләтеп булмый."
+msgstr ""
+"Автобус кем сораганын әйтмәде, шуңа күрә яңартуны бернинди кулланучы "
+"исеменнән дә эшләтеп булмый."
 
 msgid "The store's worker stopped while the job was running."
 msgstr "Магазинның эшче процессы эш барышында туктады."
@@ -170,6 +174,10 @@ msgstr "рәсемнәрне язу"
 
 msgid "publishing artwork"
 msgstr "рәсемнәрне бастыру"
+
+#, rust-format
+msgid "Estimated download including dependencies: {size}"
+msgstr "Бәйлелекләрне кертеп, йөкләүнең чамаланган күләме: {size}"
 
 msgid "Tasks"
 msgstr "Бурычлар"
@@ -371,15 +379,15 @@ msgstr ""
 #, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
-"Install for {location}\n"
+"Install {location}\n"
 "\n"
 "The install may add this repository:\n"
 "{url}"
 msgstr ""
 "Flatpak тармагы {branch}\n"
-"{location} өчен урнаштырырга\n"
+"{location} урнаштыру\n"
 "\n"
-"Урнаштыру бу саклагычны өстәргә мөмкин:\n"
+"Урнаштыру бу репозиторийны өстәргә мөмкин:\n"
 "{url}"
 
 #, rust-format
@@ -475,6 +483,12 @@ msgstr "Каталог ясау өчен яңартыгыз."
 msgid "Apps and Packages"
 msgstr "Кушымталар һәм пакетлар"
 
+msgid "Fewer categories"
+msgstr "Азрак категорияләр"
+
+msgid "More categories"
+msgstr "Күбрәк категорияләр"
+
 msgid "Search installed software"
 msgstr "Урнаштырылган программалардан эзләү"
 
@@ -505,6 +519,12 @@ msgstr "Töşer"
 msgid "Another change is still running."
 msgstr "Тагын бер үзгәртү әле дә бара."
 
+msgid "Add this Flatpak source for your user account before installing."
+msgstr "Урнаштырганчы бу Flatpak чыганагын үз хисап язмагызга өстәгез."
+
+msgid "Updating everything"
+msgstr "Барысы да яңартыла"
+
 #, rust-format
 msgid "Packages: {reason}"
 msgstr "Пакетлар: {reason}"
@@ -528,6 +548,9 @@ msgstr "flatpak: {reason}"
 msgid "Something else is still running."
 msgstr "Тагын берәр нәрсә әле эшли."
 
+msgid "Refreshing the catalogue"
+msgstr "Каталог яңартыла"
+
 #, rust-format
 msgid "Adding {url}"
 msgstr "{url} өстәлә"
@@ -547,6 +570,14 @@ msgstr "{name} бетерелә"
 #, rust-format
 msgid "{name} removed from your own installation"
 msgstr "{name} шәхси урнаштырудан бетерелде"
+
+#, rust-format
+msgid "Enabling {url}"
+msgstr "{url} кабызыла"
+
+#, rust-format
+msgid "Disabling {url}"
+msgstr "{url} сүндерелә"
 
 msgid "Could not save preferences."
 msgstr "Көйләүләрне саклап булмады."
@@ -603,6 +634,49 @@ msgstr "Система"
 
 msgid "Sound and video"
 msgstr "Тавыш һәм видео"
+
+msgid "Updating"
+msgstr "Яңарту"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Removing"
+msgstr "Бетерелә"
+
+#, rust-format
+msgid "Installing {name} for this user only"
+msgstr "{name} бу кулланучы өчен генә урнаштырыла"
+
+#, rust-format
+msgid "Updating {name}"
+msgstr "{name} яңартыла"
+
+#, rust-format
+msgid "Updating {name} for this user only"
+msgstr "{name} бу кулланучы өчен генә яңартыла"
+
+#, rust-format
+msgid "Removing {name} for this user only"
+msgstr "{name} бу кулланучы өчен генә бетерелә"
+
+#, rust-format
+msgid "{name} installed for this user only"
+msgstr "{name} бу кулланучы өчен генә урнаштырылды"
+
+#, rust-format
+msgid "{name} updated"
+msgstr "{name} яңартылды"
+
+#, rust-format
+msgid "{name} updated for this user only"
+msgstr "{name} бу кулланучы өчен генә яңартылды"
+
+#, rust-format
+msgid "{name} removed"
+msgstr "{name} бетерелде"
+
+#, rust-format
+msgid "{name} removed for this user only"
+msgstr "{name} бу кулланучы өчен генә бетерелде"
 
 #, rust-format
 msgid "The catalogue could not be updated. {reason}"
@@ -888,8 +962,10 @@ msgid "version {version} · {size} to download · {origin}"
 msgstr "{version} версиясе · йөкләү өчен {size} · {origin}"
 
 #, rust-format
-msgid "version {version} · {size} to download · {origin} · {scope}"
-msgstr "{version} версиясе · йөкләү өчен {size} · {origin} · {scope}"
+msgid ""
+"version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
+"add to the download."
+msgstr "версия {version} · кушымта өчен {size} · {origin} · {scope}. Эш мохитләре йөкләүне арттырырга мөмкин."
 
 #, rust-format
 msgid ""
@@ -906,6 +982,12 @@ msgstr "Система коралы"
 
 msgid "Component"
 msgstr "Компонент"
+
+msgid "for all users"
+msgstr "барлык кулланучылар өчен"
+
+msgid "for this user only"
+msgstr "бу кулланучы өчен генә"
 
 msgid "Search applications"
 msgstr "Кушымталарны эзләү"
@@ -1033,6 +1115,13 @@ msgid ""
 msgstr ""
 "Кушымта яки эшләтә торган мохит рәсми исемлектән тыш Flatpak чыганагыннан "
 "киләчәк."
+
+msgid "Unknown built-in Flatpak source."
+msgstr "Эчке Flatpak чыганагы билгесез."
+
+msgid ""
+"The personal Flatpak source is disabled or differs from the shipped source."
+msgstr "Шәхси Flatpak чыганагы сүндерелгән яки бирелгән чыганактан аерыла."
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "Flatpak сылтама хупланмаган репозиторий URL-ын куллана."

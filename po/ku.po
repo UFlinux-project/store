@@ -66,7 +66,9 @@ msgstr "destpêkirina alîkarê nûkirinê yê Firoşgehê"
 msgid ""
 "The store's refresh helper stopped before it finished. Its own output says "
 "what it was fetching."
-msgstr "Alîkarê nûkirinê yê Firoşgehê berî ku bi dawî bibe rawestîya. Derketiya wî ya xwe dibêje ka wî çi distand."
+msgstr ""
+"Alîkarê nûkirinê yê Firoşgehê berî ku bi dawî bibe rawestîya. Derketiya wî "
+"ya xwe dibêje ka wî çi distand."
 
 msgid "Nothing happened."
 msgstr "Tiştek neqewimî."
@@ -101,7 +103,9 @@ msgstr "Alpine nekarî îmzeya pakêtê piştrast bike."
 
 msgid ""
 "The bus would not say who is asking, so the refresh cannot run as anybody."
-msgstr "Rehel nexwest bibêje ka kî dixwaze, lewma nûkirin nikare wekî tu kesî were meşandin."
+msgstr ""
+"Rehel nexwest bibêje ka kî dixwaze, lewma nûkirin nikare wekî tu kesî were "
+"meşandin."
 
 msgid "The store's worker stopped while the job was running."
 msgstr "Xebatkarê Firoşgehê dema ku kar dimeşiya rawestîya."
@@ -168,6 +172,10 @@ msgstr "nivîsandina wêneyan"
 
 msgid "publishing artwork"
 msgstr "belavkirina wêneyan"
+
+#, rust-format
+msgid "Estimated download including dependencies: {size}"
+msgstr "Mezinahiya daxistinê ya texmînkirî tevî pêdiviyan: {size}"
 
 msgid "Tasks"
 msgstr "Erk"
@@ -368,15 +376,15 @@ msgstr ""
 #, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
-"Install for {location}\n"
+"Install {location}\n"
 "\n"
 "The install may add this repository:\n"
 "{url}"
 msgstr ""
 "Şaxa Flatpak {branch}\n"
-"Ji {location} re saz bike\n"
+"Saz bike {location}\n"
 "\n"
-"Sazkirin dikare vê komgehê zêde bike:\n"
+"Dibe ku sazkirin vê depoyê zêde bike:\n"
 "{url}"
 
 #, rust-format
@@ -470,6 +478,12 @@ msgstr "Ji bo avakirina katalogê nû bike."
 msgid "Apps and Packages"
 msgstr "Sepan û Pakêt"
 
+msgid "Fewer categories"
+msgstr "Kategoriyên kêmtir"
+
+msgid "More categories"
+msgstr "Kategoriyên zêdetir"
+
 msgid "Search installed software"
 msgstr "Li nermalavên sazkirî bigere"
 
@@ -496,6 +510,12 @@ msgstr "Rake"
 msgid "Another change is still running."
 msgstr "Guherîneke din hîn jî tê meşandin."
 
+msgid "Add this Flatpak source for your user account before installing."
+msgstr "Berî sazkirinê vê çavkaniya Flatpak ji bo hesabê xwe zêde bike."
+
+msgid "Updating everything"
+msgstr "Hemû tiştan nûve dike"
+
 #, rust-format
 msgid "Packages: {reason}"
 msgstr "Pakêj: {reason}"
@@ -520,6 +540,9 @@ msgstr "flatpak: {reason}"
 msgid "Something else is still running."
 msgstr "Tiştekî din hîn jî dimeşe."
 
+msgid "Refreshing the catalogue"
+msgstr "Kataloga nûve dike"
+
 #, rust-format
 msgid "Adding {url}"
 msgstr "Zêdekirina {url}"
@@ -539,6 +562,14 @@ msgstr "Rakirina {name}"
 #, rust-format
 msgid "{name} removed from your own installation"
 msgstr "{name} ji sazkirina te ya taybet hate rakirin"
+
+#, rust-format
+msgid "Enabling {url}"
+msgstr "{url} tê çalak kirin"
+
+#, rust-format
+msgid "Disabling {url}"
+msgstr "{url} tê neçalak kirin"
 
 msgid "Could not save preferences."
 msgstr "Nekarîm tercîhên xwe hilînim."
@@ -597,6 +628,48 @@ msgstr "Pergal"
 
 msgid "Sound and video"
 msgstr "Deng û vîdyo"
+
+msgid "Updating"
+msgstr "Nûvekirin"
+
+msgid "Removing"
+msgstr "Rakirin"
+
+#, rust-format
+msgid "Installing {name} for this user only"
+msgstr "{name} ji bo vê bikarhênerê tenê tê sazkirin"
+
+#, rust-format
+msgid "Updating {name}"
+msgstr "{name} nûve dike"
+
+#, rust-format
+msgid "Updating {name} for this user only"
+msgstr "{name} ji bo vê bikarhênerê tenê nûve dike"
+
+#, rust-format
+msgid "Removing {name} for this user only"
+msgstr "{name} ji bo vê bikarhênerê tenê tê rakirin"
+
+#, rust-format
+msgid "{name} installed for this user only"
+msgstr "{name} ji bo vê bikarhênerê tenê hat sazkirin"
+
+#, rust-format
+msgid "{name} updated"
+msgstr "{name} hate nûvekirin"
+
+#, rust-format
+msgid "{name} updated for this user only"
+msgstr "{name} tenê ji bo vê bikarhênerê hate nûvekirin"
+
+#, rust-format
+msgid "{name} removed"
+msgstr "{name} hate rakirin"
+
+#, rust-format
+msgid "{name} removed for this user only"
+msgstr "{name} tenê ji bo vê bikarhênerê hate rakirin"
 
 #, rust-format
 msgid "The catalogue could not be updated. {reason}"
@@ -890,8 +963,10 @@ msgid "version {version} · {size} to download · {origin}"
 msgstr "weşana {version} · {size} ji dakêşandinê · {origin}"
 
 #, rust-format
-msgid "version {version} · {size} to download · {origin} · {scope}"
-msgstr "weşana {version} · {size} ji dakêşandinê · {origin} · {scope}"
+msgid ""
+"version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
+"add to the download."
+msgstr "guherto {version} · {size} ji bo sepanê · {origin} · {scope}. Dibe ku hawîrdorên xebitandinê li daxistinê zêde bikin."
 
 #, rust-format
 msgid ""
@@ -909,6 +984,12 @@ msgstr "Amûra pergalê"
 
 msgid "Component"
 msgstr "Pêkhate"
+
+msgid "for all users"
+msgstr "ji bo hemû bikarhêneran"
+
+msgid "for this user only"
+msgstr "ji bo vê bikarhênerê tenê"
 
 msgid "Search applications"
 msgstr "Lêgerîna sepanan"
@@ -1037,6 +1118,13 @@ msgid ""
 "An app or runtime would come from a Flatpak source outside the official list."
 msgstr ""
 "Dê sepan an runtime ji çavkaniyeke Flatpak a derveyî lîsteya fermî were."
+
+msgid "Unknown built-in Flatpak source."
+msgstr "Çavkaniya Flatpak ya hundirî nayê nasîn."
+
+msgid ""
+"The personal Flatpak source is disabled or differs from the shipped source."
+msgstr "Çavkaniya kesane ya Flatpak neçalak e an ji çavkaniya peyda kirî cuda ye."
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "Referansa Flatpak URLya depoyeke piştgirînayî bikar tîne."

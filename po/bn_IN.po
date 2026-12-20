@@ -116,8 +116,8 @@ msgid ""
 msgstr ""
 "ব্যবহার: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
 "\n"
-"সফটওয়্যার স্টোর খোলে। কোনো কম্পোনেন্ট আইডি বা সেই কম্পোনেন্টের appstream:// লিংক "
-"দিলে\n"
+"সফটওয়্যার স্টোর খোলে। কোনো কম্পোনেন্ট আইডি বা সেই কম্পোনেন্টের "
+"appstream:// লিংক দিলে\n"
 "সংশ্লিষ্ট অ্যাপ্লিকেশনের পাতা খোলে। ইনস্টল করার আগে যাচাই করতে Alpine .apk "
 "ও .flatpakref ফাইল খুলুন।\n"
 "\n"
@@ -139,9 +139,7 @@ msgstr "{word} এই স্টোরের কোনো বিকল্প ন�
 msgid ""
 "{flag} names an application and needs one after it, as in {flag} "
 "org.gimp.GIMP."
-msgstr ""
-"{flag} একটি অ্যাপ্লিকেশনের নাম দেয় এবং তার পরে একটি প্রয়োজন, যেমন {flag} "
-"org.gimp.GIMP।"
+msgstr "{flag} একটি অ্যাপ্লিকেশনের নাম দেয় এবং তার পরে একটি প্রয়োজন, যেমন {flag} org.gimp.GIMP।"
 
 #, rust-format
 msgid "the server answered {status}"
@@ -162,6 +160,10 @@ msgstr "ছবি লেখা হচ্ছে"
 
 msgid "publishing artwork"
 msgstr "ছবি প্রকাশ হচ্ছে"
+
+#, rust-format
+msgid "Estimated download including dependencies: {size}"
+msgstr "নির্ভরতা সহ আনুমানিক ডাউনলোড: {size}"
 
 msgid "Tasks"
 msgstr "কাজসমূহ"
@@ -311,10 +313,7 @@ msgid ""
 "Alpine could not verify this signature. Installing gives the package system "
 "access. Continue only if you trust its origin. Any dependencies must already "
 "be installed."
-msgstr ""
-"Alpine এই স্বাক্ষরটি যাচাই করতে পারেনি। ইনস্টল করলে প্যাকেজ সিস্টেমকে অ্যাক্সেস "
-"দেওয়া হবে। শুধুমাত্র যদি আপনি এর উৎসের উপর ভরসা করেন তবেই এগিয়ে যান। যেকোনো "
-"নির্ভরতা ইতিমধ্যে ইনস্টল করা থাকতে হবে।"
+msgstr "Alpine এই স্বাক্ষরটি যাচাই করতে পারেনি। ইনস্টল করলে প্যাকেজ সিস্টেমকে অ্যাক্সেস দেওয়া হবে। শুধুমাত্র যদি আপনি এর উৎসের উপর ভরসা করেন তবেই এগিয়ে যান। যেকোনো নির্ভরতা ইতিমধ্যে ইনস্টল করা থাকতে হবে।"
 
 msgid "Install Unverified Package"
 msgstr "অনিশ্চিত প্যাকেজ ইনস্টল করুন"
@@ -365,15 +364,15 @@ msgstr ""
 #, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
-"Install for {location}\n"
+"Install {location}\n"
 "\n"
 "The install may add this repository:\n"
 "{url}"
 msgstr ""
 "Flatpak শাখা {branch}\n"
-"{location}-এর জন্য ইনস্টল করুন\n"
+"{location} ইনস্টল করুন\n"
 "\n"
-"ইনস্টলেশনে এই ভাণ্ডার যোগ হতে পারে:\n"
+"ইনস্টলেশনে এই রিপোজিটরি যোগ হতে পারে:\n"
 "{url}"
 
 #, rust-format
@@ -451,8 +450,7 @@ msgstr "সিস্টেম পরিষেবাটি পাওয়া য
 
 msgid ""
 "This app is already installed or unavailable from the configured sources."
-msgstr ""
-"এই অ্যাপটি ইতিমধ্যে ইনস্টল করা আছে অথবা কনফিগার করা সোর্স থেকে পাওয়া যাচ্ছে না।"
+msgstr "এই অ্যাপটি ইতিমধ্যে ইনস্টল করা আছে অথবা কনফিগার করা সোর্স থেকে পাওয়া যাচ্ছে না।"
 
 #, rust-format
 msgid "No application named {name} is known to this catalogue."
@@ -466,6 +464,12 @@ msgstr "ক্যাটালগ তৈরি করতে রিফ্রেশ
 
 msgid "Apps and Packages"
 msgstr "অ্যাপ ও প্যাকেজ"
+
+msgid "Fewer categories"
+msgstr "কম বিভাগ"
+
+msgid "More categories"
+msgstr "আরও বিভাগ"
 
 msgid "Search installed software"
 msgstr "ইনস্টল করা সফটওয়্যার খুঁজুন"
@@ -493,6 +497,12 @@ msgstr "মুছে ফেলুন"
 msgid "Another change is still running."
 msgstr "আরেকটি পরিবর্তন এখনও চলছে।"
 
+msgid "Add this Flatpak source for your user account before installing."
+msgstr "ইনস্টল করার আগে আপনার ব্যবহারকারী অ্যাকাউন্টের জন্য এই Flatpak সোর্সটি যোগ করুন।"
+
+msgid "Updating everything"
+msgstr "সবকিছু আপডেট করা হচ্ছে"
+
 #, rust-format
 msgid "Packages: {reason}"
 msgstr "প্যাকেজ: {reason}"
@@ -517,6 +527,9 @@ msgstr "flatpak: {reason}"
 msgid "Something else is still running."
 msgstr "কিছু অন্য কিছু এখনও চলছে।"
 
+msgid "Refreshing the catalogue"
+msgstr "তালিকা রিফ্রেশ করা হচ্ছে"
+
 #, rust-format
 msgid "Adding {url}"
 msgstr "{url} যোগ করা হচ্ছে"
@@ -537,6 +550,14 @@ msgstr "{name} সরানো হচ্ছে"
 msgid "{name} removed from your own installation"
 msgstr "{name} আপনার নিজস্ব ইনস্টলেশন থেকে সরানো হয়েছে"
 
+#, rust-format
+msgid "Enabling {url}"
+msgstr "{url} সক্রিয় করা হচ্ছে"
+
+#, rust-format
+msgid "Disabling {url}"
+msgstr "{url} নিষ্ক্রিয় করা হচ্ছে"
+
 msgid "Could not save preferences."
 msgstr "পছন্দসমূহ সংরক্ষণ করা যায়নি।"
 
@@ -552,8 +573,8 @@ msgid ""
 "updates\n"
 "{size} on disk"
 msgstr ""
-"{apps}টি অ্যাপ · {packages}টি প্যাকেজ · {installed}টি ইনস্টলড · {updates}টি "
-"হালনাগাদ\n"
+"{apps}টি অ্যাপ · {packages}টি প্যাকেজ · {installed}টি ইনস্টলড · "
+"{updates}টি হালনাগাদ\n"
 "ডিস্কে {size}"
 
 #, rust-format
@@ -594,6 +615,49 @@ msgstr "সিস্টেম"
 
 msgid "Sound and video"
 msgstr "শব্দ এবং ভিডিও"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Updating"
+msgstr "আপডেট করা"
+
+msgid "Removing"
+msgstr "সরানো হচ্ছে"
+
+#, rust-format
+msgid "Installing {name} for this user only"
+msgstr "শুধু এই ব্যবহারকারীর জন্য {name} ইনস্টল হচ্ছে"
+
+#, rust-format
+msgid "Updating {name}"
+msgstr "{name} আপডেট করা হচ্ছে"
+
+#, rust-format
+msgid "Updating {name} for this user only"
+msgstr "শুধু এই ব্যবহারকারীর জন্য {name} আপডেট করা হচ্ছে"
+
+#, rust-format
+msgid "Removing {name} for this user only"
+msgstr "শুধু এই ব্যবহারকারীর জন্য {name} সরানো হচ্ছে"
+
+#, rust-format
+msgid "{name} installed for this user only"
+msgstr "{name} শুধু এই ব্যবহারকারীর জন্য ইনস্টল করা হয়েছে"
+
+#, rust-format
+msgid "{name} updated"
+msgstr "{name} আপডেট হয়েছে"
+
+#, rust-format
+msgid "{name} updated for this user only"
+msgstr "{name} শুধু এই ব্যবহারকারীর নিজস্ব ইনস্টলেশনে আপডেট হয়েছে"
+
+#, rust-format
+msgid "{name} removed"
+msgstr "{name} সরানো হয়েছে"
+
+#, rust-format
+msgid "{name} removed for this user only"
+msgstr "{name} শুধু এই ব্যবহারকারীর নিজস্ব ইনস্টলেশন থেকে সরানো হয়েছে"
 
 #, rust-format
 msgid "The catalogue could not be updated. {reason}"
@@ -735,9 +799,7 @@ msgstr "ক্যাটালগ এখনো তৈরি হয়নি"
 msgid ""
 "The store reads one file that a first refresh writes. Nothing has been "
 "downloaded and nothing has been installed yet."
-msgstr ""
-"প্রথম রিফ্রেশ যে ফাইলটি তৈরি করে, স্টোরটি সেই একটি ফাইলই পড়ে। এখনও কিছু ডাউনলোড "
-"হয়নি, কিছু ইনস্টলও হয়নি।"
+msgstr "প্রথম রিফ্রেশ যে ফাইলটি তৈরি করে, স্টোরটি সেই একটি ফাইলই পড়ে। এখনও কিছু ডাউনলোড হয়নি, কিছু ইনস্টলও হয়নি।"
 
 msgid "Build the catalogue now"
 msgstr "এখনই ক্যাটালগ তৈরি করুন"
@@ -855,8 +917,7 @@ msgstr "{base} · {sources} সাড়া দেয়নি"
 
 #, rust-format
 msgid "{entries} entries · {updates} with an update · {size} read · {took}"
-msgstr ""
-"{entries}টি প্রবেশ · {updates}-এর হালনাগাদ আছে · {size} পড়া হয়েছে · {took}"
+msgstr "{entries}টি প্রবেশ · {updates}-এর হালনাগাদ আছে · {size} পড়া হয়েছে · {took}"
 
 msgid "Refresh failed"
 msgstr "রিফ্রেশ ব্যর্থ"
@@ -865,8 +926,7 @@ msgstr "রিফ্রেশ ব্যর্থ"
 msgid ""
 "the refresh helper is not installed at {path}, so the catalogue cannot be "
 "rebuilt"
-msgstr ""
-"হালনাগাদ সহায়ক {path}-এ ইনস্টল করা নেই, তাই ক্যাটালগ পুনর্নির্মাণ করা যাবে না"
+msgstr "হালনাগাদ সহায়ক {path}-এ ইনস্টল করা নেই, তাই ক্যাটালগ পুনর্নির্মাণ করা যাবে না"
 
 msgid "starting the refresh helper"
 msgstr "রিফ্রেশ সহায়ক চালু হচ্ছে"
@@ -890,14 +950,15 @@ msgid "version {version} · {size} to download · {origin}"
 msgstr "সংস্করণ {version} · ডাউনলোড {size} · {origin}"
 
 #, rust-format
-msgid "version {version} · {size} to download · {origin} · {scope}"
-msgstr "সংস্করণ {version} · ডাউনলোড {size} · {origin} · {scope}"
+msgid ""
+"version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
+"add to the download."
+msgstr "সংস্করণ {version} · অ্যাপের জন্য {size} · {origin} · {scope}। রানটাইম ডাউনলোড বাড়াতে পারে।"
 
 #, rust-format
 msgid ""
 "version {installed} installed{installation} · {available} available · {size}"
-msgstr ""
-"সংস্করণ {installed} ইনস্টলড{installation} · {available} পাওয়া যাচ্ছে · {size}"
+msgstr "সংস্করণ {installed} ইনস্টলড{installation} · {available} পাওয়া যাচ্ছে · {size}"
 
 #, rust-format
 msgid "version {installed} installed{installation} · {size} on disk"
@@ -910,15 +971,19 @@ msgstr "সিস্টেম ইউটিলিটি"
 msgid "Component"
 msgstr "উপাদান"
 
+msgid "for all users"
+msgstr "সকল ব্যবহারকারীর জন্য"
+
+msgid "for this user only"
+msgstr "শুধু এই ব্যবহারকারীর জন্য"
+
 msgid "Search applications"
 msgstr "অ্যাপ্লিকেশন অনুসন্ধান করুন"
 
 #, rust-format
 msgid ""
 "cannot reach the privileged helper ({reason}), so nothing can be installed"
-msgstr ""
-"বিশেষাধিকারপ্রাপ্ত সহায়কের কাছে যাওয়া যাচ্ছে না ({reason}), তাই কিছুই ইনস্টল করা "
-"যাবে না"
+msgstr "বিশেষাধিকারপ্রাপ্ত সহায়কের কাছে যাওয়া যাচ্ছে না ({reason}), তাই কিছুই ইনস্টল করা যাবে না"
 
 msgid "The system helper is unavailable."
 msgstr "সিস্টেম সহায়কটি উপলভ্য নয়।"
@@ -1034,6 +1099,13 @@ msgid ""
 "An app or runtime would come from a Flatpak source outside the official list."
 msgstr "একটি অ্যাপ বা রানটাইম আনুষ্ঠানিক তালিকার বাইরের Flatpak উৎস থেকে আসবে।"
 
+msgid "Unknown built-in Flatpak source."
+msgstr "অজানা অন্তর্ভুক্ত Flatpak সোর্স।"
+
+msgid ""
+"The personal Flatpak source is disabled or differs from the shipped source."
+msgstr "ব্যক্তিগত Flatpak সোর্স নিষ্ক্রিয় বা সংযুক্ত সোর্স থেকে ভিন্ন।"
+
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "Flatpak রেফারেন্স অসমর্থিত সংগ্রহস্থল URL ব্যবহার করে।"
 
@@ -1111,11 +1183,7 @@ msgid ""
 "from. An application offered by more than one source is one entry with a "
 "choice of where to take it, and the entry says which source it would use and "
 "why."
-msgstr ""
-"এই মেশিনে যা বসানো যেতে পারে তার একটি তালিকা, যেকোনো রিপোজিটরি থেকে আসুক। "
-"একাধিক সোর্স দ্বারা প্রদত্ত একটি অ্যাপ্লিকেশন একটি এন্ট্রি হিসেবে থাকে, যেখান থেকে "
-"তা নেওয়া হবে তার একটি পছন্দ থাকে, এবং এন্ট্রিটি বলে যে কোন সোর্স ব্যবহার করা হবে "
-"এবং কেন।"
+msgstr "এই মেশিনে যা বসানো যেতে পারে তার একটি তালিকা, যেকোনো রিপোজিটরি থেকে আসুক। একাধিক সোর্স দ্বারা প্রদত্ত একটি অ্যাপ্লিকেশন একটি এন্ট্রি হিসেবে থাকে, যেখান থেকে তা নেওয়া হবে তার একটি পছন্দ থাকে, এবং এন্ট্রিটি বলে যে কোন সোর্স ব্যবহার করা হবে এবং কেন।"
 
 msgid ""
 "The store answers appstream:// links. A link naming a component id, from a "
@@ -1123,52 +1191,35 @@ msgid ""
 "than being handed to a browser, and the command line takes the same "
 "reference; an id this machine's catalogue does not know is answered by "
 "saying so, on the page you were already looking at."
-msgstr ""
-"স্টোরটি appstream:// লিংকের উত্তর দেয়। একটি ওয়েবসাইট বা অন্য কোনো প্রোগ্রাম থেকে "
-"একটি কম্পোনেন্ট আইডি উল্লেখকারী লিংক ব্রাউজারে হস্তান্তর না করে এখানে সেই "
-"অ্যাপ্লিকেশনের পৃষ্ঠা খোলে, এবং কমান্ড লাইন একই রেফারেন্স গ্রহণ করে; এই মেশিনের "
-"ক্যাটালগ যে আইডি চেনে না তার উত্তর হিসেবে তা বলা হয়, আপনি ইতিমধ্যে দেখছিলেন সেই "
-"পৃষ্ঠায়।"
+msgstr "স্টোরটি appstream:// লিংকের উত্তর দেয়। একটি ওয়েবসাইট বা অন্য কোনো প্রোগ্রাম থেকে একটি কম্পোনেন্ট আইডি উল্লেখকারী লিংক ব্রাউজারে হস্তান্তর না করে এখানে সেই অ্যাপ্লিকেশনের পৃষ্ঠা খোলে, এবং কমান্ড লাইন একই রেফারেন্স গ্রহণ করে; এই মেশিনের ক্যাটালগ যে আইডি চেনে না তার উত্তর হিসেবে তা বলা হয়, আপনি ইতিমধ্যে দেখছিলেন সেই পৃষ্ঠায়।"
 
 msgid ""
 "Search over the apk repositories in /etc/apk/repositories and over the "
 "configured flatpak remotes, with results as you type"
-msgstr ""
-"/etc/apk/repositories-এর apk রিপোজিটরি এবং কনফিগার করা flatpak রিমোটের উপর "
-"সার্চ করুন, টাইপ করার সাথে সাথে ফলাফল দেখান"
+msgstr "/etc/apk/repositories-এর apk রিপোজিটরি এবং কনফিগার করা flatpak রিমোটের উপর সার্চ করুন, টাইপ করার সাথে সাথে ফলাফল দেখান"
 
 msgid ""
 "Install, remove and update apk and machine-wide flatpaks through a root "
 "helper that is asked for authorisation per operation"
-msgstr ""
-"রুট হেল্পারের মাধ্যমে apk এবং মেশিন-ওয়াইড flatpak ইনস্টল, সরানো এবং আপডেট করা, "
-"যেখানে প্রতিটি অপারেশনের জন্য অনুমতি চাওয়া হয়"
+msgstr "রুট হেল্পারের মাধ্যমে apk এবং মেশিন-ওয়াইড flatpak ইনস্টল, সরানো এবং আপডেট করা, যেখানে প্রতিটি অপারেশনের জন্য অনুমতি চাওয়া হয়"
 
 msgid ""
 "A flatpak application can instead be installed for the current user only, in "
 "that user's own installation, with no authorisation asked for"
-msgstr ""
-"একটি flatpak অ্যাপ্লিকেশন বর্তমান ব্যবহারকারীর জন্য মাত্র, সেই ব্যবহারকারীর নিজস্ব "
-"ইনস্টলেশনে, কোনো অনুমতি ছাড়াই ইনস্টল করা যেতে পারে"
+msgstr "একটি flatpak অ্যাপ্লিকেশন বর্তমান ব্যবহারকারীর জন্য মাত্র, সেই ব্যবহারকারীর নিজস্ব ইনস্টলেশনে, কোনো অনুমতি ছাড়াই ইনস্টল করা যেতে পারে"
 
 msgid "An updates page listing what has a newer version and where from"
-msgstr ""
-"একটি আপডেট পেজ, যেখানে নতুন ভার্সন কী আছে এবং সেটি কোথা থেকে পাওয়া যাবে তা "
-"তালিকাভুক্ত থাকে"
+msgstr "একটি আপডেট পেজ, যেখানে নতুন ভার্সন কী আছে এবং সেটি কোথা থেকে পাওয়া যাবে তা তালিকাভুক্ত থাকে"
 
 msgid ""
 "A per-application choice of source, and an ordered list of sources for "
 "everything else"
-msgstr ""
-"প্রতিটি অ্যাপ্লিকেশনের জন্য সোর্সের পছন্দ, এবং বাকি সবকিছুর জন্য সোর্সের একটি "
-"ক্রমবিন্যস্ত তালিকা"
+msgstr "প্রতিটি অ্যাপ্লিকেশনের জন্য সোর্সের পছন্দ, এবং বাকি সবকিছুর জন্য সোর্সের একটি ক্রমবিন্যস্ত তালিকা"
 
 msgid ""
 "System tools and libraries kept out of the way, since neither is a thing a "
 "person picks"
-msgstr ""
-"সিস্টেম টুল এবং লাইব্রেরি দূরে রাখা হয়েছে, কারণ এগুলোর কোনোটিই এমন কিছু নয় যা একজন "
-"ব্যক্তি বেছে নেয়"
+msgstr "সিস্টেম টুল এবং লাইব্রেরি দূরে রাখা হয়েছে, কারণ এগুলোর কোনোটিই এমন কিছু নয় যা একজন ব্যক্তি বেছে নেয়"
 
 msgid "app store"
 msgstr "অ্যাপ স্টোর"

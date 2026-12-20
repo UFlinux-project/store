@@ -160,6 +160,10 @@ msgstr "ກຳລັງບັນທຶກຮູບພາບ"
 msgid "publishing artwork"
 msgstr "ກຳລັງເຜີຍແຜ່ຮູບພາບ"
 
+#, rust-format
+msgid "Estimated download including dependencies: {size}"
+msgstr "ການດາວໂຫຼດທີ່ຄາດຄະເນ ລວມທັງຄ່າຂຶ້ນ: {size}"
+
 msgid "Tasks"
 msgstr "ໜ້າວຽກ"
 
@@ -361,13 +365,13 @@ msgstr ""
 #, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
-"Install for {location}\n"
+"Install {location}\n"
 "\n"
 "The install may add this repository:\n"
 "{url}"
 msgstr ""
 "ກິ່ງ Flatpak {branch}\n"
-"ຕິດຕັ້ງໃຫ້ {location}\n"
+"ຕິດຕັ້ງ {location}\n"
 "\n"
 "ການຕິດຕັ້ງອາດເພີ່ມຄັງນີ້:\n"
 "{url}"
@@ -461,6 +465,12 @@ msgstr "ກົດອັບເດດເພື່ອສ້າງບັນຊີ."
 msgid "Apps and Packages"
 msgstr "ແອັບ ແລະ ຊຸດ"
 
+msgid "Fewer categories"
+msgstr "ຫົວໝວດໜ້ອຍລົງ"
+
+msgid "More categories"
+msgstr "ຫຼາຍຫົວໝວດຂຶ້ນ"
+
 msgid "Search installed software"
 msgstr "ຊອກຫາຊອບແວທີ່ຕິດຕັ້ງແລ້ວ"
 
@@ -489,6 +499,12 @@ msgstr "ລົບ​ອອກ"
 msgid "Another change is still running."
 msgstr "ການປ່ຽນແປງອີກຢ່າງໜຶ່ງຍັງດຳເນີນຢູ່."
 
+msgid "Add this Flatpak source for your user account before installing."
+msgstr "ໃຫ້ເພີ່ມແຫຼ່ງ Flatpak ນີ້ໃຫ້ບັນຊີຜູ້ໃຊ້ຂອງທ່ານກ່ອນຕິດຕັ້ງ."
+
+msgid "Updating everything"
+msgstr "ກຳລັງອັບເດດທັງໝົດ"
+
 #, rust-format
 msgid "Packages: {reason}"
 msgstr "ແພັກເກດ: {reason}"
@@ -512,6 +528,9 @@ msgstr "flatpak: {reason}"
 msgid "Something else is still running."
 msgstr "ສິ່ງອື່ນຍັງກຳລັງເຮັດວຽກຢູ່."
 
+msgid "Refreshing the catalogue"
+msgstr "ກຳລັງປັບໃໝ່ບັນຊີ"
+
 #, rust-format
 msgid "Adding {url}"
 msgstr "ກຳລັງເພີ່ມ {url}"
@@ -531,6 +550,14 @@ msgstr "ກຳລັງຖອນ {name}"
 #, rust-format
 msgid "{name} removed from your own installation"
 msgstr "ຖອນ {name} ອອກຈາກການຕິດຕັ້ງຂອງທ່ານແລ້ວ"
+
+#, rust-format
+msgid "Enabling {url}"
+msgstr "ກຳລັງເປີດ {url}"
+
+#, rust-format
+msgid "Disabling {url}"
+msgstr "ກຳລັງປິດ {url}"
 
 msgid "Could not save preferences."
 msgstr "ບໍ່ສາມາດບັນທຶກການຕັ້ງຄ່າທີ່ຕ້ອງການໄດ້."
@@ -590,6 +617,49 @@ msgstr "ລະ​ບົບ"
 
 msgid "Sound and video"
 msgstr "ສຽງ ແລະ ວິດີ"
+
+msgid "Updating"
+msgstr "ການອັບເດດ"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Removing"
+msgstr "ກຳລັງຖອນ"
+
+#, rust-format
+msgid "Installing {name} for this user only"
+msgstr "ກຳລັງຕິດຕັ້ງ {name} ສຳລັບຜູ້ໃຊ້ນີ້ພຽງຄົນດຽວ"
+
+#, rust-format
+msgid "Updating {name}"
+msgstr "ກຳລັງອັບເດດ {name}"
+
+#, rust-format
+msgid "Updating {name} for this user only"
+msgstr "ກຳລັງອັບເດດ {name} ສຳລັບຜູ້ໃຊ້ນີ້ພຽງຄົນດຽວ"
+
+#, rust-format
+msgid "Removing {name} for this user only"
+msgstr "ກຳລັງຖອນ {name} ສຳລັບຜູ້ໃຊ້ນີ້ພຽງຄົນດຽວ"
+
+#, rust-format
+msgid "{name} installed for this user only"
+msgstr "{name} ຕິດຕັ້ງແລ້ວສຳລັບຜູ້ໃຊ້ນີ້ພຽງຄົນດຽວ"
+
+#, rust-format
+msgid "{name} updated"
+msgstr "{name} ອັບເດດແລ້ວ"
+
+#, rust-format
+msgid "{name} updated for this user only"
+msgstr "{name} ອັບເດດແລ້ວສຳລັບຜູ້ໃຊ້ນີ້ພຽງຄົນດຽວ"
+
+#, rust-format
+msgid "{name} removed"
+msgstr "{name} ຖອນແລ້ວ"
+
+#, rust-format
+msgid "{name} removed for this user only"
+msgstr "{name} ຖອນແລ້ວສຳລັບຜູ້ໃຊ້ນີ້ພຽງຄົນດຽວ"
 
 #, rust-format
 msgid "The catalogue could not be updated. {reason}"
@@ -870,8 +940,10 @@ msgid "version {version} · {size} to download · {origin}"
 msgstr "ເວີຊັນ {version} · ດາວໂຫຼດ {size} · ຈາກ {origin}"
 
 #, rust-format
-msgid "version {version} · {size} to download · {origin} · {scope}"
-msgstr "ເວີຊັນ {version} · ດາວໂຫຼດ {size} · ຈາກ {origin} · {scope}"
+msgid ""
+"version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
+"add to the download."
+msgstr "ເວີຊັນ {version} · {size} ສຳລັບແອັບ · {origin} · {scope}. ສິ່ງແວດລ້ອມເຮັດວຽກອາດເພີ່ມການດາວໂຫຼດ."
 
 #, rust-format
 msgid ""
@@ -887,6 +959,12 @@ msgstr "ເຄື່ອງມືລະບົບ"
 
 msgid "Component"
 msgstr "ອົງປະກອບ"
+
+msgid "for all users"
+msgstr "ຜູ້ໃຊ້ທັງໝົດ"
+
+msgid "for this user only"
+msgstr "ສຳລັບຜູ້ໃຊ້ນີ້ພຽງຄົນດຽວ"
 
 msgid "Search applications"
 msgstr "ແອັບພລິເຄຊັນການຄົ້ນຫາ"
@@ -1008,6 +1086,13 @@ msgstr "ແຫຼ່ງ Flatpak ທາງການຖືກປິດ, ບໍ່�
 msgid ""
 "An app or runtime would come from a Flatpak source outside the official list."
 msgstr "ແອັບ ຫຼື ລັນທາມ ຈະມາຈາກແຫຼ່ງ Flatpak ທີ່ບໍ່ຢູ່ໃນບັນຊີທາງການ."
+
+msgid "Unknown built-in Flatpak source."
+msgstr "ແຫຼ່ງ Flatpak ໃນຕົວ ທີ່ບໍ່ຮູ້ຈັກ."
+
+msgid ""
+"The personal Flatpak source is disabled or differs from the shipped source."
+msgstr "ແຫຼ່ງ Flatpak ສ່ວນຕົວຖືກປິດ ຫຼື ຕ່າງຈາກແຫຼ່ງທີ່ມາພ້ອມເຄື່ອງ."
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "ການອ້າງອີງ Flatpak ໃຊ້ URL ຣີໂພຊິໂຕຣີທີ່ບໍ່ຮອງຮັບ."

@@ -68,7 +68,9 @@ msgstr "se pornește utilitarul de reîmprospătare al Magazinului"
 msgid ""
 "The store's refresh helper stopped before it finished. Its own output says "
 "what it was fetching."
-msgstr "Utilitarul de reîmprospătare al Magazinului s-a oprit înainte de a termina. Propria sa ieșire arată ce obținea."
+msgstr ""
+"Utilitarul de reîmprospătare al Magazinului s-a oprit înainte de a termina. "
+"Propria sa ieșire arată ce obținea."
 
 msgid "Nothing happened."
 msgstr "Nu s-a întâmplat nimic."
@@ -103,7 +105,9 @@ msgstr "Alpine nu a putut verifica semnătura pachetului."
 
 msgid ""
 "The bus would not say who is asking, so the refresh cannot run as anybody."
-msgstr "Magistrala nu a indicat cine face cererea, așa că reîmprospătarea nu poate fi executată în numele niciunui utilizator."
+msgstr ""
+"Magistrala nu a indicat cine face cererea, așa că reîmprospătarea nu poate "
+"fi executată în numele niciunui utilizator."
 
 msgid "The store's worker stopped while the job was running."
 msgstr "Procesul Magazinului s-a oprit în timp ce sarcina era în desfășurare."
@@ -173,6 +177,10 @@ msgstr "se scriu resursele grafice"
 
 msgid "publishing artwork"
 msgstr "se publică resursele grafice"
+
+#, rust-format
+msgid "Estimated download including dependencies: {size}"
+msgstr "Descărcare estimată, incluzând dependențele: {size}"
 
 msgid "Tasks"
 msgstr "Sarcini"
@@ -377,13 +385,13 @@ msgstr ""
 #, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
-"Install for {location}\n"
+"Install {location}\n"
 "\n"
 "The install may add this repository:\n"
 "{url}"
 msgstr ""
-"Ramura Flatpak {branch}\n"
-"Instalează pentru {location}\n"
+"Ramură Flatpak {branch}\n"
+"Instalează {location}\n"
 "\n"
 "Instalarea poate adăuga acest depozit:\n"
 "{url}"
@@ -486,6 +494,12 @@ msgstr "Reîmprospătează pentru a construi catalogul."
 msgid "Apps and Packages"
 msgstr "Aplicații și pachete"
 
+msgid "Fewer categories"
+msgstr "Mai puține categorii"
+
+msgid "More categories"
+msgstr "Mai multe categorii"
+
 msgid "Search installed software"
 msgstr "Caută programe instalate"
 
@@ -515,6 +529,12 @@ msgstr "Elimină"
 msgid "Another change is still running."
 msgstr "O altă modificare este încă în curs de execuție."
 
+msgid "Add this Flatpak source for your user account before installing."
+msgstr "Adaugă această sursă Flatpak pentru contul tău de utilizator înainte de instalare."
+
+msgid "Updating everything"
+msgstr "Se actualizează totul"
+
 #, rust-format
 msgid "Packages: {reason}"
 msgstr "Pachete: {reason}"
@@ -540,6 +560,9 @@ msgstr "flatpak: {reason}"
 msgid "Something else is still running."
 msgstr "Altceva este încă în curs de execuție."
 
+msgid "Refreshing the catalogue"
+msgstr "Se reîmprospătează catalogul"
+
 #, rust-format
 msgid "Adding {url}"
 msgstr "Se adaugă {url}"
@@ -559,6 +582,14 @@ msgstr "Se elimină {name}"
 #, rust-format
 msgid "{name} removed from your own installation"
 msgstr "{name} a fost eliminat din instalarea ta personală"
+
+#, rust-format
+msgid "Enabling {url}"
+msgstr "Se activează {url}"
+
+#, rust-format
+msgid "Disabling {url}"
+msgstr "Se dezactivează {url}"
 
 msgid "Could not save preferences."
 msgstr "Nu s-au putut salva preferințele."
@@ -618,6 +649,50 @@ msgstr "Sistem"
 
 msgid "Sound and video"
 msgstr "Sunet și video"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Updating"
+msgstr "Actualizare"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Removing"
+msgstr "Se elimină"
+
+#, rust-format
+msgid "Installing {name} for this user only"
+msgstr "Se instalează {name} doar pentru acest utilizator"
+
+#, rust-format
+msgid "Updating {name}"
+msgstr "Se actualizează {name}"
+
+#, rust-format
+msgid "Updating {name} for this user only"
+msgstr "Se actualizează {name} doar pentru acest utilizator"
+
+#, rust-format
+msgid "Removing {name} for this user only"
+msgstr "Se elimină {name} doar pentru acest utilizator"
+
+#, rust-format
+msgid "{name} installed for this user only"
+msgstr "{name} instalat doar pentru acest utilizator"
+
+#, rust-format
+msgid "{name} updated"
+msgstr "{name} actualizat"
+
+#, rust-format
+msgid "{name} updated for this user only"
+msgstr "{name} actualizat doar pentru acest utilizator"
+
+#, rust-format
+msgid "{name} removed"
+msgstr "{name} eliminat"
+
+#, rust-format
+msgid "{name} removed for this user only"
+msgstr "{name} eliminat doar pentru acest utilizator"
 
 #, rust-format
 msgid "The catalogue could not be updated. {reason}"
@@ -921,8 +996,10 @@ msgid "version {version} · {size} to download · {origin}"
 msgstr "versiunea {version} · {size} de descărcat · {origin}"
 
 #, rust-format
-msgid "version {version} · {size} to download · {origin} · {scope}"
-msgstr "versiunea {version} · {size} de descărcat · {origin} · {scope}"
+msgid ""
+"version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
+"add to the download."
+msgstr "versiune {version} · {size} pentru aplicație · {origin} · {scope}. Timpii de execuție pot mări descărcarea."
 
 #, rust-format
 msgid ""
@@ -941,6 +1018,12 @@ msgstr "Utilitar de sistem"
 
 msgid "Component"
 msgstr "Componentă"
+
+msgid "for all users"
+msgstr "pentru toți utilizatorii"
+
+msgid "for this user only"
+msgstr "doar pentru acest utilizator"
 
 msgid "Search applications"
 msgstr "Caută aplicații"
@@ -1072,6 +1155,13 @@ msgid ""
 msgstr ""
 "O aplicație sau un runtime ar proveni dintr-o sursă Flatpak din afara listei "
 "oficiale."
+
+msgid "Unknown built-in Flatpak source."
+msgstr "Sursă Flatpak încorporată necunoscută."
+
+msgid ""
+"The personal Flatpak source is disabled or differs from the shipped source."
+msgstr "Sursa Flatpak personală este dezactivată sau diferă de sursa livrată."
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "Referința Flatpak utilizează un URL de depozit care nu este acceptat."

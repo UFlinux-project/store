@@ -64,7 +64,9 @@ msgstr "দোকানৰ পুনৰ্তাজা সহায়ক আৰ
 msgid ""
 "The store's refresh helper stopped before it finished. Its own output says "
 "what it was fetching."
-msgstr "ষ্ট’ৰৰ সতেজকৰণ সহায়কটো শেষ হোৱাৰ আগতেই বন্ধ হ’ল। ই কি সংগ্ৰহ কৰি আছিল সেয়া ইয়াৰ নিজৰ আউটপুটত কোৱা আছে।"
+msgstr ""
+"ষ্ট’ৰৰ সতেজকৰণ সহায়কটো শেষ হোৱাৰ আগতেই বন্ধ হ’ল। ই কি সংগ্ৰহ কৰি আছিল সেয়া ইয়াৰ "
+"নিজৰ আউটপুটত কোৱা আছে।"
 
 msgid "Nothing happened."
 msgstr "একো হোৱা নাই।"
@@ -99,7 +101,9 @@ msgstr "Alpine-এ পেকেজৰ স্বাক্ষৰ প্ৰমা�
 
 msgid ""
 "The bus would not say who is asking, so the refresh cannot run as anybody."
-msgstr "বাছে কোনে অনুৰোধ কৰিছে সেয়া নক'লে, সেয়ে কোনো ব্যৱহাৰকাৰীৰ হৈ ৰিফ্ৰেছ চলাব নোৱাৰি।"
+msgstr ""
+"বাছে কোনে অনুৰোধ কৰিছে সেয়া নক'লে, সেয়ে কোনো ব্যৱহাৰকাৰীৰ হৈ ৰিফ্ৰেছ চলাব "
+"নোৱাৰি।"
 
 msgid "The store's worker stopped while the job was running."
 msgstr "কাম চলি থকাৰ সময়তে ষ্ট’ৰৰ কৰ্মীটো বন্ধ হৈ গ’ল।"
@@ -166,6 +170,10 @@ msgstr "ছবিসমূহ লিখি আছে"
 
 msgid "publishing artwork"
 msgstr "ছবিসমূহ প্ৰকাশ কৰি আছে"
+
+#, rust-format
+msgid "Estimated download including dependencies: {size}"
+msgstr "নিৰ্ভৰশীলতাসমূহসহ অনুমানিত ডাউনল’ড: {size}"
 
 msgid "Tasks"
 msgstr "কাৰ্যসমূহ"
@@ -369,15 +377,15 @@ msgstr ""
 #, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
-"Install for {location}\n"
+"Install {location}\n"
 "\n"
 "The install may add this repository:\n"
 "{url}"
 msgstr ""
 "Flatpak শাখা {branch}\n"
-"{location}-ৰ বাবে স্থাপন কৰক\n"
+"{location} স্থাপন কৰক\n"
 "\n"
-"স্থাপনৰ সময়ত এই ৰিপজিটৰী যোগ হ'ব পাৰে:\n"
+"স্থাপনে এই ৰিপ’জিটৰীটো যোগ কৰিব পাৰে:\n"
 "{url}"
 
 #, rust-format
@@ -470,6 +478,12 @@ msgstr "কেটেলগ প্ৰস্তুত কৰিবলৈ হাল
 msgid "Apps and Packages"
 msgstr "এপস আৰু পেকেজসমূহ"
 
+msgid "Fewer categories"
+msgstr "কম শ্ৰেণী"
+
+msgid "More categories"
+msgstr "আৰু শ্ৰেণী"
+
 msgid "Search installed software"
 msgstr "স্থাপন কৰা ছফ্টৱেৰ সন্ধান কৰক"
 
@@ -496,6 +510,12 @@ msgstr "আঁতৰাওঁক"
 msgid "Another change is still running."
 msgstr "আন এটা পৰিৱৰ্তন এতিয়াও চলি আছে"
 
+msgid "Add this Flatpak source for your user account before installing."
+msgstr "স্থাপন কৰাৰ আগতে আপোনাৰ ব্যৱহাৰকাৰীৰ খাতাৰ বাবে এই Flatpak উৎস যোগ কৰক।"
+
+msgid "Updating everything"
+msgstr "সকলো হালনাগাদ কৰি আছে"
+
 #, rust-format
 msgid "Packages: {reason}"
 msgstr "পেকেজসমূহ: {reason}"
@@ -520,6 +540,9 @@ msgstr "flatpak: {reason}"
 msgid "Something else is still running."
 msgstr "আন কিবা এটা এতিয়াও চলি আছে।"
 
+msgid "Refreshing the catalogue"
+msgstr "তালিকা ৰিফ্ৰেছ কৰি আছে"
+
 #, rust-format
 msgid "Adding {url}"
 msgstr "{url} যোগ কৰি আছে"
@@ -539,6 +562,14 @@ msgstr "{name} আঁতৰাই আছে"
 #, rust-format
 msgid "{name} removed from your own installation"
 msgstr "{name} আপোনাৰ নিজা স্থাপনৰ পৰা আঁতৰোৱা হ'ল"
+
+#, rust-format
+msgid "Enabling {url}"
+msgstr "{url} অন কৰি আছে"
+
+#, rust-format
+msgid "Disabling {url}"
+msgstr "{url} অফ কৰি আছে"
 
 msgid "Could not save preferences."
 msgstr "পছন্দসমূহ ৰক্ষণ কৰিব নোৱাৰিলোঁ।"
@@ -597,6 +628,49 @@ msgstr "চিস্টেম"
 
 msgid "Sound and video"
 msgstr "শব্দ আৰু ভিডিঅ"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Updating"
+msgstr "আপডেট কৰা"
+
+msgid "Removing"
+msgstr "আঁতৰাই আছে"
+
+#, rust-format
+msgid "Installing {name} for this user only"
+msgstr "এই ব্যৱহাৰকাৰীৰ বাবেহে {name} ইনষ্টল কৰি আছে"
+
+#, rust-format
+msgid "Updating {name}"
+msgstr "{name} হালনাগাদ কৰি আছে"
+
+#, rust-format
+msgid "Updating {name} for this user only"
+msgstr "এই ব্যৱহাৰকাৰীৰ বাবেহে {name} হালনাগাদ কৰি আছে"
+
+#, rust-format
+msgid "Removing {name} for this user only"
+msgstr "এই ব্যৱহাৰকাৰীৰ বাবেহে {name} আঁতৰাই আছে"
+
+#, rust-format
+msgid "{name} installed for this user only"
+msgstr "{name} এই ব্যৱহাৰকাৰীৰ বাবেহে ইনষ্টল হ’ল"
+
+#, rust-format
+msgid "{name} updated"
+msgstr "{name} হালনাগাদ হ’ল"
+
+#, rust-format
+msgid "{name} updated for this user only"
+msgstr "{name} এই ব্যৱহাৰকাৰীৰ নিজা স্থাপনতহে হালনাগাদ হ’ল"
+
+#, rust-format
+msgid "{name} removed"
+msgstr "{name} আঁতৰোৱা হ’ল"
+
+#, rust-format
+msgid "{name} removed for this user only"
+msgstr "{name} এই ব্যৱহাৰকাৰীৰ নিজা স্থাপনৰ পৰাহে আঁতৰোৱা হ’ল"
 
 #, rust-format
 msgid "The catalogue could not be updated. {reason}"
@@ -893,8 +967,10 @@ msgid "version {version} · {size} to download · {origin}"
 msgstr "সংস্কৰণ {version} · {size} ডাউনল'ড · {origin}"
 
 #, rust-format
-msgid "version {version} · {size} to download · {origin} · {scope}"
-msgstr "সংস্কৰণ {version} · {size} ডাউনল'ড · {origin} · {scope}"
+msgid ""
+"version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
+"add to the download."
+msgstr "সংস্কৰণ {version} · এপৰ বাবে {size} · {origin} · {scope}. ৰানটাইমে ডাউনল’ড বঢ়াব পাৰে।"
 
 #, rust-format
 msgid ""
@@ -911,6 +987,12 @@ msgstr "চিষ্টেম সঁজুলি"
 
 msgid "Component"
 msgstr "উপাংশ"
+
+msgid "for all users"
+msgstr "সকলো ব্যৱহাৰকাৰীৰ বাবে"
+
+msgid "for this user only"
+msgstr "এই ব্যৱহাৰকাৰীৰ বাবেহে"
 
 msgid "Search applications"
 msgstr "এপ্লিকেচন সন্ধান কৰক"
@@ -1035,6 +1117,13 @@ msgstr "বৈধ Flatpak উৎস নিষ্ক্ৰিয়, নাই, �
 msgid ""
 "An app or runtime would come from a Flatpak source outside the official list."
 msgstr "এটা এপ বা ৰানটাইম বৈধ তালিকাৰ বাহিৰৰ Flatpak উৎসৰ পৰা আহিব।"
+
+msgid "Unknown built-in Flatpak source."
+msgstr "অজ্ঞাত অন্তৰ্ভুক্ত Flatpak উৎস।"
+
+msgid ""
+"The personal Flatpak source is disabled or differs from the shipped source."
+msgstr "ব্যক্তিগত Flatpak উৎস অফ আছে বা সৈতে অহা উৎসৰ পৰা বেলেগ।"
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "Flatpak সংকেতই অসমৰ্থিত ভঁৰালৰ URL ব্যৱহাৰ কৰে।"

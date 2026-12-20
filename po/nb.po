@@ -67,7 +67,9 @@ msgstr "starter butikkens hjelper for innlasting"
 msgid ""
 "The store's refresh helper stopped before it finished. Its own output says "
 "what it was fetching."
-msgstr "Butikkens hjelper for innlasting stoppet før den var ferdig. Egen output viser hva som ble hentet."
+msgstr ""
+"Butikkens hjelper for innlasting stoppet før den var ferdig. Egen output "
+"viser hva som ble hentet."
 
 msgid "Nothing happened."
 msgstr "Ingenting skjedde."
@@ -102,7 +104,9 @@ msgstr "Alpine kunne ikke verifisere pakkens signatur."
 
 msgid ""
 "The bus would not say who is asking, so the refresh cannot run as anybody."
-msgstr "Bussen ville ikke si hvem som ba, så oppdateringen kan ikke kjøre som noen bruker."
+msgstr ""
+"Bussen ville ikke si hvem som ba, så oppdateringen kan ikke kjøre som noen "
+"bruker."
 
 msgid "The store's worker stopped while the job was running."
 msgstr "Butikkens prosess stoppet mens jobben pågikk."
@@ -171,6 +175,10 @@ msgstr "skriver grafikk"
 
 msgid "publishing artwork"
 msgstr "publicerer grafikk"
+
+#, rust-format
+msgid "Estimated download including dependencies: {size}"
+msgstr "Beregnet nedlasting inkludert avhengigheter: {size}"
 
 msgid "Tasks"
 msgstr "Oppgaver"
@@ -375,15 +383,15 @@ msgstr ""
 #, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
-"Install for {location}\n"
+"Install {location}\n"
 "\n"
 "The install may add this repository:\n"
 "{url}"
 msgstr ""
 "Flatpak-gren {branch}\n"
-"Installer for {location}\n"
+"Installer {location}\n"
 "\n"
-"Installasjonen kan legge til denne pakkebrønnen:\n"
+"Installasjonen kan legge til dette pakkearkivet:\n"
 "{url}"
 
 #, rust-format
@@ -478,6 +486,12 @@ msgstr "Oppdater for å bygge katalogen."
 msgid "Apps and Packages"
 msgstr "Programmer og pakker"
 
+msgid "Fewer categories"
+msgstr "Færre kategorier"
+
+msgid "More categories"
+msgstr "Flere kategorier"
+
 msgid "Search installed software"
 msgstr "Søk etter installert programvare"
 
@@ -506,6 +520,12 @@ msgstr "Fjern"
 msgid "Another change is still running."
 msgstr "En annen endring er fortsatt i gang."
 
+msgid "Add this Flatpak source for your user account before installing."
+msgstr "Legg til denne Flatpak-kilden for brukerkontoen din før du installerer."
+
+msgid "Updating everything"
+msgstr "Oppdaterer alt"
+
 #, rust-format
 msgid "Packages: {reason}"
 msgstr "Pakker: {reason}"
@@ -530,6 +550,9 @@ msgstr "flatpak: {reason}"
 msgid "Something else is still running."
 msgstr "Noe annet er fortsatt i gang."
 
+msgid "Refreshing the catalogue"
+msgstr "Oppdaterer katalogen"
+
 #, rust-format
 msgid "Adding {url}"
 msgstr "Legger til {url}"
@@ -549,6 +572,14 @@ msgstr "Fjerner {name}"
 #, rust-format
 msgid "{name} removed from your own installation"
 msgstr "{name} er fjernet fra din egen installasjon"
+
+#, rust-format
+msgid "Enabling {url}"
+msgstr "Aktiverer {url}"
+
+#, rust-format
+msgid "Disabling {url}"
+msgstr "Deaktiverer {url}"
 
 msgid "Could not save preferences."
 msgstr "Kunne ikke lagre innstillinger."
@@ -609,6 +640,50 @@ msgstr "System"
 
 msgid "Sound and video"
 msgstr "Lyd og video"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Updating"
+msgstr "Oppdatering"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Removing"
+msgstr "Fjerner"
+
+#, rust-format
+msgid "Installing {name} for this user only"
+msgstr "Installerer {name} bare for denne brukeren"
+
+#, rust-format
+msgid "Updating {name}"
+msgstr "Oppdaterer {name}"
+
+#, rust-format
+msgid "Updating {name} for this user only"
+msgstr "Oppdaterer {name} bare for denne brukeren"
+
+#, rust-format
+msgid "Removing {name} for this user only"
+msgstr "Fjerner {name} bare for denne brukeren"
+
+#, rust-format
+msgid "{name} installed for this user only"
+msgstr "{name} installert bare for denne brukeren"
+
+#, rust-format
+msgid "{name} updated"
+msgstr "{name} oppdatert"
+
+#, rust-format
+msgid "{name} updated for this user only"
+msgstr "{name} oppdatert bare for denne brukeren"
+
+#, rust-format
+msgid "{name} removed"
+msgstr "{name} fjernet"
+
+#, rust-format
+msgid "{name} removed for this user only"
+msgstr "{name} fjernet bare for denne brukeren"
 
 #, rust-format
 msgid "The catalogue could not be updated. {reason}"
@@ -910,8 +985,10 @@ msgid "version {version} · {size} to download · {origin}"
 msgstr "versjon {version} · {size} å laste ned · {origin}"
 
 #, rust-format
-msgid "version {version} · {size} to download · {origin} · {scope}"
-msgstr "versjon {version} · {size} å laste ned · {origin} · {scope}"
+msgid ""
+"version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
+"add to the download."
+msgstr "versjon {version} · {size} for appen · {origin} · {scope}. Kjøretidsmiljøer kan øke nedlastingen."
 
 #, rust-format
 msgid ""
@@ -929,6 +1006,12 @@ msgstr "Systemverktøy"
 
 msgid "Component"
 msgstr "Komponent"
+
+msgid "for all users"
+msgstr "for alle brukere"
+
+msgid "for this user only"
+msgstr "bare for denne brukeren"
 
 msgid "Search applications"
 msgstr "Søk etter programmer"
@@ -1059,6 +1142,13 @@ msgid ""
 msgstr ""
 "En app eller et runtime vil komme fra en Flatpak-kilde utenfor den "
 "offisielle lista."
+
+msgid "Unknown built-in Flatpak source."
+msgstr "Ukjent innebygd Flatpak-kilde."
+
+msgid ""
+"The personal Flatpak source is disabled or differs from the shipped source."
+msgstr "Den personlige Flatpak-kilden er deaktivert eller er forskjellig fra den medfølgende kilden."
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "Flatpak-referansen bruker en pakkebrønn-URL som ikke støttes."

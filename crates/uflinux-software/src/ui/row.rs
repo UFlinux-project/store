@@ -257,12 +257,14 @@ pub fn kind_label(kind: EntryKind) -> &'static str {
     }
 }
 
-/// The words for a flatpak installation, on the row that chooses one.
-pub fn scope_label(scope: Scope) -> &'static str {
-    match scope {
-        Scope::System => "for all users",
-        Scope::User => "for this user only",
-    }
+/// The words for a flatpak installation, on the row that chooses one. They go inside
+/// a sentence the catalogue already holds, so they are looked up here rather than by
+/// the page that pastes them in.
+pub fn scope_label(scope: Scope) -> String {
+    crate::tr(match scope {
+        Scope::System => crate::ui::mark("for all users"),
+        Scope::User => crate::ui::mark("for this user only"),
+    })
 }
 
 mod imp {

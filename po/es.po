@@ -67,7 +67,9 @@ msgstr "iniciando el asistente de actualización de la Tienda"
 msgid ""
 "The store's refresh helper stopped before it finished. Its own output says "
 "what it was fetching."
-msgstr "El asistente de actualización de la Tienda se detuvo antes de terminar. Su propia salida indica qué estaba obteniendo."
+msgstr ""
+"El asistente de actualización de la Tienda se detuvo antes de terminar. Su "
+"propia salida indica qué estaba obteniendo."
 
 msgid "Nothing happened."
 msgstr "No ha ocurrido nada."
@@ -102,10 +104,14 @@ msgstr "Alpine no pudo verificar la firma del paquete."
 
 msgid ""
 "The bus would not say who is asking, so the refresh cannot run as anybody."
-msgstr "El bus no indicó quién está pidiendo, así que la actualización no puede ejecutarse como ningún usuario."
+msgstr ""
+"El bus no indicó quién está pidiendo, así que la actualización no puede "
+"ejecutarse como ningún usuario."
 
 msgid "The store's worker stopped while the job was running."
-msgstr "El proceso de trabajo de la Tienda se detuvo mientras la tarea estaba en curso."
+msgstr ""
+"El proceso de trabajo de la Tienda se detuvo mientras la tarea estaba en "
+"curso."
 
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
@@ -172,6 +178,10 @@ msgstr "escribiendo las ilustraciones"
 
 msgid "publishing artwork"
 msgstr "publicando las ilustraciones"
+
+#, rust-format
+msgid "Estimated download including dependencies: {size}"
+msgstr "Descarga estimada incluyendo dependencias: {size}"
 
 msgid "Tasks"
 msgstr "Tareas"
@@ -376,13 +386,13 @@ msgstr ""
 #, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
-"Install for {location}\n"
+"Install {location}\n"
 "\n"
 "The install may add this repository:\n"
 "{url}"
 msgstr ""
 "Rama de Flatpak {branch}\n"
-"Instalar para {location}\n"
+"Instalar {location}\n"
 "\n"
 "La instalación puede añadir este repositorio:\n"
 "{url}"
@@ -487,6 +497,12 @@ msgstr "Actualizar para construir el catálogo."
 msgid "Apps and Packages"
 msgstr "Aplicaciones y paquetes"
 
+msgid "Fewer categories"
+msgstr "Menos categorías"
+
+msgid "More categories"
+msgstr "Más categorías"
+
 msgid "Search installed software"
 msgstr "Buscar software instalado"
 
@@ -516,6 +532,12 @@ msgstr "Quitar"
 msgid "Another change is still running."
 msgstr "Otro cambio sigue en ejecución."
 
+msgid "Add this Flatpak source for your user account before installing."
+msgstr "Añade esta fuente Flatpak para tu cuenta de usuario antes de instalar."
+
+msgid "Updating everything"
+msgstr "Actualizando todo"
+
 #, rust-format
 msgid "Packages: {reason}"
 msgstr "Paquetes: {reason}"
@@ -541,6 +563,9 @@ msgstr "flatpak: {reason}"
 msgid "Something else is still running."
 msgstr "Otra cosa sigue en ejecución."
 
+msgid "Refreshing the catalogue"
+msgstr "Actualizando el catálogo"
+
 #, rust-format
 msgid "Adding {url}"
 msgstr "Añadiendo {url}"
@@ -560,6 +585,14 @@ msgstr "Quitando {name}"
 #, rust-format
 msgid "{name} removed from your own installation"
 msgstr "{name} se quitó de tu instalación personal"
+
+#, rust-format
+msgid "Enabling {url}"
+msgstr "Activando {url}"
+
+#, rust-format
+msgid "Disabling {url}"
+msgstr "Desactivando {url}"
 
 msgid "Could not save preferences."
 msgstr "No se pudieron guardar las preferencias."
@@ -619,6 +652,50 @@ msgstr "Sistema"
 
 msgid "Sound and video"
 msgstr "Sonido y vídeo"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Updating"
+msgstr "Actualizando"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Removing"
+msgstr "Quitando"
+
+#, rust-format
+msgid "Installing {name} for this user only"
+msgstr "Instalando {name} solo para este usuario"
+
+#, rust-format
+msgid "Updating {name}"
+msgstr "Actualizando {name}"
+
+#, rust-format
+msgid "Updating {name} for this user only"
+msgstr "Actualizando {name} solo para este usuario"
+
+#, rust-format
+msgid "Removing {name} for this user only"
+msgstr "Quitando {name} solo para este usuario"
+
+#, rust-format
+msgid "{name} installed for this user only"
+msgstr "{name} instalado solo para este usuario"
+
+#, rust-format
+msgid "{name} updated"
+msgstr "{name} actualizado"
+
+#, rust-format
+msgid "{name} updated for this user only"
+msgstr "{name} actualizado solo para este usuario"
+
+#, rust-format
+msgid "{name} removed"
+msgstr "{name} quitado"
+
+#, rust-format
+msgid "{name} removed for this user only"
+msgstr "{name} quitado solo para este usuario"
 
 #, rust-format
 msgid "The catalogue could not be updated. {reason}"
@@ -923,8 +1000,10 @@ msgid "version {version} · {size} to download · {origin}"
 msgstr "versión {version} · {size} por descargar · {origin}"
 
 #, rust-format
-msgid "version {version} · {size} to download · {origin} · {scope}"
-msgstr "versión {version} · {size} por descargar · {origin} · {scope}"
+msgid ""
+"version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
+"add to the download."
+msgstr "versión {version} · {size} para la aplicación · {origin} · {scope}. Los tiempos de ejecución pueden añadirse a la descarga."
 
 #, rust-format
 msgid ""
@@ -941,6 +1020,12 @@ msgstr "Utilidad del sistema"
 
 msgid "Component"
 msgstr "Componente"
+
+msgid "for all users"
+msgstr "para todos los usuarios"
+
+msgid "for this user only"
+msgstr "solo para este usuario"
 
 msgid "Search applications"
 msgstr "Buscar aplicaciones"
@@ -1071,6 +1156,13 @@ msgid ""
 msgstr ""
 "Una aplicación o entorno de ejecución procedería de una fuente Flatpak fuera "
 "de la lista oficial."
+
+msgid "Unknown built-in Flatpak source."
+msgstr "Fuente Flatpak integrada desconocida."
+
+msgid ""
+"The personal Flatpak source is disabled or differs from the shipped source."
+msgstr "La fuente Flatpak personal está desactivada o es diferente a la fuente incluida."
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "La referencia Flatpak usa una URL de depósito no admitida."

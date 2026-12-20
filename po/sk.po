@@ -67,7 +67,9 @@ msgstr "spúšťanie pomocného nástroja na obnovenie aplikácie Store"
 msgid ""
 "The store's refresh helper stopped before it finished. Its own output says "
 "what it was fetching."
-msgstr "Pomocný nástroj na obnovenie aplikácie Store sa zastavil pred dokončením. Jeho vlastný výstup hovorí, čo práve sťahoval."
+msgstr ""
+"Pomocný nástroj na obnovenie aplikácie Store sa zastavil pred dokončením. "
+"Jeho vlastný výstup hovorí, čo práve sťahoval."
 
 msgid "Nothing happened."
 msgstr "Nič sa nestalo."
@@ -102,7 +104,9 @@ msgstr "Alpine nevedel overiť podpis balíka."
 
 msgid ""
 "The bus would not say who is asking, so the refresh cannot run as anybody."
-msgstr "Zbernica neuviedla, kto o to žiada, preto obnovenie nemožno spustiť pod žiadnym používateľom."
+msgstr ""
+"Zbernica neuviedla, kto o to žiada, preto obnovenie nemožno spustiť pod "
+"žiadnym používateľom."
 
 msgid "The store's worker stopped while the job was running."
 msgstr "Proces aplikácie Store sa zastavil počas vykonávania úlohy."
@@ -172,6 +176,10 @@ msgstr "zapisovanie grafík"
 
 msgid "publishing artwork"
 msgstr "zverejňovanie grafík"
+
+#, rust-format
+msgid "Estimated download including dependencies: {size}"
+msgstr "Odhadované sťahovanie vrátane závislostí: {size}"
 
 msgid "Tasks"
 msgstr "Úlohy"
@@ -374,13 +382,13 @@ msgstr ""
 #, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
-"Install for {location}\n"
+"Install {location}\n"
 "\n"
 "The install may add this repository:\n"
 "{url}"
 msgstr ""
 "Vetva Flatpak {branch}\n"
-"Inštalovať pre {location}\n"
+"Inštalovať {location}\n"
 "\n"
 "Inštalácia môže pridať tento repozitár:\n"
 "{url}"
@@ -481,6 +489,12 @@ msgstr "Načítajte znova, aby sa katalóg zostavil."
 msgid "Apps and Packages"
 msgstr "Aplikácie a balíky"
 
+msgid "Fewer categories"
+msgstr "Menej kategórií"
+
+msgid "More categories"
+msgstr "Viac kategórií"
+
 msgid "Search installed software"
 msgstr "Prehľadať nainštalovaný softvér"
 
@@ -511,6 +525,12 @@ msgstr "Odstrániť"
 msgid "Another change is still running."
 msgstr "Ďalšia zmena sa stále vykonáva."
 
+msgid "Add this Flatpak source for your user account before installing."
+msgstr "Pred inštaláciou pridajte tento zdroj Flatpak pre svoj používateľský účet."
+
+msgid "Updating everything"
+msgstr "Aktualizovanie všetkého"
+
 #, rust-format
 msgid "Packages: {reason}"
 msgstr "Balíky: {reason}"
@@ -536,6 +556,9 @@ msgstr "flatpak: {reason}"
 msgid "Something else is still running."
 msgstr "Niečo iné sa stále vykonáva."
 
+msgid "Refreshing the catalogue"
+msgstr "Obnovovanie katalóga"
+
 #, rust-format
 msgid "Adding {url}"
 msgstr "Pridáva sa {url}"
@@ -555,6 +578,14 @@ msgstr "Odstraňuje sa {name}"
 #, rust-format
 msgid "{name} removed from your own installation"
 msgstr "{name} bol odstránený z vašej vlastnej inštalácie"
+
+#, rust-format
+msgid "Enabling {url}"
+msgstr "Povoľovanie {url}"
+
+#, rust-format
+msgid "Disabling {url}"
+msgstr "Zakazovanie {url}"
 
 msgid "Could not save preferences."
 msgstr "Nepodarilo sa uložiť predvoľby."
@@ -615,6 +646,50 @@ msgstr "Systém"
 
 msgid "Sound and video"
 msgstr "Zvuk a video"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Updating"
+msgstr "Aktualizovanie"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Removing"
+msgstr "Odstraňovanie"
+
+#, rust-format
+msgid "Installing {name} for this user only"
+msgstr "Inštalácia {name} len pre tohto používateľa"
+
+#, rust-format
+msgid "Updating {name}"
+msgstr "Aktualizovanie {name}"
+
+#, rust-format
+msgid "Updating {name} for this user only"
+msgstr "Aktualizovanie {name} len pre tohto používateľa"
+
+#, rust-format
+msgid "Removing {name} for this user only"
+msgstr "Odstraňovanie {name} len pre tohto používateľa"
+
+#, rust-format
+msgid "{name} installed for this user only"
+msgstr "{name} inštalované len pre tohto používateľa"
+
+#, rust-format
+msgid "{name} updated"
+msgstr "{name} aktualizované"
+
+#, rust-format
+msgid "{name} updated for this user only"
+msgstr "{name} aktualizované len pre tohto používateľa"
+
+#, rust-format
+msgid "{name} removed"
+msgstr "{name} odstránené"
+
+#, rust-format
+msgid "{name} removed for this user only"
+msgstr "{name} odstránené len pre tohto používateľa"
 
 #, rust-format
 msgid "The catalogue could not be updated. {reason}"
@@ -916,8 +991,10 @@ msgid "version {version} · {size} to download · {origin}"
 msgstr "verzia {version} · na stiahnutie {size} · {origin}"
 
 #, rust-format
-msgid "version {version} · {size} to download · {origin} · {scope}"
-msgstr "verzia {version} · na stiahnutie {size} · {origin} · {scope}"
+msgid ""
+"version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
+"add to the download."
+msgstr "verzia {version} · {size} pre aplikáciu · {origin} · {scope}. Behové prostredia môžu zväčšiť sťahovanie."
 
 #, rust-format
 msgid ""
@@ -936,6 +1013,12 @@ msgstr "Systémový nástroj"
 
 msgid "Component"
 msgstr "Komponenta"
+
+msgid "for all users"
+msgstr "pre všetkých používateľov"
+
+msgid "for this user only"
+msgstr "len pre tohto používateľa"
 
 msgid "Search applications"
 msgstr "Vyhľadať aplikácie"
@@ -1066,6 +1149,13 @@ msgid ""
 msgstr ""
 "Aplikácia alebo behové prostredie by pochádzalo zo zdroja Flatpak mimo "
 "oficiálneho zoznamu."
+
+msgid "Unknown built-in Flatpak source."
+msgstr "Neznámy vstavaný zdroj Flatpak."
+
+msgid ""
+"The personal Flatpak source is disabled or differs from the shipped source."
+msgstr "Osobný zdroj Flatpak je vypnutý alebo sa líši od dodaného zdroja."
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "Odkaz Flatpak používa nepodporovanú URL adresu repozitára."

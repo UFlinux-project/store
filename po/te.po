@@ -64,7 +64,9 @@ msgstr "స్టోర్ రిఫ్రెష్ సహాయకాన్న�
 msgid ""
 "The store's refresh helper stopped before it finished. Its own output says "
 "what it was fetching."
-msgstr "స్టోర్ రిఫ్రెష్ సహాయకం పూర్తి కాకముందే ఆగిపోయింది. అది ఏం డౌన్‌లోడ్ చేసుకుంటోందో దానంది స్వంత అవుట్‌పుట్ చెబుతోంది."
+msgstr ""
+"స్టోర్ రిఫ్రెష్ సహాయకం పూర్తి కాకముందే ఆగిపోయింది. అది ఏం డౌన్‌లోడ్ చేసుకుంటోందో దానంది స్వంత అవుట్‌పుట్ "
+"చెబుతోంది."
 
 msgid "Nothing happened."
 msgstr "ఏమీ జరగలేదు."
@@ -163,6 +165,10 @@ msgstr "చిత్రాలను రాయడం"
 
 msgid "publishing artwork"
 msgstr "చిత్రాలను ప్రచురించడం"
+
+#, rust-format
+msgid "Estimated download including dependencies: {size}"
+msgstr "ఆధారాలతో సహా అంచనా డౌన్‌లోడ్: {size}"
 
 msgid "Tasks"
 msgstr "పనులు"
@@ -364,15 +370,15 @@ msgstr ""
 #, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
-"Install for {location}\n"
+"Install {location}\n"
 "\n"
 "The install may add this repository:\n"
 "{url}"
 msgstr ""
-"Flatpak బ్రాంచ్ {branch}\n"
-"{location} కోసం ఇన్‌స్టాల్ చేయండి\n"
+"Flatpak శాఖ {branch}\n"
+"{location} ఇన్‌స్టాల్ చేయండి\n"
 "\n"
-"ఇన్‌స్టాలేషన్ ఈ రిపోజిటరీని జోడించవచ్చు:\n"
+"ఇన్‌స్టాల్ ఈ రిపోజిటరీని జోడించవచ్చు:\n"
 "{url}"
 
 #, rust-format
@@ -465,6 +471,12 @@ msgstr "కేటలాగ్‌ను రూపొందించడాని�
 msgid "Apps and Packages"
 msgstr "యాప్‌లు మరియు ప్యాకేజీలు"
 
+msgid "Fewer categories"
+msgstr "తక్కువ వర్గాలు"
+
+msgid "More categories"
+msgstr "మరిన్ని వర్గాలు"
+
 msgid "Search installed software"
 msgstr "సంస్థాపించిన సాఫ్ట్‌వేర్‌ను వెతకండి"
 
@@ -493,6 +505,12 @@ msgstr "తీసివేయి"
 msgid "Another change is still running."
 msgstr "మరో మార్పు ఇంకా నడుస్తోంది."
 
+msgid "Add this Flatpak source for your user account before installing."
+msgstr "ఇన్‌స్టాల్ చేయడానికి ముందు మీ వినియోగదారు ఖాతాకు ఈ Flatpak మూలాన్ని జోడించండి."
+
+msgid "Updating everything"
+msgstr "అన్నీ అప్‌డేట్ అవుతున్నాయి"
+
 #, rust-format
 msgid "Packages: {reason}"
 msgstr "ప్యాకేజీలు: {reason}"
@@ -517,6 +535,9 @@ msgstr "flatpak: {reason}"
 msgid "Something else is still running."
 msgstr "మరేదైనా ఇంకా నడుస్తోంది."
 
+msgid "Refreshing the catalogue"
+msgstr "కేటలాగ్‌ను రిఫ్రెష్ చేస్తోంది"
+
 #, rust-format
 msgid "Adding {url}"
 msgstr "{url} జోడిస్తోంది"
@@ -536,6 +557,14 @@ msgstr "{name} ను తొలగిస్తోంది"
 #, rust-format
 msgid "{name} removed from your own installation"
 msgstr "మీ స్వంత ఇన్‌స్టాలేషన్ నుంచి {name} తొలగించబడింది"
+
+#, rust-format
+msgid "Enabling {url}"
+msgstr "{url} ఆన్ చేస్తోంది"
+
+#, rust-format
+msgid "Disabling {url}"
+msgstr "{url} ఆఫ్ చేస్తోంది"
 
 msgid "Could not save preferences."
 msgstr "ప్రాధాన్యతలను సేవ్ చేయలేకపోయాము."
@@ -594,6 +623,50 @@ msgstr "వ్యవస్థ"
 
 msgid "Sound and video"
 msgstr "శబ్దం మరియు వీడియో"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Updating"
+msgstr "అప్‌డేట్ చేయడం"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Removing"
+msgstr "తొలగిస్తోంది"
+
+#, rust-format
+msgid "Installing {name} for this user only"
+msgstr "ఈ వినియోగదారు కోసం మాత్రమే {name} ఇన్‌స్టాల్ చేస్తోంది"
+
+#, rust-format
+msgid "Updating {name}"
+msgstr "{name} అప్‌డేట్ అవుతోంది"
+
+#, rust-format
+msgid "Updating {name} for this user only"
+msgstr "ఈ వినియోగదారు కోసం మాత్రమే {name} అప్‌డేట్ అవుతోంది"
+
+#, rust-format
+msgid "Removing {name} for this user only"
+msgstr "ఈ వినియోగదారు కోసం మాత్రమే {name} తొలగిస్తోంది"
+
+#, rust-format
+msgid "{name} installed for this user only"
+msgstr "{name} ఈ వినియోగదారు కోసం మాత్రమే ఇన్‌స్టాల్ చేయబడింది"
+
+#, rust-format
+msgid "{name} updated"
+msgstr "{name} అప్‌డేట్ అయింది"
+
+#, rust-format
+msgid "{name} updated for this user only"
+msgstr "{name} ఈ వినియోగదారుడి స్వంత ఇన్‌స్టాలేషన్‌లో అప్‌డేట్ అయింది"
+
+#, rust-format
+msgid "{name} removed"
+msgstr "{name} తొలగించబడింది"
+
+#, rust-format
+msgid "{name} removed for this user only"
+msgstr "{name} ఈ వినియోగదారుడి స్వంత ఇన్‌స్టాలేషన్ నుంచి తొలగించబడింది"
 
 #, rust-format
 msgid "The catalogue could not be updated. {reason}"
@@ -885,8 +958,10 @@ msgid "version {version} · {size} to download · {origin}"
 msgstr "వెర్షన్ {version} · డౌన్‌లోడ్ చేయాల్సినది {size} · {origin}"
 
 #, rust-format
-msgid "version {version} · {size} to download · {origin} · {scope}"
-msgstr "వెర్షన్ {version} · డౌన్‌లోడ్ చేయాల్సినది {size} · {origin} · {scope}"
+msgid ""
+"version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
+"add to the download."
+msgstr "వెర్షన్ {version} · యాప్‌కు {size} · {origin} · {scope}. రన్‌టైమ్‌లు డౌన్‌లోడ్‌ను పెంచవచ్చు."
 
 #, rust-format
 msgid ""
@@ -905,6 +980,12 @@ msgstr "సిస్టమ్ సాధనం"
 
 msgid "Component"
 msgstr "కూర్పు"
+
+msgid "for all users"
+msgstr "అందరి వినియోగదారుల కోసం"
+
+msgid "for this user only"
+msgstr "ఈ వినియోగదారు కోసం మాత్రమే"
 
 msgid "Search applications"
 msgstr "శోధన అప్లికేషన్లు"
@@ -1027,6 +1108,13 @@ msgstr "అధికారిక Flatpak మూలం నిష్క్రి�
 msgid ""
 "An app or runtime would come from a Flatpak source outside the official list."
 msgstr "యాప్ లేదా రన్‌టైమ్ అధికారిక జాబితా బయట ఉన్న Flatpak మూలం నుండి వస్తుంది."
+
+msgid "Unknown built-in Flatpak source."
+msgstr "తెలియని అంతర్నిర్మిత Flatpak మూలం."
+
+msgid ""
+"The personal Flatpak source is disabled or differs from the shipped source."
+msgstr "వ్యక్తిగత Flatpak మూలం ఆఫ్ చేయబడింది లేదా పంపిన మూలంతో భిన్నంగా ఉంది."
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "ఈ Flatpak సూచన మద్దతు లేని రిపోజిటరీ URL‌ను వాడుతోంది."

@@ -160,6 +160,10 @@ msgstr "正在写入图形"
 msgid "publishing artwork"
 msgstr "正在发布图形"
 
+#, rust-format
+msgid "Estimated download including dependencies: {size}"
+msgstr "预计下载大小（包括依赖项）：{size}"
+
 msgid "Tasks"
 msgstr "任务"
 
@@ -361,16 +365,11 @@ msgstr ""
 #, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
-"Install for {location}\n"
+"Install {location}\n"
 "\n"
 "The install may add this repository:\n"
 "{url}"
-msgstr ""
-"Flatpak 分支 {branch}\n"
-"为 {location} 安装\n"
-"\n"
-"安装可能会添加此软件源：\n"
-"{url}"
+msgstr "Flatpak 分支 {branch}\n{location}安装\n\n安装时可能会添加此软件源：\n{url}"
 
 #, rust-format
 msgid ""
@@ -462,6 +461,12 @@ msgstr "刷新以构建目录."
 msgid "Apps and Packages"
 msgstr "应用程序和软件包"
 
+msgid "Fewer categories"
+msgstr "收起类别"
+
+msgid "More categories"
+msgstr "更多类别"
+
 msgid "Search installed software"
 msgstr "搜索已安装的软件"
 
@@ -490,6 +495,12 @@ msgstr "移除"
 msgid "Another change is still running."
 msgstr "另一个更改仍在运行中。"
 
+msgid "Add this Flatpak source for your user account before installing."
+msgstr "安装前请先为你的用户账户添加此 Flatpak 源。"
+
+msgid "Updating everything"
+msgstr "正在更新全部内容"
+
 #, rust-format
 msgid "Packages: {reason}"
 msgstr "软件包：{reason}"
@@ -513,6 +524,9 @@ msgstr "flatpak：{reason}"
 msgid "Something else is still running."
 msgstr "其他操作仍在运行中。"
 
+msgid "Refreshing the catalogue"
+msgstr "正在刷新目录"
+
 #, rust-format
 msgid "Adding {url}"
 msgstr "正在添加 {url}"
@@ -532,6 +546,14 @@ msgstr "正在移除 {name}"
 #, rust-format
 msgid "{name} removed from your own installation"
 msgstr "已从你的个人安装中移除 {name}"
+
+#, rust-format
+msgid "Enabling {url}"
+msgstr "正在启用 {url}"
+
+#, rust-format
+msgid "Disabling {url}"
+msgstr "正在禁用 {url}"
 
 msgid "Could not save preferences."
 msgstr "无法保存首选项。"
@@ -592,6 +614,50 @@ msgstr "系统"
 
 msgid "Sound and video"
 msgstr "声音和视频"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Updating"
+msgstr "正在更新"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Removing"
+msgstr "正在移除"
+
+#, rust-format
+msgid "Installing {name} for this user only"
+msgstr "正在仅为此用户安装 {name}"
+
+#, rust-format
+msgid "Updating {name}"
+msgstr "正在更新 {name}"
+
+#, rust-format
+msgid "Updating {name} for this user only"
+msgstr "正在仅为此用户更新 {name}"
+
+#, rust-format
+msgid "Removing {name} for this user only"
+msgstr "正在仅为此用户移除 {name}"
+
+#, rust-format
+msgid "{name} installed for this user only"
+msgstr "{name} 已仅为此用户安装"
+
+#, rust-format
+msgid "{name} updated"
+msgstr "{name} 已更新"
+
+#, rust-format
+msgid "{name} updated for this user only"
+msgstr "{name} 已仅为此用户更新"
+
+#, rust-format
+msgid "{name} removed"
+msgstr "{name} 已移除"
+
+#, rust-format
+msgid "{name} removed for this user only"
+msgstr "{name} 已仅为此用户移除"
 
 #, rust-format
 msgid "The catalogue could not be updated. {reason}"
@@ -877,8 +943,10 @@ msgid "version {version} · {size} to download · {origin}"
 msgstr "版本 {version} · 需下载 {size} · {origin}"
 
 #, rust-format
-msgid "version {version} · {size} to download · {origin} · {scope}"
-msgstr "版本 {version} · 需下载 {size} · {origin} · {scope}"
+msgid ""
+"version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
+"add to the download."
+msgstr "版本 {version} · 应用 {size} · {origin} · {scope}。运行时可能增加下载量。"
 
 #, rust-format
 msgid ""
@@ -894,6 +962,12 @@ msgstr "系统工具"
 
 msgid "Component"
 msgstr "组件"
+
+msgid "for all users"
+msgstr "为所有用户"
+
+msgid "for this user only"
+msgstr "仅为此用户"
 
 msgid "Search applications"
 msgstr "搜索应用程序"
@@ -1015,6 +1089,13 @@ msgstr "官方 Flatpak 来源已禁用、缺失或无法验证。"
 msgid ""
 "An app or runtime would come from a Flatpak source outside the official list."
 msgstr "某个应用或运行时将来自官方列表之外的 Flatpak 来源。"
+
+msgid "Unknown built-in Flatpak source."
+msgstr "未知的内置 Flatpak 源。"
+
+msgid ""
+"The personal Flatpak source is disabled or differs from the shipped source."
+msgstr "个人 Flatpak 源已禁用，或与随系统提供的源不一致。"
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "该 Flatpak 引用文件使用了不受支持的软件源 URL。"

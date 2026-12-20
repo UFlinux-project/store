@@ -66,7 +66,9 @@ msgstr "memulai pembantu penyegaran Toko"
 msgid ""
 "The store's refresh helper stopped before it finished. Its own output says "
 "what it was fetching."
-msgstr "Pembantu penyegaran Toko berhenti sebelum selesai. Keluarannya sendiri menyebutkan apa yang sedang diambilnya."
+msgstr ""
+"Pembantu penyegaran Toko berhenti sebelum selesai. Keluarannya sendiri "
+"menyebutkan apa yang sedang diambilnya."
 
 msgid "Nothing happened."
 msgstr "Tidak terjadi apa pun."
@@ -101,7 +103,9 @@ msgstr "Alpine tidak dapat memverifikasi tanda tangan paket."
 
 msgid ""
 "The bus would not say who is asking, so the refresh cannot run as anybody."
-msgstr "Bus tidak memberi tahu siapa yang meminta, sehingga penyegaran tidak dapat berjalan sebagai pengguna mana pun."
+msgstr ""
+"Bus tidak memberi tahu siapa yang meminta, sehingga penyegaran tidak dapat "
+"berjalan sebagai pengguna mana pun."
 
 msgid "The store's worker stopped while the job was running."
 msgstr "Proses Toko berhenti ketika tugas masih berjalan."
@@ -171,6 +175,10 @@ msgstr "menulis gambar"
 
 msgid "publishing artwork"
 msgstr "menerbitkan gambar"
+
+#, rust-format
+msgid "Estimated download including dependencies: {size}"
+msgstr "Perkiraan unduhan termasuk dependensi: {size}"
 
 msgid "Tasks"
 msgstr "Tugas"
@@ -373,15 +381,15 @@ msgstr ""
 #, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
-"Install for {location}\n"
+"Install {location}\n"
 "\n"
 "The install may add this repository:\n"
 "{url}"
 msgstr ""
 "Cabang Flatpak {branch}\n"
-"Instal untuk {location}\n"
+"Pasang {location}\n"
 "\n"
-"Instalasi dapat menambahkan repositori ini:\n"
+"Pemasangan ini dapat menambahkan repositori ini:\n"
 "{url}"
 
 #, rust-format
@@ -478,6 +486,12 @@ msgstr "Segarkan untuk membangun katalog."
 msgid "Apps and Packages"
 msgstr "Aplikasi dan Paket"
 
+msgid "Fewer categories"
+msgstr "Lebih sedikit kategori"
+
+msgid "More categories"
+msgstr "Lebih banyak kategori"
+
 msgid "Search installed software"
 msgstr "Cari perangkat lunak terpasang"
 
@@ -506,6 +520,12 @@ msgstr "Hapus"
 msgid "Another change is still running."
 msgstr "Perubahan lain masih berjalan."
 
+msgid "Add this Flatpak source for your user account before installing."
+msgstr "Tambahkan sumber Flatpak ini ke akun pengguna Anda sebelum memasang."
+
+msgid "Updating everything"
+msgstr "Memperbarui semuanya"
+
 #, rust-format
 msgid "Packages: {reason}"
 msgstr "Paket: {reason}"
@@ -529,6 +549,9 @@ msgstr "flatpak: {reason}"
 msgid "Something else is still running."
 msgstr "Hal lain masih berjalan."
 
+msgid "Refreshing the catalogue"
+msgstr "Menyegarkan katalog"
+
 #, rust-format
 msgid "Adding {url}"
 msgstr "Menambahkan {url}"
@@ -548,6 +571,14 @@ msgstr "Menghapus {name}"
 #, rust-format
 msgid "{name} removed from your own installation"
 msgstr "{name} dihapus dari instalasi Anda"
+
+#, rust-format
+msgid "Enabling {url}"
+msgstr "Mengaktifkan {url}"
+
+#, rust-format
+msgid "Disabling {url}"
+msgstr "Menonaktifkan {url}"
 
 msgid "Could not save preferences."
 msgstr "Gagal menyimpan preferensi."
@@ -608,6 +639,50 @@ msgstr "Sistem"
 
 msgid "Sound and video"
 msgstr "Suara dan video"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Updating"
+msgstr "Memperbarui"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Removing"
+msgstr "Menghapus"
+
+#, rust-format
+msgid "Installing {name} for this user only"
+msgstr "Memasang {name} untuk pengguna ini saja"
+
+#, rust-format
+msgid "Updating {name}"
+msgstr "Memperbarui {name}"
+
+#, rust-format
+msgid "Updating {name} for this user only"
+msgstr "Memperbarui {name} untuk pengguna ini saja"
+
+#, rust-format
+msgid "Removing {name} for this user only"
+msgstr "Menghapus {name} untuk pengguna ini saja"
+
+#, rust-format
+msgid "{name} installed for this user only"
+msgstr "{name} terpasang untuk pengguna ini saja"
+
+#, rust-format
+msgid "{name} updated"
+msgstr "{name} diperbarui"
+
+#, rust-format
+msgid "{name} updated for this user only"
+msgstr "{name} diperbarui untuk pengguna ini saja"
+
+#, rust-format
+msgid "{name} removed"
+msgstr "{name} terhapus"
+
+#, rust-format
+msgid "{name} removed for this user only"
+msgstr "{name} terhapus untuk pengguna ini saja"
 
 #, rust-format
 msgid "The catalogue could not be updated. {reason}"
@@ -907,8 +982,10 @@ msgid "version {version} · {size} to download · {origin}"
 msgstr "versi {version} · {size} untuk diunduh · {origin}"
 
 #, rust-format
-msgid "version {version} · {size} to download · {origin} · {scope}"
-msgstr "versi {version} · {size} untuk diunduh · {origin} · {scope}"
+msgid ""
+"version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
+"add to the download."
+msgstr "versi {version} · {size} untuk aplikasi · {origin} · {scope}. Runtime dapat menambah unduhan."
 
 #, rust-format
 msgid ""
@@ -926,6 +1003,12 @@ msgstr "Peralatan sistem"
 
 msgid "Component"
 msgstr "Komponen"
+
+msgid "for all users"
+msgstr "untuk semua pengguna"
+
+msgid "for this user only"
+msgstr "untuk pengguna ini saja"
 
 msgid "Search applications"
 msgstr "Cari aplikasi"
@@ -1054,6 +1137,13 @@ msgid ""
 msgstr ""
 "Sebuah aplikasi atau runtime akan berasal dari sumber Flatpak di luar daftar "
 "resmi."
+
+msgid "Unknown built-in Flatpak source."
+msgstr "Sumber Flatpak bawaan tidak dikenal."
+
+msgid ""
+"The personal Flatpak source is disabled or differs from the shipped source."
+msgstr "Sumber Flatpak pribadi dinonaktifkan atau berbeda dari sumber bawaan."
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "Referensi Flatpak menggunakan URL repositori yang tidak didukung."

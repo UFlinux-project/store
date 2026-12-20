@@ -62,7 +62,9 @@ msgstr "กำลังเริ่มตัวช่วยรีเฟรชข
 msgid ""
 "The store's refresh helper stopped before it finished. Its own output says "
 "what it was fetching."
-msgstr "ตัวช่วยรีเฟรชของสโตร์ได้หยุดทำงานก่อนจะเสร็จ ผลลัพธ์ที่มันพิมพ์ออกมาบอกว่ามันกำลังดาวน์โหลดอะไรอยู่."
+msgstr ""
+"ตัวช่วยรีเฟรชของสโตร์ได้หยุดทำงานก่อนจะเสร็จ "
+"ผลลัพธ์ที่มันพิมพ์ออกมาบอกว่ามันกำลังดาวน์โหลดอะไรอยู่."
 
 msgid "Nothing happened."
 msgstr "ไม่มีอะไรเกิดขึ้น."
@@ -160,6 +162,10 @@ msgstr "กำลังเขียนภาพประกอบ"
 
 msgid "publishing artwork"
 msgstr "กำลังเผยแพร่ภาพประกอบ"
+
+#, rust-format
+msgid "Estimated download including dependencies: {size}"
+msgstr "ขนาดดาวน์โหลดโดยประมาณรวมแพ็กเกจพึ่งพา: {size}"
 
 msgid "Tasks"
 msgstr "งาน"
@@ -362,15 +368,15 @@ msgstr ""
 #, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
-"Install for {location}\n"
+"Install {location}\n"
 "\n"
 "The install may add this repository:\n"
 "{url}"
 msgstr ""
-"สาขา Flatpak {branch}\n"
-"ติดตั้งสำหรับ {location}\n"
+"สาขาของ Flatpak {branch}\n"
+"ติดตั้ง{location}\n"
 "\n"
-"การติดตั้งอาจเพิ่มที่เก็บนี้:\n"
+"การติดตั้งอาจเพิ่มเรโพซิทอรีนี้:\n"
 "{url}"
 
 #, rust-format
@@ -463,6 +469,12 @@ msgstr "รีเฟรชเพื่อสร้างแคตตาล็อ
 msgid "Apps and Packages"
 msgstr "แอปและแพ็กเกจ"
 
+msgid "Fewer categories"
+msgstr "ซ่อนหมวดหมู่เพิ่มเติม"
+
+msgid "More categories"
+msgstr "หมวดหมู่เพิ่มเติม"
+
 msgid "Search installed software"
 msgstr "ค้นหาซอฟต์แวร์ที่ติดตั้งแล้ว"
 
@@ -491,6 +503,12 @@ msgstr "ลบออก"
 msgid "Another change is still running."
 msgstr "การเปลี่ยนแปลงอื่นยังคงดำเนินอยู่"
 
+msgid "Add this Flatpak source for your user account before installing."
+msgstr "เพิ่มแหล่ง Flatpak นี้สำหรับบัญชีผู้ใช้ของคุณก่อนติดตั้ง."
+
+msgid "Updating everything"
+msgstr "กำลังอัปเดตทั้งหมด"
+
 #, rust-format
 msgid "Packages: {reason}"
 msgstr "แพ็กเกจ: {reason}"
@@ -514,6 +532,9 @@ msgstr "flatpak: {reason}"
 msgid "Something else is still running."
 msgstr "สิ่งอื่นยังคงดำเนินอยู่"
 
+msgid "Refreshing the catalogue"
+msgstr "กำลังรีเฟรชแคตตาล็อก"
+
 #, rust-format
 msgid "Adding {url}"
 msgstr "กำลังเพิ่ม {url}"
@@ -533,6 +554,14 @@ msgstr "กำลังนำ {name} ออก"
 #, rust-format
 msgid "{name} removed from your own installation"
 msgstr "นำ {name} ออกจากการติดตั้งส่วนตัวของคุณแล้ว"
+
+#, rust-format
+msgid "Enabling {url}"
+msgstr "กำลังเปิดใช้ {url}"
+
+#, rust-format
+msgid "Disabling {url}"
+msgstr "กำลังปิดใช้ {url}"
 
 msgid "Could not save preferences."
 msgstr "ไม่สามารถบันทึกการตั้งค่าโปรไฟล์ได้"
@@ -594,6 +623,50 @@ msgstr "ระบบ"
 
 msgid "Sound and video"
 msgstr "เสียงและวิดีโอ"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Updating"
+msgstr "การอัปเดต"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Removing"
+msgstr "กำลังลบออก"
+
+#, rust-format
+msgid "Installing {name} for this user only"
+msgstr "กำลังติดตั้ง {name} เฉพาะสำหรับคุณ"
+
+#, rust-format
+msgid "Updating {name}"
+msgstr "กำลังอัปเดต {name}"
+
+#, rust-format
+msgid "Updating {name} for this user only"
+msgstr "กำลังอัปเดต {name} เฉพาะสำหรับคุณ"
+
+#, rust-format
+msgid "Removing {name} for this user only"
+msgstr "กำลังนำ {name} ออกเฉพาะสำหรับคุณ"
+
+#, rust-format
+msgid "{name} installed for this user only"
+msgstr "{name} ติดตั้งเสร็จแล้วสำหรับคุณเท่านั้น"
+
+#, rust-format
+msgid "{name} updated"
+msgstr "{name} อัปเดตแล้ว"
+
+#, rust-format
+msgid "{name} updated for this user only"
+msgstr "{name} อัปเดตแล้วสำหรับคุณเท่านั้น"
+
+#, rust-format
+msgid "{name} removed"
+msgstr "{name} ลบออกแล้ว"
+
+#, rust-format
+msgid "{name} removed for this user only"
+msgstr "{name} ลบออกแล้วสำหรับคุณเท่านั้น"
 
 #, rust-format
 msgid "The catalogue could not be updated. {reason}"
@@ -881,8 +954,10 @@ msgid "version {version} · {size} to download · {origin}"
 msgstr "เวอร์ชัน {version} · ขนาดดาวน์โหลด {size} · {origin}"
 
 #, rust-format
-msgid "version {version} · {size} to download · {origin} · {scope}"
-msgstr "เวอร์ชัน {version} · ขนาดดาวน์โหลด {size} · {origin} · {scope}"
+msgid ""
+"version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
+"add to the download."
+msgstr "เวอร์ชัน {version} · {size} สำหรับแอป · {origin} · {scope}. รันไทม์อาจเพิ่มปริมาณการดาวน์โหลด."
 
 #, rust-format
 msgid ""
@@ -900,6 +975,12 @@ msgstr "เครื่องมือของระบบ"
 
 msgid "Component"
 msgstr "องค์ประกอบ"
+
+msgid "for all users"
+msgstr "สำหรับทุกผู้ใช้"
+
+msgid "for this user only"
+msgstr "สำหรับคุณเท่านั้น"
 
 msgid "Search applications"
 msgstr "ค้นหาแอปพลิเคชัน"
@@ -1022,6 +1103,13 @@ msgstr "แหล่ง Flatpak ทางการถูกปิดใช้ง
 msgid ""
 "An app or runtime would come from a Flatpak source outside the official list."
 msgstr "แอปหรือ runtime จะมาจากแหล่ง Flatpak ที่อยู่นอกบัญชีทางการ"
+
+msgid "Unknown built-in Flatpak source."
+msgstr "ไม่รู้จักแหล่ง Flatpak ในตัว."
+
+msgid ""
+"The personal Flatpak source is disabled or differs from the shipped source."
+msgstr "แหล่ง Flatpak ส่วนตัวถูกปิดใช้หรือแตกต่างจากแหล่งที่มากับระบบ."
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "การอ้างอิง Flatpak นี้ใช้ URL ของเรโพซิทอรีที่ไม่รองรับ"

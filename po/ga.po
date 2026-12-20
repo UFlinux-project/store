@@ -68,7 +68,9 @@ msgstr "cúntóir athnuachana an tSiopa á thosú"
 msgid ""
 "The store's refresh helper stopped before it finished. Its own output says "
 "what it was fetching."
-msgstr "Stop cúntóir athnuachana an tSiopa sular chríochnaigh sé. Deir a aschur féin cad a bhí á fháil aige."
+msgstr ""
+"Stop cúntóir athnuachana an tSiopa sular chríochnaigh sé. Deir a aschur féin "
+"cad a bhí á fháil aige."
 
 msgid "Nothing happened."
 msgstr "Níor tharla aon rud."
@@ -103,7 +105,9 @@ msgstr "Níorbh fhéidir le Alpine comhartha an phacáiste a fhíorú."
 
 msgid ""
 "The bus would not say who is asking, so the refresh cannot run as anybody."
-msgstr "Níor dúirt an bus cé atá ag iarraidh, mar sin ní féidir an nuashonrú a rith mar dhuine ar bith."
+msgstr ""
+"Níor dúirt an bus cé atá ag iarraidh, mar sin ní féidir an nuashonrú a rith "
+"mar dhuine ar bith."
 
 msgid "The store's worker stopped while the job was running."
 msgstr "Stop próiseas an tSiopa agus an tasc ar siúl."
@@ -175,6 +179,10 @@ msgstr "ag scríobh na healaíne"
 
 msgid "publishing artwork"
 msgstr "ag foillsiú na healaíne"
+
+#, rust-format
+msgid "Estimated download including dependencies: {size}"
+msgstr "Íosluchtú measta lena n-áirítear spleáchais: {size}"
 
 msgid "Tasks"
 msgstr "Tascanna"
@@ -381,13 +389,13 @@ msgstr ""
 #, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
-"Install for {location}\n"
+"Install {location}\n"
 "\n"
 "The install may add this repository:\n"
 "{url}"
 msgstr ""
 "Craobh Flatpak {branch}\n"
-"Suiteáil le haghaidh {location}\n"
+"Suiteáil {location}\n"
 "\n"
 "Seans go gcuirfidh an tsuiteáil an stór seo leis:\n"
 "{url}"
@@ -489,6 +497,12 @@ msgstr "Nuashonraigh chun an chatalóg a thógáil."
 msgid "Apps and Packages"
 msgstr "Feidhmchláir agus Pacáistí"
 
+msgid "Fewer categories"
+msgstr "Níos lú catagóirí"
+
+msgid "More categories"
+msgstr "Tuilleadh catagóirí"
+
 msgid "Search installed software"
 msgstr "Cuardaigh bogearraí suiteáilte"
 
@@ -517,6 +531,12 @@ msgstr "Bain"
 msgid "Another change is still running."
 msgstr "Tá athrú eile fós ag rith."
 
+msgid "Add this Flatpak source for your user account before installing."
+msgstr "Cuir an fhoinse Flatpak seo le do chuntas úsáideora sula ndéanann tú suiteáil."
+
+msgid "Updating everything"
+msgstr "Ag nuashonrú gach rud"
+
 #, rust-format
 msgid "Packages: {reason}"
 msgstr "Pacáistí: {reason}"
@@ -544,6 +564,9 @@ msgstr "flatpak: {reason}"
 msgid "Something else is still running."
 msgstr "Tá rud eile fós ag rith."
 
+msgid "Refreshing the catalogue"
+msgstr "An chatalóg á nuashonrú"
+
 #, rust-format
 msgid "Adding {url}"
 msgstr "{url} á chur leis"
@@ -563,6 +586,14 @@ msgstr "{name} á bhaint"
 #, rust-format
 msgid "{name} removed from your own installation"
 msgstr "Baineadh {name} de do shuiteáil féin"
+
+#, rust-format
+msgid "Enabling {url}"
+msgstr "Cumasú {url}"
+
+#, rust-format
+msgid "Disabling {url}"
+msgstr "Díchumasú {url}"
 
 msgid "Could not save preferences."
 msgstr "Níor féidir na sainroghanna a shábháil."
@@ -621,6 +652,49 @@ msgstr "Córas"
 
 msgid "Sound and video"
 msgstr "Fuaim agus físeán"
+
+msgid "Updating"
+msgstr "Ag nuashonrú"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Removing"
+msgstr "Baint"
+
+#, rust-format
+msgid "Installing {name} for this user only"
+msgstr "{name} á shuiteáil don úsáideoir seo amháin"
+
+#, rust-format
+msgid "Updating {name}"
+msgstr "Ag nuashonrú {name}"
+
+#, rust-format
+msgid "Updating {name} for this user only"
+msgstr "Ag nuashonrú {name} don úsáideoir seo amháin"
+
+#, rust-format
+msgid "Removing {name} for this user only"
+msgstr "{name} á bhaint don úsáideoir seo amháin"
+
+#, rust-format
+msgid "{name} installed for this user only"
+msgstr "{name} suiteáilte don úsáideoir seo amháin"
+
+#, rust-format
+msgid "{name} updated"
+msgstr "{name} nuashonraithe"
+
+#, rust-format
+msgid "{name} updated for this user only"
+msgstr "{name} nuashonraithe don úsáideoir seo amháin"
+
+#, rust-format
+msgid "{name} removed"
+msgstr "{name} bainte"
+
+#, rust-format
+msgid "{name} removed for this user only"
+msgstr "{name} bainte don úsáideoir seo amháin"
 
 #, rust-format
 msgid "The catalogue could not be updated. {reason}"
@@ -929,8 +1003,10 @@ msgid "version {version} · {size} to download · {origin}"
 msgstr "leagan {version} · {size} le híoslódáil · {origin}"
 
 #, rust-format
-msgid "version {version} · {size} to download · {origin} · {scope}"
-msgstr "leagan {version} · {size} le híoslódáil · {origin} · {scope}"
+msgid ""
+"version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
+"add to the download."
+msgstr "leagan {version} · {size} don aip · {origin} · {scope}. D'fhéadfadh rithfhórsaí cur leis an íosluchtú."
 
 #, rust-format
 msgid ""
@@ -948,6 +1024,12 @@ msgstr "Uirlis córais"
 
 msgid "Component"
 msgstr "Comhpháirt"
+
+msgid "for all users"
+msgstr "do gach úsáideoir"
+
+msgid "for this user only"
+msgstr "don úsáideoir seo amháin"
 
 msgid "Search applications"
 msgstr "Cuardaigh feidhmchláir"
@@ -1081,6 +1163,13 @@ msgid ""
 msgstr ""
 "Thiocfadh feidhmchlár nó am rite ó fhoinse Flatpak lasmuigh den liosta "
 "oifigiúil."
+
+msgid "Unknown built-in Flatpak source."
+msgstr "Foinse ionsuíte Flatpak anaithnid."
+
+msgid ""
+"The personal Flatpak source is disabled or differs from the shipped source."
+msgstr "Tá foinse phearsanta Flatpak faoi mhíchumas, nó difriúil ón bhfoinse a seoladh."
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "Úsáideann an tagairt Flatpak URL stórais nach dtacaítear leis."

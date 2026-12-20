@@ -67,7 +67,9 @@ msgstr "cychwyn cynorthwyydd ail-lwytho'r Siop"
 msgid ""
 "The store's refresh helper stopped before it finished. Its own output says "
 "what it was fetching."
-msgstr "Stopiodd cynorthwyydd ail-lwytho'r Siop cyn gorffen. Mae ei allbwn ei hun yn dweud beth oedd yn ei lawrlwytho."
+msgstr ""
+"Stopiodd cynorthwyydd ail-lwytho'r Siop cyn gorffen. Mae ei allbwn ei hun yn "
+"dweud beth oedd yn ei lawrlwytho."
 
 msgid "Nothing happened."
 msgstr "Ni ddigwyddodd dim."
@@ -102,7 +104,9 @@ msgstr "Ni allodd Alpine wirio llofnod y pecyn."
 
 msgid ""
 "The bus would not say who is asking, so the refresh cannot run as anybody."
-msgstr "Na wnaeth y bws ddweud pwy sy'n gofyn, felly ni ellir rhedeg yr ail-lwytho fel neb."
+msgstr ""
+"Na wnaeth y bws ddweud pwy sy'n gofyn, felly ni ellir rhedeg yr ail-lwytho "
+"fel neb."
 
 msgid "The store's worker stopped while the job was running."
 msgstr "Stopiodd gweithwr y Siop tra'r oedd y dasg yn rhedeg."
@@ -172,6 +176,10 @@ msgstr "ysgrifennu'r darluniau"
 
 msgid "publishing artwork"
 msgstr "cyhoeddi'r darluniau"
+
+#, rust-format
+msgid "Estimated download including dependencies: {size}"
+msgstr "Lawrlwytho amcangyfrifedig gan gynnwys dibyniaethau: {size}"
 
 msgid "Tasks"
 msgstr "Tasgau"
@@ -373,13 +381,13 @@ msgstr ""
 #, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
-"Install for {location}\n"
+"Install {location}\n"
 "\n"
 "The install may add this repository:\n"
 "{url}"
 msgstr ""
 "Cangen Flatpak {branch}\n"
-"Gosod ar gyfer {location}\n"
+"Gosod {location}\n"
 "\n"
 "Efallai y bydd y gosodiad yn ychwanegu'r storfa hon:\n"
 "{url}"
@@ -477,6 +485,12 @@ msgstr "Adnewyddwch i adeiladu'r catalog."
 msgid "Apps and Packages"
 msgstr "Apiau a Pecynnau"
 
+msgid "Fewer categories"
+msgstr "Llai o gategorïau"
+
+msgid "More categories"
+msgstr "Mwy o gategorïau"
+
 msgid "Search installed software"
 msgstr "Chwilio meddalwedd wedi'i gosod"
 
@@ -503,6 +517,12 @@ msgstr "Gwaredu"
 
 msgid "Another change is still running."
 msgstr "Mae newid arall yn dal i redeg."
+
+msgid "Add this Flatpak source for your user account before installing."
+msgstr "Ychwanegwch y ffynhonnell Flatpak hon i'ch cyfrif defnyddiwr cyn gosod."
+
+msgid "Updating everything"
+msgstr "Diweddaru popeth"
 
 #, rust-format
 msgid "Packages: {reason}"
@@ -532,6 +552,9 @@ msgstr "flatpak: {reason}"
 msgid "Something else is still running."
 msgstr "Mae rhywbeth arall yn dal i redeg."
 
+msgid "Refreshing the catalogue"
+msgstr "Adnewyddu'r catalog"
+
 #, rust-format
 msgid "Adding {url}"
 msgstr "Ychwanegu {url}"
@@ -551,6 +574,14 @@ msgstr "Tynnu {name}"
 #, rust-format
 msgid "{name} removed from your own installation"
 msgstr "{name} wedi'i dynnu o'ch gosodiad eich hun"
+
+#, rust-format
+msgid "Enabling {url}"
+msgstr "Galluogi {url}"
+
+#, rust-format
+msgid "Disabling {url}"
+msgstr "Analluogi {url}"
 
 msgid "Could not save preferences."
 msgstr "Ni lwyddwyd i arbed dewisiadau."
@@ -608,6 +639,48 @@ msgstr "System"
 
 msgid "Sound and video"
 msgstr "Sain a fideo"
+
+msgid "Updating"
+msgstr "Diweddaru"
+
+msgid "Removing"
+msgstr "Tynnu"
+
+#, rust-format
+msgid "Installing {name} for this user only"
+msgstr "Gosod {name} ar gyfer y defnyddiwr hwn yn unig"
+
+#, rust-format
+msgid "Updating {name}"
+msgstr "Diweddaru {name}"
+
+#, rust-format
+msgid "Updating {name} for this user only"
+msgstr "Diweddaru {name} ar gyfer y defnyddiwr hwn yn unig"
+
+#, rust-format
+msgid "Removing {name} for this user only"
+msgstr "Tynnu {name} ar gyfer y defnyddiwr hwn yn unig"
+
+#, rust-format
+msgid "{name} installed for this user only"
+msgstr "{name} wedi'i osod ar gyfer y defnyddiwr hwn yn unig"
+
+#, rust-format
+msgid "{name} updated"
+msgstr "{name} wedi'i ddiweddaru"
+
+#, rust-format
+msgid "{name} updated for this user only"
+msgstr "{name} wedi'i ddiweddaru ar gyfer y defnyddiwr hwn yn unig"
+
+#, rust-format
+msgid "{name} removed"
+msgstr "{name} wedi'i dynnu"
+
+#, rust-format
+msgid "{name} removed for this user only"
+msgstr "{name} wedi'i dynnu ar gyfer y defnyddiwr hwn yn unig"
 
 #, rust-format
 msgid "The catalogue could not be updated. {reason}"
@@ -913,8 +986,10 @@ msgid "version {version} · {size} to download · {origin}"
 msgstr "fersiwn {version} · {size} i'w lawrlwytho · {origin}"
 
 #, rust-format
-msgid "version {version} · {size} to download · {origin} · {scope}"
-msgstr "fersiwn {version} · {size} i'w lawrlwytho · {origin} · {scope}"
+msgid ""
+"version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
+"add to the download."
+msgstr "fersiwn {version} · {size} ar gyfer y rhaglen · {origin} · {scope}. Gall yr amseroedd rhedeg ychwanegu at y lawrlwythiad."
 
 #, rust-format
 msgid ""
@@ -931,6 +1006,12 @@ msgstr "Offer system"
 
 msgid "Component"
 msgstr "Cydran"
+
+msgid "for all users"
+msgstr "ar gyfer pob defnyddiwr"
+
+msgid "for this user only"
+msgstr "ar gyfer y defnyddiwr hwn yn unig"
 
 msgid "Search applications"
 msgstr "Cymwysiadau chwilio"
@@ -1065,6 +1146,13 @@ msgid ""
 msgstr ""
 "Byddai ap neu amgylchedd rhedeg yn dod o ffynhonnell Flatpak y tu allan i'r "
 "rhestr swyddogol."
+
+msgid "Unknown built-in Flatpak source."
+msgstr "Ffynhonnell Flatpak fewnol anhysbys."
+
+msgid ""
+"The personal Flatpak source is disabled or differs from the shipped source."
+msgstr "Mae'r ffynhonnell Flatpak bersonol wedi'i diffodd, neu'n wahanol i'r ffynhonnell a ddosbarthwyd."
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "Mae'r cyfeiriad Flatpak yn defnyddio URL storfa heb ei chynnal."

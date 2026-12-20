@@ -137,8 +137,7 @@ msgstr "此軟體商店沒有 {word} 選項；--help 列出可用的選項。"
 msgid ""
 "{flag} names an application and needs one after it, as in {flag} "
 "org.gimp.GIMP."
-msgstr ""
-"{flag} 用來指定應用程式，後面需要接一個名稱，例如 {flag} org.gimp.GIMP。"
+msgstr "{flag} 用來指定應用程式，後面需要接一個名稱，例如 {flag} org.gimp.GIMP。"
 
 #, rust-format
 msgid "the server answered {status}"
@@ -159,6 +158,10 @@ msgstr "正在寫入圖像"
 
 msgid "publishing artwork"
 msgstr "正在發布圖像"
+
+#, rust-format
+msgid "Estimated download including dependencies: {size}"
+msgstr "預估下載大小（包含相依套件）：{size}"
 
 msgid "Tasks"
 msgstr "任務"
@@ -308,9 +311,7 @@ msgid ""
 "Alpine could not verify this signature. Installing gives the package system "
 "access. Continue only if you trust its origin. Any dependencies must already "
 "be installed."
-msgstr ""
-"Alpine 無法驗證此簽章。安裝後，此套件便可存取系統。只有在您信任其來源時才繼"
-"續。此套件所需的相依套件必須事先安裝。"
+msgstr "Alpine 無法驗證此簽章。安裝後，此套件便可存取系統。只有在您信任其來源時才繼續。此套件所需的相依套件必須事先安裝。"
 
 msgid "Install Unverified Package"
 msgstr "安裝未驗證的套件"
@@ -352,25 +353,16 @@ msgid ""
 "Install for all users\n"
 "\n"
 "{summary}"
-msgstr ""
-"Alpine 套件 {version}（{architecture}）\n"
-"為所有使用者安裝\n"
-"\n"
-"{summary}"
+msgstr "Alpine 套件 {version}（{architecture}）\n為所有使用者安裝\n\n{summary}"
 
 #, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
-"Install for {location}\n"
+"Install {location}\n"
 "\n"
 "The install may add this repository:\n"
 "{url}"
-msgstr ""
-"Flatpak 分支 {branch}\n"
-"為 {location} 安裝\n"
-"\n"
-"安裝可能會新增此軟體庫：\n"
-"{url}"
+msgstr "Flatpak 分支 {branch}\n{location}安裝\n\n安裝時可能會加入此套件庫：\n{url}"
 
 #, rust-format
 msgid ""
@@ -462,6 +454,12 @@ msgstr "重新整理以建立目錄."
 msgid "Apps and Packages"
 msgstr "應用程式和套件"
 
+msgid "Fewer categories"
+msgstr "收合類別"
+
+msgid "More categories"
+msgstr "更多類別"
+
 msgid "Search installed software"
 msgstr "搜尋已安裝的軟體"
 
@@ -490,6 +488,12 @@ msgstr "移除"
 msgid "Another change is still running."
 msgstr "另一項變更仍在進行中。"
 
+msgid "Add this Flatpak source for your user account before installing."
+msgstr "安裝前請先為你的使用者帳號加入此 Flatpak 來源。"
+
+msgid "Updating everything"
+msgstr "正在更新全部"
+
 #, rust-format
 msgid "Packages: {reason}"
 msgstr "套件：{reason}"
@@ -513,6 +517,9 @@ msgstr "flatpak：{reason}"
 msgid "Something else is still running."
 msgstr "其他操作仍在執行中。"
 
+msgid "Refreshing the catalogue"
+msgstr "正在重新整理目錄"
+
 #, rust-format
 msgid "Adding {url}"
 msgstr "正在新增 {url}"
@@ -533,6 +540,14 @@ msgstr "正在移除 {name}"
 msgid "{name} removed from your own installation"
 msgstr "已從你的個人安裝移除 {name}"
 
+#, rust-format
+msgid "Enabling {url}"
+msgstr "正在啟用 {url}"
+
+#, rust-format
+msgid "Disabling {url}"
+msgstr "正在停用 {url}"
+
 msgid "Could not save preferences."
 msgstr "無法儲存偏好設定。"
 
@@ -548,8 +563,7 @@ msgid ""
 "updates\n"
 "{size} on disk"
 msgstr ""
-"{apps} 個應用程式 · {packages} 個套件 · {installed} 個已安裝 · {updates} 個更"
-"新\n"
+"{apps} 個應用程式 · {packages} 個套件 · {installed} 個已安裝 · {updates} 個更新\n"
 "磁碟占用 {size}"
 
 #, rust-format
@@ -590,6 +604,50 @@ msgstr "系統"
 
 msgid "Sound and video"
 msgstr "音效與視訊"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Updating"
+msgstr "正在更新"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Removing"
+msgstr "正在移除"
+
+#, rust-format
+msgid "Installing {name} for this user only"
+msgstr "正在僅為此使用者安裝 {name}"
+
+#, rust-format
+msgid "Updating {name}"
+msgstr "正在更新 {name}"
+
+#, rust-format
+msgid "Updating {name} for this user only"
+msgstr "正在僅為此使用者更新 {name}"
+
+#, rust-format
+msgid "Removing {name} for this user only"
+msgstr "正在僅為此使用者移除 {name}"
+
+#, rust-format
+msgid "{name} installed for this user only"
+msgstr "{name} 已僅為此使用者安裝"
+
+#, rust-format
+msgid "{name} updated"
+msgstr "{name} 已更新"
+
+#, rust-format
+msgid "{name} updated for this user only"
+msgstr "{name} 已僅為此使用者更新"
+
+#, rust-format
+msgid "{name} removed"
+msgstr "{name} 已移除"
+
+#, rust-format
+msgid "{name} removed for this user only"
+msgstr "{name} 已僅為此使用者移除"
 
 #, rust-format
 msgid "The catalogue could not be updated. {reason}"
@@ -877,8 +935,10 @@ msgid "version {version} · {size} to download · {origin}"
 msgstr "版本 {version} · 需下載 {size} · {origin}"
 
 #, rust-format
-msgid "version {version} · {size} to download · {origin} · {scope}"
-msgstr "版本 {version} · 需下載 {size} · {origin} · {scope}"
+msgid ""
+"version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
+"add to the download."
+msgstr "版本 {version} · 應用程式 {size} · {origin} · {scope}。執行環境可能增加下載量。"
 
 #, rust-format
 msgid ""
@@ -895,6 +955,12 @@ msgstr "系統工具"
 
 msgid "Component"
 msgstr "元件"
+
+msgid "for all users"
+msgstr "為所有使用者"
+
+msgid "for this user only"
+msgstr "僅為此使用者"
 
 msgid "Search applications"
 msgstr "搜尋應用程式"
@@ -1017,6 +1083,13 @@ msgid ""
 "An app or runtime would come from a Flatpak source outside the official list."
 msgstr "某個應用程式或執行環境將取自官方清單以外的 Flatpak 來源。"
 
+msgid "Unknown built-in Flatpak source."
+msgstr "未知的內建 Flatpak 來源。"
+
+msgid ""
+"The personal Flatpak source is disabled or differs from the shipped source."
+msgstr "個人 Flatpak 來源已停用，或與隨附的來源不同。"
+
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "該 Flatpak 參照檔使用了不支援的套件庫 URL。"
 
@@ -1094,9 +1167,7 @@ msgid ""
 "from. An application offered by more than one source is one entry with a "
 "choice of where to take it, and the entry says which source it would use and "
 "why."
-msgstr ""
-"將所有可在此電腦安裝的應用程式列在同一份清單中。如果同一應用程式有多個來源，"
-"清單只會顯示一個項目。您可選取安裝來源，也能查看商店預計使用哪個來源及原因。"
+msgstr "將所有可在此電腦安裝的應用程式列在同一份清單中。如果同一應用程式有多個來源，清單只會顯示一個項目。您可選取安裝來源，也能查看商店預計使用哪個來源及原因。"
 
 msgid ""
 "The store answers appstream:// links. A link naming a component id, from a "
@@ -1104,31 +1175,22 @@ msgid ""
 "than being handed to a browser, and the command line takes the same "
 "reference; an id this machine's catalogue does not know is answered by "
 "saying so, on the page you were already looking at."
-msgstr ""
-"商店可處理 appstream:// 連結。網站或其他程式的連結若指定了元件 ID，商店就會直"
-"接開啟該應用程式的頁面。命令列也接受同樣的連結。目錄找不到該 ID 時，商店會在"
-"原本的頁面顯示提示。"
+msgstr "商店可處理 appstream:// 連結。網站或其他程式的連結若指定了元件 ID，商店就會直接開啟該應用程式的頁面。命令列也接受同樣的連結。目錄找不到該 ID 時，商店會在原本的頁面顯示提示。"
 
 msgid ""
 "Search over the apk repositories in /etc/apk/repositories and over the "
 "configured flatpak remotes, with results as you type"
-msgstr ""
-"搜尋 /etc/apk/repositories 所列的 APK 套件庫及已設定的 Flatpak 遠端來源，並在"
-"輸入時即時顯示結果"
+msgstr "搜尋 /etc/apk/repositories 所列的 APK 套件庫及已設定的 Flatpak 遠端來源，並在輸入時即時顯示結果"
 
 msgid ""
 "Install, remove and update apk and machine-wide flatpaks through a root "
 "helper that is asked for authorisation per operation"
-msgstr ""
-"透過以 root 權限執行的輔助程式來安裝、移除及更新 APK 套件與全系統的 Flatpak "
-"應用程式，每次操作都會要求授權"
+msgstr "透過以 root 權限執行的輔助程式來安裝、移除及更新 APK 套件與全系統的 Flatpak 應用程式，每次操作都會要求授權"
 
 msgid ""
 "A flatpak application can instead be installed for the current user only, in "
 "that user's own installation, with no authorisation asked for"
-msgstr ""
-"Flatpak 應用程式也可安裝在目前使用者的專用安裝位置，僅供該使用者使用，無須授"
-"權"
+msgstr "Flatpak 應用程式也可安裝在目前使用者的專用安裝位置，僅供該使用者使用，無須授權"
 
 msgid "An updates page listing what has a newer version and where from"
 msgstr "更新頁面會列出有新版的項目及各項更新的來源"

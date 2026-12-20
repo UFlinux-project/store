@@ -159,6 +159,10 @@ msgstr "ምስሎች እየተጻፁ ነው"
 msgid "publishing artwork"
 msgstr "ምስሎች እየተለቁ ነው"
 
+#, rust-format
+msgid "Estimated download including dependencies: {size}"
+msgstr "ጥገኞችን ጨምሮ የተገመተ የሚወርድ መጠን፦ {size}"
+
 msgid "Tasks"
 msgstr "ተግባራት"
 
@@ -357,15 +361,15 @@ msgstr ""
 #, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
-"Install for {location}\n"
+"Install {location}\n"
 "\n"
 "The install may add this repository:\n"
 "{url}"
 msgstr ""
 "የFlatpak ቅርንጫፍ {branch}\n"
-"ለ{location} ጫን\n"
+"{location} ጫን\n"
 "\n"
-"ጫኑ ይህን መጋዘን ሊጨምር ይችላል፦\n"
+"የመጫኑ ሂደት ይህን ሪፖዚቶሪ ሊጨምር ይችላል፦\n"
 "{url}"
 
 #, rust-format
@@ -456,6 +460,12 @@ msgstr "ካታሎጉን ለመገንባት እንደገና አዘምን."
 msgid "Apps and Packages"
 msgstr "መተግበሪያዎች እና ጥቅሎች"
 
+msgid "Fewer categories"
+msgstr "ያነሱ ምድቦች"
+
+msgid "More categories"
+msgstr "ተጨማሪ ምድቦች"
+
 msgid "Search installed software"
 msgstr "የተጫኑ ሶፍትዌሮችን ፈልግ"
 
@@ -484,6 +494,12 @@ msgstr "አስወግድ (_R)"
 msgid "Another change is still running."
 msgstr "ሌላ ለውጥ አሁንም እየተካሄደ ነው።"
 
+msgid "Add this Flatpak source for your user account before installing."
+msgstr "ከመጫንዎ በፊት ይህን የFlatpak ምንጭ ለተጠቃሚ መለያዎ ያክሉ።"
+
+msgid "Updating everything"
+msgstr "ሁሉም እየተአደሰ ነው"
+
 #, rust-format
 msgid "Packages: {reason}"
 msgstr "ጥቅሎች: {reason}"
@@ -508,6 +524,9 @@ msgstr "flatpak: {reason}"
 msgid "Something else is still running."
 msgstr "ሌላ ነገር አሁንም እየተካሄደ ነው።"
 
+msgid "Refreshing the catalogue"
+msgstr "ካታሎጉ እየተአደሰ ነው"
+
 #, rust-format
 msgid "Adding {url}"
 msgstr "{url} በመጨመር ላይ"
@@ -527,6 +546,14 @@ msgstr "{name} በማውጣት ላይ"
 #, rust-format
 msgid "{name} removed from your own installation"
 msgstr "{name} ከራስዎ ተከላ ላይ ተወግዷል"
+
+#, rust-format
+msgid "Enabling {url}"
+msgstr "{url} በማብራት ላይ"
+
+#, rust-format
+msgid "Disabling {url}"
+msgstr "{url} በማጥፋት ላይ"
 
 msgid "Could not save preferences."
 msgstr "ምርጫዎችን ማስቀመጥ አልተቻለም።"
@@ -582,6 +609,49 @@ msgstr "ሲስተም"
 
 msgid "Sound and video"
 msgstr "ድምጽ እና ቪዲዮ"
+
+msgid "Updating"
+msgstr "ማዘመን"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Removing"
+msgstr "በማውጣት ላይ"
+
+#, rust-format
+msgid "Installing {name} for this user only"
+msgstr "{name} ለዚህ ተጠቃሚ ብቻ እየተጫነ ነው"
+
+#, rust-format
+msgid "Updating {name}"
+msgstr "{name} እየተአደሰ ነው"
+
+#, rust-format
+msgid "Updating {name} for this user only"
+msgstr "{name} ለዚህ ተጠቃሚ ብቻ እየተአደሰ ነው"
+
+#, rust-format
+msgid "Removing {name} for this user only"
+msgstr "{name} ለዚህ ተጠቃሚ ብቻ በማውጣት ላይ"
+
+#, rust-format
+msgid "{name} installed for this user only"
+msgstr "{name} ለዚህ ተጠቃሚ ብቻ ተጫነ"
+
+#, rust-format
+msgid "{name} updated"
+msgstr "{name} ተአድሷል"
+
+#, rust-format
+msgid "{name} updated for this user only"
+msgstr "{name} ለዚህ ተጠቃሚ ብቻ ተአድሷል"
+
+#, rust-format
+msgid "{name} removed"
+msgstr "{name} ተወግዷል"
+
+#, rust-format
+msgid "{name} removed for this user only"
+msgstr "{name} ለዚህ ተጠቃሚ ብቻ ተወግዷል"
 
 #, rust-format
 msgid "The catalogue could not be updated. {reason}"
@@ -863,8 +933,10 @@ msgid "version {version} · {size} to download · {origin}"
 msgstr "እትው {version} · {size} የሚወርድ · {origin}"
 
 #, rust-format
-msgid "version {version} · {size} to download · {origin} · {scope}"
-msgstr "እትው {version} · {size} የሚወርድ · {origin} · {scope}"
+msgid ""
+"version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
+"add to the download."
+msgstr "ስሪት {version} · {size} ለመተግበሪያው · {origin} · {scope}. ራንታይሞች የሚወርደውን መጠን ሊጨምሩ ይችላሉ።"
 
 #, rust-format
 msgid ""
@@ -880,6 +952,12 @@ msgstr "የስርዓት መገልገያ"
 
 msgid "Component"
 msgstr "አካል"
+
+msgid "for all users"
+msgstr "ለሁሉም ተጠቃሚዎች"
+
+msgid "for this user only"
+msgstr "ለዚህ ተጠቃሚ ብቻ"
 
 msgid "Search applications"
 msgstr "መተግበሪያዎችን ፍለግ"
@@ -1002,6 +1080,13 @@ msgstr "መደበኛው Flatpak ምንጭ አጥፍቷል፣ ወይ ጠፍቷል
 msgid ""
 "An app or runtime would come from a Flatpak source outside the official list."
 msgstr "አንድ መተግበሪያ ወይም የማስኬጫ አካል ከመደበኛ ዝርዝር ውጭ ከሆነ Flatpak ምንጭ ይመጣል።"
+
+msgid "Unknown built-in Flatpak source."
+msgstr "ያልታወቀ የውስጥ Flatpak ምንጭ።"
+
+msgid ""
+"The personal Flatpak source is disabled or differs from the shipped source."
+msgstr "የግል Flatpak ምንጩ አጥፍቷል ወይም ከተካተተው ምንጭ ጋር አይስማማም።"
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "የFlatpak ማጣቀሻው ያልተደገፈ የማከማቻ URL ይጠቀማል።"

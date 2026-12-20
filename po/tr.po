@@ -68,7 +68,9 @@ msgstr "mağazanın yenileme yardımcısını başlatma"
 msgid ""
 "The store's refresh helper stopped before it finished. Its own output says "
 "what it was fetching."
-msgstr "Mağazanın yenileme yardımcısı tamamlanmadan durdu. Kendi çıktısı, ne getirmekte olduğunu gösteriyor."
+msgstr ""
+"Mağazanın yenileme yardımcısı tamamlanmadan durdu. Kendi çıktısı, ne "
+"getirmekte olduğunu gösteriyor."
 
 msgid "Nothing happened."
 msgstr "Bir şey olmadı."
@@ -103,7 +105,9 @@ msgstr "Alpine paket imzasını doğrulayamadı."
 
 msgid ""
 "The bus would not say who is asking, so the refresh cannot run as anybody."
-msgstr "Veriyolu kimin istediğini söylemedi, bu yüzden yenileme herhangi bir kullanıcı olarak çalıştırılamıyor."
+msgstr ""
+"Veriyolu kimin istediğini söylemedi, bu yüzden yenileme herhangi bir "
+"kullanıcı olarak çalıştırılamıyor."
 
 msgid "The store's worker stopped while the job was running."
 msgstr "Mağazanın işçisi görev sürerken durdu."
@@ -174,6 +178,10 @@ msgstr "görselleri yazma"
 
 msgid "publishing artwork"
 msgstr "görselleri yayımlama"
+
+#, rust-format
+msgid "Estimated download including dependencies: {size}"
+msgstr "Bağımlılıklar dahil tahmini indirme: {size}"
 
 msgid "Tasks"
 msgstr "Görevler"
@@ -377,15 +385,15 @@ msgstr ""
 #, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
-"Install for {location}\n"
+"Install {location}\n"
 "\n"
 "The install may add this repository:\n"
 "{url}"
 msgstr ""
 "Flatpak dalı {branch}\n"
-"{location} için yükle\n"
+"{location} yükleyin\n"
 "\n"
-"Yükleme şu depoyu ekleyebilir:\n"
+"Kurulum şu depoyu ekleyebilir:\n"
 "{url}"
 
 #, rust-format
@@ -481,6 +489,12 @@ msgstr "Kataloğu oluşturmak için yenileyin."
 msgid "Apps and Packages"
 msgstr "Uygulamalar ve Paketler"
 
+msgid "Fewer categories"
+msgstr "Daha az kategori"
+
+msgid "More categories"
+msgstr "Daha fazla kategori"
+
 msgid "Search installed software"
 msgstr "Yüklü yazılım ara"
 
@@ -510,6 +524,12 @@ msgstr "Kaldır"
 msgid "Another change is still running."
 msgstr "Başka bir değişiklik hâlâ çalışıyor."
 
+msgid "Add this Flatpak source for your user account before installing."
+msgstr "Kurmadan önce bu Flatpak kaynağını kullanıcı hesabınıza ekleyin."
+
+msgid "Updating everything"
+msgstr "Her şey güncelleniyor"
+
 #, rust-format
 msgid "Packages: {reason}"
 msgstr "Paketler: {reason}"
@@ -534,6 +554,9 @@ msgstr "flatpak: {reason}"
 msgid "Something else is still running."
 msgstr "Başka bir işlem hâlâ çalışıyor."
 
+msgid "Refreshing the catalogue"
+msgstr "Katalog yenileniyor"
+
 #, rust-format
 msgid "Adding {url}"
 msgstr "{url} ekleniyor"
@@ -553,6 +576,14 @@ msgstr "{name} kaldırılıyor"
 #, rust-format
 msgid "{name} removed from your own installation"
 msgstr "{name} kişisel kurulumunuzdan kaldırıldı"
+
+#, rust-format
+msgid "Enabling {url}"
+msgstr "{url} etkinleştiriliyor"
+
+#, rust-format
+msgid "Disabling {url}"
+msgstr "{url} devre dışı bırakılıyor"
 
 msgid "Could not save preferences."
 msgstr "Tercihler kaydedilemedi."
@@ -613,6 +644,50 @@ msgstr "Sistem"
 
 msgid "Sound and video"
 msgstr "Ses ve video"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Updating"
+msgstr "Güncelleme"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Removing"
+msgstr "Kaldırılıyor"
+
+#, rust-format
+msgid "Installing {name} for this user only"
+msgstr "{name} yalnızca bu kullanıcı için kuruluyor"
+
+#, rust-format
+msgid "Updating {name}"
+msgstr "{name} güncelleniyor"
+
+#, rust-format
+msgid "Updating {name} for this user only"
+msgstr "{name} yalnızca bu kullanıcı için güncelleniyor"
+
+#, rust-format
+msgid "Removing {name} for this user only"
+msgstr "{name} yalnızca bu kullanıcı için kaldırılıyor"
+
+#, rust-format
+msgid "{name} installed for this user only"
+msgstr "{name} yalnızca bu kullanıcı için kuruldu"
+
+#, rust-format
+msgid "{name} updated"
+msgstr "{name} güncellendi"
+
+#, rust-format
+msgid "{name} updated for this user only"
+msgstr "{name} yalnızca bu kullanıcı için güncellendi"
+
+#, rust-format
+msgid "{name} removed"
+msgstr "{name} kaldırıldı"
+
+#, rust-format
+msgid "{name} removed for this user only"
+msgstr "{name} yalnızca bu kullanıcı için kaldırıldı"
 
 #, rust-format
 msgid "The catalogue could not be updated. {reason}"
@@ -910,8 +985,10 @@ msgid "version {version} · {size} to download · {origin}"
 msgstr "sürüm {version} · indirilecek {size} · {origin}"
 
 #, rust-format
-msgid "version {version} · {size} to download · {origin} · {scope}"
-msgstr "sürüm {version} · indirilecek {size} · {origin} · {scope}"
+msgid ""
+"version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
+"add to the download."
+msgstr "sürüm {version} · uygulama için {size} · {origin} · {scope}. Çalışma ortamları indirme boyutunu artırabilir."
 
 #, rust-format
 msgid ""
@@ -927,6 +1004,12 @@ msgstr "Sistem aracı"
 
 msgid "Component"
 msgstr "Bileşen"
+
+msgid "for all users"
+msgstr "tüm kullanıcılar için"
+
+msgid "for this user only"
+msgstr "yalnızca bu kullanıcı için"
 
 msgid "Search applications"
 msgstr "Uygulamaları ara"
@@ -1055,6 +1138,13 @@ msgid ""
 msgstr ""
 "Bir uygulama veya çalışma zamanı resmî liste dışındaki bir Flatpak "
 "kaynağından gelecek."
+
+msgid "Unknown built-in Flatpak source."
+msgstr "Bilinmeyen yerleşik Flatpak kaynağı."
+
+msgid ""
+"The personal Flatpak source is disabled or differs from the shipped source."
+msgstr "Kişisel Flatpak kaynağı devre dışı bırakılmış veya paketle gelen kaynaktan farklı."
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "Flatpak referansı desteklenmeyen bir depo URL'si kullanıyor."

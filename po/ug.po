@@ -67,7 +67,9 @@ msgstr "دۇكاننىڭ يېڭىلاش ياردەمچىسىنى قوزغىتى�
 msgid ""
 "The store's refresh helper stopped before it finished. Its own output says "
 "what it was fetching."
-msgstr "دۇكاننىڭ يېڭىلاش ياردەمچىسى تاماملانماي توختاپ قالدى. ئۆزى چىقارغان ئۇچۇردىن نېمە يۈكلەۋاتقانلىقى كۆرۈنىدۇ."
+msgstr ""
+"دۇكاننىڭ يېڭىلاش ياردەمچىسى تاماملانماي توختاپ قالدى. ئۆزى چىقارغان ئۇچۇردىن "
+"نېمە يۈكلەۋاتقانلىقى كۆرۈنىدۇ."
 
 msgid "Nothing happened."
 msgstr "ھېچنېمە بولمىدى."
@@ -102,7 +104,9 @@ msgstr "Alpine پاكېت ئىمزاسىنى دەلىللەيالمىدى."
 
 msgid ""
 "The bus would not say who is asking, so the refresh cannot run as anybody."
-msgstr "ئاپتوبۇس كىم تەلەپ قىلغانلىقىنى ئېيتمىدى، شۇڭا يېڭىلاشنى ھېچقانداق ئىشلەتكۈچى سۈپىتىدە ئىجرا قىلغىلى بولمايدۇ."
+msgstr ""
+"ئاپتوبۇس كىم تەلەپ قىلغانلىقىنى ئېيتمىدى، شۇڭا يېڭىلاشنى ھېچقانداق "
+"ئىشلەتكۈچى سۈپىتىدە ئىجرا قىلغىلى بولمايدۇ."
 
 msgid "The store's worker stopped while the job was running."
 msgstr "دۇكاننىڭ خىزمەتچىسى ۋەزىپە ئىجرا قىلىنىۋاتقاندا توختاپ قالدى."
@@ -170,6 +174,10 @@ msgstr "رەسىملەرنى يېزىش"
 
 msgid "publishing artwork"
 msgstr "رەسىملەرنى ئېلان قىلىش"
+
+#, rust-format
+msgid "Estimated download including dependencies: {size}"
+msgstr "بېقىندىلارنى ئۆز ئىچىگە ئالغان مۆلچەرلەنگەن چۈشۈرۈش چوڭلۇقى: {size}"
 
 msgid "Tasks"
 msgstr "ۋەزىپىلەر"
@@ -375,15 +383,15 @@ msgstr ""
 #, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
-"Install for {location}\n"
+"Install {location}\n"
 "\n"
 "The install may add this repository:\n"
 "{url}"
 msgstr ""
 "Flatpak تارمىقى {branch}\n"
-"{location} ئۈچۈن قاچىلاش\n"
+"ئورنىتىش {location}\n"
 "\n"
-"قاچىلاش بۇ ئامبارنى قوشۇشى مۇمكىن:\n"
+"ئورنىتىش بۇ ئامبارنى قوشۇشى مۇمكىن:\n"
 "{url}"
 
 #, rust-format
@@ -483,6 +491,12 @@ msgstr "كاتالوگ قۇرۇش ئۈچۈن يېڭىلاڭ."
 msgid "Apps and Packages"
 msgstr "ئەپلەر ۋە پاكېتلار"
 
+msgid "Fewer categories"
+msgstr "ئازراق تۈر"
+
+msgid "More categories"
+msgstr "تېخىمۇ كۆپ تۈر"
+
 msgid "Search installed software"
 msgstr "ئورنىتىلغان يۇمشاق دېتال ئىزدەش"
 
@@ -512,6 +526,12 @@ msgstr "چىقىرىۋەت"
 msgid "Another change is still running."
 msgstr "يەنە بىر ئۆزگەرتىش تېخىچە ئىجرا قىلىنىۋاتىدۇ."
 
+msgid "Add this Flatpak source for your user account before installing."
+msgstr "ئورنىتىشتىن بۇرۇن بۇ Flatpak مەنبەسىنى ئىشلەتكۈچى ھېساباتىڭىزغا قوشۇڭ."
+
+msgid "Updating everything"
+msgstr "ھەممىنى يېڭىلاۋاتىدۇ"
+
 #, rust-format
 msgid "Packages: {reason}"
 msgstr "بوغچىلار: {reason}"
@@ -536,6 +556,9 @@ msgstr "flatpak: {reason}"
 msgid "Something else is still running."
 msgstr "باشقا بىر نەرسە تېخىچە ئىجرا قىلىنىۋاتىدۇ."
 
+msgid "Refreshing the catalogue"
+msgstr "كاتالوگ يېڭىلىنىۋاتىدۇ"
+
 #, rust-format
 msgid "Adding {url}"
 msgstr "{url} قوشۇلىۋاتىدۇ"
@@ -555,6 +578,14 @@ msgstr "{name} چىقىرىۋېتىلىۋاتىدۇ"
 #, rust-format
 msgid "{name} removed from your own installation"
 msgstr "{name} شەخسىي قاچىلاشتىن چىقىرىۋېتىلدى"
+
+#, rust-format
+msgid "Enabling {url}"
+msgstr "{url} نى قوزغىتىۋاتىدۇ"
+
+#, rust-format
+msgid "Disabling {url}"
+msgstr "{url} نى چەكلەۋاتىدۇ"
 
 msgid "Could not save preferences."
 msgstr "ئەۋزەللىكلەرنى ساقلاش مۇمكىن بولمىدى."
@@ -615,6 +646,50 @@ msgstr "سىستېما"
 
 msgid "Sound and video"
 msgstr "ئاۋاز ۋە سىن"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Updating"
+msgstr "يېڭىلاش"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Removing"
+msgstr "چىقىرىۋېتىۋاتىدۇ"
+
+#, rust-format
+msgid "Installing {name} for this user only"
+msgstr "پەقەت بۇ ئىشلەتكۈچى ئۈچۈن {name} نى ئورنىتىۋاتىدۇ"
+
+#, rust-format
+msgid "Updating {name}"
+msgstr "{name} نى يېڭىلاۋاتىدۇ"
+
+#, rust-format
+msgid "Updating {name} for this user only"
+msgstr "پەقەت بۇ ئىشلەتكۈچى ئۈچۈن {name} نى يېڭىلاۋاتىدۇ"
+
+#, rust-format
+msgid "Removing {name} for this user only"
+msgstr "پەقەت بۇ ئىشلەتكۈچى ئۈچۈن {name} نى چىقىرىۋېتىۋاتىدۇ"
+
+#, rust-format
+msgid "{name} installed for this user only"
+msgstr "{name} پەقەت بۇ ئىشلەتكۈچى ئۈچۈن ئورنىتىلدى"
+
+#, rust-format
+msgid "{name} updated"
+msgstr "{name} يېڭىلاندى"
+
+#, rust-format
+msgid "{name} updated for this user only"
+msgstr "{name} پەقەت بۇ ئىشلەتكۈچى ئۈچۈن يېڭىلاندى"
+
+#, rust-format
+msgid "{name} removed"
+msgstr "{name} چىقىرىۋېتىلدى"
+
+#, rust-format
+msgid "{name} removed for this user only"
+msgstr "{name} پەقەت بۇ ئىشلەتكۈچى ئۈچۈن چىقىرىۋېتىلدى"
 
 #, rust-format
 msgid "The catalogue could not be updated. {reason}"
@@ -918,8 +993,10 @@ msgid "version {version} · {size} to download · {origin}"
 msgstr "{version} نەشرى · چۈشۈرۈشكە {size} · {origin}"
 
 #, rust-format
-msgid "version {version} · {size} to download · {origin} · {scope}"
-msgstr "{version} نەشرى · چۈشۈرۈشكە {size} · {origin} · {scope}"
+msgid ""
+"version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
+"add to the download."
+msgstr "نەشرى {version} · ئەپ ئۈچۈن {size} · {origin} · {scope}. ئىجرا مۇھىتى چۈشۈرۈش مىقدارىنى ئاشۇرۇشى مۇمكىن."
 
 #, rust-format
 msgid ""
@@ -936,6 +1013,12 @@ msgstr "سىستېما قورالى"
 
 msgid "Component"
 msgstr "تەركىبىي قىسىم"
+
+msgid "for all users"
+msgstr "بارلىق ئىشلەتكۈچىلەر ئۈچۈن"
+
+msgid "for this user only"
+msgstr "پەقەت بۇ ئىشلەتكۈچى ئۈچۈن"
 
 msgid "Search applications"
 msgstr "ئەپلەرنى ئىزدەڭ"
@@ -1065,6 +1148,13 @@ msgid ""
 msgstr ""
 "بىر ئەپ ياكى ئىجرا مۇھىتى رەسمىي تىزىملىكتىن سىرتتىكى Flatpak مەنبەسىدىن "
 "كېلىدۇ."
+
+msgid "Unknown built-in Flatpak source."
+msgstr "ئىچىگە قاچىلانغان Flatpak مەنبەسى نامەلۇم."
+
+msgid ""
+"The personal Flatpak source is disabled or differs from the shipped source."
+msgstr "شەخسىي Flatpak مەنبەسى چەكلەنگەن ياكى تەمىنلەنگەن مەنبەگە ئوخشىمايدۇ."
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "Flatpak مۇراجىئىتى قوللىمايدىغان رېپوزىتورىيە URL نى ئىشلەتكەن."

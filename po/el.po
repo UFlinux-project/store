@@ -68,7 +68,9 @@ msgstr "εκκίνηση του βοηθητικού προγράμματος α
 msgid ""
 "The store's refresh helper stopped before it finished. Its own output says "
 "what it was fetching."
-msgstr "Το βοηθητικό πρόγραμμα ανανέωσης του καταστήματος σταμάτησε πριν ολοκληρωθεί. Η δική του έξοδος λέει τι κατέβαζε."
+msgstr ""
+"Το βοηθητικό πρόγραμμα ανανέωσης του καταστήματος σταμάτησε πριν "
+"ολοκληρωθεί. Η δική του έξοδος λέει τι κατέβαζε."
 
 msgid "Nothing happened."
 msgstr "Δεν έγινε τίποτα."
@@ -103,7 +105,9 @@ msgstr "Το Alpine δεν μπόρεσε να επαληθεύσει την υ�
 
 msgid ""
 "The bus would not say who is asking, so the refresh cannot run as anybody."
-msgstr "Ο δίαυλος δεν αποκάλυψε ποιος ζητά, οπότε η ανανέωση δεν μπορεί να εκτελεστεί με κανένα χρήστη."
+msgstr ""
+"Ο δίαυλος δεν αποκάλυψε ποιος ζητά, οπότε η ανανέωση δεν μπορεί να "
+"εκτελεστεί με κανένα χρήστη."
 
 msgid "The store's worker stopped while the job was running."
 msgstr "Η διεργασία του καταστήματος σταμάτησε ενώ η εργασία εκτελούνταν."
@@ -175,6 +179,10 @@ msgstr "εγγραφή γραφικών"
 
 msgid "publishing artwork"
 msgstr "δημοσίευση γραφικών"
+
+#, rust-format
+msgid "Estimated download including dependencies: {size}"
+msgstr "Εκτιμώμενο μέγεθος λήψης συμπεριλαμβανομένων των εξαρτήσεων: {size}"
 
 msgid "Tasks"
 msgstr "Εργασίες"
@@ -380,13 +388,13 @@ msgstr ""
 #, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
-"Install for {location}\n"
+"Install {location}\n"
 "\n"
 "The install may add this repository:\n"
 "{url}"
 msgstr ""
 "Κλάδος Flatpak {branch}\n"
-"Εγκατάσταση για {location}\n"
+"Εγκατάσταση {location}\n"
 "\n"
 "Η εγκατάσταση μπορεί να προσθέσει αυτό το αποθετήριο:\n"
 "{url}"
@@ -490,6 +498,12 @@ msgstr "Ανανεώστε για να δημιουργηθεί ο κατάλο�
 msgid "Apps and Packages"
 msgstr "Εφαρμογές και Συσκευασίες"
 
+msgid "Fewer categories"
+msgstr "Λιγότερες κατηγορίες"
+
+msgid "More categories"
+msgstr "Περισσότερες κατηγορίες"
+
 msgid "Search installed software"
 msgstr "Αναζήτηση εγκατεστημένου λογισμικού"
 
@@ -520,6 +534,12 @@ msgstr "Αφαίρεση"
 msgid "Another change is still running."
 msgstr "Μια άλλη αλλαγή εκτελείται ακόμα."
 
+msgid "Add this Flatpak source for your user account before installing."
+msgstr "Προσθέστε αυτή την πηγή Flatpak στον λογαριασμό χρήστη σας πριν την εγκατάσταση."
+
+msgid "Updating everything"
+msgstr "Ενημέρωση όλων"
+
 #, rust-format
 msgid "Packages: {reason}"
 msgstr "Πακέτα: {reason}"
@@ -544,6 +564,9 @@ msgstr "flatpak: {reason}"
 msgid "Something else is still running."
 msgstr "Κάτι άλλο εκτελείται ακόμα."
 
+msgid "Refreshing the catalogue"
+msgstr "Ανανέωση του καταλόγου"
+
 #, rust-format
 msgid "Adding {url}"
 msgstr "Προσθήκη {url}"
@@ -563,6 +586,14 @@ msgstr "Αφαίρεση {name}"
 #, rust-format
 msgid "{name} removed from your own installation"
 msgstr "Το {name} αφαιρέθηκε από την προσωπική σας εγκατάσταση"
+
+#, rust-format
+msgid "Enabling {url}"
+msgstr "Ενεργοποίηση {url}"
+
+#, rust-format
+msgid "Disabling {url}"
+msgstr "Απενεργοποίηση {url}"
 
 msgid "Could not save preferences."
 msgstr "Δεν ήταν δυνατή η αποθήκευση των προτιμήσεων."
@@ -623,6 +654,50 @@ msgstr "Σύστημα"
 
 msgid "Sound and video"
 msgstr "Ήχος και βίντεο"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Updating"
+msgstr "Ενημέρωση"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Removing"
+msgstr "Αφαίρεση"
+
+#, rust-format
+msgid "Installing {name} for this user only"
+msgstr "Εγκατάσταση του {name} μόνο για αυτόν τον χρήστη"
+
+#, rust-format
+msgid "Updating {name}"
+msgstr "Ενημέρωση του {name}"
+
+#, rust-format
+msgid "Updating {name} for this user only"
+msgstr "Ενημέρωση του {name} μόνο για αυτόν τον χρήστη"
+
+#, rust-format
+msgid "Removing {name} for this user only"
+msgstr "Αφαίρεση του {name} μόνο για αυτόν τον χρήστη"
+
+#, rust-format
+msgid "{name} installed for this user only"
+msgstr "Το {name} εγκαταστάθηκε μόνο για αυτόν τον χρήστη"
+
+#, rust-format
+msgid "{name} updated"
+msgstr "Το {name} ενημερώθηκε"
+
+#, rust-format
+msgid "{name} updated for this user only"
+msgstr "Το {name} ενημερώθηκε μόνο για αυτόν τον χρήστη"
+
+#, rust-format
+msgid "{name} removed"
+msgstr "Το {name} αφαιρέθηκε"
+
+#, rust-format
+msgid "{name} removed for this user only"
+msgstr "Το {name} αφαιρέθηκε μόνο για αυτόν τον χρήστη"
 
 #, rust-format
 msgid "The catalogue could not be updated. {reason}"
@@ -933,8 +1008,10 @@ msgid "version {version} · {size} to download · {origin}"
 msgstr "έκδοση {version} · {size} για λήψη · {origin}"
 
 #, rust-format
-msgid "version {version} · {size} to download · {origin} · {scope}"
-msgstr "έκδοση {version} · {size} για λήψη · {origin} · {scope}"
+msgid ""
+"version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
+"add to the download."
+msgstr "έκδοση {version} · {size} για την εφαρμογή · {origin} · {scope}. Οι χρόνοι εκτέλεσης μπορεί να αυξήσουν τη λήψη."
 
 #, rust-format
 msgid ""
@@ -953,6 +1030,12 @@ msgstr "Εργαλείο συστήματος"
 
 msgid "Component"
 msgstr "Συστατικό"
+
+msgid "for all users"
+msgstr "για όλους τους χρήστες"
+
+msgid "for this user only"
+msgstr "μόνο για αυτόν τον χρήστη"
 
 msgid "Search applications"
 msgstr "Αναζήτηση εφαρμογών"
@@ -1083,6 +1166,13 @@ msgid ""
 msgstr ""
 "Μια εφαρμογή ή περιβάλλον εκτέλεσης θα προερχόταν από πηγή Flatpak εκτός της "
 "επίσημης λίστας."
+
+msgid "Unknown built-in Flatpak source."
+msgstr "Άγνωστη ενσωματωμένη πηγή Flatpak."
+
+msgid ""
+"The personal Flatpak source is disabled or differs from the shipped source."
+msgstr "Η προσωπική πηγή Flatpak είναι απενεργοποιημένη ή διαφέρει από την πηγή που διανεμήθηκε."
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr ""

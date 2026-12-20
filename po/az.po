@@ -66,7 +66,9 @@ msgstr "mağazanın yeniləmə köməkçisi başladılır"
 msgid ""
 "The store's refresh helper stopped before it finished. Its own output says "
 "what it was fetching."
-msgstr "Mağazanın yeniləmə köməkçisi işi bitirməmiş dayandı. Onun öz çıxışında nə yüklədiyi göstərilir."
+msgstr ""
+"Mağazanın yeniləmə köməkçisi işi bitirməmiş dayandı. Onun öz çıxışında nə "
+"yüklədiyi göstərilir."
 
 msgid "Nothing happened."
 msgstr "Heç nə olmadı."
@@ -101,7 +103,9 @@ msgstr "Alpine paketin imzasını yoxlaya bilmədi."
 
 msgid ""
 "The bus would not say who is asking, so the refresh cannot run as anybody."
-msgstr "Bus sorğunu kimin göndərdiyini bildirmədi, buna görə yeniləməni heç bir istifadəçinin adından icra etmək mümkün deyil."
+msgstr ""
+"Bus sorğunu kimin göndərdiyini bildirmədi, buna görə yeniləməni heç bir "
+"istifadəçinin adından icra etmək mümkün deyil."
 
 msgid "The store's worker stopped while the job was running."
 msgstr "Mağazanın işçisi tapşırıq icra olunarkən dayandı."
@@ -171,6 +175,10 @@ msgstr "şəkillər yazılır"
 
 msgid "publishing artwork"
 msgstr "şəkillər dərc olunur"
+
+#, rust-format
+msgid "Estimated download including dependencies: {size}"
+msgstr "Asılılıqlarla təxmini yükləmə: {size}"
 
 msgid "Tasks"
 msgstr "Tapşırıqlar"
@@ -371,13 +379,13 @@ msgstr ""
 #, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
-"Install for {location}\n"
+"Install {location}\n"
 "\n"
 "The install may add this repository:\n"
 "{url}"
 msgstr ""
 "Flatpak şaxəsi {branch}\n"
-"{location} üçün quraşdır\n"
+"{location} quraşdırın\n"
 "\n"
 "Quraşdırma bu anbarı əlavə edə bilər:\n"
 "{url}"
@@ -476,6 +484,12 @@ msgstr "Kataloqu qurmaq üçün yeniləndir."
 msgid "Apps and Packages"
 msgstr "Tətbiqlər və Paketlər"
 
+msgid "Fewer categories"
+msgstr "Daha az kateqoriya"
+
+msgid "More categories"
+msgstr "Daha çox kateqoriya"
+
 msgid "Search installed software"
 msgstr "Quraşdırılmış proqramlarda axtar"
 
@@ -504,6 +518,12 @@ msgstr "Sil"
 msgid "Another change is still running."
 msgstr "Başqa bir dəyişiklik hələ də icra olunur."
 
+msgid "Add this Flatpak source for your user account before installing."
+msgstr "Quraşdırmadan əvvəl bu Flatpak mənbəsini istifadəçi hesabınız üçün əlavə edin."
+
+msgid "Updating everything"
+msgstr "Hamısı yenilənir"
+
 #, rust-format
 msgid "Packages: {reason}"
 msgstr "Paketlər: {reason}"
@@ -528,6 +548,9 @@ msgstr "flatpak: {reason}"
 msgid "Something else is still running."
 msgstr "Başqa bir şey hələ də icra olunur."
 
+msgid "Refreshing the catalogue"
+msgstr "Kataloq yenilənir"
+
 #, rust-format
 msgid "Adding {url}"
 msgstr "{url} əlavə edilir"
@@ -547,6 +570,14 @@ msgstr "{name} silinir"
 #, rust-format
 msgid "{name} removed from your own installation"
 msgstr "{name} öz quraşdırmanızdan silindi"
+
+#, rust-format
+msgid "Enabling {url}"
+msgstr "{url} aktivləşdirilir"
+
+#, rust-format
+msgid "Disabling {url}"
+msgstr "{url} söndürülür"
 
 msgid "Could not save preferences."
 msgstr "Tərcihlər saxlanıla bilmədi."
@@ -606,6 +637,48 @@ msgstr "Sistem"
 
 msgid "Sound and video"
 msgstr "Səs və video"
+
+msgid "Updating"
+msgstr "Yeniləmə"
+
+msgid "Removing"
+msgstr "Silinir"
+
+#, rust-format
+msgid "Installing {name} for this user only"
+msgstr "{name} yalnız bu istifadəçi üçün quraşdırılır"
+
+#, rust-format
+msgid "Updating {name}"
+msgstr "{name} yenilənir"
+
+#, rust-format
+msgid "Updating {name} for this user only"
+msgstr "{name} yalnız bu istifadəçi üçün yenilənir"
+
+#, rust-format
+msgid "Removing {name} for this user only"
+msgstr "{name} yalnız bu istifadəçi üçün silinir"
+
+#, rust-format
+msgid "{name} installed for this user only"
+msgstr "{name} yalnız bu istifadəçi üçün quraşdırıldı"
+
+#, rust-format
+msgid "{name} updated"
+msgstr "{name} yeniləndi"
+
+#, rust-format
+msgid "{name} updated for this user only"
+msgstr "{name} yalnız bu istifadəçi üçün yeniləndi"
+
+#, rust-format
+msgid "{name} removed"
+msgstr "{name} silindi"
+
+#, rust-format
+msgid "{name} removed for this user only"
+msgstr "{name} yalnız bu istifadəçi üçün silindi"
 
 #, rust-format
 msgid "The catalogue could not be updated. {reason}"
@@ -895,8 +968,10 @@ msgid "version {version} · {size} to download · {origin}"
 msgstr "versiya {version} · {size} yüklənəcək · {origin}"
 
 #, rust-format
-msgid "version {version} · {size} to download · {origin} · {scope}"
-msgstr "versiya {version} · {size} yüklənəcək · {origin} · {scope}"
+msgid ""
+"version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
+"add to the download."
+msgstr "versiya {version} · proqram üçün {size} · {origin} · {scope}. İcra mühitləri yükləməni artıra bilər."
 
 #, rust-format
 msgid ""
@@ -915,6 +990,12 @@ msgstr "Sistem aləti"
 
 msgid "Component"
 msgstr "Komponent"
+
+msgid "for all users"
+msgstr "bütün istifadəçilər üçün"
+
+msgid "for this user only"
+msgstr "yalnız bu istifadəçi üçün"
 
 msgid "Search applications"
 msgstr "Tətbiqləri axtar"
@@ -1043,6 +1124,13 @@ msgid ""
 msgstr ""
 "Bir tətbiq və ya icra mühiti rəsmi siyahıdan kənar Flatpak mənbəsindən "
 "gələcək."
+
+msgid "Unknown built-in Flatpak source."
+msgstr "Naməlum daxili Flatpak mənbəsi."
+
+msgid ""
+"The personal Flatpak source is disabled or differs from the shipped source."
+msgstr "Şəxsi Flatpak mənbəsi söndürülüb və ya göndərilən mənbədən fərqlənir."
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "Flatpak istinadı dəstəklənməyən anbar URL-i işlədir."

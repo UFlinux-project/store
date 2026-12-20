@@ -327,16 +327,15 @@ fn inspect(path: PathBuf, scope: Scope) -> Result<Review> {
         let file = local::open(&path)?;
         let bytes = local::ref_bytes(&file)?;
         let info = ufstore_flatpak::transaction::preview_ref(&bytes, scope)?;
-        let location = if scope == Scope::User {
-            "this user"
-        } else {
-            "all users"
-        };
+        // The same two phrases the rows and the repositories page use, and the
+        // preposition rather than the noun: a bare "this user" glued into an
+        // English word order is the shape a translator cannot decline.
+        let location = super::row::scope_label(scope);
         let mut description = crate::tr(
-            "Flatpak branch {branch}\nInstall for {location}\n\nThe install may add this repository:\n{url}",
+            "Flatpak branch {branch}\nInstall {location}\n\nThe install may add this repository:\n{url}",
         )
         .replace("{branch}", &info.branch)
-        .replace("{location}", location)
+        .replace("{location}", &location)
         .replace("{url}", &info.url);
         let runtime_url = info.runtime_repo.as_ref().and_then(|runtime| {
             let response = ufstore_http::Fetch::new()

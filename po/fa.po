@@ -65,7 +65,9 @@ msgstr "در حال راه‌اندازی ابزار تازه‌سازی فرو�
 msgid ""
 "The store's refresh helper stopped before it finished. Its own output says "
 "what it was fetching."
-msgstr "ابزار تازه‌سازی فروشگاه پیش از پایان متوقف شد. خروجی خودش می‌گوید چه چیزی را دریافت می‌کرد."
+msgstr ""
+"ابزار تازه‌سازی فروشگاه پیش از پایان متوقف شد. خروجی خودش می‌گوید چه چیزی را "
+"دریافت می‌کرد."
 
 msgid "Nothing happened."
 msgstr "هیچ اتفاقی نیفتاد."
@@ -100,7 +102,9 @@ msgstr "Alpine نتوانست امضای بسته را تأیید کند."
 
 msgid ""
 "The bus would not say who is asking, so the refresh cannot run as anybody."
-msgstr "گذرگاه مشخص نکرد که چه کسی درخواست می‌کند، بنابراین تازه‌سازی نمی‌تواند به‌عنوان هیچ کاربری اجرا شود."
+msgstr ""
+"گذرگاه مشخص نکرد که چه کسی درخواست می‌کند، بنابراین تازه‌سازی نمی‌تواند به‌عنوان "
+"هیچ کاربری اجرا شود."
 
 msgid "The store's worker stopped while the job was running."
 msgstr "کارگر فروشگاه هنگام اجرای کار متوقف شد."
@@ -169,6 +173,10 @@ msgstr "در حال نوشتن تصاویر"
 
 msgid "publishing artwork"
 msgstr "در حال انتشار تصاویر"
+
+#, rust-format
+msgid "Estimated download including dependencies: {size}"
+msgstr "حجم تقریبی بارگیری شامل وابستگی‌ها: {size}"
 
 msgid "Tasks"
 msgstr "وظایف"
@@ -372,15 +380,15 @@ msgstr ""
 #, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
-"Install for {location}\n"
+"Install {location}\n"
 "\n"
 "The install may add this repository:\n"
 "{url}"
 msgstr ""
 "شاخهٔ Flatpak‏ {branch}\n"
-"نصب برای {location}\n"
+"نصب {location}\n"
 "\n"
-"نصب ممکن است این مخزن را اضافه کند:\n"
+"ممکن است نصب این مخزن را اضافه کند:\n"
 "{url}"
 
 #, rust-format
@@ -476,6 +484,12 @@ msgstr "برای ساخت کاتالوگ، نوسازی کنید."
 msgid "Apps and Packages"
 msgstr "برنامه‌ها و بسته‌ها"
 
+msgid "Fewer categories"
+msgstr "دسته‌های کمتر"
+
+msgid "More categories"
+msgstr "دسته‌های بیشتر"
+
 msgid "Search installed software"
 msgstr "جستجوی نرم‌افزارهای نصب‌شده"
 
@@ -504,6 +518,12 @@ msgstr "برداشتن"
 msgid "Another change is still running."
 msgstr "تغییر دیگری هنوز در حال اجراست."
 
+msgid "Add this Flatpak source for your user account before installing."
+msgstr "پیش از نصب، این منبع Flatpak را برای حساب کاربری‌تان اضافه کنید."
+
+msgid "Updating everything"
+msgstr "در حال به‌روزرسانی همه"
+
 #, rust-format
 msgid "Packages: {reason}"
 msgstr "بسته‌ها: {reason}"
@@ -528,6 +548,9 @@ msgstr "flatpak: {reason}"
 msgid "Something else is still running."
 msgstr "چیز دیگری هنوز در حال اجراست."
 
+msgid "Refreshing the catalogue"
+msgstr "در حال نوسازی فهرست"
+
 #, rust-format
 msgid "Adding {url}"
 msgstr "در حال افزودن {url}"
@@ -547,6 +570,14 @@ msgstr "در حال حذف {name}"
 #, rust-format
 msgid "{name} removed from your own installation"
 msgstr "‏{name} از نصب شخصی شما حذف شد"
+
+#, rust-format
+msgid "Enabling {url}"
+msgstr "در حال فعال کردن {url}"
+
+#, rust-format
+msgid "Disabling {url}"
+msgstr "در حال غیرفعال کردن {url}"
 
 msgid "Could not save preferences."
 msgstr "ترجیحات ذخیره نشد."
@@ -607,6 +638,50 @@ msgstr "سامانه"
 
 msgid "Sound and video"
 msgstr "صدا و ویدیو"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Updating"
+msgstr "به‌روزرسانی"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Removing"
+msgstr "در حال حذف"
+
+#, rust-format
+msgid "Installing {name} for this user only"
+msgstr "در حال نصب {name} فقط برای این کاربر"
+
+#, rust-format
+msgid "Updating {name}"
+msgstr "در حال به‌روزرسانی {name}"
+
+#, rust-format
+msgid "Updating {name} for this user only"
+msgstr "در حال به‌روزرسانی {name} فقط برای این کاربر"
+
+#, rust-format
+msgid "Removing {name} for this user only"
+msgstr "در حال حذف {name} فقط برای این کاربر"
+
+#, rust-format
+msgid "{name} installed for this user only"
+msgstr "{name} فقط برای این کاربر نصب شد"
+
+#, rust-format
+msgid "{name} updated"
+msgstr "{name} به‌روزرسانی شد"
+
+#, rust-format
+msgid "{name} updated for this user only"
+msgstr "{name} فقط برای این کاربر به‌روزرسانی شد"
+
+#, rust-format
+msgid "{name} removed"
+msgstr "{name} حذف شد"
+
+#, rust-format
+msgid "{name} removed for this user only"
+msgstr "{name} فقط برای این کاربر حذف شد"
 
 #, rust-format
 msgid "The catalogue could not be updated. {reason}"
@@ -906,8 +981,10 @@ msgid "version {version} · {size} to download · {origin}"
 msgstr "نسخهٔ {version} · ‏{size} برای بارگیری · {origin}"
 
 #, rust-format
-msgid "version {version} · {size} to download · {origin} · {scope}"
-msgstr "نسخهٔ {version} · ‏{size} برای بارگیری · {origin} · {scope}"
+msgid ""
+"version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
+"add to the download."
+msgstr "نسخهٔ {version} · {size} برای برنامه · {origin} · {scope}. محیط‌های زمان اجرا ممکن است به بارگیری اضافه شوند."
 
 #, rust-format
 msgid ""
@@ -924,6 +1001,12 @@ msgstr "ابزار سیستم"
 
 msgid "Component"
 msgstr "جزء"
+
+msgid "for all users"
+msgstr "برای همهٔ کاربران"
+
+msgid "for this user only"
+msgstr "فقط برای این کاربر"
 
 msgid "Search applications"
 msgstr "جستجوی برنامه‌ها"
@@ -1050,6 +1133,13 @@ msgstr "منبع رسمی Flatpak غیرفعال است، وجود ندارد، 
 msgid ""
 "An app or runtime would come from a Flatpak source outside the official list."
 msgstr "یک برنامه یا زمان اجرا از منبعی Flatpak خارج از فهرست رسمی خواهد آمد."
+
+msgid "Unknown built-in Flatpak source."
+msgstr "منبع داخلی Flatpak ناشناخته است."
+
+msgid ""
+"The personal Flatpak source is disabled or differs from the shipped source."
+msgstr "منبع Flatpak شخصی غیرفعال است یا با منبع ارائه‌شده تفاوت دارد."
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "ارجاع Flatpak از یک نشانی مخزن پشتیبانی‌نشده استفاده می‌کند."

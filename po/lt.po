@@ -68,7 +68,9 @@ msgstr "parduotuvės atnaujinimo pagalbinės programos paleidimas"
 msgid ""
 "The store's refresh helper stopped before it finished. Its own output says "
 "what it was fetching."
-msgstr "Parduotuvės atnaujinimo pagalbinė programa sustojo nebaigusi. Jos pačios išvestis rodo, ką ji tuo metu siuntėsi."
+msgstr ""
+"Parduotuvės atnaujinimo pagalbinė programa sustojo nebaigusi. Jos pačios "
+"išvestis rodo, ką ji tuo metu siuntėsi."
 
 msgid "Nothing happened."
 msgstr "Nieko neįvyko."
@@ -103,7 +105,9 @@ msgstr "Alpine nepavyko patvirtinti pakuotės parašo."
 
 msgid ""
 "The bus would not say who is asking, so the refresh cannot run as anybody."
-msgstr "Magistralė nepasakė, kas prašo, todėl atnaujinimas negali vykti jokio naudotojo vardu."
+msgstr ""
+"Magistralė nepasakė, kas prašo, todėl atnaujinimas negali vykti jokio "
+"naudotojo vardu."
 
 msgid "The store's worker stopped while the job was running."
 msgstr "Parduotuvės procesas sustojo, kai darbas buvo vykdomas."
@@ -173,6 +177,10 @@ msgstr "grafikos įrašymas"
 
 msgid "publishing artwork"
 msgstr "grafikos skelbimas"
+
+#, rust-format
+msgid "Estimated download including dependencies: {size}"
+msgstr "Apytikslis atsisiuntimas su priklausomybėmis: {size}"
 
 msgid "Tasks"
 msgstr "Užduotys"
@@ -377,13 +385,13 @@ msgstr ""
 #, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
-"Install for {location}\n"
+"Install {location}\n"
 "\n"
 "The install may add this repository:\n"
 "{url}"
 msgstr ""
 "Flatpak šaka {branch}\n"
-"Įdiegti: {location}\n"
+"Įdiegti {location}\n"
 "\n"
 "Diegimo metu gali būti pridėta ši saugykla:\n"
 "{url}"
@@ -480,6 +488,12 @@ msgstr "Atnaujinkite, kad katalogas būtų sukurtas."
 msgid "Apps and Packages"
 msgstr "Programos ir paketai"
 
+msgid "Fewer categories"
+msgstr "Mažiau kategorijų"
+
+msgid "More categories"
+msgstr "Daugiau kategorijų"
+
 msgid "Search installed software"
 msgstr "Ieškoti įdiegtos programinės įrangos"
 
@@ -508,6 +522,12 @@ msgstr "Pašalinti"
 msgid "Another change is still running."
 msgstr "Vis dar vykdomas kitas pakeitimas."
 
+msgid "Add this Flatpak source for your user account before installing."
+msgstr "Prieš diegdami pridėkite šį Flatpak šaltinį savo naudotojo paskyrai."
+
+msgid "Updating everything"
+msgstr "Atnaujinama viskas"
+
 #, rust-format
 msgid "Packages: {reason}"
 msgstr "Paketai: {reason}"
@@ -533,6 +553,9 @@ msgstr "flatpak: {reason}"
 msgid "Something else is still running."
 msgstr "Vis dar vyksta kita veikla."
 
+msgid "Refreshing the catalogue"
+msgstr "Katalogo atnaujinimas"
+
 #, rust-format
 msgid "Adding {url}"
 msgstr "Pridedama {url}"
@@ -552,6 +575,14 @@ msgstr "Šalinama {name}"
 #, rust-format
 msgid "{name} removed from your own installation"
 msgstr "{name} pašalinta iš jūsų asmeninės diegties"
+
+#, rust-format
+msgid "Enabling {url}"
+msgstr "Įjungiamas {url}"
+
+#, rust-format
+msgid "Disabling {url}"
+msgstr "Išjungiamas {url}"
 
 msgid "Could not save preferences."
 msgstr "Nepavyko išsaugoti nustatymų."
@@ -613,6 +644,50 @@ msgstr "Sistema"
 
 msgid "Sound and video"
 msgstr "Garso ir vaizdo"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Updating"
+msgstr "Atnaujinimas"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Removing"
+msgstr "Šalinama"
+
+#, rust-format
+msgid "Installing {name} for this user only"
+msgstr "Diegiama {name} tik šiam naudotojui"
+
+#, rust-format
+msgid "Updating {name}"
+msgstr "Atnaujinama {name}"
+
+#, rust-format
+msgid "Updating {name} for this user only"
+msgstr "Atnaujinama {name} tik šiam naudotojui"
+
+#, rust-format
+msgid "Removing {name} for this user only"
+msgstr "Šalinama {name} tik šiam naudotojui"
+
+#, rust-format
+msgid "{name} installed for this user only"
+msgstr "{name} įdiegta tik šiam naudotojui"
+
+#, rust-format
+msgid "{name} updated"
+msgstr "{name} atnaujinta"
+
+#, rust-format
+msgid "{name} updated for this user only"
+msgstr "{name} atnaujinta tik šiam naudotojui"
+
+#, rust-format
+msgid "{name} removed"
+msgstr "{name} pašalinta"
+
+#, rust-format
+msgid "{name} removed for this user only"
+msgstr "{name} pašalinta tik šiam naudotojui"
 
 #, rust-format
 msgid "The catalogue could not be updated. {reason}"
@@ -916,8 +991,10 @@ msgid "version {version} · {size} to download · {origin}"
 msgstr "versija {version} · atsisiųsti {size} · {origin}"
 
 #, rust-format
-msgid "version {version} · {size} to download · {origin} · {scope}"
-msgstr "versija {version} · atsisiųsti {size} · {origin} · {scope}"
+msgid ""
+"version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
+"add to the download."
+msgstr "versija {version} · {size} programai · {origin} · {scope}. Vykdymo aplinkos gali padidinti atsisiuntimą."
 
 #, rust-format
 msgid ""
@@ -935,6 +1012,12 @@ msgstr "Sistemos įrankis"
 
 msgid "Component"
 msgstr "Komponentas"
+
+msgid "for all users"
+msgstr "visiems naudotojams"
+
+msgid "for this user only"
+msgstr "tik šiam naudotojui"
 
 msgid "Search applications"
 msgstr "Ieškoti programų"
@@ -1065,6 +1148,13 @@ msgid ""
 msgstr ""
 "Programa arba vykdymo aplinka bus gauta iš Flatpak šaltinio, esančio ne "
 "oficialiame sąraše."
+
+msgid "Unknown built-in Flatpak source."
+msgstr "Nežinomas integruotas Flatpak šaltinis."
+
+msgid ""
+"The personal Flatpak source is disabled or differs from the shipped source."
+msgstr "Asmeninis Flatpak šaltinis išjungtas arba skiriasi nuo supakuoto šaltinio."
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "Flatpak nuoroda naudoja nepalaikomą saugyklos URL."

@@ -797,11 +797,12 @@ impl Store {
             self.categories.append(category_item(id));
         }
         if ids.len() > 6 {
-            self.categories.append(adw::SidebarItem::new(if expanded {
-                "Fewer categories"
-            } else {
-                "More categories"
-            }));
+            self.categories
+                .append(adw::SidebarItem::new(&crate::tr(if expanded {
+                    mark("Fewer categories")
+                } else {
+                    mark("More categories")
+                })));
             if expanded {
                 for id in ids.iter().skip(6) {
                     self.categories.append(category_item(id));
@@ -1206,7 +1207,7 @@ impl Store {
         let system = self.system.borrow().clone();
         let weak = self.weak.clone();
         self.jobs.run(
-            "Updating everything",
+            mark("Updating everything"),
             move |sink| {
                 let mut words = Vec::new();
                 let apk = helper_said(system.call(&Call::UpdateAll { kind: "apk" }));
@@ -1274,7 +1275,7 @@ impl Store {
         let worker_side = Arc::clone(&carried);
         let page_side = Arc::clone(&carried);
         self.jobs.run(
-            "Refreshing the catalogue",
+            mark("Refreshing the catalogue"),
             move |mut progress| {
                 let report = refresh::run_with_progress(|step| progress.send(Event::Words(step)))?;
                 let words = report.summary();
@@ -1408,8 +1409,14 @@ impl Store {
         let weak = self.weak.clone();
         let system = self.system.borrow().clone();
         let url = url.to_string();
+        let toggle = crate::tr(if enabled {
+            mark("Enabling {url}")
+        } else {
+            mark("Disabling {url}")
+        })
+        .replace("{url}", &url);
         self.jobs.run(
-            &format!("{} {url}", if enabled { "Enabling" } else { "Disabling" }),
+            &toggle,
             move |_| {
                 let operation = if enabled {
                     Repository::Enable
@@ -1851,22 +1858,23 @@ impl Action {
     /// The one word the application page shows while this change runs.
     fn caption(self) -> String {
         crate::tr(match self {
-            Self::Install => "Installing",
-            Self::Update => "Updating",
-            Self::Remove => "Removing",
+            Self::Install => mark("Installing"),
+            Self::Update => mark("Updating"),
+            Self::Remove => mark("Removing"),
         })
     }
 
     /// What the job strip says while this change runs. The whole sentence is the
-    /// message, so a language that puts the application's name first can.
+    /// message, so a language that puts the application's name first can. The frames
+    /// sit in a `match`, which no `-k` reaches, so each carries the module's marker.
     fn title(self, name: &str, user_only: bool) -> String {
         let frame = match (self, user_only) {
-            (Self::Install, false) => "Installing {name}",
-            (Self::Install, true) => "Installing {name} for this user only",
-            (Self::Update, false) => "Updating {name}",
-            (Self::Update, true) => "Updating {name} for this user only",
-            (Self::Remove, false) => "Removing {name}",
-            (Self::Remove, true) => "Removing {name} for this user only",
+            (Self::Install, false) => mark("Installing {name}"),
+            (Self::Install, true) => mark("Installing {name} for this user only"),
+            (Self::Update, false) => mark("Updating {name}"),
+            (Self::Update, true) => mark("Updating {name} for this user only"),
+            (Self::Remove, false) => mark("Removing {name}"),
+            (Self::Remove, true) => mark("Removing {name} for this user only"),
         };
         crate::tr(frame).replace("{name}", name)
     }
@@ -1874,12 +1882,12 @@ impl Action {
     /// The same sentence once the change is done, which is what the confirmation says.
     fn finished(self, name: &str, user_only: bool) -> String {
         let frame = match (self, user_only) {
-            (Self::Install, false) => "{name} installed",
-            (Self::Install, true) => "{name} installed for this user only",
-            (Self::Update, false) => "{name} updated",
-            (Self::Update, true) => "{name} updated for this user only",
-            (Self::Remove, false) => "{name} removed",
-            (Self::Remove, true) => "{name} removed for this user only",
+            (Self::Install, false) => mark("{name} installed"),
+            (Self::Install, true) => mark("{name} installed for this user only"),
+            (Self::Update, false) => mark("{name} updated"),
+            (Self::Update, true) => mark("{name} updated for this user only"),
+            (Self::Remove, false) => mark("{name} removed"),
+            (Self::Remove, true) => mark("{name} removed for this user only"),
         };
         crate::tr(frame).replace("{name}", name)
     }

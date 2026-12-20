@@ -67,7 +67,9 @@ msgstr "aviada de l'auxiliar d'actualizacion de la tenda"
 msgid ""
 "The store's refresh helper stopped before it finished. Its own output says "
 "what it was fetching."
-msgstr "L'auxiliar d'actualizacion de la tenda s'es aturat abans d'acabar. Sa sortida pròpria indica çò que recuperava."
+msgstr ""
+"L'auxiliar d'actualizacion de la tenda s'es aturat abans d'acabar. Sa "
+"sortida pròpria indica çò que recuperava."
 
 msgid "Nothing happened."
 msgstr "Res s’es pas passat."
@@ -102,7 +104,9 @@ msgstr "Alpine a pas pogut verificar la firma del paquet."
 
 msgid ""
 "The bus would not say who is asking, so the refresh cannot run as anybody."
-msgstr "Lo bus a pas volgut dire qual demanda, per aquò l'actualizacion pòt pas s'executar coma qualquesun."
+msgstr ""
+"Lo bus a pas volgut dire qual demanda, per aquò l'actualizacion pòt pas "
+"s'executar coma qualquesun."
 
 msgid "The store's worker stopped while the job was running."
 msgstr "Lo processus de la tenda s'es aturat mentre lo trabalh corriá."
@@ -171,6 +175,10 @@ msgstr "escritura de las illustracions"
 
 msgid "publishing artwork"
 msgstr "publicacion de las illustracions"
+
+#, rust-format
+msgid "Estimated download including dependencies: {size}"
+msgstr "Descargament estimat, dependéncias inclusas: {size}"
 
 msgid "Tasks"
 msgstr "Tasques"
@@ -374,15 +382,15 @@ msgstr ""
 #, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
-"Install for {location}\n"
+"Install {location}\n"
 "\n"
 "The install may add this repository:\n"
 "{url}"
 msgstr ""
 "Branca Flatpak {branch}\n"
-"Installar per {location}\n"
+"Installar {location}\n"
 "\n"
-"L'installacion pòu ajustar aqueste depaus :\n"
+"L'installacion pòu ajustar aqueste repositori :\n"
 "{url}"
 
 #, rust-format
@@ -484,6 +492,12 @@ msgstr "Actualizatz per construir lo catalog."
 msgid "Apps and Packages"
 msgstr "Aplicacions i paquets"
 
+msgid "Fewer categories"
+msgstr "Mens de categorias"
+
+msgid "More categories"
+msgstr "Mai de categorias"
+
 msgid "Search installed software"
 msgstr "Cercar de logicials installats"
 
@@ -513,6 +527,12 @@ msgstr "Suprimir"
 msgid "Another change is still running."
 msgstr "Un altre canvi encara està en curs."
 
+msgid "Add this Flatpak source for your user account before installing."
+msgstr "Apondètz aquesta font Flatpak per vòstre compte d'utilizaire abans d'installar."
+
+msgid "Updating everything"
+msgstr "Actualizacion de tot"
+
 #, rust-format
 msgid "Packages: {reason}"
 msgstr "Paquets : {reason}"
@@ -536,6 +556,9 @@ msgstr "flatpak : {reason}"
 msgid "Something else is still running."
 msgstr "Altra cosa encara està en curs."
 
+msgid "Refreshing the catalogue"
+msgstr "Actualizacion del catalog"
+
 #, rust-format
 msgid "Adding {url}"
 msgstr "Apondon de {url}"
@@ -555,6 +578,14 @@ msgstr "Suppression de {name}"
 #, rust-format
 msgid "{name} removed from your own installation"
 msgstr "{name} suprimit de vòstra installacion personala"
+
+#, rust-format
+msgid "Enabling {url}"
+msgstr "Activacion de {url}"
+
+#, rust-format
+msgid "Disabling {url}"
+msgstr "Desactivacion de {url}"
 
 msgid "Could not save preferences."
 msgstr "No s'han pogut guardar les preferències."
@@ -615,6 +646,50 @@ msgstr "Sistèma"
 
 msgid "Sound and video"
 msgstr "Son e vídeo"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Updating"
+msgstr "Actualizacion"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Removing"
+msgstr "Suppression"
+
+#, rust-format
+msgid "Installing {name} for this user only"
+msgstr "Instal·lant {name} per aqueste utilizaire sol"
+
+#, rust-format
+msgid "Updating {name}"
+msgstr "Actualizacion de {name}"
+
+#, rust-format
+msgid "Updating {name} for this user only"
+msgstr "Actualizacion de {name} per aqueste utilizaire sol"
+
+#, rust-format
+msgid "Removing {name} for this user only"
+msgstr "Suppression de {name} per aqueste utilizaire sol"
+
+#, rust-format
+msgid "{name} installed for this user only"
+msgstr "{name} instal·lat per aqueste utilizaire sol"
+
+#, rust-format
+msgid "{name} updated"
+msgstr "{name} actualizat"
+
+#, rust-format
+msgid "{name} updated for this user only"
+msgstr "{name} actualizat per aqueste utilizaire sol"
+
+#, rust-format
+msgid "{name} removed"
+msgstr "{name} suprimit"
+
+#, rust-format
+msgid "{name} removed for this user only"
+msgstr "{name} suprimit per aqueste utilizaire sol"
 
 #, rust-format
 msgid "The catalogue could not be updated. {reason}"
@@ -916,8 +991,10 @@ msgid "version {version} · {size} to download · {origin}"
 msgstr "version {version} · {size} de telecargar · {origin}"
 
 #, rust-format
-msgid "version {version} · {size} to download · {origin} · {scope}"
-msgstr "version {version} · {size} de telecargar · {origin} · {scope}"
+msgid ""
+"version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
+"add to the download."
+msgstr "version {version} · {size} per l'aplicacion · {origin} · {scope}. Los entorns d'execucion se pòdon ajustar al descargament."
 
 #, rust-format
 msgid ""
@@ -936,6 +1013,12 @@ msgstr "Aisina de sèrve"
 
 msgid "Component"
 msgstr "Compausant"
+
+msgid "for all users"
+msgstr "per totes los utilizaires"
+
+msgid "for this user only"
+msgstr "per aqueste utilizaire sol"
 
 msgid "Search applications"
 msgstr "Cerca aplicacions"
@@ -1065,6 +1148,13 @@ msgid ""
 msgstr ""
 "Una aplicacion o un runtime vendriá d'una font Flatpak fòra de la lista "
 "oficiala."
+
+msgid "Unknown built-in Flatpak source."
+msgstr "Font Flatpak integrada desconeguda."
+
+msgid ""
+"The personal Flatpak source is disabled or differs from the shipped source."
+msgstr "La font Flatpak personala es desactivada o diferís de la font incluida."
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "La referéncia Flatpak utiliza una URL de depaus pas presa en carga."

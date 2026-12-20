@@ -64,7 +64,9 @@ msgstr "ཚོང་ཁང་གི་ཡར་སྤེལ་རོགས་ས
 msgid ""
 "The store's refresh helper stopped before it finished. Its own output says "
 "what it was fetching."
-msgstr "ཚོང་ཁང་གི་ཡར་སྤེལ་རོགས་སྦྱོར་དེ་མཇུག་མ་རྫོགས་གོང་འགག་སོང་། དེའི་རང་གི་ཕྱི་འདྲེན་ནང་ཅི་མངག་ལེན་བྱེད་བཞིན་ཡོད་པ་གསལ་འདུག།"
+msgstr ""
+"ཚོང་ཁང་གི་ཡར་སྤེལ་རོགས་སྦྱོར་དེ་མཇུག་མ་རྫོགས་གོང་འགག་སོང་། དེའི་རང་གི་ཕྱི་འདྲེན་ནང་ཅི་མངག་ལེན་བྱེད་"
+"བཞིན་ཡོད་པ་གསལ་འདུག།"
 
 msgid "Nothing happened."
 msgstr "ཅི་ཡང་མ་བྱུང་།"
@@ -115,7 +117,8 @@ msgid ""
 "  -V, --version        Show the version\n"
 "      --show ID        Open the page of one application\n"
 "      --install ID     Open that page and install the application\n"
-msgstr "སྤྱོད་སྟངས། uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+msgstr ""
+"སྤྱོད་སྟངས། uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
 
 #, rust-format
 msgid "This store shows one application at a time, so {list} was left closed."
@@ -151,6 +154,10 @@ msgstr "བརྙན་རིས་འབྲི་བཞིན་ཡོད"
 
 msgid "publishing artwork"
 msgstr "བརྙན་རིས་པར་འགྲེམས་བཞིན་ཡོད"
+
+#, rust-format
+msgid "Estimated download including dependencies: {size}"
+msgstr "བརྟེན་དགོས་པ་ཚུད་པའི་ཕབ་ལེན་ཚད་རྩིས། {size}"
 
 msgid "Tasks"
 msgstr "ལས་འགན་"
@@ -350,15 +357,15 @@ msgstr ""
 #, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
-"Install for {location}\n"
+"Install {location}\n"
 "\n"
 "The install may add this repository:\n"
 "{url}"
 msgstr ""
-"Flatpak ཡན་ལག {branch}\n"
-"{location} ལ་སྒྲིག་འགོད\n"
+"Flatpak ཡན་ལག་ {branch}\n"
+"སྒྲིག་འཇུག {location}\n"
 "\n"
-"སྒྲིག་འགོད་ཀྱིས་མཛོད་འདི་ཁ་སྣོན་བྱེད་སྲིད།\n"
+"སྒྲིག་འཇུག་གིས་མཛོད་འདི་ཁ་སྣོན་བྱེད་སྲིད:\n"
 "{url}"
 
 #, rust-format
@@ -449,6 +456,12 @@ msgstr "དཀར་ཆག་བསྐྲུན་ཆེད་གསར་བས
 msgid "Apps and Packages"
 msgstr "ཉེར་སྤྱོད་དང་ཆ་ལག"
 
+msgid "Fewer categories"
+msgstr "སྣ་ཁ་ཉུང་བ།"
+
+msgid "More categories"
+msgstr "སྣ་ཁ་མང་བ།"
+
 msgid "Search installed software"
 msgstr "སྒྲིག་འཇུག་བྱས་ཟིན་པའི་མཉེན་འགྱུར་འཚོལ"
 
@@ -477,6 +490,12 @@ msgstr "འདོར་བ"
 msgid "Another change is still running."
 msgstr "གྱུར་བ་གཞན་པ་ད་དུང་འཁོར་བཞིན་ཡོད།"
 
+msgid "Add this Flatpak source for your user account before installing."
+msgstr "མ་སྒྲིག་གོང་ལ་ཁྱེད་ཀྱི་སྤྱོད་མཁན་རྩིས་ཐོར་ Flatpak འབྱུང་ཁུངས་འདི་ཁ་སྣོན་བྱོས།"
+
+msgid "Updating everything"
+msgstr "ཚང་མ་གསར་སྒྱུར་བཞིན་པ།"
+
 #, rust-format
 msgid "Packages: {reason}"
 msgstr "ཐུམ་བུ་རྣམས། {reason}"
@@ -500,6 +519,9 @@ msgstr "flatpak: {reason}"
 msgid "Something else is still running."
 msgstr "སྙིང་པ་གཞན་པ་ད་དུང་འཁོར་བཞིན་ཡོད།"
 
+msgid "Refreshing the catalogue"
+msgstr "དཀར་ཆག་གསར་སྒྱུར་བཞིན་པ།"
+
 #, rust-format
 msgid "Adding {url}"
 msgstr "{url} ཁ་སྣོན་བཞིན་པ"
@@ -519,6 +541,14 @@ msgstr "{name} ཕྱིར་འཐེན་བཞིན་པ"
 #, rust-format
 msgid "{name} removed from your own installation"
 msgstr "{name} ཁྱེད་རང་གི་སྒྲིག་འགོད་ལས་ཕྱིར་འཐེན་ཟིན"
+
+#, rust-format
+msgid "Enabling {url}"
+msgstr "{url} སྒོ་འབྱེད་བཞིན་པ།"
+
+#, rust-format
+msgid "Disabling {url}"
+msgstr "{url} སྒོ་རྒྱག་བཞིན་པ།"
 
 msgid "Could not save preferences."
 msgstr "སྔོན་འདེམས་གཞི་གྲངས་ཉར་མ་ཐུབ།"
@@ -574,6 +604,49 @@ msgstr "མ་ལག"
 
 msgid "Sound and video"
 msgstr "ສຽງ་དང་བརྙན"
+
+msgid "Updating"
+msgstr "ཨར་ཌུལ་བྱེད་བཞིན།"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Removing"
+msgstr "འདོར་བཞིན་པ།"
+
+#, rust-format
+msgid "Installing {name} for this user only"
+msgstr "{name} སྤྱོད་མཁན་འདི་ཁོ་ནར་སྒྲིག་བཞིན་པ།"
+
+#, rust-format
+msgid "Updating {name}"
+msgstr "{name} གསར་སྒྱུར་བཞིན་པ།"
+
+#, rust-format
+msgid "Updating {name} for this user only"
+msgstr "{name} སྤྱོད་མཁན་འདི་ཁོ་ནར་གསར་སྒྱུར་བཞིན་པ།"
+
+#, rust-format
+msgid "Removing {name} for this user only"
+msgstr "{name} སྤྱོད་མཁན་འདི་ཁོ་ནའི་ཆེད་དུ་འདོར་བཞིན་པ།"
+
+#, rust-format
+msgid "{name} installed for this user only"
+msgstr "{name} སྤྱོད་མཁན་འདི་ཁོ་ནར་སྒྲིག་ཟིན།"
+
+#, rust-format
+msgid "{name} updated"
+msgstr "{name} གསར་སྒྱུར་ཟིན།"
+
+#, rust-format
+msgid "{name} updated for this user only"
+msgstr "{name} སྤྱོད་མཁན་འདི་ཁོ་ནར་གསར་སྒྱུར་ཟིན།"
+
+#, rust-format
+msgid "{name} removed"
+msgstr "{name} འདོར་ཟིན།"
+
+#, rust-format
+msgid "{name} removed for this user only"
+msgstr "{name} སྤྱོད་མཁན་འདི་ཁོ་ནར་འདོར་ཟིན།"
 
 #, rust-format
 msgid "The catalogue could not be updated. {reason}"
@@ -852,8 +925,10 @@ msgid "version {version} · {size} to download · {origin}"
 msgstr "པར་གཞི {version} · {size} མངག་ལེན · {origin}"
 
 #, rust-format
-msgid "version {version} · {size} to download · {origin} · {scope}"
-msgstr "པར་གཞི {version} · {size} མངག་ལེན · {origin} · {scope}"
+msgid ""
+"version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
+"add to the download."
+msgstr "པར་གཞི་ {version} · ཉེར་སྤྱོད་ཆེད་དུ་ {size} · {origin} · {scope}། ལས་འཁོར་ཁོར་ཡུག་གིས་ཕབ་ལེན་ཚད་སྣོན་སྲིད།"
 
 #, rust-format
 msgid ""
@@ -869,6 +944,12 @@ msgstr "མ་ལག་གི་རོགས་ཆས"
 
 msgid "Component"
 msgstr "ཆ་ཤས"
+
+msgid "for all users"
+msgstr "སྤྱོད་མཁན་ཚང་མའི་ཆེད་དུ"
+
+msgid "for this user only"
+msgstr "སྤྱོད་མཁན་འདི་ཁོ་ནའི་ཆེད་དུ"
 
 msgid "Search applications"
 msgstr "ཉེར་སྤྱོད་འཚོལ་བཤེར"
@@ -992,6 +1073,13 @@ msgid ""
 "An app or runtime would come from a Flatpak source outside the official list."
 msgstr "ཉེར་སྤྱོད་ཡང་ན་འཁོར་སྟེགས་ཤིག་ཐོབ་ཐང་སྙིགས་དེབ་ཕྱི་རོལ་གྱི་Flatpak ཁུངས་ནས་ཡོང་།"
 
+msgid "Unknown built-in Flatpak source."
+msgstr "ནང་འཇུག་བྱས་པའི་ Flatpak འབྱུང་ཁུངས་མི་ཤེས།"
+
+msgid ""
+"The personal Flatpak source is disabled or differs from the shipped source."
+msgstr "རང་དབང་གི་ Flatpak འབྱུང་ཁུངས་སྒོ་བརྒྱབ་པའམ་མཉམ་སྦྱར་འབྱུང་ཁུངས་དང་མི་མཐུན།"
+
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "Flatpak ཡིག་ལྟེ་བས་མི་རྒྱབ་སྐྱོར་མའི་མཛོད་URL སྤྱོད་བཞིན་ཡོད།"
 
@@ -1069,7 +1157,10 @@ msgid ""
 "from. An application offered by more than one source is one entry with a "
 "choice of where to take it, and the entry says which source it would use and "
 "why."
-msgstr "མཛོད་གང་ནས་ཡང་རུང་། ཆས་འདིའི་སྟེང་བཀོད་ཆོག་པའི་ཐོ་གཅིག་ཏུ་བསྡུས། འབྱུང་ཁུངས་མང་པོས་མཁོ་འདོན་པའི་ཉེར་སྤྱོད་ལ་ཚིག་ཐོ་གཅིག་དང་། གང་ནས་ལེན་མིན་གྱི་གདམ་ག འབྱུང་ཁུངས་གང་བེད་སྤྱོད་ཀྱི་ཡོད་པ་དང་དེའི་རྒྱུ་མཚན་ཡང་འགོད།"
+msgstr ""
+"མཛོད་གང་ནས་ཡང་རུང་། ཆས་འདིའི་སྟེང་བཀོད་ཆོག་པའི་ཐོ་གཅིག་ཏུ་བསྡུས། འབྱུང་ཁུངས་མང་པོས་མཁོ་འདོན་པའི་"
+"ཉེར་སྤྱོད་ལ་ཚིག་ཐོ་གཅིག་དང་། གང་ནས་ལེན་མིན་གྱི་གདམ་ག འབྱུང་ཁུངས་གང་བེད་སྤྱོད་ཀྱི་ཡོད་པ་དང་དེའི་རྒྱུ་"
+"མཚན་ཡང་འགོད།"
 
 msgid ""
 "The store answers appstream:// links. A link naming a component id, from a "

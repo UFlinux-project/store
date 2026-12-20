@@ -64,7 +64,9 @@ msgstr "د پلورنځي د تازه کولو مرستندوی پیل کول"
 msgid ""
 "The store's refresh helper stopped before it finished. Its own output says "
 "what it was fetching."
-msgstr "د پلورنځي د تازه کولو مرستندوی له پای ته رسېدو مخکې ودرېد. د هغه خپل وتنی وايي چې کوم څه راوړل کېدل."
+msgstr ""
+"د پلورنځي د تازه کولو مرستندوی له پای ته رسېدو مخکې ودرېد. د هغه خپل وتنی "
+"وايي چې کوم څه راوړل کېدل."
 
 msgid "Nothing happened."
 msgstr "هېڅ ونه شول."
@@ -99,7 +101,8 @@ msgstr "Alpine د پیکج لاسلیک ونه شوای تاییدول."
 
 msgid ""
 "The bus would not say who is asking, so the refresh cannot run as anybody."
-msgstr "بس و نه ویل چې څوک غوښتنه کوي، نو تازه کول د هیڅ چا په توګه نشي ترسره کېدای."
+msgstr ""
+"بس و نه ویل چې څوک غوښتنه کوي، نو تازه کول د هیڅ چا په توګه نشي ترسره کېدای."
 
 msgid "The store's worker stopped while the job was running."
 msgstr "د پلورنځي وړونکی د دندې د ترسره کېدو پر مهال ودرېد."
@@ -166,6 +169,10 @@ msgstr "د انځورونو لیکل"
 
 msgid "publishing artwork"
 msgstr "د انځورونو خپرول"
+
+#, rust-format
+msgid "Estimated download including dependencies: {size}"
+msgstr "د اړوندو کڅوړو په ګډون د ښکته کولو اټکلي کچ: {size}"
 
 msgid "Tasks"
 msgstr "دندې"
@@ -366,15 +373,15 @@ msgstr ""
 #, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
-"Install for {location}\n"
+"Install {location}\n"
 "\n"
 "The install may add this repository:\n"
 "{url}"
 msgstr ""
 "د Flatpak څانګه {branch}\n"
-"د {location} لپاره ولګوئ\n"
+"{location} ولګوه\n"
 "\n"
-"لګول ښايي دا زېرمتون ورزیات کړي:\n"
+"نصب کېدای شي دا زېرمتون ورزیات کړي:\n"
 "{url}"
 
 #, rust-format
@@ -465,6 +472,12 @@ msgstr "تازه کړه ترڅو کټلاګ جوړ شي."
 msgid "Apps and Packages"
 msgstr "اپلیکیشنونه او پیکیجونه"
 
+msgid "Fewer categories"
+msgstr "لږې کټګورۍ"
+
+msgid "More categories"
+msgstr "ډېرې کټګورۍ"
+
 msgid "Search installed software"
 msgstr "د نصب شویو پروګرامونو لټون"
 
@@ -493,6 +506,12 @@ msgstr "ړنګول"
 msgid "Another change is still running."
 msgstr "بل بدلون لا هم روان دی."
 
+msgid "Add this Flatpak source for your user account before installing."
+msgstr "له نصبولو مخکې دا Flatpak سرچینه خپل کارن حساب ته ورزیاته کړئ."
+
+msgid "Updating everything"
+msgstr "هرڅه تازه کېږي"
+
 #, rust-format
 msgid "Packages: {reason}"
 msgstr "بستې: {reason}"
@@ -517,6 +536,9 @@ msgstr "flatpak: {reason}"
 msgid "Something else is still running."
 msgstr "بل څه لا هم روان دی."
 
+msgid "Refreshing the catalogue"
+msgstr "کتلاګ تازه کېږي"
+
 #, rust-format
 msgid "Adding {url}"
 msgstr "{url} ورزیاتېږي"
@@ -536,6 +558,14 @@ msgstr "{name} لرې کېږي"
 #, rust-format
 msgid "{name} removed from your own installation"
 msgstr "{name} ستاسو له خپل نصب څخه لرې شو"
+
+#, rust-format
+msgid "Enabling {url}"
+msgstr "{url} فعال کېږي"
+
+#, rust-format
+msgid "Disabling {url}"
+msgstr "{url} غیرفعال کېږي"
 
 msgid "Could not save preferences."
 msgstr "ترجیحات نشو خوندي کولای."
@@ -592,6 +622,49 @@ msgstr "سیستم"
 
 msgid "Sound and video"
 msgstr "غږ او ویډیو"
+
+msgid "Updating"
+msgstr "تازه کول"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Removing"
+msgstr "لرې کول"
+
+#, rust-format
+msgid "Installing {name} for this user only"
+msgstr "یوازې د دې کارن لپاره {name} نصبېږي"
+
+#, rust-format
+msgid "Updating {name}"
+msgstr "{name} تازه کېږي"
+
+#, rust-format
+msgid "Updating {name} for this user only"
+msgstr "یوازې د دې کارن لپاره {name} تازه کېږي"
+
+#, rust-format
+msgid "Removing {name} for this user only"
+msgstr "یوازې د دې کارن لپاره {name} لرې کېږي"
+
+#, rust-format
+msgid "{name} installed for this user only"
+msgstr "{name} یوازې د دې کارن لپاره نصب شو"
+
+#, rust-format
+msgid "{name} updated"
+msgstr "{name} تازه شو"
+
+#, rust-format
+msgid "{name} updated for this user only"
+msgstr "{name} یوازې د دې کارن لپاره تازه شو"
+
+#, rust-format
+msgid "{name} removed"
+msgstr "{name} لرې شو"
+
+#, rust-format
+msgid "{name} removed for this user only"
+msgstr "{name} یوازې د دې کارن لپاره لرې شو"
 
 #, rust-format
 msgid "The catalogue could not be updated. {reason}"
@@ -880,8 +953,10 @@ msgid "version {version} · {size} to download · {origin}"
 msgstr "نسخه {version} · د ښکته کولو لپاره {size} · {origin}"
 
 #, rust-format
-msgid "version {version} · {size} to download · {origin} · {scope}"
-msgstr "نسخه {version} · د ښکته کولو لپاره {size} · {origin} · {scope}"
+msgid ""
+"version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
+"add to the download."
+msgstr "نسخه {version} · د کاریال لپاره {size} · {origin} · {scope}. د چلولو چاپېریالونه کېدای شي ډاونلوډ زیات کړي."
 
 #, rust-format
 msgid ""
@@ -897,6 +972,12 @@ msgstr "د سیستم وسیله"
 
 msgid "Component"
 msgstr "کومپوننټ"
+
+msgid "for all users"
+msgstr "د ټولو کاروونکو لپاره"
+
+msgid "for this user only"
+msgstr "یوازې د دې کارن لپاره"
 
 msgid "Search applications"
 msgstr "اپلیکیشنونه ولټوه"
@@ -1022,6 +1103,13 @@ msgstr "رسمي Flatpak سرچینه غیر فعاله ده، شتون نلري
 msgid ""
 "An app or runtime would come from a Flatpak source outside the official list."
 msgstr "یو اپ یا رنټایم به د رسمي لړلیک څخه بهرې Flatpak سرچینې څخه راځي."
+
+msgid "Unknown built-in Flatpak source."
+msgstr "دننه جوړ شوی Flatpak سرچینه نامعلومه ده."
+
+msgid ""
+"The personal Flatpak source is disabled or differs from the shipped source."
+msgstr "د شخصي Flatpak سرچینه بنده ده یا له ورکړل شوې سرچینې سره توپیر لري."
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "Flatpak مرجع د ریپوزیټري داسې URL کاروي چې ملاتړ یې نه کېږي."

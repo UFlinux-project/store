@@ -64,7 +64,8 @@ msgstr "ဆိုင်၏ ပြန်လည်စစ်သည့် အကူ�
 msgid ""
 "The store's refresh helper stopped before it finished. Its own output says "
 "what it was fetching."
-msgstr "ဆိုင်၏ ပြန်လည်စစ်သည့် အကူသည် မပြီးဆုံးမီ ရပ်တန့်သွားသည်။ ၎င်း၏ ကိုယ်ပိုင်အထွက်က ၎င်း ဘာကို ရယူနေကြောင်း ပြသသည်။"
+msgstr ""
+"ဆိုင်၏ ပြန်လည်စစ်သည့် အကူသည် မပြီးဆုံးမီ ရပ်တန့်သွားသည်။ ၎င်း၏ ကိုယ်ပိုင်အထွက်က ၎င်း ဘာကို ရယူနေကြောင်း ပြသသည်။"
 
 msgid "Nothing happened."
 msgstr "ဘာမှ မဖြစ်ခဲ့ပါ။"
@@ -165,6 +166,10 @@ msgstr "ပုံရိပ် ရေးနေသည်"
 
 msgid "publishing artwork"
 msgstr "ပုံရိပ် ထုတ်ပြန်နေသည်"
+
+#, rust-format
+msgid "Estimated download including dependencies: {size}"
+msgstr "မှီခိုမှုများပါဝင်သော ခန့်မှန်းဒေါင်းလုဒ်အရွယ်အစား: {size}"
 
 msgid "Tasks"
 msgstr "လုပ်ငန်းတာဝန်များ"
@@ -364,15 +369,15 @@ msgstr ""
 #, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
-"Install for {location}\n"
+"Install {location}\n"
 "\n"
 "The install may add this repository:\n"
 "{url}"
 msgstr ""
-"Flatpak အကိုင်း {branch}\n"
-"{location} အတွက် တပ်ဆင်ရန်\n"
+"Flatpak ဘရန့်ချ် {branch}\n"
+"ထည့်သွင်းမည် {location}\n"
 "\n"
-"တပ်ဆင်မှုသည် ဤဂိုဒေါင်ကို ထည့်နိုင်သည်\n"
+"ထည့်သွင်းမှုသည် ဤရီပိုဇီတိုရီကို ပေါင်းထည့်နိုင်သည်:\n"
 "{url}"
 
 #, rust-format
@@ -464,6 +469,12 @@ msgstr "ကက်တလော့ခ် တည်ဆောက်ရန် ပြ�
 msgid "Apps and Packages"
 msgstr "အက်ပ်များနှင့် ပက်ကေ့ချ်များ"
 
+msgid "Fewer categories"
+msgstr "အမျိုးအစားနည်းနည်း"
+
+msgid "More categories"
+msgstr "အမျိုးအစားများ ပိုမိုပြရန်"
+
 msgid "Search installed software"
 msgstr "တပ်ဆင်ပြီးဆော့ဖ်ဝဲများ ရှာဖွေရန်"
 
@@ -490,6 +501,12 @@ msgstr "ဖယ်ရှားရန်"
 msgid "Another change is still running."
 msgstr "အခြားပြောင်းလဲမှုတစ်ခုသည် ဆက်လက်လည်ပတ်နေဆဲဖြစ်သည်။"
 
+msgid "Add this Flatpak source for your user account before installing."
+msgstr "မထည့်သွင်းမီ ဤ Flatpak အရင်းအမြစ်ကို သင့်အသုံးပြုသူအကောင့်သို့ ထည့်ပါ။"
+
+msgid "Updating everything"
+msgstr "အားလုံးကို အပ်ဒိတ်လုပ်နေသည်"
+
 #, rust-format
 msgid "Packages: {reason}"
 msgstr "ပက်ကေ့များ: {reason}"
@@ -513,6 +530,9 @@ msgstr "flatpak: {reason}"
 msgid "Something else is still running."
 msgstr "အခြားအရာတစ်ခုသည် ဆက်လက်လည်ပတ်နေဆဲဖြစ်သည်။"
 
+msgid "Refreshing the catalogue"
+msgstr "ကတ်တလောက်ကို အသစ်ပြန်ဖတ်နေသည်"
+
 #, rust-format
 msgid "Adding {url}"
 msgstr "{url} ကို ထည့်နေသည်"
@@ -532,6 +552,14 @@ msgstr "{name} ကို ဖယ်ရှားနေသည်"
 #, rust-format
 msgid "{name} removed from your own installation"
 msgstr "{name} ကို သင့်ကိုယ်ပိုင် တပ်ဆင်မှုမှ ဖယ်ရှားပြီး"
+
+#, rust-format
+msgid "Enabling {url}"
+msgstr "{url} ကို ဖွင့်နေသည်"
+
+#, rust-format
+msgid "Disabling {url}"
+msgstr "{url} ကို ပိတ်နေသည်"
 
 msgid "Could not save preferences."
 msgstr "ဦးစားပေးဆက်တင်များကို သိမ်းဆည်း၍မရပါ။"
@@ -588,6 +616,48 @@ msgstr "စနစ်ဆိုင်ရာ"
 
 msgid "Sound and video"
 msgstr "အသံနှင့် ဗီဒီယို"
+
+msgid "Updating"
+msgstr "အပ်ဒိတ်လုပ်ခြင်း"
+
+msgid "Removing"
+msgstr "ဖယ်ရှားနေသည်"
+
+#, rust-format
+msgid "Installing {name} for this user only"
+msgstr "{name} ကို ဤအသုံးပြုသူအတွက်သာ ထည့်သွင်းနေသည်"
+
+#, rust-format
+msgid "Updating {name}"
+msgstr "{name} ကို အပ်ဒိတ်လုပ်နေသည်"
+
+#, rust-format
+msgid "Updating {name} for this user only"
+msgstr "{name} ကို ဤအသုံးပြုသူအတွက်သာ အပ်ဒိတ်လုပ်နေသည်"
+
+#, rust-format
+msgid "Removing {name} for this user only"
+msgstr "{name} ကို ဤအသုံးပြုသူအတွက်သာ ဖယ်ရှားနေသည်"
+
+#, rust-format
+msgid "{name} installed for this user only"
+msgstr "{name} ကို ဤအသုံးပြုသူအတွက်သာ ထည့်သွင်းပြီးပါပြီ"
+
+#, rust-format
+msgid "{name} updated"
+msgstr "{name} ကို အပ်ဒိတ်လုပ်ပြီးပါပြီ"
+
+#, rust-format
+msgid "{name} updated for this user only"
+msgstr "{name} ကို ဤအသုံးပြုသူအတွက်သာ အပ်ဒိတ်လုပ်ပြီးပါပြီ"
+
+#, rust-format
+msgid "{name} removed"
+msgstr "{name} ကို ဖယ်ရှားပြီးပါပြီ"
+
+#, rust-format
+msgid "{name} removed for this user only"
+msgstr "{name} ကို ဤအသုံးပြုသူအတွက်သာ ဖယ်ရှားပြီးပါပြီ"
 
 #, rust-format
 msgid "The catalogue could not be updated. {reason}"
@@ -877,8 +947,10 @@ msgid "version {version} · {size} to download · {origin}"
 msgstr "ဗားရှင်း {version} · ဒေါင်းလုဒ် {size} · မူလ {origin}"
 
 #, rust-format
-msgid "version {version} · {size} to download · {origin} · {scope}"
-msgstr "ဗားရှင်း {version} · ဒေါင်းလုဒ် {size} · မူလ {origin} · {scope}"
+msgid ""
+"version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
+"add to the download."
+msgstr "ဗားရှင်း {version} · အက်ပ်အတွက် {size} · {origin} · {scope}။ လည်ပတ်ရေးစနစ်များကြောင့် ဒေါင်းလုဒ်ပိုကြီးနိုင်သည်။"
 
 #, rust-format
 msgid ""
@@ -895,6 +967,12 @@ msgstr "စနစ် ကိရိယာ"
 
 msgid "Component"
 msgstr "အစိတ်အပိုင်း"
+
+msgid "for all users"
+msgstr "အသုံးပြုသူအားလုံးအတွက်"
+
+msgid "for this user only"
+msgstr "ဤအသုံးပြုသူအတွက်သာ"
 
 msgid "Search applications"
 msgstr "အက်ပ်များကို ရှာပါ"
@@ -1017,6 +1095,13 @@ msgstr "တရားဝင် Flatpak အရင်းအမြစ် ပိတ�
 msgid ""
 "An app or runtime would come from a Flatpak source outside the official list."
 msgstr "အက်ပ် သို့မဟုတ် runtime သည် တရားဝင်စာရင်းပြင်ပ Flatpak အရင်းအမြစ်မှ လာမည်ဖြစ်သည်။"
+
+msgid "Unknown built-in Flatpak source."
+msgstr "ထည့်သွင်းပါရှိသော Flatpak အရင်းအမြစ်ကို မသိပါ။"
+
+msgid ""
+"The personal Flatpak source is disabled or differs from the shipped source."
+msgstr "ကိုယ်ပိုင် Flatpak အရင်းအမြစ်ကို ပိတ်ထားသည် သို့မဟုတ် ပေးထားသောအရင်းအမြစ်နှင့် ကွဲပြားသည်။"
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "ဤ Flatpak ရည်ညွှန်းချက်သည် မပံ့ပိုးသော ရီပိုဇီတိုရီ URL ကို သုံးသည်။"

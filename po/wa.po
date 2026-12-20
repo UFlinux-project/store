@@ -67,7 +67,9 @@ msgstr "enondaedje di l' aidant d' rafristchaedje do botike"
 msgid ""
 "The store's refresh helper stopped before it finished. Its own output says "
 "what it was fetching."
-msgstr "L' aidant d' rafristchaedje do botike a aresté divant d' fini. Çou k' i scrijheu lu-minme dit çou k' i prindeve."
+msgstr ""
+"L' aidant d' rafristchaedje do botike a aresté divant d' fini. Çou k' i "
+"scrijheu lu-minme dit çou k' i prindeve."
 
 msgid "Nothing happened."
 msgstr "I n' a rén arivé."
@@ -102,7 +104,9 @@ msgstr "Alpine n' a pu vérifier l' signature do paquet."
 
 msgid ""
 "The bus would not say who is asking, so the refresh cannot run as anybody."
-msgstr "Li bus n' a nén volou dire kî fwait l' dimande, adon li rafristchaedje ni pout nén esse enondé come kelconke uzeu."
+msgstr ""
+"Li bus n' a nén volou dire kî fwait l' dimande, adon li rafristchaedje ni "
+"pout nén esse enondé come kelconke uzeu."
 
 msgid "The store's worker stopped while the job was running."
 msgstr "Li processeu do botike a aresté e mitan di l' operåcion."
@@ -173,6 +177,10 @@ msgstr "scrijhaedje des imådjes"
 
 msgid "publishing artwork"
 msgstr "publiyaedje des imådjes"
+
+#, rust-format
+msgid "Estimated download including dependencies: {size}"
+msgstr "Estimåcion do telecharejimint, avou les dependinces: {size}"
 
 msgid "Tasks"
 msgstr "Tâches"
@@ -375,13 +383,13 @@ msgstr ""
 #, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
-"Install for {location}\n"
+"Install {location}\n"
 "\n"
 "The install may add this repository:\n"
 "{url}"
 msgstr ""
 "Brantche Flatpak {branch}\n"
-"Astaler po {location}\n"
+"Astaler {location}\n"
 "\n"
 "L' astalaedje pout radjouter ç' depot ci:\n"
 "{url}"
@@ -480,6 +488,12 @@ msgstr "Rinover po foirdjî l' catalogue."
 msgid "Apps and Packages"
 msgstr "Applications et paquets"
 
+msgid "Fewer categories"
+msgstr "Moins d' catégories"
+
+msgid "More categories"
+msgstr "Pus d' catégories"
+
 msgid "Search installed software"
 msgstr "Cweri des programes astalés"
 
@@ -508,6 +522,12 @@ msgstr "Oister"
 msgid "Another change is still running."
 msgstr "Une autre modification est encore en cours."
 
+msgid "Add this Flatpak source for your user account before installing."
+msgstr "Radjoutez ç' sourdant Flatpak ci a voste conte d' uzeu divant d' astaler."
+
+msgid "Updating everything"
+msgstr "Rnovaedje di tot"
+
 #, rust-format
 msgid "Packages: {reason}"
 msgstr "Pacaedjes: {reason}"
@@ -532,6 +552,9 @@ msgstr "flatpak: {reason}"
 msgid "Something else is still running."
 msgstr "Quelque chose d'autre est toujou en cours d'exécution."
 
+msgid "Refreshing the catalogue"
+msgstr "Rinovaedje do catalogue"
+
 #, rust-format
 msgid "Adding {url}"
 msgstr "Radjout di {url}"
@@ -551,6 +574,14 @@ msgstr "Oistaedje di {name}"
 #, rust-format
 msgid "{name} removed from your own installation"
 msgstr "{name} oisté di vost astalaedje da vosse"
+
+#, rust-format
+msgid "Enabling {url}"
+msgstr "Enalaedje di {url}"
+
+#, rust-format
+msgid "Disabling {url}"
+msgstr "Disenalaedje di {url}"
 
 msgid "Could not save preferences."
 msgstr "Échec de l'sauvegarde des préférences."
@@ -607,6 +638,49 @@ msgstr "Système"
 
 msgid "Sound and video"
 msgstr "Son et vidéo"
+
+msgid "Updating"
+msgstr "Mettre à jour"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Removing"
+msgstr "Oistaedje"
+
+#, rust-format
+msgid "Installing {name} for this user only"
+msgstr "Astalaedje di {name} po cist uzeu ci seulmint"
+
+#, rust-format
+msgid "Updating {name}"
+msgstr "Rnovaedje di {name}"
+
+#, rust-format
+msgid "Updating {name} for this user only"
+msgstr "Rnovaedje di {name} po cist uzeu ci seulmint"
+
+#, rust-format
+msgid "Removing {name} for this user only"
+msgstr "Oistaedje di {name} po cist uzeu ci seulmint"
+
+#, rust-format
+msgid "{name} installed for this user only"
+msgstr "{name} installé po cist uzeu ci seulmint"
+
+#, rust-format
+msgid "{name} updated"
+msgstr "{name} rnové"
+
+#, rust-format
+msgid "{name} updated for this user only"
+msgstr "{name} rnové po cist uzeu ci seulmint"
+
+#, rust-format
+msgid "{name} removed"
+msgstr "{name} oisté"
+
+#, rust-format
+msgid "{name} removed for this user only"
+msgstr "{name} oisté po cist uzeu ci seulmint"
 
 #, rust-format
 msgid "The catalogue could not be updated. {reason}"
@@ -901,8 +975,10 @@ msgid "version {version} · {size} to download · {origin}"
 msgstr "modêye {version} · {size} a aberweter · {origin}"
 
 #, rust-format
-msgid "version {version} · {size} to download · {origin} · {scope}"
-msgstr "modêye {version} · {size} a aberweter · {origin} · {scope}"
+msgid ""
+"version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
+"add to the download."
+msgstr "modêye {version} · {size} po l' aplicåcion · {origin} · {scope}. Les evironmints d' execucion polèt radjouter å telecharejimint."
 
 #, rust-format
 msgid ""
@@ -919,6 +995,12 @@ msgstr "Usteye do sistinme"
 
 msgid "Component"
 msgstr "Composant"
+
+msgid "for all users"
+msgstr "po tos ls uzeus"
+
+msgid "for this user only"
+msgstr "po cist uzeu ci seulmint"
 
 msgid "Search applications"
 msgstr "Rechercher des applications"
@@ -1047,6 +1129,13 @@ msgid ""
 msgstr ""
 "Onne aplicåcion ou on runtime vnreut d' on sourdant Flatpak foû del lisse "
 "oficîle."
+
+msgid "Unknown built-in Flatpak source."
+msgstr "Sourdant Flatpak e dedins nén cnoxhou."
+
+msgid ""
+"The personal Flatpak source is disabled or differs from the shipped source."
+msgstr "Li sourdant Flatpak da vosse est disactivé, ou diferin do sourdant oficî."
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "Li referince Flatpak eploye èn URL di dipôt nén sihou."

@@ -66,7 +66,9 @@ msgstr "đang khởi động công cụ làm mới của Cửa hàng"
 msgid ""
 "The store's refresh helper stopped before it finished. Its own output says "
 "what it was fetching."
-msgstr "Công cụ làm mới của Cửa hàng đã dừng trước khi hoàn tất. Đầu ra của chính nó cho biết nó đang lấy gì."
+msgstr ""
+"Công cụ làm mới của Cửa hàng đã dừng trước khi hoàn tất. Đầu ra của chính nó "
+"cho biết nó đang lấy gì."
 
 msgid "Nothing happened."
 msgstr "Không có gì xảy ra."
@@ -101,7 +103,9 @@ msgstr "Alpine không thể xác minh chữ ký của gói."
 
 msgid ""
 "The bus would not say who is asking, so the refresh cannot run as anybody."
-msgstr "Bus không cho biết ai đang yêu cầu, nên không thể chạy làm mới với tư cách bất kỳ người dùng nào."
+msgstr ""
+"Bus không cho biết ai đang yêu cầu, nên không thể chạy làm mới với tư cách "
+"bất kỳ người dùng nào."
 
 msgid "The store's worker stopped while the job was running."
 msgstr "Tiến trình của Cửa hàng đã dừng trong khi nhiệm vụ đang chạy."
@@ -169,6 +173,10 @@ msgstr "đang ghi hình ảnh"
 
 msgid "publishing artwork"
 msgstr "đang công bố hình ảnh"
+
+#, rust-format
+msgid "Estimated download including dependencies: {size}"
+msgstr "Dung lượng tải xuống ước tính gồm cả các gói phụ thuộc: {size}"
 
 msgid "Tasks"
 msgstr "Nhiệm vụ"
@@ -371,15 +379,15 @@ msgstr ""
 #, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
-"Install for {location}\n"
+"Install {location}\n"
 "\n"
 "The install may add this repository:\n"
 "{url}"
 msgstr ""
 "Nhánh Flatpak {branch}\n"
-"Cài đặt cho {location}\n"
+"Cài đặt {location}\n"
 "\n"
-"Quá trình cài đặt có thể thêm kho này:\n"
+"Việc cài đặt có thể thêm kho này:\n"
 "{url}"
 
 #, rust-format
@@ -474,6 +482,12 @@ msgstr "Làm mới để dựng bộ sưu tập."
 msgid "Apps and Packages"
 msgstr "Ứng dụng và Gói"
 
+msgid "Fewer categories"
+msgstr "Ít danh mục hơn"
+
+msgid "More categories"
+msgstr "Nhiều danh mục hơn"
+
 msgid "Search installed software"
 msgstr "Tìm phần mềm đã cài đặt"
 
@@ -502,6 +516,12 @@ msgstr "Xóa"
 msgid "Another change is still running."
 msgstr "Một thay đổi khác vẫn đang chạy."
 
+msgid "Add this Flatpak source for your user account before installing."
+msgstr "Hãy thêm nguồn Flatpak này cho tài khoản người dùng của bạn trước khi cài đặt."
+
+msgid "Updating everything"
+msgstr "Đang cập nhật mọi thứ"
+
 #, rust-format
 msgid "Packages: {reason}"
 msgstr "Gói: {reason}"
@@ -525,6 +545,9 @@ msgstr "flatpak: {reason}"
 msgid "Something else is still running."
 msgstr "Một tác vụ khác vẫn đang chạy."
 
+msgid "Refreshing the catalogue"
+msgstr "Đang làm mới bộ sưu tập"
+
 #, rust-format
 msgid "Adding {url}"
 msgstr "Đang thêm {url}"
@@ -544,6 +567,14 @@ msgstr "Đang gỡ {name}"
 #, rust-format
 msgid "{name} removed from your own installation"
 msgstr "Đã gỡ {name} khỏi bản cài đặt riêng của bạn"
+
+#, rust-format
+msgid "Enabling {url}"
+msgstr "Đang bật {url}"
+
+#, rust-format
+msgid "Disabling {url}"
+msgstr "Đang tắt {url}"
 
 msgid "Could not save preferences."
 msgstr "Không thể lưu tùy chọn."
@@ -603,6 +634,50 @@ msgstr "Hệ thống"
 
 msgid "Sound and video"
 msgstr "Âm thanh và video"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Updating"
+msgstr "Cập nhật"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Removing"
+msgstr "Đang gỡ"
+
+#, rust-format
+msgid "Installing {name} for this user only"
+msgstr "Đang cài đặt {name} chỉ cho người dùng này"
+
+#, rust-format
+msgid "Updating {name}"
+msgstr "Đang cập nhật {name}"
+
+#, rust-format
+msgid "Updating {name} for this user only"
+msgstr "Đang cập nhật {name} chỉ cho người dùng này"
+
+#, rust-format
+msgid "Removing {name} for this user only"
+msgstr "Đang gỡ {name} chỉ cho người dùng này"
+
+#, rust-format
+msgid "{name} installed for this user only"
+msgstr "Đã cài đặt {name} chỉ cho người dùng này"
+
+#, rust-format
+msgid "{name} updated"
+msgstr "Đã cập nhật {name}"
+
+#, rust-format
+msgid "{name} updated for this user only"
+msgstr "Đã cập nhật {name} chỉ cho người dùng này"
+
+#, rust-format
+msgid "{name} removed"
+msgstr "Đã gỡ {name}"
+
+#, rust-format
+msgid "{name} removed for this user only"
+msgstr "Đã gỡ {name} chỉ cho người dùng này"
 
 #, rust-format
 msgid "The catalogue could not be updated. {reason}"
@@ -900,8 +975,10 @@ msgid "version {version} · {size} to download · {origin}"
 msgstr "phiên bản {version} · cần tải {size} · {origin}"
 
 #, rust-format
-msgid "version {version} · {size} to download · {origin} · {scope}"
-msgstr "phiên bản {version} · cần tải {size} · {origin} · {scope}"
+msgid ""
+"version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
+"add to the download."
+msgstr "phiên bản {version} · {size} cho ứng dụng · {origin} · {scope}. Các runtime có thể làm tăng dung lượng tải xuống."
 
 #, rust-format
 msgid ""
@@ -919,6 +996,12 @@ msgstr "Tiện ích hệ thống"
 
 msgid "Component"
 msgstr "Thành phần"
+
+msgid "for all users"
+msgstr "cho mọi người dùng"
+
+msgid "for this user only"
+msgstr "chỉ cho người dùng này"
 
 msgid "Search applications"
 msgstr "Tìm kiếm ứng dụng"
@@ -1047,6 +1130,13 @@ msgid ""
 msgstr ""
 "Một ứng dụng hoặc môi trường thời gian chạy sẽ đến từ nguồn Flatpak nằm "
 "ngoài danh sách chính thức."
+
+msgid "Unknown built-in Flatpak source."
+msgstr "Không rõ nguồn Flatpak tích hợp."
+
+msgid ""
+"The personal Flatpak source is disabled or differs from the shipped source."
+msgstr "Nguồn Flatpak cá nhân đã tắt hoặc khác với nguồn đi kèm."
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "Tham chiếu Flatpak sử dụng URL kho không được hỗ trợ."

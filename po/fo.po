@@ -67,7 +67,9 @@ msgstr "setur endurnýggingarhjálpina hjá handlinum í gongd"
 msgid ""
 "The store's refresh helper stopped before it finished. Its own output says "
 "what it was fetching."
-msgstr "Endurnýggingarhjálpin hjá handlinum steðgaði áðrenn hon varð liðug. Hennara egna útskrift sigur hvat hon hentaði."
+msgstr ""
+"Endurnýggingarhjálpin hjá handlinum steðgaði áðrenn hon varð liðug. Hennara "
+"egna útskrift sigur hvat hon hentaði."
 
 msgid "Nothing happened."
 msgstr "Einki hendi."
@@ -102,7 +104,9 @@ msgstr "Alpine kundi ikki staðfesta undirskriftina hjá pakkanum."
 
 msgid ""
 "The bus would not say who is asking, so the refresh cannot run as anybody."
-msgstr "Skipanarrútan vildi ikki siga hvør spyrur, so endurnýggingin kann ikki fara fram sum nakar."
+msgstr ""
+"Skipanarrútan vildi ikki siga hvør spyrur, so endurnýggingin kann ikki fara "
+"fram sum nakar."
 
 msgid "The store's worker stopped while the job was running."
 msgstr "Arbeiðarin hjá handlinum steðgaði meðan uppgávan var í gongd."
@@ -171,6 +175,10 @@ msgstr "skrivar myndir"
 
 msgid "publishing artwork"
 msgstr "gevur myndir út"
+
+#, rust-format
+msgid "Estimated download including dependencies: {size}"
+msgstr "Væntað niðurhøli íroknað treytir: {size}"
 
 msgid "Tasks"
 msgstr "Uppgávur"
@@ -371,13 +379,13 @@ msgstr ""
 #, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
-"Install for {location}\n"
+"Install {location}\n"
 "\n"
 "The install may add this repository:\n"
 "{url}"
 msgstr ""
 "Flatpak-grein {branch}\n"
-"Legg inn fyri {location}\n"
+"Set inn {location}\n"
 "\n"
 "Innleggingin kann leggja hetta goymslustaðið afturat:\n"
 "{url}"
@@ -474,6 +482,12 @@ msgstr "Endurnýggja fyri at gera katalogið."
 msgid "Apps and Packages"
 msgstr "Forrit og pakkar"
 
+msgid "Fewer categories"
+msgstr "Færri flokkar"
+
+msgid "More categories"
+msgstr "Fleiri flokkar"
+
 msgid "Search installed software"
 msgstr "Leita eftir installeraðum forritum"
 
@@ -504,6 +518,12 @@ msgstr "Tak burtur"
 msgid "Another change is still running."
 msgstr "Eitt annað broyting er framvegis í gongd."
 
+msgid "Add this Flatpak source for your user account before installing."
+msgstr "Legg hesa Flatpak-kelduna afturat tínum brúkarakonta, áðrenn tú setur inn."
+
+msgid "Updating everything"
+msgstr "Dagførir alt"
+
 #, rust-format
 msgid "Packages: {reason}"
 msgstr "Pakkar: {reason}"
@@ -528,6 +548,9 @@ msgstr "flatpak: {reason}"
 msgid "Something else is still running."
 msgstr "Nokk annað er framvegis í gongd."
 
+msgid "Refreshing the catalogue"
+msgstr "Dagførir katalogið"
+
 #, rust-format
 msgid "Adding {url}"
 msgstr "Leggur {url} afturat"
@@ -547,6 +570,14 @@ msgstr "Tekur {name} burtur"
 #, rust-format
 msgid "{name} removed from your own installation"
 msgstr "{name} tikið burtur úr tíni egnu innlegging"
+
+#, rust-format
+msgid "Enabling {url}"
+msgstr "Ger {url} virkið"
+
+#, rust-format
+msgid "Disabling {url}"
+msgstr "Ger {url} óvirkið"
 
 msgid "Could not save preferences."
 msgstr "Kundi ikki goyma stillingar."
@@ -604,6 +635,49 @@ msgstr "Kerfi"
 
 msgid "Sound and video"
 msgstr "Ljóð og mynd"
+
+msgid "Updating"
+msgstr "Uppfæra"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Removing"
+msgstr "Tekur burtur"
+
+#, rust-format
+msgid "Installing {name} for this user only"
+msgstr "Setur {name} inn bert fyri henda brúkaran"
+
+#, rust-format
+msgid "Updating {name}"
+msgstr "Dagførir {name}"
+
+#, rust-format
+msgid "Updating {name} for this user only"
+msgstr "Dagførir {name} bert fyri henda brúkaran"
+
+#, rust-format
+msgid "Removing {name} for this user only"
+msgstr "Tekur {name} burtur bert fyri henda brúkaran"
+
+#, rust-format
+msgid "{name} installed for this user only"
+msgstr "{name} sett inn bert fyri henda brúkaran"
+
+#, rust-format
+msgid "{name} updated"
+msgstr "{name} dagførd"
+
+#, rust-format
+msgid "{name} updated for this user only"
+msgstr "{name} dagførd bert fyri henda brúkaran"
+
+#, rust-format
+msgid "{name} removed"
+msgstr "{name} tikin burtur"
+
+#, rust-format
+msgid "{name} removed for this user only"
+msgstr "{name} tikin burtur bert fyri henda brúkaran"
 
 #, rust-format
 msgid "The catalogue could not be updated. {reason}"
@@ -894,8 +968,10 @@ msgid "version {version} · {size} to download · {origin}"
 msgstr "útgáva {version} · {size} at heinta · {origin}"
 
 #, rust-format
-msgid "version {version} · {size} to download · {origin} · {scope}"
-msgstr "útgáva {version} · {size} at heinta · {origin} · {scope}"
+msgid ""
+"version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
+"add to the download."
+msgstr "útgáva {version} · {size} fyri forritið · {origin} · {scope}. Koyrsluumhvørvi kunnu leggja afturat niðurhølinum."
 
 #, rust-format
 msgid ""
@@ -911,6 +987,12 @@ msgstr "Tól í kerinum"
 
 msgid "Component"
 msgstr "Partur"
+
+msgid "for all users"
+msgstr "fyri allar brúkarar"
+
+msgid "for this user only"
+msgstr "bert fyri henda brúkaran"
 
 msgid "Search applications"
 msgstr "Leita eftir forritum"
@@ -1039,6 +1121,13 @@ msgid ""
 msgstr ""
 "Eitt forrit ella ein koyritíð hevði komið frá einari Flatpak-keldu uttan "
 "fyri almenna listan."
+
+msgid "Unknown built-in Flatpak source."
+msgstr "Ókend innbygd Flatpak-kelda."
+
+msgid ""
+"The personal Flatpak source is disabled or differs from the shipped source."
+msgstr "Persónliga Flatpak-keldan er óvirkin ella er øðrvísi enn keldan, sum fylgir við."
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "Flatpak-vísingin brúkar eina goymslu-URL, sum ikki verður undirstudd."

@@ -64,7 +64,9 @@ msgstr "ଷ୍ଟୋରର ରିଫ୍ରେସ୍ ସହାୟକ ଆରମ୍
 msgid ""
 "The store's refresh helper stopped before it finished. Its own output says "
 "what it was fetching."
-msgstr "ଷ୍ଟୋରର ରିଫ୍ରେସ୍ ସହାୟକ ଶେଷ ହେବା ପୂର୍ବରୁ ବନ୍ଦ ହୋଇଗଲା. ଏହାର ନିଜ ଆଉଟପୁଟ୍ ଦର୍ଶାଏ ଏହା କ’ଣ ଆଣୁଥିଲା."
+msgstr ""
+"ଷ୍ଟୋରର ରିଫ୍ରେସ୍ ସହାୟକ ଶେଷ ହେବା ପୂର୍ବରୁ ବନ୍ଦ ହୋଇଗଲା. ଏହାର ନିଜ ଆଉଟପୁଟ୍ ଦର୍ଶାଏ ଏହା କ’ଣ "
+"ଆଣୁଥିଲା."
 
 msgid "Nothing happened."
 msgstr "କିଛି ଘଟିଲା ନାହିଁ."
@@ -165,6 +167,10 @@ msgstr "ଚିତ୍ର ଲେଖୁଛି"
 
 msgid "publishing artwork"
 msgstr "ଚିତ୍ର ପ୍ରକାଶ କରୁଛି"
+
+#, rust-format
+msgid "Estimated download including dependencies: {size}"
+msgstr "ନିର୍ଭରଶୀଳତା ସହ ଆକଳନ କରାଯାଇଥିବା ଡାଉନଲୋଡ୍: {size}"
 
 msgid "Tasks"
 msgstr "କାର୍ଯ୍ୟଗୁଡ଼ିକ"
@@ -368,15 +374,15 @@ msgstr ""
 #, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
-"Install for {location}\n"
+"Install {location}\n"
 "\n"
 "The install may add this repository:\n"
 "{url}"
 msgstr ""
 "Flatpak ଶାଖା {branch}\n"
-"{location} ପାଇଁ ସ୍ଥାପନ କରନ୍ତୁ\n"
+"{location} ସ୍ଥାପନ କରନ୍ତୁ\n"
 "\n"
-"ସ୍ଥାପନରେ ଏହି ଭଣ୍ଡାର ଯୋଡ଼ାଯାଇପାରେ:\n"
+"ସ୍ଥାପନା ଏହି ରେପୋଜିଟୋରୀ ଯୋଡ଼ିପାରେ:\n"
 "{url}"
 
 #, rust-format
@@ -469,6 +475,12 @@ msgstr "କ୍ୟାଟାଲଗ୍ ଗଢ଼ିବାକୁ ତାଜା କର
 msgid "Apps and Packages"
 msgstr "ଆପ୍ସ ଏବଂ ପ୍ୟାକେଜଗୁଡ଼ିକ"
 
+msgid "Fewer categories"
+msgstr "କମ ବର୍ଗ"
+
+msgid "More categories"
+msgstr "ଅଧିକ ବର୍ଗ"
+
 msgid "Search installed software"
 msgstr "ସ୍ଥାପିତ ସଫ୍ଟୱେର ଖୋଜନ୍ତୁ"
 
@@ -495,6 +507,12 @@ msgstr "ଅପସାରଣ କରନ୍ତୁ"
 msgid "Another change is still running."
 msgstr "ଆଉ ଏକ ପରିବର୍ତ୍ତନ ଏବେ ମଧ୍ୟ ଚାଲୁଛି।"
 
+msgid "Add this Flatpak source for your user account before installing."
+msgstr "ସ୍ଥାପନ କରିବା ପୂର୍ବରୁ ଆପଣଙ୍କ ବ୍ୟବହାରକାରୀ ଖାତା ପାଇଁ ଏହି Flatpak ଉତ୍ସ ଯୋଡ଼ନ୍ତୁ।"
+
+msgid "Updating everything"
+msgstr "ସବୁକିଛି ଅଦ୍ୟତନ ହେଉଛି"
+
 #, rust-format
 msgid "Packages: {reason}"
 msgstr "ପ୍ୟାକେଜ୍: {reason}"
@@ -519,6 +537,9 @@ msgstr "flatpak: {reason}"
 msgid "Something else is still running."
 msgstr "ଅନ୍ୟ କିଛି ଏବେ ମଧ୍ୟ ଚାଲୁଛି।"
 
+msgid "Refreshing the catalogue"
+msgstr "କ୍ୟାଟାଲଗ୍ ରିଫ୍ରେଶ୍ କରାଯାଉଛି"
+
 #, rust-format
 msgid "Adding {url}"
 msgstr "{url} ଯୋଡ଼ାଯାଉଛି"
@@ -538,6 +559,14 @@ msgstr "{name} ଅପସାରଣ ହେଉଛି"
 #, rust-format
 msgid "{name} removed from your own installation"
 msgstr "{name} ଆପଣଙ୍କ ନିଜ ସ୍ଥାପନାରୁ ଅପସାରଣ ହେଲା"
+
+#, rust-format
+msgid "Enabling {url}"
+msgstr "{url} ଅନ୍ କରାଯାଉଛି"
+
+#, rust-format
+msgid "Disabling {url}"
+msgstr "{url} ଅଫ କରାଯାଉଛି"
 
 msgid "Could not save preferences."
 msgstr "ପ୍ରାଧାନ୍ୟତାଗୁଡ଼ିକ ସଂରକ୍ଷଣ କରିବା ସମ୍ଭବ ହୋଇନାହିଁ।"
@@ -595,6 +624,49 @@ msgstr "ତନ୍ତ୍ର"
 
 msgid "Sound and video"
 msgstr "ଧ୍ୱନି ଓ ଭିଡିଓ"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Updating"
+msgstr "ଆପଡେଟ୍ କରୁଛି"
+
+msgid "Removing"
+msgstr "ଅପସାରଣ ହେଉଛି"
+
+#, rust-format
+msgid "Installing {name} for this user only"
+msgstr "ଏହି ବ୍ୟବହାରକାରୀଙ୍କ ପାଇଁ ମାତ୍ର {name} ସ୍ଥାପନ ହେଉଛି"
+
+#, rust-format
+msgid "Updating {name}"
+msgstr "{name} ଅଦ୍ୟତନ ହେଉଛି"
+
+#, rust-format
+msgid "Updating {name} for this user only"
+msgstr "ଏହି ବ୍ୟବହାରକାରୀଙ୍କ ପାଇଁ ମାତ୍ର {name} ଅଦ୍ୟତନ ହେଉଛି"
+
+#, rust-format
+msgid "Removing {name} for this user only"
+msgstr "ଏହି ବ୍ୟବହାରକାରୀଙ୍କ ପାଇଁ ମାତ୍ର {name} ଅପସାରଣ ହେଉଛି"
+
+#, rust-format
+msgid "{name} installed for this user only"
+msgstr "{name} ଏହି ବ୍ୟବହାରକାରୀଙ୍କ ପାଇଁ ମାତ୍ର ସ୍ଥାପିତ"
+
+#, rust-format
+msgid "{name} updated"
+msgstr "{name} ଅଦ୍ୟତନ ହେଲା"
+
+#, rust-format
+msgid "{name} updated for this user only"
+msgstr "{name} ଏହି ବ୍ୟବହାରକାରୀଙ୍କ ନିଜ ସ୍ଥାପନାରେ ଅଦ୍ୟତନ ହେଲା"
+
+#, rust-format
+msgid "{name} removed"
+msgstr "{name} ଅପସାରଣ ହେଲା"
+
+#, rust-format
+msgid "{name} removed for this user only"
+msgstr "{name} ଏହି ବ୍ୟବହାରକାରୀଙ୍କ ନିଜ ସ୍ଥାପନାରୁ ଅପସାରଣ ହେଲା"
 
 #, rust-format
 msgid "The catalogue could not be updated. {reason}"
@@ -887,8 +959,10 @@ msgid "version {version} · {size} to download · {origin}"
 msgstr "ସଂସ୍କରଣ {version} · ଡାଉନଲୋଡ୍ {size} · {origin}"
 
 #, rust-format
-msgid "version {version} · {size} to download · {origin} · {scope}"
-msgstr "ସଂସ୍କରଣ {version} · ଡାଉନଲୋଡ୍ {size} · {origin} · {scope}"
+msgid ""
+"version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
+"add to the download."
+msgstr "ସଂସ୍କରଣ {version} · ଆପ୍ ପାଇଁ {size} · {origin} · {scope}. ରନଟାଇମ୍ ଡାଉନଲୋଡ୍ ବଢ଼ାଇପାରେ।"
 
 #, rust-format
 msgid ""
@@ -905,6 +979,12 @@ msgstr "ତନ୍ତ୍ର ଉପକରଣ"
 
 msgid "Component"
 msgstr "ଉପାଦାନ"
+
+msgid "for all users"
+msgstr "ସମସ୍ତ ବ୍ୟବହାରକାରୀଙ୍କ ପାଇଁ"
+
+msgid "for this user only"
+msgstr "ଏହି ବ୍ୟବହାରକାରୀଙ୍କ ପାଇଁ ମାତ୍ର"
 
 msgid "Search applications"
 msgstr "ଆପ୍ଲିକେସନ୍ ଖୋଜନ୍ତୁ"
@@ -1028,6 +1108,13 @@ msgstr "ଅଫିସିଆଲ୍ Flatpak ଉତ୍ସ ନିଷ୍କ୍ରି�
 msgid ""
 "An app or runtime would come from a Flatpak source outside the official list."
 msgstr "ଆପ୍ କିମ୍ବା ରନଟାଇମ୍ ଅଫିସିଆଲ୍ ତାଲିକା ବାହାରେ ଥିବା Flatpak ଉତ୍ସରୁ ଆସିବ."
+
+msgid "Unknown built-in Flatpak source."
+msgstr "ଅଜଣା ଅନ୍ତର୍ଭୁକ୍ତ Flatpak ଉତ୍ସ।"
+
+msgid ""
+"The personal Flatpak source is disabled or differs from the shipped source."
+msgstr "ବ୍ୟକ୍ତିଗତ Flatpak ଉତ୍ସ ଅଫ ଅଛି କିମ୍ବା ସଙ୍ଗରେ ଥିବା ଉତ୍ସଠାରୁ ଭିନ୍ନ।"
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "ଏହି Flatpak ସନ୍ଦର୍ଭ ଅସମର୍ଥିତ ରେପୋଜିଟୋରୀ URL ବ୍ୟବହାର କରୁଛି."

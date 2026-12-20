@@ -66,7 +66,9 @@ msgstr "poe värskendustööriista käivitamine"
 msgid ""
 "The store's refresh helper stopped before it finished. Its own output says "
 "what it was fetching."
-msgstr "Poe värskendustööriist peatus enne lõpetamist. Selle oma väljund näitab, mida see parasjagu hankis."
+msgstr ""
+"Poe värskendustööriist peatus enne lõpetamist. Selle oma väljund näitab, "
+"mida see parasjagu hankis."
 
 msgid "Nothing happened."
 msgstr "Midagi ei juhtunud."
@@ -101,7 +103,9 @@ msgstr "Alpine ei saanud paketi allkirja kontrollida."
 
 msgid ""
 "The bus would not say who is asking, so the refresh cannot run as anybody."
-msgstr "Buss ei avaldanud, kes küsib, seega ei saa värskendust ühegi kasutajana käivitada."
+msgstr ""
+"Buss ei avaldanud, kes küsib, seega ei saa värskendust ühegi kasutajana "
+"käivitada."
 
 msgid "The store's worker stopped while the job was running."
 msgstr "Poe tööline peatus ülesande täitmise ajal."
@@ -171,6 +175,10 @@ msgstr "graafika kirjutamine"
 
 msgid "publishing artwork"
 msgstr "graafika avaldamine"
+
+#, rust-format
+msgid "Estimated download including dependencies: {size}"
+msgstr "Eeldatav allalaaditav maht koos sõltuvustega: {size}"
 
 msgid "Tasks"
 msgstr "Ülesanded"
@@ -373,13 +381,13 @@ msgstr ""
 #, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
-"Install for {location}\n"
+"Install {location}\n"
 "\n"
 "The install may add this repository:\n"
 "{url}"
 msgstr ""
 "Flatpaki haru {branch}\n"
-"Paigalda asukohta {location}\n"
+"Paigalda {location}\n"
 "\n"
 "Paigaldamine võib lisada selle hoidla:\n"
 "{url}"
@@ -478,6 +486,12 @@ msgstr "Värskenda kataloogi koostamiseks."
 msgid "Apps and Packages"
 msgstr "Rakendused ja paketid"
 
+msgid "Fewer categories"
+msgstr "Vähem kategooriaid"
+
+msgid "More categories"
+msgstr "Rohkem kategooriaid"
+
 msgid "Search installed software"
 msgstr "Otsi installitud tarkvara"
 
@@ -507,6 +521,12 @@ msgstr "Eemalda"
 msgid "Another change is still running."
 msgstr "Teine muudatus on endiselt käiv."
 
+msgid "Add this Flatpak source for your user account before installing."
+msgstr "Lisage see Flatpak-allikas oma kasutajakontole enne paigaldamist."
+
+msgid "Updating everything"
+msgstr "Kõige värskendamine"
+
 #, rust-format
 msgid "Packages: {reason}"
 msgstr "Paketid: {reason}"
@@ -531,6 +551,9 @@ msgstr "flatpak: {reason}"
 msgid "Something else is still running."
 msgstr "Mõni muu protsess on endiselt käiv."
 
+msgid "Refreshing the catalogue"
+msgstr "Kataloogi värskendamine"
+
 #, rust-format
 msgid "Adding {url}"
 msgstr "Lisatakse {url}"
@@ -550,6 +573,14 @@ msgstr "Eemaldatakse {name}"
 #, rust-format
 msgid "{name} removed from your own installation"
 msgstr "{name} eemaldati sinu isiklikust paigaldusest"
+
+#, rust-format
+msgid "Enabling {url}"
+msgstr "Lubatakse {url}"
+
+#, rust-format
+msgid "Disabling {url}"
+msgstr "Keelatakse {url}"
 
 msgid "Could not save preferences."
 msgstr "Eelistusi ei saanud salvestada."
@@ -606,6 +637,49 @@ msgstr "Süsteem"
 
 msgid "Sound and video"
 msgstr "Heli ja video"
+
+msgid "Updating"
+msgstr "Värskendamine"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Removing"
+msgstr "Eemaldamine"
+
+#, rust-format
+msgid "Installing {name} for this user only"
+msgstr "Paigaldatakse {name} ainult sellele kasutajale"
+
+#, rust-format
+msgid "Updating {name}"
+msgstr "Värskendatakse {name}"
+
+#, rust-format
+msgid "Updating {name} for this user only"
+msgstr "Värskendatakse {name} ainult sellele kasutajale"
+
+#, rust-format
+msgid "Removing {name} for this user only"
+msgstr "Eemaldatakse {name} ainult sellele kasutajale"
+
+#, rust-format
+msgid "{name} installed for this user only"
+msgstr "{name} paigaldatud ainult sellele kasutajale"
+
+#, rust-format
+msgid "{name} updated"
+msgstr "{name} värskendatud"
+
+#, rust-format
+msgid "{name} updated for this user only"
+msgstr "{name} värskendatud ainult sellele kasutajale"
+
+#, rust-format
+msgid "{name} removed"
+msgstr "{name} eemaldatud"
+
+#, rust-format
+msgid "{name} removed for this user only"
+msgstr "{name} eemaldatud ainult sellelt kasutajalt"
 
 #, rust-format
 msgid "The catalogue could not be updated. {reason}"
@@ -902,8 +976,10 @@ msgid "version {version} · {size} to download · {origin}"
 msgstr "versioon {version} · allalaadimiseks {size} · {origin}"
 
 #, rust-format
-msgid "version {version} · {size} to download · {origin} · {scope}"
-msgstr "versioon {version} · allalaadimiseks {size} · {origin} · {scope}"
+msgid ""
+"version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
+"add to the download."
+msgstr "versioon {version} · rakenduse {size} · {origin} · {scope}. Käituskeskkonnad võivad allalaaditavat mahtu suurendada."
 
 #, rust-format
 msgid ""
@@ -921,6 +997,12 @@ msgstr "Süsteemi tööriist"
 
 msgid "Component"
 msgstr "Komponent"
+
+msgid "for all users"
+msgstr "kõikidele kasutajatele"
+
+msgid "for this user only"
+msgstr "ainult sellele kasutajale"
 
 msgid "Search applications"
 msgstr "Otsi rakendusi"
@@ -1051,6 +1133,13 @@ msgid ""
 msgstr ""
 "Rakendus või käitusiga pärineks Flatpak-i allikast, mis pole ametlikus "
 "nimekirjas."
+
+msgid "Unknown built-in Flatpak source."
+msgstr "Tundmatu sisseehitatud Flatpak-allikas."
+
+msgid ""
+"The personal Flatpak source is disabled or differs from the shipped source."
+msgstr "Isiklik Flatpak-allikas on keelatud või erineb kaasatud allikast."
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "Flatpak-i viide kasutab toetamata hoidla URL-i."

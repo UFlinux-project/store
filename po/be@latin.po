@@ -66,7 +66,9 @@ msgstr "zapusk dapamožnika abnaŭłiennia kramy"
 msgid ""
 "The store's refresh helper stopped before it finished. Its own output says "
 "what it was fetching."
-msgstr "Dapamožnik abnaŭłiennia kramy spyniŭsia, nie skončyŭšy pracu. IAho ŭłasnaja vyvieska pakazvaje, što ion spampoŭvaŭ."
+msgstr ""
+"Dapamožnik abnaŭłiennia kramy spyniŭsia, nie skončyŭšy pracu. IAho ŭłasnaja "
+"vyvieska pakazvaje, što ion spampoŭvaŭ."
 
 msgid "Nothing happened."
 msgstr "Ničoha nie adbyłosia."
@@ -101,7 +103,9 @@ msgstr "Alpine nie zmoh pravieryc podpis pakieta."
 
 msgid ""
 "The bus would not say who is asking, so the refresh cannot run as anybody."
-msgstr "Šyna nie paviedamiła, chto robic zapyt, tamu abnaŭłiennie niemahčyma zapuscic ad imia łiuboha karystałnika."
+msgstr ""
+"Šyna nie paviedamiła, chto robic zapyt, tamu abnaŭłiennie niemahčyma "
+"zapuscic ad imia łiuboha karystałnika."
 
 msgid "The store's worker stopped while the job was running."
 msgstr "Rabotnik kramy spyniŭsia padčas vykanannia zadačy."
@@ -169,6 +173,10 @@ msgstr "zapis iłiustracyj"
 
 msgid "publishing artwork"
 msgstr "pubłikacyja iłiustracyj"
+
+#, rust-format
+msgid "Estimated download including dependencies: {size}"
+msgstr "Prybližny pamier spampoŭvannia z zaležnaściami: {size}"
 
 msgid "Tasks"
 msgstr "Zadanni"
@@ -373,15 +381,15 @@ msgstr ""
 #, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
-"Install for {location}\n"
+"Install {location}\n"
 "\n"
 "The install may add this repository:\n"
 "{url}"
 msgstr ""
 "Halina Flatpak {branch}\n"
-"Ustalavać dla {location}\n"
+"Ustalavać {location}\n"
 "\n"
-"Ustalavannie moža dadać hety repazitoryj:\n"
+"Padčas ustalavannia moža być dadadzieny hety repazitoryj:\n"
 "{url}"
 
 #, rust-format
@@ -477,6 +485,12 @@ msgstr "Abnavicie, kab sabrać katałoh."
 msgid "Apps and Packages"
 msgstr "Prahramy i pakiety"
 
+msgid "Fewer categories"
+msgstr "Mienš katehoryj"
+
+msgid "More categories"
+msgstr "Bolš katehoryj"
+
 msgid "Search installed software"
 msgstr "Pošuk ustalavanych prahram"
 
@@ -503,6 +517,12 @@ msgstr "Vydalić"
 msgid "Another change is still running."
 msgstr "Inšaja zmiena jašče vykonvajecca."
 
+msgid "Add this Flatpak source for your user account before installing."
+msgstr "Dadajcie hetuju krynicu Flatpak dla svajho ŭlikovaha zapisu pierad ustalavanniem."
+
+msgid "Updating everything"
+msgstr "Abnaŭlennie ŭsioha"
+
 #, rust-format
 msgid "Packages: {reason}"
 msgstr "Pakiety: {reason}"
@@ -528,6 +548,9 @@ msgstr "flatpak: {reason}"
 msgid "Something else is still running."
 msgstr "Što-što jašče vykonvajecca."
 
+msgid "Refreshing the catalogue"
+msgstr "Abnaŭlennie katałoha"
+
 #, rust-format
 msgid "Adding {url}"
 msgstr "Dadannie {url}"
@@ -547,6 +570,14 @@ msgstr "Vydalennie {name}"
 #, rust-format
 msgid "{name} removed from your own installation"
 msgstr "{name} vydalena z vašaj ułasnaj ustanoŭki"
+
+#, rust-format
+msgid "Enabling {url}"
+msgstr "Uklučennie {url}"
+
+#, rust-format
+msgid "Disabling {url}"
+msgstr "Adklučennie {url}"
 
 msgid "Could not save preferences."
 msgstr "Nie atrymałasia zachavać nałady."
@@ -607,6 +638,48 @@ msgstr "Sistema"
 
 msgid "Sound and video"
 msgstr "Huk i videa"
+
+msgid "Updating"
+msgstr "Abnaŭlennie"
+
+msgid "Removing"
+msgstr "Vydalennie"
+
+#, rust-format
+msgid "Installing {name} for this user only"
+msgstr "Ustalavannie {name} tolki dla hetaha karystalnika"
+
+#, rust-format
+msgid "Updating {name}"
+msgstr "Abnaŭlennie {name}"
+
+#, rust-format
+msgid "Updating {name} for this user only"
+msgstr "Abnaŭlennie {name} tolki dla hetaha karystalnika"
+
+#, rust-format
+msgid "Removing {name} for this user only"
+msgstr "Vydalennie {name} tolki dla hetaha karystalnika"
+
+#, rust-format
+msgid "{name} installed for this user only"
+msgstr "{name} ustalavana tolki dla hetaha karystalnika"
+
+#, rust-format
+msgid "{name} updated"
+msgstr "{name} abnoŭlena"
+
+#, rust-format
+msgid "{name} updated for this user only"
+msgstr "{name} abnoŭlena tolki dla hetaha karystalnika"
+
+#, rust-format
+msgid "{name} removed"
+msgstr "{name} vydalena"
+
+#, rust-format
+msgid "{name} removed for this user only"
+msgstr "{name} vydalena tolki dla hetaha karystalnika"
 
 #, rust-format
 msgid "The catalogue could not be updated. {reason}"
@@ -909,8 +982,10 @@ msgid "version {version} · {size} to download · {origin}"
 msgstr "viersija {version} · {size} dla spampoŭvannia · {origin}"
 
 #, rust-format
-msgid "version {version} · {size} to download · {origin} · {scope}"
-msgstr "viersija {version} · {size} dla spampoŭvannia · {origin} · {scope}"
+msgid ""
+"version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
+"add to the download."
+msgstr "viersija {version} · {size} dla prahramy · {origin} · {scope}. Asiarodździ vykanańnia mohuć pavieličyć pamier spampoŭvannia."
 
 #, rust-format
 msgid ""
@@ -928,6 +1003,12 @@ msgstr "Sistemnaja utylita"
 
 msgid "Component"
 msgstr "Kampanient"
+
+msgid "for all users"
+msgstr "dla ŭsich karystalnikaŭ"
+
+msgid "for this user only"
+msgstr "tolki dla hetaha karystalnika"
 
 msgid "Search applications"
 msgstr "Pošuk prahram"
@@ -1059,6 +1140,13 @@ msgid ""
 msgstr ""
 "Prahrama abo asiaroddzie vykanannia ŭziałisia b z krynicy Flatpak pa-za "
 "aficyjnym spisam."
+
+msgid "Unknown built-in Flatpak source."
+msgstr "Nieviadomaja ŭbudavanaja krynica Flatpak."
+
+msgid ""
+"The personal Flatpak source is disabled or differs from the shipped source."
+msgstr "Asabistaja krynica Flatpak vyklučanaja abo adroźnivajecca ad pastaułenaj krynicy."
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "Spasyłka Flatpak vykarystoŭvaje niepadtrymoŭvany URL schovišča."

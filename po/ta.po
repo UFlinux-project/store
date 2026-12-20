@@ -64,7 +64,9 @@ msgstr "ஸ்டோரின் புதுப்பிப்பு உதவ�
 msgid ""
 "The store's refresh helper stopped before it finished. Its own output says "
 "what it was fetching."
-msgstr "ஸ்டோரின் புதுப்பிப்பு உதவி நிரல் முடியும் முன்பே நின்றது. எதை அது பெற்றுவந்தது என்பதை அதன் சொந்த வெளியீடு கூறுகிறது."
+msgstr ""
+"ஸ்டோரின் புதுப்பிப்பு உதவி நிரல் முடியும் முன்பே நின்றது. எதை அது பெற்றுவந்தது என்பதை "
+"அதன் சொந்த வெளியீடு கூறுகிறது."
 
 msgid "Nothing happened."
 msgstr "எதுவும் நடக்கவில்லை."
@@ -83,7 +85,8 @@ msgid "The call came with no request in it, so nothing was changed."
 msgstr "அழைப்பு கோரிக்கையில்லாமல் வந்தது, எனவே எதுவும் மாற்றப்படவில்லை."
 
 msgid "That request is too large to be a list of packages."
-msgstr "அந்தக் கோரிக்கை, தொகுப்புகளின் பட்டியலாக இருக்க முடியாத அளவுக்குப் பெரியதாக உள்ளது."
+msgstr ""
+"அந்தக் கோரிக்கை, தொகுப்புகளின் பட்டியலாக இருக்க முடியாத அளவுக்குப் பெரியதாக உள்ளது."
 
 msgid "Invalid installation file request."
 msgstr "தவறான நிறுவல் கோப்புக் கோரிக்கை."
@@ -99,7 +102,8 @@ msgstr "Alpine-ஆல் பேக்கேஜ் கையொப்பத்த
 
 msgid ""
 "The bus would not say who is asking, so the refresh cannot run as anybody."
-msgstr "யார் கேட்கிறார்கள் என்று பஸ் சொல்லவில்லை, எனவே புதுப்பிப்பை யாராகவும் இயக்க முடியவில்லை."
+msgstr ""
+"யார் கேட்கிறார்கள் என்று பஸ் சொல்லவில்லை, எனவே புதுப்பிப்பை யாராகவும் இயக்க முடியவில்லை."
 
 msgid "The store's worker stopped while the job was running."
 msgstr "வேலை நடைபெற்றபோது ஸ்டோரின் பணி நின்றது."
@@ -168,6 +172,10 @@ msgstr "படங்களை எழுதுதல்"
 
 msgid "publishing artwork"
 msgstr "படங்களை வெளியிடுதல்"
+
+#, rust-format
+msgid "Estimated download including dependencies: {size}"
+msgstr "சார்புகள் உட்பட மதிப்பிடப்பட்ட பதிவிறக்கம்: {size}"
 
 msgid "Tasks"
 msgstr "பணிகள்"
@@ -371,13 +379,13 @@ msgstr ""
 #, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
-"Install for {location}\n"
+"Install {location}\n"
 "\n"
 "The install may add this repository:\n"
 "{url}"
 msgstr ""
 "Flatpak கிளை {branch}\n"
-"{location} க்கு நிறுவு\n"
+"{location} நிறுவு\n"
 "\n"
 "நிறுவல் இந்தக் களஞ்சியத்தைச் சேர்க்கலாம்:\n"
 "{url}"
@@ -476,6 +484,12 @@ msgstr "கேட்லாக்கை உருவாக்க புதுப�
 msgid "Apps and Packages"
 msgstr "பயன்பாடுகள் மற்றும் தொகுப்புகள்"
 
+msgid "Fewer categories"
+msgstr "குறைவான வகைகள்"
+
+msgid "More categories"
+msgstr "மேலும் வகைகள்"
+
 msgid "Search installed software"
 msgstr "நிறுவப்பட்ட மென்பொருளைத் தேடுங்கள்"
 
@@ -504,6 +518,12 @@ msgstr "நீக்கு"
 msgid "Another change is still running."
 msgstr "மற்றொரு மாற்றம் இன்னும் நடைபெற்றுக் கொண்டிருக்கிறது."
 
+msgid "Add this Flatpak source for your user account before installing."
+msgstr "நிறுவுவதற்கு முன் உங்கள் பயனர் கணக்கிற்கு இந்த Flatpak மூலத்தைச் சேர்க்கவும்."
+
+msgid "Updating everything"
+msgstr "அனைத்தும் புதுப்பிக்கப்படுகின்றன"
+
 #, rust-format
 msgid "Packages: {reason}"
 msgstr "தொகுப்புகள்: {reason}"
@@ -528,6 +548,9 @@ msgstr "flatpak: {reason}"
 msgid "Something else is still running."
 msgstr "வேறு ஏதோ ஒன்று இன்னும் நடைபெற்றுக் கொண்டிருக்கிறது."
 
+msgid "Refreshing the catalogue"
+msgstr "கேட்லாக் புதுப்பிக்கப்படுகிறது"
+
 #, rust-format
 msgid "Adding {url}"
 msgstr "{url} சேர்க்கப்படுகிறது"
@@ -547,6 +570,14 @@ msgstr "{name} அகற்றப்படுகிறது"
 #, rust-format
 msgid "{name} removed from your own installation"
 msgstr "உங்கள் சொந்த நிறுவலில் இருந்து {name} அகற்றப்பட்டது"
+
+#, rust-format
+msgid "Enabling {url}"
+msgstr "{url} இயக்கப்படுகிறது"
+
+#, rust-format
+msgid "Disabling {url}"
+msgstr "{url} முடக்கப்படுகிறது"
 
 msgid "Could not save preferences."
 msgstr "விருப்பங்களைச் சேமிக்க முடியவில்லை."
@@ -605,6 +636,50 @@ msgstr "கணினி"
 
 msgid "Sound and video"
 msgstr "ஒலி மற்றும் வீடியோ"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Updating"
+msgstr "புதுப்பித்தல்"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Removing"
+msgstr "அகற்றப்படுகிறது"
+
+#, rust-format
+msgid "Installing {name} for this user only"
+msgstr "இந்தப் பயனுக்கு மட்டும் {name} நிறுவப்படுகிறது"
+
+#, rust-format
+msgid "Updating {name}"
+msgstr "{name} புதுப்பிக்கப்படுகிறது"
+
+#, rust-format
+msgid "Updating {name} for this user only"
+msgstr "இந்தப் பயனுக்கு மட்டும் {name} புதுப்பிக்கப்படுகிறது"
+
+#, rust-format
+msgid "Removing {name} for this user only"
+msgstr "இந்தப் பயனுக்கு மட்டும் {name} அகற்றப்படுகிறது"
+
+#, rust-format
+msgid "{name} installed for this user only"
+msgstr "{name} இந்தப் பயனுக்கு மட்டும் நிறுவப்பட்டது"
+
+#, rust-format
+msgid "{name} updated"
+msgstr "{name} புதுப்பிக்கப்பட்டது"
+
+#, rust-format
+msgid "{name} updated for this user only"
+msgstr "{name} இந்தப் பயனரின் சொந்த நிறுவலில் புதுப்பிக்கப்பட்டது"
+
+#, rust-format
+msgid "{name} removed"
+msgstr "{name} அகற்றப்பட்டது"
+
+#, rust-format
+msgid "{name} removed for this user only"
+msgstr "{name} இந்தப் பயனரின் சொந்த நிறுவலிலிருந்து அகற்றப்பட்டது"
 
 #, rust-format
 msgid "The catalogue could not be updated. {reason}"
@@ -906,8 +981,10 @@ msgid "version {version} · {size} to download · {origin}"
 msgstr "பதிப்பு {version} · பதிவிறக்க {size} · {origin}"
 
 #, rust-format
-msgid "version {version} · {size} to download · {origin} · {scope}"
-msgstr "பதிப்பு {version} · பதிவிறக்க {size} · {origin} · {scope}"
+msgid ""
+"version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
+"add to the download."
+msgstr "பதிப்பு {version} · செயலிக்கு {size} · {origin} · {scope}. ரன்டைம்கள் பதிவிறக்கத்தைக் கூட்டலாம்."
 
 #, rust-format
 msgid ""
@@ -926,6 +1003,12 @@ msgstr "கணினிக் கருவி"
 
 msgid "Component"
 msgstr "கூறு"
+
+msgid "for all users"
+msgstr "அனைத்து பயனர்களுக்கும்"
+
+msgid "for this user only"
+msgstr "இந்தப் பயனுக்கு மட்டும்"
 
 msgid "Search applications"
 msgstr "தேடல் பயன்பாடுகள்"
@@ -1054,6 +1137,13 @@ msgid ""
 msgstr ""
 "செயலி அல்லது ரன்டাইம் அதிகாரப்பூர்வ பட்டியலுக்கு வெளியே உள்ள Flatpak மூலத்திலிருந்து "
 "வரும்."
+
+msgid "Unknown built-in Flatpak source."
+msgstr "தெரியாத உள் Flatpak மூலம்."
+
+msgid ""
+"The personal Flatpak source is disabled or differs from the shipped source."
+msgstr "தனிநபர் Flatpak மூலம் முடக்கப்பட்டுள்ளது அல்லது உடன் வந்த மூலத்திலிருந்து வேறுபடுகிறது."
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "அந்த Flatpak குறிப்பு ஆதரிக்கப்படாத ரிப்பாசிடரி URL-ஐப் பயன்படுத்துகிறது."

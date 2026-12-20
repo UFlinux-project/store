@@ -65,7 +65,9 @@ msgstr "startowani pomocnika ôdświyżanio sklepu"
 msgid ""
 "The store's refresh helper stopped before it finished. Its own output says "
 "what it was fetching."
-msgstr "Pomocnik ôdświyżanio sklepu zasterzōł, piyrwi niże skōńczyōł. Sōm wynik gŏdŏ, co sie pobiyrało."
+msgstr ""
+"Pomocnik ôdświyżanio sklepu zasterzōł, piyrwi niże skōńczyōł. Sōm wynik "
+"gŏdŏ, co sie pobiyrało."
 
 msgid "Nothing happened."
 msgstr "Nic sie niy stało."
@@ -100,7 +102,9 @@ msgstr "Alpine niy zdołał zweryfikować podpisu pakietu."
 
 msgid ""
 "The bus would not say who is asking, so the refresh cannot run as anybody."
-msgstr "Szyna niy chciała pedzieć, kiōż prosi, tōż ôdświyżynie niy idzie przeprowdzić w imiyni nikogo."
+msgstr ""
+"Szyna niy chciała pedzieć, kiōż prosi, tōż ôdświyżynie niy idzie "
+"przeprowdzić w imiyni nikogo."
 
 msgid "The store's worker stopped while the job was running."
 msgstr "Proces sklepu ôstoł przerwany, jak zadanie jeszcze było wykonywane."
@@ -166,6 +170,10 @@ msgstr "zapisowani grafikōw"
 
 msgid "publishing artwork"
 msgstr "publikowani grafikōw"
+
+#, rust-format
+msgid "Estimated download including dependencies: {size}"
+msgstr "Szacowany pobōr z zależnościami: {size}"
 
 msgid "Tasks"
 msgstr "Zadania"
@@ -367,15 +375,15 @@ msgstr ""
 #, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
-"Install for {location}\n"
+"Install {location}\n"
 "\n"
 "The install may add this repository:\n"
 "{url}"
 msgstr ""
-"Gałōnź Flatpak {branch}\n"
-"Instaluj dlo {location}\n"
+"Gańź Flatpak {branch}\n"
+"Instaluj {location}\n"
 "\n"
-"Instalacyjo może przidać to repozytoryjum:\n"
+"Instalacyjo może przidać tyn repozytorium:\n"
 "{url}"
 
 #, rust-format
@@ -472,6 +480,12 @@ msgstr "Ôdśwież, coby zbudować katalog."
 msgid "Apps and Packages"
 msgstr "Aplikacje i pakiety"
 
+msgid "Fewer categories"
+msgstr "Mynij kategorii"
+
+msgid "More categories"
+msgstr "Wiyncyj kategorii"
+
 msgid "Search installed software"
 msgstr "Szukej nainstalowanygo ôprogramowaniŏ"
 
@@ -498,6 +512,12 @@ msgstr "Zym"
 msgid "Another change is still running."
 msgstr "Inna zmiana wciąż jest w trakcie wykonywania."
 
+msgid "Add this Flatpak source for your user account before installing."
+msgstr "Przed instalacyjōm przidej to zdrzōdło Flatpak do swojigo kōnta używocza."
+
+msgid "Updating everything"
+msgstr "Aktualizowanie wszyjskigo"
+
 #, rust-format
 msgid "Packages: {reason}"
 msgstr "Pakŏty: {reason}"
@@ -521,6 +541,9 @@ msgstr "flatpak: {reason}"
 msgid "Something else is still running."
 msgstr "Jescze coś inšego biežy."
 
+msgid "Refreshing the catalogue"
+msgstr "Ôdświyżanie katalogu"
+
 #, rust-format
 msgid "Adding {url}"
 msgstr "Przidŏwanie {url}"
@@ -540,6 +563,14 @@ msgstr "Wyciepowanie {name}"
 #, rust-format
 msgid "{name} removed from your own installation"
 msgstr "{name} wyciepany z twojigo instalacyje"
+
+#, rust-format
+msgid "Enabling {url}"
+msgstr "Włōnczanie {url}"
+
+#, rust-format
+msgid "Disabling {url}"
+msgstr "Wyłōnczanie {url}"
 
 msgid "Could not save preferences."
 msgstr "Nie udało się zapisać preferencji."
@@ -596,6 +627,48 @@ msgstr "System"
 
 msgid "Sound and video"
 msgstr "Dźwięk i wideo"
+
+msgid "Updating"
+msgstr "Aktualizowanie"
+
+msgid "Removing"
+msgstr "Wyciepowanie"
+
+#, rust-format
+msgid "Installing {name} for this user only"
+msgstr "Instalacja {name} ino dlo tego używocza"
+
+#, rust-format
+msgid "Updating {name}"
+msgstr "Aktualizowanie {name}"
+
+#, rust-format
+msgid "Updating {name} for this user only"
+msgstr "Aktualizowanie {name} ino dlo tego używocza"
+
+#, rust-format
+msgid "Removing {name} for this user only"
+msgstr "Wyciepowanie {name} ino dlo tego używocza"
+
+#, rust-format
+msgid "{name} installed for this user only"
+msgstr "{name} zainstalowane ino dlo tego używocza"
+
+#, rust-format
+msgid "{name} updated"
+msgstr "{name} zaktualizowane"
+
+#, rust-format
+msgid "{name} updated for this user only"
+msgstr "{name} zaktualizowane ino dlo tego używocza"
+
+#, rust-format
+msgid "{name} removed"
+msgstr "{name} wyciepane"
+
+#, rust-format
+msgid "{name} removed for this user only"
+msgstr "{name} wyciepane ino dlo tego używocza"
 
 #, rust-format
 msgid "The catalogue could not be updated. {reason}"
@@ -881,8 +954,10 @@ msgid "version {version} · {size} to download · {origin}"
 msgstr "wersyjo {version} · {size} do pobranio · {origin}"
 
 #, rust-format
-msgid "version {version} · {size} to download · {origin} · {scope}"
-msgstr "wersyjo {version} · {size} do pobranio · {origin} · {scope}"
+msgid ""
+"version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
+"add to the download."
+msgstr "wersyjo {version} · {size} dlo programu · {origin} · {scope}. Środowiska uruchamianio mogōm zwiynkszyć pobōr."
 
 #, rust-format
 msgid ""
@@ -900,6 +975,12 @@ msgstr "Narzãdzie systemowe"
 
 msgid "Component"
 msgstr "Kōmponent"
+
+msgid "for all users"
+msgstr "dlo wszyjskich używoczōw"
+
+msgid "for this user only"
+msgstr "ino dlo tego używocza"
 
 msgid "Search applications"
 msgstr "Wyszukiwanie aplikacji"
@@ -1029,6 +1110,13 @@ msgid ""
 msgstr ""
 "Aplikacyjo abo środowisko uruchōmiyniŏ pochodziłoby ze źrzōdła Flatpak spoza "
 "oficjalnyj listy."
+
+msgid "Unknown built-in Flatpak source."
+msgstr "Niyznany wbudowane zdrzōdło Flatpak."
+
+msgid ""
+"The personal Flatpak source is disabled or differs from the shipped source."
+msgstr "Ôsobiste zdrzōdło Flatpak je wyłōnczōne abo rōżni sie ôd dostarczōnego zdrzōdła."
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "Ôdwołanie Flatpak używŏ adresy repozytorium, kere niy je podpiyrane."
