@@ -331,6 +331,15 @@ impl ApplicationPage {
         let Some(store) = self.store.upgrade() else {
             return;
         };
+        let mut visible = entry.clone();
+        visible.offerings.retain(|offer| {
+            let target = store.install_target(offer);
+            target.scope == offer.scope
+                || !entry.offerings.iter().any(|other| {
+                    other.origin == target.origin && target.same_installation(other)
+                })
+        });
+        let entry = &visible;
         let same = self.showing(entry.id.as_str());
         if !same {
             self.widget.vadjustment().set_value(0.0);
@@ -377,17 +386,27 @@ impl ApplicationPage {
             })
             .unwrap_or(0);
         self.settling.set(true);
-        if !same
-            || old
-                .as_ref()
-                .is_none_or(|old| old.offerings != entry.offerings)
+        let labels: Vec<_> = entry
+            .offerings
+            .iter()
+            .map(|offer| source_label(&store.install_target(offer)))
+            .collect();
+        if self.labels.n_items() as usize != labels.len()
+            || labels.iter().enumerate().any(|(i, label)| {
+                self.labels.string(i as u32).as_deref() != Some(label.as_str())
+            })
         {
-            let labels: Vec<_> = entry.offerings.iter().map(source_label).collect();
             self.labels.splice(
                 0,
                 self.labels.n_items(),
                 &labels.iter().map(String::as_str).collect::<Vec<_>>(),
             );
+        }
+        if !same
+            || old
+                .as_ref()
+                .is_none_or(|old| old.offerings != entry.offerings)
+        {
             let copies = entry.installed_copies();
             self.copies.set_visible(copies.len() > 1);
             refill(
@@ -457,6 +476,8 @@ impl ApplicationPage {
         let Some(offer) = entry.offerings.get(self.sources.selected() as usize) else {
             return;
         };
+        let target = store.install_target(offer);
+        let offer = &target;
         let installed = offer.is_installed();
         let other_remote = !installed
             && entry
@@ -498,11 +519,13 @@ impl ApplicationPage {
         self.operation_progress.set_visible(app_job.is_some());
         self.operation_progress
             .set_fraction(app_job.and_then(|job| job.fraction).unwrap_or(0.0));
-        self.operation_progress.set_text(
-            app_job
-                .map(|job| job.step.as_str())
-                .filter(|step| !step.is_empty()),
-        );
+        let progress = app_job.map(|job| match job.download_estimate() {
+            Some(estimate) if !job.step.is_empty() => format!("{estimate} · {}", job.step),
+            Some(estimate) => estimate,
+            None => job.step.clone(),
+        });
+        self.operation_progress
+            .set_text(progress.as_deref().filter(|step| !step.is_empty()));
         let caption = if installed {
             crate::ui::mark("Update")
         } else if entry.is_installed() {

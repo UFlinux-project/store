@@ -30,6 +30,8 @@ pub type ProgressFn = Box<dyn FnMut(Progress)>;
 /// What a running transaction says about itself, once per step.
 #[derive(Clone, Debug)]
 pub enum Progress {
+    /// Estimated download for the resolved refs, including runtimes and extensions.
+    Estimate { bytes: u64 },
     /// A step was queued: an application, a runtime, an extension. The store counts these to
     /// fill a progress bar and shows the name in the job row.
     Queued { what: String },
@@ -100,6 +102,38 @@ pub fn install_official(remote: &str, triple: &str, progress: ProgressFn) -> Res
         )));
     }
     result
+}
+
+/// Prepare the shipped remote for an explicit installation into the user's
+/// Flatpak installation, using the shipped descriptor and its trust settings.
+pub fn ensure_user_official_remote(name: &str) -> Result<()> {
+    if !matches!(name, "flathub" | "flatpark") {
+        return Err(Error::unsupported(ufstore_core::mark("Unknown built-in Flatpak source.")));
+    }
+    let installation = open(Scope::User)?;
+    if !installation
+        .list_remotes(Cancellable::NONE)
+        .map_err(|error| Error::parse("Flatpak sources", error.message()))?
+        .iter()
+        .any(|remote| remote.name().as_deref() == Some(name))
+    {
+        let bytes = std::fs::read(format!("/usr/share/flatpak/remotes.d/{name}.flatpakrepo"))
+            .map_err(|error| Error::parse("Flatpak repository", &error.to_string()))?;
+        let remote = libflatpak::Remote::from_file(name, &glib::Bytes::from_owned(bytes))
+            .map_err(|error| Error::parse("Flatpak repository", error.message()))?;
+        // Loading a descriptor imports its key, but add_remote needs this flag
+        // to enable verification of the signed commits and repository summary.
+        remote.set_gpg_verify(true);
+        installation
+            .add_remote(&remote, true, Cancellable::NONE)
+            .map_err(|error| Error::parse("Flatpak source", error.message()))?;
+    }
+    if official_remote(&installation, name) != Some(true) {
+        return Err(Error::unsupported(ufstore_core::mark(
+            "The personal Flatpak source is disabled or differs from the shipped source.",
+        )));
+    }
+    Ok(())
 }
 
 fn official_remote(installation: &Installation, name: &str) -> Option<bool> {
@@ -248,6 +282,19 @@ fn new_transaction(installation: &Installation) -> Result<Transaction> {
 /// Runs a transaction, forwarding its signals.
 fn run(transaction: Transaction, progress: ProgressFn) -> Result<()> {
     let sink = std::rc::Rc::new(std::cell::RefCell::new(progress));
+    let estimate = sink.clone();
+    transaction.connect_ready(move |transaction| {
+        let bytes = transaction
+            .operations()
+            .iter()
+            .filter(|op| op.operation_type() != libflatpak::TransactionOperationType::Uninstall)
+            .map(|op| op.download_size())
+            .fold(0_u64, u64::saturating_add);
+        if bytes > 0 {
+            (estimate.borrow_mut())(Progress::Estimate { bytes });
+        }
+        true
+    });
     let operations = sink.clone();
     transaction.connect_new_operation(move |_, operation, progress| {
         let what = operation

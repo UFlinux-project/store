@@ -221,6 +221,7 @@ pub struct Progress {
     /// `None` when the helper does not know how far along it is, which is most of the time
     /// during a dependency resolution.
     pub fraction: Option<f64>,
+    pub download_bytes: Option<u64>,
 }
 
 impl Progress {
@@ -233,6 +234,7 @@ impl Progress {
             return Self {
                 words: body.to_string(),
                 fraction: None,
+                download_bytes: None,
             };
         };
         let stage = value
@@ -265,6 +267,7 @@ impl Progress {
         }
         Self {
             words,
+            download_bytes: value.get("download_bytes").and_then(Value::as_u64),
             // A percentage past 100 is a tool having a bad day; a bar off the end of the
             // strip is a worse answer than a bar that stops.
             fraction: value

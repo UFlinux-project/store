@@ -483,7 +483,7 @@ impl Store {
                 if let Some(store) = weak.upgrade() {
                     store
                         .jobs
-                        .system_progress(progress.words, progress.fraction);
+                        .system_progress(progress);
                 }
             });
             *store.system.borrow_mut() = system;
@@ -1097,6 +1097,18 @@ impl Store {
         dialog.present(Some(&self.window));
     }
 
+    fn install_target(&self, offering: &Offering) -> Offering {
+        let mut target = offering.clone();
+        if target.kind == ufstore_core::SourceKind::Flatpak
+            && official_offering(&target)
+            && !target.is_installed()
+            && self.prefs.borrow().flatpak_scope == Scope::User
+        {
+            target.scope = Some(Scope::User);
+        }
+        target
+    }
+
     /// One application, one offering, one of the three things a person can mean by the button, and
     /// the installation a flatpak change writes to. The three are kept apart rather than collapsed
     /// into "add or take away" because the helper distinguishes them: `Update` refuses when nothing
@@ -1107,6 +1119,21 @@ impl Store {
             self.toast(&crate::tr("Another change is still running."));
             return;
         }
+        let target = self.install_target(offering);
+        let prepare_user_remote = matches!(action, Action::Install)
+            && offering.scope == Some(Scope::System)
+            && target.scope == Some(Scope::User);
+        if matches!(action, Action::Install)
+            && target.kind == ufstore_core::SourceKind::Flatpak
+            && target.scope == Some(Scope::System)
+            && self.prefs.borrow().flatpak_scope == Scope::User
+        {
+            self.toast(&crate::tr(
+                "Add this Flatpak source for your user account before installing.",
+            ));
+            return;
+        }
+        let offering = &target;
         let name = entry.name.clone();
         let id = entry.id.clone();
         // apk has one installation, the machine's; a flatpak's is the offering's unless the page
@@ -1141,6 +1168,9 @@ impl Store {
                 if let Some(call) = call {
                     helper_said(system.call(&call))?;
                 } else if let Some(triple) = triple {
+                    if prepare_user_remote {
+                        ufstore_flatpak::transaction::ensure_user_official_remote(&remote)?;
+                    }
                     forward_flatpak(&sink, |progress| match action {
                         Action::Install => ufstore_flatpak::transaction::install(
                             Scope::User,
@@ -1984,6 +2014,7 @@ fn forward_flatpak<T>(
 ) -> Result<T> {
     let mut sink = sink.clone();
     let progress = Box::new(move |step: ufstore_flatpak::Progress| match step {
+        ufstore_flatpak::Progress::Estimate { bytes } => sink.send(Event::Estimate(bytes)),
         // Queued and Done are one line each and say the same kind of thing: what the
         // transaction is about. Only the middle step carries a fraction.
         ufstore_flatpak::Progress::Queued { what } | ufstore_flatpak::Progress::Done { what } => {

@@ -211,7 +211,7 @@ pub fn version_line(offering: &Offering) -> String {
             .replace("{size}", &size)
             .replace("{origin}", &offering.origin_label()),
         SourceKind::Flatpak => {
-            crate::tr("version {version} · {size} to download · {origin} · {scope}")
+            crate::tr("version {version} · {size} for the app · {origin} · {scope}. Runtimes may add to the download.")
                 .replace("{version}", &offering.version.to_string())
                 .replace("{size}", &size)
                 .replace("{origin}", &crate::tr(offering.origin_label()))

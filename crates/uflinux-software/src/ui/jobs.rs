@@ -14,6 +14,7 @@ use crate::ui::queue;
 pub enum Event {
     Words(String),
     Step(String, Option<f64>),
+    Estimate(u64),
 }
 
 #[derive(Clone, Debug)]
@@ -24,6 +25,16 @@ pub struct Operation {
     pub title: String,
     pub step: String,
     pub fraction: Option<f64>,
+    pub download_bytes: Option<u64>,
+}
+
+impl Operation {
+    pub fn download_estimate(&self) -> Option<String> {
+        self.download_bytes.map(|bytes| {
+            crate::tr("Estimated download including dependencies: {size}")
+                .replace("{size}", &ufstore_catalog::entry::human_bytes(bytes))
+        })
+    }
 }
 
 type Done = Box<dyn FnOnce(bool, String)>;
@@ -142,6 +153,8 @@ impl Jobs {
         step.add_css_class("dim-label");
         step.set_xalign(0.0);
         step.set_wrap(true);
+        let estimate = gtk::Label::builder().xalign(0.0).wrap(true).build();
+        estimate.add_css_class("dim-label");
         let bar = gtk::ProgressBar::new();
         bar.set_show_text(true);
         let loading = gtk::Label::new(Some(&crate::tr("Loading catalogue")));
@@ -149,6 +162,7 @@ impl Jobs {
         for child in [
             title.upcast_ref::<gtk::Widget>(),
             step.upcast_ref(),
+            estimate.upcast_ref(),
             bar.upcast_ref(),
             loading.upcast_ref(),
         ] {
@@ -199,6 +213,9 @@ impl Jobs {
             ));
             step.set_text(operation.map_or("", |job| &job.step));
             step.set_visible(!step.text().is_empty());
+            let download = operation.and_then(Operation::download_estimate);
+            estimate.set_text(download.as_deref().unwrap_or_default());
+            estimate.set_visible(download.is_some());
             loading.set_visible(state.loading.get());
         };
         update();
@@ -210,9 +227,13 @@ impl Jobs {
         self.state.system.set(self.busy());
     }
 
-    pub fn system_progress(&self, words: String, fraction: Option<f64>) {
+    pub fn system_progress(&self, progress: super::system::Progress) {
         if self.state.system.get() {
-            apply(&self.state, Event::Step(words, fraction));
+            let event = match progress.download_bytes {
+                Some(bytes) => Event::Estimate(bytes),
+                None => Event::Step(progress.words, progress.fraction),
+            };
+            apply(&self.state, event);
         }
     }
 
@@ -264,6 +285,7 @@ impl Jobs {
             title: crate::tr(words),
             step: String::new(),
             fraction: None,
+            download_bytes: None,
         }));
         self.state.callback.replace(Some(Box::new(done)));
         self.state.notify();
@@ -312,6 +334,13 @@ fn apply(state: &State, event: Event) {
         let (words, fraction) = match event {
             Event::Words(words) => (words, None),
             Event::Step(words, fraction) => (words, fraction),
+            Event::Estimate(bytes) => {
+                if operation.download_bytes.replace(bytes) != Some(bytes) {
+                    drop(current);
+                    state.notify();
+                }
+                return;
+            }
         };
         let fraction = fraction
             .filter(|f| f.is_finite())
@@ -338,6 +367,7 @@ mod tests {
             title: "Update".into(),
             step: String::new(),
             fraction: None,
+            download_bytes: None,
         }));
         let changes = Rc::new(Cell::new(0));
         let count = changes.clone();

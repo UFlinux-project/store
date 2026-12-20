@@ -28,6 +28,8 @@ pub struct Progress {
     pub percent: Option<u8>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub message: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub download_bytes: Option<u64>,
 }
 
 impl Progress {
@@ -37,6 +39,7 @@ impl Progress {
             package: None,
             percent: None,
             message: None,
+            download_bytes: None,
         }
     }
 
@@ -152,6 +155,11 @@ fn step_line(trimmed: &str) -> Option<Progress> {
 /// only number that is true.
 pub fn flatpak(step: &Step) -> Progress {
     match step {
+        Step::Estimate { bytes } => {
+            let mut event = Progress::new("resolved");
+            event.download_bytes = Some(*bytes);
+            event
+        }
         Step::Queued { what } => named("queued", what),
         Step::Done { what } => named("finished", what),
         Step::Operation { what, fraction } => {
