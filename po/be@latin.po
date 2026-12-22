@@ -58,7 +58,7 @@ msgid "apk"
 msgstr "apk"
 
 msgid "Another copy of the store's system service already owns its bus name."
-msgstr "Inšaja kopija sistemnaj słužby kramy ŭžo vałodaje hetym imiem u šиnie."
+msgstr "Inšaja kopija sistemnaj słužby kramy ŭžo vałodaje hetym imiem u šynie."
 
 msgid "starting the store's refresh helper"
 msgstr "zapusk dapamožnika abnaŭłiennia kramy"
@@ -95,9 +95,6 @@ msgstr "Niapraviłny zapyt na fajł ustałiavannia."
 msgid "The Flatpak reference changed after review."
 msgstr "Spasyłka Flatpak zmianiłasia pasłia pravierki."
 
-msgid "creating private APK directory"
-msgstr "stvarennie pryvatnaha katałoha APK"
-
 msgid "Alpine could not verify the package signature."
 msgstr "Alpine nie zmoh pravieryc podpis pakieta."
 
@@ -109,33 +106,6 @@ msgstr ""
 
 msgid "The store's worker stopped while the job was running."
 msgstr "Rabotnik kramy spyniŭsia padčas vykanannia zadačy."
-
-msgid ""
-"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Opens the software store. A component id, or an appstream:// link naming "
-"one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review "
-"them for installation.\n"
-"\n"
-"Options:\n"
-"  -h, --help           Show this help\n"
-"  -V, --version        Show the version\n"
-"      --show ID        Open the page of one application\n"
-"      --install ID     Open that page and install the application\n"
-msgstr ""
-"Vykarystannie: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Adkryvaje kramu prahramnaha zabiespiačennia. Identyfikatar kampanienta abo "
-"spasyłka appstream://, jakaja paznačaje jaho, adkryvaje\n"
-"staronku hetaj prahramy. Adkryvajcie fajły Alpine .apk i .flatpakref, kab "
-"ahladzieć ich dla ŭstalavannia.\n"
-"\n"
-"Paramietry:\n"
-"  -h, --help           Pakazać hetuju dapamohu\n"
-"  -V, --version        Pakazać viersiju\n"
-"      --show ID        Adkryć staronku adnoj prahramy\n"
-"      --install ID     Adkryć hetuju staronku i ŭstalavać prahramu\n"
 
 #, rust-format
 msgid "This store shows one application at a time, so {list} was left closed."
@@ -288,9 +258,6 @@ msgstr "Ustalavać z fajła"
 msgid "Review"
 msgstr "Prahlad"
 
-msgid "Alpine packages and Flatpak references"
-msgstr "Pakiety Alpine i spasyłki Flatpak"
-
 msgid "This AppStream link does not identify an application."
 msgstr "Hetaja spasyłka AppStream nie paznačaje prahramu."
 
@@ -415,9 +382,6 @@ msgstr ""
 "\n"
 "Nie ŭdałosia prahledzieć repazitoryj asiaroddzia vykanannia:\n"
 "{runtime}"
-
-msgid "Choose an Alpine .apk or a .flatpakref file."
-msgstr "Abiarycie fajł Alpine .apk abo .flatpakref."
 
 msgid "Toggle Sidebar"
 msgstr "Pieraklučyć bakavuju panel"
@@ -1065,9 +1029,6 @@ msgstr "čytannie zviestak pra fajł"
 msgid "creating package snapshot"
 msgstr "stvarennie znimka pakieta"
 
-msgid "There is not enough space to stage this APK."
-msgstr "Niedastatkova miesca, kab padrychtavac hety APK."
-
 msgid "reading package bytes"
 msgstr "čytannie bajtaŭ pakieta"
 
@@ -1306,3 +1267,154 @@ msgstr "pakiety"
 
 msgid "repositories"
 msgstr "repazitoryi"
+
+msgid "creating private package directory"
+msgstr "stvarennie pryvatnaha kataloha pakietaŭ"
+
+msgid "The package changed after review."
+msgstr "Pakiet zmianiŭsia paslia prahliadu."
+
+msgid "Choose a valid Type 2 AppImage."
+msgstr "Vybierycie sapraŭdny AppImage typu 2."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "Hety AppImage sabrany dlia inšaj architektury."
+
+msgid "reading AppImage size"
+msgstr "čytannie pamieru AppImage"
+
+msgid "reading AppImage header"
+msgstr "čytannie zahaloŭka AppImage"
+
+msgid "creating AppImage directory"
+msgstr "stvarennie kataloha AppImage"
+
+msgid "creating AppImage review directory"
+msgstr "stvarennie kataloha prahliadu AppImage"
+
+msgid "reading AppImage contents"
+msgstr "čytannie zmiesciva AppImage"
+
+msgid "This AppImage has no AppRun entry point."
+msgstr "Hety AppImage nie maje ŭvachodnaha punkta AppRun."
+
+msgid "installing AppImage"
+msgstr "ustaliavannie AppImage"
+
+msgid "removing AppImage"
+msgstr "vydaliennie AppImage"
+
+msgid "finding AppImage"
+msgstr "pošuk AppImage"
+
+msgid "starting AppImage"
+msgstr "zapusk AppImage"
+
+msgid "reading AppImage output"
+msgstr "čytannie vyvadu AppImage"
+
+msgid "running AppImage"
+msgstr "zapusk AppImage"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage zaviaršyŭsia z pamylkaj."
+
+msgid ""
+"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+msgstr ""
+"Vykarystannie: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Adkryvaje kramu prahram. Identyfikatar kampanienta abo spasylka appstream:// z jaho imiem\n"
+"adkryvaje staronku hetaj prahramy. Adkryvajcie fajly .apk, .flatpakref, .flatpak ci .AppImage,\n"
+"kab razhliedziecʼ ich dlia ŭstaliavannia.\n"
+"\n"
+"Opcyi:\n"
+"  -h, --help           Pakazacʼ daviedku\n"
+"  -V, --version        Pakazacʼ viersiju\n"
+"      --show ID        Adkrycʼ staronku adnoj prahramy\n"
+"      --install ID     Adkrycʼ tuju staronku i ŭstaliavacʼ prahramu\n"
+
+msgid "An installed AppImage ID is required."
+msgstr "Patrabujecca ID ustaliavanaha AppImage"
+
+msgid "Alpine packages, Flatpaks and AppImages"
+msgstr "Pakunki Alpine, Flatpak i AppImage"
+
+msgid "Install for This User"
+msgstr "Ustaliavacʼ dlia hetaha karystalʼnika"
+
+msgid "creating Flatpak review directory"
+msgstr "stvarennie kataloha pravierki Flatpak"
+
+#, rust-format
+msgid ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"Install {location}"
+msgstr ""
+"Kampliekt Flatpak {id}\n"
+"Halina {branch} ({architecture})\n"
+"Ustaliavacʼ {location}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"\n"
+"\n"
+"Ustaliavannie moža dadacʼ hety repazitoryj:\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"AppImage for {architecture} · {size}\n"
+"Install for this user"
+msgstr ""
+"AppImage dlia {architecture} · {size}\n"
+"Ustaliavacʼ dlia hetaha karystalʼnika"
+
+msgid "Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
+msgstr "Vybierycie pakunak Alpine, spasylku abo kampliekt Flatpak ci AppImage."
+
+msgid "AppImage Could Not Be Opened"
+msgstr "Nie ŭdalosia adkrycʼ AppImage"
+
+msgid "AppImages"
+msgstr "AppImage"
+
+msgid "Could not start the AppImage."
+msgstr "Nie ŭdalosia zapuscicʼ AppImage."
+
+msgid "Another change is running."
+msgstr "Inšaja zmiena vykonvajecca."
+
+msgid "Removing AppImage"
+msgstr "Vydaliennie AppImage"
+
+msgid "AppImage removed"
+msgstr "AppImage vydalieny"
+
+msgid "There is not enough space to stage this package."
+msgstr "Niama dastatkova miesca dlia padrychtoŭki hetaha pakieta."
+
+msgid "This Flatpak bundle is built for a different architecture."
+msgstr "Hety kampliekt Flatpak sabrany dlia inšaj architektury."
+
+msgid "The Flatpak bundle uses an unsupported repository URL."
+msgstr "Hety kampliekt Flatpak vykarystoŭvaje URL repazitoryja, jaki nie padtrymlivajecca."
+
+msgid "The Flatpak bundle has no application ID."
+msgstr "U hetaha kampliekta Flatpak niama identyfikatara prahramy."

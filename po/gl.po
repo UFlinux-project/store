@@ -96,9 +96,6 @@ msgstr "Solicitude de ficheiro de instalación non válida."
 msgid "The Flatpak reference changed after review."
 msgstr "A referencia Flatpak cambiou despois da revisión."
 
-msgid "creating private APK directory"
-msgstr "creando o cartafol privado de APK"
-
 msgid "Alpine could not verify the package signature."
 msgstr "Alpine non puido verificar a sinatura do paquete."
 
@@ -111,33 +108,6 @@ msgstr ""
 msgid "The store's worker stopped while the job was running."
 msgstr ""
 "O proceso de traballo da Tienda detívose mentres se executaba a tarefa."
-
-msgid ""
-"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Opens the software store. A component id, or an appstream:// link naming "
-"one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review "
-"them for installation.\n"
-"\n"
-"Options:\n"
-"  -h, --help           Show this help\n"
-"  -V, --version        Show the version\n"
-"      --show ID        Open the page of one application\n"
-"      --install ID     Open that page and install the application\n"
-msgstr ""
-"Uso: uflinux-software [OPCIÓN…] [appstream://COMPONENT | FICHEIRO…]\n"
-"\n"
-"Abre a tenda de software. Un identificador de compoñente, ou unha ligazón "
-"appstream:// que o nomee, abre\n"
-"a páxina deseha aplicación. Abre ficheiros Alpine .apk e .flatpakref para "
-"revisalos para a instalación.\n"
-"\n"
-"Opcións:\n"
-"  -h, --help           Amosar esta axuda\n"
-"  -V, --version        Amosar a versión\n"
-"      --show ID        Abrir a páxina dunha aplicación\n"
-"      --install ID     Abrir esa páxina e instalar a aplicación\n"
 
 #, rust-format
 msgid "This store shows one application at a time, so {list} was left closed."
@@ -291,9 +261,6 @@ msgstr "Instalar desde un ficheiro"
 msgid "Review"
 msgstr "Revisar"
 
-msgid "Alpine packages and Flatpak references"
-msgstr "Paquetes Alpine e referencias Flatpak"
-
 msgid "This AppStream link does not identify an application."
 msgstr "Esta ligazón AppStream non identifica unha aplicación."
 
@@ -418,9 +385,6 @@ msgstr ""
 "\n"
 "Non se puido revisar o repositorio de execución:\n"
 "{runtime}"
-
-msgid "Choose an Alpine .apk or a .flatpakref file."
-msgstr "Escolle un ficheiro Alpine .apk ou .flatpakref."
 
 msgid "Toggle Sidebar"
 msgstr "Alternar a barra lateral"
@@ -1075,9 +1039,6 @@ msgstr "lendo a información do ficheiro"
 msgid "creating package snapshot"
 msgstr "creando a instantánea do paquete"
 
-msgid "There is not enough space to stage this APK."
-msgstr "Non hai espazo suficiente para preparar este APK."
-
 msgid "reading package bytes"
 msgstr "lendo os bytes do paquete"
 
@@ -1310,3 +1271,154 @@ msgstr "paquetes"
 
 msgid "repositories"
 msgstr "repositorios"
+
+msgid "creating private package directory"
+msgstr "creando o directorio privado de paquetes"
+
+msgid "The package changed after review."
+msgstr "O paquete cambiou despois de revisalo."
+
+msgid "Choose a valid Type 2 AppImage."
+msgstr "Escolla un AppImage válido de tipo 2."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "Este AppImage está compilado para outra arquitectura."
+
+msgid "reading AppImage size"
+msgstr "lendo o tamaño do AppImage"
+
+msgid "reading AppImage header"
+msgstr "lendo a cabeceira do AppImage"
+
+msgid "creating AppImage directory"
+msgstr "creando o directorio do AppImage"
+
+msgid "creating AppImage review directory"
+msgstr "creando o directorio de revisión do AppImage"
+
+msgid "reading AppImage contents"
+msgstr "lendo o contido do AppImage"
+
+msgid "This AppImage has no AppRun entry point."
+msgstr "Este AppImage non ten punto de entrada AppRun."
+
+msgid "installing AppImage"
+msgstr "instalando o AppImage"
+
+msgid "removing AppImage"
+msgstr "eliminando o AppImage"
+
+msgid "finding AppImage"
+msgstr "buscando o AppImage"
+
+msgid "starting AppImage"
+msgstr "iniciando o AppImage"
+
+msgid "reading AppImage output"
+msgstr "lendo a saída do AppImage"
+
+msgid "running AppImage"
+msgstr "executando o AppImage"
+
+msgid "The AppImage exited with an error."
+msgstr "O AppImage rematou cun erro."
+
+msgid ""
+"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+msgstr ""
+"Uso: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Abre a tenda de software. Un id de compoñente, ou unha ligazón appstream:// que nome un,\n"
+"abre a páxina dese aplicativo. Abra ficheiros .apk, .flatpakref, .flatpak ou .AppImage\n"
+"para revisalos para a instalación.\n"
+"\n"
+"Opcións:\n"
+"  -h, --help           Amosa esta axuda\n"
+"  -V, --version        Amosa a versión\n"
+"      --show ID        Abrir a páxina dun aplicativo\n"
+"      --install ID     Abrir esa páxina e instalar o aplicativo\n"
+
+msgid "An installed AppImage ID is required."
+msgstr "Requírese un ID de AppImage instalado"
+
+msgid "Alpine packages, Flatpaks and AppImages"
+msgstr "Paquetes Alpine, Flatpak e AppImage"
+
+msgid "Install for This User"
+msgstr "Instalar para este usuario"
+
+msgid "creating Flatpak review directory"
+msgstr "creando o cartafol de revisión de Flatpak"
+
+#, rust-format
+msgid ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"Install {location}"
+msgstr ""
+"Paquete Flatpak {id}\n"
+"Rama {branch} ({architecture})\n"
+"Instalación {location}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"\n"
+"\n"
+"A instalación pode engadir este repositorio:\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"AppImage for {architecture} · {size}\n"
+"Install for this user"
+msgstr ""
+"AppImage para {architecture} · {size}\n"
+"Instalar para este usuario"
+
+msgid "Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
+msgstr "Escolla un paquete Alpine, unha referencia ou paquete de Flatpak, ou un AppImage."
+
+msgid "AppImage Could Not Be Opened"
+msgstr "Non se puido abrir o AppImage"
+
+msgid "AppImages"
+msgstr "AppImages"
+
+msgid "Could not start the AppImage."
+msgstr "Non se puido iniciar o AppImage."
+
+msgid "Another change is running."
+msgstr "Hai outro cambio en curso."
+
+msgid "Removing AppImage"
+msgstr "Quitando AppImage"
+
+msgid "AppImage removed"
+msgstr "AppImage quitado"
+
+msgid "There is not enough space to stage this package."
+msgstr "Non hai espazo abondo para preparar este paquete."
+
+msgid "This Flatpak bundle is built for a different architecture."
+msgstr "Este paquete de Flatpak se construíu para outra arquitectura."
+
+msgid "The Flatpak bundle uses an unsupported repository URL."
+msgstr "Este paquete de Flatpak usa un URL de repositorio non admitido."
+
+msgid "The Flatpak bundle has no application ID."
+msgstr "Este paquete de Flatpak non ten ID de aplicación."

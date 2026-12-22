@@ -96,9 +96,6 @@ msgstr "Tarza ɣef ufaylu n usebded mačči d tameɣtut."
 msgid "The Flatpak reference changed after review."
 msgstr "Referenza n Flatpak tbeddel sdeffir n usenqed."
 
-msgid "creating private APK directory"
-msgstr "asulfu n akaram usidan n APK"
-
 msgid "Alpine could not verify the package signature."
 msgstr "Alpine ur izmir ara ad isenqed signature n upakis."
 
@@ -110,33 +107,6 @@ msgstr ""
 
 msgid "The store's worker stopped while the job was running."
 msgstr "Amahal n uneggaru yeḥbes mi yella uɣawas itteddu."
-
-msgid ""
-"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Opens the software store. A component id, or an appstream:// link naming "
-"one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review "
-"them for installation.\n"
-"\n"
-"Options:\n"
-"  -h, --help           Show this help\n"
-"  -V, --version        Show the version\n"
-"      --show ID        Open the page of one application\n"
-"      --install ID     Open that page and install the application\n"
-msgstr ""
-"Użu: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Iftah duka tas-software. Id ta' komponent, jew rabt appstream:// li jisem "
-"komponent, iftaḥ\n"
-"paġna ta' dik l-applikazzjoni. Iftah fajls Alpine .apk u .flatpakref biex "
-"tikkonsidrahom għall-installazzjoni.\n"
-"\n"
-"Għażliet:\n"
-"  -h, --help           Wera din l-għajnuna\n"
-"  -V, --version        Wera l-verżjoni\n"
-"      --show ID        Iftah paġna ta' applikazzjoni waħda\n"
-"      --install ID     Iftah dik il-paġna u installa l-applikazzjoni\n"
 
 #, rust-format
 msgid "This store shows one application at a time, so {list} was left closed."
@@ -289,9 +259,6 @@ msgstr "Installa minn Fajl"
 msgid "Review"
 msgstr "Reviżjoni"
 
-msgid "Alpine packages and Flatpak references"
-msgstr "Pakketti Alpine u Flatpak referenzi"
-
 msgid "This AppStream link does not identify an application."
 msgstr "Dan il-link AppStream ma jidentifika l-ebda applikazzjoni."
 
@@ -414,9 +381,6 @@ msgstr ""
 "\n"
 "Ur izmir ara ad iẓer akabar n runtime:\n"
 "{runtime}"
-
-msgid "Choose an Alpine .apk or a .flatpakref file."
-msgstr "Fren afaylu Alpine .apk neɣ .flatpakref."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Toggle Sidebar"
@@ -1067,9 +1031,6 @@ msgstr "aɣread n talɣut n ufaylu"
 msgid "creating package snapshot"
 msgstr "asulfu n tqevvint n upakis"
 
-msgid "There is not enough space to stage this APK."
-msgstr "Ulac amkan i iwatan i usewzziwen n APK-a."
-
 msgid "reading package bytes"
 msgstr "aɣread n ibayten n upakis"
 
@@ -1300,3 +1261,154 @@ msgstr "pakketti"
 
 msgid "repositories"
 msgstr "repożitorji"
+
+msgid "creating private package directory"
+msgstr "asin-n n umsdidi uslig n yifiksiyen"
+
+msgid "The package changed after review."
+msgstr "Afaksi ibeddel sdeffir n tsemlit."
+
+msgid "Choose a valid Type 2 AppImage."
+msgstr "Fren AppImage n uṭuf 2 amaynut."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "AppImage-a yettwabna i tmeɣra n yidles yidgan."
+
+msgid "reading AppImage size"
+msgstr "taɣuri n teɣzi n AppImage"
+
+msgid "reading AppImage header"
+msgstr "taɣuri n uzwel n AppImage"
+
+msgid "creating AppImage directory"
+msgstr "asin-n n umsdidi n AppImage"
+
+msgid "creating AppImage review directory"
+msgstr "asin-n n umsdidi n tsemlit n AppImage"
+
+msgid "reading AppImage contents"
+msgstr "taɣuri n ugbal n AppImage"
+
+msgid "This AppImage has no AppRun entry point."
+msgstr "AppImage-a ur yesɛi ara amkan n tunnnit AppRun."
+
+msgid "installing AppImage"
+msgstr "asbadu n AppImage"
+
+msgid "removing AppImage"
+msgstr "tikkes n AppImage"
+
+msgid "finding AppImage"
+msgstr "anadi n AppImage"
+
+msgid "starting AppImage"
+msgstr "asenker n AppImage"
+
+msgid "reading AppImage output"
+msgstr "taɣuri n tmellist n AppImage"
+
+msgid "running AppImage"
+msgstr "asekker n AppImage"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage yefka-d tuccḍa."
+
+msgid ""
+"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+msgstr ""
+"Użu: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Yeldi tanarit n yisehken. Uslig n ufekki, neɣ asinag appstream:// yettawin-d yiwen,\n"
+"yeldi asebter n usnas-nni. Ldi ifuyla .apk, .flatpakref, .flatpak neɣ .AppImage\n"
+"i usemlil n usbadu.\n"
+"\n"
+"Ifran:\n"
+"  -h, --help           Sken tallelt-a\n"
+"  -V, --version        Sken lqem\n"
+"      --show ID        Ldi asebter n yiwen usnas\n"
+"      --install ID     Ldi asebter-nni s tufa usnas\n"
+
+msgid "An installed AppImage ID is required."
+msgstr "Yesra a ID n AppImage yettwasebden"
+
+msgid "Alpine packages, Flatpaks and AppImages"
+msgstr "Isenaken Alpine, Flatpak d AppImage"
+
+msgid "Install for This User"
+msgstr "Sebded i useqdac-a"
+
+msgid "creating Flatpak review directory"
+msgstr "asinnefti n umudha n usenqed n Flatpak"
+
+#, rust-format
+msgid ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"Install {location}"
+msgstr ""
+"Agbur Flatpak {id}\n"
+"Agcuc {branch} ({architecture})\n"
+"Sebded {location}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"\n"
+"\n"
+"Assebder izmer ad yernu aɣerbaz-a:\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"AppImage for {architecture} · {size}\n"
+"Install for this user"
+msgstr ""
+"AppImage i {architecture} · {size}\n"
+"Sebded i useqdac-a"
+
+msgid "Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
+msgstr "Fren asebkid n Alpine, tameckant n Flatpak deg-s, neɣ AppImage."
+
+msgid "AppImage Could Not Be Opened"
+msgstr "Ur izmir ara ad yeldi AppImage"
+
+msgid "AppImages"
+msgstr "AppImage"
+
+msgid "Could not start the AppImage."
+msgstr "Ur izmir ara ad yekker AppImage."
+
+msgid "Another change is running."
+msgstr "Asnifel-nniḍen la yetteddu."
+
+msgid "Removing AppImage"
+msgstr "Assebded n AppImage"
+
+msgid "AppImage removed"
+msgstr "AppImage yettwakkes"
+
+msgid "There is not enough space to stage this package."
+msgstr "Ur yelli ara ṭṭef n umkan i usebded n uɣew-a."
+
+msgid "This Flatpak bundle is built for a different architecture."
+msgstr "Agbur-a n Flatpak yella-d i tsebdect-nniḍen."
+
+msgid "The Flatpak bundle uses an unsupported repository URL."
+msgstr "Agbur-a n Flatpak yettseqdac URL n uɣerbaz ur yettwamlen."
+
+msgid "The Flatpak bundle has no application ID."
+msgstr "Agbur-a n Flatpak ur ila ara ID n usnas."

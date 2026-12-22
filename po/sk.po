@@ -96,9 +96,6 @@ msgstr "Neplatná požiadavka inštalačného súboru."
 msgid "The Flatpak reference changed after review."
 msgstr "Odkaz Flatpak sa po preskúmaní zmenil."
 
-msgid "creating private APK directory"
-msgstr "vytváranie súkromného adresára APK"
-
 msgid "Alpine could not verify the package signature."
 msgstr "Alpine nevedel overiť podpis balíka."
 
@@ -110,33 +107,6 @@ msgstr ""
 
 msgid "The store's worker stopped while the job was running."
 msgstr "Proces aplikácie Store sa zastavil počas vykonávania úlohy."
-
-msgid ""
-"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Opens the software store. A component id, or an appstream:// link naming "
-"one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review "
-"them for installation.\n"
-"\n"
-"Options:\n"
-"  -h, --help           Show this help\n"
-"  -V, --version        Show the version\n"
-"      --show ID        Open the page of one application\n"
-"      --install ID     Open that page and install the application\n"
-msgstr ""
-"Použitie: uflinux-software [MOŽNOSŤ…] [appstream://COMPONENT | SÚBOR…]\n"
-"\n"
-"Otvorí obchod s softvérom. Identifikátor komponentu alebo odkaz "
-"appstream://, ktorý ho označuje, otvorí\n"
-"stránku danej aplikácie. Otvorte súbory Alpine .apk a .flatpakref na ich "
-"preskúmanie pred inštaláciou.\n"
-"\n"
-"Možnosti:\n"
-"  -h, --help           Zobraziť túto pomoc\n"
-"  -V, --version        Zobraziť verziu\n"
-"      --show ID        Otvoriť stránku jednej aplikácie\n"
-"      --install ID     Otvoriť túto stránku a inštalovať aplikáciu\n"
 
 #, rust-format
 msgid "This store shows one application at a time, so {list} was left closed."
@@ -291,9 +261,6 @@ msgstr "Inštalovať zo súboru"
 msgid "Review"
 msgstr "Preskúmať"
 
-msgid "Alpine packages and Flatpak references"
-msgstr "Balíky Alpine a odkazy Flatpak"
-
 msgid "This AppStream link does not identify an application."
 msgstr "Tento odkaz AppStream neidentifikuje aplikáciu."
 
@@ -416,9 +383,6 @@ msgstr ""
 "\n"
 "Nepodarilo sa skontrolovať repozitár behového prostredia:\n"
 "{runtime}"
-
-msgid "Choose an Alpine .apk or a .flatpakref file."
-msgstr "Vyberte súbor Alpine .apk alebo .flatpakref."
 
 msgid "Toggle Sidebar"
 msgstr "Prepnúť bočný panel"
@@ -1075,9 +1039,6 @@ msgstr "čítanie údajov o súbore"
 msgid "creating package snapshot"
 msgstr "vytváranie snímky balíka"
 
-msgid "There is not enough space to stage this APK."
-msgstr "Nedostatok miesta na prípravu tohto APK."
-
 msgid "reading package bytes"
 msgstr "čítanie bajtov balíka"
 
@@ -1312,3 +1273,154 @@ msgstr "balíky"
 
 msgid "repositories"
 msgstr "repozitáre"
+
+msgid "creating private package directory"
+msgstr "vytváranie súkromného adresára balíčkov"
+
+msgid "The package changed after review."
+msgstr "Balíček sa po skontrolovaní zmenil."
+
+msgid "Choose a valid Type 2 AppImage."
+msgstr "Vyberte platný AppImage typu 2."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "Tento AppImage je zostavený pre inú architektúru."
+
+msgid "reading AppImage size"
+msgstr "čítanie veľkosti AppImage"
+
+msgid "reading AppImage header"
+msgstr "čítanie hlavičky AppImage"
+
+msgid "creating AppImage directory"
+msgstr "vytváranie adresára AppImage"
+
+msgid "creating AppImage review directory"
+msgstr "vytváranie kontrolného adresára AppImage"
+
+msgid "reading AppImage contents"
+msgstr "čítanie obsahu AppImage"
+
+msgid "This AppImage has no AppRun entry point."
+msgstr "Tento AppImage nemá vstupný bod AppRun."
+
+msgid "installing AppImage"
+msgstr "inštalácia AppImage"
+
+msgid "removing AppImage"
+msgstr "odstraňovanie AppImage"
+
+msgid "finding AppImage"
+msgstr "hľadanie AppImage"
+
+msgid "starting AppImage"
+msgstr "spúšťanie AppImage"
+
+msgid "reading AppImage output"
+msgstr "čítanie výstupu AppImage"
+
+msgid "running AppImage"
+msgstr "spúšťanie AppImage"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage skončil chybou."
+
+msgid ""
+"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+msgstr ""
+"Použitie: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Otvorí obchod so softvérom. Identifikátor komponentu alebo odkaz appstream://, ktorý\n"
+"ho určuje, otvorí stránku tejto aplikácie. Na kontrolu pred inštaláciou otvárajte\n"
+"súbory .apk, .flatpakref, .flatpak alebo .AppImage.\n"
+"\n"
+"Voľby:\n"
+"  -h, --help           Zobrazí túto pomôcku\n"
+"  -V, --version        Zobrazí verziu\n"
+"      --show ID        Otvorí stránku jednej aplikácie\n"
+"      --install ID     Otvorí túto stránku a nainštaluje aplikáciu\n"
+
+msgid "An installed AppImage ID is required."
+msgstr "Vyžaduje sa ID nainštalovaného AppImage"
+
+msgid "Alpine packages, Flatpaks and AppImages"
+msgstr "Balíky Alpine, Flatpak a AppImage"
+
+msgid "Install for This User"
+msgstr "Nainštalovať pre tohto používateľa"
+
+msgid "creating Flatpak review directory"
+msgstr "vytváranie adresára kontroly Flatpak"
+
+#, rust-format
+msgid ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"Install {location}"
+msgstr ""
+"Balík Flatpak {id}\n"
+"Vetva {branch} ({architecture})\n"
+"Inštalácia {location}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"\n"
+"\n"
+"Inštalácia môže pridať tento repozitár:\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"AppImage for {architecture} · {size}\n"
+"Install for this user"
+msgstr ""
+"AppImage pre {architecture} · {size}\n"
+"Nainštalovať pre tohto používateľa"
+
+msgid "Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
+msgstr "Vyberte balík Alpine, odkaz alebo balík Flatpak alebo AppImage."
+
+msgid "AppImage Could Not Be Opened"
+msgstr "Nie je možné otvoriť AppImage"
+
+msgid "AppImages"
+msgstr "AppImage"
+
+msgid "Could not start the AppImage."
+msgstr "Nie je možné spustiť AppImage."
+
+msgid "Another change is running."
+msgstr "Prebieha iná zmena."
+
+msgid "Removing AppImage"
+msgstr "Odstraňuje sa AppImage"
+
+msgid "AppImage removed"
+msgstr "AppImage bol odstránený"
+
+msgid "There is not enough space to stage this package."
+msgstr "Nie je dostatok miesta na prípravu tohto balíka."
+
+msgid "This Flatpak bundle is built for a different architecture."
+msgstr "Tento balík Flatpak je zostavený pre inú architektúru."
+
+msgid "The Flatpak bundle uses an unsupported repository URL."
+msgstr "Tento balík Flatpak používa nepodporovanú URL repozitára."
+
+msgid "The Flatpak bundle has no application ID."
+msgstr "Tento balík Flatpak nemá ID aplikácie."

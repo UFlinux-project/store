@@ -92,9 +92,6 @@ msgstr "မမှန်သည့် တပ်ဆင်မှုဖိုင် �
 msgid "The Flatpak reference changed after review."
 msgstr "ပြန်လည်စစ်ဆေးပြီးနောက် Flatpak ရည်ညွှန်းချက် ပြောင်းလဲသွားသည်။"
 
-msgid "creating private APK directory"
-msgstr "ပုဂ္ဂလိက APK ဒိုင်ရက်တရီ တည်ဆောက်နေသည်"
-
 msgid "Alpine could not verify the package signature."
 msgstr "Alpine သည် ပက်ကေ့ချ် လက်မှတ်ကို အတည်မပြုနိုင်ခဲ့ပါ။"
 
@@ -104,33 +101,6 @@ msgstr "ဘယ်သူ တောင်းဆိုနေသလဲကို bus 
 
 msgid "The store's worker stopped while the job was running."
 msgstr "အလုပ် လုပ်ဆောင်နေစဉ် ဆိုင်၏ လုပ်ငန်းစဉ် ရပ်တန့်သွားသည်။"
-
-msgid ""
-"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Opens the software store. A component id, or an appstream:// link naming "
-"one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review "
-"them for installation.\n"
-"\n"
-"Options:\n"
-"  -h, --help           Show this help\n"
-"  -V, --version        Show the version\n"
-"      --show ID        Open the page of one application\n"
-"      --install ID     Open that page and install the application\n"
-msgstr ""
-"အသုံးပြုပုံ: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-" ဆော့ဖ်ဝဲလ်ဆိုင်ကို ဖွင့်သည်။ component id တစ်ခု သို့မဟုတ် ၎င်းကို အမည်ပေးထားသော appstream:// link "
-"တစ်ခုသည် \n"
-" ထို application ၏ စာမျက်နှာကို ဖွင့်သည်။ Alpine .apk နှင့် .flatpakref ဖိုင်များကို ဖွင့်ပြီး "
-"ထည့်သွင်းရန်အတွက် ၎င်းတို့ကို ပြန်လည်စစ်ဆေးပါ။\n"
-"\n"
-" ရွေးချယ်စရာများ:\n"
-"  -h, --help           ဤအကူအညီကို ပြသသည်\n"
-"  -V, --version        ဗားရှင်းကို ပြသသည်\n"
-"      --show ID        application တစ်ခု၏ စာမျက်နှာကို ဖွင့်သည်\n"
-"      --install ID     ထိုစာမျက်နှာကို ဖွင့်ပြီး application ကို ထည့်သွင်းသည်\n"
 
 #, rust-format
 msgid "This store shows one application at a time, so {list} was left closed."
@@ -281,9 +251,6 @@ msgstr "ဖိုင်မှ ထည့်သွင်းခြင်း"
 msgid "Review"
 msgstr "ပြန်လည်စစ်ဆေးခြင်း"
 
-msgid "Alpine packages and Flatpak references"
-msgstr "Alpine ပက်ကေ့ချ်များနှင့် Flatpak ကိုးကားချက်များ"
-
 msgid "This AppStream link does not identify an application."
 msgstr "ဤ AppStream လင့်ခ်သည် အပလီကေးရှင်းတစ်ခုကို ဖော်ထုတ်မထားပါ။"
 
@@ -403,9 +370,6 @@ msgstr ""
 "\n"
 "runtime ဂိုဒေါင်ကို စစ်ဆေး၍မရပါ\n"
 "{runtime}"
-
-msgid "Choose an Alpine .apk or a .flatpakref file."
-msgstr "Alpine .apk သို့မဟုတ် .flatpakref ဖိုင်ကို ရွေးချယ်ပါ။"
 
 msgid "Toggle Sidebar"
 msgstr "ဘေးဘားကို ဖွင့်/ပိတ်ရန်"
@@ -1024,9 +988,6 @@ msgstr "ဖိုင်အချက်အလက်ကို ဖတ်နေသ�
 msgid "creating package snapshot"
 msgstr "ပက်ကေ့ချ် snapshot တည်ဆောက်နေသည်"
 
-msgid "There is not enough space to stage this APK."
-msgstr "ဤ APK ကို ယာယီသိမ်းရန် နေရာ မလုံလောက်ပါ။"
-
 msgid "reading package bytes"
 msgstr "ပက်ကေ့ချ် ဘိုက်များကို ဖတ်နေသည်"
 
@@ -1246,3 +1207,154 @@ msgstr "ပက်ကေ့ချ်များ"
 
 msgid "repositories"
 msgstr "သိုလှောင်ရုံများ"
+
+msgid "creating private package directory"
+msgstr "ပုဂ္ဂလိက ပက်ကေဂျယ် လမ်းညွှန်ကို ဖန်တီးနေသည်"
+
+msgid "The package changed after review."
+msgstr "ပြန်စစ်ပြီးနောက် ပက်ကေဂျယ် ပြောင်းလဲသွားသည်။"
+
+msgid "Choose a valid Type 2 AppImage."
+msgstr "အတည်ပြု အမျိုးအစား ၂ AppImage ကို ရွေးပါ။"
+
+msgid "This AppImage is built for a different architecture."
+msgstr "ဒီ AppImage ကို တခြား architecture အတွက် တည်ဆောက်ထားသည်။"
+
+msgid "reading AppImage size"
+msgstr "AppImage အရွယ်အစား ဖတ်နေသည်"
+
+msgid "reading AppImage header"
+msgstr "AppImage ခေါင်းစီး ဖတ်နေသည်"
+
+msgid "creating AppImage directory"
+msgstr "AppImage လမ်းညွှန် ဖန်တီးနေသည်"
+
+msgid "creating AppImage review directory"
+msgstr "AppImage ပြန်စစ် လမ်းညွှန် ဖန်တီးနေသည်"
+
+msgid "reading AppImage contents"
+msgstr "AppImage ပါဝင်မှု ဖတ်နေသည်"
+
+msgid "This AppImage has no AppRun entry point."
+msgstr "ဒီ AppImage တွင် AppRun ဝင်ပွဲ မရှိပါ။"
+
+msgid "installing AppImage"
+msgstr "AppImage တင်နေသည်"
+
+msgid "removing AppImage"
+msgstr "AppImage ဖယ်ရှားနေသည်"
+
+msgid "finding AppImage"
+msgstr "AppImage ရှာနေသည်"
+
+msgid "starting AppImage"
+msgstr "AppImage စတင်နေသည်"
+
+msgid "reading AppImage output"
+msgstr "AppImage ထွက်ရှိချက် ဖတ်နေသည်"
+
+msgid "running AppImage"
+msgstr "AppImage လုပ်ဆောင်နေသည်"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage အမှားဖြင့် ထွက်သွားသည်။"
+
+msgid ""
+"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+msgstr ""
+"အသုံးပြုပုံ: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"ဆော့ဖ်ဝဲစတိုးကို ဖွင့်သည်။ ဖွဲ့စည်းပုံ id၊ သို့မဟုတ် တစ်ခုကို အမည်ပေးသော appstream://\n"
+"လိပ်စာသည် ထိုအ্যပ်၏ စာမျက်နှာကို ဖွင့်သည်။ Install အတွက် စစ်ဆေးရန် .apk၊\n"
+".flatpakref၊ .flatpak သို့မဟုတ် .AppImage ဖိုင်များကို ဖွင့်ပါ။\n"
+"\n"
+"ရွေးချယ်စရာများ:\n"
+"  -h, --help           ဤအကူအညီကို ပြရန်\n"
+"  -V, --version        ဗားရှင်းကို ပြရန်\n"
+"      --show ID        အ্যပ်တစ်ခု၏ စာမျက်နှာကို ဖွင့်ရန်\n"
+"      --install ID     ထိုစာမျက်နှာကို ဖွင့်ပြီး အ্যပ်ကို Install လုပ်ရန်\n"
+
+msgid "An installed AppImage ID is required."
+msgstr "တပ်ဆင်ပြီး AppImage ID လိုအပ်သည်"
+
+msgid "Alpine packages, Flatpaks and AppImages"
+msgstr "Alpine ပက်လိပ်များ၊ Flatpak နှင့် AppImage"
+
+msgid "Install for This User"
+msgstr "ဤအသုံးပြုသူအတွက် တပ်ဆင်ရန်"
+
+msgid "creating Flatpak review directory"
+msgstr "Flatpak သုံးသပ်မှုဖိုင်တွဲ ဖန်တီးနေသည်"
+
+#, rust-format
+msgid ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"Install {location}"
+msgstr ""
+"Flatpak အစု {id}\n"
+"ခွဲ {branch} ({architecture})\n"
+"တပ်ဆင်မှု {location}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"\n"
+"\n"
+"တပ်ဆင်မှုသည် ဤသိုက်ကို ထည့်နိုင်သည်:\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"AppImage for {architecture} · {size}\n"
+"Install for this user"
+msgstr ""
+"{architecture} အတွက် AppImage · {size}\n"
+"ဤအသုံးပြုသူအတွက် တပ်ဆင်ရန်"
+
+msgid "Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
+msgstr "Alpine ပက်လိပ်၊ Flatpak ရည်ညွှန်း သို့ အစု၊ သို့ AppImage ကို ရွေးပါ။"
+
+msgid "AppImage Could Not Be Opened"
+msgstr "AppImage ကို ဖွတ်၍မရပါ"
+
+msgid "AppImages"
+msgstr "AppImage"
+
+msgid "Could not start the AppImage."
+msgstr "AppImage ကို စတင်၍မရ။"
+
+msgid "Another change is running."
+msgstr "တခြားအပြောင်းအလဲ တစ်ခု လုပ်နေသည်။"
+
+msgid "Removing AppImage"
+msgstr "AppImage ကို ဖယ်ရှားနေသည်"
+
+msgid "AppImage removed"
+msgstr "AppImage ဖယ်ရှားပြီး"
+
+msgid "There is not enough space to stage this package."
+msgstr "ဤပက်လိပ်အတွက် နေရာ မလုံလောက်ပါ။"
+
+msgid "This Flatpak bundle is built for a different architecture."
+msgstr "ဤ Flatpak အစုကို တခြားဗိသုကာအတွက် တည်ဆောက်ထားသည်။"
+
+msgid "The Flatpak bundle uses an unsupported repository URL."
+msgstr "ဤ Flatpak အစုက မပံ့ပိုးသော သိုက် URL ကို သုံးသည်။"
+
+msgid "The Flatpak bundle has no application ID."
+msgstr "ဤ Flatpak အစုတွင် အက်ပ် ID မပါ။"

@@ -94,9 +94,6 @@ msgstr "درخواست فایل نصب نامعتبر است."
 msgid "The Flatpak reference changed after review."
 msgstr "ارجاع Flatpak پس از بررسی تغییر کرد."
 
-msgid "creating private APK directory"
-msgstr "در حال ایجاد پوشهٔ خصوصی APK"
-
 msgid "Alpine could not verify the package signature."
 msgstr "Alpine نتوانست امضای بسته را تأیید کند."
 
@@ -108,33 +105,6 @@ msgstr ""
 
 msgid "The store's worker stopped while the job was running."
 msgstr "کارگر فروشگاه هنگام اجرای کار متوقف شد."
-
-msgid ""
-"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Opens the software store. A component id, or an appstream:// link naming "
-"one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review "
-"them for installation.\n"
-"\n"
-"Options:\n"
-"  -h, --help           Show this help\n"
-"  -V, --version        Show the version\n"
-"      --show ID        Open the page of one application\n"
-"      --install ID     Open that page and install the application\n"
-msgstr ""
-"کاربرد: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"فروشگاه نرم‌افزار را باز می‌کند. شناسهٔ مؤلفه یا پیوند appstream:// که به آن "
-"اشاره کند،\n"
-"صفحهٔ همان برنامه را باز می‌کند. برای بررسی پیش از نصب، پرونده‌های .apk "
-"و .flatpakref مربوط به Alpine را باز کنید.\n"
-"\n"
-"گزینه‌ها:\n"
-"  -h, --help           نمایش این راهنما\n"
-"  -V, --version        نمایش نسخه\n"
-"      --show ID        باز کردن صفحهٔ یک برنامه\n"
-"      --install ID     باز کردن همان صفحه و نصب برنامه\n"
 
 #, rust-format
 msgid "This store shows one application at a time, so {list} was left closed."
@@ -288,9 +258,6 @@ msgstr "نصب از فایل"
 msgid "Review"
 msgstr "بررسی"
 
-msgid "Alpine packages and Flatpak references"
-msgstr "بسته‌های Alpine و ارجاعات Flatpak"
-
 msgid "This AppStream link does not identify an application."
 msgstr "این پیوند AppStream یک برنامه را مشخص نمی‌کند."
 
@@ -414,9 +381,6 @@ msgstr ""
 "\n"
 "بررسی مخزن زمان اجرا ممکن نشد:\n"
 "{runtime}"
-
-msgid "Choose an Alpine .apk or a .flatpakref file."
-msgstr "یک فایل Alpine .apk یا .flatpakref انتخاب کنید."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Toggle Sidebar"
@@ -1062,9 +1026,6 @@ msgstr "در حال خواندن اطلاعات فایل"
 msgid "creating package snapshot"
 msgstr "در حال ایجاد تصویر آنی بسته‌ها"
 
-msgid "There is not enough space to stage this APK."
-msgstr "فضای کافی برای آماده‌سازی این APK وجود ندارد."
-
 msgid "reading package bytes"
 msgstr "در حال خواندن بایت‌های بسته"
 
@@ -1289,3 +1250,154 @@ msgstr "بسته‌ها"
 
 msgid "repositories"
 msgstr "انبارها"
+
+msgid "creating private package directory"
+msgstr "ایجاد فهرست خصوصی بسته"
+
+msgid "The package changed after review."
+msgstr "بسته پس از بازبینی تغییر کرد."
+
+msgid "Choose a valid Type 2 AppImage."
+msgstr "یک AppImage معتبر نوع ۲ انتخاب کنید."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "این AppImage برای معماری دیگری ساخته شده است."
+
+msgid "reading AppImage size"
+msgstr "خواندن اندازه AppImage"
+
+msgid "reading AppImage header"
+msgstr "خواندن سرصفحه AppImage"
+
+msgid "creating AppImage directory"
+msgstr "ایجاد فهرست AppImage"
+
+msgid "creating AppImage review directory"
+msgstr "ایجاد فهرست بازبینی AppImage"
+
+msgid "reading AppImage contents"
+msgstr "خواندن محتوای AppImage"
+
+msgid "This AppImage has no AppRun entry point."
+msgstr "این AppImage هیچ نقطه ورود AppRun ندارد."
+
+msgid "installing AppImage"
+msgstr "در حال نصب AppImage"
+
+msgid "removing AppImage"
+msgstr "در حال حذف AppImage"
+
+msgid "finding AppImage"
+msgstr "در حال یافتن AppImage"
+
+msgid "starting AppImage"
+msgstr "در حال راه‌اندازی AppImage"
+
+msgid "reading AppImage output"
+msgstr "خواندن خروجی AppImage"
+
+msgid "running AppImage"
+msgstr "در حال اجرای AppImage"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage با خطا خارج شد."
+
+msgid ""
+"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+msgstr ""
+"کاربرد: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+
+msgid "An installed AppImage ID is required."
+msgstr "شناسه یک AppImage نصب‌شده لازم است"
+
+msgid "Alpine packages, Flatpaks and AppImages"
+msgstr "بسته‌های Alpine، Flatpak و AppImage"
+
+msgid "Install for This User"
+msgstr "نصب برای این کاربر"
+
+msgid "creating Flatpak review directory"
+msgstr "در حال ایجاد فهرست بازبینی Flatpak"
+
+#, rust-format
+msgid ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"Install {location}"
+msgstr ""
+"بسته Flatpak {id}\n"
+"شاخه {branch} ({architecture})\n"
+"نصب {location}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"\n"
+"\n"
+"نصب ممکن است این مخزن را اضافه کند:\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"AppImage for {architecture} · {size}\n"
+"Install for this user"
+msgstr ""
+"AppImage برای {architecture} · {size}\n"
+"نصب برای این کاربر"
+
+msgid "Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
+msgstr "یک بسته Alpine، یک مرجع یا بسته Flatpak، یا یک AppImage انتخاب کنید."
+
+msgid "AppImage Could Not Be Opened"
+msgstr "باز کردن AppImage ممکن نبود"
+
+msgid "AppImages"
+msgstr "AppImageها"
+
+msgid "Could not start the AppImage."
+msgstr "AppImage شروع نشد."
+
+msgid "Another change is running."
+msgstr "یک تغییر دیگر در حال اجرا است."
+
+msgid "Removing AppImage"
+msgstr "در حال حذف AppImage"
+
+msgid "AppImage removed"
+msgstr "AppImage حذف شد"
+
+msgid "There is not enough space to stage this package."
+msgstr "فضای کافی برای آماده‌سازی این بسته وجود ندارد."
+
+msgid "This Flatpak bundle is built for a different architecture."
+msgstr "این بسته Flatpak برای معماری دیگری ساخته شده است."
+
+msgid "The Flatpak bundle uses an unsupported repository URL."
+msgstr "این بسته Flatpak از نشانی مخزن پشتیبانی‌نشده استفاده می‌کند."
+
+msgid "The Flatpak bundle has no application ID."
+msgstr "این بسته Flatpak شناسه کاربرد ندارد."

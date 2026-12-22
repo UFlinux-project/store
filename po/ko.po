@@ -94,9 +94,6 @@ msgstr "설치 파일 요청이 올바르지 않습니다."
 msgid "The Flatpak reference changed after review."
 msgstr "검토를 마친 뒤에 Flatpak 참조가 바뀌었습니다."
 
-msgid "creating private APK directory"
-msgstr "개인 APK 디렉터리 만드는 중"
-
 msgid "Alpine could not verify the package signature."
 msgstr "Alpine에서 패키지 서명을 검증할 수 없습니다."
 
@@ -108,33 +105,6 @@ msgstr ""
 
 msgid "The store's worker stopped while the job was running."
 msgstr "작업이 진행되는 동안 스토어 워커가 중단되었습니다."
-
-msgid ""
-"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Opens the software store. A component id, or an appstream:// link naming "
-"one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review "
-"them for installation.\n"
-"\n"
-"Options:\n"
-"  -h, --help           Show this help\n"
-"  -V, --version        Show the version\n"
-"      --show ID        Open the page of one application\n"
-"      --install ID     Open that page and install the application\n"
-msgstr ""
-"사용법: uflinux-software [옵션…] [appstream://COMPONENT | 파일…]\n"
-"\n"
-"소프트웨어 스토어를 엽니다. 구성 요소 ID 또는 하나를 지정하는 appstream:// 링"
-"크를 사용하면\n"
-"해당 애플리케이션의 페이지가 열립니다. Alpine .apk 및 .flatpakref 파일을 열"
-"어 설치를 검토합니다.\n"
-"\n"
-"옵션:\n"
-"  -h, --help           이 도움말 표시\n"
-"  -V, --version        버전 표시\n"
-"      --show ID        하나의 애플리케이션 페이지 열기\n"
-"      --install ID     해당 페이지를 열고 애플리케이션 설치\n"
 
 #, rust-format
 msgid "This store shows one application at a time, so {list} was left closed."
@@ -287,9 +257,6 @@ msgstr "파일에서 설치"
 msgid "Review"
 msgstr "검토"
 
-msgid "Alpine packages and Flatpak references"
-msgstr "Alpine 패키지 및 Flatpak 참조"
-
 msgid "This AppStream link does not identify an application."
 msgstr "이 AppStream 링크는 애플리케이션을 식별하지 않습니다."
 
@@ -413,9 +380,6 @@ msgstr ""
 "\n"
 "런타임 저장소를 확인할 수 없습니다:\n"
 "{runtime}"
-
-msgid "Choose an Alpine .apk or a .flatpakref file."
-msgstr "Alpine .apk 또는 .flatpakref 파일을 선택하세요."
 
 msgid "Toggle Sidebar"
 msgstr "사이드바 전환"
@@ -1044,9 +1008,6 @@ msgstr "파일 정보 읽는 중"
 msgid "creating package snapshot"
 msgstr "패키지 스냅샷 만드는 중"
 
-msgid "There is not enough space to stage this APK."
-msgstr "이 APK를 임시 저장할 공간이 부족합니다."
-
 msgid "reading package bytes"
 msgstr "패키지 바이트 읽는 중"
 
@@ -1268,3 +1229,154 @@ msgstr "패키지"
 
 msgid "repositories"
 msgstr "리포지토리"
+
+msgid "creating private package directory"
+msgstr "개인 패키지 디렉터리 만드는 중"
+
+msgid "The package changed after review."
+msgstr "검토 후 패키지가 변경되었습니다."
+
+msgid "Choose a valid Type 2 AppImage."
+msgstr "유효한 Type 2 AppImage를 선택하세요."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "이 AppImage는 다른 아키텍처용으로 빌드되었습니다."
+
+msgid "reading AppImage size"
+msgstr "AppImage 크기 읽는 중"
+
+msgid "reading AppImage header"
+msgstr "AppImage 헤더 읽는 중"
+
+msgid "creating AppImage directory"
+msgstr "AppImage 디렉터리 만드는 중"
+
+msgid "creating AppImage review directory"
+msgstr "AppImage 검토 디렉터리 만드는 중"
+
+msgid "reading AppImage contents"
+msgstr "AppImage 내용 읽는 중"
+
+msgid "This AppImage has no AppRun entry point."
+msgstr "이 AppImage에는 AppRun 진입점이 없습니다."
+
+msgid "installing AppImage"
+msgstr "AppImage 설치 중"
+
+msgid "removing AppImage"
+msgstr "AppImage 제거 중"
+
+msgid "finding AppImage"
+msgstr "AppImage 검색 중"
+
+msgid "starting AppImage"
+msgstr "AppImage 시작 중"
+
+msgid "reading AppImage output"
+msgstr "AppImage 출력 읽는 중"
+
+msgid "running AppImage"
+msgstr "AppImage 실행 중"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage가 오류로 종료되었습니다."
+
+msgid ""
+"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+msgstr ""
+"사용법: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"소프트웨어 스토어를 엽니다. 컴포넌트 ID 또는 이를 가리키는 appstream:// 링크가\n"
+"해당 애플리케이션 페이지를 엽니다. 설치를 위해 검토하려면 .apk, .flatpakref, .flatpak\n"
+"또는 .AppImage 파일을 여십시오.\n"
+"\n"
+"옵션:\n"
+"  -h, --help           이 도움말 표시\n"
+"  -V, --version        버전 표시\n"
+"      --show ID        한 애플리케이션의 페이지 열기\n"
+"      --install ID     해당 페이지를 열고 애플리케이션 설치\n"
+
+msgid "An installed AppImage ID is required."
+msgstr "설치된 AppImage ID가 필요합니다"
+
+msgid "Alpine packages, Flatpaks and AppImages"
+msgstr "Alpine 패키지, Flatpak 및 AppImage"
+
+msgid "Install for This User"
+msgstr "이 사용자에게 설치"
+
+msgid "creating Flatpak review directory"
+msgstr "Flatpak 검토 디렉터리 만드는 중"
+
+#, rust-format
+msgid ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"Install {location}"
+msgstr ""
+"Flatpak 번들 {id}\n"
+"분기 {branch} ({architecture})\n"
+"설치 {location}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"\n"
+"\n"
+"설치로 이 저장소를 추가할 수 있습니다:\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"AppImage for {architecture} · {size}\n"
+"Install for this user"
+msgstr ""
+"{architecture}용 AppImage · {size}\n"
+"이 사용자에게 설치"
+
+msgid "Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
+msgstr "Alpine 패키지, Flatpak 참조 또는 번들, AppImage 중 하나를 선택하세요."
+
+msgid "AppImage Could Not Be Opened"
+msgstr "AppImage를 열 수 없습니다"
+
+msgid "AppImages"
+msgstr "AppImage"
+
+msgid "Could not start the AppImage."
+msgstr "AppImage를 시작할 수 없습니다."
+
+msgid "Another change is running."
+msgstr "다른 변경 사항이 진행 중입니다."
+
+msgid "Removing AppImage"
+msgstr "AppImage 제거 중"
+
+msgid "AppImage removed"
+msgstr "AppImage 제거됨"
+
+msgid "There is not enough space to stage this package."
+msgstr "이 패키지를 준비할 공간이 충분하지 않습니다."
+
+msgid "This Flatpak bundle is built for a different architecture."
+msgstr "이 Flatpak 번들은 다른 아키텍처용입니다."
+
+msgid "The Flatpak bundle uses an unsupported repository URL."
+msgstr "이 Flatpak 번들은 지원되지 않는 저장소 URL을 사용합니다."
+
+msgid "The Flatpak bundle has no application ID."
+msgstr "이 Flatpak 번들에 앱 ID가 없습니다."

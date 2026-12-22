@@ -96,9 +96,6 @@ msgstr "Cais ffeil osod annilys."
 msgid "The Flatpak reference changed after review."
 msgstr "Newidiodd y cyfeiriad Flatpak ar ôl yr adolygiad."
 
-msgid "creating private APK directory"
-msgstr "creu'r gyferiadell APK breifat"
-
 msgid "Alpine could not verify the package signature."
 msgstr "Ni allodd Alpine wirio llofnod y pecyn."
 
@@ -110,33 +107,6 @@ msgstr ""
 
 msgid "The store's worker stopped while the job was running."
 msgstr "Stopiodd gweithwr y Siop tra'r oedd y dasg yn rhedeg."
-
-msgid ""
-"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Opens the software store. A component id, or an appstream:// link naming "
-"one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review "
-"them for installation.\n"
-"\n"
-"Options:\n"
-"  -h, --help           Show this help\n"
-"  -V, --version        Show the version\n"
-"      --show ID        Open the page of one application\n"
-"      --install ID     Open that page and install the application\n"
-msgstr ""
-"Defnydd: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Mae'n agor y siop feddalwedd. Mae ID cydran, neu ddolen appstream:// sy'n "
-"enwi un, yn agor\n"
-"dudalen yr ap hwnnw. Agorwch ffeiliau Alpine .apk a .flatpakref i'w hadolygu "
-"ar gyfer gosod.\n"
-"\n"
-"Opsiynau:\n"
-"  -h, --help           Dangos y help hwn\n"
-"  -V, --version        Dangos y fersiwn\n"
-"      --show ID        Agorwch dudalen un ap\n"
-"      --install ID     Agorwch y dudalen honno a gosodwch yr ap\n"
 
 #, rust-format
 msgid "This store shows one application at a time, so {list} was left closed."
@@ -291,9 +261,6 @@ msgstr "Gosod o Ffeil"
 msgid "Review"
 msgstr "Adolygu"
 
-msgid "Alpine packages and Flatpak references"
-msgstr "Pecynnau Alpine a Flatpak cyfeiriadau"
-
 msgid "This AppStream link does not identify an application."
 msgstr "Nid yw'r ddolen AppStream hon yn nodi cymhwysiad."
 
@@ -415,9 +382,6 @@ msgstr ""
 "\n"
 "Methodd adolygu'r storfa amser rhedeg:\n"
 "{runtime}"
-
-msgid "Choose an Alpine .apk or a .flatpakref file."
-msgstr "Dewiswch ffeil Alpine .apk neu .flatpakref."
 
 msgid "Toggle Sidebar"
 msgstr "Trowch y Bar ochr ymlaen ac i ffwrdd"
@@ -1071,9 +1035,6 @@ msgstr "darllen gwybodaeth y ffeil"
 msgid "creating package snapshot"
 msgstr "creu cipiad o'r pecyn"
 
-msgid "There is not enough space to stage this APK."
-msgstr "Does dim digon o le i baratoi'r APK hwn."
-
 msgid "reading package bytes"
 msgstr "darllen beitiau'r pecyn"
 
@@ -1307,3 +1268,154 @@ msgstr "pecynnau"
 
 msgid "repositories"
 msgstr "storfae"
+
+msgid "creating private package directory"
+msgstr "creu cyfeiriadur preifat y pecynnu"
+
+msgid "The package changed after review."
+msgstr "Newidiodd y pecyn ar ôl adolygu."
+
+msgid "Choose a valid Type 2 AppImage."
+msgstr "Dewiswch AppImage Math 2 dilys."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "Adeiladwyd yr AppImage hwn ar gyfer pensaernïaeth wahanol."
+
+msgid "reading AppImage size"
+msgstr "darllen maint AppImage"
+
+msgid "reading AppImage header"
+msgstr "darllen pennawd AppImage"
+
+msgid "creating AppImage directory"
+msgstr "creu cyfeiriadur AppImage"
+
+msgid "creating AppImage review directory"
+msgstr "creu cyfeiriadur adolygu AppImage"
+
+msgid "reading AppImage contents"
+msgstr "darllen cynnwys AppImage"
+
+msgid "This AppImage has no AppRun entry point."
+msgstr "Ndoes gan yr AppImage hwn o bwynt mynediad AppRun."
+
+msgid "installing AppImage"
+msgstr "yn gosod AppImage"
+
+msgid "removing AppImage"
+msgstr "yn tynnu AppImage"
+
+msgid "finding AppImage"
+msgstr "yn canfod AppImage"
+
+msgid "starting AppImage"
+msgstr "yn cychwyn AppImage"
+
+msgid "reading AppImage output"
+msgstr "darllen allbwn AppImage"
+
+msgid "running AppImage"
+msgstr "yn rhedeg AppImage"
+
+msgid "The AppImage exited with an error."
+msgstr "Gorffennodd yr AppImage gyda gwall."
+
+msgid ""
+"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+msgstr ""
+"Defnydd: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Agora'r siop feddalwedd. Mae id cyfansoddyn, neu gyswllt appstream:// sy'n enwi un, yn\n"
+"agor tudalen y cymhwysiad hwnnw. Agorwch ffeiliau .apk, .flatpakref, .flatpak neu .AppImage\n"
+"i'w hadolygu ar gyfer gosod.\n"
+"\n"
+"Opsiynau:\n"
+"  -h, --help           Dangoswch y help hwn\n"
+"  -V, --version        Dangoswch y fersiwn\n"
+"      --show ID        Agor tudalen un cymhwysiad\n"
+"      --install ID     Agor y dudalen honno a gosod y cymhwysiad\n"
+
+msgid "An installed AppImage ID is required."
+msgstr "Angen yr ID AppImage wedi’i osod"
+
+msgid "Alpine packages, Flatpaks and AppImages"
+msgstr "Pecynnu Alpine, Flatpak a AppImage"
+
+msgid "Install for This User"
+msgstr "Gosod i’r defnyddiwr hwn"
+
+msgid "creating Flatpak review directory"
+msgstr "creu’r gyferlen adolygu Flatpak"
+
+#, rust-format
+msgid ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"Install {location}"
+msgstr ""
+"Buntel Flatpak {id}\n"
+"Cangen {branch} ({architecture})\n"
+"Gosod {location}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"\n"
+"\n"
+"Efallai y bydd y gosod yn ychwanegu’r storfa hon:\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"AppImage for {architecture} · {size}\n"
+"Install for this user"
+msgstr ""
+"AppImage ar gyfer {architecture} · {size}\n"
+"Gosod i’r defnyddiwr hwn"
+
+msgid "Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
+msgstr "Dewiswch becyn Alpine, cyfeiriad neu buntel Flatpak, neu AppImage."
+
+msgid "AppImage Could Not Be Opened"
+msgstr "Methwyd agor yr AppImage"
+
+msgid "AppImages"
+msgstr "AppImage"
+
+msgid "Could not start the AppImage."
+msgstr "Methwyd cychwyn yr AppImage."
+
+msgid "Another change is running."
+msgstr "Mae newid arall yn mynd yn ei flaen."
+
+msgid "Removing AppImage"
+msgstr "Yn tynnu’r AppImage"
+
+msgid "AppImage removed"
+msgstr "Tynnwyd yr AppImage"
+
+msgid "There is not enough space to stage this package."
+msgstr "Does dim digon o le i osod y pecyn hwn."
+
+msgid "This Flatpak bundle is built for a different architecture."
+msgstr "Adeiladwyd y buntel Flatpak hwn ar gyfer pensaernïaeth wahanol."
+
+msgid "The Flatpak bundle uses an unsupported repository URL."
+msgstr "Mae’r buntel Flatpak yn defnyddio URL storfa heb ei chefnogi."
+
+msgid "The Flatpak bundle has no application ID."
+msgstr "Does gan y buntel Flatpak dim ID cymhwysiad."

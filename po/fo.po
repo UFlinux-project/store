@@ -96,9 +96,6 @@ msgstr "Ógyldur fyrispurnur um innleggingarfílu."
 msgid "The Flatpak reference changed after review."
 msgstr "Flatpak-vísingin broyttist eftir kanningina."
 
-msgid "creating private APK directory"
-msgstr "ger eina privata APK-mappu"
-
 msgid "Alpine could not verify the package signature."
 msgstr "Alpine kundi ikki staðfesta undirskriftina hjá pakkanum."
 
@@ -110,33 +107,6 @@ msgstr ""
 
 msgid "The store's worker stopped while the job was running."
 msgstr "Arbeiðarin hjá handlinum steðgaði meðan uppgávan var í gongd."
-
-msgid ""
-"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Opens the software store. A component id, or an appstream:// link naming "
-"one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review "
-"them for installation.\n"
-"\n"
-"Options:\n"
-"  -h, --help           Show this help\n"
-"  -V, --version        Show the version\n"
-"      --show ID        Open the page of one application\n"
-"      --install ID     Open that page and install the application\n"
-msgstr ""
-"Brúk: uflinux-software [VALMÓGULIKLEIKI…] [appstream://COMPONENT | FÍLA…]\n"
-"\n"
-"Opnar hugbúnaðsbúðina. Ein parta-ID, ella ein appstream://-tunna, sum nevnir "
-"eina, opnar\n"
-"síðuna hjá tí forritinum. Opna Alpine .apk og .flatpakref fílur at yvirfara "
-"tey til innleiðslu.\n"
-"\n"
-"Valmøguleikar:\n"
-"  -h, --help           Vís hesa hjálp\n"
-"  -V, --version        Vís útgávuna\n"
-"      --show ID        Opna síðuna hjá einum forriti\n"
-"      --install ID     Opna tann síðu og leið forritið inn\n"
 
 #, rust-format
 msgid "This store shows one application at a time, so {list} was left closed."
@@ -290,9 +260,6 @@ msgstr "Leið inn frá fílu"
 msgid "Review"
 msgstr "Yvirfara"
 
-msgid "Alpine packages and Flatpak references"
-msgstr "Alpine pakkar og Flatpak vísingar"
-
 msgid "This AppStream link does not identify an application."
 msgstr "Hesin AppStream tunnin kennir ikki eitt forrit."
 
@@ -414,9 +381,6 @@ msgstr ""
 "\n"
 "Ikki bar til at kanna goymslustaðið hjá koyritíðini:\n"
 "{runtime}"
-
-msgid "Choose an Alpine .apk or a .flatpakref file."
-msgstr "Vel eina Alpine .apk ella .flatpakref skrá."
 
 msgid "Toggle Sidebar"
 msgstr "Skifta um hliðarlist"
@@ -1048,9 +1012,6 @@ msgstr "lesur fíluupplýsingar"
 msgid "creating package snapshot"
 msgstr "ger avtrykk av pakkunum"
 
-msgid "There is not enough space to stage this APK."
-msgstr "Ikki er nóg mikið av plássi til at klára hesa APK."
-
 msgid "reading package bytes"
 msgstr "lesur pakkabytes"
 
@@ -1279,3 +1240,154 @@ msgstr "pakkar"
 
 msgid "repositories"
 msgstr "uppsjóttir"
+
+msgid "creating private package directory"
+msgstr "ger privat pakku-mappu"
+
+msgid "The package changed after review."
+msgstr "Pakkin broyttist eftir gjøgnumgongd."
+
+msgid "Choose a valid Type 2 AppImage."
+msgstr "Vel eitt giltugt Type 2 AppImage."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "Hesin AppImage er bygdur til eina aðra arkitektur."
+
+msgid "reading AppImage size"
+msgstr "lesur AppImage stødd"
+
+msgid "reading AppImage header"
+msgstr "lesur AppImage høvuð"
+
+msgid "creating AppImage directory"
+msgstr "ger AppImage-mappu"
+
+msgid "creating AppImage review directory"
+msgstr "ger gjøgnumgongdu-mappu fyri AppImage"
+
+msgid "reading AppImage contents"
+msgstr "lesur AppImage innihald"
+
+msgid "This AppImage has no AppRun entry point."
+msgstr "Hesin AppImage hevur ikki AppRun inngongdar punkt."
+
+msgid "installing AppImage"
+msgstr "installera AppImage"
+
+msgid "removing AppImage"
+msgstr "tekur AppImage burt"
+
+msgid "finding AppImage"
+msgstr "leitar eftir AppImage"
+
+msgid "starting AppImage"
+msgstr "byrjar AppImage"
+
+msgid "reading AppImage output"
+msgstr "lesur AppImage úrslit"
+
+msgid "running AppImage"
+msgstr "keyrir AppImage"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage endaði við einum villum."
+
+msgid ""
+"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+msgstr ""
+"Brúk: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Letur forritsbúðina upp. Eitt bólks-auðkenni, ella ein appstream:// leinkja ið nevnir eitt,\n"
+"letur síðuna hjá forritinum upp. Let .apk, .flatpakref, .flatpak ella .AppImage fílur\n"
+"upp fyri at hyggja at teimum til installatión.\n"
+"\n"
+"Møguleikar:\n"
+"  -h, --help           Vís hesa hjálpina\n"
+"  -V, --version        Vís útgávan\n"
+"      --show ID        Let síðuna hjá einum forriti\n"
+"      --install ID     Let ta síðuna og installera forritið\n"
+
+msgid "An installed AppImage ID is required."
+msgstr "Ein ID fyri eina installeraða AppImage krevst"
+
+msgid "Alpine packages, Flatpaks and AppImages"
+msgstr "Alpine pakkar, Flatpaks og AppImages"
+
+msgid "Install for This User"
+msgstr "Installera til hendan brúkaran"
+
+msgid "creating Flatpak review directory"
+msgstr "ger Flatpak eftirkøcanar maptu"
+
+#, rust-format
+msgid ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"Install {location}"
+msgstr ""
+"Flatpak bunting {id}\n"
+"Grein {branch} ({architecture})\n"
+"Installera {location}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"\n"
+"\n"
+"Installasjónin kann leggja hetta savnið afturat:\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"AppImage for {architecture} · {size}\n"
+"Install for this user"
+msgstr ""
+"AppImage til {architecture} · {size}\n"
+"Installera til hendan brúkaran"
+
+msgid "Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
+msgstr "Vel ein Alpine pakka, eina Flatpak tilvísan ella bunting, ella eina AppImage."
+
+msgid "AppImage Could Not Be Opened"
+msgstr "Kundi ikki lata AppImage upp"
+
+msgid "AppImages"
+msgstr "AppImages"
+
+msgid "Could not start the AppImage."
+msgstr "Kundi ikki byrja AppImage."
+
+msgid "Another change is running."
+msgstr "Ein aðra broyting er í gongd."
+
+msgid "Removing AppImage"
+msgstr "Strika AppImage"
+
+msgid "AppImage removed"
+msgstr "AppImage strikað"
+
+msgid "There is not enough space to stage this package."
+msgstr "Ikki er nóg mikið av plássi at leggja hesan pakkan."
+
+msgid "This Flatpak bundle is built for a different architecture."
+msgstr "Hesin Flatpak-bunturin er bygdir til eina aðra arkitektur."
+
+msgid "The Flatpak bundle uses an unsupported repository URL."
+msgstr "Flatpak-bunturin nýtir eina ikki undirstudda URL til savn."
+
+msgid "The Flatpak bundle has no application ID."
+msgstr "Flatpak-bunturin hevur eina forrits-ID."

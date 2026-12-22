@@ -92,9 +92,6 @@ msgstr "වැරදි ස්ථාපන ගොනු ඉල්ලීමකි
 msgid "The Flatpak reference changed after review."
 msgstr "සමාලෝචනයෙන් පසු Flatpak යොමුව වෙනස් විය."
 
-msgid "creating private APK directory"
-msgstr "පෞද්ගලික APK ඩිරෙක්ටරිය සාදමින්"
-
 msgid "Alpine could not verify the package signature."
 msgstr "Alpine-ට පැකේජ අත්සන තහවුරු කළ නොහැකි විය."
 
@@ -105,33 +102,6 @@ msgstr ""
 
 msgid "The store's worker stopped while the job was running."
 msgstr "ස්ටෝර් සේවකයා කාර්යය ක්‍රියාත්මක වෙමින් පවතින විට නතර විය."
-
-msgid ""
-"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Opens the software store. A component id, or an appstream:// link naming "
-"one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review "
-"them for installation.\n"
-"\n"
-"Options:\n"
-"  -h, --help           Show this help\n"
-"  -V, --version        Show the version\n"
-"      --show ID        Open the page of one application\n"
-"      --install ID     Open that page and install the application\n"
-msgstr ""
-"භාවිතය: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-" මෘදුකාංග වෙළඳසැල විවෘත කරයි. සංරචක ID එකක්, හෝ එකක් නම් කරන appstream:// "
-"සබැඳියක්, \n"
-" එම යෙදුමේ පිටුව විවෘත කරයි. ස්ථාපනය සඳහා ඒවා සමාලෝචනය කිරීමට Alpine .apk "
-"සහ .flatpakref ගොනු විවෘත කරන්න.\n"
-"\n"
-" විකල්ප:\n"
-"  -h, --help           මෙම සහාය පෙන්වන්න\n"
-"  -V, --version        අනුවාදය පෙන්වන්න\n"
-"      --show ID        යෙදුමක් එකක පිටුව විවෘත කරන්න\n"
-"      --install ID     එම පිටුව විවෘත කර යෙදුම ස්ථාපනය කරන්න\n"
 
 #, rust-format
 msgid "This store shows one application at a time, so {list} was left closed."
@@ -282,9 +252,6 @@ msgstr "ගොනුවෙන් ස්ථාපනය කරන්න"
 msgid "Review"
 msgstr "සමාලෝචනය කරන්න"
 
-msgid "Alpine packages and Flatpak references"
-msgstr "Alpine ඇතුළත් කිරීම් සහ Flatpak යොමු"
-
 msgid "This AppStream link does not identify an application."
 msgstr "මෙම AppStream සබැඳිය යෙදුමක් හඳුනාගන්නේ නැත."
 
@@ -407,9 +374,6 @@ msgstr ""
 "\n"
 "ධාවන පරිසර ගබඩාව පරීක්ෂා කළ නොහැකි විය:\n"
 "{runtime}"
-
-msgid "Choose an Alpine .apk or a .flatpakref file."
-msgstr "Alpine .apk හෝ .flatpakref ගොනුවක් තෝරන්න."
 
 msgid "Toggle Sidebar"
 msgstr "Sidebar සක්‍රීය/අ"
@@ -1028,9 +992,6 @@ msgstr "ගොනු තොරතුරු කියවමින්"
 msgid "creating package snapshot"
 msgstr "පැකේජ තත්ත්ව පිටපත සාදමින්"
 
-msgid "There is not enough space to stage this APK."
-msgstr "මෙම APK සූදානම් කිරීමට ප්‍රමාණවත් ඉඩක් නැත."
-
 msgid "reading package bytes"
 msgstr "පැකේජ බයිට් කියවමින්"
 
@@ -1250,3 +1211,154 @@ msgstr "ඇසුරුම්"
 
 msgid "repositories"
 msgstr "සංචිත"
+
+msgid "creating private package directory"
+msgstr "පෞද්ගලික පැකේජ නාමාවලිය සාදමින්"
+
+msgid "The package changed after review."
+msgstr "සමාලෝචනයෙන් පසු පැකේජය වෙනස් විය."
+
+msgid "Choose a valid Type 2 AppImage."
+msgstr "වලංගු වර්ග 2 AppImage එකක් තෝරන්න."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "මෙම AppImage නිර්මාණය කර ඇත්තේ වෙනස් ග්‍රහණයක් සඳහාය."
+
+msgid "reading AppImage size"
+msgstr "AppImage ප්‍රමාණය කියවීම"
+
+msgid "reading AppImage header"
+msgstr "AppImage ශීර්ෂය කියවීම"
+
+msgid "creating AppImage directory"
+msgstr "AppImage නාමාවලිය සාදමින්"
+
+msgid "creating AppImage review directory"
+msgstr "AppImage සමාලෝචන නාමාවලිය සාදමින්"
+
+msgid "reading AppImage contents"
+msgstr "AppImage අන්තර්ගතය කියවීම"
+
+msgid "This AppImage has no AppRun entry point."
+msgstr "මෙම AppImage ට AppRun ඇතුළු වීමේ ලක්ෂ්‍යයක් නොමැත."
+
+msgid "installing AppImage"
+msgstr "AppImage ස්ථාපනය වෙමින්"
+
+msgid "removing AppImage"
+msgstr "AppImage ඉවත් කෙරෙමින්"
+
+msgid "finding AppImage"
+msgstr "AppImage සොයමින්"
+
+msgid "starting AppImage"
+msgstr "AppImage ආරම්භ වෙමින්"
+
+msgid "reading AppImage output"
+msgstr "AppImage ප්‍රතිදානය කියවීම"
+
+msgid "running AppImage"
+msgstr "AppImage ධාවනය වෙමින්"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage දෝෂයක් සමඟ අවසන් විය."
+
+msgid ""
+"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+msgstr ""
+"භාවිතය: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"මෘදුකාංග වෙළඳසැල විවෘත කරයි. සංරචක හැඳුනුමක්, හෝ එකක් නම් කරන appstream:// සම්බන්ධකයක්,\n"
+"එය යෙදුමේ පිටුව විවෘත කරයි. ස්ථාපනය සඳහා සමාලෝචනයට .apk, .flatpakref, .flatpak\n"
+"හෝ .AppImage ගොනු විවෘත කරන්න.\n"
+"\n"
+"තේරීම්:\n"
+"  -h, --help           මෙම උපකාරය පෙන්වන්න\n"
+"  -V, --version        අනුවාදය පෙන්වන්න\n"
+"      --show ID        එක් යෙදුමක පිටුව විවෘත කරන්න\n"
+"      --install ID     එම පිටුව විවෘත කර යෙදුම ස්ථාපනය කරන්න\n"
+
+msgid "An installed AppImage ID is required."
+msgstr "ස්ථාපිත AppImage හැඳුනුම්පත අවශ්‍යයි"
+
+msgid "Alpine packages, Flatpaks and AppImages"
+msgstr "Alpine පැකේජ, Flatpak සහ AppImage"
+
+msgid "Install for This User"
+msgstr "මෙම පරිශීලකයා සඳහා ස්ථාපනය"
+
+msgid "creating Flatpak review directory"
+msgstr "Flatpak සමාලෝචන නාමාවලිය සාදමින්"
+
+#, rust-format
+msgid ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"Install {location}"
+msgstr ""
+"Flatpak එකලස {id}\n"
+"අතු {branch} ({architecture})\n"
+"ස්ථාපනය {location}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"\n"
+"\n"
+"ස්ථාපනය මෙම ගබඩාව එකතු කළ හැකිය:\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"AppImage for {architecture} · {size}\n"
+"Install for this user"
+msgstr ""
+"{architecture} සඳහා AppImage · {size}\n"
+"මෙම පරිශීලකයා සඳහා ස්ථාපනය"
+
+msgid "Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
+msgstr "Alpine පැකේජයක්, Flatpak යොමුවක් හෝ එකලසක් හෝ AppImage එකක් තෝරන්න."
+
+msgid "AppImage Could Not Be Opened"
+msgstr "AppImage විවෘත කළ නොහැක"
+
+msgid "AppImages"
+msgstr "AppImage"
+
+msgid "Could not start the AppImage."
+msgstr "AppImage ආරම්භ කිරීමට නොහැකි විය."
+
+msgid "Another change is running."
+msgstr "තවත් වෙනසක් ක්‍රියාත්මක වේ."
+
+msgid "Removing AppImage"
+msgstr "AppImage ඉවත් කිරීම"
+
+msgid "AppImage removed"
+msgstr "AppImage ඉවත් කෙරිණි"
+
+msgid "There is not enough space to stage this package."
+msgstr "මෙම පැකේජය සකසා ගැනීමට ප්‍රමාණවත් ඉඩක් නොමැත."
+
+msgid "This Flatpak bundle is built for a different architecture."
+msgstr "මෙම Flatpak එකලස සකසා ඇත්තේ වෙනත් ගාත්‍රක්‍රමයකිනි."
+
+msgid "The Flatpak bundle uses an unsupported repository URL."
+msgstr "මෙම Flatpak එකලස භාවිතා කරන්නේ නොසහාය ගබඩා URL යි."
+
+msgid "The Flatpak bundle has no application ID."
+msgstr "මෙම Flatpak එකලසට යොදුරු හැඳුනුම්පතක් නැත."

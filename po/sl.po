@@ -95,9 +95,6 @@ msgstr "Neveljavna zahteva datoteke za namestitev."
 msgid "The Flatpak reference changed after review."
 msgstr "Referenca Flatpak se je po pregledu spremenila."
 
-msgid "creating private APK directory"
-msgstr "ustvarjanje zasebnega imenika APK"
-
 msgid "Alpine could not verify the package signature."
 msgstr "Alpine ni mogel preveriti podpisa paketa."
 
@@ -109,33 +106,6 @@ msgstr ""
 
 msgid "The store's worker stopped while the job was running."
 msgstr "Opravilo trgovine se je ustavilo med izvajanjem naloge."
-
-msgid ""
-"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Opens the software store. A component id, or an appstream:// link naming "
-"one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review "
-"them for installation.\n"
-"\n"
-"Options:\n"
-"  -h, --help           Show this help\n"
-"  -V, --version        Show the version\n"
-"      --show ID        Open the page of one application\n"
-"      --install ID     Open that page and install the application\n"
-msgstr ""
-"Uporaba: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Odpre trgovino z aplikacijami. Identifikator komponente ali povezava "
-"appstream://, ki označuje komponento, odpre\n"
-"stran te aplikacije. Odprite datoteke Alpine .apk in .flatpakref, da jih "
-"pregledate za namestitev.\n"
-"\n"
-"Možnosti:\n"
-"  -h, --help           Prikaži to pomoč\n"
-"  -V, --version        Prikaži različico\n"
-"      --show ID        Odpre stran ene aplikacije\n"
-"      --install ID     Odpre to stran in namesti aplikacijo\n"
 
 #, rust-format
 msgid "This store shows one application at a time, so {list} was left closed."
@@ -289,9 +259,6 @@ msgstr "Namesti iz datoteke"
 msgid "Review"
 msgstr "Pregled"
 
-msgid "Alpine packages and Flatpak references"
-msgstr "Alpine paketi in Flatpak reference"
-
 msgid "This AppStream link does not identify an application."
 msgstr "Ta povezava AppStream ne označuje aplikacije."
 
@@ -415,9 +382,6 @@ msgstr ""
 "\n"
 "Repozitorija izvajalnega okolja ni bilo mogoče pregledati:\n"
 "{runtime}"
-
-msgid "Choose an Alpine .apk or a .flatpakref file."
-msgstr "Izberite datoteko Alpine .apk ali .flatpakref."
 
 msgid "Toggle Sidebar"
 msgstr "Preklopi stransko okno"
@@ -1073,9 +1037,6 @@ msgstr "branje podatkov o datoteki"
 msgid "creating package snapshot"
 msgstr "ustvarjanje posnetka paketa"
 
-msgid "There is not enough space to stage this APK."
-msgstr "Ni dovolj prostora za pripravo tega APK."
-
 msgid "reading package bytes"
 msgstr "branje bajtov paketa"
 
@@ -1311,3 +1272,154 @@ msgstr "paketi"
 
 msgid "repositories"
 msgstr "repozitoriji"
+
+msgid "creating private package directory"
+msgstr "ustvarjanje zasebnega imenika paketov"
+
+msgid "The package changed after review."
+msgstr "Paket se je po pregledu spremenil."
+
+msgid "Choose a valid Type 2 AppImage."
+msgstr "Izberite veljaven AppImage vrste 2."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "Ta AppImage je zgrajen za drugo arhitekturo."
+
+msgid "reading AppImage size"
+msgstr "branje velikosti AppImage"
+
+msgid "reading AppImage header"
+msgstr "branje glave AppImage"
+
+msgid "creating AppImage directory"
+msgstr "ustvarjanje imenika AppImage"
+
+msgid "creating AppImage review directory"
+msgstr "ustvarjanje imenika za pregled AppImage"
+
+msgid "reading AppImage contents"
+msgstr "branje vsebine AppImage"
+
+msgid "This AppImage has no AppRun entry point."
+msgstr "Ta AppImage nima vstopne točke AppRun."
+
+msgid "installing AppImage"
+msgstr "nameščanje AppImage"
+
+msgid "removing AppImage"
+msgstr "odstranjevanje AppImage"
+
+msgid "finding AppImage"
+msgstr "iskanje AppImage"
+
+msgid "starting AppImage"
+msgstr "zaganjanje AppImage"
+
+msgid "reading AppImage output"
+msgstr "branje izhoda AppImage"
+
+msgid "running AppImage"
+msgstr "zaganjanje AppImage"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage se je končal z napako."
+
+msgid ""
+"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+msgstr ""
+"Uporaba: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Odpre trgovino s programjem. Id sestavnega dela ali povezava appstream://, ki ga imenuje,\n"
+"odpre stran tega programa. Odprite datoteke .apk, .flatpakref, .flatpak ali .AppImage,\n"
+"da jih pregledate za namestitev.\n"
+"\n"
+"Možnosti:\n"
+"  -h, --help           Pokaži to pomoč\n"
+"  -V, --version        Pokaži različico\n"
+"      --show ID        Odri stran enega programa\n"
+"      --install ID     Odri to stran in namesti program\n"
+
+msgid "An installed AppImage ID is required."
+msgstr "Potreben je ID nameščenega AppImage"
+
+msgid "Alpine packages, Flatpaks and AppImages"
+msgstr "Paketi Alpine, Flatpak in AppImage"
+
+msgid "Install for This User"
+msgstr "Namesti za tega uporabnika"
+
+msgid "creating Flatpak review directory"
+msgstr "ustvarjanje mape za pregled Flatpak"
+
+#, rust-format
+msgid ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"Install {location}"
+msgstr ""
+"Paket Flatpak {id}\n"
+"Veja {branch} ({architecture})\n"
+"Namestitev {location}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"\n"
+"\n"
+"Namestitev lahko doda to skladišče:\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"AppImage for {architecture} · {size}\n"
+"Install for this user"
+msgstr ""
+"AppImage za {architecture} · {size}\n"
+"Namesti za tega uporabnika"
+
+msgid "Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
+msgstr "Izberite paket Alpine, sklic ali paket Flatpak ali AppImage."
+
+msgid "AppImage Could Not Be Opened"
+msgstr "Napaka pri odpiranju AppImage"
+
+msgid "AppImages"
+msgstr "AppImage"
+
+msgid "Could not start the AppImage."
+msgstr "Ni bilo mogoče zagnati AppImage."
+
+msgid "Another change is running."
+msgstr "Izvaja se še ena sprememba."
+
+msgid "Removing AppImage"
+msgstr "Odstranjevanje AppImage"
+
+msgid "AppImage removed"
+msgstr "AppImage odstranjen"
+
+msgid "There is not enough space to stage this package."
+msgstr "Ni dovolj prostora za pripravo tega paketa."
+
+msgid "This Flatpak bundle is built for a different architecture."
+msgstr "Ta paket Flatpak je zgrajen za drugo arhitekturo."
+
+msgid "The Flatpak bundle uses an unsupported repository URL."
+msgstr "Ta paket Flatpak uporablja nepodprt naslov URL skladišča."
+
+msgid "The Flatpak bundle has no application ID."
+msgstr "Ta paket Flatpak nima ID-ja aplikacije."

@@ -88,9 +88,6 @@ msgstr "ຄຳຮ້ອງໄຟລ໌ຕິດຕັ້ງບໍ່ຖືກຕ
 msgid "The Flatpak reference changed after review."
 msgstr "ການອ້າງອີງ Flatpak ປ່ຽນໄປຫຼັງຈາກກວດສອບ."
 
-msgid "creating private APK directory"
-msgstr "ກຳລັງສ້າງໂຟລເດີ APK ສ່ວນຕົວ"
-
 msgid "Alpine could not verify the package signature."
 msgstr "Alpine ກວດສອບລາຍເຊັນຂອງແພັກເກດບໍ່ໄດ້."
 
@@ -100,31 +97,6 @@ msgstr "bus ບໍ່ຍອມບອກວ່າໃຜເປັນຜູ້ຮ�
 
 msgid "The store's worker stopped while the job was running."
 msgstr "ໂປຣແກຣມເຮັດວຽກຂອງຮ້ານໄດ້ຢຸດລົງ ຂະນະທີ່ວຽກກຳລັງດຳເນີນ."
-
-msgid ""
-"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Opens the software store. A component id, or an appstream:// link naming "
-"one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review "
-"them for installation.\n"
-"\n"
-"Options:\n"
-"  -h, --help           Show this help\n"
-"  -V, --version        Show the version\n"
-"      --show ID        Open the page of one application\n"
-"      --install ID     Open that page and install the application\n"
-msgstr ""
-"ການໃຊ້: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"ເປີດຮ້ານໂປຣແກຣມ. ລະຫັດ ID ຂອງຄອມໂພເນນ ຫຼື ລິ້ງ appstream:// ທີ່ກໍານົດຊື່ຄອມໂພເນນໜຶ່ງ ຈະເປີດ\n"
-"ໜ້າຂອງແອັບພລິເຄຊັນນັ້ນ. ເປີດໄຟລ໌ Alpine .apk ແລະ .flatpakref ເພື່ອທົບທວນສຳລັບການຕິດຕັ້ງ.\n"
-"\n"
-"ຕົວເລືອກ:\n"
-"  -h, --help           ສະແດງຄຳແນະນຳນີ້\n"
-"  -V, --version        ສະແດງເວີຊັນ\n"
-"      --show ID        ເປີດໜ້າຂອງແອັບພລິເຄຊັນໜຶ່ງ\n"
-"      --install ID     ເປີດໜ້ານັ້ນ ແລະ ຕິດຕັ້ງແອັບພລິເຄຊັນ\n"
 
 #, rust-format
 msgid "This store shows one application at a time, so {list} was left closed."
@@ -274,9 +246,6 @@ msgstr "ຕິດຕັ້ງຈາກໄຟລ໌"
 msgid "Review"
 msgstr "ທົບທວນ"
 
-msgid "Alpine packages and Flatpak references"
-msgstr "ຊຸດປະກອບ Alpine ແລະ Flatpak ເອກະສານອ້າງອີງ"
-
 msgid "This AppStream link does not identify an application."
 msgstr "ລິ້ງ AppStream ນີ້ບໍ່ໄດ້ລະບຸແອັບພລິເຄຊັນ."
 
@@ -399,9 +368,6 @@ msgstr ""
 "\n"
 "ບໍ່ສາມາດກວດເບິ່ງຄັງຣັນໄທມ໌ໄດ້:\n"
 "{runtime}"
-
-msgid "Choose an Alpine .apk or a .flatpakref file."
-msgstr "ເລືອກໄຟລ໌ Alpine .apk ຫຼື .flatpakref."
 
 msgid "Toggle Sidebar"
 msgstr "ສະຫຼັບແຖບຂ້າງ"
@@ -1015,9 +981,6 @@ msgstr "ກຳລັງອ່ານຂໍ້ມູນໄຟລ໌"
 msgid "creating package snapshot"
 msgstr "ກຳລັງສ້າງສຳເນົາສະຖານະຂອງແພັກເກດ"
 
-msgid "There is not enough space to stage this APK."
-msgstr "ພື້ນທີ່ບໍ່ພຽງພໍສຳລັບເກັບ APK ນີ້ໄວ້ຊົ່ວຄາວ."
-
 msgid "reading package bytes"
 msgstr "ກຳລັງອ່ານຂໍ້ມູນແພັກເກດເປັນບາຍ"
 
@@ -1236,3 +1199,154 @@ msgstr "ແພັກເກັດ"
 
 msgid "repositories"
 msgstr "ຣີໂພຊິໂຕຣີ"
+
+msgid "creating private package directory"
+msgstr "ສ້າງໂຟນເດີແພັກເຈດສ່ວນຕົວ"
+
+msgid "The package changed after review."
+msgstr "ແພັກເຈດປ່ຽນແປງຫຼັງກວດສອບ."
+
+msgid "Choose a valid Type 2 AppImage."
+msgstr "ເລືອກ AppImage ປະເພດ 2 ທີ່ຖືກຕ້ອງ."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "AppImage ນີ້ຖືກສ້າງສຳລັບໂຄງສ້າງອື່ນ."
+
+msgid "reading AppImage size"
+msgstr "ອ່ານຂະໜາດ AppImage"
+
+msgid "reading AppImage header"
+msgstr "ອ່ານຫົວຂໍ້ AppImage"
+
+msgid "creating AppImage directory"
+msgstr "ສ້າງໂຟນເດີ AppImage"
+
+msgid "creating AppImage review directory"
+msgstr "ສ້າງໂຟນເດີກວດສອບ AppImage"
+
+msgid "reading AppImage contents"
+msgstr "ອ່ານເນື້ອຫາ AppImage"
+
+msgid "This AppImage has no AppRun entry point."
+msgstr "AppImage ນີ້ບໍ່ມີຈຸດເຂົ້າ AppRun."
+
+msgid "installing AppImage"
+msgstr "ກຳລັງຕິດຕັ້ງ AppImage"
+
+msgid "removing AppImage"
+msgstr "ກຳລັງລຶບ AppImage"
+
+msgid "finding AppImage"
+msgstr "ກຳລັງຊອກຫາ AppImage"
+
+msgid "starting AppImage"
+msgstr "ກຳລັງເລີ່ມ AppImage"
+
+msgid "reading AppImage output"
+msgstr "ອ່ານຜົນໄດ້ຮັບ AppImage"
+
+msgid "running AppImage"
+msgstr "ກຳລັງເຮັດວຽກ AppImage"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage ອອກມາພ້ອມຂໍ້ຜິດພາດ."
+
+msgid ""
+"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+msgstr ""
+"ການໃຊ້: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"ເປີດຮ້ານຂາຍຊອບແວ. ລະຫັດອົງປະກອບ, ຫຼື ລິ້ງ appstream:// ທີ່ລະບຸຊື່, ເປີດ\n"
+"ໜ້າຂອງແອັບນັ້ນ. ເປີດໄຟລ໌ .apk, .flatpakref, .flatpak ຫຼື .AppImage\n"
+"ເພື່ອກວດສອບສຳລັບການຕິດຕັ້ງ.\n"
+"\n"
+"ຕົວເລືອກ:\n"
+"  -h, --help           ເປີດຊ່ວຍເຫຼືອນີ້\n"
+"  -V, --version        ເປີດເຜີຍເວີຊັນ\n"
+"      --show ID        ເປີດໜ້າຂອງແອັບໜຶ່ງ\n"
+"      --install ID     ເປີດໜ້ານັ້ນ ແລະ ຕິດຕັ້ງແອັບ\n"
+
+msgid "An installed AppImage ID is required."
+msgstr "ຕ້ອງການ ID ຂອງ AppImage ທີ່ຕິດຕັ້ງ"
+
+msgid "Alpine packages, Flatpaks and AppImages"
+msgstr "ແພັກເກດ Alpine, Flatpak ແລະ AppImage"
+
+msgid "Install for This User"
+msgstr "ຕິດຕັ້ງສຳລັບຜູ້ໃຊ້ນີ້"
+
+msgid "creating Flatpak review directory"
+msgstr "ກຳລງສ້າງ ທົຜັດທານ Flatpak"
+
+#, rust-format
+msgid ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"Install {location}"
+msgstr ""
+"ຜ່ຳ Flatpak {id}\n"
+"ກິ່ງ {branch} ({architecture})\n"
+"ຕິດຕັ້ງ {location}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"\n"
+"\n"
+"ການຕິດຕັ້ງອາດເພີ່ມທີ່ເກັບນີ້:\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"AppImage for {architecture} · {size}\n"
+"Install for this user"
+msgstr ""
+"AppImage ສຳລັບ {architecture} · {size}\n"
+"ຕິດຕັ້ງສຳລັບຜູ້ໃຊ້ນີ້"
+
+msgid "Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
+msgstr "ເລືອກແພັກເກດ Alpine, ອ້າງອີງ ຫຼື ຜ່ຳ Flatpak, ຫຼື AppImage."
+
+msgid "AppImage Could Not Be Opened"
+msgstr "ເປີດ AppImage ບໍ່ໄດ້"
+
+msgid "AppImages"
+msgstr "AppImage"
+
+msgid "Could not start the AppImage."
+msgstr "ບໍ່ສາມາດເລີ່ມ AppImage ໄດ້."
+
+msgid "Another change is running."
+msgstr "ການປ່ຽນແປງອື່ນກຳລັງດຳເນີນ."
+
+msgid "Removing AppImage"
+msgstr "ກຳລັງລຶບ AppImage"
+
+msgid "AppImage removed"
+msgstr "ລຶບ AppImage ແລ້ວ"
+
+msgid "There is not enough space to stage this package."
+msgstr "ບ່ອນເກັບບໍ່ພຽງພໍສຳລັບແພັກເກດນີ້."
+
+msgid "This Flatpak bundle is built for a different architecture."
+msgstr "ຜ່ຳ Flatpak ນີ້ສຳລັບໂຄງສ້າງອື່ນ."
+
+msgid "The Flatpak bundle uses an unsupported repository URL."
+msgstr "ຜ່ຳ Flatpak ນີ້ໃຊ້ URL ຂອງທີ່ເກັບທີ່ບໍ່ຮອງຮັບ."
+
+msgid "The Flatpak bundle has no application ID."
+msgstr "ຜ່ຳ Flatpak ນີ້ບໍ່ມີ ID ແອັບ."

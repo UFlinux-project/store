@@ -93,9 +93,6 @@ msgstr "ইনস্টল ফাইলের অনুরোধটি অবৈ
 msgid "The Flatpak reference changed after review."
 msgstr "পর্যালোচনার পর Flatpak রেফারেন্স বদলে গেছে।"
 
-msgid "creating private APK directory"
-msgstr "ব্যক্তিগত APK ডিরেক্টরি তৈরি হচ্ছে"
-
 msgid "Alpine could not verify the package signature."
 msgstr "Alpine প্যাকেজের স্বাক্ষর যাচাই করতে পারেনি।"
 
@@ -107,33 +104,6 @@ msgstr ""
 
 msgid "The store's worker stopped while the job was running."
 msgstr "স্টোরের কর্মীটি কাজটি চলার সময় থেমে গেছে।"
-
-msgid ""
-"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Opens the software store. A component id, or an appstream:// link naming "
-"one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review "
-"them for installation.\n"
-"\n"
-"Options:\n"
-"  -h, --help           Show this help\n"
-"  -V, --version        Show the version\n"
-"      --show ID        Open the page of one application\n"
-"      --install ID     Open that page and install the application\n"
-msgstr ""
-"ব্যবহার: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"সফটওয়্যার স্টোর খোলে। কোনো কম্পোনেন্ট আইডি বা সেই কম্পোনেন্টের appstream:// লিংক "
-"দিলে\n"
-"সংশ্লিষ্ট অ্যাপ্লিকেশনের পাতা খোলে। ইনস্টল করার আগে যাচাই করতে Alpine .apk "
-"ও .flatpakref ফাইল খুলুন।\n"
-"\n"
-"বিকল্প:\n"
-"  -h, --help           এই সহায়িকা দেখান\n"
-"  -V, --version        সংস্করণ দেখান\n"
-"      --show ID        একটি অ্যাপ্লিকেশনের পাতা খুলুন\n"
-"      --install ID     পাতাটি খুলে অ্যাপ্লিকেশনটি ইনস্টল করুন\n"
 
 #, rust-format
 msgid "This store shows one application at a time, so {list} was left closed."
@@ -285,9 +255,6 @@ msgstr "ফাইল থেকে ইনস্টল করুন"
 msgid "Review"
 msgstr "পর্যালোচনা"
 
-msgid "Alpine packages and Flatpak references"
-msgstr "Alpine প্যাকেজ এবং Flatpak রেফারেন্স"
-
 msgid "This AppStream link does not identify an application."
 msgstr "এই AppStream লিংকটি কোনো অ্যাপ্লিকেশনকে চিহ্নিত করে না।"
 
@@ -409,9 +376,6 @@ msgstr ""
 "\n"
 "রানটাইম ভাণ্ডারটি পর্যালোচনা করা যায়নি:\n"
 "{runtime}"
-
-msgid "Choose an Alpine .apk or a .flatpakref file."
-msgstr "একটি Alpine .apk বা .flatpakref ফাইল বেছে নিন।"
 
 msgid "Toggle Sidebar"
 msgstr "সাইডবার টগল করুন"
@@ -1035,9 +999,6 @@ msgstr "ফাইলের তথ্য পড়া হচ্ছে"
 msgid "creating package snapshot"
 msgstr "প্যাকেজের স্ন্যাপশট তৈরি হচ্ছে"
 
-msgid "There is not enough space to stage this APK."
-msgstr "এই APK প্রস্তুত করতে যথেষ্ট জায়গা নেই।"
-
 msgid "reading package bytes"
 msgstr "প্যাকেজের বাইট পড়া হচ্ছে"
 
@@ -1264,3 +1225,154 @@ msgstr "প্যাকেজ"
 
 msgid "repositories"
 msgstr "রিপোজিটরি"
+
+msgid "creating private package directory"
+msgstr "ব্যক্তিগত প্যাকেজ ডিরেক্টরি তৈরি করা"
+
+msgid "The package changed after review."
+msgstr "পর্যালোচনার পর প্যাকেজটি পরিবর্তন হয়েছে।"
+
+msgid "Choose a valid Type 2 AppImage."
+msgstr "একটি বৈধ টাইপ ২ AppImage বেছে নিন।"
+
+msgid "This AppImage is built for a different architecture."
+msgstr "এই AppImage টি অন্য আর্কিটেকচারের জন্য তৈরি।"
+
+msgid "reading AppImage size"
+msgstr "AppImage আকার পড়া হচ্ছে"
+
+msgid "reading AppImage header"
+msgstr "AppImage হেডার পড়া হচ্ছে"
+
+msgid "creating AppImage directory"
+msgstr "AppImage ডিরেক্টরি তৈরি করা হচ্ছে"
+
+msgid "creating AppImage review directory"
+msgstr "AppImage পর্যালোচনা ডিরেক্টরি তৈরি করা হচ্ছে"
+
+msgid "reading AppImage contents"
+msgstr "AppImage বিষয়বস্তু পড়া হচ্ছে"
+
+msgid "This AppImage has no AppRun entry point."
+msgstr "এই AppImage-এ কোনো AppRun এন্ট্রি পয়েন্ট নেই।"
+
+msgid "installing AppImage"
+msgstr "AppImage ইনস্টল হচ্ছে"
+
+msgid "removing AppImage"
+msgstr "AppImage অপসারণ হচ্ছে"
+
+msgid "finding AppImage"
+msgstr "AppImage খোঁজা হচ্ছে"
+
+msgid "starting AppImage"
+msgstr "AppImage শুরু হচ্ছে"
+
+msgid "reading AppImage output"
+msgstr "AppImage আউটপুট পড়া হচ্ছে"
+
+msgid "running AppImage"
+msgstr "AppImage চলছে"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage ত্রুটি সহ বন্ধ হয়েছে।"
+
+msgid ""
+"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+msgstr ""
+"ব্যবহার: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"সফটওয়্যার স্টোর খোলে। একটি উপাদানের আইডি, বা এমন একটি appstream:// লিংক যা একটির\n"
+"নাম বলে, সেই অ্যাপ্লিকেশনের পাতা খোলে। ইনস্টলের জন্য পর্যালোচনা করতে .apk,\n"
+".flatpakref, .flatpak বা .AppImage ফাইল খুলুন।\n"
+"\n"
+"বিকল্প:\n"
+"  -h, --help           এই সাহায্য দেখান\n"
+"  -V, --version        সংস্করণ দেখান\n"
+"      --show ID        একটি অ্যাপ্লিকেশনের পাতা খুলুন\n"
+"      --install ID     সেই পাতা খুলুন এবং অ্যাপ্লিকেশন ইনস্টল করুন\n"
+
+msgid "An installed AppImage ID is required."
+msgstr "একটি ইনস্টল করা AppImage ID প্রয়োজন"
+
+msgid "Alpine packages, Flatpaks and AppImages"
+msgstr "Alpine প্যাকেজ, Flatpak এবং AppImage"
+
+msgid "Install for This User"
+msgstr "এই ব্যবহারকারীর জন্য ইনস্টল করুন"
+
+msgid "creating Flatpak review directory"
+msgstr "Flatpak পর্যালোচনা ডিরেক্টরি তৈরি হচ্ছে"
+
+#, rust-format
+msgid ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"Install {location}"
+msgstr ""
+"Flatpak বান্ডিল {id}\n"
+"শাখা {branch} ({architecture})\n"
+"ইনস্টল {location}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"\n"
+"\n"
+"ইনস্টলটি এই রিপোজিটরি যোগ করতে পারে:\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"AppImage for {architecture} · {size}\n"
+"Install for this user"
+msgstr ""
+"{architecture}-এর জন্য AppImage · {size}\n"
+"এই ব্যবহারকারীর জন্য ইনস্টল"
+
+msgid "Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
+msgstr "একটি Alpine প্যাকেজ, Flatpak রেফারেন্স বা বান্ডিল, বা AppImage বেছে নিন।"
+
+msgid "AppImage Could Not Be Opened"
+msgstr "AppImage খোলা যায়নি"
+
+msgid "AppImages"
+msgstr "AppImage"
+
+msgid "Could not start the AppImage."
+msgstr "AppImage শুরু করা যায়নি।"
+
+msgid "Another change is running."
+msgstr "আরেকটি পরিবর্তন চলছে।"
+
+msgid "Removing AppImage"
+msgstr "AppImage সরানো হচ্ছে"
+
+msgid "AppImage removed"
+msgstr "AppImage সরানো হয়েছে"
+
+msgid "There is not enough space to stage this package."
+msgstr "এই প্যাকেজটি রাখার জন্য যথেষ্ট জায়গা নেই।"
+
+msgid "This Flatpak bundle is built for a different architecture."
+msgstr "এই Flatpak বান্ডিলটি অন্য আর্কিটেকচারের জন্য তৈরি।"
+
+msgid "The Flatpak bundle uses an unsupported repository URL."
+msgstr "Flatpak বান্ডিলটি অসমর্থিত রিপোজিটরি URL ব্যবহার করে।"
+
+msgid "The Flatpak bundle has no application ID."
+msgstr "Flatpak বান্ডিলটিতে কোনো অ্যাপ্লিকেশন ID নেই।"

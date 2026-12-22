@@ -96,9 +96,6 @@ msgstr "אומגילטיקע אָנפֿרעג פֿאַר אַן אינסטאַל
 msgid "The Flatpak reference changed after review."
 msgstr "די Flatpak־רעפֿערענץ האָט זיך געענדערט נאָכן דורכזען."
 
-msgid "creating private APK directory"
-msgstr "שאַפֿן די פּריוואַטע APK־דירעקטאָריע"
-
 msgid "Alpine could not verify the package signature."
 msgstr "Alpine האָט נישט געקענט באַשטעטיקן די חתימה פֿון דעם פּאַקעט."
 
@@ -112,33 +109,6 @@ msgid "The store's worker stopped while the job was running."
 msgstr ""
 "דער אַרבעטער־פּראָצעס פֿון שטאָר איז אָפּגעשטעלט געוואָרן ווען די אויפגאַב איז נאָך "
 "געלאָפֿן."
-
-msgid ""
-"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Opens the software store. A component id, or an appstream:// link naming "
-"one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review "
-"them for installation.\n"
-"\n"
-"Options:\n"
-"  -h, --help           Show this help\n"
-"  -V, --version        Show the version\n"
-"      --show ID        Open the page of one application\n"
-"      --install ID     Open that page and install the application\n"
-msgstr ""
-"באַניץ: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"עפֿנט דעם סאָפֿטווער־שטאָר. אַ קאָמפּאָנענט־ID, אָדער אַ appstream:// לינק וואָס "
-"באַצייכנט איינעם, עפֿנט\n"
-"די זײַט פֿון יענער אַפּליקאַציע. עפֿן Alpine .apk און .flatpakref טעקעס כּדי זיי "
-"דורכצוקוקן פֿאַר אינסטאַלאַציע.\n"
-"\n"
-"אָפּציעס:\n"
-"  -h, --help           ווײַזן די דאָזיקע הילף\n"
-"  -V, --version        ווײַזן די ווערסיע\n"
-"      --show ID        עפֿן די זײַט פֿון איין אַפּליקאַציע\n"
-"      --install ID     עפֿן יענע זײַט און אינסטאַלירן די אַפּליקאַציע\n"
 
 #, rust-format
 msgid "This store shows one application at a time, so {list} was left closed."
@@ -291,9 +261,6 @@ msgstr "אינסטאַלירן פֿון טעקע"
 msgid "Review"
 msgstr "איבערקוקן"
 
-msgid "Alpine packages and Flatpak references"
-msgstr "אַלפּיין פּאַקעטן און Flatpak רעפֿערענצן"
-
 msgid "This AppStream link does not identify an application."
 msgstr "דער דאָזיקער AppStream לינק באַשטימט נישט קיין אַפּליקאַציע."
 
@@ -415,9 +382,6 @@ msgstr ""
 "\n"
 "מע האָט נישט געקענט איבערקוקן דעם רונטיים־ריפּאַזיטאָרי:\n"
 "{runtime}"
-
-msgid "Choose an Alpine .apk or a .flatpakref file."
-msgstr "קלײַב אויס אַ Alpine .apk אָדער .flatpakref טעקע."
 
 msgid "Toggle Sidebar"
 msgstr "איינשאַלטן/אויסשאַלטן זייט־באַר"
@@ -1046,9 +1010,6 @@ msgstr "לעזן די טעקע־אינפֿאָרמאַציע"
 msgid "creating package snapshot"
 msgstr "שאַפֿן אַ קאָפּיע פֿון דעם פּאַקעט"
 
-msgid "There is not enough space to stage this APK."
-msgstr "עס איז נישט גענוג פּלאַץ צו צוגרייטן דעם APK."
-
 msgid "reading package bytes"
 msgstr "לעזן די ביטן פֿון דעם פּאַקעט"
 
@@ -1282,3 +1243,154 @@ msgstr "פּאַקעטן"
 
 msgid "repositories"
 msgstr "רעפּאָזיטאָריעס"
+
+msgid "creating private package directory"
+msgstr " שאַפֿן דעם פּריוואַטן פּאַקעט וועגווייזער"
+
+msgid "The package changed after review."
+msgstr "דער פּאַקעט האָט זיך געענדערט נאָך איבערקוק."
+
+msgid "Choose a valid Type 2 AppImage."
+msgstr "קלײַט אויס אַ גילטיק טיפּ 2 AppImage."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "דער AppImage איז געבויט פֿאַר אַ אַנדער אַרכיטעקטור."
+
+msgid "reading AppImage size"
+msgstr "לייענען AppImage גרייס"
+
+msgid "reading AppImage header"
+msgstr "לייענען AppImage קאָפּ"
+
+msgid "creating AppImage directory"
+msgstr "שאַפֿן AppImage וועגווייזער"
+
+msgid "creating AppImage review directory"
+msgstr "שאַפֿן AppImage איבערקוק וועגווייזער"
+
+msgid "reading AppImage contents"
+msgstr "לייענען AppImage אינהאַלט"
+
+msgid "This AppImage has no AppRun entry point."
+msgstr "דער AppImage האָט קיין AppRun אַרײַן-פּונקט נישט."
+
+msgid "installing AppImage"
+msgstr "אינסטאַלירן AppImage"
+
+msgid "removing AppImage"
+msgstr "אַראָפּנעמען AppImage"
+
+msgid "finding AppImage"
+msgstr "זוכן AppImage"
+
+msgid "starting AppImage"
+msgstr "אָנהייבן AppImage"
+
+msgid "reading AppImage output"
+msgstr "לייענען AppImage אויסגאַב"
+
+msgid "running AppImage"
+msgstr "פֿירן AppImage"
+
+msgid "The AppImage exited with an error."
+msgstr "דער AppImage איז אַרויס מיט אַ טעות."
+
+msgid ""
+"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+msgstr ""
+"באַניץ: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"עפֿנט דעם סאָפֿטווער לאָדן. אַ קאָמפּאָנענט id, אָדער אַ appstream:// לינק וואָס רופֿט אויס\n"
+"אֶענעם, עפֿנט דעם אַפּליקאַציע בלאַט. עפֿנט .apk, .flatpakref, .flatpak אָדער\n"
+".AppImage טעקעס צו איבערקוקן זיי פֿאַר אינסטאַלירונג.\n"
+"\n"
+"אָפּציאָנען:\n"
+"  -h, --help           וײַז דעם הילף\n"
+"  -V, --version        וײַז דעם ווערסיע\n"
+"      --show ID        עפֿן דאָס בלאַט פֿון איין אַפּליקאַציע\n"
+"      --install ID     עפֿן דאָס בלאַט און אינסטאַליר דעם אַפּליקאַציע\n"
+
+msgid "An installed AppImage ID is required."
+msgstr "אַ דאַרפֿט אַ פֿאַרמאָלטען AppImage ID"
+
+msgid "Alpine packages, Flatpaks and AppImages"
+msgstr "אַלפּאַינ פּאַקעטן, פֿלאַטּפּאַקס און אַפּפּאַימאַזשיס"
+
+msgid "Install for This User"
+msgstr "אינשטאַלירן פֿאַר דעם ניצער"
+
+msgid "creating Flatpak review directory"
+msgstr "שאַפֿן דעם Flatpak איבערקוק־טעקע"
+
+#, rust-format
+msgid ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"Install {location}"
+msgstr ""
+"Flatpak בינדל {id}\n"
+"צווייג {branch} ({architecture})\n"
+"אינשטאַל {location}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"\n"
+"\n"
+"דער אינשטאַל קען צוגעבן דעם אַרכיוו:\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"AppImage for {architecture} · {size}\n"
+"Install for this user"
+msgstr ""
+"AppImage פֿאַר {architecture} · {size}\n"
+"אינשטאַלירן פֿאַר דעם ניצער"
+
+msgid "Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
+msgstr "קלײַט אַן אַלפּאַינ פּאַקעט, אַ פֿלאַטּפּאַק רעפֿערענץ אָדער בינדל, אָדער אַן אַפּפּאַימאַז."
+
+msgid "AppImage Could Not Be Opened"
+msgstr "האָט נישט געקענט עפֿענען דעם AppImage"
+
+msgid "AppImages"
+msgstr "AppImage"
+
+msgid "Could not start the AppImage."
+msgstr "האָט נישט געקענט אָנהייבן דעם AppImage."
+
+msgid "Another change is running."
+msgstr "אַן אַנדער ענדערונג איז אין גאַנג."
+
+msgid "Removing AppImage"
+msgstr "אַרײַבן AppImage"
+
+msgid "AppImage removed"
+msgstr "AppImage אַרײַנגענומען"
+
+msgid "There is not enough space to stage this package."
+msgstr "נישטאָ גענוג פּלאַץ צו准备 דעם פּאַקעט."
+
+msgid "This Flatpak bundle is built for a different architecture."
+msgstr "דער Flatpak בינדל איז געבויט פֿאַר אַן אַנדער אַרכיטעקטור."
+
+msgid "The Flatpak bundle uses an unsupported repository URL."
+msgstr "דער Flatpak בינדל ניצט אַ נישט־אונטערשטיצטע אַרכיוו URL."
+
+msgid "The Flatpak bundle has no application ID."
+msgstr "דער Flatpak בינדל האָט קיין אַפּליקאַציע ID."

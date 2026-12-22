@@ -92,9 +92,6 @@ msgstr "בקשת קובץ ההתקנה אינה תקינה."
 msgid "The Flatpak reference changed after review."
 msgstr "הפניית ה-Flatpak השתנתה אחרי הביקורת."
 
-msgid "creating private APK directory"
-msgstr "יצירת תיקיית APK פרטית"
-
 msgid "Alpine could not verify the package signature."
 msgstr "ל-Alpine לא הייתה אפשרות לאמת את חתימת החבילה."
 
@@ -105,32 +102,6 @@ msgstr ""
 
 msgid "The store's worker stopped while the job was running."
 msgstr "תהליך העבודה של החנות נעצר בזמן ריצת המשימה."
-
-msgid ""
-"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Opens the software store. A component id, or an appstream:// link naming "
-"one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review "
-"them for installation.\n"
-"\n"
-"Options:\n"
-"  -h, --help           Show this help\n"
-"  -V, --version        Show the version\n"
-"      --show ID        Open the page of one application\n"
-"      --install ID     Open that page and install the application\n"
-msgstr ""
-"שימוש: uflinux-software [אפשרות…] [appstream://COMPONENT | קובץ…]\n"
-"\n"
-"פותח את חנות התוכנה. מזהה רכיב, או קישור appstream:// המציין רכיב אחד, פותח\n"
-"את דף היישום שלו. פתחו קבצי Alpine .apk ו-.flatpakref כדי לבחון אותם "
-"להתקנה.\n"
-"\n"
-"אפשרויות:\n"
-"  -h, --help           הצגת עזרה זו\n"
-"  -V, --version        הצגת הגרסה\n"
-"      --show מזהה        פתיחת דף של יישום אחד\n"
-"      --install מזהה     פתיחת הדף והתקנת היישום\n"
 
 #, rust-format
 msgid "This store shows one application at a time, so {list} was left closed."
@@ -280,9 +251,6 @@ msgstr "התקנה מקובץ"
 msgid "Review"
 msgstr "סקירה"
 
-msgid "Alpine packages and Flatpak references"
-msgstr "חבילות Alpine והפניות Flatpak"
-
 msgid "This AppStream link does not identify an application."
 msgstr "קישור הAppStream אינו מזהה יישום."
 
@@ -405,9 +373,6 @@ msgstr ""
 "\n"
 "לא ניתן לבדוק את מאגר סביבת הריצה:\n"
 "{runtime}"
-
-msgid "Choose an Alpine .apk or a .flatpakref file."
-msgstr "יש לבחור קובץ Alpine מסוג .apk או קובץ .flatpakref."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Toggle Sidebar"
@@ -1045,9 +1010,6 @@ msgstr "קריאת פרטי הקובץ"
 msgid "creating package snapshot"
 msgstr "יצירת תמונת מצב של החבילה"
 
-msgid "There is not enough space to stage this APK."
-msgstr "אין מספיק מקום להכנת ה-APK הזה."
-
 msgid "reading package bytes"
 msgstr "קריאת בתי החבילה"
 
@@ -1267,3 +1229,154 @@ msgstr "חבילות"
 
 msgid "repositories"
 msgstr "מאגרים"
+
+msgid "creating private package directory"
+msgstr "יצירת תיקיית החבילה הפרטית"
+
+msgid "The package changed after review."
+msgstr "החבילה השתנתה לאחר הבדיקה."
+
+msgid "Choose a valid Type 2 AppImage."
+msgstr "בחר AppImage חוקי מסוג 2."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "ה־AppImage הזה נבנה עבור ארכיטקטורה אחרת."
+
+msgid "reading AppImage size"
+msgstr "קורא את גודל ה־AppImage"
+
+msgid "reading AppImage header"
+msgstr "קורא את כותרת ה־AppImage"
+
+msgid "creating AppImage directory"
+msgstr "יצירת תיקיית AppImage"
+
+msgid "creating AppImage review directory"
+msgstr "יצירת תיקיית בדיקה של AppImage"
+
+msgid "reading AppImage contents"
+msgstr "קורא את תוכן ה־AppImage"
+
+msgid "This AppImage has no AppRun entry point."
+msgstr "ל־AppImage הזה אין נקודת כניסה של AppRun."
+
+msgid "installing AppImage"
+msgstr "מתקין את ה־AppImage"
+
+msgid "removing AppImage"
+msgstr "מסיר את ה־AppImage"
+
+msgid "finding AppImage"
+msgstr "מאתר את ה־AppImage"
+
+msgid "starting AppImage"
+msgstr "מפעיל את ה־AppImage"
+
+msgid "reading AppImage output"
+msgstr "קורא את פלט ה־AppImage"
+
+msgid "running AppImage"
+msgstr "מריץ את ה־AppImage"
+
+msgid "The AppImage exited with an error."
+msgstr "ה־AppImage הסתיים בשגיאה."
+
+msgid ""
+"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+msgstr ""
+"שימוש: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+
+msgid "An installed AppImage ID is required."
+msgstr "נדרש מזהה של AppImage מותקן"
+
+msgid "Alpine packages, Flatpaks and AppImages"
+msgstr "חבילות Alpine,‏ Flatpak ו-AppImage"
+
+msgid "Install for This User"
+msgstr "התקן עבור משתמש זה"
+
+msgid "creating Flatpak review directory"
+msgstr "יוצר תיקיית בדיקת Flatpak"
+
+#, rust-format
+msgid ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"Install {location}"
+msgstr ""
+"אלומת Flatpak {id}\n"
+"סניף {branch} ({architecture})\n"
+"התקנה {location}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"\n"
+"\n"
+"ההתקנה עשויה להוסיף מאגר זה:\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"AppImage for {architecture} · {size}\n"
+"Install for this user"
+msgstr ""
+"AppImage עבור {architecture} · {size}\n"
+"התקן עבור משתמש זה"
+
+msgid "Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
+msgstr "בחר חבילת Alpine, הפניה או אלומת Flatpak, או AppImage."
+
+msgid "AppImage Could Not Be Opened"
+msgstr "לא ניתן לפתוח את ה-AppImage"
+
+msgid "AppImages"
+msgstr "AppImage"
+
+msgid "Could not start the AppImage."
+msgstr "לא ניתן להפעיל את ה־AppImage."
+
+msgid "Another change is running."
+msgstr "שינוי נוסף מתבצע."
+
+msgid "Removing AppImage"
+msgstr "מסיר AppImage"
+
+msgid "AppImage removed"
+msgstr "AppImage הוסר"
+
+msgid "There is not enough space to stage this package."
+msgstr "אין מספיק מקום להכנת החבילה הזאת."
+
+msgid "This Flatpak bundle is built for a different architecture."
+msgstr "אלומת ה-Flatpak הזאת נבנתה עבור ארכיטקטורה אחרת."
+
+msgid "The Flatpak bundle uses an unsupported repository URL."
+msgstr "אלומת ה-Flatpak משתמשת בכתובת מאגר שאינה נתמכת."
+
+msgid "The Flatpak bundle has no application ID."
+msgstr "לאלומת ה-Flatpak אין מזהה יישום."

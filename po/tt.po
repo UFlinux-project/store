@@ -96,9 +96,6 @@ msgstr "Урнаштыру файлы буенча дөрес булмаган �
 msgid "The Flatpak reference changed after review."
 msgstr "Flatpak сылтама тикшерүдән соң үзгәрде."
 
-msgid "creating private APK directory"
-msgstr "шәхси APK каталогын булдыру"
-
 msgid "Alpine could not verify the package signature."
 msgstr "Alpine пакет имзасын тикшерә алмады."
 
@@ -110,33 +107,6 @@ msgstr ""
 
 msgid "The store's worker stopped while the job was running."
 msgstr "Магазинның эшче процессы эш барышында туктады."
-
-msgid ""
-"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Opens the software store. A component id, or an appstream:// link naming "
-"one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review "
-"them for installation.\n"
-"\n"
-"Options:\n"
-"  -h, --help           Show this help\n"
-"  -V, --version        Show the version\n"
-"      --show ID        Open the page of one application\n"
-"      --install ID     Open that page and install the application\n"
-msgstr ""
-"Кулланылыш: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-" Программа кибетен ача. Компонент ID-сы яки аны атаган appstream:// "
-"сылтамасы \n"
-" шул кушымтаның битен ача. Alpine .apk һәм .flatpakref файлларын урнаштыру "
-"өчен тикшерү максатыннан ачыгыз.\n"
-"\n"
-" Опцияләр:\n"
-"  -h, --help           Бу ярдәмне күрсәт\n"
-"  -V, --version        Версияне күрсәт\n"
-"      --show ID        Бер кушымтаның битен ача\n"
-"      --install ID     Шул битне ача һәм кушымтаны урнаштыра\n"
 
 #, rust-format
 msgid "This store shows one application at a time, so {list} was left closed."
@@ -289,9 +259,6 @@ msgstr "Файлдан урнаштыру"
 msgid "Review"
 msgstr "Карау"
 
-msgid "Alpine packages and Flatpak references"
-msgstr "Alpine пакетлары һәм Flatpak сылтамалар"
-
 msgid "This AppStream link does not identify an application."
 msgstr "Бу AppStream сылтамасы кушымтаны билгеләми."
 
@@ -413,9 +380,6 @@ msgstr ""
 "\n"
 "Эш мохите саклагычын тикшереп булмады:\n"
 "{runtime}"
-
-msgid "Choose an Alpine .apk or a .flatpakref file."
-msgstr "Alpine .apk яки .flatpakref файлын сайлагыз."
 
 msgid "Toggle Sidebar"
 msgstr "Ян панельне ачып-ябу"
@@ -1042,9 +1006,6 @@ msgstr "файл турында мәгълүматны уку"
 msgid "creating package snapshot"
 msgstr "пакет күчермәсен булдыру"
 
-msgid "There is not enough space to stage this APK."
-msgstr "Бу APK-ны әзерләргә җитәрлек урын юк."
-
 msgid "reading package bytes"
 msgstr "пакет байтларын уку"
 
@@ -1278,3 +1239,154 @@ msgstr "пакетлар"
 
 msgid "repositories"
 msgstr "репозиторийлар"
+
+msgid "creating private package directory"
+msgstr "шәхси пакет каталогын ясау"
+
+msgid "The package changed after review."
+msgstr "Пакет тикшерүдән соң үзгәрде."
+
+msgid "Choose a valid Type 2 AppImage."
+msgstr "Дөрес 2 төрле AppImage сайлагыз."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "Бу AppImage башка архитектура өчен җыелган."
+
+msgid "reading AppImage size"
+msgstr "AppImage зурлыгын уку"
+
+msgid "reading AppImage header"
+msgstr "AppImage башлыгын уку"
+
+msgid "creating AppImage directory"
+msgstr "AppImage каталогын ясау"
+
+msgid "creating AppImage review directory"
+msgstr "AppImage карау каталогын ясау"
+
+msgid "reading AppImage contents"
+msgstr "AppImage эчтәлеген уку"
+
+msgid "This AppImage has no AppRun entry point."
+msgstr "Бу AppImage-да AppRun керү ноктасы юк."
+
+msgid "installing AppImage"
+msgstr "AppImage урнаштырыла"
+
+msgid "removing AppImage"
+msgstr "AppImage бетерелә"
+
+msgid "finding AppImage"
+msgstr "AppImage эзәнә"
+
+msgid "starting AppImage"
+msgstr "AppImage җибәрелә"
+
+msgid "reading AppImage output"
+msgstr "AppImage чыгышын уку"
+
+msgid "running AppImage"
+msgstr "AppImage эшләтелә"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage хата белән тәмамланды."
+
+msgid ""
+"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+msgstr ""
+"Кулланылыш: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Программалар кибәтен ача. Компонент id-ы яки аны атый торган appstream:// сылтамасы\n"
+"шул кушымтаның битен ача. Урнаштыру алдыннан карап чыгу өчен .apk, .flatpakref,\n"
+".flatpak яки .AppImage файлларын ачыгыз.\n"
+"\n"
+"Сайлаулар:\n"
+"  -h, --help           Бу ярдәмне күрсәтү\n"
+"  -V, --version        Версияне күрсәтү\n"
+"      --show ID        Бер кушымта битен ачу\n"
+"      --install ID     Ул битне ачу һәм кушымтаны урнаштыру\n"
+
+msgid "An installed AppImage ID is required."
+msgstr "Урнатылган AppImage ID таләп ителә"
+
+msgid "Alpine packages, Flatpaks and AppImages"
+msgstr "Alpine пакетлары, Flatpak һәм AppImage"
+
+msgid "Install for This User"
+msgstr "Бу кулланучы өчен урнаштыру"
+
+msgid "creating Flatpak review directory"
+msgstr "Flatpak карау каталогын ясау"
+
+#, rust-format
+msgid ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"Install {location}"
+msgstr ""
+"Flatpak җыентыгы {id}\n"
+"Ботак {branch} ({architecture})\n"
+"Урнаштыру {location}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"\n"
+"\n"
+"Урнаштыру бу саклагычны өстәргә мөмкин:\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"AppImage for {architecture} · {size}\n"
+"Install for this user"
+msgstr ""
+"{architecture} өчен AppImage · {size}\n"
+"Бу кулланучы өчен урнаштыру"
+
+msgid "Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
+msgstr "Alpine пакеты, Flatpak сылтамасы яки җыентыгы, яки AppImage сайлагыз."
+
+msgid "AppImage Could Not Be Opened"
+msgstr "AppImage ачыла алмады"
+
+msgid "AppImages"
+msgstr "AppImage"
+
+msgid "Could not start the AppImage."
+msgstr "AppImage җибәреп булмады."
+
+msgid "Another change is running."
+msgstr "Башка үзгәртү үтәлә."
+
+msgid "Removing AppImage"
+msgstr "AppImage бетерелә"
+
+msgid "AppImage removed"
+msgstr "AppImage бетерелде"
+
+msgid "There is not enough space to stage this package."
+msgstr "Бу пакетны әзерләргә урын җитми."
+
+msgid "This Flatpak bundle is built for a different architecture."
+msgstr "Бу Flatpak җыентыгы башка архитектура өчен җыелган."
+
+msgid "The Flatpak bundle uses an unsupported repository URL."
+msgstr "Бу Flatpak җыентыгы тотылмаган саклагыч URL куллана."
+
+msgid "The Flatpak bundle has no application ID."
+msgstr "Бу Flatpak җыентыгында кушымта ID юк."

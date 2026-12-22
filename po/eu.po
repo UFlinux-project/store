@@ -94,9 +94,6 @@ msgstr "Instalazio-fitxategiaren eskaera baliogabea da."
 msgid "The Flatpak reference changed after review."
 msgstr "Flatpak erreferentzia aldatu egin da berrikusi ondoren."
 
-msgid "creating private APK directory"
-msgstr "APK karpeta pribatua sortzen"
-
 msgid "Alpine could not verify the package signature."
 msgstr "Alpinek ezin izan du paketearen sinadura egiaztatu."
 
@@ -108,33 +105,6 @@ msgstr ""
 
 msgid "The store's worker stopped while the job was running."
 msgstr "Dendaren langilea gelditu da lana exekutatzen ari zen bitartean."
-
-msgid ""
-"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Opens the software store. A component id, or an appstream:// link naming "
-"one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review "
-"them for installation.\n"
-"\n"
-"Options:\n"
-"  -h, --help           Show this help\n"
-"  -V, --version        Show the version\n"
-"      --show ID        Open the page of one application\n"
-"      --install ID     Open that page and install the application\n"
-msgstr ""
-"Erabilera: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Software-denda irekitzen du. Osagaiaren IDa edo hura zehazten duen "
-"appstream:// esteka batek\n"
-"aplikazioaren orria irekitzen du. Ireki Alpine-ko .apk eta .flatpakref "
-"fitxategiak instalatu aurretik aztertzeko.\n"
-"\n"
-"Aukerak:\n"
-"  -h, --help           Erakutsi laguntza hau\n"
-"  -V, --version        Erakutsi bertsioa\n"
-"      --show ID        Ireki aplikazio baten orria\n"
-"      --install ID     Ireki orria eta instalatu aplikazioa\n"
 
 #, rust-format
 msgid "This store shows one application at a time, so {list} was left closed."
@@ -289,9 +259,6 @@ msgstr "Instalatu fitxategitik"
 msgid "Review"
 msgstr "Berrikusi"
 
-msgid "Alpine packages and Flatpak references"
-msgstr "Alpine paketeak eta Flatpak erreferentziak"
-
 msgid "This AppStream link does not identify an application."
 msgstr "AppStream esteka honek ez du aplikazio bat identifikatzen."
 
@@ -417,9 +384,6 @@ msgstr ""
 "\n"
 "Ezin izan da exekuzio-inguruneko biltegia berrikusi:\n"
 "{runtime}"
-
-msgid "Choose an Alpine .apk or a .flatpakref file."
-msgstr "Aukeratu Alpine .apk edo .flatpakref fitxategi bat."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Toggle Sidebar"
@@ -1080,9 +1044,6 @@ msgstr "fitxategiaren informazioa irakurtzen"
 msgid "creating package snapshot"
 msgstr "paketeen uneko irudia sortzen"
 
-msgid "There is not enough space to stage this APK."
-msgstr "Ez dago nahikoa leku APK hau prestatzeko."
-
 msgid "reading package bytes"
 msgstr "paketearen byteak irakurtzen"
 
@@ -1319,3 +1280,154 @@ msgstr "paketeak"
 
 msgid "repositories"
 msgstr "biltegiak"
+
+msgid "creating private package directory"
+msgstr "paketaren direktorio pribatua sortzen"
+
+msgid "The package changed after review."
+msgstr "Paketa berrikusi ondoren aldatu da."
+
+msgid "Choose a valid Type 2 AppImage."
+msgstr "Aukeratu 2 motatako AppImage baliozko bat."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "AppImage hau arquitectura desberdin baterako eraikia dago."
+
+msgid "reading AppImage size"
+msgstr "AppImage-ren tamaina irakurtzen"
+
+msgid "reading AppImage header"
+msgstr "AppImage-ren goiburua irakurtzen"
+
+msgid "creating AppImage directory"
+msgstr "AppImage-ren direktorioa sortzen"
+
+msgid "creating AppImage review directory"
+msgstr "AppImage-ren berrikuspen direktorioa sortzen"
+
+msgid "reading AppImage contents"
+msgstr "AppImage-edukia irakurtzen"
+
+msgid "This AppImage has no AppRun entry point."
+msgstr "AppImage honek ez du AppRun sarrera-punturik."
+
+msgid "installing AppImage"
+msgstr "AppImage instalatzen"
+
+msgid "removing AppImage"
+msgstr "AppImage kentzen"
+
+msgid "finding AppImage"
+msgstr "AppImage bilatzen"
+
+msgid "starting AppImage"
+msgstr "AppImage abiarazten"
+
+msgid "reading AppImage output"
+msgstr "AppImage-ren irteera irakurtzen"
+
+msgid "running AppImage"
+msgstr "AppImage exekutatzen"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage errore batekin amaitu da."
+
+msgid ""
+"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+msgstr ""
+"Erabilera: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Software denda irekitzen du. Osagai baten id-a, edo bat izendatzen duen appstream://\n"
+"esteka, aplikazio horren orria irekitzen du. Ireki .apk, .flatpakref, .flatpak edo\n"
+".AppImage fitxategiak instalatzeko berrikusteko.\n"
+"\n"
+"Aukerak:\n"
+"  -h, --help           Erakutsi laguntza hau\n"
+"  -V, --version        Erakutsi bertsioa\n"
+"      --show ID        Ireki aplikazio baten orria\n"
+"      --install ID     Ireki orri hori eta instalatu aplikazioa\n"
+
+msgid "An installed AppImage ID is required."
+msgstr "AppImage instalatu baten IDa behar da"
+
+msgid "Alpine packages, Flatpaks and AppImages"
+msgstr "Alpine paketeak, Flatpak-ak eta AppImage-ak"
+
+msgid "Install for This User"
+msgstr "Instalatu erabiltzaile honentzat"
+
+msgid "creating Flatpak review directory"
+msgstr "Flatpak berrikuspen direktorioa sortzen"
+
+#, rust-format
+msgid ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"Install {location}"
+msgstr ""
+"Flatpak multzoa {id}\n"
+"Adarra {branch} ({architecture})\n"
+"Instalaketa {location}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"\n"
+"\n"
+"Instalazioak biltegi hau gehi dezake:\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"AppImage for {architecture} · {size}\n"
+"Install for this user"
+msgstr ""
+"AppImage {architecture} rentzat · {size}\n"
+"Instalatu erabiltzaile honentzat"
+
+msgid "Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
+msgstr "Aukeratu Alpine pakete bat, Flatpak erreferentzia edo multzo bat, edo AppImage bat."
+
+msgid "AppImage Could Not Be Opened"
+msgstr "Ezin izan da AppImage ireki"
+
+msgid "AppImages"
+msgstr "AppImage-ak"
+
+msgid "Could not start the AppImage."
+msgstr "Ezin izan da AppImage abiarazi."
+
+msgid "Another change is running."
+msgstr "Beste aldaketa bat exekutatzen ari da."
+
+msgid "Removing AppImage"
+msgstr "AppImage kentzen"
+
+msgid "AppImage removed"
+msgstr "AppImage kenduta"
+
+msgid "There is not enough space to stage this package."
+msgstr "Ez dago leku nahikorik pakete hau prestatzeko."
+
+msgid "This Flatpak bundle is built for a different architecture."
+msgstr "Flatpak multzo hau beste arkitektura baterako eraiki da."
+
+msgid "The Flatpak bundle uses an unsupported repository URL."
+msgstr "Flatpak multzo honek onartu gabeko biltegi URL bat erabiltzen du."
+
+msgid "The Flatpak bundle has no application ID."
+msgstr "Flatpak multzo honek ez du aplikazio IDrik."

@@ -96,9 +96,6 @@ msgstr "Tsy mety ny fangatahana rakitra fametrahana."
 msgid "The Flatpak reference changed after review."
 msgstr "Niova taorian'ny fanamarihana ny fanondroana Flatpak."
 
-msgid "creating private APK directory"
-msgstr "famoronana ny fotodrahitra miaika ho an'ny APK"
-
 msgid "Alpine could not verify the package signature."
 msgstr "Tsy afaka namamarina ny sonian'ny pakety i Alpine."
 
@@ -110,33 +107,6 @@ msgstr ""
 
 msgid "The store's worker stopped while the job was running."
 msgstr "Nijanona ny mpanampin'ny fivarotana ny asa mbola mandeha."
-
-msgid ""
-"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Opens the software store. A component id, or an appstream:// link naming "
-"one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review "
-"them for installation.\n"
-"\n"
-"Options:\n"
-"  -h, --help           Show this help\n"
-"  -V, --version        Show the version\n"
-"      --show ID        Open the page of one application\n"
-"      --install ID     Open that page and install the application\n"
-msgstr ""
-"Fampiasana: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Manokatra ny fivarotana rindranasa. Ny ID an'ny singa iray, na rohy "
-"appstream:// manondro singa iray, dia manokatra\n"
-"ny pejin'io rindranasa io. Sokafy ny rakitra Alpine .apk sy .flatpakref mba "
-"handinihana azy ireo ho an'ny fametrahana.\n"
-"\n"
-"Safidy:\n"
-"  -h, --help           Aseho ity torolalana ity\n"
-"  -V, --version        Aseho ny kinova\n"
-"      --show ID        Manokatra ny pejin'ny rindranasa iray\n"
-"      --install ID     Manokatra io pejy io ary mametraka ny rindranasa\n"
 
 #, rust-format
 msgid "This store shows one application at a time, so {list} was left closed."
@@ -292,9 +262,6 @@ msgstr "Ampidiro avy amin'ny Rakitra"
 msgid "Review"
 msgstr "Jereo"
 
-msgid "Alpine packages and Flatpak references"
-msgstr "Pakety Alpine sy Flatpak fanondroana"
-
 msgid "This AppStream link does not identify an application."
 msgstr "Tsy manondro rindranasa ity rohy AppStream ity."
 
@@ -417,9 +384,6 @@ msgstr ""
 "\n"
 "Tsy azo jereka ilay depô ho an'ny runtime:\n"
 "{runtime}"
-
-msgid "Choose an Alpine .apk or a .flatpakref file."
-msgstr "Safidio rakitra Alpine .apk na .flatpakref."
 
 msgid "Toggle Sidebar"
 msgstr "Avereno ny sisiny"
@@ -1053,9 +1017,6 @@ msgstr "famakiana ny mombamomba ny rakitra"
 msgid "creating package snapshot"
 msgstr "famoronana ny dikan'ny pakety"
 
-msgid "There is not enough space to stage this APK."
-msgstr "Tsy ampy ny toerana handrafitana ity APK ity."
-
 msgid "reading package bytes"
 msgstr "famakiana ny baikan'ny pakety"
 
@@ -1293,3 +1254,154 @@ msgstr "fonosana"
 
 msgid "repositories"
 msgstr "tahiry"
+
+msgid "creating private package directory"
+msgstr "mamorona ny kandravitra tsirairan'ny fefipaketra"
+
+msgid "The package changed after review."
+msgstr "Ovaina ny fefipaketra taorian'ny famarinana."
+
+msgid "Choose a valid Type 2 AppImage."
+msgstr "Safidio AppImage Karazana 2 ara-dalàna."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "Voabombina ho an'ny architekitra hafa ity AppImage ity."
+
+msgid "reading AppImage size"
+msgstr "mamaky ny habetsahan'ny AppImage"
+
+msgid "reading AppImage header"
+msgstr "mamaky ny lohahevitra ny AppImage"
+
+msgid "creating AppImage directory"
+msgstr "mamorona ny kandravitr'ny AppImage"
+
+msgid "creating AppImage review directory"
+msgstr "mamorona ny kandravitra famarinana ny AppImage"
+
+msgid "reading AppImage contents"
+msgstr "mamaky ny votoatin'ny AppImage"
+
+msgid "This AppImage has no AppRun entry point."
+msgstr "Tsy misy toerana fampidirana AppRun ity AppImage ity."
+
+msgid "installing AppImage"
+msgstr "manapetraka ny AppImage"
+
+msgid "removing AppImage"
+msgstr "manala ny AppImage"
+
+msgid "finding AppImage"
+msgstr "mitady ny AppImage"
+
+msgid "starting AppImage"
+msgstr "manomboka ny AppImage"
+
+msgid "reading AppImage output"
+msgstr "mamaky ny famoahana ny AppImage"
+
+msgid "running AppImage"
+msgstr "mandeha ny AppImage"
+
+msgid "The AppImage exited with an error."
+msgstr "Niakatra ny AppImage ary nisy hadisoana."
+
+msgid ""
+"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+msgstr ""
+"Fampiasana: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Manokatra ny fivarotana rindranasa. Ny id an'ny fotodraina, na rohy appstream:// manonona\n"
+"anao, manokatra ny pejy amin'ny fampiharana. Vacaho ny rakitra .apk, .flatpakref,\n"
+".flatpak na .AppImage hamarinina ho an'ny fampidirana.\n"
+"\n"
+"Safidy:\n"
+"  -h, --help           Asehoy ny fanampiana\n"
+"  -V, --version        Asehoy ny dikan-teny\n"
+"      --show ID        Vacaho ny pejyin'ny fampiharana iray\n"
+"      --install ID     Vacaho io pejy io ary apetraka ny fampiharana\n"
+
+msgid "An installed AppImage ID is required."
+msgstr "ILAINA ny ID an'ny AppImage napetraka"
+
+msgid "Alpine packages, Flatpaks and AppImages"
+msgstr "Paketra Alpine, Flatpak sy AppImage"
+
+msgid "Install for This User"
+msgstr "Atapetra ny ho an’ity mpampiasa ity"
+
+msgid "creating Flatpak review directory"
+msgstr "mamorona ny kambana fandrindrana Flatpak"
+
+#, rust-format
+msgid ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"Install {location}"
+msgstr ""
+"Vononona Flatpak {id}\n"
+"Sampana {branch} ({architecture})\n"
+"Atapetraka {location}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"\n"
+"\n"
+"Mety hanampy ny fototra ity fampidirana ity:\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"AppImage for {architecture} · {size}\n"
+"Install for this user"
+msgstr ""
+"AppImage ho an’ny {architecture} · {size}\n"
+"Atapetraka ho an’ity mpampiasa ity"
+
+msgid "Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
+msgstr "Safidio paketra Alpine, fanamarana na vononona Flatpak, na AppImage."
+
+msgid "AppImage Could Not Be Opened"
+msgstr "Tsy azo novohana ny AppImage"
+
+msgid "AppImages"
+msgstr "AppImage"
+
+msgid "Could not start the AppImage."
+msgstr "Tsy azo atomboka ny AppImage."
+
+msgid "Another change is running."
+msgstr "Mandeha ny fanovana hafa."
+
+msgid "Removing AppImage"
+msgstr "Manala ny AppImage"
+
+msgid "AppImage removed"
+msgstr "Nalaina ny AppImage"
+
+msgid "There is not enough space to stage this package."
+msgstr "Tsy ampy ny toerana ho an’ny fanomanana ity paketra ity."
+
+msgid "This Flatpak bundle is built for a different architecture."
+msgstr "Voariana ho an’ny rafi-piasa hafa ny vononona Flatpak."
+
+msgid "The Flatpak bundle uses an unsupported repository URL."
+msgstr "Mampiasa URL fototra tsy tohanana ny vononona Flatpak."
+
+msgid "The Flatpak bundle has no application ID."
+msgstr "Tsy manana ID fampiharana ny vononona Flatpak."

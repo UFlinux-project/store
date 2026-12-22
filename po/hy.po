@@ -95,9 +95,6 @@ msgstr "Տեղադրման ֆայլի անվավեր հարցում։"
 msgid "The Flatpak reference changed after review."
 msgstr "Flatpak հղումը սթուգման հետո վորոշված է."
 
-msgid "creating private APK directory"
-msgstr "սեպական APK ժողովագրի ստեղծում"
-
 msgid "Alpine could not verify the package signature."
 msgstr "Alpine չկարոաղված սթուգնել փաթեթի ստորագրությունը."
 
@@ -109,33 +106,6 @@ msgstr ""
 
 msgid "The store's worker stopped while the job was running."
 msgstr "Խանութի աշխատողը կանգ առավ, երբ առաջադրանքը դեռ ընթանում էր։"
-
-msgid ""
-"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Opens the software store. A component id, or an appstream:// link naming "
-"one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review "
-"them for installation.\n"
-"\n"
-"Options:\n"
-"  -h, --help           Show this help\n"
-"  -V, --version        Show the version\n"
-"      --show ID        Open the page of one application\n"
-"      --install ID     Open that page and install the application\n"
-msgstr ""
-"Օգտագործում՝ uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-" Բացում է ծրագրային խանութը։ Կոմպոնենտի ID-ն կամ appstream:// հղումը, որը "
-"նշում է դրանցից մեկը, բացում է\n"
-" այդ հավելվածի էջը։ Բացեք Alpine .apk և .flatpakref ֆայլերը՝ տեղադրման համար "
-"դրանք վերանայելու նպատակով։\n"
-"\n"
-" Օպցիաներ՝\n"
-"  -h, --help           Ցուցադրել այս օգնությունը\n"
-"  -V, --version        Ցուցադրել տարբերակը\n"
-"      --show ID        Բացել մեկ հավելվածի էջը\n"
-"      --install ID     Բացել այդ էջը և տեղադրել հավելվածը\n"
 
 #, rust-format
 msgid "This store shows one application at a time, so {list} was left closed."
@@ -287,9 +257,6 @@ msgstr "Տեղադրել ֆայլից"
 msgid "Review"
 msgstr "Դիտարկել"
 
-msgid "Alpine packages and Flatpak references"
-msgstr "Alpine փաթեթներ և Flatpak հղումներ"
-
 msgid "This AppStream link does not identify an application."
 msgstr "Այս AppStream հղումը չի նույնականացնում հավելված։"
 
@@ -410,9 +377,6 @@ msgstr ""
 "\n"
 "Հնարավոր չեկադ ստուգել կատարման պահոցը։\n"
 "{runtime}"
-
-msgid "Choose an Alpine .apk or a .flatpakref file."
-msgstr "Յնտրեսել {Alpine .apk} կամ {.flatpakref} ֆաըլ."
 
 msgid "Toggle Sidebar"
 msgstr "Անջատել/միացնել կողային վահանակը"
@@ -1045,9 +1009,6 @@ msgstr "ֆայլի մետատվյալները կարդում"
 msgid "creating package snapshot"
 msgstr "փաթեթի պաթկենի ստեղծում"
 
-msgid "There is not enough space to stage this APK."
-msgstr "Այս APK-ի վորակայման համարը տարացկը բավախար չկա."
-
 msgid "reading package bytes"
 msgstr "փաթեթի բայթերը կարդում"
 
@@ -1280,3 +1241,154 @@ msgstr "փաթեթներ"
 
 msgid "repositories"
 msgstr "պահեստներ"
+
+msgid "creating private package directory"
+msgstr "փաթեթի մասնավոր պանակ ստեղծել"
+
+msgid "The package changed after review."
+msgstr "Փաթեթը փոխվել է դիտումից հետո։"
+
+msgid "Choose a valid Type 2 AppImage."
+msgstr "Ընտրեք վավեր 2 տիպի AppImage։"
+
+msgid "This AppImage is built for a different architecture."
+msgstr "Այս AppImage-ը կառուցվել է այլ ճարտարապետության համար։"
+
+msgid "reading AppImage size"
+msgstr "կարդում է AppImage-ի չափը"
+
+msgid "reading AppImage header"
+msgstr "կարդում է AppImage-ի վերնագիրը"
+
+msgid "creating AppImage directory"
+msgstr "ստեղծում է AppImage-ի պանակը"
+
+msgid "creating AppImage review directory"
+msgstr "ստեղծում է AppImage-ի դիտման պանակը"
+
+msgid "reading AppImage contents"
+msgstr "կարդում է AppImage-ի պարունակությունը"
+
+msgid "This AppImage has no AppRun entry point."
+msgstr "Այս AppImage-ը չունի AppRun մուտքի կետ։"
+
+msgid "installing AppImage"
+msgstr "տեղադրվում է AppImage"
+
+msgid "removing AppImage"
+msgstr "հեռացվում է AppImage"
+
+msgid "finding AppImage"
+msgstr "փնտրվում է AppImage"
+
+msgid "starting AppImage"
+msgstr "մեկնարկվում է AppImage"
+
+msgid "reading AppImage output"
+msgstr "կարդում է AppImage-ի արդյունքը"
+
+msgid "running AppImage"
+msgstr "կատարվում է AppImage"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage-ը ավարտվել է սխալով։"
+
+msgid ""
+"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+msgstr ""
+"Օգտագործում՝ uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Բացում է ծրագրերի խանութը: Բաղադրիչի id-ն, կամ այն անվանող appstream:// հղումը, բացում\n"
+"է այդ ծրագրի էջը: Բացեք .apk, .flatpakref, .flatpak կամ .AppImage նիշերը՝ դրանք\n"
+"տեղադրելու համար ստուգելու համար:\n"
+"\n"
+"Տարբերակներ՝\n"
+"  -h, --help           Ցույց տալ այս օգնությունը\n"
+"  -V, --version        Ցույց տալ տարբերակը\n"
+"      --show ID        Բացել մեկ ծրագրի էջը\n"
+"      --install ID     Բացել այդ էջը և տեղադրել ծրագիրը\n"
+
+msgid "An installed AppImage ID is required."
+msgstr "Տեղադրված AppImage-ի ID պահանջվում է"
+
+msgid "Alpine packages, Flatpaks and AppImages"
+msgstr "Alpine փաթետներ, Flatpak-ներ և AppImage-ներ"
+
+msgid "Install for This User"
+msgstr "Տեղադրում այս օգտատիրոջ համար"
+
+msgid "creating Flatpak review directory"
+msgstr "ստուգման Flatpak ժողովագրի ստեղծում"
+
+#, rust-format
+msgid ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"Install {location}"
+msgstr ""
+"Flatpak bundle {id}\n"
+"Գաղը {branch} ({architecture})\n"
+"Տեղադրությունը {location}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"\n"
+"\n"
+"Տեղադրումը կարող է ավելացնել այս պահոցը.\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"AppImage for {architecture} · {size}\n"
+"Install for this user"
+msgstr ""
+"AppImage {architecture}-ի համար։ · {size}\n"
+"Տեղադրում այս օգտատիրոջ համար"
+
+msgid "Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
+msgstr "Յնտրեսել Alpine փաթետ, Flatpak հղում կամ bundle, կամ AppImage."
+
+msgid "AppImage Could Not Be Opened"
+msgstr "Չհաջողվեց բացել AppImage-ը"
+
+msgid "AppImages"
+msgstr "AppImage-ներ"
+
+msgid "Could not start the AppImage."
+msgstr "Հնարավոր չէ մեկնարկել AppImage-ը։"
+
+msgid "Another change is running."
+msgstr "Մեկ այլ փոփոխություն ընթացքի մեջ է."
+
+msgid "Removing AppImage"
+msgstr "AppImage-ի հեռացում"
+
+msgid "AppImage removed"
+msgstr "AppImage-ը հեռացվեց"
+
+msgid "There is not enough space to stage this package."
+msgstr "Այս փաթետի վորակայման համարը տարացկը բավախար չկա."
+
+msgid "This Flatpak bundle is built for a different architecture."
+msgstr "Այս Flatpak bundle-ը նանրակում է այլ արխիտեկտուրայի համար."
+
+msgid "The Flatpak bundle uses an unsupported repository URL."
+msgstr "Այս Flatpak bundle-ը աջակցված չի պահոցի URL է ութում."
+
+msgid "The Flatpak bundle has no application ID."
+msgstr "Այս Flatpak bundle-ը հավելվածի ID չունի է."

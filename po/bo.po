@@ -91,9 +91,6 @@ msgstr "སྒྲིག་སྦྱོར་ཡིག་ཆའི་ཞུ་བ
 msgid "The Flatpak reference changed after review."
 msgstr "Flatpak ཡིག་ལྟེ་བ་བརྟག་དཔྱད་རྗེས་ལ་བརྗེ་སོང་།"
 
-msgid "creating private APK directory"
-msgstr "APK གསང་སྤྱོད་སྣོད་ཐོ་བཟོ་བཞིན་ཡོད"
-
 msgid "Alpine could not verify the package signature."
 msgstr "Alpine-ས་ཆ་ལག་གི་ཡིག་རྟགས་ཞིབ་བཤེར་བྱེད་མི་ཐུབ།"
 
@@ -103,22 +100,6 @@ msgstr "bus ཡིས་ཞུ་མཁན་སུ་ཡིན་པ་མ་�
 
 msgid "The store's worker stopped while the job was running."
 msgstr "ལས་འགན་སྒྲུབ་བཞིན་པའི་སྐབས་ཚོང་ཁང་གི་ལས་བྱེད་པ་འགག་སོང་།"
-
-msgid ""
-"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Opens the software store. A component id, or an appstream:// link naming "
-"one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review "
-"them for installation.\n"
-"\n"
-"Options:\n"
-"  -h, --help           Show this help\n"
-"  -V, --version        Show the version\n"
-"      --show ID        Open the page of one application\n"
-"      --install ID     Open that page and install the application\n"
-msgstr ""
-"སྤྱོད་སྟངས། uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
 
 #, rust-format
 msgid "This store shows one application at a time, so {list} was left closed."
@@ -269,9 +250,6 @@ msgstr "ཡིག་ཆ་ནས་སྒྲིག་སྦྱོར་བྱེ
 msgid "Review"
 msgstr "སྙན་ཞུ་ལྟ་བ།"
 
-msgid "Alpine packages and Flatpak references"
-msgstr "Alpine་ཨར་སྒྲིག་དང་Flatpak་ཟེར་བའི་ཟིན་བྲིས་"
-
 msgid "This AppStream link does not identify an application."
 msgstr "AppStream་ཟིན་ཐོ་འབྲེལ་གཞུགས་འདིས་ཉེར་སྤྱོད་ཅིག་ངོས་འཛིན་མི་བྱེད།"
 
@@ -391,9 +369,6 @@ msgstr ""
 "\n"
 "རྒྱུན་འཁོར་མཛོད་འདི་ལྟ་བཤེར་བྱེད་ཐུབ་མེད།\n"
 "{runtime}"
-
-msgid "Choose an Alpine .apk or a .flatpakref file."
-msgstr "Alpine .apk ཡང་ན་ .flatpakref ཡིག་ཆ་ཞིག་འདེམས་རོགས།"
 
 msgid "Toggle Sidebar"
 msgstr "ཕྱོག"
@@ -1001,9 +976,6 @@ msgstr "ཡིག་ཆའི་ཆ་ཤས་ཀློག་བཞིན་ཡ
 msgid "creating package snapshot"
 msgstr "ཆ་ལག་གི་པར་ལེན་བཟོ་བཞིན་ཡོད"
 
-msgid "There is not enough space to stage this APK."
-msgstr "APK འདི་གྲ་སྒྲིག་བྱེད་ས་ཆ་འདང་གི་མེད།"
-
 msgid "reading package bytes"
 msgstr "ཆ་ལག་གི་བྱེ་ཕྲེང་ཀློག་བཞིན་ཡོད"
 
@@ -1227,3 +1199,154 @@ msgstr "ཐུམ་སྒྲིལ"
 
 msgid "repositories"
 msgstr "གསོག་ཉར་ཁང་།"
+
+msgid "creating private package directory"
+msgstr "སྒེར་གྱི་ཐུམ་བུ་ཁ་བྱང་བསྐྲུན།"
+
+msgid "The package changed after review."
+msgstr "ལྟ་རྟོག་རྗེས་ཐུམ་བུ་བརྗེ་བྱུང་།"
+
+msgid "Choose a valid Type 2 AppImage."
+msgstr "AppImage གྲངས་ ༢ བཀའ་ཁྲིམས་འདེམས།"
+
+msgid "This AppImage is built for a different architecture."
+msgstr "འདི AppImage གཞན་ལྟེ་འཛུགས་བྱས།"
+
+msgid "reading AppImage size"
+msgstr "AppImage ཆེ་ཆུང་ཀློག"
+
+msgid "reading AppImage header"
+msgstr "AppImage ཁ་བྱང་ཀློག"
+
+msgid "creating AppImage directory"
+msgstr "AppImage ཁ་བྱང་བསྐྲུན།"
+
+msgid "creating AppImage review directory"
+msgstr "AppImage ལྟ་རྟོག་ཁ་བྱང་བསྐྲུན།"
+
+msgid "reading AppImage contents"
+msgstr "AppImage ནང་དོན་ཀློག"
+
+msgid "This AppImage has no AppRun entry point."
+msgstr "འདི AppImage ལ་ AppRun འཇུགས་མདུད་མེད།"
+
+msgid "installing AppImage"
+msgstr "AppImage སྒྲིག་འཇུག"
+
+msgid "removing AppImage"
+msgstr "AppImage བསུབ།"
+
+msgid "finding AppImage"
+msgstr "AppImage འཚོལ།"
+
+msgid "starting AppImage"
+msgstr "AppImage འགོ་འཛུགས།"
+
+msgid "reading AppImage output"
+msgstr "AppImage ཕྱིར་འདོན་ཀློག"
+
+msgid "running AppImage"
+msgstr "AppImage འཁོར།"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage འཛོལ་བ་དང་ལྷན་མཚམས་ཆད།"
+
+msgid ""
+"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+msgstr ""
+"སྤྱོད་སྟངས། uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"སོཕ་ཝེར་ཚོང་ཁང་ཁ་ཕྱེ། ཆ་ཤས་ཀྱི་id ཡང་ན དེ་མིང་བརྗོད་པའི appstream:// མཐུད་པ་ཞིག་གིས\n"
+"མཉེན་ཆས་དེའི་དེབ་ངོས་ཁ་ཕྱེ། སྒྲིག་འཇུག་ལྟ་རྟོག་ཆེད .apk དང .flatpakref དང .flatpak ཡང་ན .AppImage\n"
+"ཡིག་ཆ་ཁ་ཕྱེ།\n"
+"\n"
+"བསྐྱར་བཅོས།\n"
+"  -h, --help           ལྷག་པ་སྟོན།\n"
+"  -V, --version        རྣམ་གྲངས་སྟོན།\n"
+"      --show ID        མཉེན་ཆས་གཅིག་གི་དེབ་ངོས་ཁ་ཕྱེ།\n"
+"      --install ID     དེབ་ངོས་དེ་ཁ་ཕྱེ་ནས་མཉེན་ཆས་སྒྲིག་འཇུག་བྱེད།\n"
+
+msgid "An installed AppImage ID is required."
+msgstr "བཙུགས་པའི་AppImage ID དགོས"
+
+msgid "Alpine packages, Flatpaks and AppImages"
+msgstr "Alpine ཐུམ་སེམས། Flatpak དང་AppImage"
+
+msgid "Install for This User"
+msgstr "འདིའི་སྤྱོད་མཁན་ཆེད་བཙུགས"
+
+msgid "creating Flatpak review directory"
+msgstr "Flatpak ཞིབ་བཤེར་ཀླུ་རིམ་བཟོ་བཞིན"
+
+#, rust-format
+msgid ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"Install {location}"
+msgstr ""
+"Flatpak སྒྲིལ་སྡེབ་ {id}\n"
+"ཀོང་པོ {branch} ({architecture})\n"
+"བཙུགས་ {location}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"\n"
+"\n"
+"བཙུགས་པས་འདིའི་མཛོད་སྣོན་མི་འགྱུར་བར་མེད།\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"AppImage for {architecture} · {size}\n"
+"Install for this user"
+msgstr ""
+"AppImage ཆེད་ {architecture} · {size}\n"
+"འདིའི་སྤྱོད་མཁན་ཆེད་བཙུགས"
+
+msgid "Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
+msgstr "Alpine ཐུམ་སེམས། Flatpak ཨང་ཀི་ཡང་ན་སྒྲིལ་སྡེབ། ཡང་ན་ AppImage བདམས།"
+
+msgid "AppImage Could Not Be Opened"
+msgstr "AppImage ཕྱེ་མ་ཐུབ།"
+
+msgid "AppImages"
+msgstr "AppImage"
+
+msgid "Could not start the AppImage."
+msgstr "AppImage འགོ་འཛུགས་མ་ཐུབ།"
+
+msgid "Another change is running."
+msgstr "གཞན་འགྱུར་བ་ཞིག་འགྲོ་བཞིན་འདུག"
+
+msgid "Removing AppImage"
+msgstr "AppImage འདོར་བཞིན"
+
+msgid "AppImage removed"
+msgstr "AppImage འདོར་བྱུང"
+
+msgid "There is not enough space to stage this package."
+msgstr "ཐུམ་སེམས་འདི་བཞག་ཏུ་ས་ཆ་འདང་གི་མེད།"
+
+msgid "This Flatpak bundle is built for a different architecture."
+msgstr "Flatpak སྒྲིལ་སྡེབ་འདི་ལྟེ་གཞན་ཆེད་བཟོས།"
+
+msgid "The Flatpak bundle uses an unsupported repository URL."
+msgstr "Flatpak སྒྲིལ་སྡེབ་ཀྱིས་རྒྱབ་སྐྱོར་མེད་མཛོད་URL བཀོལ།"
+
+msgid "The Flatpak bundle has no application ID."
+msgstr "Flatpak སྒྲིལ་སྡེབ་ལ་ཉེར་སྤྱོད ID མེད།"

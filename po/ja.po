@@ -94,9 +94,6 @@ msgstr "インストール ファイルの要求が無効です。"
 msgid "The Flatpak reference changed after review."
 msgstr "検証後に Flatpak 参照が変更されました。"
 
-msgid "creating private APK directory"
-msgstr "専用 APK ディレクトリの作成中"
-
 msgid "Alpine could not verify the package signature."
 msgstr "Alpine はパッケージの署名を検証できませんでした。"
 
@@ -108,33 +105,6 @@ msgstr ""
 
 msgid "The store's worker stopped while the job was running."
 msgstr "ストアのワーカーがタスクの実行中に停止しました。"
-
-msgid ""
-"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Opens the software store. A component id, or an appstream:// link naming "
-"one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review "
-"them for installation.\n"
-"\n"
-"Options:\n"
-"  -h, --help           Show this help\n"
-"  -V, --version        Show the version\n"
-"      --show ID        Open the page of one application\n"
-"      --install ID     Open that page and install the application\n"
-msgstr ""
-"使い方: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"ソフトウェアストアを開きます。コンポーネント ID またはその ID を指定する\n"
-"appstream:// リンクを渡すと、そのアプリのページが開きます。Alpine の .apk "
-"ファイルや\n"
-".flatpakref ファイルを開くと、インストール前に内容を確認できます。\n"
-"\n"
-"オプション:\n"
-"  -h, --help           このヘルプを表示\n"
-"  -V, --version        バージョンを表示\n"
-"      --show ID        指定したアプリのページを開く\n"
-"      --install ID     指定したアプリのページを開いてインストールする\n"
 
 #, rust-format
 msgid "This store shows one application at a time, so {list} was left closed."
@@ -290,9 +260,6 @@ msgstr "ファイルからインストール"
 msgid "Review"
 msgstr "確認"
 
-msgid "Alpine packages and Flatpak references"
-msgstr "Alpine パッケージと Flatpak リファレンス"
-
 msgid "This AppStream link does not identify an application."
 msgstr "この AppStream リンクはアプリケーションを特定していません。"
 
@@ -415,9 +382,6 @@ msgstr ""
 "\n"
 "ランタイムリポジトリを確認できませんでした:\n"
 "{runtime}"
-
-msgid "Choose an Alpine .apk or a .flatpakref file."
-msgstr "Alpine .apk または .flatpakref ファイルを選択してください。"
 
 msgid "Toggle Sidebar"
 msgstr "サイドバーの表示を切り替え"
@@ -1060,9 +1024,6 @@ msgstr "ファイル情報の読み取り中"
 msgid "creating package snapshot"
 msgstr "パッケージのスナップショットの作成中"
 
-msgid "There is not enough space to stage this APK."
-msgstr "この APK を準備するための空き容量がありません。"
-
 msgid "reading package bytes"
 msgstr "パッケージのバイトの読み取り中"
 
@@ -1294,3 +1255,154 @@ msgstr "パッケージ"
 
 msgid "repositories"
 msgstr "リポジトリ"
+
+msgid "creating private package directory"
+msgstr "専用パッケージディレクトリの作成中"
+
+msgid "The package changed after review."
+msgstr "レビュー後にパッケージが変更されました。"
+
+msgid "Choose a valid Type 2 AppImage."
+msgstr "有効な Type 2 AppImage を選択してください。"
+
+msgid "This AppImage is built for a different architecture."
+msgstr "この AppImage は別のアーキテクチャ向けにビルドされています。"
+
+msgid "reading AppImage size"
+msgstr "AppImage サイズの読み込み中"
+
+msgid "reading AppImage header"
+msgstr "AppImage ヘッダーの読み込み中"
+
+msgid "creating AppImage directory"
+msgstr "AppImage ディレクトリの作成中"
+
+msgid "creating AppImage review directory"
+msgstr "AppImage レビュー用ディレクトリの作成中"
+
+msgid "reading AppImage contents"
+msgstr "AppImage コンテンツの読み込み中"
+
+msgid "This AppImage has no AppRun entry point."
+msgstr "この AppImage には AppRun エントリーポイントがありません。"
+
+msgid "installing AppImage"
+msgstr "AppImage のインストール中"
+
+msgid "removing AppImage"
+msgstr "AppImage の削除中"
+
+msgid "finding AppImage"
+msgstr "AppImage の検索中"
+
+msgid "starting AppImage"
+msgstr "AppImage の起動中"
+
+msgid "reading AppImage output"
+msgstr "AppImage 出力の読み込み中"
+
+msgid "running AppImage"
+msgstr "AppImage の実行中"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage はエラーで終了しました。"
+
+msgid ""
+"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+msgstr ""
+"使い方: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"ソフトウェアストアを開きます。 コンポーネント ID、またはそれを指定する appstream:// リンクは、\n"
+"そのアプリのページを開きます。 インストール前に確認するには .apk、.flatpakref、.flatpak、\n"
+".AppImage ファイルを開いてください。\n"
+"\n"
+"オプション:\n"
+"  -h, --help           このヘルプを表示\n"
+"  -V, --version        バージョンを表示\n"
+"      --show ID        一つのアプリのページを開く\n"
+"      --install ID     そのページを開いてアプリをインストール\n"
+
+msgid "An installed AppImage ID is required."
+msgstr "インストール済みの AppImage ID が必要です"
+
+msgid "Alpine packages, Flatpaks and AppImages"
+msgstr "Alpine パッケージ、Flatpak、AppImage"
+
+msgid "Install for This User"
+msgstr "このユーザー用にインストール"
+
+msgid "creating Flatpak review directory"
+msgstr "Flatpak 確認用ディレクトリーを作成中"
+
+#, rust-format
+msgid ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"Install {location}"
+msgstr ""
+"Flatpak バンドル {id}\n"
+"ブランチ {branch} ({architecture})\n"
+"インストール {location}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"\n"
+"\n"
+"インストールでこのリポジトリーが追加される場合があります:\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"AppImage for {architecture} · {size}\n"
+"Install for this user"
+msgstr ""
+"{architecture} 用 AppImage · {size}\n"
+"このユーザー用にインストール"
+
+msgid "Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
+msgstr "Alpine パッケージ、Flatpak 参照またはバンドル、AppImage のいずれかを選択してください。"
+
+msgid "AppImage Could Not Be Opened"
+msgstr "AppImage を開けませんでした"
+
+msgid "AppImages"
+msgstr "AppImage"
+
+msgid "Could not start the AppImage."
+msgstr "AppImage を起動できませんでした。"
+
+msgid "Another change is running."
+msgstr "他の変更が進行中です。"
+
+msgid "Removing AppImage"
+msgstr "AppImage を削除中"
+
+msgid "AppImage removed"
+msgstr "AppImage を削除しました"
+
+msgid "There is not enough space to stage this package."
+msgstr "このパッケージの展開に必要な領域がありません。"
+
+msgid "This Flatpak bundle is built for a different architecture."
+msgstr "この Flatpak バンドルは別のアーキテクチャー向けです。"
+
+msgid "The Flatpak bundle uses an unsupported repository URL."
+msgstr "この Flatpak バンドルは未対応のリポジトリー URL を使用しています。"
+
+msgid "The Flatpak bundle has no application ID."
+msgstr "この Flatpak バンドルにはアプリ ID がありません。"

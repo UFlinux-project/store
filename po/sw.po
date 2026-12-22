@@ -97,9 +97,6 @@ msgstr "Ombi batili kuhusu faili la usakinishaji."
 msgid "The Flatpak reference changed after review."
 msgstr "Rejea ya Flatpak ilibadilika baada ya kukaguliwa."
 
-msgid "creating private APK directory"
-msgstr "kuunda saraka ya faragha ya APK"
-
 msgid "Alpine could not verify the package signature."
 msgstr "Alpine haikuweza kuthibitisha saini ya paketi."
 
@@ -111,33 +108,6 @@ msgstr ""
 
 msgid "The store's worker stopped while the job was running."
 msgstr "Mchakato wa duka ulisimama kazi bado ikiendelea."
-
-msgid ""
-"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Opens the software store. A component id, or an appstream:// link naming "
-"one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review "
-"them for installation.\n"
-"\n"
-"Options:\n"
-"  -h, --help           Show this help\n"
-"  -V, --version        Show the version\n"
-"      --show ID        Open the page of one application\n"
-"      --install ID     Open that page and install the application\n"
-msgstr ""
-"Matumizi: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Fungua duka la programu. Kitambulisho cha sehemu, au kiungo cha appstream:// "
-"kinachoitaja moja, hufungua\n"
-"ukurasa wa programu hiyo. Fungua faili za Alpine .apk na .flatpakref ili "
-"kuzichunguza kwa ajili ya usakinishaji.\n"
-"\n"
-"Chaguo:\n"
-"  -h, --help           Onyesha msaada huu\n"
-"  -V, --version        Onyesha toleo\n"
-"      --show ID        Fungua ukurasa wa programu moja\n"
-"      --install ID     Fungua ukurasa huo na usakinishe programu\n"
 
 #, rust-format
 msgid "This store shows one application at a time, so {list} was left closed."
@@ -291,9 +261,6 @@ msgstr "Sasisha kutoka Faili"
 msgid "Review"
 msgstr "Angalia"
 
-msgid "Alpine packages and Flatpak references"
-msgstr "Paketi za Alpine na Flatpak marejeleo"
-
 msgid "This AppStream link does not identify an application."
 msgstr "Kiungo hiki cha AppStream hakibainishi programu."
 
@@ -418,9 +385,6 @@ msgstr ""
 "\n"
 "Hazina ya mazingira ya utekelezaji haikuweza kukaguliwa:\n"
 "{runtime}"
-
-msgid "Choose an Alpine .apk or a .flatpakref file."
-msgstr "Chagua faili ya Alpine .apk au .flatpakref."
 
 msgid "Toggle Sidebar"
 msgstr "Badilisha Kipengele cha Kando"
@@ -1061,9 +1025,6 @@ msgstr "kusoma maelezo ya faili"
 msgid "creating package snapshot"
 msgstr "kuunda nakala ya paketi"
 
-msgid "There is not enough space to stage this APK."
-msgstr "Hakuna nafasi ya kutosha kuandaa APK hii."
-
 msgid "reading package bytes"
 msgstr "kusoma baiti za paketi"
 
@@ -1300,3 +1261,154 @@ msgstr "pakiti"
 
 msgid "repositories"
 msgstr "hifadhidata za pakiti"
+
+msgid "creating private package directory"
+msgstr "kuunda saraka ya kibinafsi ya kifurushi"
+
+msgid "The package changed after review."
+msgstr "Kifurushi kimebadilika baada ya ukaguzi."
+
+msgid "Choose a valid Type 2 AppImage."
+msgstr "Chagua AppImage halali ya Aina ya 2."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "AppImage hii imejengwa kwa usanifu mwingine."
+
+msgid "reading AppImage size"
+msgstr "kusoma ukubwa wa AppImage"
+
+msgid "reading AppImage header"
+msgstr "kusoma kichwa cha AppImage"
+
+msgid "creating AppImage directory"
+msgstr "kuunda saraka ya AppImage"
+
+msgid "creating AppImage review directory"
+msgstr "kuunda saraka ya ukaguzi wa AppImage"
+
+msgid "reading AppImage contents"
+msgstr "kusoma yaliyomo katika AppImage"
+
+msgid "This AppImage has no AppRun entry point."
+msgstr "AppImage hii haina kituo cha kuingia cha AppRun."
+
+msgid "installing AppImage"
+msgstr "kuusakinisha AppImage"
+
+msgid "removing AppImage"
+msgstr "kuondoa AppImage"
+
+msgid "finding AppImage"
+msgstr "kutafuta AppImage"
+
+msgid "starting AppImage"
+msgstr "kuanzisha AppImage"
+
+msgid "reading AppImage output"
+msgstr "kusoma pato la AppImage"
+
+msgid "running AppImage"
+msgstr "kuendesha AppImage"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage ilisimama na kosa."
+
+msgid ""
+"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+msgstr ""
+"Matumizi: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Hufungua duka la programu. Kitambulisho cha kipengele, au kiungo cha appstream:// kinachotaja\n"
+"kimoja, hufungua ukurasa wa programu hiyo. Fungua faili za .apk, .flatpakref, .flatpak\n"
+"au .AppImage ili ikague kwa usakinishaji.\n"
+"\n"
+"Chaguzi:\n"
+"  -h, --help           Onyesha msaada huu\n"
+"  -V, --version        Onyesha toleo\n"
+"      --show ID        Fungua ukurasa wa programu moja\n"
+"      --install ID     Fungua ukurasa huo na usakinishi programu\n"
+
+msgid "An installed AppImage ID is required."
+msgstr "hitaji kitambulisho cha AppImage iliyowekwa"
+
+msgid "Alpine packages, Flatpaks and AppImages"
+msgstr "vipaketi vya Alpine, Flatpak na AppImage"
+
+msgid "Install for This User"
+msgstr "weka kwa mtumiaji huyu"
+
+msgid "creating Flatpak review directory"
+msgstr "kuunda saraka ya ukaguzi wa Flatpak"
+
+#, rust-format
+msgid ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"Install {location}"
+msgstr ""
+"kifurushi cha Flatpak {id}\n"
+"Tawi {branch} ({architecture})\n"
+"sakinisha {location}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"\n"
+"\n"
+"usakinishaji unaweza kuongeza hifadhi hii:\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"AppImage for {architecture} · {size}\n"
+"Install for this user"
+msgstr ""
+"AppImage kwa {architecture} · {size}\n"
+"weka kwa mtumiaji huyu"
+
+msgid "Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
+msgstr "chagua kifurushi cha Alpine, marejeo au kifurushi cha Flatpak, au AppImage."
+
+msgid "AppImage Could Not Be Opened"
+msgstr "haikuweza kufungua AppImage"
+
+msgid "AppImages"
+msgstr "AppImage"
+
+msgid "Could not start the AppImage."
+msgstr "Haikuweza kuanzisha AppImage."
+
+msgid "Another change is running."
+msgstr "mabadiliko mengine yanaendelea."
+
+msgid "Removing AppImage"
+msgstr "inaondoa AppImage"
+
+msgid "AppImage removed"
+msgstr "imeondolewa AppImage"
+
+msgid "There is not enough space to stage this package."
+msgstr "hakuna nafasi ya kutosha kuandaa kifurushi hiki."
+
+msgid "This Flatpak bundle is built for a different architecture."
+msgstr "kifurushi hiki cha Flatpak kimejengwa kwa usanifu mwingine."
+
+msgid "The Flatpak bundle uses an unsupported repository URL."
+msgstr "kifurushi hiki cha Flatpak kinatumia URL ya hifadhi isiyoungwa mkono."
+
+msgid "The Flatpak bundle has no application ID."
+msgstr "kifurushi hiki cha Flatpak hakina kitambulisho cha programu."

@@ -87,9 +87,6 @@ msgstr "ትክክል ያልሆነ የመጫኛ ፋይል ጥያቄ።"
 msgid "The Flatpak reference changed after review."
 msgstr "የFlatpak ማጣቀሻው ከግምገማው በኋላ ተቀይሯል።"
 
-msgid "creating private APK directory"
-msgstr "የግል APK ማውጫ እየተፈጠረ ነው"
-
 msgid "Alpine could not verify the package signature."
 msgstr "Alpine የጥቅሉን ፊርማ ማረጋገግ አልቻለም።"
 
@@ -99,31 +96,6 @@ msgstr "ባሱ ማን እንደሚጠይቅ ስላልገለጸ፣ ማዘመኑ�
 
 msgid "The store's worker stopped while the job was running."
 msgstr "ሥራው እየተካሄደ በሆነበት ጊዜ የሱቁ ሠራተኛ ሂደት ቆሟል።"
-
-msgid ""
-"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Opens the software store. A component id, or an appstream:// link naming "
-"one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review "
-"them for installation.\n"
-"\n"
-"Options:\n"
-"  -h, --help           Show this help\n"
-"  -V, --version        Show the version\n"
-"      --show ID        Open the page of one application\n"
-"      --install ID     Open that page and install the application\n"
-msgstr ""
-"አጠቃቀም፦ uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-" የሶፍትዌር መደብሩን ይከፍታል። የአካል መለያ፣ ወይም አንዱን የሚጠራ የappstream:// አገናኝ፣ \n"
-" የዚያ መተግበሪያ ገጽን ይከፍታል። ለመጫን ለመገምገም Alpine .apk እና .flatpakref ፋይሎችን ይክፈቱ።\n"
-"\n"
-" አማራጮች፦\n"
-"  -h, --help           ይህን እርዳታ ያሳያል\n"
-"  -V, --version        ስሪቱን ያሳያል\n"
-"      --show ID        የአንድ መተግበሪያ ገጽን ይከፍታል\n"
-"      --install ID     ያንን ገጽ ይከፍታ እና መተግበሪያውን ጫን\n"
 
 #, rust-format
 msgid "This store shows one application at a time, so {list} was left closed."
@@ -273,9 +245,6 @@ msgstr "ከፋይል መጫን"
 msgid "Review"
 msgstr "ግምገማ"
 
-msgid "Alpine packages and Flatpak references"
-msgstr "የAlpine ጥቅሎች እና Flatpak ማጣቀሻዎች"
-
 msgid "This AppStream link does not identify an application."
 msgstr "ይህ የAppStream አገናኝ መተግበሪያን አይለይም።"
 
@@ -395,9 +364,6 @@ msgstr ""
 "\n"
 "የማስኬጫ መጋዘኑን ማየት አልተቻለም፦\n"
 "{runtime}"
-
-msgid "Choose an Alpine .apk or a .flatpakref file."
-msgstr "Alpine .apk ወይም .flatpakref ፋይል ይምረጡ።"
 
 msgid "Toggle Sidebar"
 msgstr "የጎን"
@@ -1009,9 +975,6 @@ msgstr "የፋይል መረጃ እየተነበበ ነው"
 msgid "creating package snapshot"
 msgstr "የጥቅል ቅጂ እየተፈጠረ ነው"
 
-msgid "There is not enough space to stage this APK."
-msgstr "ይህን APK ለማዘጋጀት በቂ ቦታ የለም።"
-
 msgid "reading package bytes"
 msgstr "የጥቅሉ ባይቶች እየተነበቡ ነው"
 
@@ -1227,3 +1190,154 @@ msgstr "ፓኬጆች"
 
 msgid "repositories"
 msgstr "ሪፖዚቶሪዎች"
+
+msgid "creating private package directory"
+msgstr "የግል ጥቅልል ማውጫ መፍጠር"
+
+msgid "The package changed after review."
+msgstr "ጥቅሉ ከግምገማ በኋላ ተቀይሯል።"
+
+msgid "Choose a valid Type 2 AppImage."
+msgstr "ብቁ ዓይነት 2 AppImage ይምረጡ።"
+
+msgid "This AppImage is built for a different architecture."
+msgstr "ይህ AppImage ለሌላ ቅርጸት ተገንብቷል።"
+
+msgid "reading AppImage size"
+msgstr "የAppImage መጠን ማንበብ"
+
+msgid "reading AppImage header"
+msgstr "የAppImage ራስ ሰርተር ማንበብ"
+
+msgid "creating AppImage directory"
+msgstr "የAppImage ማውጫ መፍጠር"
+
+msgid "creating AppImage review directory"
+msgstr "የAppImage ግምገማ ማውጫ መፍጠር"
+
+msgid "reading AppImage contents"
+msgstr "የAppImage ይዘት ማንበብ"
+
+msgid "This AppImage has no AppRun entry point."
+msgstr "ይህ AppImage የAppRun መግቢያ ነጥብ የለውም።"
+
+msgid "installing AppImage"
+msgstr "AppImage በመጫን ላይ"
+
+msgid "removing AppImage"
+msgstr "AppImage በማስወገድ ላይ"
+
+msgid "finding AppImage"
+msgstr "AppImage በመፈለግ ላይ"
+
+msgid "starting AppImage"
+msgstr "AppImage በመጀመር ላይ"
+
+msgid "reading AppImage output"
+msgstr "የAppImage ውጤት ማንበብ"
+
+msgid "running AppImage"
+msgstr "AppImage በማሄድ ላይ"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage በስህተት ተዘግቷል።"
+
+msgid ""
+"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+msgstr ""
+"አጠቃቀም፦ uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"የሶፍትዌር ሱቅን ይከፍታል።\n"
+"የአካል መታወቂያ፣ ወይም አንዱን የሚጠቅስ appstream:// አገናኝ\n"
+"የመተግበሪያውን ገጽ ይከፍታል። ለመጫን ለመገምገም .apk፣ .flatpakref፣ .flatpak ወይም .AppImage ፋይሎችን ይክፈቱ።\n"
+"\n"
+"አማራጮች፡\n"
+"  -h, --help           ይህን መርዳት አሳይ\n"
+"  -V, --version        ስሪቱን አሳይ\n"
+"      --show ID        የአንድ መተግበሪያ ገጽ ክፈት\n"
+"      --install ID     ያን ገጽ ክፈት እና መተግበሪያውን ጫን\n"
+
+msgid "An installed AppImage ID is required."
+msgstr "የተጫኑ AppImage መታወቂያ ያስፈልጋል"
+
+msgid "Alpine packages, Flatpaks and AppImages"
+msgstr "Alpine ፓኬጆች፣ Flatpaks እና AppImages"
+
+msgid "Install for This User"
+msgstr "ለዚህ ተጠቃሚ ይጫኑ"
+
+msgid "creating Flatpak review directory"
+msgstr "የFlatpak ግምገማ ማውጫ በመፍጠር ላይ"
+
+#, rust-format
+msgid ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"Install {location}"
+msgstr ""
+"Flatpak ጥቅል {id}\n"
+"ቅንፍ {branch} ({architecture})\n"
+"damጠቅ {location}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"\n"
+"\n"
+"ተኪው ማከማቻ ሊጨምር ይችላል፦\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"AppImage for {architecture} · {size}\n"
+"Install for this user"
+msgstr ""
+"AppImage ለ{architecture} · {size}\n"
+"ለዚህ ተጠቃሚ ይጫኑ"
+
+msgid "Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
+msgstr "አንድ Alpine ፓኬጅ፣ የFlatpak ማጣቀሻ ወይ ጥቅል፣ ወይም AppImage ይምረጡ።"
+
+msgid "AppImage Could Not Be Opened"
+msgstr "AppImage መክፈት አልተቻለም"
+
+msgid "AppImages"
+msgstr "AppImages"
+
+msgid "Could not start the AppImage."
+msgstr "AppImage ማስጀመር አልተቻለም።"
+
+msgid "Another change is running."
+msgstr "ሌላ ለውጭ በመካሄድ ላይ ነው።"
+
+msgid "Removing AppImage"
+msgstr "AppImage በማስወገድ ላይ"
+
+msgid "AppImage removed"
+msgstr "AppImage ተወግዷል"
+
+msgid "There is not enough space to stage this package."
+msgstr "ይህን ጥቅል ለማከማቸት በቂ ቦታ የለም።"
+
+msgid "This Flatpak bundle is built for a different architecture."
+msgstr "ይህ የFlatpak ጥቅል ለሌላ ትይዩ ተገንብቷል።"
+
+msgid "The Flatpak bundle uses an unsupported repository URL."
+msgstr "የFlatpak ጥቅል ያልተደገፈ ማከማቻ URL ይጠቀማል።"
+
+msgid "The Flatpak bundle has no application ID."
+msgstr "የFlatpak ጥቅል መተግበሪያ መታወቂያ የለውም።"

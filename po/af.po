@@ -96,9 +96,6 @@ msgstr "Ongeldige installasielêerversoek."
 msgid "The Flatpak reference changed after review."
 msgstr "Die Flatpak-verwysing het na die beoordeling verander."
 
-msgid "creating private APK directory"
-msgstr "skep van die private APK-gids"
-
 msgid "Alpine could not verify the package signature."
 msgstr "Alpine kon nie die pakkethandtekening nagaan nie."
 
@@ -110,33 +107,6 @@ msgstr ""
 
 msgid "The store's worker stopped while the job was running."
 msgstr "Die winkel se werker het gestop terwyl die taak geloop het."
-
-msgid ""
-"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Opens the software store. A component id, or an appstream:// link naming "
-"one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review "
-"them for installation.\n"
-"\n"
-"Options:\n"
-"  -h, --help           Show this help\n"
-"  -V, --version        Show the version\n"
-"      --show ID        Open the page of one application\n"
-"      --install ID     Open that page and install the application\n"
-msgstr ""
-"Gebruik: uflinux-software [OPSIE…] [appstream://COMPONENT | LÊER…]\n"
-"\n"
-"Maak die sagtewarewinkel oop. 'n Komponent-id, of 'n appstream://-skakel wat "
-"een noem, maak\n"
-"daarvan die toepassing se bladsy oop. Maak Alpine .apk en .flatpakref lêers "
-"oop om hulle vir installasie te hersien.\n"
-"\n"
-"Opsies:\n"
-"  -h, --help           Wys hierdie hulp\n"
-"  -V, --version        Wys die weergawe\n"
-"      --show ID        Maak die bladsy van een toepassing oop\n"
-"      --install ID     Maak daardie bladsy oop en installeer die toepassing\n"
 
 #, rust-format
 msgid "This store shows one application at a time, so {list} was left closed."
@@ -291,9 +261,6 @@ msgstr "Installeer van Lêer"
 msgid "Review"
 msgstr "Hersien"
 
-msgid "Alpine packages and Flatpak references"
-msgstr "Alpine-pakkette en Flatpak-verwysings"
-
 msgid "This AppStream link does not identify an application."
 msgstr "Hierdie AppStream-skakel identifiseer nie 'n toepassing nie."
 
@@ -419,9 +386,6 @@ msgstr ""
 "\n"
 "Die looptydbewaarplek kon nie nagegaan word nie:\n"
 "{runtime}"
-
-msgid "Choose an Alpine .apk or a .flatpakref file."
-msgstr "Kies 'n Alpine .apk- of .flatpakref-lêer."
 
 msgid "Toggle Sidebar"
 msgstr "Wissel sypane"
@@ -1067,9 +1031,6 @@ msgstr "lees van lêerinligting"
 msgid "creating package snapshot"
 msgstr "skep van die pakketoogopname"
 
-msgid "There is not enough space to stage this APK."
-msgstr "Daar is nie genoeg ruimte om hierdie APK te berei nie."
-
 msgid "reading package bytes"
 msgstr "lees van die pakket se bytes"
 
@@ -1305,3 +1266,154 @@ msgstr "pakket"
 
 msgid "repositories"
 msgstr "repositorie"
+
+msgid "creating private package directory"
+msgstr "skep private pakketgids"
+
+msgid "The package changed after review."
+msgstr "Die pakket het na hersiening verander."
+
+msgid "Choose a valid Type 2 AppImage."
+msgstr "Kies 'n geldige Type 2 AppImage."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "Hierdie AppImage is vir 'n ander argitektuur gebou."
+
+msgid "reading AppImage size"
+msgstr "lees AppImage-grootte"
+
+msgid "reading AppImage header"
+msgstr "lees AppImage-kop"
+
+msgid "creating AppImage directory"
+msgstr "skep AppImage-gids"
+
+msgid "creating AppImage review directory"
+msgstr "skep AppImage-hersieningsgids"
+
+msgid "reading AppImage contents"
+msgstr "lees AppImage-inhoud"
+
+msgid "This AppImage has no AppRun entry point."
+msgstr "Hierdie AppImage het geen AppRun-inspunt nie."
+
+msgid "installing AppImage"
+msgstr "installeer AppImage"
+
+msgid "removing AppImage"
+msgstr "verwyder AppImage"
+
+msgid "finding AppImage"
+msgstr "vind AppImage"
+
+msgid "starting AppImage"
+msgstr "begin AppImage"
+
+msgid "reading AppImage output"
+msgstr "lees AppImage-uitvoer"
+
+msgid "running AppImage"
+msgstr "hardloop AppImage"
+
+msgid "The AppImage exited with an error."
+msgstr "Die AppImage het met ’n fout gestop."
+
+msgid ""
+"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+msgstr ""
+"Gebruik: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Maak die sagtewarerealade oop. ’n Komponent-id, of ’n appstream://-skakel wat een noem,\n"
+"maak die toepassing se bladsy oop. Maak .apk-, .flatpakref-, .flatpak- of .AppImage-lêers\n"
+"oop om hulle vir installasie te hersien.\n"
+"\n"
+"Opsies:\n"
+"  -h, --help           Wys hierdie hulp\n"
+"  -V, --version        Wys die weergawe\n"
+"      --show ID        Maak die bladsy van een toepassing oop\n"
+"      --install ID     Maak daardie bladsy oop en installeer die toepassing\n"
+
+msgid "An installed AppImage ID is required."
+msgstr "’n Geïnstalleerde AppImage-ID word vereis"
+
+msgid "Alpine packages, Flatpaks and AppImages"
+msgstr "Alpine-pakkette, Flatpaks en AppImages"
+
+msgid "Install for This User"
+msgstr "Installeer vir hierdie gebruiker"
+
+msgid "creating Flatpak review directory"
+msgstr "skep Flatpak-hersieningsgids"
+
+#, rust-format
+msgid ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"Install {location}"
+msgstr ""
+"Flatpak-bundel {id}\n"
+"Tak {branch} ({architecture})\n"
+"Installeer {location}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"\n"
+"\n"
+"Die installasie kan hierdie bron byvoeg:\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"AppImage for {architecture} · {size}\n"
+"Install for this user"
+msgstr ""
+"AppImage vir {architecture} · {size}\n"
+"Installeer vir hierdie gebruiker"
+
+msgid "Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
+msgstr "Kies ’n Alpine-pakket, ’n Flatpak-verwysing of -bundel, of ’n AppImage."
+
+msgid "AppImage Could Not Be Opened"
+msgstr "AppImage kon nie oopgemaak word nie"
+
+msgid "AppImages"
+msgstr "AppImages"
+
+msgid "Could not start the AppImage."
+msgstr "Kon nie die AppImage begin nie."
+
+msgid "Another change is running."
+msgstr "’n Ander verandering is aan die gang."
+
+msgid "Removing AppImage"
+msgstr "Verwyder AppImage"
+
+msgid "AppImage removed"
+msgstr "AppImage is verwyder"
+
+msgid "There is not enough space to stage this package."
+msgstr "Daar is nie genoeg spasie om hierdie pakket te stoor nie."
+
+msgid "This Flatpak bundle is built for a different architecture."
+msgstr "Hierdie Flatpak-bundel is vir ’n ander argitektuur gebou."
+
+msgid "The Flatpak bundle uses an unsupported repository URL."
+msgstr "Die Flatpak-bundel gebruik ’n nie-ondersteunde bron-URL."
+
+msgid "The Flatpak bundle has no application ID."
+msgstr "Die Flatpak-bundel het geen program-ID nie."

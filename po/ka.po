@@ -94,9 +94,6 @@ msgstr "დაყენების ფაილის არასწორი 
 msgid "The Flatpak reference changed after review."
 msgstr "Flatpak-ის მითითება მიმოხილვის შემდეგ შეიცვალა."
 
-msgid "creating private APK directory"
-msgstr "პირადი APK-ის დირექტორიის შექმნა"
-
 msgid "Alpine could not verify the package signature."
 msgstr "Alpine-მა ვერ დაადასტურა პაკეტის ხელმოწერა."
 
@@ -108,33 +105,6 @@ msgstr ""
 
 msgid "The store's worker stopped while the job was running."
 msgstr "მაღაზიის პროცესი დავალების შესრულებისას შეწყდა."
-
-msgid ""
-"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Opens the software store. A component id, or an appstream:// link naming "
-"one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review "
-"them for installation.\n"
-"\n"
-"Options:\n"
-"  -h, --help           Show this help\n"
-"  -V, --version        Show the version\n"
-"      --show ID        Open the page of one application\n"
-"      --install ID     Open that page and install the application\n"
-msgstr ""
-"გამოყენება: uflinux-software [ოპცია…] [appstream://COMPONENT | ფაილი…]\n"
-"\n"
-"ხსნის პროგრამების მაღაზიას. კომპონენტის id-ი ან appstream:// ბმული, რომელიც "
-"ერთს მათგანს ასახელებს, ხსნის\n"
-"ამ აპლიკაციის გვერდს. გახსენით Alpine-ის .apk და .flatpakref ფაილები, რომ "
-"დაათვალიეროთ ისინი დაყენებისთვის.\n"
-"\n"
-"ოპციები:\n"
-"  -h, --help           ამოიჩინეთ ეს დახმარება\n"
-"  -V, --version        ამოიჩინეთ ვერსია\n"
-"      --show ID        გახსენით ერთი აპლიკაციის გვერდი\n"
-"      --install ID     გახსენით ის გვერდი და დააყენეთ აპლიკაცია\n"
 
 #, rust-format
 msgid "This store shows one application at a time, so {list} was left closed."
@@ -289,9 +259,6 @@ msgstr "დაყენება ფაილიდან"
 msgid "Review"
 msgstr "დათვალიერება"
 
-msgid "Alpine packages and Flatpak references"
-msgstr "Alpine-ის პაკეტები და Flatpak რეფერენსები"
-
 msgid "This AppStream link does not identify an application."
 msgstr "ეს AppStream ბმული არ ასახელებს აპლიკაციას."
 
@@ -416,9 +383,6 @@ msgstr ""
 "\n"
 "გაშვების გარემოს საწყობის განხილვა ვერ მოხერხდა:\n"
 "{runtime}"
-
-msgid "Choose an Alpine .apk or a .flatpakref file."
-msgstr "აირჩიეთ Alpine .apk ან .flatpakref ფაილი."
 
 msgid "Toggle Sidebar"
 msgstr "გვერდითი პანელი ჩვენების ჩართ/გამორთ"
@@ -1060,9 +1024,6 @@ msgstr "ფაილის ინფორმაციის წაკითხ�
 msgid "creating package snapshot"
 msgstr "პაკეტის მომენტური ასლის შექმნა"
 
-msgid "There is not enough space to stage this APK."
-msgstr "ამ APK-ის მოსამზადებლად ადგილი არ არის საკმარისი."
-
 msgid "reading package bytes"
 msgstr "პაკეტის ბაიტების წაკითხვა"
 
@@ -1295,3 +1256,154 @@ msgstr "პაკეტები"
 
 msgid "repositories"
 msgstr "რეპოზიტორიები"
+
+msgid "creating private package directory"
+msgstr "პაკეტის პირადი საქაღალდის შექმნა"
+
+msgid "The package changed after review."
+msgstr "პაკეტი გადახედვის შემდეგ შეიცვალა."
+
+msgid "Choose a valid Type 2 AppImage."
+msgstr "აირჩიეთ მოქმედი ტიპი 2 AppImage."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "ეს AppImage აგებულია სხვა არქიტექტურისთვის."
+
+msgid "reading AppImage size"
+msgstr "AppImage ზომის წაკითხვა"
+
+msgid "reading AppImage header"
+msgstr "AppImage სათაურის წაკითხვა"
+
+msgid "creating AppImage directory"
+msgstr "AppImage საქაღალდის შექმნა"
+
+msgid "creating AppImage review directory"
+msgstr "AppImage გადახედვის საქაღალდის შექმნა"
+
+msgid "reading AppImage contents"
+msgstr "AppImage შიგთავსის წაკითხვა"
+
+msgid "This AppImage has no AppRun entry point."
+msgstr "ამ AppImage-ს არ აქვს AppRun შესვლის წერტილი."
+
+msgid "installing AppImage"
+msgstr "AppImage-ის დაყენება"
+
+msgid "removing AppImage"
+msgstr "AppImage-ის წაშლა"
+
+msgid "finding AppImage"
+msgstr "AppImage-ის პოვნა"
+
+msgid "starting AppImage"
+msgstr "AppImage-ის გაშვება"
+
+msgid "reading AppImage output"
+msgstr "AppImage გამოტანის წაკითხვა"
+
+msgid "running AppImage"
+msgstr "AppImage-ის გაშვება"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage დასრულდა შეცდომით."
+
+msgid ""
+"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+msgstr ""
+"გამოყენება: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"ხსნის პროგრამების მაღაზიას. კომპონენტის id, ან appstream:// ბმული რომელიც ასახელებს,\n"
+"ხსნის ამ აპლიკაციის გვერდს. გახსენით .apk, .flatpakref, .flatpak ან .AppImage ფაილები,\n"
+"დაათვალიერეთ დაყენებისთვის.\n"
+"\n"
+"პარამეტრები:\n"
+"  -h, --help           დახმარების ჩვენება\n"
+"  -V, --version        ვერსიის ჩვენება\n"
+"      --show ID        გახსენით ერთი აპლიკაციის გვერდი\n"
+"      --install ID     გახსენით ეს გვერდი და დააყენეთ აპლიკაცია\n"
+
+msgid "An installed AppImage ID is required."
+msgstr "აღვრწნული AppImage-ის ID-ია საჭირო"
+
+msgid "Alpine packages, Flatpaks and AppImages"
+msgstr "Alpine-ის პაკეტები, Flatpak და AppImage"
+
+msgid "Install for This User"
+msgstr "ამ მომხმარებლისთვის დაყენება"
+
+msgid "creating Flatpak review directory"
+msgstr "Flatpak-ის მიმოხილვის საქაღალდის შექმნა"
+
+#, rust-format
+msgid ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"Install {location}"
+msgstr ""
+"Flatpak კომპლექტი {id}\n"
+"ტოტი {branch} ({architecture})\n"
+"დაყენება {location}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"\n"
+"\n"
+"დაყენებამ შესაძლოა დაამატოს ეს საცავი:\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"AppImage for {architecture} · {size}\n"
+"Install for this user"
+msgstr ""
+"AppImage {architecture}-ისთვის · {size}\n"
+"ამ მომხმარებლისთვის დაყენება"
+
+msgid "Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
+msgstr "აირჩიეთ Alpine-ის პაკეტი, Flatpak-ის მითითება ან კომპლექტი, ან AppImage."
+
+msgid "AppImage Could Not Be Opened"
+msgstr "AppImage-ის გახსნა ვერ მოხერხდა"
+
+msgid "AppImages"
+msgstr "AppImage"
+
+msgid "Could not start the AppImage."
+msgstr "AppImage გაშვება ვერ მოხერხდა."
+
+msgid "Another change is running."
+msgstr "სხვა ცვლილება მიმდინარეობს."
+
+msgid "Removing AppImage"
+msgstr "AppImage-ის წაშლა"
+
+msgid "AppImage removed"
+msgstr "AppImage წაიშალა"
+
+msgid "There is not enough space to stage this package."
+msgstr "ამ პაკეტის მოსამზადებლად ადგილი არ არის საკმარისი."
+
+msgid "This Flatpak bundle is built for a different architecture."
+msgstr "ეს Flatpak კომპლექტი სხვა არქიტექტურისთვისაა აგებული."
+
+msgid "The Flatpak bundle uses an unsupported repository URL."
+msgstr "ამ Flatpak კომპლექტს არმხარდაჭერილი საცავის URL აქვს."
+
+msgid "The Flatpak bundle has no application ID."
+msgstr "ამ Flatpak კომპლექტს აპლიკაციის ID არ აქვს."

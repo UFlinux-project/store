@@ -91,9 +91,6 @@ msgstr "คำขอไฟล์ติดตั้งไม่ถูกต้อ
 msgid "The Flatpak reference changed after review."
 msgstr "การอ้างอิง Flatpak เปลี่ยนไปหลังการตรวจสอบ"
 
-msgid "creating private APK directory"
-msgstr "กำลังสร้างไดเรกทอรีส่วนตัวของ APK"
-
 msgid "Alpine could not verify the package signature."
 msgstr "Alpine ไม่สามารถตรวจสอบลายเซ็นของแพ็กเกจได้"
 
@@ -103,31 +100,6 @@ msgstr "บัสไม่ยอมบอกว่าใครเป็นผู
 
 msgid "The store's worker stopped while the job was running."
 msgstr "โพรเซสของสโตร์ได้หยุดทำงานระหว่างที่งานกำลังดำเนินอยู่."
-
-msgid ""
-"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Opens the software store. A component id, or an appstream:// link naming "
-"one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review "
-"them for installation.\n"
-"\n"
-"Options:\n"
-"  -h, --help           Show this help\n"
-"  -V, --version        Show the version\n"
-"      --show ID        Open the page of one application\n"
-"      --install ID     Open that page and install the application\n"
-msgstr ""
-"การใช้งาน: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-" เปิดร้านซอฟต์แวร์ ไอดีคอมโพเนนต์ หรือลิงก์ appstream:// ที่ระบุชื่อคอมโพเนนต์ จะเปิด\n"
-"หน้าของแอปพลิเคชันนั้น เปิดไฟล์ Alpine .apk และ .flatpakref เพื่อตรวจสอบก่อนการติดตั้ง\n"
-"\n"
-" ตัวเลือก:\n"
-"  -h, --help           แสดงความช่วยเหลือนี้\n"
-"  -V, --version        แสดงเวอร์ชัน\n"
-"      --show ID        เปิดหน้าของแอปพลิเคชันหนึ่ง\n"
-"      --install ID     เปิดหน้านั้นและติดตั้งแอปพลิเคชัน\n"
 
 #, rust-format
 msgid "This store shows one application at a time, so {list} was left closed."
@@ -277,9 +249,6 @@ msgstr "ติดตั้งจากไฟล์"
 msgid "Review"
 msgstr "ทบทวน"
 
-msgid "Alpine packages and Flatpak references"
-msgstr "แพ็กเกจ Alpine และ Flatpak อ้างอิง"
-
 msgid "This AppStream link does not identify an application."
 msgstr "ลิงก์ AppStream นี้ไม่ระบุแอปพลิเคชัน"
 
@@ -402,9 +371,6 @@ msgstr ""
 "\n"
 "ไม่สามารถตรวจสอบที่เก็บ runtime ได้:\n"
 "{runtime}"
-
-msgid "Choose an Alpine .apk or a .flatpakref file."
-msgstr "เลือกไฟล์ Alpine .apk หรือ .flatpakref."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Toggle Sidebar"
@@ -1032,9 +998,6 @@ msgstr "กำลังอ่านข้อมูลไฟล์"
 msgid "creating package snapshot"
 msgstr "กำลังสร้างสแนปช็อตของแพ็กเกจ"
 
-msgid "There is not enough space to stage this APK."
-msgstr "มีพื้นที่ไม่พอสำหรับเตรียม APK นี้ไว้ชั่วคราว"
-
 msgid "reading package bytes"
 msgstr "กำลังอ่านไบต์ของแพ็กเกจ"
 
@@ -1254,3 +1217,154 @@ msgstr "แพ็กเกจ"
 
 msgid "repositories"
 msgstr "เรพอซิโทรี"
+
+msgid "creating private package directory"
+msgstr "กำลังสร้างโฟลเดอร์แพ็กเกจส่วนตัว"
+
+msgid "The package changed after review."
+msgstr "แพ็กเกจเปลี่ยนไปหลังตรวจสอบ"
+
+msgid "Choose a valid Type 2 AppImage."
+msgstr "เลือก AppImage ประเภท 2 ที่ถูกต้อง"
+
+msgid "This AppImage is built for a different architecture."
+msgstr "AppImage นี้ถูกสร้างสำหรับสถาปัตยกรรมอื่น."
+
+msgid "reading AppImage size"
+msgstr "กำลังอ่านขนาด AppImage"
+
+msgid "reading AppImage header"
+msgstr "กำลังอ่านส่วนหัว AppImage"
+
+msgid "creating AppImage directory"
+msgstr "กำลังสร้างโฟลเดอร์ AppImage"
+
+msgid "creating AppImage review directory"
+msgstr "กำลังสร้างโฟลเดอร์ตรวจสอบ AppImage"
+
+msgid "reading AppImage contents"
+msgstr "กำลังอ่านเนื้อหา AppImage"
+
+msgid "This AppImage has no AppRun entry point."
+msgstr "AppImage นี้ไม่มีจุดเริ่มต้น AppRun"
+
+msgid "installing AppImage"
+msgstr "กำลังติดตั้ง AppImage"
+
+msgid "removing AppImage"
+msgstr "กำลังลบ AppImage"
+
+msgid "finding AppImage"
+msgstr "กำลังค้นหา AppImage"
+
+msgid "starting AppImage"
+msgstr "กำลังเริ่ม AppImage"
+
+msgid "reading AppImage output"
+msgstr "กำลังอ่านผลลัพธ์ AppImage"
+
+msgid "running AppImage"
+msgstr "กำลังเรียกใช้ AppImage"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage จบลงพร้อมข้อผิดพลาด"
+
+msgid ""
+"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+msgstr ""
+"การใช้งาน: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"เปิดร้านซอฟต์แวร์ รหัสองค์ประกอบ หรือลิงก์ appstream:// ที่ระบุชื่อ เปิด\n"
+"หน้าของโปรแกรมนั้น เปิดไฟล์ .apk, .flatpakref, .flatpak หรือ .AppImage\n"
+"เพื่อตรวจสอบก่อนติดตั้ง\n"
+"\n"
+"ตัวเลือก:\n"
+"  -h, --help           แสดงความช่วยเหลือนี้\n"
+"  -V, --version        แสดงเวอร์ชัน\n"
+"      --show ID        เปิดหน้าของโปรแกรมหนึ่ง\n"
+"      --install ID     เปิดหน้านั้นแล้วติดตั้งโปรแกรม\n"
+
+msgid "An installed AppImage ID is required."
+msgstr "ต้องระบุ ID ของ AppImage ที่ติดตั้ง"
+
+msgid "Alpine packages, Flatpaks and AppImages"
+msgstr "แพ็กเกจ Alpine, Flatpak และ AppImage"
+
+msgid "Install for This User"
+msgstr "ติดตั้งสำหรับผู้ใช้คนนี้"
+
+msgid "creating Flatpak review directory"
+msgstr "กำลังสร้างไดเรกทอรีรีวิว Flatpak"
+
+#, rust-format
+msgid ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"Install {location}"
+msgstr ""
+"ชุด Flatpak {id}\n"
+"สาขา {branch} ({architecture})\n"
+"ติดตั้ง {location}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"\n"
+"\n"
+"การติดตั้งอาจเพิ่มที่เก็บนี้:\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"AppImage for {architecture} · {size}\n"
+"Install for this user"
+msgstr ""
+"AppImage สำหรับ {architecture} · {size}\n"
+"ติดตั้งสำหรับผู้ใช้คนนี้"
+
+msgid "Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
+msgstr "เลือกแพ็กเกจ Alpine, อ้างอิงหรือชุด Flatpak หรือ AppImage"
+
+msgid "AppImage Could Not Be Opened"
+msgstr "เปิด AppImage ไม่ได้"
+
+msgid "AppImages"
+msgstr "AppImage"
+
+msgid "Could not start the AppImage."
+msgstr "เริ่ม AppImage ไม่ได้"
+
+msgid "Another change is running."
+msgstr "การเปลี่ยนแปลงอื่นกำลังทำงานอยู่"
+
+msgid "Removing AppImage"
+msgstr "กำลังลบ AppImage"
+
+msgid "AppImage removed"
+msgstr "ลบ AppImage แล้ว"
+
+msgid "There is not enough space to stage this package."
+msgstr "พื้นที่ไม่เพียงพอสำหรับเตรียมแพ็กเกจนี้"
+
+msgid "This Flatpak bundle is built for a different architecture."
+msgstr "ชุด Flatpak นี้สร้างสำหรับอีกสถาปัตยกรรม"
+
+msgid "The Flatpak bundle uses an unsupported repository URL."
+msgstr "ชุด Flatpak นี้ใช้ URL ที่เก็บที่ไม่รองรับ"
+
+msgid "The Flatpak bundle has no application ID."
+msgstr "ชุด Flatpak นี้ไม่มี ID ของแอป"

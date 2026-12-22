@@ -88,9 +88,6 @@ msgstr "安装文件请求无效。"
 msgid "The Flatpak reference changed after review."
 msgstr "Flatpak 引用文件在审核后发生了更改。"
 
-msgid "creating private APK directory"
-msgstr "正在创建私有 APK 目录"
-
 msgid "Alpine could not verify the package signature."
 msgstr "Alpine 无法验证软件包签名。"
 
@@ -100,31 +97,6 @@ msgstr "总线没有说明请求来自谁，因此无法以任何用户身份运
 
 msgid "The store's worker stopped while the job was running."
 msgstr "商店的工作进程在任务运行过程中停止。"
-
-msgid ""
-"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Opens the software store. A component id, or an appstream:// link naming "
-"one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review "
-"them for installation.\n"
-"\n"
-"Options:\n"
-"  -h, --help           Show this help\n"
-"  -V, --version        Show the version\n"
-"      --show ID        Open the page of one application\n"
-"      --install ID     Open that page and install the application\n"
-msgstr ""
-"用法：uflinux-software [选项…] [appstream://COMPONENT | 文件…]\n"
-"\n"
-"打开软件商店。组件 ID 或指定该组件的 appstream:// 链接将打开\n"
-"该应用程序的页面。打开 Alpine .apk 和 .flatpakref 文件以审查其安装内容。\n"
-"\n"
-"选项：\n"
-"  -h, --help           显示此帮助\n"
-"  -V, --version        显示版本\n"
-"      --show ID        打开某个应用程序的页面\n"
-"      --install ID     打开该页面并安装应用程序\n"
 
 #, rust-format
 msgid "This store shows one application at a time, so {list} was left closed."
@@ -274,9 +246,6 @@ msgstr "从文件安装"
 msgid "Review"
 msgstr "审查"
 
-msgid "Alpine packages and Flatpak references"
-msgstr "Alpine 软件包和 Flatpak 引用文件"
-
 msgid "This AppStream link does not identify an application."
 msgstr "此 AppStream 链接未指定应用程序。"
 
@@ -394,9 +363,6 @@ msgstr ""
 "\n"
 "无法检查此运行时软件源：\n"
 "{runtime}"
-
-msgid "Choose an Alpine .apk or a .flatpakref file."
-msgstr "选择 Alpine .apk 或 .flatpakref 文件。"
 
 msgid "Toggle Sidebar"
 msgstr "切换侧边栏"
@@ -1018,9 +984,6 @@ msgstr "正在读取文件信息"
 msgid "creating package snapshot"
 msgstr "正在创建软件包快照"
 
-msgid "There is not enough space to stage this APK."
-msgstr "没有足够空间来暂存此 APK。"
-
 msgid "reading package bytes"
 msgstr "正在读取软件包字节"
 
@@ -1236,3 +1199,154 @@ msgstr "软件包"
 
 msgid "repositories"
 msgstr "软件源"
+
+msgid "creating private package directory"
+msgstr "正在创建私有软件包目录"
+
+msgid "The package changed after review."
+msgstr "软件包在查看后已更改。"
+
+msgid "Choose a valid Type 2 AppImage."
+msgstr "选择有效的 Type 2 AppImage。"
+
+msgid "This AppImage is built for a different architecture."
+msgstr "此 AppImage 是为另一种架构构建的。"
+
+msgid "reading AppImage size"
+msgstr "正在读取 AppImage 大小"
+
+msgid "reading AppImage header"
+msgstr "正在读取 AppImage 头部"
+
+msgid "creating AppImage directory"
+msgstr "正在创建 AppImage 目录"
+
+msgid "creating AppImage review directory"
+msgstr "正在创建 AppImage 查看目录"
+
+msgid "reading AppImage contents"
+msgstr "正在读取 AppImage 内容"
+
+msgid "This AppImage has no AppRun entry point."
+msgstr "此 AppImage 没有 AppRun 入口点。"
+
+msgid "installing AppImage"
+msgstr "正在安装 AppImage"
+
+msgid "removing AppImage"
+msgstr "正在删除 AppImage"
+
+msgid "finding AppImage"
+msgstr "正在查找 AppImage"
+
+msgid "starting AppImage"
+msgstr "正在启动 AppImage"
+
+msgid "reading AppImage output"
+msgstr "正在读取 AppImage 输出"
+
+msgid "running AppImage"
+msgstr "正在运行 AppImage"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage 因错误而退出。"
+
+msgid ""
+"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+msgstr ""
+"用法：uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"打开软件商店。组件 id，或指明组件的 appstream:// 链接，会打开\n"
+"该应用页面。打开 .apk、.flatpakref、.flatpak 或 .AppImage 文件\n"
+"以在安装前查看它们。\n"
+"\n"
+"选项：\n"
+"  -h, --help           显示此帮助\n"
+"  -V, --version        显示版本\n"
+"      --show ID        打开一个应用的页面\n"
+"      --install ID     打开该页面并安装该应用\n"
+
+msgid "An installed AppImage ID is required."
+msgstr "需要已安装的 AppImage ID"
+
+msgid "Alpine packages, Flatpaks and AppImages"
+msgstr "Alpine 软件包、Flatpak 和 AppImage"
+
+msgid "Install for This User"
+msgstr "为当前用户安装"
+
+msgid "creating Flatpak review directory"
+msgstr "正在创建 Flatpak 审查目录"
+
+#, rust-format
+msgid ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"Install {location}"
+msgstr ""
+"Flatpak 捆绑包 {id}\n"
+"分支 {branch}（{architecture}）\n"
+"安装位置 {location}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"\n"
+"\n"
+"安装可能会添加此软件仓库：\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"AppImage for {architecture} · {size}\n"
+"Install for this user"
+msgstr ""
+"适用于 {architecture} 的 AppImage · {size}\n"
+"为当前用户安装"
+
+msgid "Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
+msgstr "请选择 Alpine 软件包、Flatpak 引用或捆绑包，或 AppImage 文件。"
+
+msgid "AppImage Could Not Be Opened"
+msgstr "无法打开 AppImage"
+
+msgid "AppImages"
+msgstr "AppImage"
+
+msgid "Could not start the AppImage."
+msgstr "无法启动 AppImage。"
+
+msgid "Another change is running."
+msgstr "另一个更改正在进行。"
+
+msgid "Removing AppImage"
+msgstr "正在移除 AppImage"
+
+msgid "AppImage removed"
+msgstr "AppImage 已移除"
+
+msgid "There is not enough space to stage this package."
+msgstr "没有足够空间来暂存此软件包。"
+
+msgid "This Flatpak bundle is built for a different architecture."
+msgstr "此 Flatpak 捆绑包是为另一种架构构建的。"
+
+msgid "The Flatpak bundle uses an unsupported repository URL."
+msgstr "此 Flatpak 捆绑包使用了不受支持的软件仓库 URL。"
+
+msgid "The Flatpak bundle has no application ID."
+msgstr "此 Flatpak 捆绑包没有应用 ID。"

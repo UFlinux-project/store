@@ -92,7 +92,10 @@ msgstr ""
 msgid "The Flatpak reference changed after review."
 msgstr ""
 
-msgid "creating private APK directory"
+msgid "creating private package directory"
+msgstr ""
+
+msgid "The package changed after review."
 msgstr ""
 
 msgid "Alpine could not verify the package signature."
@@ -105,19 +108,68 @@ msgstr ""
 msgid "The store's worker stopped while the job was running."
 msgstr ""
 
+msgid "Choose a valid Type 2 AppImage."
+msgstr ""
+
+msgid "This AppImage is built for a different architecture."
+msgstr ""
+
+msgid "reading AppImage size"
+msgstr ""
+
+msgid "reading AppImage header"
+msgstr ""
+
+msgid "creating AppImage directory"
+msgstr ""
+
+msgid "creating AppImage review directory"
+msgstr ""
+
+msgid "reading AppImage contents"
+msgstr ""
+
+msgid "This AppImage has no AppRun entry point."
+msgstr ""
+
+msgid "installing AppImage"
+msgstr ""
+
+msgid "removing AppImage"
+msgstr ""
+
+msgid "finding AppImage"
+msgstr ""
+
+msgid "starting AppImage"
+msgstr ""
+
+msgid "reading AppImage output"
+msgstr ""
+
+msgid "running AppImage"
+msgstr ""
+
+msgid "The AppImage exited with an error."
+msgstr ""
+
 msgid ""
 "Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
 "\n"
 "Opens the software store. A component id, or an appstream:// link naming "
 "one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review "
-"them for installation.\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage "
+"files\n"
+"to review them for installation.\n"
 "\n"
 "Options:\n"
 "  -h, --help           Show this help\n"
 "  -V, --version        Show the version\n"
 "      --show ID        Open the page of one application\n"
 "      --install ID     Open that page and install the application\n"
+msgstr ""
+
+msgid "An installed AppImage ID is required."
 msgstr ""
 
 #, rust-format
@@ -268,7 +320,7 @@ msgstr ""
 msgid "Review"
 msgstr ""
 
-msgid "Alpine packages and Flatpak references"
+msgid "Alpine packages, Flatpaks and AppImages"
 msgstr ""
 
 msgid "This AppStream link does not identify an application."
@@ -291,6 +343,9 @@ msgid "Install {name}?"
 msgstr ""
 
 msgid "Cancel"
+msgstr ""
+
+msgid "Install for This User"
 msgstr ""
 
 msgid "Install"
@@ -328,6 +383,22 @@ msgstr ""
 msgid "Finishing…"
 msgstr ""
 
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may also add this runtime repository:\n"
+"{runtime}"
+msgstr ""
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The runtime repository could not be reviewed:\n"
+"{runtime}"
+msgstr ""
+
 msgid "creating APK review directory"
 msgstr ""
 
@@ -355,23 +426,32 @@ msgid ""
 "{url}"
 msgstr ""
 
+msgid "creating Flatpak review directory"
+msgstr ""
+
 #, rust-format
 msgid ""
-"\n"
-"\n"
-"The install may also add this runtime repository:\n"
-"{runtime}"
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"Install {location}"
 msgstr ""
 
 #, rust-format
 msgid ""
 "\n"
 "\n"
-"The runtime repository could not be reviewed:\n"
-"{runtime}"
+"The install may add this repository:\n"
+"{url}"
 msgstr ""
 
-msgid "Choose an Alpine .apk or a .flatpakref file."
+#, rust-format
+msgid ""
+"AppImage for {architecture} · {size}\n"
+"Install for this user"
+msgstr ""
+
+msgid ""
+"Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
 msgstr ""
 
 msgid "Toggle Sidebar"
@@ -627,6 +707,9 @@ msgstr ""
 msgid "The catalogue could not be updated. {reason}"
 msgstr ""
 
+msgid "AppImage Could Not Be Opened"
+msgstr ""
+
 msgid ""
 "One place for applications and system tools, whether they come from apk "
 "repositories or from flatpak."
@@ -731,12 +814,27 @@ msgstr ""
 msgid "Refresh the catalogue or check your repositories in Manage."
 msgstr ""
 
+msgid "AppImages"
+msgstr ""
+
 msgid "Nothing installed yet"
 msgstr ""
 
 msgid ""
 "Applications you install appear here, with the version that is on the "
 "machine."
+msgstr ""
+
+msgid "Could not start the AppImage."
+msgstr ""
+
+msgid "Another change is running."
+msgstr ""
+
+msgid "Removing AppImage"
+msgstr ""
+
+msgid "AppImage removed"
 msgstr ""
 
 msgid "No Results Found"
@@ -976,7 +1074,7 @@ msgstr ""
 msgid "creating package snapshot"
 msgstr ""
 
-msgid "There is not enough space to stage this APK."
+msgid "There is not enough space to stage this package."
 msgstr ""
 
 msgid "reading package bytes"
@@ -1056,6 +1154,15 @@ msgid ""
 msgstr ""
 
 msgid "The Flatpak reference uses an unsupported repository URL."
+msgstr ""
+
+msgid "This Flatpak bundle is built for a different architecture."
+msgstr ""
+
+msgid "The Flatpak bundle uses an unsupported repository URL."
+msgstr ""
+
+msgid "The Flatpak bundle has no application ID."
 msgstr ""
 
 msgid "software cache"

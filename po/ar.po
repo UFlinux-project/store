@@ -92,9 +92,6 @@ msgstr "طلب ملف تثبيت غير صالح."
 msgid "The Flatpak reference changed after review."
 msgstr "تغيّر مرجع Flatpak بعد المراجعة."
 
-msgid "creating private APK directory"
-msgstr "إنشاء مجلد APK الخاص"
-
 msgid "Alpine could not verify the package signature."
 msgstr "لم يستطع Alpine التحقق من توقيع الحزمة."
 
@@ -105,32 +102,6 @@ msgstr ""
 
 msgid "The store's worker stopped while the job was running."
 msgstr "توقف عامل المتجر أثناء تنفيذ المهمة."
-
-msgid ""
-"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Opens the software store. A component id, or an appstream:// link naming "
-"one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review "
-"them for installation.\n"
-"\n"
-"Options:\n"
-"  -h, --help           Show this help\n"
-"  -V, --version        Show the version\n"
-"      --show ID        Open the page of one application\n"
-"      --install ID     Open that page and install the application\n"
-msgstr ""
-"الاستخدام: uflinux-software [خيار…] [appstream://COMPONENT | ملف…]\n"
-"\n"
-"يفتح متجر البرامج. معرّف مكوّن، أو رابط appstream:// يسمّي مكوّنًا واحدًا، يفتح\n"
-"صفحة ذلك التطبيق. افتح ملفات Alpine .apk و .flatpakref لمراجعتها من أجل "
-"التثبيت.\n"
-"\n"
-"الخيارات:\n"
-"  -h, --help           اعرض هذه المساعدة\n"
-"  -V, --version        اعرض الإصدار\n"
-"      --show معرّف        افتح صفحة تطبيق واحد\n"
-"      --install معرّف     افتح تلك الصفحة وثبّت التطبيق\n"
 
 #, rust-format
 msgid "This store shows one application at a time, so {list} was left closed."
@@ -280,9 +251,6 @@ msgstr "التثبيت من ملف"
 msgid "Review"
 msgstr "مراجعة"
 
-msgid "Alpine packages and Flatpak references"
-msgstr "حزم Alpine وFlatpak مراجع"
-
 msgid "This AppStream link does not identify an application."
 msgstr "رابط AppStream هذا لا يحدد تطبيقًا."
 
@@ -404,9 +372,6 @@ msgstr ""
 "\n"
 "لم يمكن مراجعة مستودع وقت التشغيل:\n"
 "{runtime}"
-
-msgid "Choose an Alpine .apk or a .flatpakref file."
-msgstr "اختر ملف Alpine من نوع .apk أو ملف .flatpakref."
 
 msgid "Toggle Sidebar"
 msgstr "تبديل الشريط الجانبي"
@@ -1061,9 +1026,6 @@ msgstr "قراءة معلومات الملف"
 msgid "creating package snapshot"
 msgstr "إنشاء لقطة الحزمة"
 
-msgid "There is not enough space to stage this APK."
-msgstr "لا توجد مساحة كافية لتحضير حزمة APK هذه."
-
 msgid "reading package bytes"
 msgstr "قراءة بايتات الحزمة"
 
@@ -1284,3 +1246,154 @@ msgstr "الحزم"
 
 msgid "repositories"
 msgstr "المستودعات"
+
+msgid "creating private package directory"
+msgstr "إنشاء دليل الحزم الخاص"
+
+msgid "The package changed after review."
+msgstr "تغيّرت الحزمة بعد المراجعة."
+
+msgid "Choose a valid Type 2 AppImage."
+msgstr "اختر AppImage صالحًا من النوع ٢."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "هذا AppImage مبني لمعمارية مختلفة."
+
+msgid "reading AppImage size"
+msgstr "قراءة حجم AppImage"
+
+msgid "reading AppImage header"
+msgstr "قراءة ترويسة AppImage"
+
+msgid "creating AppImage directory"
+msgstr "إنشاء دليل AppImage"
+
+msgid "creating AppImage review directory"
+msgstr "إنشاء دليل مراجعة AppImage"
+
+msgid "reading AppImage contents"
+msgstr "قراءة محتويات AppImage"
+
+msgid "This AppImage has no AppRun entry point."
+msgstr "لا يحتوي هذا AppImage على نقطة دخول AppRun."
+
+msgid "installing AppImage"
+msgstr "تثبيت AppImage"
+
+msgid "removing AppImage"
+msgstr "إزالة AppImage"
+
+msgid "finding AppImage"
+msgstr "العثور على AppImage"
+
+msgid "starting AppImage"
+msgstr "بدء AppImage"
+
+msgid "reading AppImage output"
+msgstr "قراءة مخرجات AppImage"
+
+msgid "running AppImage"
+msgstr "تشغيل AppImage"
+
+msgid "The AppImage exited with an error."
+msgstr "انتهى AppImage بخطأ."
+
+msgid ""
+"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+msgstr ""
+"الاستخدام: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"يفتح متجر البرمجيات. معرّف المكوِّن، أو رابط appstream:// يشير إليه، يفتح\n"
+"صفحة ذلك التطبيق. افتح ملفات ‎.apk أو ‎.flatpakref أو ‎.flatpak أو ‎.AppImage\n"
+"لمراجعتها بغرض التثبيت.\n"
+"\n"
+"خيارات:\n"
+"  -h, --help           اعرض هذا المساعدة\n"
+"  -V, --version        اعرض الإصدار\n"
+"      --show ID        افتح صفحة تطبيق واحد\n"
+"      --install ID     افتح تلك الصفحة وثبّت التطبيق\n"
+
+msgid "An installed AppImage ID is required."
+msgstr "مطلوب معرّف AppImage مثبَّت"
+
+msgid "Alpine packages, Flatpaks and AppImages"
+msgstr "حزم Alpine وFlatpak وAppImage"
+
+msgid "Install for This User"
+msgstr "تثبيت لهذا المستخدم"
+
+msgid "creating Flatpak review directory"
+msgstr "إنشاء مجلد مراجعة Flatpak"
+
+#, rust-format
+msgid ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"Install {location}"
+msgstr ""
+"حزمة Flatpak {id}\n"
+"فرع {branch} ({architecture})\n"
+"تثبيت {location}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"\n"
+"\n"
+"قد يضيف التثبيت هذا المستودع:\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"AppImage for {architecture} · {size}\n"
+"Install for this user"
+msgstr ""
+"AppImage لـ{architecture} · {size}\n"
+"تثبيت لهذا المستخدم"
+
+msgid "Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
+msgstr "اختر حزمة Alpine أو مرجعًا أو حزمة Flatpak، أو AppImage."
+
+msgid "AppImage Could Not Be Opened"
+msgstr "تعذّر فتح AppImage"
+
+msgid "AppImages"
+msgstr "تطبيقات AppImage"
+
+msgid "Could not start the AppImage."
+msgstr "تعذّر بدء AppImage."
+
+msgid "Another change is running."
+msgstr "تغيير آخر قيد التنفيذ."
+
+msgid "Removing AppImage"
+msgstr "إزالة AppImage"
+
+msgid "AppImage removed"
+msgstr "أُزيلت AppImage"
+
+msgid "There is not enough space to stage this package."
+msgstr "لا توجد مساحة كافية لتمهيد هذه الحزمة."
+
+msgid "This Flatpak bundle is built for a different architecture."
+msgstr "حزمة Flatpak هذه مبنية لمعمارية مختلفة."
+
+msgid "The Flatpak bundle uses an unsupported repository URL."
+msgstr "تستخدم حزمة Flatpak عنوان مستودع غير مدعوم."
+
+msgid "The Flatpak bundle has no application ID."
+msgstr "حزمة Flatpak لا تحتوي على معرّف تطبيق."

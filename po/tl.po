@@ -100,9 +100,6 @@ msgstr "Di-wasto ang kahilingan sa installation file."
 msgid "The Flatpak reference changed after review."
 msgstr "Nagbago ang Flatpak reference pagkatapos ng pagsusuri."
 
-msgid "creating private APK directory"
-msgstr "paggawa ng pribadong directory ng APK"
-
 msgid "Alpine could not verify the package signature."
 msgstr "Hindi ma-verify ng Alpine ang signature ng package."
 
@@ -114,33 +111,6 @@ msgstr ""
 
 msgid "The store's worker stopped while the job was running."
 msgstr "Huminto ang tagtuki ng tindahan habang tumatakbo pa ang gawain."
-
-msgid ""
-"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Opens the software store. A component id, or an appstream:// link naming "
-"one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review "
-"them for installation.\n"
-"\n"
-"Options:\n"
-"  -h, --help           Show this help\n"
-"  -V, --version        Show the version\n"
-"      --show ID        Open the page of one application\n"
-"      --install ID     Open that page and install the application\n"
-msgstr ""
-"Paggamit: uflinux-software [OPSYON…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Binubuksan ang tindahan ng software. Ang id ng isang component, o isang "
-"appstream:// link na nagpapakita ng isa, ay\n"
-"binubuksan ang pahina ng aplikasyong iyon. Buksan ang mga Alpine .apk "
-"at .flatpakref files upang suriin ito para sa pag-install.\n"
-"\n"
-"Mga Opsyon:\n"
-"  -h, --help           Ipakita ang tulong na ito\n"
-"  -V, --version        Ipakita ang bersyon\n"
-"      --show ID        Buksan ang pahina ng isang aplikasyon\n"
-"      --install ID     Buksan ang pahinang iyon at i-install ang aplikasyon\n"
 
 #, rust-format
 msgid "This store shows one application at a time, so {list} was left closed."
@@ -298,9 +268,6 @@ msgstr "I-install mula sa File"
 msgid "Review"
 msgstr "Suriin"
 
-msgid "Alpine packages and Flatpak references"
-msgstr "Mga Alpine packages at Flatpak references"
-
 msgid "This AppStream link does not identify an application."
 msgstr "Hindi pinapaliwanag ng AppStream link na ito ang isang aplikasyon."
 
@@ -421,9 +388,6 @@ msgstr ""
 "\n"
 "Hindi masuri ang repositoryong runtime na ito:\n"
 "{runtime}"
-
-msgid "Choose an Alpine .apk or a .flatpakref file."
-msgstr "Pumili ng Alpine .apk o .flatpakref na file."
 
 msgid "Toggle Sidebar"
 msgstr "I-toggle ang Sidebar"
@@ -1057,9 +1021,6 @@ msgstr "pagbasa ng impormasyon ng file"
 msgid "creating package snapshot"
 msgstr "paggawa ng snapshot ng package"
 
-msgid "There is not enough space to stage this APK."
-msgstr "Kulang ang espasyo para ihanda ang APK na ito."
-
 msgid "reading package bytes"
 msgstr "pagbasa ng mga byte ng package"
 
@@ -1297,3 +1258,154 @@ msgstr "mga package"
 
 msgid "repositories"
 msgstr "mga repository"
+
+msgid "creating private package directory"
+msgstr "lumilikha ng pribadong direktoryo ng package"
+
+msgid "The package changed after review."
+msgstr "Nagbago ang package pagkatapos suriin."
+
+msgid "Choose a valid Type 2 AppImage."
+msgstr "Pumili ng wastong Type 2 AppImage."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "Ang AppImage na ito ay binuo para sa ibang arkitektura."
+
+msgid "reading AppImage size"
+msgstr "binabasa ang laki ng AppImage"
+
+msgid "reading AppImage header"
+msgstr "binabasa ang header ng AppImage"
+
+msgid "creating AppImage directory"
+msgstr "lumilikha ng direktoryo ng AppImage"
+
+msgid "creating AppImage review directory"
+msgstr "lumilikha ng direktoryo ng pagsusuri ng AppImage"
+
+msgid "reading AppImage contents"
+msgstr "binabasa ang nilalaman ng AppImage"
+
+msgid "This AppImage has no AppRun entry point."
+msgstr "Ang AppImage na ito ay walang AppRun entry point."
+
+msgid "installing AppImage"
+msgstr "ini-install ang AppImage"
+
+msgid "removing AppImage"
+msgstr "inalis ang AppImage"
+
+msgid "finding AppImage"
+msgstr "hinahanap ang AppImage"
+
+msgid "starting AppImage"
+msgstr "sinisimulan ang AppImage"
+
+msgid "reading AppImage output"
+msgstr "binabasa ang output ng AppImage"
+
+msgid "running AppImage"
+msgstr "pinapatakbo ang AppImage"
+
+msgid "The AppImage exited with an error."
+msgstr "Natapos ang AppImage may error."
+
+msgid ""
+"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+msgstr ""
+"Paggamit: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Binubuksan ang tindahan ng software. Ang id ng komponente, o isang appstream:// link na\n"
+"nagpapangalan sa isa, ay binubuksan ang pahina ng aplikasyong iyon. Buksan ang mga\n"
+".apk, .flatpakref, .flatpak o .AppImage file upang suriin para sa pag-install.\n"
+"\n"
+"Mga pagpipilian:\n"
+"  -h, --help           Ipakita ang tulong na ito\n"
+"  -V, --version        Ipakita ang bersyon\n"
+"      --show ID        Buksan ang pahina ng isang aplikasyon\n"
+"      --install ID     Buksan ang pahinang iyon at i-install ang aplikasyon\n"
+
+msgid "An installed AppImage ID is required."
+msgstr "Kailangan ng ID ng naka-install na AppImage"
+
+msgid "Alpine packages, Flatpaks and AppImages"
+msgstr "Mga Alpine package, Flatpak at AppImage"
+
+msgid "Install for This User"
+msgstr "I-install para sa user na ito"
+
+msgid "creating Flatpak review directory"
+msgstr "lumilikha ng Flatpak review directory"
+
+#, rust-format
+msgid ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"Install {location}"
+msgstr ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"I-install {location}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"\n"
+"\n"
+"Maaaring magdagdag ang install ng repositoryong ito:\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"AppImage for {architecture} · {size}\n"
+"Install for this user"
+msgstr ""
+"AppImage para sa {architecture} · {size}\n"
+"I-install para sa user na ito"
+
+msgid "Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
+msgstr "Pumili ng Alpine package, Flatpak reference o bundle, o AppImage."
+
+msgid "AppImage Could Not Be Opened"
+msgstr "Hindi mabuksan ang AppImage"
+
+msgid "AppImages"
+msgstr "AppImage"
+
+msgid "Could not start the AppImage."
+msgstr "Hindi masimulan ang AppImage."
+
+msgid "Another change is running."
+msgstr "May ibang pagbabago na isinasagawa."
+
+msgid "Removing AppImage"
+msgstr "Inaalis ang AppImage"
+
+msgid "AppImage removed"
+msgstr "Naalis ang AppImage"
+
+msgid "There is not enough space to stage this package."
+msgstr "Walang sapat na espasyo para sa paketeng ito."
+
+msgid "This Flatpak bundle is built for a different architecture."
+msgstr "Ang Flatpak bundle na ito ay ginawa para sa ibang architecture."
+
+msgid "The Flatpak bundle uses an unsupported repository URL."
+msgstr "Gumagamit ang Flatpak bundle ng hindi suportadong repository URL."
+
+msgid "The Flatpak bundle has no application ID."
+msgstr "Walang application ID ang Flatpak bundle."

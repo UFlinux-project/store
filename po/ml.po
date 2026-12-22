@@ -94,9 +94,6 @@ msgstr "അസാധുവായ ഇൻസ്റ്റാളേഷൻ ഫയൽ 
 msgid "The Flatpak reference changed after review."
 msgstr "പരിശോധനയ്ക്ക് ശേഷം Flatpak റഫറൻസ് മാറി."
 
-msgid "creating private APK directory"
-msgstr "സ്വകാര്യ APK ഡയറക്ടറി നിർമ്മിക്കൽ"
-
 msgid "Alpine could not verify the package signature."
 msgstr "Alpine-ന് പാക്കേജിന്റെ സിഗ്നേച്ചർ സ്ഥിരീകരിക്കാൻ കഴിഞ്ഞില്ല."
 
@@ -106,33 +103,6 @@ msgstr "ആർ അഭ്യർത്ഥിക്കുന്നു എന്ന�
 
 msgid "The store's worker stopped while the job was running."
 msgstr "ജോലി നടക്കുന്നതിനിടയിൽ സ്റ്റോറിന്റെ വർക്കർ നിന്നുപോയി."
-
-msgid ""
-"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Opens the software store. A component id, or an appstream:// link naming "
-"one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review "
-"them for installation.\n"
-"\n"
-"Options:\n"
-"  -h, --help           Show this help\n"
-"  -V, --version        Show the version\n"
-"      --show ID        Open the page of one application\n"
-"      --install ID     Open that page and install the application\n"
-msgstr ""
-"ഉപയോഗം: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-" സോഫ്റ്റ്വെയർ സ്റ്റോർ തുറക്കുന്നു. ഒരു കോംപോണന്റ് ID, അല്ലെങ്കിൽ ഒന്നിനെ പേരിടുന്ന "
-"appstream:// ലിങ്ക്, \n"
-" ആ ആപ്ലിക്കേഷന്റെ പേജ് തുറക്കുന്നു. ഇൻസ്റ്റാൾ ചെയ്യുന്നതിനായി അവ പരിശോധിക്കാൻ "
-"Alpine .apk, .flatpakref ഫയലുകൾ തുറക്കുക.\n"
-"\n"
-" ഓപ്ഷനുകൾ:\n"
-"  -h, --help           ഈ സഹായം കാണിക്കുക\n"
-"  -V, --version        പതിപ്പ് കാണിക്കുക\n"
-"      --show ID        ഒരു ആപ്ലിക്കേഷന്റെ പേജ് തുറക്കുക\n"
-"      --install ID     ആ പേജ് തുറക്കുകയും ആപ്ലിക്കേഷൻ ഇൻസ്റ്റാൾ ചെയ്യുകയും ചെയ്യുക\n"
 
 #, rust-format
 msgid "This store shows one application at a time, so {list} was left closed."
@@ -285,9 +255,6 @@ msgstr "ഫയലിൽ നിന്ന് ഇൻസ്റ്റാൾ ചെയ
 msgid "Review"
 msgstr "അവലോകനം"
 
-msgid "Alpine packages and Flatpak references"
-msgstr "Alpine പാക്കേജുകളും Flatpak റഫറൻസുകളും"
-
 msgid "This AppStream link does not identify an application."
 msgstr "ഈ AppStream ലിങ്ക് ഒരു ആപ്ലിക്കേഷനെ തിരിച്ചറിയുന്നില്ല."
 
@@ -410,9 +377,6 @@ msgstr ""
 "\n"
 "ഈ റൺടൈം റിപ്പോസിറ്ററി പരിശോധിക്കാനായില്ല:\n"
 "{runtime}"
-
-msgid "Choose an Alpine .apk or a .flatpakref file."
-msgstr "Alpine .apk അല്ലെങ്കിൽ .flatpakref ഫയൽ തിരഞ്ഞെടുക്കുക."
 
 msgid "Toggle Sidebar"
 msgstr "Sidebar ഓണ്‍/ഓഫ് ചെയ്യുക"
@@ -1050,9 +1014,6 @@ msgstr "ഫയൽ വിവരങ്ങൾ വായിക്കൽ"
 msgid "creating package snapshot"
 msgstr "പാക്കേജ് സ്നാപ്പ്ഷോട്ട് നിർമ്മിക്കൽ"
 
-msgid "There is not enough space to stage this APK."
-msgstr "ഈ APK സ്റ്റാഗ് ചെയ്യാൻ മതിയായ ഇടമില്ല."
-
 msgid "reading package bytes"
 msgstr "പാക്കേജിന്റെ ബൈറ്റുകൾ വായിക്കൽ"
 
@@ -1279,3 +1240,154 @@ msgstr "പാക്കേജുകൾ"
 
 msgid "repositories"
 msgstr "റിപ്പോസിറ്ററികൾ"
+
+msgid "creating private package directory"
+msgstr "സ്വകാര്യ പാക്കേജ് ഡയറക്ടറി നിർമ്മിക്കുന്നു"
+
+msgid "The package changed after review."
+msgstr "പരിശോധനയ്ക്ക് ശേഷം പാക്കേജ് മാറി."
+
+msgid "Choose a valid Type 2 AppImage."
+msgstr "സാധുവായ ടൈപ്പ് 2 AppImage തിരഞ്ഞെടുക്കുക."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "ഇതൊരു വ്യത്യസ്ത ആർക്കിടെക്ചറിനായി നിർമ്മിച്ച AppImage ആണ്."
+
+msgid "reading AppImage size"
+msgstr "AppImage വലുപ്പം വായിക്കുന്നു"
+
+msgid "reading AppImage header"
+msgstr "AppImage ഹെഡർ വായിക്കുന്നു"
+
+msgid "creating AppImage directory"
+msgstr "AppImage ഡയറക്ടറി നിർമ്മിക്കുന്നു"
+
+msgid "creating AppImage review directory"
+msgstr "AppImage പരിശോധനാ ഡയറക്ടറി നിർമ്മിക്കുന്നു"
+
+msgid "reading AppImage contents"
+msgstr "AppImage ഉള്ളടക്കം വായിക്കുന്നു"
+
+msgid "This AppImage has no AppRun entry point."
+msgstr "ഈ AppImage-ന് AppRun എൻട്രി പോയിന്റില്ല."
+
+msgid "installing AppImage"
+msgstr "AppImage ഇൻസ്റ്റാൾ ചെയ്യുന്നു"
+
+msgid "removing AppImage"
+msgstr "AppImage നീക്കംചെയ്യുന്നു"
+
+msgid "finding AppImage"
+msgstr "AppImage കണ്ടെത്തുന്നു"
+
+msgid "starting AppImage"
+msgstr "AppImage ആരംഭിക്കുന്നു"
+
+msgid "reading AppImage output"
+msgstr "AppImage ഔട്ട്‌പുട്ട് വായിക്കുന്നു"
+
+msgid "running AppImage"
+msgstr "AppImage പ്രവർത്തിപ്പിക്കുന്നു"
+
+msgid "The AppImage exited with an error."
+msgstr "ഒരു പിശകോടെ AppImage ഒഴിഞ്ഞു."
+
+msgid ""
+"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+msgstr ""
+"ഉപയോഗം: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"സോഫ്റ്റ്‌വെയർ സ്റ്റോർ തുറക്കുന്നു. ഒരു ഘടകത്തിന്റെ id, അല്ലെങ്കിൽ അതിനെ പേരിടുന്ന appstream://\n"
+"ലിങ്ക്, ആ ആപ്പിന്റെ പേജ് തുറക്കുന്നു. ഇൻസ്റ്റാളിനായി പരിശോധിക്കാൻ .apk, .flatpakref,\n"
+".flatpak അല്ലെങ്കിൽ .AppImage ഫയലുകൾ തുറക്കുക.\n"
+"\n"
+"ഓപ്ഷനുകൾ:\n"
+"  -h, --help           ഈ സഹായം കാണിക്കുക\n"
+"  -V, --version        പതിപ്പ് കാണിക്കുക\n"
+"      --show ID        ഒരു ആപ്പിന്റെ പേജ് തുറക്കുക\n"
+"      --install ID     ആ പേജ് തുറന്ന് ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്യുക\n"
+
+msgid "An installed AppImage ID is required."
+msgstr "ഇൻസ്റ്റാൾ ചെയ്ത AppImage ഐഡി ആവശ്യമാണ്"
+
+msgid "Alpine packages, Flatpaks and AppImages"
+msgstr "Alpine ചര്ഷണങ്ങള്, Flatpak, AppImage"
+
+msgid "Install for This User"
+msgstr "ഈ ഉപയോക്താവിനായി ഇൻസ്റ്റാൾ ചെയ്യുക"
+
+msgid "creating Flatpak review directory"
+msgstr "Flatpak അവലോകന ഡയറക്ടറി ഉണ്ടാക്കുന്നു"
+
+#, rust-format
+msgid ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"Install {location}"
+msgstr ""
+"Flatpak ബണ്ടിൽ {id}\n"
+"ശാഖ {branch} ({architecture})\n"
+"ഇൻസ്റ്റാൾ {location}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"\n"
+"\n"
+"ഇൻസ്റ്റാളേഷൻ ഈ റിപ്പോസിറ്ററി ചേർത്തേക്കാം:\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"AppImage for {architecture} · {size}\n"
+"Install for this user"
+msgstr ""
+"{architecture} നുള്ള AppImage · {size}\n"
+"ഈ ഉപയോക്താവിനായി ഇൻസ്റ്റാൾ"
+
+msgid "Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
+msgstr "ഒരു Alpine പാക്കേജ്, Flatpak റെഫറൻസ് അല്ലെങ്കിൽ ബണ്ടിൽ, അല്ലെങ്കിൽ AppImage തിരഞ്ഞെടുക്കുക."
+
+msgid "AppImage Could Not Be Opened"
+msgstr "AppImage തുറക്കാൻ കഴിഞ്ഞില്ല"
+
+msgid "AppImages"
+msgstr "AppImage"
+
+msgid "Could not start the AppImage."
+msgstr "AppImage ആരംഭിക്കാൻ കഴിഞ്ഞില്ല."
+
+msgid "Another change is running."
+msgstr "മറ്റൊരു മാറ്റം നടക്കുന്നുണ്ട്."
+
+msgid "Removing AppImage"
+msgstr "AppImage നീക്കം ചെയ്യുന്നു"
+
+msgid "AppImage removed"
+msgstr "AppImage നീക്കി"
+
+msgid "There is not enough space to stage this package."
+msgstr "ഈ പാക്കേജിന് വേണ്ടിയിട്ട ഇടം മതിയാകില്ല."
+
+msgid "This Flatpak bundle is built for a different architecture."
+msgstr "ഈ Flatpak ബണ്ടിൽ വേറൊരു ആർക്കിടെക്ചറിനുവേണ്ടിയുള്ളതാണ്."
+
+msgid "The Flatpak bundle uses an unsupported repository URL."
+msgstr "ഈ Flatpak ബണ്ടിൽ പിന്തുണയില്ലാത്ത റിപ്പോസിറ്ററി URL ഉപയോഗിക്കുന്നു."
+
+msgid "The Flatpak bundle has no application ID."
+msgstr "ഈ Flatpak ബണ്ടിലിന് ആപ്ലിക്കേഷൻ ID ഇല്ല."

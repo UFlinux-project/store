@@ -93,9 +93,6 @@ msgstr "د نصب فایل غوښتنه ناسمه ده."
 msgid "The Flatpak reference changed after review."
 msgstr "د بیاکتنې وروسته Flatpak مرجع بدله شوه."
 
-msgid "creating private APK directory"
-msgstr "د شخصي APK ډایرکټرۍ جوړول"
-
 msgid "Alpine could not verify the package signature."
 msgstr "Alpine د پیکج لاسلیک ونه شوای تاییدول."
 
@@ -106,33 +103,6 @@ msgstr ""
 
 msgid "The store's worker stopped while the job was running."
 msgstr "د پلورنځي وړونکی د دندې د ترسره کېدو پر مهال ودرېد."
-
-msgid ""
-"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Opens the software store. A component id, or an appstream:// link naming "
-"one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review "
-"them for installation.\n"
-"\n"
-"Options:\n"
-"  -h, --help           Show this help\n"
-"  -V, --version        Show the version\n"
-"      --show ID        Open the page of one application\n"
-"      --install ID     Open that page and install the application\n"
-msgstr ""
-"کارونه: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-" د سافټویر پلورنځی خلاصوي. د یوې کمپوننټ ID، یا appstream:// لینک چې یوه "
-"کمپوننټ نوموي، \n"
-" د هغې اپلیکیشن پاڼه خلاصوي. د Alpine .apk او .flatpakref فایلونه خلاص کړئ "
-"ترڅو د نصبولو لپاره یې وګورئ.\n"
-"\n"
-" اختیارونه:\n"
-"  -h, --help           دا مرسته وښایه\n"
-"  -V, --version        نسخه وښایه\n"
-"      --show ID        د یوې اپلیکیشن پاڼه خلاصه کړه\n"
-"      --install ID     هغه پاڼه خلاصه کړه او اپلیکیشن نصب کړه\n"
 
 #, rust-format
 msgid "This store shows one application at a time, so {list} was left closed."
@@ -284,9 +254,6 @@ msgstr "له فایل څخه نصب کړئ"
 msgid "Review"
 msgstr "بیاکتنه"
 
-msgid "Alpine packages and Flatpak references"
-msgstr "د Alpine پیکیجونه او Flatpak مراجعې"
-
 msgid "This AppStream link does not identify an application."
 msgstr "دا د AppStream لینک یوه اپلیکیشن نه پېژني."
 
@@ -407,9 +374,6 @@ msgstr ""
 "\n"
 "د چلولو چاپېریال زېرمتون ونه شو کتل کېدای:\n"
 "{runtime}"
-
-msgid "Choose an Alpine .apk or a .flatpakref file."
-msgstr "د Alpine .apk یا .flatpakref فایل غوره کړئ."
 
 msgid "Toggle Sidebar"
 msgstr "د اړخ بار بدل کړئ"
@@ -1032,9 +996,6 @@ msgstr "د فایل د معلوماتو لوستل"
 msgid "creating package snapshot"
 msgstr "د پیکج د ثبت جوړول"
 
-msgid "There is not enough space to stage this APK."
-msgstr "د دې APK د چمتو کولو لپاره کافي ځای نشته."
-
 msgid "reading package bytes"
 msgstr "د پیکج بایټونه لوستل"
 
@@ -1260,3 +1221,154 @@ msgstr "پیکیجونه"
 
 msgid "repositories"
 msgstr "ریپوزیټوریونه"
+
+msgid "creating private package directory"
+msgstr "د خصوصی بستې ډایرکټري جوړول"
+
+msgid "The package changed after review."
+msgstr "بسته له کتنې بدله شوه."
+
+msgid "Choose a valid Type 2 AppImage."
+msgstr "یو وړ ډول 2 AppImage وټاکئ."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "دا AppImage د بل معمارۍ لپاره جوړ شوی دی."
+
+msgid "reading AppImage size"
+msgstr "د AppImage کچه لوستل"
+
+msgid "reading AppImage header"
+msgstr "د AppImage سرلیک لوستل"
+
+msgid "creating AppImage directory"
+msgstr "د AppImage ډایرکټري جوړول"
+
+msgid "creating AppImage review directory"
+msgstr "د AppImage کتنې ډایرکټري جوړول"
+
+msgid "reading AppImage contents"
+msgstr "د AppImage منځپانګه لوستل"
+
+msgid "This AppImage has no AppRun entry point."
+msgstr "دا AppImage د AppRun ننوت ټکی نلري."
+
+msgid "installing AppImage"
+msgstr "د AppImage نصبول"
+
+msgid "removing AppImage"
+msgstr "د AppImage لرې کول"
+
+msgid "finding AppImage"
+msgstr "د AppImage موندل"
+
+msgid "starting AppImage"
+msgstr "د AppImage پیل"
+
+msgid "reading AppImage output"
+msgstr "د AppImage وتنه لوستل"
+
+msgid "running AppImage"
+msgstr "د AppImage چلول"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage د تېروتنې سره وت."
+
+msgid ""
+"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+msgstr ""
+"کارونه: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"د سافټوېر پلورنځی خلاصوي. د یې بڼې پېژند، یا appstream:// اړیکه چې یو یې نوموي،\n"
+"د هغه پلي کال پاڼه خلاصوي. د نصب لپاره د کتلو لپاره ‎.apk، ‎.flatpakref، ‎.flatpak\n"
+"یا ‎.AppImage فایلونه خلاص کړئ.\n"
+"\n"
+"خيارونه:\n"
+"  -h, --help           دا مرسته وښیه\n"
+"  -V, --version        نسخه وښیه\n"
+"      --show ID        د یو پلي کال پاڼه خلاصه کړه\n"
+"      --install ID     هغه پاڼه خلاصه کړه او پلي کال ونصب کړه\n"
+
+msgid "An installed AppImage ID is required."
+msgstr "یو نصب شوی AppImage ID اړین دی"
+
+msgid "Alpine packages, Flatpaks and AppImages"
+msgstr "الپاین بسته‌ګانې، Flatpak او AppImage"
+
+msgid "Install for This User"
+msgstr "د دې کارونکي لپاره نصبول"
+
+msgid "creating Flatpak review directory"
+msgstr "د Flatpak بیاکتنې ډایرکټرۍ جوړول"
+
+#, rust-format
+msgid ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"Install {location}"
+msgstr ""
+"Flatpak بنډل {id}\n"
+"څانګه {branch} ({architecture})\n"
+"نصب {location}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"\n"
+"\n"
+"نصب کولی شي دا زېږون اضافه کړي:\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"AppImage for {architecture} · {size}\n"
+"Install for this user"
+msgstr ""
+"د {architecture} لپاره AppImage · {size}\n"
+"د دې کارونکي لپاره نصبول"
+
+msgid "Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
+msgstr "یوه Alpine بسته، د Flatpak مرجع یا بنډل، یا AppImage وټاکئ."
+
+msgid "AppImage Could Not Be Opened"
+msgstr "AppImage نه شو پرانى"
+
+msgid "AppImages"
+msgstr "AppImage"
+
+msgid "Could not start the AppImage."
+msgstr "AppImage نه شو پیل کول."
+
+msgid "Another change is running."
+msgstr "بل بدلون روان دی."
+
+msgid "Removing AppImage"
+msgstr "AppImage لرې کېږي"
+
+msgid "AppImage removed"
+msgstr "AppImage لرې شو"
+
+msgid "There is not enough space to stage this package."
+msgstr "د دې بستې د چمتو کولو لپاره ځای نشته."
+
+msgid "This Flatpak bundle is built for a different architecture."
+msgstr "دا Flatpak بنډل د بل معمارۍ لپاره جوړ شوی."
+
+msgid "The Flatpak bundle uses an unsupported repository URL."
+msgstr "دا Flatpak بنډل د نه ملاتړ سوې زېږون URL کاروي."
+
+msgid "The Flatpak bundle has no application ID."
+msgstr "دا Flatpak بنډل د غوښتنلیک ID نلري."

@@ -94,9 +94,6 @@ msgstr "Permintaan fail pemasangan tidak sah."
 msgid "The Flatpak reference changed after review."
 msgstr "Rujukan Flatpak berubah selepas disemak."
 
-msgid "creating private APK directory"
-msgstr "mewujud direktori APK peribadi"
-
 msgid "Alpine could not verify the package signature."
 msgstr "Alpine tidak dapat mengesahkan tanda tangan pakej."
 
@@ -108,33 +105,6 @@ msgstr ""
 
 msgid "The store's worker stopped while the job was running."
 msgstr "Proses Kedai berhenti ketika kerja sedang berjalan."
-
-msgid ""
-"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Opens the software store. A component id, or an appstream:// link naming "
-"one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review "
-"them for installation.\n"
-"\n"
-"Options:\n"
-"  -h, --help           Show this help\n"
-"  -V, --version        Show the version\n"
-"      --show ID        Open the page of one application\n"
-"      --install ID     Open that page and install the application\n"
-msgstr ""
-"Guna: uflinux-software [PILIHAN…] [appstream://COMPONENT | FAIL…]\n"
-"\n"
-"Membuka kedai perisian. ID komponen, atau pautan appstream:// yang menamakan "
-"satu, membuka\n"
-"halaman aplikasi tersebut. Buka fail Alpine .apk dan .flatpakref untuk "
-"meninjaunya untuk pemasangan.\n"
-"\n"
-"Pilihan:\n"
-"  -h, --help           Paparkan bantuan ini\n"
-"  -V, --version        Paparkan versi\n"
-"      --show ID        Buka halaman satu aplikasi\n"
-"      --install ID     Buka halaman tersebut dan pasang aplikasi\n"
 
 #, rust-format
 msgid "This store shows one application at a time, so {list} was left closed."
@@ -290,9 +260,6 @@ msgstr "Pasang dari Fail"
 msgid "Review"
 msgstr "Tinjauan"
 
-msgid "Alpine packages and Flatpak references"
-msgstr "Pakej Alpine dan rujukan Flatpak"
-
 msgid "This AppStream link does not identify an application."
 msgstr "Pautan AppStream ini tidak mengenal pasti aplikasi."
 
@@ -417,9 +384,6 @@ msgstr ""
 "\n"
 "Repositori runtime tidak dapat disemak:\n"
 "{runtime}"
-
-msgid "Choose an Alpine .apk or a .flatpakref file."
-msgstr "Pilih fail Alpine .apk atau .flatpakref."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Toggle Sidebar"
@@ -1069,9 +1033,6 @@ msgstr "membaca maklumat fail"
 msgid "creating package snapshot"
 msgstr "mewujud snapshot pakej"
 
-msgid "There is not enough space to stage this APK."
-msgstr "Tiada ruang yang cukup untuk menyediakan APK ini."
-
 msgid "reading package bytes"
 msgstr "membaca bait pakej"
 
@@ -1302,3 +1263,154 @@ msgstr "Pakej"
 
 msgid "repositories"
 msgstr "Repositori"
+
+msgid "creating private package directory"
+msgstr "mencipta direktori pakej peribadi"
+
+msgid "The package changed after review."
+msgstr "Pakej telah berubah selepas semakan."
+
+msgid "Choose a valid Type 2 AppImage."
+msgstr "Pilih AppImage Jenis 2 yang sah."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "AppImage ini dibina untuk seni bina yang berbeza."
+
+msgid "reading AppImage size"
+msgstr "membaca saiz AppImage"
+
+msgid "reading AppImage header"
+msgstr "membaca pengepala AppImage"
+
+msgid "creating AppImage directory"
+msgstr "mencipta direktori AppImage"
+
+msgid "creating AppImage review directory"
+msgstr "mencipta direktori semakan AppImage"
+
+msgid "reading AppImage contents"
+msgstr "membaca kandungan AppImage"
+
+msgid "This AppImage has no AppRun entry point."
+msgstr "AppImage ini tiada titik kemasukan AppRun."
+
+msgid "installing AppImage"
+msgstr "memasang AppImage"
+
+msgid "removing AppImage"
+msgstr "mengalih keluar AppImage"
+
+msgid "finding AppImage"
+msgstr "mencari AppImage"
+
+msgid "starting AppImage"
+msgstr "memulakan AppImage"
+
+msgid "reading AppImage output"
+msgstr "membaca output AppImage"
+
+msgid "running AppImage"
+msgstr "melancarkan AppImage"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage tamat dengan ralat."
+
+msgid ""
+"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+msgstr ""
+"Guna: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Membuka kedai perisian. Id komponen, atau pautan appstream:// yang menamakan satu,\n"
+"membuka halaman aplikasi itu. Buka fail .apk, .flatpakref, .flatpak atau .AppImage\n"
+"untuk menyemaknya untuk pemasangan.\n"
+"\n"
+"Pilihan:\n"
+"  -h, --help           Tunjuk bantuan ini\n"
+"  -V, --version        Tunjuk versi\n"
+"      --show ID        Buka halaman satu aplikasi\n"
+"      --install ID     Buka halaman itu dan pasang aplikasi\n"
+
+msgid "An installed AppImage ID is required."
+msgstr "ID AppImage yang dipasang diperlukan"
+
+msgid "Alpine packages, Flatpaks and AppImages"
+msgstr "Pakej Alpine, Flatpak dan AppImage"
+
+msgid "Install for This User"
+msgstr "Pasang untuk Pengguna Ini"
+
+msgid "creating Flatpak review directory"
+msgstr "mencipta direktori semakan Flatpak"
+
+#, rust-format
+msgid ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"Install {location}"
+msgstr ""
+"Bungkusan Flatpak {id}\n"
+"Cawangan {branch} ({architecture})\n"
+"Pasang {location}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"\n"
+"\n"
+"Pemasangan ini mungkin menambah repositori ini:\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"AppImage for {architecture} · {size}\n"
+"Install for this user"
+msgstr ""
+"AppImage untuk {architecture} · {size}\n"
+"Pasang untuk pengguna ini"
+
+msgid "Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
+msgstr "Pilih pakej Alpine, rujukan atau bungkusan Flatpak, atau AppImage."
+
+msgid "AppImage Could Not Be Opened"
+msgstr "AppImage tidak dapat dibuka"
+
+msgid "AppImages"
+msgstr "AppImage"
+
+msgid "Could not start the AppImage."
+msgstr "Tidak dapat memulakan AppImage."
+
+msgid "Another change is running."
+msgstr "Perubahan lain sedang berjalan."
+
+msgid "Removing AppImage"
+msgstr "Membuang AppImage"
+
+msgid "AppImage removed"
+msgstr "AppImage dibuang"
+
+msgid "There is not enough space to stage this package."
+msgstr "Tiada ruang mencukupi untuk menyediakan pakej ini."
+
+msgid "This Flatpak bundle is built for a different architecture."
+msgstr "Bungkusan Flatpak ini dibina untuk seni bina yang lain."
+
+msgid "The Flatpak bundle uses an unsupported repository URL."
+msgstr "Bungkusan Flatpak ini menggunakan URL repositori yang tidak disokong."
+
+msgid "The Flatpak bundle has no application ID."
+msgstr "Bungkusan Flatpak ini tiada ID aplikasi."

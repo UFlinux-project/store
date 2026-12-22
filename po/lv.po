@@ -95,9 +95,6 @@ msgstr "Nederīgs instalēšanas faila pieprasījums."
 msgid "The Flatpak reference changed after review."
 msgstr "Flatpak atsauce pēc pārskatīšanas mainījās."
 
-msgid "creating private APK directory"
-msgstr "privātās APK direktorijas izveide"
-
 msgid "Alpine could not verify the package signature."
 msgstr "Alpine nevarēja pārbaudīt pakotnes parakstu."
 
@@ -109,33 +106,6 @@ msgstr ""
 
 msgid "The store's worker stopped while the job was running."
 msgstr "Veikala process apstājās, kamēr darbs tika veikts."
-
-msgid ""
-"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Opens the software store. A component id, or an appstream:// link naming "
-"one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review "
-"them for installation.\n"
-"\n"
-"Options:\n"
-"  -h, --help           Show this help\n"
-"  -V, --version        Show the version\n"
-"      --show ID        Open the page of one application\n"
-"      --install ID     Open that page and install the application\n"
-msgstr ""
-"Lietošana: uflinux-software [OPCIJA…] [appstream://COMPONENT | FAILA…]\n"
-"\n"
-"Atver programmatūras veikalu. Komponentes id vai appstream:// saite, kas "
-"nosauc vienu no tām,\n"
-"atver šīs lietotnes lapu. Atveriet Alpine .apk un .flatpakref failus, lai "
-"tos apskatītu instalēšanai.\n"
-"\n"
-"Opcijas:\n"
-"  -h, --help           Rādīt šo palīdzību\n"
-"  -V, --version        Rādīt versiju\n"
-"      --show ID        Atvērt vienas lietotnes lapu\n"
-"      --install ID     Atvērt šo lapu un instalēt lietotni\n"
 
 #, rust-format
 msgid "This store shows one application at a time, so {list} was left closed."
@@ -290,9 +260,6 @@ msgstr "Instalēt no faila"
 msgid "Review"
 msgstr "Apkopošana"
 
-msgid "Alpine packages and Flatpak references"
-msgstr "Alpine pakotnes un Flatpak atsauces"
-
 msgid "This AppStream link does not identify an application."
 msgstr "Šī AppStream saite nenosaka lietotni."
 
@@ -417,9 +384,6 @@ msgstr ""
 "\n"
 "Izpildlaika repozitoriju nevarēja pārskatīt:\n"
 "{runtime}"
-
-msgid "Choose an Alpine .apk or a .flatpakref file."
-msgstr "Izvēlieties Alpine .apk vai .flatpakref failu."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Toggle Sidebar"
@@ -1074,9 +1038,6 @@ msgstr "faila informācijas nolasīšana"
 msgid "creating package snapshot"
 msgstr "pakotnes momentuzņēmuma izveide"
 
-msgid "There is not enough space to stage this APK."
-msgstr "Nepietiek vietas, lai šo APK sagatavotu."
-
 msgid "reading package bytes"
 msgstr "pakotnes baitu nolasīšana"
 
@@ -1306,3 +1267,154 @@ msgstr "pakotnes"
 
 msgid "repositories"
 msgstr "krātuves"
+
+msgid "creating private package directory"
+msgstr "veido pakotnes privāto direktoriju"
+
+msgid "The package changed after review."
+msgstr "Pakotne pēc pārskatīšanas ir mainījusies."
+
+msgid "Choose a valid Type 2 AppImage."
+msgstr "Izvēlieties derīgu 2. veida AppImage."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "Šis AppImage ir būvēts citai arhitektūrai."
+
+msgid "reading AppImage size"
+msgstr "lasa AppImage izmēru"
+
+msgid "reading AppImage header"
+msgstr "lasa AppImage galveni"
+
+msgid "creating AppImage directory"
+msgstr "veido AppImage direktoriju"
+
+msgid "creating AppImage review directory"
+msgstr "veido AppImage pārskatīšanas direktoriju"
+
+msgid "reading AppImage contents"
+msgstr "lasa AppImage saturu"
+
+msgid "This AppImage has no AppRun entry point."
+msgstr "Šim AppImage nav AppRun ieejas punkta."
+
+msgid "installing AppImage"
+msgstr "instalē AppImage"
+
+msgid "removing AppImage"
+msgstr "noņem AppImage"
+
+msgid "finding AppImage"
+msgstr "atrod AppImage"
+
+msgid "starting AppImage"
+msgstr "palaiž AppImage"
+
+msgid "reading AppImage output"
+msgstr "lasa AppImage izvadi"
+
+msgid "running AppImage"
+msgstr "palaiž AppImage"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage tika pabeigts ar kļūdu."
+
+msgid ""
+"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+msgstr ""
+"Lietošana: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Atver programmatūras veikalu. Komponenta id, vai appstream:// saite, kas to nosauc,\n"
+"atver šīs lietotnes lapu. Atveriet .apk, .flatpakref, .flatpak vai .AppImage\n"
+"failus, lai pārskatītu tos instalēšanai.\n"
+"\n"
+"Opcijas:\n"
+"  -h, --help           Rādīt šo palīdzību\n"
+"  -V, --version        Rādīt versiju\n"
+"      --show ID        Atvērt vienas lietotnes lapu\n"
+"      --install ID     Atvērt šo lapu un instalēt lietotni\n"
+
+msgid "An installed AppImage ID is required."
+msgstr "Ir nepieciešama instalētā AppImage ID"
+
+msgid "Alpine packages, Flatpaks and AppImages"
+msgstr "Alpine pakotnes, Flatpak un AppImage"
+
+msgid "Install for This User"
+msgstr "Instalēt šim lietotājam"
+
+msgid "creating Flatpak review directory"
+msgstr "izveido Flatpak pārskatīšanas direktoriju"
+
+#, rust-format
+msgid ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"Install {location}"
+msgstr ""
+"Flatpak kopojums {id}\n"
+"Zars {branch} ({architecture})\n"
+"Instalēt {location}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"\n"
+"\n"
+"Instalēšana var pievienot šo repozitoriju:\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"AppImage for {architecture} · {size}\n"
+"Install for this user"
+msgstr ""
+"AppImage priekš {architecture} · {size}\n"
+"Instalēt šim lietotājam"
+
+msgid "Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
+msgstr "Izvēlieties Alpine pakotni, Flatpak atsauci vai kopojumu, vai AppImage."
+
+msgid "AppImage Could Not Be Opened"
+msgstr "Nevarēja atvērt AppImage"
+
+msgid "AppImages"
+msgstr "AppImage"
+
+msgid "Could not start the AppImage."
+msgstr "Nevarēja palaist AppImage."
+
+msgid "Another change is running."
+msgstr "Cits pārskatīšanas process notiek."
+
+msgid "Removing AppImage"
+msgstr "AppImage noņemšana"
+
+msgid "AppImage removed"
+msgstr "AppImage noņemts"
+
+msgid "There is not enough space to stage this package."
+msgstr "Nepietiek vietas šīs pakotnes sagatavošanai."
+
+msgid "This Flatpak bundle is built for a different architecture."
+msgstr "Šis Flatpak kopojums ir būvēts citai arhitektūrai."
+
+msgid "The Flatpak bundle uses an unsupported repository URL."
+msgstr "Šis Flatpak kopojums lieto neatbalstītu repozitorija URL."
+
+msgid "The Flatpak bundle has no application ID."
+msgstr "Šim Flatpak kopojumam nav lietotnes ID."

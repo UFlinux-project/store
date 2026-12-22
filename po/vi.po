@@ -95,9 +95,6 @@ msgstr "Yêu cầu tệp cài đặt không hợp lệ."
 msgid "The Flatpak reference changed after review."
 msgstr "Tham chiếu Flatpak đã thay đổi sau khi xem xét."
 
-msgid "creating private APK directory"
-msgstr "đang tạo thư mục APK riêng tư"
-
 msgid "Alpine could not verify the package signature."
 msgstr "Alpine không thể xác minh chữ ký của gói."
 
@@ -109,33 +106,6 @@ msgstr ""
 
 msgid "The store's worker stopped while the job was running."
 msgstr "Tiến trình của Cửa hàng đã dừng trong khi nhiệm vụ đang chạy."
-
-msgid ""
-"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Opens the software store. A component id, or an appstream:// link naming "
-"one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review "
-"them for installation.\n"
-"\n"
-"Options:\n"
-"  -h, --help           Show this help\n"
-"  -V, --version        Show the version\n"
-"      --show ID        Open the page of one application\n"
-"      --install ID     Open that page and install the application\n"
-msgstr ""
-"Cách dùng: uflinux-software [TUỠN CHỌN…] [appstream://COMPONENT | TẬP TIN…]\n"
-"\n"
-"Mở cửa hàng phần mềm. Một id thành phần, hoặc một liên kết appstream:// chỉ "
-"định một thành phần, sẽ mở\n"
-"trang của ứng dụng đó. Mở các tệp Alpine .apk và .flatpakref để xem xét "
-"chúng trước khi cài đặt.\n"
-"\n"
-"Các tùy chọn:\n"
-"  -h, --help           Hiển thị trợ giúp này\n"
-"  -V, --version        Hiển thị phiên bản\n"
-"      --show ID        Mở trang của một ứng dụng\n"
-"      --install ID     Mở trang đó và cài đặt ứng dụng\n"
 
 #, rust-format
 msgid "This store shows one application at a time, so {list} was left closed."
@@ -288,9 +258,6 @@ msgstr "Cài đặt từ tệp"
 msgid "Review"
 msgstr "Xem xét"
 
-msgid "Alpine packages and Flatpak references"
-msgstr "Gói Alpine và các tham chiếu Flatpak"
-
 msgid "This AppStream link does not identify an application."
 msgstr "Liên kết AppStream này không xác định một ứng dụng."
 
@@ -413,9 +380,6 @@ msgstr ""
 "\n"
 "Không thể xem xét kho runtime này:\n"
 "{runtime}"
-
-msgid "Choose an Alpine .apk or a .flatpakref file."
-msgstr "Chọn một tệp Alpine .apk hoặc .flatpakref."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Toggle Sidebar"
@@ -1056,9 +1020,6 @@ msgstr "đang đọc thông tin tệp"
 msgid "creating package snapshot"
 msgstr "đang tạo bản chụp gói"
 
-msgid "There is not enough space to stage this APK."
-msgstr "Không đủ dung lượng để chuẩn bị APK này."
-
 msgid "reading package bytes"
 msgstr "đang đọc các byte của gói"
 
@@ -1286,3 +1247,154 @@ msgstr "gói"
 
 msgid "repositories"
 msgstr "kho"
+
+msgid "creating private package directory"
+msgstr "đang tạo thư mục gói riêng"
+
+msgid "The package changed after review."
+msgstr "Gói đã thay đổi sau khi xem xét."
+
+msgid "Choose a valid Type 2 AppImage."
+msgstr "Chọn một AppImage Loại 2 hợp lệ."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "AppImage này được xây dựng cho một kiến trúc khác."
+
+msgid "reading AppImage size"
+msgstr "đang đọc kích thước AppImage"
+
+msgid "reading AppImage header"
+msgstr "đang đọc phần đầu AppImage"
+
+msgid "creating AppImage directory"
+msgstr "đang tạo thư mục AppImage"
+
+msgid "creating AppImage review directory"
+msgstr "đang tạo thư mục xem xét AppImage"
+
+msgid "reading AppImage contents"
+msgstr "đang đọc nội dung AppImage"
+
+msgid "This AppImage has no AppRun entry point."
+msgstr "AppImage này không có điểm vào AppRun."
+
+msgid "installing AppImage"
+msgstr "đang cài đặt AppImage"
+
+msgid "removing AppImage"
+msgstr "đang gỡ bỏ AppImage"
+
+msgid "finding AppImage"
+msgstr "đang tìm AppImage"
+
+msgid "starting AppImage"
+msgstr "đang khởi động AppImage"
+
+msgid "reading AppImage output"
+msgstr "đang đọc đầu ra AppImage"
+
+msgid "running AppImage"
+msgstr "đang chạy AppImage"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage đã thoát với lỗi."
+
+msgid ""
+"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+msgstr ""
+"Cách dùng: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Mở cửa hàng phần mềm. Một id thành phần, hoặc một liên kết appstream:// chỉ định một thành\n"
+"phần, mở trang của ứng dụng đó. Mở các tệp .apk, .flatpakref, .flatpak hoặc .AppImage\n"
+"để xem xét trước khi cài đặt.\n"
+"\n"
+"Tùy chọn:\n"
+"  -h, --help           Hiển thị trợ giúp này\n"
+"  -V, --version        Hiển thị phiên bản\n"
+"      --show ID        Mở trang của một ứng dụng\n"
+"      --install ID     Mở trang đó và cài đặt ứng dụng\n"
+
+msgid "An installed AppImage ID is required."
+msgstr "Cần ID của AppImage đã cài"
+
+msgid "Alpine packages, Flatpaks and AppImages"
+msgstr "Gói Alpine, Flatpak và AppImage"
+
+msgid "Install for This User"
+msgstr "Cài đặt cho người dùng này"
+
+msgid "creating Flatpak review directory"
+msgstr "đang tạo thư mục xem lại Flatpak"
+
+#, rust-format
+msgid ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"Install {location}"
+msgstr ""
+"Bundle Flatpak {id}\n"
+"Nhánh {branch} ({architecture})\n"
+"Cài đặt {location}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"\n"
+"\n"
+"Việc cài đặt có thể thêm kho lưu trữ này:\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"AppImage for {architecture} · {size}\n"
+"Install for this user"
+msgstr ""
+"AppImage cho {architecture} · {size}\n"
+"Cài đặt cho người dùng này"
+
+msgid "Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
+msgstr "Chọn gói Alpine, tham chiếu hoặc bundle Flatpak, hoặc AppImage."
+
+msgid "AppImage Could Not Be Opened"
+msgstr "Không mở được AppImage"
+
+msgid "AppImages"
+msgstr "AppImage"
+
+msgid "Could not start the AppImage."
+msgstr "Không khởi động được AppImage."
+
+msgid "Another change is running."
+msgstr "một thay đổi khác đang diễn ra."
+
+msgid "Removing AppImage"
+msgstr "đang gỡ bỏ AppImage"
+
+msgid "AppImage removed"
+msgstr "đã gỡ bỏ AppImage"
+
+msgid "There is not enough space to stage this package."
+msgstr "không đủ dung lượng để chuẩn bị gói này."
+
+msgid "This Flatpak bundle is built for a different architecture."
+msgstr "bundle Flatpak này dựng cho kiến trúc khác."
+
+msgid "The Flatpak bundle uses an unsupported repository URL."
+msgstr "bundle Flatpak này dùng URL kho không được hỗ trợ."
+
+msgid "The Flatpak bundle has no application ID."
+msgstr "bundle Flatpak này không có ID ứng dụng."

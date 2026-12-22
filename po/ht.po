@@ -93,9 +93,6 @@ msgstr "Demann fichye enstalasyon an envalid."
 msgid "The Flatpak reference changed after review."
 msgstr "Referans Flatpak la te chanje apre revizyon an."
 
-msgid "creating private APK directory"
-msgstr "kreye dosye prive APK la"
-
 msgid "Alpine could not verify the package signature."
 msgstr "Alpine pa t kapab verifye siyati pake a."
 
@@ -107,33 +104,6 @@ msgstr ""
 
 msgid "The store's worker stopped while the job was running."
 msgstr "Travayè Boutik la kanpe pandan travay la t ap kouri."
-
-msgid ""
-"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Opens the software store. A component id, or an appstream:// link naming "
-"one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review "
-"them for installation.\n"
-"\n"
-"Options:\n"
-"  -h, --help           Show this help\n"
-"  -V, --version        Show the version\n"
-"      --show ID        Open the page of one application\n"
-"      --install ID     Open that page and install the application\n"
-msgstr ""
-"Itilizasyon: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Louvri magazen lojisyèl la. Bay yon idantifyan konpozan, oswa yon lyen "
-"appstream://\n"
-"ki gen idantifyan an, pou louvri paj aplikasyon an. Louvri fichye "
-"Alpine .apk oswa .flatpakref pou egzamine yo anvan enstalasyon.\n"
-"\n"
-"Opsyon:\n"
-"  -h, --help           Montre èd sa a\n"
-"  -V, --version        Montre vèsyon an\n"
-"      --show ID        Louvri paj yon aplikasyon\n"
-"      --install ID     Louvri paj la epi enstale aplikasyon an\n"
 
 #, rust-format
 msgid "This store shows one application at a time, so {list} was left closed."
@@ -287,9 +257,6 @@ msgstr "Enstale soti nan yon fichye"
 msgid "Review"
 msgstr "Revize"
 
-msgid "Alpine packages and Flatpak references"
-msgstr "Pake Alpine ak referans Flatpak"
-
 msgid "This AppStream link does not identify an application."
 msgstr "Lyen AppStream sa a pa idantifye yon aplikasyon."
 
@@ -409,9 +376,6 @@ msgstr ""
 "\n"
 "Nou pa t kapab revize depo runtime la:\n"
 "{runtime}"
-
-msgid "Choose an Alpine .apk or a .flatpakref file."
-msgstr "Chwazi yon fichye Alpine .apk oswa .flatpakref."
 
 msgid "Toggle Sidebar"
 msgstr "Baklaj Barlatè"
@@ -1029,9 +993,6 @@ msgstr "li enfòmasyon fichye a"
 msgid "creating package snapshot"
 msgstr "kreye enstantane pake a"
 
-msgid "There is not enough space to stage this APK."
-msgstr "Pa gen espas ase pou pare APK sa a."
-
 msgid "reading package bytes"
 msgstr "li bit pake yo"
 
@@ -1259,3 +1220,154 @@ msgstr "pakè"
 
 msgid "repositories"
 msgstr "depò"
+
+msgid "creating private package directory"
+msgstr "kreye dosye prive pakè a"
+
+msgid "The package changed after review."
+msgstr "Pakè a chanje apre verifikasyon."
+
+msgid "Choose a valid Type 2 AppImage."
+msgstr "Chwazi yon AppImage Tip 2 valab."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "AppImage sa a bati pou yon lòt achitekti."
+
+msgid "reading AppImage size"
+msgstr "li gwosè AppImage"
+
+msgid "reading AppImage header"
+msgstr "li tèt AppImage"
+
+msgid "creating AppImage directory"
+msgstr "kreye dosye AppImage"
+
+msgid "creating AppImage review directory"
+msgstr "kreye dosye verifikasyon AppImage"
+
+msgid "reading AppImage contents"
+msgstr "li kontni AppImage"
+
+msgid "This AppImage has no AppRun entry point."
+msgstr "AppImage sa a pa gen pwen antre AppRun."
+
+msgid "installing AppImage"
+msgstr "ap enstale AppImage"
+
+msgid "removing AppImage"
+msgstr "ap retire AppImage"
+
+msgid "finding AppImage"
+msgstr "ap chèche AppImage"
+
+msgid "starting AppImage"
+msgstr "ap demare AppImage"
+
+msgid "reading AppImage output"
+msgstr "li sòti AppImage"
+
+msgid "running AppImage"
+msgstr "ap egzekite AppImage"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage la fini ak yon erè."
+
+msgid ""
+"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+msgstr ""
+"Itilizasyon: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Li louvri magazen lojisyèl an. Yon id konpozan, oswa yon lyen appstream:// ki nonmen youn,\n"
+"louvri paj aplikasyon sa a. Louvri fichye .apk, .flatpakref, .flatpak oswa .AppImage\n"
+"pou egzaminen yo pou enstalasyon.\n"
+"\n"
+"Opsyon:\n"
+"  -h, --help           Montre èd sa a\n"
+"  -V, --version        Montre vèsyon an\n"
+"      --show ID        Louvri paj yon aplikasyon\n"
+"      --install ID     Louvri paj sa a epi enstale aplikasyon an\n"
+
+msgid "An installed AppImage ID is required."
+msgstr "Yon ID yon AppImage enstale obligatwa"
+
+msgid "Alpine packages, Flatpaks and AppImages"
+msgstr "Pake Alpine, Flatpak ak AppImage"
+
+msgid "Install for This User"
+msgstr "Enstale pou itilizatè sa a"
+
+msgid "creating Flatpak review directory"
+msgstr "ap kreye repwotwa revizyon Flatpak"
+
+#, rust-format
+msgid ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"Install {location}"
+msgstr ""
+"Chaj Flatpak {id}\n"
+"Branch {branch} ({architecture})\n"
+"Enstale {location}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"\n"
+"\n"
+"Enstalasyon an ka ajoute depo sa a:\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"AppImage for {architecture} · {size}\n"
+"Install for this user"
+msgstr ""
+"AppImage pou {architecture} · {size}\n"
+"Enstale pou itilizatè sa a"
+
+msgid "Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
+msgstr "Chwazi yon pake Alpine, yon referans oswa chaj Flatpak, oswa yon AppImage."
+
+msgid "AppImage Could Not Be Opened"
+msgstr "Pa t ka ouvri AppImage la"
+
+msgid "AppImages"
+msgstr "AppImage"
+
+msgid "Could not start the AppImage."
+msgstr "Pa t ka demare AppImage la."
+
+msgid "Another change is running."
+msgstr "Yon lòt chanjman ap fèt."
+
+msgid "Removing AppImage"
+msgstr "Ap retire AppImage"
+
+msgid "AppImage removed"
+msgstr "AppImage retire"
+
+msgid "There is not enough space to stage this package."
+msgstr "Pa gen espas ase pou prepare pake sa a."
+
+msgid "This Flatpak bundle is built for a different architecture."
+msgstr "Chaj Flatpak sa a fèt pou yon lòt achitekti."
+
+msgid "The Flatpak bundle uses an unsupported repository URL."
+msgstr "Chaj Flatpak sa a itilize yon URL depo ki pa sipòte."
+
+msgid "The Flatpak bundle has no application ID."
+msgstr "Chaj Flatpak sa a pa gen yon ID aplikasyon."

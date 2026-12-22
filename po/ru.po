@@ -95,9 +95,6 @@ msgstr "Недопустимый запрос на установку файла
 msgid "The Flatpak reference changed after review."
 msgstr "Ссылка Flatpak изменилась после проверки."
 
-msgid "creating private APK directory"
-msgstr "создание закрытого каталога APK"
-
 msgid "Alpine could not verify the package signature."
 msgstr "Alpine не удалось проверить подпись пакета."
 
@@ -109,33 +106,6 @@ msgstr ""
 
 msgid "The store's worker stopped while the job was running."
 msgstr "Рабочий процесс Магазина остановился во время выполнения задачи."
-
-msgid ""
-"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Opens the software store. A component id, or an appstream:// link naming "
-"one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review "
-"them for installation.\n"
-"\n"
-"Options:\n"
-"  -h, --help           Show this help\n"
-"  -V, --version        Show the version\n"
-"      --show ID        Open the page of one application\n"
-"      --install ID     Open that page and install the application\n"
-msgstr ""
-"Использование: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Открывает магазин программ. Идентификатор компонента или ссылка "
-"appstream://\n"
-"с этим идентификатором открывает страницу приложения. Откройте файлы "
-"Alpine .apk или .flatpakref, чтобы проверить их перед установкой.\n"
-"\n"
-"Параметры:\n"
-"  -h, --help           Показать эту справку\n"
-"  -V, --version        Показать версию\n"
-"      --show ID        Открыть страницу приложения\n"
-"      --install ID     Открыть страницу и установить приложение\n"
 
 #, rust-format
 msgid "This store shows one application at a time, so {list} was left closed."
@@ -291,9 +261,6 @@ msgstr "Установить из файла"
 msgid "Review"
 msgstr "Просмотр"
 
-msgid "Alpine packages and Flatpak references"
-msgstr "Пакеты Alpine и ссылки Flatpak"
-
 msgid "This AppStream link does not identify an application."
 msgstr "Эта ссылка AppStream не идентифицирует приложение."
 
@@ -418,9 +385,6 @@ msgstr ""
 "\n"
 "Не удалось проверить репозиторий среды выполнения:\n"
 "{runtime}"
-
-msgid "Choose an Alpine .apk or a .flatpakref file."
-msgstr "Выберите файл Alpine .apk или .flatpakref."
 
 msgid "Toggle Sidebar"
 msgstr "Переключить боковую панель"
@@ -1073,9 +1037,6 @@ msgstr "чтение сведений о файле"
 msgid "creating package snapshot"
 msgstr "создание снимка пакета"
 
-msgid "There is not enough space to stage this APK."
-msgstr "Недостаточно места для подготовки этого APK."
-
 msgid "reading package bytes"
 msgstr "чтение байтов пакета"
 
@@ -1316,3 +1277,154 @@ msgstr "пакеты"
 
 msgid "repositories"
 msgstr "репозитории"
+
+msgid "creating private package directory"
+msgstr "создание закрытого каталога пакетов"
+
+msgid "The package changed after review."
+msgstr "Пакет изменился после проверки."
+
+msgid "Choose a valid Type 2 AppImage."
+msgstr "Выберите допустимый AppImage 2-го типа."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "Этот AppImage собран для другой архитектуры."
+
+msgid "reading AppImage size"
+msgstr "чтение размера AppImage"
+
+msgid "reading AppImage header"
+msgstr "чтение заголовка AppImage"
+
+msgid "creating AppImage directory"
+msgstr "создание каталога AppImage"
+
+msgid "creating AppImage review directory"
+msgstr "создание каталога проверки AppImage"
+
+msgid "reading AppImage contents"
+msgstr "чтение содержимого AppImage"
+
+msgid "This AppImage has no AppRun entry point."
+msgstr "В этом AppImage нет точки входа AppRun."
+
+msgid "installing AppImage"
+msgstr "установка AppImage"
+
+msgid "removing AppImage"
+msgstr "удаление AppImage"
+
+msgid "finding AppImage"
+msgstr "поиск AppImage"
+
+msgid "starting AppImage"
+msgstr "запуск AppImage"
+
+msgid "reading AppImage output"
+msgstr "чтение вывода AppImage"
+
+msgid "running AppImage"
+msgstr "выполнение AppImage"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage завершился с ошибкой."
+
+msgid ""
+"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+msgstr ""
+"Использование: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Открывает магазин приложений. Идентификатор компонента или ссылка appstream:// с ним\n"
+"открывает страницу этого приложения. Открывайте файлы .apk, .flatpakref, .flatpak или\n"
+".AppImage, чтобы просмотреть их перед установкой.\n"
+"\n"
+"Параметры:\n"
+"  -h, --help           Показать эту справку\n"
+"  -V, --version        Показать версию\n"
+"      --show ID        Открыть страницу одного приложения\n"
+"      --install ID     Открыть эту страницу и установить приложение\n"
+
+msgid "An installed AppImage ID is required."
+msgstr "Требуется идентификатор установленного AppImage"
+
+msgid "Alpine packages, Flatpaks and AppImages"
+msgstr "Пакеты Alpine, Flatpak и AppImage"
+
+msgid "Install for This User"
+msgstr "Установить для этого пользователя"
+
+msgid "creating Flatpak review directory"
+msgstr "создание каталога проверки Flatpak"
+
+#, rust-format
+msgid ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"Install {location}"
+msgstr ""
+"Бандл Flatpak {id}\n"
+"Ветка {branch} ({architecture})\n"
+"Установка {location}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"\n"
+"\n"
+"Установка может добавить этот репозиторий:\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"AppImage for {architecture} · {size}\n"
+"Install for this user"
+msgstr ""
+"AppImage для {architecture} · {size}\n"
+"Установить для этого пользователя"
+
+msgid "Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
+msgstr "Выберите пакет Alpine, ссылку или бандл Flatpak либо AppImage."
+
+msgid "AppImage Could Not Be Opened"
+msgstr "Не удалось открыть AppImage"
+
+msgid "AppImages"
+msgstr "AppImage"
+
+msgid "Could not start the AppImage."
+msgstr "Не удалось запустить AppImage."
+
+msgid "Another change is running."
+msgstr "Выполняется другое изменение."
+
+msgid "Removing AppImage"
+msgstr "Удаление AppImage"
+
+msgid "AppImage removed"
+msgstr "AppImage удалён"
+
+msgid "There is not enough space to stage this package."
+msgstr "Недостаточно места для подготовки этого пакета."
+
+msgid "This Flatpak bundle is built for a different architecture."
+msgstr "Этот бандл Flatpak собран для другой архитектуры."
+
+msgid "The Flatpak bundle uses an unsupported repository URL."
+msgstr "Этот бандл Flatpak использует не поддерживаемый URL репозитория."
+
+msgid "The Flatpak bundle has no application ID."
+msgstr "У этого бандла Flatpak нет идентификатора приложения."

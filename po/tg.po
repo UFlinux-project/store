@@ -94,9 +94,6 @@ msgstr "Дархости нодурусти файли насб."
 msgid "The Flatpak reference changed after review."
 msgstr "Истиноди Flatpak баъди баррасӣ тағйир ёфт."
 
-msgid "creating private APK directory"
-msgstr "Эҷод кардани ҷузвдони хусусии APK"
-
 msgid "Alpine could not verify the package signature."
 msgstr "Alpine натавонист имзои бастаро тасдиқ кунад."
 
@@ -108,33 +105,6 @@ msgstr ""
 
 msgid "The store's worker stopped while the job was running."
 msgstr "Раванди мағоза ҳангоми иҷрои кор қатъ шуд."
-
-msgid ""
-"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Opens the software store. A component id, or an appstream:// link naming "
-"one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review "
-"them for installation.\n"
-"\n"
-"Options:\n"
-"  -h, --help           Show this help\n"
-"  -V, --version        Show the version\n"
-"      --show ID        Open the page of one application\n"
-"      --install ID     Open that page and install the application\n"
-msgstr ""
-"Истифода: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-" Дӯкони нармафзорро мекушояд. ID-и компонент ё пайванди appstream://, ки як "
-"компонентро номбар мекунад, \n"
-" саҳифаи он барномаро мекушояд. Файлҳои Alpine .apk ва .flatpakref-ро "
-"кушоед, то онҳоро барои насб баррасӣ кунед.\n"
-"\n"
-" Имконот:\n"
-"  -h, --help           Ин дастурро нишон диҳ\n"
-"  -V, --version        Нусхаи нармафзорро нишон диҳ\n"
-"      --show ID        Саҳифаи як барномаро кушо\n"
-"      --install ID     Он саҳифаро кушо ва барномаро насб кун\n"
 
 #, rust-format
 msgid "This store shows one application at a time, so {list} was left closed."
@@ -287,9 +257,6 @@ msgstr "Насб аз файл"
 msgid "Review"
 msgstr "Баррасӣ"
 
-msgid "Alpine packages and Flatpak references"
-msgstr "Пакетҳои Alpine ва Flatpak истинодҳо"
-
 msgid "This AppStream link does not identify an application."
 msgstr "Ин пайванди AppStream барномаро муайян намекунад."
 
@@ -415,9 +382,6 @@ msgstr ""
 "\n"
 "Анбори муҳити иҷроиро санҷидан имкон надод:\n"
 "{runtime}"
-
-msgid "Choose an Alpine .apk or a .flatpakref file."
-msgstr "Файли Alpine .apk ё .flatpakref-ро интихоб кунед."
 
 msgid "Toggle Sidebar"
 msgstr "Калиди панели паҳлӯиро иваз кунед"
@@ -1068,9 +1032,6 @@ msgstr "Хондани маълумоти файл"
 msgid "creating package snapshot"
 msgstr "Эҷод кардани акси ҳолати баста"
 
-msgid "There is not enough space to stage this APK."
-msgstr "Барои омодасозии ин APK ҷойи кофӣ нест."
-
 msgid "reading package bytes"
 msgstr "Хондани байтҳои баста"
 
@@ -1306,3 +1267,154 @@ msgstr "бастаҳо"
 
 msgid "repositories"
 msgstr "захирахонаҳо"
+
+msgid "creating private package directory"
+msgstr "эҷоди феҳристи хусусии баста"
+
+msgid "The package changed after review."
+msgstr "Баста баъд аз баррасӣ тағйир ёфт."
+
+msgid "Choose a valid Type 2 AppImage."
+msgstr "AppImage-и эътимодноки навъи 2-ро интихоб кунед."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "Ин AppImage барои меъмории дигар сохта шудааст."
+
+msgid "reading AppImage size"
+msgstr "хондани андозаи AppImage"
+
+msgid "reading AppImage header"
+msgstr "хондани сарлавҳаи AppImage"
+
+msgid "creating AppImage directory"
+msgstr "эҷоди феҳристи AppImage"
+
+msgid "creating AppImage review directory"
+msgstr "эҷоди феҳристи баррасии AppImage"
+
+msgid "reading AppImage contents"
+msgstr "хондани мазмуни AppImage"
+
+msgid "This AppImage has no AppRun entry point."
+msgstr "Ин AppImage нуқтаи вуруди AppRun надорад."
+
+msgid "installing AppImage"
+msgstr "насби AppImage"
+
+msgid "removing AppImage"
+msgstr "нестовии AppImage"
+
+msgid "finding AppImage"
+msgstr "ҷустуҷӯи AppImage"
+
+msgid "starting AppImage"
+msgstr "оғози AppImage"
+
+msgid "reading AppImage output"
+msgstr "хондани баромади AppImage"
+
+msgid "running AppImage"
+msgstr "иҷрои AppImage"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage бо хато қатъ шуд."
+
+msgid ""
+"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+msgstr ""
+"Истифода: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Мағозаи барномаҳоро мекушояд. Рақами қисм, ё пайванди appstream://, ки онро ном мебарад,\n"
+"саҳифаи ҳамон барномаро мекушояд. Барои баррасӣ пеш аз насб файлҳои .apk,\n"
+".flatpakref, .flatpak ё .AppImage-ро кушоед.\n"
+"\n"
+"Имконот:\n"
+"  -h, --help           Ин кӯмакро нишон додан\n"
+"  -V, --version        Версияро нишон додан\n"
+"      --show ID        Кушодани саҳифаи як барнома\n"
+"      --install ID     Кушодани он саҳифа ва насби барнома\n"
+
+msgid "An installed AppImage ID is required."
+msgstr "Идентификатори AppImage-и насбшуда лозим аст"
+
+msgid "Alpine packages, Flatpaks and AppImages"
+msgstr "Бастаҳои Alpine, Flatpak ва AppImage"
+
+msgid "Install for This User"
+msgstr "Барои ин корбар насб кунед"
+
+msgid "creating Flatpak review directory"
+msgstr "эҷоди ҷувории баррасии Flatpak"
+
+#, rust-format
+msgid ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"Install {location}"
+msgstr ""
+"маҷмӯаи Flatpak {id}\n"
+"Шоха {branch} ({architecture})\n"
+"Насб {location}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"\n"
+"\n"
+"Насб ин анборро илова карда метавонад:\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"AppImage for {architecture} · {size}\n"
+"Install for this user"
+msgstr ""
+"AppImage барои {architecture} · {size}\n"
+"Барои ин корбар насб кунед"
+
+msgid "Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
+msgstr "Бастаи Alpine, ишора ё маҷмӯаи Flatpak ё AppImage-ро интихоб кунед."
+
+msgid "AppImage Could Not Be Opened"
+msgstr "AppImage кушода нашуд"
+
+msgid "AppImages"
+msgstr "AppImage"
+
+msgid "Could not start the AppImage."
+msgstr "AppImage-ро оғоз кардан ғайриимкон буд."
+
+msgid "Another change is running."
+msgstr "Тағйироти дигар иҷро мешавад."
+
+msgid "Removing AppImage"
+msgstr "Нест кардани AppImage"
+
+msgid "AppImage removed"
+msgstr "AppImage нест шуд"
+
+msgid "There is not enough space to stage this package."
+msgstr "Барои омода кардани ин баста ҷой кофӣ нест."
+
+msgid "This Flatpak bundle is built for a different architecture."
+msgstr "Ин маҷмӯаи Flatpak барори меъмории дигар сохта шудааст."
+
+msgid "The Flatpak bundle uses an unsupported repository URL."
+msgstr "Ин маҷмӯаи Flatpak URL-и анбори номаҳдудро истифода мебарад."
+
+msgid "The Flatpak bundle has no application ID."
+msgstr "Ин маҷмӯаи Flatpak ID-и барнома надорад."

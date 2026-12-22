@@ -94,9 +94,6 @@ msgstr "தவறான நிறுவல் கோப்புக் கோர
 msgid "The Flatpak reference changed after review."
 msgstr "மதிப்பாய்வுக்குப் பிறகு Flatpak குறிப்பு மாறியது."
 
-msgid "creating private APK directory"
-msgstr "தனியான APK கோப்புறையை உருவாக்குதல்"
-
 msgid "Alpine could not verify the package signature."
 msgstr "Alpine-ஆல் பேக்கேஜ் கையொப்பத்தைச் சரிபார்க்க முடியவில்லை."
 
@@ -107,33 +104,6 @@ msgstr ""
 
 msgid "The store's worker stopped while the job was running."
 msgstr "வேலை நடைபெற்றபோது ஸ்டோரின் பணி நின்றது."
-
-msgid ""
-"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Opens the software store. A component id, or an appstream:// link naming "
-"one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review "
-"them for installation.\n"
-"\n"
-"Options:\n"
-"  -h, --help           Show this help\n"
-"  -V, --version        Show the version\n"
-"      --show ID        Open the page of one application\n"
-"      --install ID     Open that page and install the application\n"
-msgstr ""
-"பயன்பாடு: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-" மென்பொருள் கடையைத் திறக்கிறது. ஒரு கூறு ID, அல்லது அதைப் பெயரிடும் appstream:// "
-"இணைப்பு, \n"
-" அந்தப் பயன்பாட்டின் பக்கத்தைத் திறக்கிறது. நிறுவலுக்காக அவற்றை ஆய்வு செய்ய Alpine .apk "
-"மற்றும் .flatpakref கோப்புகளைத் திறக்கவும்.\n"
-"\n"
-" விருப்பங்கள்:\n"
-"  -h, --help           இந்த உதவியைக் காட்டு\n"
-"  -V, --version        பதிப்பைக் காட்டு\n"
-"      --show ID        ஒரு பயன்பாட்டின் பக்கத்தைத் திறக்க\n"
-"      --install ID     அந்தப் பக்கத்தைத் திறந்து பயன்பாட்டை நிறுவ\n"
 
 #, rust-format
 msgid "This store shows one application at a time, so {list} was left closed."
@@ -287,9 +257,6 @@ msgstr "கோப்பிலிருந்து நிறுவு"
 msgid "Review"
 msgstr "மதிப்பாய்வு"
 
-msgid "Alpine packages and Flatpak references"
-msgstr "ஆல்பைன் தொகுப்புகள் மற்றும் Flatpak குறிப்புகள்"
-
 msgid "This AppStream link does not identify an application."
 msgstr "இந்த AppStream இணைப்பு ஒரு பயன்பாட்டை அடையாளம் காட்டவில்லை."
 
@@ -413,9 +380,6 @@ msgstr ""
 "\n"
 "இயக்கநேரக் களஞ்சியத்தைச் சரிபார்க்க முடியவில்லை:\n"
 "{runtime}"
-
-msgid "Choose an Alpine .apk or a .flatpakref file."
-msgstr "ஆல்பைன் .apk அல்லது .flatpakref கோப்பைத் தேர்ந்தெடுக்கவும்."
 
 msgid "Toggle Sidebar"
 msgstr "பக்கவாட்டுப் பட்டியை மாற்று"
@@ -1063,9 +1027,6 @@ msgstr "கோப்புத் தகவலைப் படித்தல்"
 msgid "creating package snapshot"
 msgstr "பேக்கேஜ் நகலை உருவாக்குதல்"
 
-msgid "There is not enough space to stage this APK."
-msgstr "இந்த APK-ஐத் தயார்படுத்தப் போதிய இடம் இல்லை."
-
 msgid "reading package bytes"
 msgstr "பேக்கேஜ் பைட்டுகளைப் படித்தல்"
 
@@ -1132,11 +1093,8 @@ msgid ""
 msgstr ""
 "அதிகாரப்பூர்வ Flatpak மூலம் முடக்கப்பட்டது, காணவில்லை, அல்லது சரிபார்க்க முடியவில்லை."
 
-msgid ""
-"An app or runtime would come from a Flatpak source outside the official list."
-msgstr ""
-"செயலி அல்லது ரன்டাইம் அதிகாரப்பூர்வ பட்டியலுக்கு வெளியே உள்ள Flatpak மூலத்திலிருந்து "
-"வரும்."
+msgid "An app or runtime would come from a Flatpak source outside the official list."
+msgstr "செயலி அல்லது ரன்டாஇம் அதிகாரப்பூர்வ பட்டியலுக்கு வெளியே உள்ள Flatpak மூலத்திலிருந்து வரும்."
 
 msgid "Unknown built-in Flatpak source."
 msgstr "தெரியாத உள் Flatpak மூலம்."
@@ -1292,3 +1250,154 @@ msgstr "பேக்கேஜ்கள்"
 
 msgid "repositories"
 msgstr "ரிப்பாசிடரிகள்"
+
+msgid "creating private package directory"
+msgstr "தனியார் தொகுப்பு கோப்புறை உருவாக்கம்"
+
+msgid "The package changed after review."
+msgstr "மதிப்பாய்வுக்குப் பிறகு தொகுப்பு மாறியது."
+
+msgid "Choose a valid Type 2 AppImage."
+msgstr "செல்லுபடியான வகை 2 AppImage-ஐத் தேர்ந்தெடுக்கவும்."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "இந்த AppImage வேறு கட்டமைப்புக்காக உருவாக்கப்பட்டது."
+
+msgid "reading AppImage size"
+msgstr "AppImage அளவைப் படிக்கிறது"
+
+msgid "reading AppImage header"
+msgstr "AppImage தலைப்பைப் படிக்கிறது"
+
+msgid "creating AppImage directory"
+msgstr "AppImage கோப்புறை உருவாக்கம்"
+
+msgid "creating AppImage review directory"
+msgstr "AppImage மதிப்பாய்வு கோப்புறை உருவாக்கம்"
+
+msgid "reading AppImage contents"
+msgstr "AppImage உள்ளடக்கத்தைப் படிக்கிறது"
+
+msgid "This AppImage has no AppRun entry point."
+msgstr "இந்த AppImage-க்கு AppRun நுழைவுப் புள்ளி இல்லை."
+
+msgid "installing AppImage"
+msgstr "AppImage நிறுவப்படுகிறது"
+
+msgid "removing AppImage"
+msgstr "AppImage நீக்கப்படுகிறது"
+
+msgid "finding AppImage"
+msgstr "AppImage தேடப்படுகிறது"
+
+msgid "starting AppImage"
+msgstr "AppImage தொடங்கப்படுகிறது"
+
+msgid "reading AppImage output"
+msgstr "AppImage வெளீட்டைப் படிக்கிறது"
+
+msgid "running AppImage"
+msgstr "AppImage இயக்கப்படுகிறது"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage பிழையுடன் முடிந்தது."
+
+msgid ""
+"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+msgstr ""
+"பயன்பாடு: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"மென்பொருள் கடை திறக்கும். ஒரு கூறின் id, அல்லது அதைக் குறிக்கும் appstream:// இணைப்பு,\n"
+"அப் பயன்பாட்டின் பக்கத்தைத் திறக்கும். நிறுவலுக்குச் சரிபார்க்க .apk, .flatpakref,\n"
+".flatpak அல்லது .AppImage கோப்புகளைத் திறக்கவும்.\n"
+"\n"
+"விருப்பங்கள்:\n"
+"  -h, --help           இந்த உதவியைக் காட்டு\n"
+"  -V, --version        பதிப்பைக் காட்டு\n"
+"      --show ID        ஒரு பயன்பாட்டின் பக்கத்தைத் திற\n"
+"      --install ID     அந்தப் பக்கத்தைத் திறந்து பயன்பாட்டை நிறுவு\n"
+
+msgid "An installed AppImage ID is required."
+msgstr "நிறுவப்பட்ட AppImage ID தேவை"
+
+msgid "Alpine packages, Flatpaks and AppImages"
+msgstr "Alpine தொகுப்புகள், Flatpak, AppImage"
+
+msgid "Install for This User"
+msgstr "இந்தப் பயனருக்கு நிறுவு"
+
+msgid "creating Flatpak review directory"
+msgstr "Flatpak மதிப்பீட்டுக் கோப்பகம் உருவாக்கம்"
+
+#, rust-format
+msgid ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"Install {location}"
+msgstr ""
+"Flatpak தொகுப்பு {id}\n"
+"கிளை {branch} ({architecture})\n"
+"நிறுவுதல் {location}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"\n"
+"\n"
+"நிறுவலானது இந்தக் களஞ்சியத்தைச் சேர்க்கலாம்:\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"AppImage for {architecture} · {size}\n"
+"Install for this user"
+msgstr ""
+"{architecture} க்கான AppImage · {size}\n"
+"இந்தப் பயனருக்கு நிறுவு"
+
+msgid "Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
+msgstr "Alpine தொகுப்பு, Flatpak குறிப்பு அல்லது தொகுப்பு, அல்லது AppImage ஐத் தேர்ந்தெடுக்கவும்."
+
+msgid "AppImage Could Not Be Opened"
+msgstr "AppImage ஐத் திறக்க முடியவில்லை"
+
+msgid "AppImages"
+msgstr "AppImage"
+
+msgid "Could not start the AppImage."
+msgstr "AppImage-ஐத் தொடங்க முடியவில்லை."
+
+msgid "Another change is running."
+msgstr "மற்றொரு மாற்றம் நடக்கிறது."
+
+msgid "Removing AppImage"
+msgstr "AppImage நீக்கம்"
+
+msgid "AppImage removed"
+msgstr "AppImage நீக்கப்பட்டது"
+
+msgid "There is not enough space to stage this package."
+msgstr "இந்தத் தொகுப்புக்கு போதிய இடம் இல்லை."
+
+msgid "This Flatpak bundle is built for a different architecture."
+msgstr "இந்த Flatpak தொகுப்பு வேறு கட்டமைப்புக்கானது."
+
+msgid "The Flatpak bundle uses an unsupported repository URL."
+msgstr "இந்த Flatpak தொகுப்பு ஆதரிக்கப்படாத களஞ்சிய URL ஐப் பயன்படுத்துகிறது."
+
+msgid "The Flatpak bundle has no application ID."
+msgstr "இந்த Flatpak தொகுப்பில் பயன்பாடு ID இல்லை."

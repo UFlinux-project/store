@@ -93,9 +93,6 @@ msgstr "संस्थापन फ़ाइल के लिए अमान�
 msgid "The Flatpak reference changed after review."
 msgstr "समीक्षा के बाद Flatpak संदर्भ बदल गया।"
 
-msgid "creating private APK directory"
-msgstr "निजी APK डायरेक्टरी बनाना"
-
 msgid "Alpine could not verify the package signature."
 msgstr "Alpine पैकेज के हस्ताक्षर सत्यापित नहीं कर सका।"
 
@@ -107,32 +104,6 @@ msgstr ""
 
 msgid "The store's worker stopped while the job was running."
 msgstr "काम चल रहा था, तभी स्टोर की प्रक्रिया रुक गई।"
-
-msgid ""
-"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Opens the software store. A component id, or an appstream:// link naming "
-"one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review "
-"them for installation.\n"
-"\n"
-"Options:\n"
-"  -h, --help           Show this help\n"
-"  -V, --version        Show the version\n"
-"      --show ID        Open the page of one application\n"
-"      --install ID     Open that page and install the application\n"
-msgstr ""
-"उपयोग: uflinux-software [विकल्प…] [appstream://COMPONENT | फ़ाइल…]\n"
-"\n"
-"सॉफ़्टवेयर स्टोर खोलता है। किसी घटक का आईडी या उसका appstream:// लिंक देने पर\n"
-"संबंधित ऐप का पेज खुलता है। इंस्टॉल करने से पहले उसकी जानकारी देखने के लिए Alpine की .apk "
-"या .flatpakref फ़ाइल खोलें।\n"
-"\n"
-"विकल्प:\n"
-"  -h, --help           यह मदद दिखाएँ\n"
-"  -V, --version        संस्करण दिखाएँ\n"
-"      --show ID        एक ऐप का पेज खोलें\n"
-"      --install ID     ऐप का पेज खोलें और उसे इंस्टॉल करें\n"
 
 #, rust-format
 msgid "This store shows one application at a time, so {list} was left closed."
@@ -284,9 +255,6 @@ msgstr "फ़ाइल से संस्थापित करें"
 msgid "Review"
 msgstr "समीक्षा"
 
-msgid "Alpine packages and Flatpak references"
-msgstr "Alpine पैकेज और Flatpak संदर्भ"
-
 msgid "This AppStream link does not identify an application."
 msgstr "यह AppStream लिंक किसी अनुप्रयोग की पहचान नहीं करता है।"
 
@@ -410,9 +378,6 @@ msgstr ""
 "\n"
 "रनटाइम रिपॉज़िटरी की समीक्षा नहीं की जा सकी:\n"
 "{runtime}"
-
-msgid "Choose an Alpine .apk or a .flatpakref file."
-msgstr "Alpine .apk या .flatpakref फ़ाइल चुनें।"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Toggle Sidebar"
@@ -1049,9 +1014,6 @@ msgstr "फ़ाइल जानकारी पढ़ना"
 msgid "creating package snapshot"
 msgstr "पैकेज का स्नैपशॉट बनाना"
 
-msgid "There is not enough space to stage this APK."
-msgstr "इस APK को तैयार करने के लिए पर्याप्त जगह नहीं है।"
-
 msgid "reading package bytes"
 msgstr "पैकेज के बाइट्स पढ़ना"
 
@@ -1273,3 +1235,154 @@ msgstr "पैकेज"
 
 msgid "repositories"
 msgstr "रिपॉज़िटरी"
+
+msgid "creating private package directory"
+msgstr "निजी पैकेज डायरेक्ट्री बना रहे हैं"
+
+msgid "The package changed after review."
+msgstr "समीक्षा के बाद पैकेज बदल गया।"
+
+msgid "Choose a valid Type 2 AppImage."
+msgstr "मान्य टाइप 2 AppImage चुनें।"
+
+msgid "This AppImage is built for a different architecture."
+msgstr "यह AppImage किसी अन्य आर्किटेक्चर के लिए बनाया गया है।"
+
+msgid "reading AppImage size"
+msgstr "AppImage आकार पढ़ रहे हैं"
+
+msgid "reading AppImage header"
+msgstr "AppImage हेडर पढ़ रहे हैं"
+
+msgid "creating AppImage directory"
+msgstr "AppImage डायरेक्ट्री बना रहे हैं"
+
+msgid "creating AppImage review directory"
+msgstr "AppImage समीक्षा डायरेक्ट्री बना रहे हैं"
+
+msgid "reading AppImage contents"
+msgstr "AppImage सामग्री पढ़ रहे हैं"
+
+msgid "This AppImage has no AppRun entry point."
+msgstr "इस AppImage में कोई AppRun एंट्री पॉइंट नहीं है।"
+
+msgid "installing AppImage"
+msgstr "AppImage इंस्टॉल कर रहे हैं"
+
+msgid "removing AppImage"
+msgstr "AppImage हटा रहे हैं"
+
+msgid "finding AppImage"
+msgstr "AppImage ढूंढ रहे हैं"
+
+msgid "starting AppImage"
+msgstr "AppImage शुरू कर रहे हैं"
+
+msgid "reading AppImage output"
+msgstr "AppImage आउटपुट पढ़ रहे हैं"
+
+msgid "running AppImage"
+msgstr "AppImage चला रहे हैं"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage त्रुटि के साथ बंद हुआ।"
+
+msgid ""
+"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+msgstr ""
+"उपयोग: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"सॉफ़्टवेयर स्टोर खोलता है। एक घटक का id, या उसे बताने वाला appstream:// लिंक, उस\n"
+"एप्लिकेशन का पृष्ठ खोलता है। इंस्टॉल करने की समीक्षा के लिए .apk, .flatpakref, .flatpak\n"
+"या .AppImage फ़ाइलें खोलें।\n"
+"\n"
+"विकल्प:\n"
+"  -h, --help           यह सहायता दिखाएँ\n"
+"  -V, --version        संस्करण दिखाएँ\n"
+"      --show ID        एक एप्लिकेशन का पृष्ठ खोलें\n"
+"      --install ID     वह पृष्ठ खोलें और एप्लिकेशन इंस्टॉल करें\n"
+
+msgid "An installed AppImage ID is required."
+msgstr "एक इंस्टॉल की गई AppImage ID आवश्यक है"
+
+msgid "Alpine packages, Flatpaks and AppImages"
+msgstr "Alpine पैकेज, Flatpak और AppImage"
+
+msgid "Install for This User"
+msgstr "इस उपयोगकर्ता के लिए इंस्टॉल करें"
+
+msgid "creating Flatpak review directory"
+msgstr "Flatpak समीक्षा डायरेक्टरी बना रहे हैं"
+
+#, rust-format
+msgid ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"Install {location}"
+msgstr ""
+"Flatpak बंडल {id}\n"
+"शाखा {branch} ({architecture})\n"
+"इंस्टॉल {location}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"\n"
+"\n"
+"इंस्टॉलेशन यह रिपॉज़िटरी जोड़ सकता है:\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"AppImage for {architecture} · {size}\n"
+"Install for this user"
+msgstr ""
+"{architecture} के लिए AppImage · {size}\n"
+"इस उपयोगकर्ता के लिए इंस्टॉल करें"
+
+msgid "Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
+msgstr "Alpine पैकेज, Flatpak संदर्भ या बंडल, या AppImage चुनें।"
+
+msgid "AppImage Could Not Be Opened"
+msgstr "AppImage को खोला नहीं जा सका"
+
+msgid "AppImages"
+msgstr "AppImage"
+
+msgid "Could not start the AppImage."
+msgstr "AppImage शुरू नहीं किया जा सका।"
+
+msgid "Another change is running."
+msgstr "एक अन्य परिवर्तन चल रहा है।"
+
+msgid "Removing AppImage"
+msgstr "AppImage हटाया जा रहा है"
+
+msgid "AppImage removed"
+msgstr "AppImage हटाई गई"
+
+msgid "There is not enough space to stage this package."
+msgstr "इस पैकेज को तैयार करने के लिए पर्याप्त स्थान नहीं है।"
+
+msgid "This Flatpak bundle is built for a different architecture."
+msgstr "यह Flatpak बंडल किसी अन्य आर्किटेक्चर के लिए बना है।"
+
+msgid "The Flatpak bundle uses an unsupported repository URL."
+msgstr "यह Flatpak बंडल असमर्थित रिपॉज़िटरी URL उपयोग करता है।"
+
+msgid "The Flatpak bundle has no application ID."
+msgstr "इस Flatpak बंडल में एप्लिकेशन ID नहीं है।"

@@ -100,9 +100,6 @@ msgstr "Codsiga faylka rakibidda waa mid aan sax ahayn."
 msgid "The Flatpak reference changed after review."
 msgstr "Tixraaca Flatpak wuu isbeddelay ka dib markii dib loo eegay."
 
-msgid "creating private APK directory"
-msgstr "sameynta buug gaar ah oo APK ah"
-
 msgid "Alpine could not verify the package signature."
 msgstr "Alpine ma awoodin inuu xaqiijiyo saxeexa xirmada."
 
@@ -114,33 +111,6 @@ msgstr ""
 
 msgid "The store's worker stopped while the job was running."
 msgstr "Howlgalka dukaanka ayaa istaagay xilli shaqadu socotay."
-
-msgid ""
-"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Opens the software store. A component id, or an appstream:// link naming "
-"one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review "
-"them for installation.\n"
-"\n"
-"Options:\n"
-"  -h, --help           Show this help\n"
-"  -V, --version        Show the version\n"
-"      --show ID        Open the page of one application\n"
-"      --install ID     Open that page and install the application\n"
-msgstr ""
-"Isticmaalka: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Waxay furtaa dukaanka software-ka. Aqoonsiga qayb, ama xiriir appstream:// "
-"oo magac u leh mid ka mid ah, wuxuu furaa\n"
-"bogga barnaamijkaas. Fur faylalka Alpine .apk iyo .flatpakref si aad u dib u "
-"eegto iyaga si loo rakibo.\n"
-"\n"
-"Ikhtiyaarrada:\n"
-"  -h, --help           Muuji caawintan\n"
-"  -V, --version        Muuji nooca\n"
-"      --show ID        Fur bogga hal barnaamij\n"
-"      --install ID     Fur boggaas oo rakib barnaamijka\n"
 
 #, rust-format
 msgid "This store shows one application at a time, so {list} was left closed."
@@ -296,9 +266,6 @@ msgstr "Ku rakib Faylka"
 msgid "Review"
 msgstr "Dib u eeg"
 
-msgid "Alpine packages and Flatpak references"
-msgstr "Baakadaha Alpine iyo Flatpak tixraacyada"
-
 msgid "This AppStream link does not identify an application."
 msgstr "Xiriirkan AppStream ma aqoonsanayo barnaamij."
 
@@ -420,9 +387,6 @@ msgstr ""
 "\n"
 "Kaydka runtime-ka lama hubin karin:\n"
 "{runtime}"
-
-msgid "Choose an Alpine .apk or a .flatpakref file."
-msgstr "Dooro fayl Alpine .apk ama .flatpakref."
 
 msgid "Toggle Sidebar"
 msgstr "Beddel Bar-jiifka"
@@ -1054,9 +1018,6 @@ msgstr "akhrinta macluumaadka faylka"
 msgid "creating package snapshot"
 msgstr "sameynta nuqulka xirmada"
 
-msgid "There is not enough space to stage this APK."
-msgstr "Boos ku filan ma jiro lagu diyaariyo APK-gan."
-
 msgid "reading package bytes"
 msgstr "akhrinta baytka xirmada"
 
@@ -1291,3 +1252,154 @@ msgstr "baakadaha"
 
 msgid "repositories"
 msgstr "kaydka"
+
+msgid "creating private package directory"
+msgstr "samaynta tusaha gaarka ah ee xidhmo"
+
+msgid "The package changed after review."
+msgstr "Xidhmadii way isbeddelay dib u eegis ka dib."
+
+msgid "Choose a valid Type 2 AppImage."
+msgstr "Door AppImage Nooca 2 oo ansax ah."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "AppImage-kan waxaa loo dhisay qaybo kala duwan."
+
+msgid "reading AppImage size"
+msgstr "akhrinta cabbirka AppImage"
+
+msgid "reading AppImage header"
+msgstr "akhrinta cinwaanaka AppImage"
+
+msgid "creating AppImage directory"
+msgstr "samaynta tusaha AppImage"
+
+msgid "creating AppImage review directory"
+msgstr "samaynta tusaha dib u eegista AppImage"
+
+msgid "reading AppImage contents"
+msgstr "akhrinta waxyaabaha AppImage"
+
+msgid "This AppImage has no AppRun entry point."
+msgstr "AppImage-kan ma laha meel gelid AppRun."
+
+msgid "installing AppImage"
+msgstr "rakibidda AppImage"
+
+msgid "removing AppImage"
+msgstr "ka saaridda AppImage"
+
+msgid "finding AppImage"
+msgstr "raadinta AppImage"
+
+msgid "starting AppImage"
+msgstr "bilaabidda AppImage"
+
+msgid "reading AppImage output"
+msgstr "akhrinta bixitaanka AppImage"
+
+msgid "running AppImage"
+msgstr "shididda AppImage"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage wuu ku dhamaaday qalad."
+
+msgid ""
+"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+msgstr ""
+"Isticmaalka: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Wuxuu furayaa dukaanka softiweerka. Aqoonsiga qayb, ama xiriir appstream:// oo mid magacaaba,\n"
+"wuxuu furayaa bogga abkaas. Fur faylasha .apk, .flatpakref, .flatpak ama .AppImage\n"
+"si aad u dib u eegto rakibaadda.\n"
+"\n"
+"Doorashooyin:\n"
+"  -h, --help           Tus caawimaaddan\n"
+"  -V, --version        Tus nooca\n"
+"      --show ID        Fur bogga hal ab\n"
+"      --install ID     Fur boggaas oo rakib abka\n"
+
+msgid "An installed AppImage ID is required."
+msgstr "Waxaa loo baahan yahay ID-da AppImage la rakibay"
+
+msgid "Alpine packages, Flatpaks and AppImages"
+msgstr "Xirmooyinka Alpine, Flatpak iyo AppImage"
+
+msgid "Install for This User"
+msgstr "U rakib isticmaalahan"
+
+msgid "creating Flatpak review directory"
+msgstr "abuurista buugga dib u eegista Flatpak"
+
+#, rust-format
+msgid ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"Install {location}"
+msgstr ""
+"Xirmo Flatpak {id}\n"
+"Laan {branch} ({architecture})\n"
+"Rakibid {location}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"\n"
+"\n"
+"Rakibistu waxay ku dari kartaa kaydkan:\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"AppImage for {architecture} · {size}\n"
+"Install for this user"
+msgstr ""
+"AppImage ee {architecture} · {size}\n"
+"U rakib isticmaalahan"
+
+msgid "Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
+msgstr "Dooro xirmo Alpine, tixraac Flatpak ama xirmo, ama AppImage."
+
+msgid "AppImage Could Not Be Opened"
+msgstr "Lama furi karin AppImage"
+
+msgid "AppImages"
+msgstr "AppImage"
+
+msgid "Could not start the AppImage."
+msgstr "Lama bilaabi karin AppImage-ka."
+
+msgid "Another change is running."
+msgstr "Isbeddel kale wuu socdaa."
+
+msgid "Removing AppImage"
+msgstr "I saaraya AppImage"
+
+msgid "AppImage removed"
+msgstr "AppImage waa la saaray"
+
+msgid "There is not enough space to stage this package."
+msgstr "Boos ku filan oo lagu diyaariyo xirmadan ma jirto."
+
+msgid "This Flatpak bundle is built for a different architecture."
+msgstr "Xirmadan Flatpak waxaa loo dhisay qaab-dhismeed kale."
+
+msgid "The Flatpak bundle uses an unsupported repository URL."
+msgstr "Xirmadan Flatpak waxay isticmaashaa URL kayd aan la taageerin."
+
+msgid "The Flatpak bundle has no application ID."
+msgstr "Xirmadan Flatpak ma laha ID-ka barnaamijka."

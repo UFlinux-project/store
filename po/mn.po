@@ -95,9 +95,6 @@ msgstr "Суулгалтын файлын хүсэлт хүчингүй байн
 msgid "The Flatpak reference changed after review."
 msgstr "Шалгалтын дараа Flatpak лавлагаа өөрчлөгдсөн."
 
-msgid "creating private APK directory"
-msgstr "хувийн APK лавлах үүсгэх"
-
 msgid "Alpine could not verify the package signature."
 msgstr "Alpine пакетийн гарын үсгийг баталгаажуулж чадсангүй."
 
@@ -109,33 +106,6 @@ msgstr ""
 
 msgid "The store's worker stopped while the job was running."
 msgstr "Дэлгүүрийн процесс ажил явагдаж байх үед зогссон."
-
-msgid ""
-"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Opens the software store. A component id, or an appstream:// link naming "
-"one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review "
-"them for installation.\n"
-"\n"
-"Options:\n"
-"  -h, --help           Show this help\n"
-"  -V, --version        Show the version\n"
-"      --show ID        Open the page of one application\n"
-"      --install ID     Open that page and install the application\n"
-msgstr ""
-"Хэрэглээ: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-" Програм хангамжийн дэлгүүрийг нээнэ. Компонентийн ID эсвэл түүнийг нэрлэсэн "
-"appstream:// холбоос нь \n"
-" тухайн аппликейшны хуудсыг нээнэ. Суулгахын тулд Alpine .apk "
-"болон .flatpakref файлуудыг нээж, тэдгээрийг хянан үзнэ үү.\n"
-"\n"
-" Сонголтууд:\n"
-"  -h, --help           Энэ тусламжийг харуулна\n"
-"  -V, --version        Хувилбарыг харуулна\n"
-"      --show ID        Нэг аппликейшны хуудсыг нээнэ\n"
-"      --install ID     Тэр хуудсыг нээж, аппликейшныг суулгана\n"
 
 #, rust-format
 msgid "This store shows one application at a time, so {list} was left closed."
@@ -289,9 +259,6 @@ msgstr "Файлаас суулгах"
 msgid "Review"
 msgstr "Хянах"
 
-msgid "Alpine packages and Flatpak references"
-msgstr "Alpine пакетууд ба Flatpak лавлагаа"
-
 msgid "This AppStream link does not identify an application."
 msgstr "Энэ AppStream холбоос нь аппликейшныг тодорхойлохгүй."
 
@@ -413,9 +380,6 @@ msgstr ""
 "\n"
 "Ажиллах орчны агуулахыг шалгаж чадсангүй:\n"
 "{runtime}"
-
-msgid "Choose an Alpine .apk or a .flatpakref file."
-msgstr "Alpine .apk эсвэл .flatpakref файлаа сонгоно уу."
 
 msgid "Toggle Sidebar"
 msgstr "Хажуугийн самбарыг асаах/унтраах"
@@ -1044,9 +1008,6 @@ msgstr "файлын мэдээллийг унших"
 msgid "creating package snapshot"
 msgstr "пакетийн хуулбар үүсгэх"
 
-msgid "There is not enough space to stage this APK."
-msgstr "Энэ APK-г түр байрлуулах хангалттай зай алга."
-
 msgid "reading package bytes"
 msgstr "пакетийн байтуудыг унших"
 
@@ -1279,3 +1240,154 @@ msgstr "пакетууд"
 
 msgid "repositories"
 msgstr "сан хөмрөгүүд"
+
+msgid "creating private package directory"
+msgstr "хувийн багцын лавлах үүсгэж байна"
+
+msgid "The package changed after review."
+msgstr "Шалгасны дараа багц өөрчлөгдсөн."
+
+msgid "Choose a valid Type 2 AppImage."
+msgstr "Хэвийн 2 дугаар төрлийн AppImage сонго."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "Энэ AppImage өөр архитектурт зориулан барьсан."
+
+msgid "reading AppImage size"
+msgstr "AppImage хэмжээг уншиж байна"
+
+msgid "reading AppImage header"
+msgstr "AppImage гарчгийг уншиж байна"
+
+msgid "creating AppImage directory"
+msgstr "AppImage лавлах үүсгэж байна"
+
+msgid "creating AppImage review directory"
+msgstr "AppImage шалгалтын лавлах үүсгэж байна"
+
+msgid "reading AppImage contents"
+msgstr "AppImage агуулгыг уншиж байна"
+
+msgid "This AppImage has no AppRun entry point."
+msgstr "Энэ AppImage-д AppRun орох цэг байхгүй байна."
+
+msgid "installing AppImage"
+msgstr "AppImage суулгаж байна"
+
+msgid "removing AppImage"
+msgstr "AppImage устгаж байна"
+
+msgid "finding AppImage"
+msgstr "AppImage хайж байна"
+
+msgid "starting AppImage"
+msgstr "AppImage эхлүүлж байна"
+
+msgid "reading AppImage output"
+msgstr "AppImage гаралтыг уншиж байна"
+
+msgid "running AppImage"
+msgstr "AppImage ажиллаж байна"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage алдаатай хаагдсан."
+
+msgid ""
+"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+msgstr ""
+"Хэрэглээ: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Програм дэлгүүрийг нээнэ. Компоненты id, эсвэл түүнийг нэрлэсэн appstream:// холбоос\n"
+"тухайн програмын хуудсыг нээнэ. Суулгахад шалгахын тулд .apk, .flatpakref, .flatpak\n"
+"эсвэл .AppImage файлуудыг нээгээрэй.\n"
+"\n"
+"Солонго:\n"
+"  -h, --help           Энэ тусламжийг харуул\n"
+"  -V, --version        Хувилбарыг харуул\n"
+"      --show ID        Нэг програмын хуудсыг нээх\n"
+"      --install ID     Тэр хуудсыг нээж програмыг суулгах\n"
+
+msgid "An installed AppImage ID is required."
+msgstr "Суулгасан AppImage-ийн ID шаардлагатай"
+
+msgid "Alpine packages, Flatpaks and AppImages"
+msgstr "Alpine багц, Flatpak, AppImage"
+
+msgid "Install for This User"
+msgstr "Энэ хэрэглэгчид суулгах"
+
+msgid "creating Flatpak review directory"
+msgstr "Flatpak шалгах лавлах үүсгэж байна"
+
+#, rust-format
+msgid ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"Install {location}"
+msgstr ""
+"Flatpak багц {id}\n"
+"Салаа {branch} ({architecture})\n"
+"Суулгах {location}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"\n"
+"\n"
+"Суулгалт энэ агуулахыг нэмж болно:\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"AppImage for {architecture} · {size}\n"
+"Install for this user"
+msgstr ""
+"{architecture} дээрх AppImage · {size}\n"
+"Энэ хэрэглэгчид суулгах"
+
+msgid "Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
+msgstr "Alpine багц, Flatpak ишлэл эсвэл багц, эсвэл AppImage сонго."
+
+msgid "AppImage Could Not Be Opened"
+msgstr "AppImage нээж чадсангүй"
+
+msgid "AppImages"
+msgstr "AppImage"
+
+msgid "Could not start the AppImage."
+msgstr "AppImage эхлүүлэхгүй байна."
+
+msgid "Another change is running."
+msgstr "Өөр өөрчлөлт явагдаж байна."
+
+msgid "Removing AppImage"
+msgstr "AppImage-ийг устгаж байна"
+
+msgid "AppImage removed"
+msgstr "AppImage устгав"
+
+msgid "There is not enough space to stage this package."
+msgstr "Энэ багцыг бэлтгэх зай хүрэлцэхгүй байна."
+
+msgid "This Flatpak bundle is built for a different architecture."
+msgstr "Энэ Flatpak багц өөр архитектурт зориулагдсан."
+
+msgid "The Flatpak bundle uses an unsupported repository URL."
+msgstr "Энэ Flatpak багц дэмжигдээгүй агуулахын URL ашиглаж байна."
+
+msgid "The Flatpak bundle has no application ID."
+msgstr "Энэ Flatpak багц аппликэйшнийн IDгүй байна."

@@ -94,9 +94,6 @@ msgstr "Ogiltig begäran om installationsfil."
 msgid "The Flatpak reference changed after review."
 msgstr "Flatpak-referensen ändrades efter granskningen."
 
-msgid "creating private APK directory"
-msgstr "skapar privat APK-katalog"
-
 msgid "Alpine could not verify the package signature."
 msgstr "Alpine kunde inte verifiera paketets signatur."
 
@@ -108,33 +105,6 @@ msgstr ""
 
 msgid "The store's worker stopped while the job was running."
 msgstr "Butikens process stoppade medan jobbet pågick."
-
-msgid ""
-"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Opens the software store. A component id, or an appstream:// link naming "
-"one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review "
-"them for installation.\n"
-"\n"
-"Options:\n"
-"  -h, --help           Show this help\n"
-"  -V, --version        Show the version\n"
-"      --show ID        Open the page of one application\n"
-"      --install ID     Open that page and install the application\n"
-msgstr ""
-"Användning: uflinux-software [FLAGGA…] [appstream://COMPONENT | FIL…]\n"
-"\n"
-"Öppnar programbutiken. En komponent-ID eller en appstream://-länk som anger "
-"en sådan öppnar\n"
-"sajten för det programmet. Öppna Alpine .apk och .flatpakref-filer för att "
-"granska dem för installation.\n"
-"\n"
-"Flaggor:\n"
-"  -h, --help           Visa denna hjälp\n"
-"  -V, --version        Visa versionen\n"
-"      --show ID        Öppna sajten för ett program\n"
-"      --install ID     Öppna sajten och installera programmet\n"
 
 #, rust-format
 msgid "This store shows one application at a time, so {list} was left closed."
@@ -288,9 +258,6 @@ msgstr "Installera från fil"
 msgid "Review"
 msgstr "Granska"
 
-msgid "Alpine packages and Flatpak references"
-msgstr "Alpine-paket och Flatpak-referenser"
-
 msgid "This AppStream link does not identify an application."
 msgstr "Denna AppStream-länk identifierar inte ett program."
 
@@ -413,9 +380,6 @@ msgstr ""
 "\n"
 "Det gick inte att granska runtime-förrådet:\n"
 "{runtime}"
-
-msgid "Choose an Alpine .apk or a .flatpakref file."
-msgstr "Välj en Alpine .apk- eller .flatpakref-fil."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Toggle Sidebar"
@@ -1060,11 +1024,6 @@ msgstr "läser filinformation"
 msgid "creating package snapshot"
 msgstr "skapar ögonblicksbild av paketet"
 
-msgid "There is not enough space to stage this APK."
-msgstr ""
-"Det finns inte tillräckligt med utrymme för att lagra den här APK:n "
-"tillfälligt."
-
 msgid "reading package bytes"
 msgstr "läser paketets byte"
 
@@ -1295,3 +1254,154 @@ msgstr "paket"
 
 msgid "repositories"
 msgstr "paketkällor"
+
+msgid "creating private package directory"
+msgstr "skapar privat paketkatalog"
+
+msgid "The package changed after review."
+msgstr "Paketet har ändrats efter granskningen."
+
+msgid "Choose a valid Type 2 AppImage."
+msgstr "Välj en giltig AppImage av typ 2."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "Den här AppImage-filen är byggd för en annan arkitektur."
+
+msgid "reading AppImage size"
+msgstr "läser AppImage-storlek"
+
+msgid "reading AppImage header"
+msgstr "läser AppImage-huvud"
+
+msgid "creating AppImage directory"
+msgstr "skapar AppImage-katalog"
+
+msgid "creating AppImage review directory"
+msgstr "skapar granskningskatalog för AppImage"
+
+msgid "reading AppImage contents"
+msgstr "läser AppImage-innehåll"
+
+msgid "This AppImage has no AppRun entry point."
+msgstr "Den här AppImage-filen har ingen AppRun-ingångspunkt."
+
+msgid "installing AppImage"
+msgstr "installerar AppImage"
+
+msgid "removing AppImage"
+msgstr "tar bort AppImage"
+
+msgid "finding AppImage"
+msgstr "hittar AppImage"
+
+msgid "starting AppImage"
+msgstr "startar AppImage"
+
+msgid "reading AppImage output"
+msgstr "läser AppImage-utdata"
+
+msgid "running AppImage"
+msgstr "kör AppImage"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage-filen avslutades med ett fel."
+
+msgid ""
+"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+msgstr ""
+"Användning: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Öppnar programvarubutiken. Ett komponent-id, eller en appstream://-länk som nämner ett,\n"
+"öppnar programmets sida. Öppna .apk-, .flatpakref-, .flatpak- eller .AppImage-filer\n"
+"för att granska dem för installation.\n"
+"\n"
+"Flaggor:\n"
+"  -h, --help           Visa denna hjälp\n"
+"  -V, --version        Visa versionen\n"
+"      --show ID        Öppna sidan för ett program\n"
+"      --install ID     Öppna den sidan och installera programmet\n"
+
+msgid "An installed AppImage ID is required."
+msgstr "ett installerat AppImage-id krävs"
+
+msgid "Alpine packages, Flatpaks and AppImages"
+msgstr "Alpine-paket, Flatpaks och AppImages"
+
+msgid "Install for This User"
+msgstr "installera för den här användaren"
+
+msgid "creating Flatpak review directory"
+msgstr "skapar Flatpak-granskningskatalog"
+
+#, rust-format
+msgid ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"Install {location}"
+msgstr ""
+"Flatpak-bunt {id}\n"
+"Gren {branch} ({architecture})\n"
+"Installera {location}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"\n"
+"\n"
+"installationen kan lägga till det här förrådet:\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"AppImage for {architecture} · {size}\n"
+"Install for this user"
+msgstr ""
+"AppImage för {architecture} · {size}\n"
+"installera för den här användaren"
+
+msgid "Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
+msgstr "välj ett Alpine-paket, en Flatpak-referens eller -bunt, eller en AppImage."
+
+msgid "AppImage Could Not Be Opened"
+msgstr "kunde inte öppna AppImage"
+
+msgid "AppImages"
+msgstr "AppImages"
+
+msgid "Could not start the AppImage."
+msgstr "Kunde inte starta AppImage."
+
+msgid "Another change is running."
+msgstr "en annan ändring pågår."
+
+msgid "Removing AppImage"
+msgstr "tar bort AppImage"
+
+msgid "AppImage removed"
+msgstr "AppImage borttagen"
+
+msgid "There is not enough space to stage this package."
+msgstr "det finns inte tillräckligt med utrymme för att förbereda paketet."
+
+msgid "This Flatpak bundle is built for a different architecture."
+msgstr "den här Flatpak-bunten är byggd för en annan arkitektur."
+
+msgid "The Flatpak bundle uses an unsupported repository URL."
+msgstr "den här Flatpak-bunten använder en URL till ett förråd som inte stöds."
+
+msgid "The Flatpak bundle has no application ID."
+msgstr "den här Flatpak-bunten har inget program-id."

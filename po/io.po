@@ -94,9 +94,6 @@ msgstr "Nevalida requesto dil instalado-dosiero."
 msgid "The Flatpak reference changed after review."
 msgstr "La Flatpak-referenco chanjis pos la revizo."
 
-msgid "creating private APK directory"
-msgstr "kreado di la privata APK-direktorio"
-
 msgid "Alpine could not verify the package signature."
 msgstr "Alpine ne povis verificar la signaturo dil paketo."
 
@@ -108,33 +105,6 @@ msgstr ""
 
 msgid "The store's worker stopped while the job was running."
 msgstr "La laboristo dil vendejo haltis dum la tasko exekutis."
-
-msgid ""
-"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Opens the software store. A component id, or an appstream:// link naming "
-"one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review "
-"them for installation.\n"
-"\n"
-"Options:\n"
-"  -h, --help           Show this help\n"
-"  -V, --version        Show the version\n"
-"      --show ID        Open the page of one application\n"
-"      --install ID     Open that page and install the application\n"
-msgstr ""
-"Uzo: uflinux-software [OPCIO…] [appstream://COMPONENT | DOSIERO…]\n"
-"\n"
-"Apertas la programo-vendeyo. Un komponento-id, o un appstream:// ligilo "
-"nomanta un, apertas\n"
-"la pagino di ta programo. Apertas Alpine .apk e .flatpakref dosieri por "
-"revizar li por instalo.\n"
-"\n"
-"Opcioni:\n"
-"  -h, --help           Montras ca helpo\n"
-"  -V, --version        Montras la versiono\n"
-"      --show ID        Apertas la pagino di un programo\n"
-"      --install ID     Apertas ca pagino e instalas la programo\n"
 
 #, rust-format
 msgid "This store shows one application at a time, so {list} was left closed."
@@ -287,9 +257,6 @@ msgstr "Instalar de Dosiero"
 msgid "Review"
 msgstr "Revizar"
 
-msgid "Alpine packages and Flatpak references"
-msgstr "Alpine paketi e Flatpak referi"
-
 msgid "This AppStream link does not identify an application."
 msgstr "Ca AppStream ligilo ne identifikas programo."
 
@@ -411,9 +378,6 @@ msgstr ""
 "\n"
 "La repositorio di runtime ne-esis revizebla:\n"
 "{runtime}"
-
-msgid "Choose an Alpine .apk or a .flatpakref file."
-msgstr "Chozez Alpine .apk o .flatpakref dosiero."
 
 msgid "Toggle Sidebar"
 msgstr "Alternar laterala panelo"
@@ -1044,9 +1008,6 @@ msgstr "legado dil dosier-informi"
 msgid "creating package snapshot"
 msgstr "kreado di la momentala kopio dil paketo"
 
-msgid "There is not enough space to stage this APK."
-msgstr "La spaco ne suficas por preparar ca APK."
-
 msgid "reading package bytes"
 msgstr "legado dil paketo-bayti"
 
@@ -1273,3 +1234,154 @@ msgstr "paketi"
 
 msgid "repositories"
 msgstr "repositoryi"
+
+msgid "creating private package directory"
+msgstr "krear la privata paketo-dosieruyo"
+
+msgid "The package changed after review."
+msgstr "La paketo changesis pos la revizo."
+
+msgid "Choose a valid Type 2 AppImage."
+msgstr "Selekta validga AppImage di Tipo 2."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "Ica AppImage esas konstruktita por altra arkitekturo."
+
+msgid "reading AppImage size"
+msgstr "lektante la grandeso dil AppImage"
+
+msgid "reading AppImage header"
+msgstr "lektante la kapo dil AppImage"
+
+msgid "creating AppImage directory"
+msgstr "krear la dosieruyo dil AppImage"
+
+msgid "creating AppImage review directory"
+msgstr "krear la revizor-dosieruyo dil AppImage"
+
+msgid "reading AppImage contents"
+msgstr "lektante la konteno dil AppImage"
+
+msgid "This AppImage has no AppRun entry point."
+msgstr "Ica AppImage ne havas eniro-punkto AppRun."
+
+msgid "installing AppImage"
+msgstr "instalante la AppImage"
+
+msgid "removing AppImage"
+msgstr "removante la AppImage"
+
+msgid "finding AppImage"
+msgstr "serchante la AppImage"
+
+msgid "starting AppImage"
+msgstr "komencante la AppImage"
+
+msgid "reading AppImage output"
+msgstr "lektante la ekiro dil AppImage"
+
+msgid "running AppImage"
+msgstr "runigante la AppImage"
+
+msgid "The AppImage exited with an error."
+msgstr "La AppImage ekiris kun eroro."
+
+msgid ""
+"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+msgstr ""
+"Uzo: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Apertas la program-vendejo. Identigilo di parto, o appstream://-ligilo qua nomas unu,\n"
+"apertas la pagino di ta apliko. Apertezi dosieri .apk, .flatpakref, .flatpak o .AppImage\n"
+"por revizar li por instalado.\n"
+"\n"
+"Opcioni:\n"
+"  -h, --help           Montrez ca adjuto\n"
+"  -V, --version        Montrez la versiono\n"
+"      --show ID        Apertez la pagino di unu apliko\n"
+"      --install ID     Apertez ta pagino e instalez l'apliko\n"
+
+msgid "An installed AppImage ID is required."
+msgstr "La ID di instalita AppImage esas bezonata"
+
+msgid "Alpine packages, Flatpaks and AppImages"
+msgstr "Alpine-paki, Flatpak-i ed AppImage-i"
+
+msgid "Install for This User"
+msgstr "Instalar por ca uzanto"
+
+msgid "creating Flatpak review directory"
+msgstr "kreante la doziero di revizo di Flatpak"
+
+#, rust-format
+msgid ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"Install {location}"
+msgstr ""
+"Flatpak-pako {id}\n"
+"Ramo {branch} ({architecture})\n"
+"Instalo {location}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"\n"
+"\n"
+"La instalo povas adjuntar ca depeneyo:\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"AppImage for {architecture} · {size}\n"
+"Install for this user"
+msgstr ""
+"AppImage por {architecture} · {size}\n"
+"Instalar por ca uzanto"
+
+msgid "Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
+msgstr "Eletitez Alpine-pako, refero o pako di Flatpak, o AppImage."
+
+msgid "AppImage Could Not Be Opened"
+msgstr "On ne povis apertar la AppImage"
+
+msgid "AppImages"
+msgstr "AppImage"
+
+msgid "Could not start the AppImage."
+msgstr "On ne povis komencar la AppImage."
+
+msgid "Another change is running."
+msgstr "Alia chanjo esas en kurso."
+
+msgid "Removing AppImage"
+msgstr "Eforiganta AppImage"
+
+msgid "AppImage removed"
+msgstr "AppImage eforigita"
+
+msgid "There is not enough space to stage this package."
+msgstr "Ne esas sufica spaco por preparar ca pako."
+
+msgid "This Flatpak bundle is built for a different architecture."
+msgstr "Ca Flatpak-pako esas konstruktita por altra arkitekturo."
+
+msgid "The Flatpak bundle uses an unsupported repository URL."
+msgstr "Ca Flatpak-pako uzas URL di neprenizita deponeyo."
+
+msgid "The Flatpak bundle has no application ID."
+msgstr "Ca Flatpak-pako ne havas ID di aplikajo."

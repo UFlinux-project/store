@@ -94,9 +94,6 @@ msgstr "Gurnama faýl soraýyşy nädogry."
 msgid "The Flatpak reference changed after review."
 msgstr "Flatpak salgysy barlagdan soň üýtgedi."
 
-msgid "creating private APK directory"
-msgstr "ýapyk APK katalogyny döretmek"
-
 msgid "Alpine could not verify the package signature."
 msgstr "Alpine paketiň gol çekimini tassyklap bilmedi."
 
@@ -108,33 +105,6 @@ msgstr ""
 
 msgid "The store's worker stopped while the job was running."
 msgstr "Dükanyň işçisi iş ýerine ýetirilýärkä durdy."
-
-msgid ""
-"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Opens the software store. A component id, or an appstream:// link naming "
-"one, opens\n"
-"that application's page. Open Alpine .apk and .flatpakref files to review "
-"them for installation.\n"
-"\n"
-"Options:\n"
-"  -h, --help           Show this help\n"
-"  -V, --version        Show the version\n"
-"      --show ID        Open the page of one application\n"
-"      --install ID     Open that page and install the application\n"
-msgstr ""
-"Ulanylyşy: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Programma üpjünçiligi dükanyny açýar. Komponentiň ID-si ýa-da ony "
-"atlandyrýan appstream:// salgysy \n"
-"şol programmanyň sahypasyny açýar. Alpine .apk we .flatpakref faýllaryny "
-"gurnamak üçin gözden geçirmek maksady bilen açyň.\n"
-"\n"
-"Opsiýalar:\n"
-"  -h, --help           Bu kömek maglumatyny görkeziň\n"
-"  -V, --version        Wersiýany görkeziň\n"
-"      --show ID        Bir programmanyň sahypasyny açyň\n"
-"      --install ID     Şol sahypany açyň we programmany gurnaň\n"
 
 #, rust-format
 msgid "This store shows one application at a time, so {list} was left closed."
@@ -290,9 +260,6 @@ msgstr "Faýldan gurna"
 msgid "Review"
 msgstr "Barla"
 
-msgid "Alpine packages and Flatpak references"
-msgstr "Alpine paketleri we Flatpak salgylamalar"
-
 msgid "This AppStream link does not identify an application."
 msgstr "Bu AppStream salgysy programma kesgitlemeýär."
 
@@ -413,9 +380,6 @@ msgstr ""
 "\n"
 "Iş gurşawy ammaryny gözden geçirmek mümkin bolmady:\n"
 "{runtime}"
-
-msgid "Choose an Alpine .apk or a .flatpakref file."
-msgstr "Alpine .apk ýa-da .flatpakref faýlyny saýlaň."
 
 msgid "Toggle Sidebar"
 msgstr "Gapdal paneli aç-ýap"
@@ -1050,9 +1014,6 @@ msgstr "faýl baradaky maglumaty okamak"
 msgid "creating package snapshot"
 msgstr "paket nusgasyny döretmek"
 
-msgid "There is not enough space to stage this APK."
-msgstr "Bu APK-ny taýýarlamak üçin ýeterlik ýer ýok."
-
 msgid "reading package bytes"
 msgstr "paketiň baýtlaryny okamak"
 
@@ -1287,3 +1248,154 @@ msgstr "paketler"
 
 msgid "repositories"
 msgstr "repositariler"
+
+msgid "creating private package directory"
+msgstr "şahsy paket katalogyny döretmek"
+
+msgid "The package changed after review."
+msgstr "Barlagdan soň paket üýtgedi."
+
+msgid "Choose a valid Type 2 AppImage."
+msgstr "Dogry 2-nji Görnüşli AppImage saýlaň."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "Bu AppImage başga arhitektura üçin gurlupdyr."
+
+msgid "reading AppImage size"
+msgstr "AppImage ölçügini okamak"
+
+msgid "reading AppImage header"
+msgstr "AppImage sözbaşysyny okamak"
+
+msgid "creating AppImage directory"
+msgstr "AppImage katalogyny döretmek"
+
+msgid "creating AppImage review directory"
+msgstr "AppImage barlag katalogyny döretmek"
+
+msgid "reading AppImage contents"
+msgstr "AppImage mazmunyny okamak"
+
+msgid "This AppImage has no AppRun entry point."
+msgstr "Bu AppImage-de AppRun giriş nokady ýok."
+
+msgid "installing AppImage"
+msgstr "AppImage gurnalýar"
+
+msgid "removing AppImage"
+msgstr "AppImage aýrylýar"
+
+msgid "finding AppImage"
+msgstr "AppImage gözlenýär"
+
+msgid "starting AppImage"
+msgstr "AppImage başlaýar"
+
+msgid "reading AppImage output"
+msgstr "AppImage çykysyny okamak"
+
+msgid "running AppImage"
+msgstr "AppImage işledilýär"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage ýalňyşlyk bilen çykdy."
+
+msgid ""
+"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+msgstr ""
+"Ulanylyşy: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Programma dükanyny açýar. Komponent id-i, ýa-da ony atlandyrýan appstream:// baglanyşygy,\n"
+"şol programmanyň sahypasyny açýar. Gurnamak üçin barlamak maksady bilen .apk,\n"
+".flatpakref, .flatpak ýa-da .AppImage faýllary açyň.\n"
+"\n"
+"Saýlawlar:\n"
+"  -h, --help           Bu kömegi görkez\n"
+"  -V, --version        Versiýany görkez\n"
+"      --show ID        Bir programmanyň sahypasyny aç\n"
+"      --install ID     Şol sahypany aç we programmany gurn\n"
+
+msgid "An installed AppImage ID is required."
+msgstr "Ornaşdyrylan AppImage ID talap edilýär"
+
+msgid "Alpine packages, Flatpaks and AppImages"
+msgstr "Alpine paketleri, Flatpak we AppImage"
+
+msgid "Install for This User"
+msgstr "Bu ulanyjy üçin ornaşdyr"
+
+msgid "creating Flatpak review directory"
+msgstr "Flatpak seredilýän katalogyny döretmek"
+
+#, rust-format
+msgid ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"Install {location}"
+msgstr ""
+"Flatpak toplumy {id}\n"
+"Şahasi {branch} ({architecture})\n"
+"Ornaşdyrma {location}"
+
+#, rust-format
+msgid ""
+"\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"\n"
+"\n"
+"Ornaşdyrylyş bu ammary goşup biler:\n"
+"{url}"
+
+#, rust-format
+msgid ""
+"AppImage for {architecture} · {size}\n"
+"Install for this user"
+msgstr ""
+"{architecture} üçin AppImage · {size}\n"
+"Bu ulanyjy üçin ornaşdyr"
+
+msgid "Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
+msgstr "Alpine paketi, Flatpak salgylanmasy ýa-da toplummy, ýa-da AppImage saýlaň."
+
+msgid "AppImage Could Not Be Opened"
+msgstr "AppImage açılmady"
+
+msgid "AppImages"
+msgstr "AppImage"
+
+msgid "Could not start the AppImage."
+msgstr "AppImage başlap bolmady."
+
+msgid "Another change is running."
+msgstr "Başga üýtgeşme ýerine ýetirilýär."
+
+msgid "Removing AppImage"
+msgstr "AppImage aýrylýar"
+
+msgid "AppImage removed"
+msgstr "AppImage aýryldy"
+
+msgid "There is not enough space to stage this package."
+msgstr "Bu paket üçin ýer ýetarli däl."
+
+msgid "This Flatpak bundle is built for a different architecture."
+msgstr "Bu Flatpak toplummy başga arhitektura üçin gurlan."
+
+msgid "The Flatpak bundle uses an unsupported repository URL."
+msgstr "Bu Flatpak toplummy goldawaýan ammaryň URL-sini ulanýar."
+
+msgid "The Flatpak bundle has no application ID."
+msgstr "Bu Flatpak toplummynda programmasyň ID-si ýok."
