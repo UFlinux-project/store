@@ -54,7 +54,7 @@ pub fn stage(file: &File, path: &Path) -> Result<String> {
         let available = (space.f_bavail as u64).saturating_mul(space.f_frsize as u64);
         if len >= available {
             return Err(Error::unsupported(ufstore_core::mark(
-                "There is not enough space to stage this APK.",
+                "There is not enough space to stage this package.",
             )));
         }
     }

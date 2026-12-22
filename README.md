@@ -89,15 +89,17 @@ a machine with no GTK headers installed.
 
 The web store uses `appstream://COMPONENT` links to open an app overview for
 review. UFLinux desktop defaults select Store as the AppStream handler.
-To review a local `.apk` or `.flatpakref`, choose **Install from File…** in
-the three-dot menu in Store or Manage. You can also open the file from the
-file manager or pass its path to `uflinux-software`.
+To review a local `.apk`, `.flatpakref`, `.flatpak`, or Type 2 `.AppImage`,
+choose **Install from File…** in the three-dot menu in Store or Manage. You
+can also drop the file onto Applications in UFLinux Files or pass its path
+to `uflinux-software`.
 
 Alpine packages use the system installation. A local APK with an unverified
 signature needs separate confirmation and fresh administrator authorization.
 In that case apk resolves dependencies from the installed system. Flatpak
-references use the scope selected in Store and show any repositories the
-installation may add.
+references and bundles use the scope selected in Store and show any
+repositories the installation may add. AppImages are installed for the
+current user and can be opened or removed from **Manage → Installed**.
 
 ## Building and testing
 

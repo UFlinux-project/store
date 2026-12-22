@@ -7,6 +7,7 @@ pub enum Invocation {
     /// Nothing was named: open on Explore, which is what somebody who double-clicks an icon wants.
     Explore,
     Files(Vec<String>),
+    RunAppImage(String),
     /// One application's page, with the page's own button pressed once it is up when `install`
     /// says so. The install goes through the button and not through a second code path, so the
     /// scope preference and the source priority are the ones the person would have got by clicking.
@@ -59,7 +60,8 @@ pub const USAGE: &str = mark(
 Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]
 
 Opens the software store. A component id, or an appstream:// link naming one, opens
-that application's page. Open Alpine .apk and .flatpakref files to review them for installation.
+that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files
+to review them for installation.
 
 Options:
   -h, --help           Show this help
@@ -81,6 +83,12 @@ pub fn parse(arguments: &[String]) -> Invocation {
         return Invocation::Explore;
     };
     match first.as_str() {
+        "--run-appimage" => {
+            return match arguments {
+                [_, id] if crate::appimage::valid_id(id) => Invocation::RunAppImage(id.clone()),
+                _ => Invocation::Reject(tr("An installed AppImage ID is required.")),
+            };
+        }
         "--" => {
             return Invocation::Files(
                 arguments[1..]
@@ -118,8 +126,11 @@ pub fn parse(arguments: &[String]) -> Invocation {
     if !first.starts_with('-')
         && arguments.iter().any(|arg| {
             arg.starts_with("file:")
-                || arg.to_ascii_lowercase().ends_with(".apk")
-                || arg.to_ascii_lowercase().ends_with(".flatpakref")
+                || std::path::Path::new(arg).extension().is_some_and(|ext| {
+                    ["apk", "flatpakref", "flatpak", "appimage"]
+                        .iter()
+                        .any(|suffix| ext.eq_ignore_ascii_case(suffix))
+                })
         })
     {
         return Invocation::Files(arguments.to_vec());
@@ -367,11 +378,27 @@ mod tests {
         assert_eq!(
             parse(&arguments(&[
                 "some package.apk",
-                "file:///tmp/app.flatpakref"
+                "file:///tmp/app.flatpakref",
+                "Local bundle.FLATPAK",
+                "Portable App.AppImage",
             ]))
             .uris("store"),
-            vec!["store", "some package.apk", "file:///tmp/app.flatpakref"]
+            vec![
+                "store",
+                "some package.apk",
+                "file:///tmp/app.flatpakref",
+                "Local bundle.FLATPAK",
+                "Portable App.AppImage",
+            ]
         );
+        assert!(matches!(
+            parse(&arguments(&["Portable App.AppImage"])),
+            Invocation::Files(_)
+        ));
+        assert!(matches!(
+            parse(&arguments(&["--run-appimage", "../other"])),
+            Invocation::Reject(_)
+        ));
     }
 
     #[test]

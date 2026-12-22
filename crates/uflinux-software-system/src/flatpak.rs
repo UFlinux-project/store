@@ -37,6 +37,14 @@ pub fn install_ref(bytes: &[u8], runtime_url: Option<String>, report: Reporter) 
     transaction::install_ref(Scope::System, bytes, runtime_url, steps(report))
 }
 
+pub fn install_bundle(
+    path: &std::path::Path,
+    runtime_url: Option<String>,
+    report: Reporter,
+) -> Result<()> {
+    transaction::install_bundle(Scope::System, path, runtime_url, steps(report))
+}
+
 /// Removes one ref, pruning the dependencies nothing else uses.
 pub fn remove(reference: &str, report: Reporter) -> Result<()> {
     transaction::uninstall(Scope::System, reference, steps(report))

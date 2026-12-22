@@ -481,9 +481,7 @@ impl Store {
             let weak = store.weak.clone();
             *store.keep_subscriptions.borrow_mut() = system.watch(move |progress| {
                 if let Some(store) = weak.upgrade() {
-                    store
-                        .jobs
-                        .system_progress(progress);
+                    store.jobs.system_progress(progress);
                 }
             });
             *store.system.borrow_mut() = system;
@@ -921,7 +919,7 @@ impl Store {
         match position {
             0 | 1 => {
                 let (name, which) = if position == 0 {
-                    self.installed();
+                    self.installed().refresh_appimages();
                     ("installed", Which::Installed)
                 } else {
                     self.updates();
@@ -2273,6 +2271,23 @@ pub fn run(argv: Vec<String>) -> ExitCode {
     app.set_accels_for_action("app.quit", &["<Control>q"]);
 
     app.run_with_args(&argv).into()
+}
+
+pub fn show_appimage_error(message: &str) {
+    if gtk::init().is_err() {
+        return;
+    }
+    let dialog = gtk::AlertDialog::builder()
+        .message(crate::tr("AppImage Could Not Be Opened"))
+        .detail(message)
+        .modal(true)
+        .build();
+    let closing = glib::MainLoop::new(None, false);
+    let finished = closing.clone();
+    dialog.choose(None::<&gtk::Window>, gio::Cancellable::NONE, move |_| {
+        finished.quit()
+    });
+    closing.run();
 }
 
 /// Builds a window, the store behind it, and the arrangement that drops the store when the window

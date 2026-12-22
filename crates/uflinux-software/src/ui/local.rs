@@ -18,6 +18,11 @@ enum Package {
         bytes: Vec<u8>,
         runtime_url: Option<String>,
     },
+    FlatpakBundle {
+        snapshot: tempfile::TempDir,
+        runtime_url: Option<String>,
+    },
+    AppImage(crate::appimage::Review),
 }
 
 struct Review {
@@ -39,9 +44,10 @@ pub fn add_action(store: &Store) {
             .accept_label(crate::tr("Review"))
             .build();
         let packages = gtk::FileFilter::new();
-        packages.set_name(Some(&crate::tr("Alpine packages and Flatpak references")));
-        packages.add_suffix("apk");
-        packages.add_suffix("flatpakref");
+        packages.set_name(Some(&crate::tr("Alpine packages, Flatpaks and AppImages")));
+        for suffix in ["apk", "flatpakref", "flatpak", "appimage"] {
+            packages.add_suffix(suffix);
+        }
         let filters = gio::ListStore::new::<gtk::FileFilter>();
         filters.append(&packages);
         dialog.set_filters(Some(&filters));
@@ -137,7 +143,12 @@ impl Store {
             Some(&review.description),
         );
         dialog.add_response("cancel", &crate::tr("Cancel"));
-        dialog.add_response("install", &crate::tr("Install"));
+        let label = if matches!(&review.package, Package::AppImage(_)) {
+            crate::tr("Install for This User")
+        } else {
+            crate::tr("Install")
+        };
+        dialog.add_response("install", &label);
         dialog.set_close_response("cancel");
         dialog.set_response_appearance("install", adw::ResponseAppearance::Suggested);
         let review = std::cell::RefCell::new(Some(review));
@@ -194,10 +205,11 @@ impl Store {
         let system = self.system.borrow().clone();
         let weak = self.weak.clone();
         let name = review.name.clone();
-        let package = review.component.is_none().then(|| name.clone());
+        let package = matches!(&review.package, Package::Apk { .. }).then(|| name.clone());
         let component = review.component.clone();
         let package_for_refresh = package.clone();
-        let system_scope = package.is_some() || scope == Scope::System;
+        let is_appimage = matches!(&review.package, Package::AppImage(_));
+        let system_scope = !is_appimage && (package.is_some() || scope == Scope::System);
         self.jobs.run_operation(
             &crate::tr("Installing {name}").replace("{name}", &name),
             review.component.clone(),
@@ -238,13 +250,44 @@ impl Store {
                             runtime_url,
                         ))?;
                     }
+                    Package::FlatpakBundle {
+                        snapshot,
+                        runtime_url,
+                    } => {
+                        let path = snapshot.path().join("package.flatpak");
+                        if scope == Scope::User {
+                            super::forward_flatpak(&sink, |progress| {
+                                ufstore_flatpak::transaction::install_bundle(
+                                    scope,
+                                    &path,
+                                    runtime_url,
+                                    progress,
+                                )
+                            })?;
+                        } else {
+                            let file = local::open(&path)?;
+                            super::helper_said(system.install_file(
+                                &file,
+                                "flatpak",
+                                &review.digest,
+                                false,
+                                runtime_url,
+                            ))?;
+                        }
+                    }
+                    Package::AppImage(review) => review.install()?,
                 }
                 Ok(crate::tr("{name} installed").replace("{name}", &name))
             },
             move |ok, message| {
                 let Some(store) = weak.upgrade() else { return };
                 store.toast(&message);
-                if ok {
+                if ok && is_appimage {
+                    if let Some(page) = store.installed.get() {
+                        page.refresh_appimages();
+                    }
+                    store.file_review_finished();
+                } else if ok {
                     let weak = store.weak.clone();
                     store.jobs.run_operation(
                         &crate::tr("Refreshing installed apps"),
@@ -281,6 +324,33 @@ impl Store {
         self.reviewing_file.set(false);
         self.review_next_file();
     }
+}
+
+fn review_runtime(
+    description: &mut String,
+    descriptor: Option<&str>,
+    scope: Scope,
+) -> Option<String> {
+    let descriptor = descriptor?;
+    let url = ufstore_http::Fetch::new()
+        .get(descriptor, None, 1024 * 1024)
+        .ok()
+        .filter(|response| response.is_ok())
+        .and_then(|response| {
+            ufstore_flatpak::transaction::preview_repository(&response.bytes, scope).ok()
+        });
+    if let Some(url) = &url {
+        description.push_str(
+            &crate::tr("\n\nThe install may also add this runtime repository:\n{runtime}")
+                .replace("{runtime}", url),
+        );
+    } else {
+        description.push_str(
+            &crate::tr("\n\nThe runtime repository could not be reviewed:\n{runtime}")
+                .replace("{runtime}", descriptor),
+        );
+    }
+    url
 }
 
 fn inspect(path: PathBuf, scope: Scope) -> Result<Review> {
@@ -337,26 +407,7 @@ fn inspect(path: PathBuf, scope: Scope) -> Result<Review> {
         .replace("{branch}", &info.branch)
         .replace("{location}", &location)
         .replace("{url}", &info.url);
-        let runtime_url = info.runtime_repo.as_ref().and_then(|runtime| {
-            let response = ufstore_http::Fetch::new()
-                .get(runtime, None, 1024 * 1024)
-                .ok()?;
-            if !response.is_ok() {
-                return None;
-            }
-            ufstore_flatpak::transaction::preview_repository(&response.bytes, scope).ok()
-        });
-        if let Some(runtime) = &runtime_url {
-            description.push_str(
-                &crate::tr("\n\nThe install may also add this runtime repository:\n{runtime}")
-                    .replace("{runtime}", runtime),
-            );
-        } else if let Some(runtime) = info.runtime_repo {
-            description.push_str(
-                &crate::tr("\n\nThe runtime repository could not be reviewed:\n{runtime}")
-                    .replace("{runtime}", &runtime),
-            );
-        }
+        let runtime_url = review_runtime(&mut description, info.runtime_repo.as_deref(), scope);
         Ok(Review {
             component: ufstore_core::ComponentId::new(&info.name).map(|id| id.to_string()),
             name: info.name,
@@ -368,9 +419,62 @@ fn inspect(path: PathBuf, scope: Scope) -> Result<Review> {
                 runtime_url,
             },
         })
+    } else if extension.eq_ignore_ascii_case("flatpak") {
+        let file = local::open(&path)?;
+        let snapshot = tempfile::tempdir().map_err(|error| {
+            Error::io(
+                ufstore_core::mark("creating Flatpak review directory"),
+                error,
+            )
+        })?;
+        let target = snapshot.path().join("package.flatpak");
+        let digest = local::stage(&file, &target)?;
+        let info = ufstore_flatpak::transaction::preview_bundle(&target, scope)?;
+        let mut description =
+            crate::tr("Flatpak bundle {id}\nBranch {branch} ({architecture})\nInstall {location}")
+                .replace("{id}", &info.id)
+                .replace("{branch}", &info.branch)
+                .replace("{architecture}", &info.arch)
+                .replace("{location}", &super::row::scope_label(scope));
+        if !info.summary.is_empty() {
+            description.push_str(&format!("\n\n{}", info.summary));
+        }
+        if let Some(origin) = info.origin.as_deref() {
+            description.push_str(
+                &crate::tr("\n\nThe install may add this repository:\n{url}")
+                    .replace("{url}", origin),
+            );
+        }
+        let runtime_url = review_runtime(&mut description, info.runtime_repo.as_deref(), scope);
+        Ok(Review {
+            name: info.name,
+            component: ufstore_core::ComponentId::new(&info.id).map(|id| id.to_string()),
+            description,
+            digest,
+            package: Package::FlatpakBundle {
+                snapshot,
+                runtime_url,
+            },
+        })
+    } else if extension.eq_ignore_ascii_case("appimage") {
+        let review = crate::appimage::inspect(&path)?;
+        let mut description =
+            crate::tr("AppImage for {architecture} · {size}\nInstall for this user")
+                .replace("{architecture}", std::env::consts::ARCH)
+                .replace("{size}", &glib::format_size(review.image.size));
+        if !review.image.summary.is_empty() {
+            description.push_str(&format!("\n\n{}", review.image.summary));
+        }
+        Ok(Review {
+            name: review.image.name.clone(),
+            component: None,
+            description,
+            digest: review.image.id.clone(),
+            package: Package::AppImage(review),
+        })
     } else {
         Err(Error::unsupported(super::mark(
-            "Choose an Alpine .apk or a .flatpakref file.",
+            "Choose an Alpine package, a Flatpak reference or bundle, or an AppImage.",
         )))
     }
 }

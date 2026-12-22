@@ -15,6 +15,7 @@ use gio::Cancellable;
 use libflatpak::Installation;
 use libflatpak::Transaction;
 use libflatpak::prelude::*;
+use std::path::Path;
 
 use ufstore_core::Error;
 use ufstore_core::Result;
@@ -108,7 +109,9 @@ pub fn install_official(remote: &str, triple: &str, progress: ProgressFn) -> Res
 /// Flatpak installation, using the shipped descriptor and its trust settings.
 pub fn ensure_user_official_remote(name: &str) -> Result<()> {
     if !matches!(name, "flathub" | "flatpark") {
-        return Err(Error::unsupported(ufstore_core::mark("Unknown built-in Flatpak source.")));
+        return Err(Error::unsupported(ufstore_core::mark(
+            "Unknown built-in Flatpak source.",
+        )));
     }
     let installation = open(Scope::User)?;
     if !installation
@@ -413,5 +416,127 @@ pub fn install_ref(
     transaction
         .add_install_flatpakref(&glib::Bytes::from(bytes))
         .map_err(|error| Error::parse("Flatpak reference installation", error.message()))?;
+    run(transaction, progress)
+}
+
+struct Bundle {
+    reference: libflatpak::BundleRef,
+    origin: Option<String>,
+    runtime_repo: Option<String>,
+}
+
+fn bundle(file: &gio::File, scope: Scope) -> Result<Bundle> {
+    let reference = libflatpak::BundleRef::new(file)
+        .map_err(|error| Error::parse("Flatpak bundle", error.message()))?;
+    if !reference
+        .arch()
+        .is_some_and(|arch| libflatpak::supported_arches().contains(&arch))
+    {
+        return Err(Error::unsupported(ufstore_core::mark(
+            "This Flatpak bundle is built for a different architecture.",
+        )));
+    }
+    let origin = reference
+        .origin()
+        .filter(|url| !url.is_empty())
+        .map(String::from);
+    let runtime_repo = reference
+        .runtime_repo_url()
+        .filter(|url| !url.is_empty())
+        .map(String::from);
+    if !origin
+        .iter()
+        .chain(&runtime_repo)
+        .all(|url| allowed_ref_url(url, scope))
+    {
+        return Err(Error::unsupported(ufstore_core::mark(
+            "The Flatpak bundle uses an unsupported repository URL.",
+        )));
+    }
+    Ok(Bundle {
+        reference,
+        origin,
+        runtime_repo,
+    })
+}
+
+pub struct BundlePreview {
+    pub id: String,
+    pub name: String,
+    pub summary: String,
+    pub arch: String,
+    pub branch: String,
+    pub origin: Option<String>,
+    pub runtime_repo: Option<String>,
+}
+
+pub fn preview_bundle(path: &Path, scope: Scope) -> Result<BundlePreview> {
+    let Bundle {
+        reference,
+        origin,
+        runtime_repo,
+    } = bundle(&gio::File::for_path(path), scope)?;
+    let id = reference
+        .name()
+        .filter(|name| !name.is_empty())
+        .ok_or_else(|| {
+            Error::unsupported(ufstore_core::mark(
+                "The Flatpak bundle has no application ID.",
+            ))
+        })?
+        .to_string();
+    let metadata = reference
+        .appstream()
+        .and_then(|bytes| crate::appstream::decode_catalogue(&bytes, "bundle").ok())
+        .and_then(|components| {
+            components.into_iter().find(|component| {
+                component.id == id || component.id.strip_suffix(".desktop") == Some(id.as_str())
+            })
+        });
+    let (name, summary) = metadata.map_or_else(
+        || (id.clone(), String::new()),
+        |meta| {
+            (
+                if meta.name.is_empty() {
+                    id.clone()
+                } else {
+                    meta.name
+                },
+                meta.summary,
+            )
+        },
+    );
+    Ok(BundlePreview {
+        id,
+        name,
+        summary,
+        arch: reference.arch().unwrap_or_default().to_string(),
+        branch: reference.branch().unwrap_or_default().to_string(),
+        origin,
+        runtime_repo,
+    })
+}
+
+pub fn install_bundle(
+    scope: Scope,
+    path: &Path,
+    runtime_url: Option<String>,
+    progress: ProgressFn,
+) -> Result<()> {
+    let file = gio::File::for_path(path);
+    let Bundle { runtime_repo, .. } = bundle(&file, scope)?;
+    let installation = open(scope)?;
+    let transaction = new_transaction(&installation)?;
+    transaction.connect_add_new_remote(move |_, reason, _, _, url| {
+        reason == libflatpak::TransactionRemoteReason::RuntimeDeps
+            && runtime_repo.is_some()
+            && allowed_ref_url(url, scope)
+            && runtime_url
+                .as_ref()
+                .is_some_and(|approved| approved.trim_end_matches('/') == url.trim_end_matches('/'))
+    });
+    transaction
+        .add_install_bundle(&file, None)
+        .map_err(|error| Error::parse("Flatpak bundle installation", error.message()))?;
     run(transaction, progress)
 }

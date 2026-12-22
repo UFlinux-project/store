@@ -274,7 +274,7 @@ fn install_file(
         let options: FileOptions = serde_json::from_str(&raw).ok()?;
         if options.digest.len() != 64
             || !options.digest.bytes().all(|byte| byte.is_ascii_hexdigit())
-            || !matches!(options.kind.as_str(), "apk" | "flatpakref")
+            || !matches!(options.kind.as_str(), "apk" | "flatpakref" | "flatpak")
             || (options.unverified && options.kind != "apk")
         {
             return None;
@@ -332,11 +332,24 @@ fn execute_file(options: &FileOptions, file: &std::fs::File, report: &bus::Repor
         return flatpak::install_ref(&bytes, options.runtime_url.clone(), report.clone());
     }
 
-    let stage = tempfile::tempdir()
-        .map_err(|error| Error::io(ufstore_core::mark("creating private APK directory"), error))?;
-    let path = stage.path().join("package.apk");
+    let stage = tempfile::tempdir().map_err(|error| {
+        Error::io(
+            ufstore_core::mark("creating private package directory"),
+            error,
+        )
+    })?;
+    let path = stage.path().join(if options.kind == "flatpak" {
+        "package.flatpak"
+    } else {
+        "package.apk"
+    });
     if local::stage(file, &path)? != options.digest {
-        return Err(Error::unsupported("The APK changed after review."));
+        return Err(Error::unsupported(ufstore_core::mark(
+            "The package changed after review.",
+        )));
+    }
+    if options.kind == "flatpak" {
+        return flatpak::install_bundle(&path, options.runtime_url.clone(), report.clone());
     }
     let trusted = local::verification(&local::executable()?, &path)?;
     if !trusted && !options.unverified {

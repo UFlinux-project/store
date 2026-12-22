@@ -13,6 +13,7 @@
 //!
 //! The window, the pages and the state behind them are in [`ui`].
 
+mod appimage;
 mod cli;
 mod regional;
 mod ui;
@@ -55,6 +56,15 @@ fn main() -> ExitCode {
             eprintln!("uflinux-software: {problem}");
             ExitCode::FAILURE
         }
+        cli::Invocation::RunAppImage(id) => match appimage::run(&id) {
+            Ok(()) => ExitCode::SUCCESS,
+            Err(error) => {
+                let message = error.message_in(tr);
+                eprintln!("uflinux-software: {message}");
+                ui::show_appimage_error(&message);
+                ExitCode::FAILURE
+            }
+        },
         invocation => ui::run(invocation.uris(&program)),
     }
 }
