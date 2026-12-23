@@ -1580,8 +1580,36 @@ impl Store {
                             .any(|id| file.rsplit('/').next() == Some(id.as_str()))
                 })?;
                 let desktop = std::path::Path::new("/").join(path);
-                let app = gio::DesktopAppInfo::from_filename(desktop)?;
-                Some(app.launch(&[], None::<&gio::AppLaunchContext>))
+                let app = gio::DesktopAppInfo::from_filename(&desktop)?;
+                let preferred = || -> Option<gio::DesktopAppInfo> {
+                    if !glib::user_config_dir()
+                        .join("uflinux/graphics.json")
+                        .is_file()
+                    {
+                        return None;
+                    }
+                    let data = std::process::Command::new("/usr/libexec/uflinux-gpu")
+                        .arg("entry")
+                        .arg(desktop.file_name()?)
+                        .arg(&desktop)
+                        .output()
+                        .ok()?;
+                    if !data.status.success() || data.stdout.is_empty() {
+                        return None;
+                    }
+                    let key = glib::KeyFile::new();
+                    key.load_from_data(
+                        std::str::from_utf8(&data.stdout).ok()?,
+                        glib::KeyFileFlags::KEEP_TRANSLATIONS,
+                    )
+                    .ok()?;
+                    gio::DesktopAppInfo::from_keyfile(&key)
+                };
+                Some(
+                    preferred()
+                        .unwrap_or(app)
+                        .launch(&[], None::<&gio::AppLaunchContext>),
+                )
             })
             .await;
             if let Some(store) = weak.upgrade() {

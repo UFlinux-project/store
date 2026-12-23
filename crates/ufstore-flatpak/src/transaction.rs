@@ -2,7 +2,7 @@
 //!
 //! A transaction is libflatpak's whole unit of work: the caller says what should be true
 //! afterwards, and it resolves the runtimes, extensions and dependencies that make that
-//! happen. The store never reimplements that and never shells out to the `flatpak` command:
+//! happen. The store never reimplements that and uses libflatpak for every transaction:
 //! the resolution is the part that is hard to get right and it is the same code either way.
 //!
 //! [`libflatpak::Transaction::run`] is synchronous and emits its signals in the calling
@@ -218,6 +218,33 @@ pub fn launch(scope: Scope, triple: &str) -> Result<()> {
     let name = reference
         .name()
         .ok_or_else(|| Error::parse("flatpak application", "Missing app ID"))?;
+    // libflatpak's launch API cannot set per-process variables. Keep the
+    // selected installation and full ref when using a one-launch override.
+    let installation = if scope == Scope::User {
+        "user"
+    } else {
+        "system"
+    };
+    if glib::user_config_dir()
+        .join("uflinux/graphics.json")
+        .is_file()
+        && let Ok(output) = std::process::Command::new("/usr/libexec/uflinux-gpu")
+            .args(["flatpak", installation, name.as_str()])
+            .output()
+        && output.status.success()
+        && let Ok(flags) = std::str::from_utf8(&output.stdout)
+        && !flags.is_empty()
+        && flags.lines().all(|arg| arg.starts_with("--env="))
+    {
+        let scope_arg = format!("--{installation}");
+        let mut args = vec!["/usr/bin/flatpak", "run", &scope_arg];
+        args.extend(flags.lines());
+        args.push(triple);
+        let argv: Vec<&std::ffi::OsStr> = args.iter().map(std::ffi::OsStr::new).collect();
+        return gio::Subprocess::newv(&argv, gio::SubprocessFlags::NONE)
+            .map(|_| ())
+            .map_err(|error| Error::parse("launching flatpak application", error.message()));
+    }
     open(scope)?
         .launch(
             &name,
