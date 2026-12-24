@@ -65,13 +65,15 @@ impl Change {
         }
     }
 
+    /// The word the repository page puts next to the source. The helper's own JSON keeps the
+    /// English words, which [`Change::word`] reads; only what a person sees goes through `tr`.
     pub fn label(&self) -> String {
         match self {
-            Self::Updated => "updated".to_string(),
-            Self::Unchanged => "unchanged".to_string(),
-            Self::Cached => "from cache".to_string(),
-            Self::Failed => "failed".to_string(),
-            Self::Skipped => "skipped".to_string(),
+            Self::Updated => crate::tr("updated"),
+            Self::Unchanged => crate::tr("unchanged"),
+            Self::Cached => crate::tr("from cache"),
+            Self::Failed => crate::tr("failed"),
+            Self::Skipped => crate::tr("skipped"),
             Self::Unknown(word) => word.clone(),
         }
     }
@@ -143,28 +145,37 @@ impl Report {
     /// question it answers is "is the store reading the repositories I think it is", and a
     /// partial answer to that question is a wrong answer.
     pub fn built_line(&self) -> String {
-        let mut line = format!(
-            "{} entries · {} applications · {} system tools · {} flatpak components · {} installed \
-             · {} with an update · catalogue {} · index {} · {} read · {}",
-            self.entries,
-            self.applications,
-            self.utilities,
-            self.components,
-            self.installed,
-            self.updates,
-            ufstore_catalog::entry::human_bytes(self.catalog_bytes),
-            ufstore_catalog::entry::human_bytes(self.index_bytes),
-            ufstore_catalog::entry::human_bytes(self.downloaded_bytes),
-            human_duration(self.took),
-        );
+        let mut line = crate::tr(
+            "{entries} entries · {applications} applications · {utilities} system tools \
+             · {components} flatpak components · {installed} installed · {updates} with an update \
+             · catalogue {catalogue} · index {index} · {read} read · {took}",
+        )
+        .replace("{entries}", &self.entries.to_string())
+        .replace("{applications}", &self.applications.to_string())
+        .replace("{utilities}", &self.utilities.to_string())
+        .replace("{components}", &self.components.to_string())
+        .replace("{installed}", &self.installed.to_string())
+        .replace("{updates}", &self.updates.to_string())
+        .replace(
+            "{catalogue}",
+            &ufstore_catalog::entry::human_bytes(self.catalog_bytes),
+        )
+        .replace(
+            "{index}",
+            &ufstore_catalog::entry::human_bytes(self.index_bytes),
+        )
+        .replace(
+            "{read}",
+            &ufstore_catalog::entry::human_bytes(self.downloaded_bytes),
+        )
+        .replace("{took}", &human_duration(self.took));
         for source in &self.sources {
-            line = format!(
-                "{line}\n{} · {} · {} records · {}",
-                source.key,
-                source.change.label(),
-                source.records,
-                ufstore_catalog::entry::human_bytes(source.bytes)
-            );
+            let row = crate::tr("{source} · {change} · {records} records · {size}")
+                .replace("{source}", &source.key)
+                .replace("{change}", &source.change.label())
+                .replace("{records}", &source.records.to_string())
+                .replace("{size}", &ufstore_catalog::entry::human_bytes(source.bytes));
+            line = format!("{line}\n{row}");
             if let (Some(url), true) = (source.url.as_deref(), source.change.is_problem()) {
                 line = format!("{line} · {url}");
             }
