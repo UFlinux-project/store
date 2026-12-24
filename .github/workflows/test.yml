@@ -18,12 +18,26 @@ jobs:
       # lists for the crates that do not link GTK: `openssl-dev` and `pkgconf`
       # because ufstore-apk and ufstore-http build on openssl-sys, `git` because
       # cargo falls back to it for any registry operation that is not the sparse
-      # index, and `diffutils` because `diff` is not in the container.
+      # index, `wget` because the container has only busybox, and `diffutils`
+      # because `diff` is not in the container either.
       # `glib-dev` and `flatpak-dev` because the catalog builder is a default
       # member and resolves flatpak runtimes through ufstore-flatpak, which links
       # libflatpak: only the GTK and libadwaita widgets stay out of the test set.
-      - run: apk add --no-cache build-base rust cargo rustfmt git diffutils openssl-dev pkgconf glib-dev flatpak-dev
+      - run: apk add --no-cache build-base rust cargo rustfmt git diffutils wget openssl-dev pkgconf glib-dev flatpak-dev
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      # The two APKv3 tests ask the client to write with `--compression zstd:9`.
+      # That level is a UFLinux client feature, and Alpine's own apk answers it with
+      # "invalid argument for option 'compression'", so the container's stock
+      # /sbin/apk is the wrong tool for them. The released distribution ships the
+      # static client a person running this store actually has; `UFLINUX_TEST_APK`
+      # is how the crate is told to use it instead of the one in the image.
+      - name: Take the package client from the released distribution
+        run: |
+          set -eu
+          wget -q -O "$RUNNER_TEMP/apk.static" \
+            https://github.com/UFlinux-project/uflinux/releases/latest/download/apk.static-x86_64
+          chmod +x "$RUNNER_TEMP/apk.static"
+          echo "UFLINUX_TEST_APK=$RUNNER_TEMP/apk.static" >> "$GITHUB_ENV"
       - name: Formatting
         # The contributing docs require `cargo fmt --all` before committing; this
         # is the step that makes that enforceable.
