@@ -335,9 +335,10 @@ impl ApplicationPage {
         visible.offerings.retain(|offer| {
             let target = store.install_target(offer);
             target.scope == offer.scope
-                || !entry.offerings.iter().any(|other| {
-                    other.origin == target.origin && target.same_installation(other)
-                })
+                || !entry
+                    .offerings
+                    .iter()
+                    .any(|other| other.origin == target.origin && target.same_installation(other))
         });
         let entry = &visible;
         let same = self.showing(entry.id.as_str());
@@ -392,9 +393,10 @@ impl ApplicationPage {
             .map(|offer| source_label(&store.install_target(offer)))
             .collect();
         if self.labels.n_items() as usize != labels.len()
-            || labels.iter().enumerate().any(|(i, label)| {
-                self.labels.string(i as u32).as_deref() != Some(label.as_str())
-            })
+            || labels
+                .iter()
+                .enumerate()
+                .any(|(i, label)| self.labels.string(i as u32).as_deref() != Some(label.as_str()))
         {
             self.labels.splice(
                 0,
