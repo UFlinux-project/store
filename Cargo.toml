@@ -22,9 +22,11 @@ members = [
 	"crates/uflinux-software-system",
 ]
 
-# `ufstore-flatpak` links libflatpak, which is GLib, so it stays out with the
-# binaries. `uflinux-software-refresh` is a binary but needs no GLib at all - it
-# only fetches, parses and writes - so it stays in, and so does its test suite.
+# `ufstore-flatpak` links libflatpak, which is GLib, so it stays out of the test
+# set on its own. `uflinux-software-refresh` is a binary that stays in with its
+# test suite because nothing it tests needs a display, even though it reaches
+# flatpak runtimes through ufstore-flatpak and so needs the GLib and libflatpak
+# development headers that its Actions job installs.
 default-members = [
 	"crates/ufstore-core",
 	"crates/ufstore-http",

@@ -19,7 +19,10 @@ jobs:
       # because ufstore-apk and ufstore-http build on openssl-sys, `git` because
       # cargo falls back to it for any registry operation that is not the sparse
       # index, and `diffutils` because `diff` is not in the container.
-      - run: apk add --no-cache build-base rust cargo rustfmt git diffutils openssl-dev pkgconf
+      # `glib-dev` and `flatpak-dev` because the catalog builder is a default
+      # member and resolves flatpak runtimes through ufstore-flatpak, which links
+      # libflatpak: only the GTK and libadwaita widgets stay out of the test set.
+      - run: apk add --no-cache build-base rust cargo rustfmt git diffutils openssl-dev pkgconf glib-dev flatpak-dev
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: Formatting
         # The contributing docs require `cargo fmt --all` before committing; this
