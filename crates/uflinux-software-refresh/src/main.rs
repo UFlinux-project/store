@@ -550,15 +550,48 @@ fn announce_only_new_offers_across_partial_checks() {
     assert!(seen.reconcile(&both, all()));
 }
 
+/// The body of the update notification, in the language the refresh runs in. The
+/// catalogue picks the plural form and the number goes in afterwards, because a language
+/// with three of them cannot be served by choosing an English sentence and pasting a
+/// digit into it.
+fn update_notice(updates: usize) -> String {
+    if updates == 1 {
+        tr(mark("1 update is available"))
+    } else {
+        trn(
+            "{count} update is available",
+            "{count} updates are available",
+            updates,
+        )
+        .replace(
+            "{count}",
+            &ufstore_catalog::regional::number(updates as f64, 0),
+        )
+    }
+}
+
+/// The catalogue the software centre answers in is the one `tr` below looks up: the refresh
+/// runs as the user, from a timer, with the user's locale, and its notification is the
+/// centre's own news.
+fn trn(one: &str, many: &str, count: usize) -> String {
+    gettextrs::dngettext(
+        "uflinux-software",
+        one,
+        many,
+        u32::try_from(count).unwrap_or(u32::MAX),
+    )
+}
+
+/// Flags a sentence this program translates when it builds the notification.
+const fn mark(text: &str) -> &str {
+    text
+}
+
 fn notify_updates(updates: usize) -> Result<(), gio::glib::Error> {
     use gio::prelude::*;
 
     let connection = gio::bus_get_sync(gio::BusType::Session, None::<&gio::Cancellable>)?;
-    let body = if updates == 1 {
-        "1 update is available".into()
-    } else {
-        format!("{updates} updates are available")
-    };
+    let body = update_notice(updates);
     let hints =
         std::collections::HashMap::from([("desktop-entry", "org.uflinux.Software".to_variant())]);
     connection.call_sync(
@@ -571,7 +604,7 @@ fn notify_updates(updates: usize) -> Result<(), gio::glib::Error> {
                 "Store",
                 0u32,
                 "org.uflinux.Software",
-                "Software updates",
+                &tr(mark("Software updates")),
                 body,
                 Vec::<String>::new(),
                 hints,

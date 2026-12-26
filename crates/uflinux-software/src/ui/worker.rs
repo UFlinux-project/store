@@ -476,7 +476,7 @@ impl Serving {
             // Keep the last complete generation across a failed refresh.
             self.problem = next
                 .problem
-                .or_else(|| Some("Catalogue unavailable".into()));
+                .or_else(|| Some(crate::tr(crate::ui::mark("Catalogue unavailable"))));
         }
     }
 
@@ -502,7 +502,7 @@ impl Serving {
                 Some(
                     self.problem
                         .clone()
-                        .unwrap_or_else(|| "the catalogue has not been built yet".to_string()),
+                        .unwrap_or_else(|| crate::tr("The catalogue has not been built yet")),
                 ),
             );
         };
@@ -1290,7 +1290,7 @@ mod tests {
         assert!(rows.is_empty() && total == 0);
         assert_eq!(
             problem.as_deref(),
-            Some("the catalogue has not been built yet"),
+            Some("The catalogue has not been built yet"),
             "the first thing a fresh install sees has to say what fixes it"
         );
     }
