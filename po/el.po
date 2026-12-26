@@ -15,6 +15,17 @@ msgstr ""
 msgid "Reading Flatpak sources"
 msgstr "Ανάγνωση πηγών Flatpak"
 
+msgid "1 update is available"
+msgstr "1 ενημέρωση είναι διαθέσιμη"
+
+msgid "{count} update is available"
+msgid_plural "{count} updates are available"
+msgstr[0] "Ε"
+msgstr[1] "ί"
+
+msgid "Software updates"
+msgstr "Ενημερώσεις λογισμικού"
+
 msgid "Building the search index"
 msgstr "Δημιουργία ευρετηρίου αναζήτησης"
 
@@ -97,6 +108,12 @@ msgstr "Μη έγκυρο αίτημα αρχείου εγκατάστασης."
 msgid "The Flatpak reference changed after review."
 msgstr "Η αναφορά Flatpak άλλαξε μετά τον έλεγχο."
 
+msgid "creating private package directory"
+msgstr "δημιουργία ιδιωτικού καταλόγου πακέτων"
+
+msgid "The package changed after review."
+msgstr "Το πακέτο άλλαξε μετά την αναθεώρηση."
+
 msgid "Alpine could not verify the package signature."
 msgstr "Το Alpine δεν μπόρεσε να επαληθεύσει την υπογραφή του πακέτου."
 
@@ -109,19 +126,93 @@ msgstr ""
 msgid "The store's worker stopped while the job was running."
 msgstr "Η διεργασία του καταστήματος σταμάτησε ενώ η εργασία εκτελούνταν."
 
-#, rust-format
+msgid "Choose a valid Type 2 AppImage."
+msgstr "Επιλέξτε ένα έγκυρο AppImage Τύπου 2."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "Αυτό το AppImage είναι χτισμένο για διαφορετική αρχιτεκτονική."
+
+msgid "reading AppImage size"
+msgstr "ανάγνωση του μεγέθους του AppImage"
+
+msgid "reading AppImage header"
+msgstr "ανάγνωση της κεφαλίδας του AppImage"
+
+msgid "creating AppImage directory"
+msgstr "δημιουργία καταλόγου του AppImage"
+
+msgid "creating AppImage review directory"
+msgstr "δημιουργία καταλόγου αναθεώρησης του AppImage"
+
+msgid "reading AppImage contents"
+msgstr "ανάγνωση του περιεχομένου του AppImage"
+
+msgid "This AppImage has no AppRun entry point."
+msgstr "Αυτό το AppImage δεν έχει σημείο εισόδου AppRun."
+
+msgid "installing AppImage"
+msgstr "εγκατάσταση του AppImage"
+
+msgid "removing AppImage"
+msgstr "κατάργηση του AppImage"
+
+msgid "finding AppImage"
+msgstr "αναζήτηση του AppImage"
+
+msgid "starting AppImage"
+msgstr "εκκίνηση του AppImage"
+
+msgid "reading AppImage output"
+msgstr "ανάγνωση της εξόδου του AppImage"
+
+msgid "running AppImage"
+msgstr "εκτέλεση του AppImage"
+
+msgid "The AppImage exited with an error."
+msgstr "Το AppImage τερματίστηκε με σφάλμα."
+
+msgid ""
+"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming "
+"one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage "
+"files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+msgstr ""
+"Χρήση: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Ανοίγει το κατάστημα λογισμικού. Ένα αναγνωριστικό συστατικού, ή ένας "
+"σύνδεσμος\n"
+"appstream:// που ονομάζει ένα, ανοίγει τη σελίδα της εφαρμογής. Ανοίξτε "
+"αρχεία .apk,\n"
+".flatpakref, .flatpak ή .AppImage για αναθεώρηση εγκατάστασης.\n"
+"\n"
+"Επιλογές:\n"
+"  -h, --help           Εμφάνιση αυτής της βοήθειας\n"
+"  -V, --version        Εμφάνιση της έκδοσης\n"
+"      --show ID        Άνοιγμα της σελίδας μιας εφαρμογής\n"
+"      --install ID     Άνοιγμα της σελίδας και εγκατάσταση της εφαρμογής\n"
+
+msgid "An installed AppImage ID is required."
+msgstr "Απαιτείται αναγνωριστικό εγκατεστημένου AppImage"
+
 msgid "This store shows one application at a time, so {list} was left closed."
 msgstr ""
 "Αυτό το κατάστημα εμφανίζει μία εφαρμογή κάθε φορά, οπότε η λίστα {list} "
 "παρέμεινε κλειστή."
 
-#, rust-format
 msgid "{word} is not an option this store has; --help lists the ones it does."
 msgstr ""
 "Το {word} δεν είναι διαθέσιμη επιλογή σε αυτό το κατάστημα· το --help "
 "παραθέτει τις διαθέσιμες επιλογές."
 
-#, rust-format
 msgid ""
 "{flag} names an application and needs one after it, as in {flag} "
 "org.gimp.GIMP."
@@ -129,11 +220,9 @@ msgstr ""
 "Το {flag} καθορίζει μια εφαρμογή και πρέπει να ακολουθείται από μία, όπως "
 "στο {flag} org.gimp.GIMP."
 
-#, rust-format
 msgid "the server answered {status}"
 msgstr "ο διακομιστής απάντησε {status}"
 
-#, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "έστειλε {type} αντί για εικόνα"
 
@@ -149,7 +238,6 @@ msgstr "εγγραφή γραφικών"
 msgid "publishing artwork"
 msgstr "δημοσίευση γραφικών"
 
-#, rust-format
 msgid "Estimated download including dependencies: {size}"
 msgstr "Εκτιμώμενο μέγεθος λήψης συμπεριλαμβανομένων των εξαρτήσεων: {size}"
 
@@ -159,11 +247,9 @@ msgstr "Εργασίες"
 msgid "Loading catalogue"
 msgstr "Φόρτωση καταλόγου"
 
-#, rust-format
 msgid "Tasks · {title} · {percent}%"
 msgstr "Εργασίες · {title} · {percent}%"
 
-#, rust-format
 msgid "Tasks · {title}"
 msgstr "Εργασίες · {title}"
 
@@ -263,6 +349,9 @@ msgstr "Εγκατάσταση από αρχείο"
 msgid "Review"
 msgstr "Εξέταση"
 
+msgid "Alpine packages, Flatpaks and AppImages"
+msgstr "πακέτα Alpine, Flatpak και AppImage"
+
 msgid "This AppStream link does not identify an application."
 msgstr "Αυτός ο σύνδεσμος AppStream δεν ταυτοποιεί μια εφαρμογή."
 
@@ -279,13 +368,15 @@ msgstr "Το αρχείο δεν μπόρεσε να ανοιχτεί"
 msgid "Close"
 msgstr "Κλείσιμο"
 
-#, rust-format
 msgid "Install {name}?"
 msgstr "Εγκατάσταση του {name};"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cancel"
 msgstr "Ακύρωση"
+
+msgid "Install for This User"
+msgstr "Εγκατάσταση για αυτόν τον χρήστη"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Install"
@@ -311,7 +402,6 @@ msgstr ""
 "Μια άλλη αλλαγή εκτελείται. Δοκιμάστε να ανοίξετε ξανά το αρχείο όταν "
 "ολοκληρωθεί."
 
-#, rust-format
 msgid "Installing {name}"
 msgstr "Εγκατάσταση του {name}"
 
@@ -319,7 +409,6 @@ msgstr "Εγκατάσταση του {name}"
 msgid "Installing"
 msgstr "Εγκατάσταση"
 
-#, rust-format
 msgid "{name} installed"
 msgstr "Το {name} εγκαταστάθηκε"
 
@@ -329,17 +418,38 @@ msgstr "Ανανέωση εγκατεστημένων εφαρμογών"
 msgid "Finishing…"
 msgstr "Ολοκλήρωση…"
 
+msgid ""
+"\n"
+"\n"
+"The install may also add this runtime repository:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Η εγκατάσταση μπορεί επίσης να προσθέσει αυτό το αποθετήριο περιβάλλοντος "
+"εκτέλεσης:\n"
+"{runtime}"
+
+msgid ""
+"\n"
+"\n"
+"The runtime repository could not be reviewed:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Δεν ήταν δυνατός ο έλεγχος του αποθετηρίου περιβάλλοντος εκτέλεσης:\n"
+"{runtime}"
+
 msgid "creating APK review directory"
 msgstr "δημιουργία φακέλου ελέγχου APK"
 
 msgid "reading Alpine architecture"
 msgstr "ανάγνωση αρχιτεκτονικής Alpine"
 
-#, rust-format
 msgid "This APK is built for {architecture}."
 msgstr "Αυτό το APK έχει δημιουργηθεί για την αρχιτεκτονική {architecture}."
 
-#, rust-format
 msgid ""
 "Alpine package {version} ({architecture})\n"
 "Install for all users\n"
@@ -351,7 +461,6 @@ msgstr ""
 "\n"
 "{summary}"
 
-#, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
 "Install {location}\n"
@@ -365,30 +474,39 @@ msgstr ""
 "Η εγκατάσταση μπορεί να προσθέσει αυτό το αποθετήριο:\n"
 "{url}"
 
-#, rust-format
-msgid ""
-"\n"
-"\n"
-"The install may also add this runtime repository:\n"
-"{runtime}"
-msgstr ""
-"\n"
-"\n"
-"Η εγκατάσταση μπορεί επίσης να προσθέσει αυτό το αποθετήριο περιβάλλοντος "
-"εκτέλεσης:\n"
-"{runtime}"
+msgid "creating Flatpak review directory"
+msgstr "δημιουργία καταλόγου επανεξέτασης Flatpak"
 
-#, rust-format
+msgid ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"Install {location}"
+msgstr ""
+"δέσμη Flatpak {id}\n"
+"Κλάδος {branch} ({architecture})\n"
+"Εγκατάσταση {location}"
+
 msgid ""
 "\n"
 "\n"
-"The runtime repository could not be reviewed:\n"
-"{runtime}"
+"The install may add this repository:\n"
+"{url}"
 msgstr ""
 "\n"
 "\n"
-"Δεν ήταν δυνατός ο έλεγχος του αποθετηρίου περιβάλλοντος εκτέλεσης:\n"
-"{runtime}"
+"Η εγκατάσταση μπορεί να προσθέσει αυτό το αποθετήριο:\n"
+"{url}"
+
+msgid ""
+"AppImage for {architecture} · {size}\n"
+"Install for this user"
+msgstr ""
+"AppImage για {architecture} · {size}\n"
+"Εγκατάσταση για αυτόν τον χρήστη"
+
+msgid ""
+"Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
+msgstr "Επιλέξτε πακέτο Alpine, αναφορά ή δέσμη Flatpak, ή AppImage."
 
 msgid "Toggle Sidebar"
 msgstr "Εναλλαγή πλαϊνής ράχης"
@@ -430,7 +548,6 @@ msgstr ""
 msgid "Retry"
 msgstr "Νέα προσπάθεια"
 
-#, rust-format
 msgid ""
 "The preferences file could not be read, so the defaults are in use: {reason}"
 msgstr ""
@@ -448,7 +565,6 @@ msgstr ""
 "Αυτή η εφαρμογή είναι ήδη εγκατεστημένη ή δεν είναι διαθέσιμη από τις "
 "ρυθμισμένες πηγές."
 
-#, rust-format
 msgid "No application named {name} is known to this catalogue."
 msgstr "Δεν υπάρχει εφαρμογή με το όνομα {name} σε αυτόν τον κατάλογο."
 
@@ -480,11 +596,9 @@ msgid "Search Results"
 msgstr "Αποτελέσματα αναζήτησης"
 
 # Matched against installed GNOME translation catalogs.
-#, rust-format
 msgid "Remove {name}?"
 msgstr "Να αφαιρεθεί το {name};"
 
-#, rust-format
 msgid "Remove {name} from {source}? Other installed copies will be kept."
 msgstr ""
 "Να αφαιρεθεί το {name} από το {source}; Τα άλλα εγκατεστημένα αντίγραφα θα "
@@ -498,29 +612,27 @@ msgid "Another change is still running."
 msgstr "Μια άλλη αλλαγή εκτελείται ακόμα."
 
 msgid "Add this Flatpak source for your user account before installing."
-msgstr "Προσθέστε αυτή την πηγή Flatpak στον λογαριασμό χρήστη σας πριν την εγκατάσταση."
+msgstr ""
+"Προσθέστε αυτή την πηγή Flatpak στον λογαριασμό χρήστη σας πριν την "
+"εγκατάσταση."
 
 msgid "Updating everything"
 msgstr "Ενημέρωση όλων"
 
-#, rust-format
 msgid "Packages: {reason}"
 msgstr "Πακέτα: {reason}"
 
-#, rust-format
 msgid "System Flatpak: {reason}"
 msgstr "Flatpak συστήματος: {reason}"
 
 msgid "no flatpak applications to update"
 msgstr "δεν υπάρχουν εφαρμογές Flatpak για ενημέρωση"
 
-#, rust-format
 msgid "{count} flatpak application updated"
 msgid_plural "{count} flatpak applications updated"
 msgstr[0] "ενημερώθηκε {count} εφαρμογή Flatpak"
 msgstr[1] "ενημερώθηκαν {count} εφαρμογές Flatpak"
 
-#, rust-format
 msgid "flatpak: {reason}"
 msgstr "flatpak: {reason}"
 
@@ -530,31 +642,24 @@ msgstr "Κάτι άλλο εκτελείται ακόμα."
 msgid "Refreshing the catalogue"
 msgstr "Ανανέωση του καταλόγου"
 
-#, rust-format
 msgid "Adding {url}"
 msgstr "Προσθήκη {url}"
 
-#, rust-format
 msgid "{words} · refresh the catalogue to see what it offers"
 msgstr "{words} · ανανεώστε τον κατάλογο για να δείτε τι προσφέρει"
 
-#, rust-format
 msgid "{url} added to your own installation"
 msgstr "Το {url} προστέθηκε στην προσωπική σας εγκατάσταση"
 
-#, rust-format
 msgid "Removing {name}"
 msgstr "Αφαίρεση {name}"
 
-#, rust-format
 msgid "{name} removed from your own installation"
 msgstr "Το {name} αφαιρέθηκε από την προσωπική σας εγκατάσταση"
 
-#, rust-format
 msgid "Enabling {url}"
 msgstr "Ενεργοποίηση {url}"
 
-#, rust-format
 msgid "Disabling {url}"
 msgstr "Απενεργοποίηση {url}"
 
@@ -567,7 +672,6 @@ msgstr "Ο σύνδεσμος αντιγράφηκε"
 msgid "No launcher was found for this Alpine package."
 msgstr "Δεν βρέθηκε εκκινητής για αυτό το πακέτο Alpine."
 
-#, rust-format
 msgid ""
 "{apps} apps · {packages} packages · {installed} installed · {updates} "
 "updates\n"
@@ -577,7 +681,6 @@ msgstr ""
 "ενημερώσεις\n"
 "{size} στον δίσκο"
 
-#, rust-format
 msgid "Catalog updated {date} at {time}"
 msgstr "Ο κατάλογος ενημερώθηκε στις {time} στις {date}"
 
@@ -626,45 +729,38 @@ msgstr "Ενημέρωση"
 msgid "Removing"
 msgstr "Αφαίρεση"
 
-#, rust-format
 msgid "Installing {name} for this user only"
 msgstr "Εγκατάσταση του {name} μόνο για αυτόν τον χρήστη"
 
-#, rust-format
 msgid "Updating {name}"
 msgstr "Ενημέρωση του {name}"
 
-#, rust-format
 msgid "Updating {name} for this user only"
 msgstr "Ενημέρωση του {name} μόνο για αυτόν τον χρήστη"
 
-#, rust-format
 msgid "Removing {name} for this user only"
 msgstr "Αφαίρεση του {name} μόνο για αυτόν τον χρήστη"
 
-#, rust-format
 msgid "{name} installed for this user only"
 msgstr "Το {name} εγκαταστάθηκε μόνο για αυτόν τον χρήστη"
 
-#, rust-format
 msgid "{name} updated"
 msgstr "Το {name} ενημερώθηκε"
 
-#, rust-format
 msgid "{name} updated for this user only"
 msgstr "Το {name} ενημερώθηκε μόνο για αυτόν τον χρήστη"
 
-#, rust-format
 msgid "{name} removed"
 msgstr "Το {name} αφαιρέθηκε"
 
-#, rust-format
 msgid "{name} removed for this user only"
 msgstr "Το {name} αφαιρέθηκε μόνο για αυτόν τον χρήστη"
 
-#, rust-format
 msgid "The catalogue could not be updated. {reason}"
 msgstr "Δεν ήταν δυνατή η ενημέρωση του καταλόγου. {reason}"
+
+msgid "AppImage Could Not Be Opened"
+msgstr "Δεν ήταν δυνατό το άνοιγμα του AppImage"
 
 msgid ""
 "One place for applications and system tools, whether they come from apk "
@@ -784,6 +880,9 @@ msgstr "Δεν υπάρχουν διαθέσιμες εφαρμογές"
 msgid "Refresh the catalogue or check your repositories in Manage."
 msgstr "Ανανεώστε τον κατάλογο ή ελέγξτε τα αποθετήρια σας στη Διαχείριση."
 
+msgid "AppImages"
+msgstr "AppImage"
+
 msgid "Nothing installed yet"
 msgstr "Δεν έχει εγκατασταθεί κάτι ακόμα"
 
@@ -793,6 +892,18 @@ msgid ""
 msgstr ""
 "Οι εφαρμογές που εγκαθιστάτε θα εμφανίζονται εδώ, με την έκδοση που υπάρχει "
 "στον υπολογιστή."
+
+msgid "Could not start the AppImage."
+msgstr "Δεν ήταν δυνατή η εκκίνηση του AppImage."
+
+msgid "Another change is running."
+msgstr "Μια άλλη αλλαγή εκτελείται."
+
+msgid "Removing AppImage"
+msgstr "Αφαίρεση AppImage"
+
+msgid "AppImage removed"
+msgstr "Το AppImage αφαιρέθηκε"
 
 msgid "No Results Found"
 msgstr "Δεν βρέθηκαν αποτελέσματα"
@@ -820,25 +931,21 @@ msgstr "Έλεγχος για ενημερώσεις για τη δημιουρ�
 msgid "Press the button below to build it."
 msgstr "Πατήστε το παρακάτω κουμπί για να τον δημιουργήσετε."
 
-#, rust-format
 msgid "{count} result"
 msgid_plural "{count} results"
 msgstr[0] "{count} αποτέλεσμα"
 msgstr[1] "{count} αποτελέσματα"
 
-#, rust-format
 msgid "{count} installed app"
 msgid_plural "{count} installed apps"
 msgstr[0] "{count} εγκατεστημένη εφαρμογή"
 msgstr[1] "{count} εγκατεστημένες εφαρμογές"
 
-#, rust-format
 msgid "{count} update"
 msgid_plural "{count} updates"
 msgstr[0] "{count} ενημέρωση"
 msgstr[1] "{count} ενημερώσεις"
 
-#, rust-format
 msgid "Showing {shown} of {total}"
 msgstr "Εμφάνιση {shown} από {total}"
 
@@ -889,7 +996,6 @@ msgstr "Διαχειρίζεται από UFlinux · ενεργό"
 msgid "Managed by UFlinux · off"
 msgstr "Διαχειρίζεται από UFlinux · ανενεργό"
 
-#, rust-format
 msgid "{key} · {origin} · managed by the system"
 msgstr "{key} · {origin} · διαχειρίζεται από το σύστημα"
 
@@ -924,24 +1030,48 @@ msgstr "Δεν επιβεβαιώθηκαν ενημερώσεις"
 msgid "Nothing to update"
 msgstr "Καμία ενημέρωση προς εγκατάσταση"
 
-#, rust-format
 msgid "{updates} · {size} to download"
 msgstr "{updates} · {size} για λήψη"
 
-#, rust-format
 msgid "{base} · {sources} did not answer"
 msgstr "{base} · {sources} δεν απάντησαν"
 
-#, rust-format
+msgid "updated"
+msgstr "ενημερώθηκε"
+
+msgid "unchanged"
+msgstr "χωρίς αλλαγή"
+
+msgid "from cache"
+msgstr "από την προσωρινή μνήμη"
+
+msgid "failed"
+msgstr "απέτυχε"
+
+msgid "skipped"
+msgstr "παρελείφθηκε"
+
 msgid "{entries} entries · {updates} with an update · {size} read · {took}"
 msgstr ""
 "{entries} εγγραφές · {updates} με διαθέσιμη ενημέρωση · {size} αναγνώστηκαν "
 "· {took}"
 
+msgid ""
+"{entries} entries · {applications} applications · {utilities} system tools · "
+"{components} flatpak components · {installed} installed · {updates} with an "
+"update · catalogue {catalogue} · index {index} · {read} read · {took}"
+msgstr ""
+"{entries} εγγραφές · {applications} εφαρμογές · {utilities} εργαλεία "
+"συστήματος · {components} στοιχεία Flatpak · {installed} εγκατεστημένες · "
+"{updates} με διαθέσιμη ενημέρωση · κατάλογος {catalogue} · ευρετήριο {index} "
+"· {read} αναγνώστηκαν · {took}"
+
+msgid "{source} · {change} · {records} records · {size}"
+msgstr "{source} · {change} · {records} εγγραφές · {size}"
+
 msgid "Refresh failed"
 msgstr "Η ανανέωση απέτυχε"
 
-#, rust-format
 msgid ""
 "the refresh helper is not installed at {path}, so the catalogue cannot be "
 "rebuilt"
@@ -958,32 +1088,28 @@ msgstr "ανάγνωση αναφοράς ανανέωσης"
 msgid "waiting for the refresh helper"
 msgstr "αναμονή για το βοηθητικό πρόγραμμα ανανέωσης"
 
-#, rust-format
 msgid "the refresh helper exited with {status}"
 msgstr "το βοηθητικό πρόγραμμα ανανέωσης τερματίστηκε με {status}"
 
-#, rust-format
 msgid "{error}; the first 200 bytes were: {bytes}"
 msgstr "{error}· τα πρώτα 200 byte ήταν: {bytes}"
 
-#, rust-format
 msgid "version {version} · {size} to download · {origin}"
 msgstr "έκδοση {version} · {size} για λήψη · {origin}"
 
-#, rust-format
 msgid ""
 "version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
 "add to the download."
-msgstr "έκδοση {version} · {size} για την εφαρμογή · {origin} · {scope}. Οι χρόνοι εκτέλεσης μπορεί να αυξήσουν τη λήψη."
+msgstr ""
+"έκδοση {version} · {size} για την εφαρμογή · {origin} · {scope}. Οι χρόνοι "
+"εκτέλεσης μπορεί να αυξήσουν τη λήψη."
 
-#, rust-format
 msgid ""
 "version {installed} installed{installation} · {available} available · {size}"
 msgstr ""
 "έκδοση {installed} εγκατεστημένη{installation} · {available} διαθέσιμη · "
 "{size}"
 
-#, rust-format
 msgid "version {installed} installed{installation} · {size} on disk"
 msgstr "έκδοση {installed} εγκατεστημένη{installation} · {size} στον δίσκο"
 
@@ -1003,7 +1129,6 @@ msgstr "μόνο για αυτόν τον χρήστη"
 msgid "Search applications"
 msgstr "Αναζήτηση εφαρμογών"
 
-#, rust-format
 msgid ""
 "cannot reach the privileged helper ({reason}), so nothing can be installed"
 msgstr ""
@@ -1025,13 +1150,11 @@ msgstr "το βοηθητικό πρόγραμμα δεν έδωσε λόγο"
 msgid "no system flatpak applications to update"
 msgstr "δεν υπάρχουν εφαρμογές Flatpak συστήματος για ενημέρωση"
 
-#, rust-format
 msgid "{count} system flatpak application updated"
 msgid_plural "{count} system flatpak applications updated"
 msgstr[0] "ενημερώθηκε {count} εφαρμογή Flatpak συστήματος"
 msgstr[1] "ενημερώθηκαν {count} εφαρμογές Flatpak συστήματος"
 
-#, rust-format
 msgid ""
 "{bus} is not on the system bus: install uflinux-software-system to make "
 "changes"
@@ -1041,6 +1164,19 @@ msgstr ""
 
 msgid "the authentication was declined, so nothing was changed"
 msgstr "η πιστοποίηση απορρίφθηκε, οπότε δεν άλλαξε τίποτα"
+
+msgid "Catalogue unavailable"
+msgstr "Ο κατάλογος δεν είναι διαθέσιμος"
+
+msgid "{count} copy to update"
+msgid_plural "{count} copies to update"
+msgstr[0] "{count} αντίγραφο προς ενημέρωση"
+msgstr[1] "{count} αντίγραφα προς ενημέρωση"
+
+msgid "{count} installed copy"
+msgid_plural "{count} installed copies"
+msgstr[0] "{count} εγκατεστημένο αντίγραφο"
+msgstr[1] "{count} εγκατεστημένα αντίγραφα"
 
 msgid "running apk"
 msgstr "εκτέλεση του apk"
@@ -1053,6 +1189,9 @@ msgstr "ανάγνωση πληροφοριών αρχείου"
 
 msgid "creating package snapshot"
 msgstr "δημιουργία στιγμιότυπου πακέτων"
+
+msgid "There is not enough space to stage this package."
+msgstr "Δεν υπάρχει αρκετός χώρος για την προετοιμασία αυτού του πακέτου."
 
 msgid "reading package bytes"
 msgstr "ανάγνωση byte πακέτου"
@@ -1102,7 +1241,6 @@ msgstr "Αυτή η λειτουργία δεν είναι εξουσιοδοτ�
 msgid "Another transaction is still running."
 msgstr "Μια άλλη συναλλαγή εκτελείται ακόμα."
 
-#, rust-format
 msgid "No such {what}."
 msgstr "Δεν υπάρχει {what}."
 
@@ -1132,11 +1270,22 @@ msgstr "Άγνωστη ενσωματωμένη πηγή Flatpak."
 
 msgid ""
 "The personal Flatpak source is disabled or differs from the shipped source."
-msgstr "Η προσωπική πηγή Flatpak είναι απενεργοποιημένη ή διαφέρει από την πηγή που διανεμήθηκε."
+msgstr ""
+"Η προσωπική πηγή Flatpak είναι απενεργοποιημένη ή διαφέρει από την πηγή που "
+"διανεμήθηκε."
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr ""
 "Η αναφορά Flatpak χρησιμοποιεί μη υποστηριζόμενη διεύθυνση URL αποθετηρίου."
+
+msgid "This Flatpak bundle is built for a different architecture."
+msgstr "Αυτή η δέσμη Flatpak είναι χτισμένη για διαφορετική αρχιτεκτονική."
+
+msgid "The Flatpak bundle uses an unsupported repository URL."
+msgstr "Η δέσμη Flatpak χρησιμοποιεί μη υποστηριζόμενη URL αποθετηρίου."
+
+msgid "The Flatpak bundle has no application ID."
+msgstr "Η δέσμη Flatpak δεν έχει αναγνωριστικό εφαρμογής."
 
 msgid "software cache"
 msgstr "προσωρινή μνήμη λογισμικού"
@@ -1291,179 +1440,12 @@ msgstr "πακέτα"
 msgid "repositories"
 msgstr "αποθετήρια"
 
-msgid "creating private package directory"
-msgstr "δημιουργία ιδιωτικού καταλόγου πακέτων"
-
-msgid "The package changed after review."
-msgstr "Το πακέτο άλλαξε μετά την αναθεώρηση."
-
-msgid "Choose a valid Type 2 AppImage."
-msgstr "Επιλέξτε ένα έγκυρο AppImage Τύπου 2."
-
-msgid "This AppImage is built for a different architecture."
-msgstr "Αυτό το AppImage είναι χτισμένο για διαφορετική αρχιτεκτονική."
-
-msgid "reading AppImage size"
-msgstr "ανάγνωση του μεγέθους του AppImage"
-
-msgid "reading AppImage header"
-msgstr "ανάγνωση της κεφαλίδας του AppImage"
-
-msgid "creating AppImage directory"
-msgstr "δημιουργία καταλόγου του AppImage"
-
-msgid "creating AppImage review directory"
-msgstr "δημιουργία καταλόγου αναθεώρησης του AppImage"
-
-msgid "reading AppImage contents"
-msgstr "ανάγνωση του περιεχομένου του AppImage"
-
-msgid "This AppImage has no AppRun entry point."
-msgstr "Αυτό το AppImage δεν έχει σημείο εισόδου AppRun."
-
-msgid "installing AppImage"
-msgstr "εγκατάσταση του AppImage"
-
-msgid "removing AppImage"
-msgstr "κατάργηση του AppImage"
-
-msgid "finding AppImage"
-msgstr "αναζήτηση του AppImage"
-
-msgid "starting AppImage"
-msgstr "εκκίνηση του AppImage"
-
-msgid "reading AppImage output"
-msgstr "ανάγνωση της εξόδου του AppImage"
-
-msgid "running AppImage"
-msgstr "εκτέλεση του AppImage"
-
-msgid "The AppImage exited with an error."
-msgstr "Το AppImage τερματίστηκε με σφάλμα."
-
 msgid ""
-"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
-"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
-"to review them for installation.\n"
-"\n"
-"Options:\n"
-"  -h, --help           Show this help\n"
-"  -V, --version        Show the version\n"
-"      --show ID        Open the page of one application\n"
-"      --install ID     Open that page and install the application\n"
+"First release: browsing and search over apk repositories and flatpak "
+"remotes, install, remove and update through a polkit-authorized helper, an "
+"updates page, and a choice of source per application."
 msgstr ""
-"Χρήση: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Ανοίγει το κατάστημα λογισμικού. Ένα αναγνωριστικό συστατικού, ή ένας σύνδεσμος\n"
-"appstream:// που ονομάζει ένα, ανοίγει τη σελίδα της εφαρμογής. Ανοίξτε αρχεία .apk,\n"
-".flatpakref, .flatpak ή .AppImage για αναθεώρηση εγκατάστασης.\n"
-"\n"
-"Επιλογές:\n"
-"  -h, --help           Εμφάνιση αυτής της βοήθειας\n"
-"  -V, --version        Εμφάνιση της έκδοσης\n"
-"      --show ID        Άνοιγμα της σελίδας μιας εφαρμογής\n"
-"      --install ID     Άνοιγμα της σελίδας και εγκατάσταση της εφαρμογής\n"
-
-msgid "An installed AppImage ID is required."
-msgstr "Απαιτείται αναγνωριστικό εγκατεστημένου AppImage"
-
-msgid "Alpine packages, Flatpaks and AppImages"
-msgstr "πακέτα Alpine, Flatpak και AppImage"
-
-msgid "Install for This User"
-msgstr "Εγκατάσταση για αυτόν τον χρήστη"
-
-msgid "creating Flatpak review directory"
-msgstr "δημιουργία καταλόγου επανεξέτασης Flatpak"
-
-#, rust-format
-msgid ""
-"Flatpak bundle {id}\n"
-"Branch {branch} ({architecture})\n"
-"Install {location}"
-msgstr ""
-"δέσμη Flatpak {id}\n"
-"Κλάδος {branch} ({architecture})\n"
-"Εγκατάσταση {location}"
-
-#, rust-format
-msgid ""
-"\n"
-"\n"
-"The install may add this repository:\n"
-"{url}"
-msgstr ""
-"\n"
-"\n"
-"Η εγκατάσταση μπορεί να προσθέσει αυτό το αποθετήριο:\n"
-"{url}"
-
-#, rust-format
-msgid ""
-"AppImage for {architecture} · {size}\n"
-"Install for this user"
-msgstr ""
-"AppImage για {architecture} · {size}\n"
-"Εγκατάσταση για αυτόν τον χρήστη"
-
-msgid "Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
-msgstr "Επιλέξτε πακέτο Alpine, αναφορά ή δέσμη Flatpak, ή AppImage."
-
-msgid "AppImage Could Not Be Opened"
-msgstr "Δεν ήταν δυνατό το άνοιγμα του AppImage"
-
-msgid "AppImages"
-msgstr "AppImage"
-
-msgid "Could not start the AppImage."
-msgstr "Δεν ήταν δυνατή η εκκίνηση του AppImage."
-
-msgid "Another change is running."
-msgstr "Μια άλλη αλλαγή εκτελείται."
-
-msgid "Removing AppImage"
-msgstr "Αφαίρεση AppImage"
-
-msgid "AppImage removed"
-msgstr "Το AppImage αφαιρέθηκε"
-
-msgid "There is not enough space to stage this package."
-msgstr "Δεν υπάρχει αρκετός χώρος για την προετοιμασία αυτού του πακέτου."
-
-msgid "This Flatpak bundle is built for a different architecture."
-msgstr "Αυτή η δέσμη Flatpak είναι χτισμένη για διαφορετική αρχιτεκτονική."
-
-msgid "The Flatpak bundle uses an unsupported repository URL."
-msgstr "Η δέσμη Flatpak χρησιμοποιεί μη υποστηριζόμενη URL αποθετηρίου."
-
-msgid "The Flatpak bundle has no application ID."
-msgstr "Η δέσμη Flatpak δεν έχει αναγνωριστικό εφαρμογής."
-
-msgid "updated"
-msgstr "ενημερώθηκε"
-
-msgid "unchanged"
-msgstr "χωρίς αλλαγή"
-
-msgid "from cache"
-msgstr "από την προσωρινή μνήμη"
-
-msgid "failed"
-msgstr "απέτυχε"
-
-msgid "skipped"
-msgstr "παρελείφθηκε"
-
-#, rust-format
-msgid "{entries} entries · {applications} applications · {utilities} system tools · {components} flatpak components · {installed} installed · {updates} with an update · catalogue {catalogue} · index {index} · {read} read · {took}"
-msgstr "{entries} εγγραφές · {applications} εφαρμογές · {utilities} εργαλεία συστήματος · {components} στοιχεία Flatpak · {installed} εγκατεστημένες · {updates} με διαθέσιμη ενημέρωση · κατάλογος {catalogue} · ευρετήριο {index} · {read} αναγνώστηκαν · {took}"
-
-#, rust-format
-msgid "{source} · {change} · {records} records · {size}"
-msgstr "{source} · {change} · {records} εγγραφές · {size}"
-
-msgid "First release: browsing and search over apk repositories and flatpak remotes, install, remove and update through a polkit-authorized helper, an updates page, and a choice of source per application."
-msgstr "Πρώτη έκδοση: περιήγηση και αναζήτηση στα αποθετήρια apk και στις απομακρυσμένες πηγές flatpak, εγκατάσταση, αφαίρεση και ενημέρωση μέσω ενός βοηθού εξουσιοδοτημένου με polkit, σελίδα ενημερώσεων και επιλογή πηγής ανά εφαρμογή."
+"Πρώτη έκδοση: περιήγηση και αναζήτηση στα αποθετήρια apk και στις "
+"απομακρυσμένες πηγές flatpak, εγκατάσταση, αφαίρεση και ενημέρωση μέσω ενός "
+"βοηθού εξουσιοδοτημένου με polkit, σελίδα ενημερώσεων και επιλογή πηγής ανά "
+"εφαρμογή."

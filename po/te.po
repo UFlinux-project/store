@@ -15,6 +15,17 @@ msgstr ""
 msgid "Reading Flatpak sources"
 msgstr "Flatpak కేటలాగ్‌లను చదవడం"
 
+msgid "1 update is available"
+msgstr "1 నవీకరణ అందుబాటులో ఉంది"
+
+msgid "{count} update is available"
+msgid_plural "{count} updates are available"
+msgstr[0] "{"
+msgstr[1] "c"
+
+msgid "Software updates"
+msgstr "సాఫ్ట్‌వేర్ నవీకరణలు"
+
 msgid "Building the search index"
 msgstr "శోధన ఇండెక్స్‌ను నిర్మించడం"
 
@@ -37,8 +48,7 @@ msgid "writing official APK repository list"
 msgstr "అధికారిక APK రిపోజిటరీల జాబితాను రాయడం"
 
 msgid "apk is not on this system, so nothing can be installed or removed."
-msgstr ""
-"ఈ సిస్టమ్‌లో apk లేదు, కాబట్టి దేన్నీ ఇన్‌స్టాల్ చేయలేము లేదా తొలగించలేము."
+msgstr "ఈ సిస్టమ్‌లో apk లేదు, కాబట్టి దేన్నీ ఇన్‌స్టాల్ చేయలేము లేదా తొలగించలేము."
 
 msgid "starting apk"
 msgstr "apk ప్రారంభించడం"
@@ -47,8 +57,8 @@ msgid ""
 "apk was still going after half an hour and was stopped. Run it by hand to "
 "see what it is waiting for."
 msgstr ""
-"అర్ధ గంట తర్వాత కూడా apk నడుస్తూనే ఉండటంతో దాన్ని ఆపేశాము. అది దేనికోసం "
-"ఎదురుచూస్తోందో చూడటానికి దాన్ని మాన్యువల్‌గా నడపండి."
+"అర్ధ గంట తర్వాత కూడా apk నడుస్తూనే ఉండటంతో దాన్ని ఆపేశాము. అది దేనికోసం ఎదురుచూస్తోందో చూడటానికి "
+"దాన్ని మాన్యువల్‌గా నడపండి."
 
 msgid "waiting for apk"
 msgstr "apk కోసం ఎదురుచూడడం"
@@ -66,8 +76,8 @@ msgid ""
 "The store's refresh helper stopped before it finished. Its own output says "
 "what it was fetching."
 msgstr ""
-"స్టోర్ రిఫ్రెష్ సహాయకం పూర్తి కాకముందే ఆగిపోయింది. అది ఏం డౌన్‌లోడ్ "
-"చేసుకుంటోందో దానంది స్వంత అవుట్‌పుట్ చెబుతోంది."
+"స్టోర్ రిఫ్రెష్ సహాయకం పూర్తి కాకముందే ఆగిపోయింది. అది ఏం డౌన్‌లోడ్ చేసుకుంటోందో దానంది స్వంత అవుట్‌పుట్ "
+"చెబుతోంది."
 
 msgid "Nothing happened."
 msgstr "ఏమీ జరగలేదు."
@@ -76,11 +86,9 @@ msgid "The answer could not be written."
 msgstr "సమాధానాన్ని రాయడం సాధ్యం కాలేదు."
 
 msgid ""
-"The store's system service has to be activated as root, because none of what"
-" it does can be done without."
-msgstr ""
-"స్టోర్ వ్యవస్థ సేవను root గానే సక్రియం చేయాలి; అది చేసే పనుల్లో ఏదీ దాని "
-"లేకుండా సాధ్యం కాదు."
+"The store's system service has to be activated as root, because none of what "
+"it does can be done without."
+msgstr "స్టోర్ వ్యవస్థ సేవను root గానే సక్రియం చేయాలి; అది చేసే పనుల్లో ఏదీ దాని లేకుండా సాధ్యం కాదు."
 
 msgid "The call came with no request in it, so nothing was changed."
 msgstr "పిలుపులో అభ్యర్థన లేదు, కాబట్టి ఏమీ మార్చలేదు."
@@ -94,42 +102,113 @@ msgstr "చెల్లని ఇన్‌స్టాలేషన్ ఫైల�
 msgid "The Flatpak reference changed after review."
 msgstr "సమీక్ష తర్వాత Flatpak సూచన మారింది."
 
+msgid "creating private package directory"
+msgstr "వ్యక్తిగత ప్యాకేజీ డైరెక్టరీని సృష్టిస్తోంది"
+
+msgid "The package changed after review."
+msgstr "సమీక్ష తర్వాత ప్యాకేజీ మారింది."
+
 msgid "Alpine could not verify the package signature."
 msgstr "Alpine ప్యాకేజీ సంతకాన్ని ధృవీకరించలేకపోయింది."
 
 msgid ""
 "The bus would not say who is asking, so the refresh cannot run as anybody."
-msgstr ""
-"ఎవరు అడుగుతున్నారో బస్ చెప్పలేదు, కాబట్టి రిఫ్రెష్ ఎవరిగానైనా నడవడం సాధ్యం "
-"కాలేదు."
+msgstr "ఎవరు అడుగుతున్నారో బస్ చెప్పలేదు, కాబట్టి రిఫ్రెష్ ఎవరిగానైనా నడవడం సాధ్యం కాలేదు."
 
 msgid "The store's worker stopped while the job was running."
 msgstr "పని జరుగుతుండగా స్టోర్ వర్కర్ ఆగిపోయింది."
 
-#, rust-format
+msgid "Choose a valid Type 2 AppImage."
+msgstr "చెల్లుబాటు అయ్యే టైప్ 2 AppImage ఎంచుకోండి."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "ఈ AppImage వేరే ఆర్కిటెక్చర్ కోసం నిర్మించబడింది."
+
+msgid "reading AppImage size"
+msgstr "AppImage పరిమాణాన్ని చదువుతోంది"
+
+msgid "reading AppImage header"
+msgstr "AppImage హెడర్‌ను చదువుతోంది"
+
+msgid "creating AppImage directory"
+msgstr "AppImage డైరెక్టరీని సృష్టిస్తోంది"
+
+msgid "creating AppImage review directory"
+msgstr "AppImage సమీక్ష డైరెక్టరీని సృష్టిస్తోంది"
+
+msgid "reading AppImage contents"
+msgstr "AppImage కంటెంట్‌ను చదువుతోంది"
+
+msgid "This AppImage has no AppRun entry point."
+msgstr "ఈ AppImage కు AppRun ఎంట్రీ పాయింట్ లేదు."
+
+msgid "installing AppImage"
+msgstr "AppImage ఇన్‌స్టాల్ అవుతోంది"
+
+msgid "removing AppImage"
+msgstr "AppImage తీసివేయబడుతోంది"
+
+msgid "finding AppImage"
+msgstr "AppImage కోసం వెతుకుతోంది"
+
+msgid "starting AppImage"
+msgstr "AppImage ప్రారంభమవుతోంది"
+
+msgid "reading AppImage output"
+msgstr "AppImage అవుట్‌పుట్‌ను చదువుతోంది"
+
+msgid "running AppImage"
+msgstr "AppImage అమలు అవుతోంది"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage లోపంతో ముగిసింది."
+
+msgid ""
+"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming "
+"one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage "
+"files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+msgstr ""
+"వినియోగం: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"సాఫ్ట్‌వేర్ స్టోర్‌ను తెరుస్తుంది. ఘటకం id, లేదా దాన్ని పేర్కొనే appstream:// లింక్\n"
+"ఆ అప్లికేషన్ పేజీని తెరుస్తుంది. ఇన్‌స్టాల్ కోసం సమీక్షించడానికి .apk, .flatpakref,\n"
+".flatpak లేదా .AppImage ఫైల్‌లను తెరవండి.\n"
+"\n"
+"ఎంపికలు:\n"
+"  -h, --help           ఈ సహాయం చూపించు\n"
+"  -V, --version        వెర్షన్ చూపించు\n"
+"      --show ID        ఒక అప్లికేషన్ పేజీని తెరవండి\n"
+"      --install ID     ఆ పేజీని తెరవండి మరియు అప్లికేషన్ ఇన్‌స్టాల్ చేయండి\n"
+
+msgid "An installed AppImage ID is required."
+msgstr "ఇన్‌స్టాల్ చేసిన AppImage ID అవసరం"
+
 msgid "This store shows one application at a time, so {list} was left closed."
-msgstr ""
-"ఈ స్టోర్ ఒకేసారి ఒక్క అనువర్తనాన్ని చూపుతుంది, కాబట్టి {list} మూసి "
-"ఉంచబడింది."
+msgstr "ఈ స్టోర్ ఒకేసారి ఒక్క అనువర్తనాన్ని చూపుతుంది, కాబట్టి {list} మూసి ఉంచబడింది."
 
-#, rust-format
 msgid "{word} is not an option this store has; --help lists the ones it does."
-msgstr ""
-"{word} ఈ స్టోర్‌లోని ఎంపిక కాదు; అందుబాటులో ఉన్నవాటిని --help చూపిస్తుంది."
+msgstr "{word} ఈ స్టోర్‌లోని ఎంపిక కాదు; అందుబాటులో ఉన్నవాటిని --help చూపిస్తుంది."
 
-#, rust-format
 msgid ""
 "{flag} names an application and needs one after it, as in {flag} "
 "org.gimp.GIMP."
 msgstr ""
-"{flag} ఒక అనువర్తనాన్ని సూచిస్తుంది; దాని తర్వాత పేరు అవసరం, ఉదాహరణకు {flag}"
-" org.gimp.GIMP."
+"{flag} ఒక అనువర్తనాన్ని సూచిస్తుంది; దాని తర్వాత పేరు అవసరం, ఉదాహరణకు {flag} "
+"org.gimp.GIMP."
 
-#, rust-format
 msgid "the server answered {status}"
 msgstr "సర్వర్ {status} అని సమాధానమిచ్చింది"
 
-#, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "చిత్రాన్ని పంపకుండా {type} అని తెలిపింది"
 
@@ -145,7 +224,6 @@ msgstr "చిత్రాలను రాయడం"
 msgid "publishing artwork"
 msgstr "చిత్రాలను ప్రచురించడం"
 
-#, rust-format
 msgid "Estimated download including dependencies: {size}"
 msgstr "ఆధారాలతో సహా అంచనా డౌన్‌లోడ్: {size}"
 
@@ -155,11 +233,9 @@ msgstr "పనులు"
 msgid "Loading catalogue"
 msgstr "కేటలాగ్‌ను లోడ్ చేయడం"
 
-#, rust-format
 msgid "Tasks · {title} · {percent}%"
 msgstr "పనులు · {title} · {percent}%"
 
-#, rust-format
 msgid "Tasks · {title}"
 msgstr "పనులు · {title}"
 
@@ -259,6 +335,9 @@ msgstr "ఫైల్ నుండి ఇన్‌స్టాల్ చేయం
 msgid "Review"
 msgstr "సమీక్షించండి"
 
+msgid "Alpine packages, Flatpaks and AppImages"
+msgstr "Alpine ప్యాకేజీలు, Flatpak మరియు AppImage"
+
 msgid "This AppStream link does not identify an application."
 msgstr "ఈ AppStream లింక్ ఏ అప్లికేషన్‌ను గుర్తించదు."
 
@@ -274,13 +353,15 @@ msgstr "ఫైల్‌ను తెరవలేకపోయాము"
 msgid "Close"
 msgstr "మూయి"
 
-#, rust-format
 msgid "Install {name}?"
 msgstr "{name}ను ఇన్‌స్టాల్ చేయాలా?"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cancel"
 msgstr "రద్దుచేయి"
+
+msgid "Install for This User"
+msgstr "ఈ వినియోగదారు కోసం ఇన్‌స్టాల్ చేయండి"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Install"
@@ -291,23 +372,18 @@ msgstr "ధృవీకరించని ప్యాకేజీ"
 
 msgid ""
 "Alpine could not verify this signature. Installing gives the package system "
-"access. Continue only if you trust its origin. Any dependencies must already"
-" be installed."
+"access. Continue only if you trust its origin. Any dependencies must already "
+"be installed."
 msgstr ""
-"ఆల్పైన్ ఈ సంతకాన్ని ధృవీకరించలేకపోయింది. ఇన్‌స్టాల్ చేయడం ద్వారా ప్యాకేజీ "
-"సిస్టమ్‌కు యాక్సెస్ లభిస్తుంది. దాని మూలాన్ని మీరు నమ్మితే మాత్రమే "
-"కొనసాగించండి. ఏవైనా డిపెండెన్సీలు ఇప్పటికే ఇన్‌స్టాల్ చేయబడి ఉండాలి."
+"ఆల్పైన్ ఈ సంతకాన్ని ధృవీకరించలేకపోయింది. ఇన్‌స్టాల్ చేయడం ద్వారా ప్యాకేజీ సిస్టమ్‌కు యాక్సెస్ లభిస్తుంది. దాని "
+"మూలాన్ని మీరు నమ్మితే మాత్రమే కొనసాగించండి. ఏవైనా డిపెండెన్సీలు ఇప్పటికే ఇన్‌స్టాల్ చేయబడి ఉండాలి."
 
 msgid "Install Unverified Package"
 msgstr "ధృవీకరించని ప్యాకేజీని ఇన్‌స్టాల్ చేయండి"
 
-msgid ""
-"Another change is running. Try opening the file again when it finishes."
-msgstr ""
-"మరో మార్పు నడుస్తోంది. అది పూర్తయిన తర్వాత ఫైల్‌ను మళ్లీ తెరవడానికి "
-"ప్రయత్నించండ"
+msgid "Another change is running. Try opening the file again when it finishes."
+msgstr "మరో మార్పు నడుస్తోంది. అది పూర్తయిన తర్వాత ఫైల్‌ను మళ్లీ తెరవడానికి ప్రయత్నించండ"
 
-#, rust-format
 msgid "Installing {name}"
 msgstr "{name}ను ఇన్‌స్టాల్"
 
@@ -315,7 +391,6 @@ msgstr "{name}ను ఇన్‌స్టాల్"
 msgid "Installing"
 msgstr "ఇన్‌స్టాల్ చేస్తోంది"
 
-#, rust-format
 msgid "{name} installed"
 msgstr "{name} ఇన్‌స్టాల్ చేయబడింది"
 
@@ -325,17 +400,37 @@ msgstr "ఇన్‌స్టాల్ చేసిన యాప్‌లను 
 msgid "Finishing…"
 msgstr "పూర్తి చేస్తోంది…"
 
+msgid ""
+"\n"
+"\n"
+"The install may also add this runtime repository:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"ఇన్‌స్టాలేషన్ ఈ రన్‌టైమ్ రిపోజిటరీని కూడా జోడించవచ్చు:\n"
+"{runtime}"
+
+msgid ""
+"\n"
+"\n"
+"The runtime repository could not be reviewed:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"రన్‌టైమ్ రిపోజిటరీని సమీక్షించడం సాధ్యం కాలేదు:\n"
+"{runtime}"
+
 msgid "creating APK review directory"
 msgstr "APK సమీక్ష డైరెక్టరీని సృష్టించడం"
 
 msgid "reading Alpine architecture"
 msgstr "Alpine ఆర్కిటెక్చర్‌ను చదవడం"
 
-#, rust-format
 msgid "This APK is built for {architecture}."
 msgstr "ఈ APK {architecture} కోసం రూపొందించబడింది."
 
-#, rust-format
 msgid ""
 "Alpine package {version} ({architecture})\n"
 "Install for all users\n"
@@ -347,7 +442,6 @@ msgstr ""
 "\n"
 "{summary}"
 
-#, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
 "Install {location}\n"
@@ -361,29 +455,39 @@ msgstr ""
 "ఇన్‌స్టాల్ ఈ రిపోజిటరీని జోడించవచ్చు:\n"
 "{url}"
 
-#, rust-format
-msgid ""
-"\n"
-"\n"
-"The install may also add this runtime repository:\n"
-"{runtime}"
-msgstr ""
-"\n"
-"\n"
-"ఇన్‌స్టాలేషన్ ఈ రన్‌టైమ్ రిపోజిటరీని కూడా జోడించవచ్చు:\n"
-"{runtime}"
+msgid "creating Flatpak review directory"
+msgstr "Flatpak సమీక్ష డైరెక్టరీని సృష్టిస్తోంది"
 
-#, rust-format
+msgid ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"Install {location}"
+msgstr ""
+"Flatpak బండిల్ {id}\n"
+"శాఖ {branch} ({architecture})\n"
+"ఇన్‌స్టాల్ {location}"
+
 msgid ""
 "\n"
 "\n"
-"The runtime repository could not be reviewed:\n"
-"{runtime}"
+"The install may add this repository:\n"
+"{url}"
 msgstr ""
 "\n"
 "\n"
-"రన్‌టైమ్ రిపోజిటరీని సమీక్షించడం సాధ్యం కాలేదు:\n"
-"{runtime}"
+"ఇన్‌స్టాలేషన్ ఈ రిపోజిటరీని జోడించవచ్చు:\n"
+"{url}"
+
+msgid ""
+"AppImage for {architecture} · {size}\n"
+"Install for this user"
+msgstr ""
+"{architecture} కోసం AppImage · {size}\n"
+"ఈ వినియోగదారు కోసం ఇన్‌స్టాల్"
+
+msgid ""
+"Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
+msgstr "Alpine ప్యాకేజీ, Flatpak రెఫరెన్స్ లేదా బండిల్, లేదా AppImage ఎంచుకోండి."
 
 msgid "Toggle Sidebar"
 msgstr "సైడ్‌బార్‌ను టాగిల్ చేయి"
@@ -423,12 +527,9 @@ msgstr "కొన్ని రిపోజిటరీలను రీఫ్ర�
 msgid "Retry"
 msgstr "మళ్లీ ప్రయత్నించడం"
 
-#, rust-format
 msgid ""
 "The preferences file could not be read, so the defaults are in use: {reason}"
-msgstr ""
-"ప్రాధాన్యతల ఫైల్‌ను చదవలేకపోయాం, అందువల్ల డిఫాల్ట్‌లు ఉపయోగంలో ఉన్నాయి: "
-"{reason}"
+msgstr "ప్రాధాన్యతల ఫైల్‌ను చదవలేకపోయాం, అందువల్ల డిఫాల్ట్‌లు ఉపయోగంలో ఉన్నాయి: {reason}"
 
 msgid "The system service is unavailable. System-wide changes are disabled."
 msgstr "వ్యవస్థ సేవ అందుబాటులో లేదు. సిస్టమ్‌వైడ్ మార్పులు నిష్క్రియం."
@@ -437,7 +538,6 @@ msgid ""
 "This app is already installed or unavailable from the configured sources."
 msgstr "ఈ యాప్ ఇప్పటికే ఇన్‌స్టాల్ చేయబడింది లేదా కాన్ఫ"
 
-#, rust-format
 msgid "No application named {name} is known to this catalogue."
 msgstr "ఈ కేటలాగ్‌లో {name} పేరుతో అనువర్తనం లేదు."
 
@@ -469,15 +569,11 @@ msgid "Search Results"
 msgstr "శోధన ఫలితాలు"
 
 # Matched against installed GNOME translation catalogs.
-#, rust-format
 msgid "Remove {name}?"
 msgstr "{name} ను తొలగించాలా?"
 
-#, rust-format
 msgid "Remove {name} from {source}? Other installed copies will be kept."
-msgstr ""
-"{source} నుంచి {name} ను తొలగించాలా? ఇతర ఇన్‌స్టాల్ చేసిన ప్రతులు అలాగే "
-"ఉంటాయి."
+msgstr "{source} నుంచి {name} ను తొలగించాలా? ఇతర ఇన్‌స్టాల్ చేసిన ప్రతులు అలాగే ఉంటాయి."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Remove"
@@ -487,31 +583,25 @@ msgid "Another change is still running."
 msgstr "మరో మార్పు ఇంకా నడుస్తోంది."
 
 msgid "Add this Flatpak source for your user account before installing."
-msgstr ""
-"ఇన్‌స్టాల్ చేయడానికి ముందు మీ వినియోగదారు ఖాతాకు ఈ Flatpak మూలాన్ని "
-"జోడించండి."
+msgstr "ఇన్‌స్టాల్ చేయడానికి ముందు మీ వినియోగదారు ఖాతాకు ఈ Flatpak మూలాన్ని జోడించండి."
 
 msgid "Updating everything"
 msgstr "అన్నీ అప్‌డేట్ అవుతున్నాయి"
 
-#, rust-format
 msgid "Packages: {reason}"
 msgstr "ప్యాకేజీలు: {reason}"
 
-#, rust-format
 msgid "System Flatpak: {reason}"
 msgstr "సిస్టమ్ Flatpak: {reason}"
 
 msgid "no flatpak applications to update"
 msgstr "నవీకరించడానికి Flatpak అనువర్తనాలు లేవు"
 
-#, rust-format
 msgid "{count} flatpak application updated"
 msgid_plural "{count} flatpak applications updated"
 msgstr[0] "{count} Flatpak అనువర్తనం నవీకరించబడింది"
 msgstr[1] "{count} Flatpak అనువర్తనాలు నవీకరించబడ్డాయి"
 
-#, rust-format
 msgid "flatpak: {reason}"
 msgstr "flatpak: {reason}"
 
@@ -521,31 +611,24 @@ msgstr "మరేదైనా ఇంకా నడుస్తోంది."
 msgid "Refreshing the catalogue"
 msgstr "కేటలాగ్‌ను రిఫ్రెష్ చేస్తోంది"
 
-#, rust-format
 msgid "Adding {url}"
 msgstr "{url} జోడిస్తోంది"
 
-#, rust-format
 msgid "{words} · refresh the catalogue to see what it offers"
 msgstr "{words} · అందుబాటులో ఉన్నవి చూడటానికి కేటలాగ్‌ను రిఫ్రెష్ చేయండి"
 
-#, rust-format
 msgid "{url} added to your own installation"
 msgstr "మీ స్వంత ఇన్‌స్టాలేషన్‌కు {url} జోడించబడింది"
 
-#, rust-format
 msgid "Removing {name}"
 msgstr "{name} ను తొలగిస్తోంది"
 
-#, rust-format
 msgid "{name} removed from your own installation"
 msgstr "మీ స్వంత ఇన్‌స్టాలేషన్ నుంచి {name} తొలగించబడింది"
 
-#, rust-format
 msgid "Enabling {url}"
 msgstr "{url} ఆన్ చేస్తోంది"
 
-#, rust-format
 msgid "Disabling {url}"
 msgstr "{url} ఆఫ్ చేస్తోంది"
 
@@ -558,15 +641,15 @@ msgstr "లింక్ కాపీ చేయబడింది"
 msgid "No launcher was found for this Alpine package."
 msgstr "ఈ ఆల్పైన్ ప్యాకేజీకి ఏ లాంచర్ కూడా కనుగొనబడలేదు."
 
-#, rust-format
 msgid ""
-"{apps} apps · {packages} packages · {installed} installed · {updates} updates\n"
+"{apps} apps · {packages} packages · {installed} installed · {updates} "
+"updates\n"
 "{size} on disk"
 msgstr ""
-"{apps} అనువర్తనాలు · {packages} ప్యాకేజీలు · {installed} ఇన్‌స్టాల్ చేసినవి · {updates} నవీకరణలు\n"
+"{apps} అనువర్తనాలు · {packages} ప్యాకేజీలు · {installed} ఇన్‌స్టాల్ చేసినవి · {updates} "
+"నవీకరణలు\n"
 "డిస్క్‌లో {size}"
 
-#, rust-format
 msgid "Catalog updated {date} at {time}"
 msgstr "కేటలాగ్ నవీకరించబడింది {date} {time}"
 
@@ -613,52 +696,44 @@ msgstr "అప్‌డేట్ చేయడం"
 msgid "Removing"
 msgstr "తొలగిస్తోంది"
 
-#, rust-format
 msgid "Installing {name} for this user only"
 msgstr "ఈ వినియోగదారు కోసం మాత్రమే {name} ఇన్‌స్టాల్ చేస్తోంది"
 
-#, rust-format
 msgid "Updating {name}"
 msgstr "{name} అప్‌డేట్ అవుతోంది"
 
-#, rust-format
 msgid "Updating {name} for this user only"
 msgstr "ఈ వినియోగదారు కోసం మాత్రమే {name} అప్‌డేట్ అవుతోంది"
 
-#, rust-format
 msgid "Removing {name} for this user only"
 msgstr "ఈ వినియోగదారు కోసం మాత్రమే {name} తొలగిస్తోంది"
 
-#, rust-format
 msgid "{name} installed for this user only"
 msgstr "{name} ఈ వినియోగదారు కోసం మాత్రమే ఇన్‌స్టాల్ చేయబడింది"
 
-#, rust-format
 msgid "{name} updated"
 msgstr "{name} అప్‌డేట్ అయింది"
 
-#, rust-format
 msgid "{name} updated for this user only"
 msgstr "{name} ఈ వినియోగదారుడి స్వంత ఇన్‌స్టాలేషన్‌లో అప్‌డేట్ అయింది"
 
-#, rust-format
 msgid "{name} removed"
 msgstr "{name} తొలగించబడింది"
 
-#, rust-format
 msgid "{name} removed for this user only"
 msgstr "{name} ఈ వినియోగదారుడి స్వంత ఇన్‌స్టాలేషన్ నుంచి తొలగించబడింది"
 
-#, rust-format
 msgid "The catalogue could not be updated. {reason}"
 msgstr "కేటలాగ్‌ను నవీకరించడం సాధ్యం కాలేదు. {reason}"
+
+msgid "AppImage Could Not Be Opened"
+msgstr "AppImage తెరవలేకపోయింది"
 
 msgid ""
 "One place for applications and system tools, whether they come from apk "
 "repositories or from flatpak."
 msgstr ""
-"apk రిపోజిటరీల నుండి లేదా flatpak నుండి వచ్చే అనువర్తనాలు మరియు వ్యవస్థ "
-"సాధనాల కోసం ఒకే చోటు."
+"apk రిపోజిటరీల నుండి లేదా flatpak నుండి వచ్చే అనువర్తనాలు మరియు వ్యవస్థ సాధనాల కోసం ఒకే చోటు."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Application"
@@ -754,9 +829,7 @@ msgid "Refresh Catalogue"
 msgstr "కేటలాగ్‌ను రిఫ్రెష్ చేయండి"
 
 msgid "This is taking longer than usual. A mirror may be slow or offline."
-msgstr ""
-"ఇది సాధారణం కంటే ఎక్కువ సమయం తీసుకుంటోంది. ఒక మిర్రర్ నెమ్మదిగా లేదా "
-"ఆఫ్‌లైన్‌లో ఉండవచ్చు."
+msgstr "ఇది సాధారణం కంటే ఎక్కువ సమయం తీసుకుంటోంది. ఒక మిర్రర్ నెమ్మదిగా లేదా ఆఫ్‌లైన్‌లో ఉండవచ్చు."
 
 msgid "No applications found"
 msgstr "యాప్‌లు కనుగొనబడలేదు"
@@ -768,8 +841,10 @@ msgid "No apps available"
 msgstr "ఏ యాప్‌లూ అందుబాటులో లేవు"
 
 msgid "Refresh the catalogue or check your repositories in Manage."
-msgstr ""
-"కేటలాగ్‌ను రిఫ్రెష్ చేయండి లేదా మేనేజ్‌లో మీ రిపోజిటరీలను తనిఖీ చేయండి."
+msgstr "కేటలాగ్‌ను రిఫ్రెష్ చేయండి లేదా మేనేజ్‌లో మీ రిపోజిటరీలను తనిఖీ చేయండి."
+
+msgid "AppImages"
+msgstr "AppImage"
 
 msgid "Nothing installed yet"
 msgstr "ఇంకా ఏమీ ఇన్‌స్టాల్ చేయలేదు"
@@ -777,8 +852,19 @@ msgstr "ఇంకా ఏమీ ఇన్‌స్టాల్ చేయలేద
 msgid ""
 "Applications you install appear here, with the version that is on the "
 "machine."
-msgstr ""
-"మీరు ఇన్‌స్టాల్ చేసే యాప్‌లు, యంత్రంపై ఉన్న వెర్షన్‌తో ఇక్కడ కనిపిస్తాయి."
+msgstr "మీరు ఇన్‌స్టాల్ చేసే యాప్‌లు, యంత్రంపై ఉన్న వెర్షన్‌తో ఇక్కడ కనిపిస్తాయి."
+
+msgid "Could not start the AppImage."
+msgstr "AppImage ప్రారంభించలేకపోయాము."
+
+msgid "Another change is running."
+msgstr "మరో మార్పు జరుగుతోంది."
+
+msgid "Removing AppImage"
+msgstr "AppImage తీసివేస్తోంది"
+
+msgid "AppImage removed"
+msgstr "AppImage తీసేశారు"
 
 msgid "No Results Found"
 msgstr "ఫలితాలు కనుగొనబడలేదు"
@@ -792,9 +878,7 @@ msgstr "కేటలాగ్ ఇంకా నిర్మించబడలే�
 msgid ""
 "The store reads one file that a first refresh writes. Nothing has been "
 "downloaded and nothing has been installed yet."
-msgstr ""
-"మొదటి రిఫ్రెష్ రాసే ఒక ఫైల్‌ను స్టోర్ చదువుతుంది. ఇంకా ఏమీ డౌన్‌లోడ్ కాలేదు,"
-" ఏమీ ఇన్‌స్టాల్ కాలేదు."
+msgstr "మొదటి రిఫ్రెష్ రాసే ఒక ఫైల్‌ను స్టోర్ చదువుతుంది. ఇంకా ఏమీ డౌన్‌లోడ్ కాలేదు, ఏమీ ఇన్‌స్టాల్ కాలేదు."
 
 msgid "Build the catalogue now"
 msgstr "ఇప్పుడు కేటలాగ్‌ను నిర్మించండి"
@@ -805,25 +889,21 @@ msgstr "కేటలాగ్‌ను నిర్మించడానిక�
 msgid "Press the button below to build it."
 msgstr "దాన్ని నిర్మించడానికి క్రింద ఉన్న బటన్‌ను నొక్కండి."
 
-#, rust-format
 msgid "{count} result"
 msgid_plural "{count} results"
 msgstr[0] "{count} ఫలితం"
 msgstr[1] "{count} ఫలితాలు"
 
-#, rust-format
 msgid "{count} installed app"
 msgid_plural "{count} installed apps"
 msgstr[0] "{count} ఇన్‌స్టాల్ చేయబడిన యాప్"
 msgstr[1] "{count} ఇన్‌స్టాల్ చేయబడిన యాప్‌లు"
 
-#, rust-format
 msgid "{count} update"
 msgid_plural "{count} updates"
 msgstr[0] "{count} నవీకరించు"
 msgstr[1] "{count} నవీకరణలు"
 
-#, rust-format
 msgid "Showing {shown} of {total}"
 msgstr "{total}లో {shown} చూపిస్తోంది"
 
@@ -853,9 +933,7 @@ msgid "Catalogue status"
 msgstr "కేటలాగ్ స్థితి"
 
 msgid "Fetch repository indexes and rebuild the catalogue and search index"
-msgstr ""
-"రిపోజిటరీ ఇండెక్స్‌లను ఫెచ్ చేయండి మరియు కేటలాగ్ మరియు శోధన ఇండెక్స్‌ను "
-"పునర్నిర్మించండి"
+msgstr "రిపోజిటరీ ఇండెక్స్‌లను ఫెచ్ చేయండి మరియు కేటలాగ్ మరియు శోధన ఇండెక్స్‌ను పునర్నిర్మించండి"
 
 msgid "Check for updates in the background"
 msgstr "నేపథ్యంలో అప్‌డేట్‌ల కోసం తనిఖీ చేయండి"
@@ -869,7 +947,6 @@ msgstr "UFlinux చే నిర్వహించబడుతోంది · �
 msgid "Managed by UFlinux · off"
 msgstr "UFlinux చే నిర్వహించబడుతోంది · ఆఫ్"
 
-#, rust-format
 msgid "{key} · {origin} · managed by the system"
 msgstr "{key} · {origin} · వ్యవస్థచే నిర్వహించబడుతోంది"
 
@@ -905,29 +982,49 @@ msgstr "నిర్ధారించబడిన అప్‌డేట్‌�
 msgid "Nothing to update"
 msgstr "అప్‌డేట్ చేయడానికి ఏమీ లేదు"
 
-#, rust-format
 msgid "{updates} · {size} to download"
 msgstr "{updates} · డౌన్‌లోడ్ చేయాల్సినది {size}"
 
-#, rust-format
 msgid "{base} · {sources} did not answer"
 msgstr "{base} · {sources} స్పందించలేదు"
 
-#, rust-format
+msgid "updated"
+msgstr "నవీకరించబడినది"
+
+msgid "unchanged"
+msgstr "మార్పు లేదు"
+
+msgid "from cache"
+msgstr "కాష్ నుండి"
+
+msgid "failed"
+msgstr "విఫలమైంది"
+
+msgid "skipped"
+msgstr "తప్పించబడినది"
+
 msgid "{entries} entries · {updates} with an update · {size} read · {took}"
+msgstr "{entries} ఎంట్రీలు · నవీకరణ ఉన్నవి {updates} · చదివినది {size} · {took}"
+
+msgid ""
+"{entries} entries · {applications} applications · {utilities} system tools · "
+"{components} flatpak components · {installed} installed · {updates} with an "
+"update · catalogue {catalogue} · index {index} · {read} read · {took}"
 msgstr ""
-"{entries} ఎంట్రీలు · నవీకరణ ఉన్నవి {updates} · చదివినది {size} · {took}"
+"{entries} ఎంట్రీలు · {applications} అనువర్తనాలు · {utilities} సిస్టమ్ సాధనాలు · "
+"{components} Flatpak భాగాలు · {installed} ఇన్‌స్టాల్ చేయబడింది · {updates} నవీకరణ ఉన్నవి "
+"· కాటలాగ్ {catalogue} · సూచిక {index} · చదివినది {read} · {took}"
+
+msgid "{source} · {change} · {records} records · {size}"
+msgstr "{source} · {change} · {records} ఎంట్రీలు · {size}"
 
 msgid "Refresh failed"
 msgstr "రీఫ్రెష్ విఫలమైంది"
 
-#, rust-format
 msgid ""
 "the refresh helper is not installed at {path}, so the catalogue cannot be "
 "rebuilt"
-msgstr ""
-"రిఫ్రెష్ సహాయకం {path} వద్ద ఇన్‌స్టాల్ కాలేదు, కాబట్టి కేటలాగ్‌ను మళ్లీ "
-"నిర్మించలేము"
+msgstr "రిఫ్రెష్ సహాయకం {path} వద్ద ఇన్‌స్టాల్ కాలేదు, కాబట్టి కేటలాగ్‌ను మళ్లీ నిర్మించలేము"
 
 msgid "starting the refresh helper"
 msgstr "రిఫ్రెష్ సహాయకాన్ని ప్రారంభించడం"
@@ -938,37 +1035,29 @@ msgstr "రిఫ్రెష్ నివేదికను చదవడం"
 msgid "waiting for the refresh helper"
 msgstr "రిఫ్రెష్ సహాయకం కోసం ఎదురుచూడడం"
 
-#, rust-format
 msgid "the refresh helper exited with {status}"
 msgstr "రిఫ్రెష్ సహాయకం {status} స్థితితో నిష్క్రమించింది"
 
-#, rust-format
 msgid "{error}; the first 200 bytes were: {bytes}"
 msgstr "{error}; మొదటి 200 బైట్లు ఇవి: {bytes}"
 
-#, rust-format
 msgid "version {version} · {size} to download · {origin}"
 msgstr "వెర్షన్ {version} · డౌన్‌లోడ్ చేయాల్సినది {size} · {origin}"
 
-#, rust-format
 msgid ""
 "version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
 "add to the download."
 msgstr ""
-"వెర్షన్ {version} · యాప్‌కు {size} · {origin} · {scope}. రన్‌టైమ్‌లు "
-"డౌన్‌లోడ్‌ను పెంచవచ్చు."
+"వెర్షన్ {version} · యాప్‌కు {size} · {origin} · {scope}. రన్‌టైమ్‌లు డౌన్‌లోడ్‌ను పెంచవచ్చు."
 
-#, rust-format
 msgid ""
 "version {installed} installed{installation} · {available} available · {size}"
 msgstr ""
-"వెర్షన్ {installed} ఇన్‌స్టాల్ చేయబడింది{installation} · {available} "
-"అందుబాటులో ఉంది · {size}"
+"వెర్షన్ {installed} ఇన్‌స్టాల్ చేయబడింది{installation} · {available} అందుబాటులో ఉంది · "
+"{size}"
 
-#, rust-format
 msgid "version {installed} installed{installation} · {size} on disk"
-msgstr ""
-"వెర్షన్ {installed} ఇన్‌స్టాల్ చేయబడింది{installation} · డిస్క్‌లో {size}"
+msgstr "వెర్షన్ {installed} ఇన్‌స్టాల్ చేయబడింది{installation} · డిస్క్‌లో {size}"
 
 # Matched against installed GNOME translation catalogs.
 msgid "System tool"
@@ -986,11 +1075,9 @@ msgstr "ఈ వినియోగదారు కోసం మాత్రమే
 msgid "Search applications"
 msgstr "శోధన అప్లికేషన్లు"
 
-#, rust-format
 msgid ""
 "cannot reach the privileged helper ({reason}), so nothing can be installed"
-msgstr ""
-"అధికార సహాయకాన్ని చేరుకోలేకపోయాం ({reason}), కాబట్టి ఏదీ ఇన్‌స్టాల్ చేయలేము"
+msgstr "అధికార సహాయకాన్ని చేరుకోలేకపోయాం ({reason}), కాబట్టి ఏదీ ఇన్‌స్టాల్ చేయలేము"
 
 msgid "The system helper is unavailable."
 msgstr "సిస్టమ్ సహాయకారి అందుబాటులో లేదు."
@@ -1007,22 +1094,31 @@ msgstr "సహాయకం ఎలాంటి కారణం చెప్పల
 msgid "no system flatpak applications to update"
 msgstr "నవీకరించడానికి సిస్టమ్ Flatpak అనువర్తనాలు లేవు"
 
-#, rust-format
 msgid "{count} system flatpak application updated"
 msgid_plural "{count} system flatpak applications updated"
 msgstr[0] "{count} సిస్టమ్ Flatpak అనువర్తనం నవీకరించబడింది"
 msgstr[1] "{count} సిస్టమ్ Flatpak అనువర్తనాలు నవీకరించబడ్డాయి"
 
-#, rust-format
 msgid ""
 "{bus} is not on the system bus: install uflinux-software-system to make "
 "changes"
-msgstr ""
-"{bus} సిస్టమ్ బస్‌లో లేదు: మార్పులు చేయడానికి uflinux-software-system "
-"ఇన్‌స్టాల్ చేయండి"
+msgstr "{bus} సిస్టమ్ బస్‌లో లేదు: మార్పులు చేయడానికి uflinux-software-system ఇన్‌స్టాల్ చేయండి"
 
 msgid "the authentication was declined, so nothing was changed"
 msgstr "ఆథెంటికేషన్ తిరస్కరించబడింది, కాబట్టి ఏమీ మార్చలేదు"
+
+msgid "Catalogue unavailable"
+msgstr "కేటలాగ్ అందుబాటులో లేదు"
+
+msgid "{count} copy to update"
+msgid_plural "{count} copies to update"
+msgstr[0] "{count} కాపీని నవీకరించాలి"
+msgstr[1] "{count} కాపీలను నవీకరించాలి"
+
+msgid "{count} installed copy"
+msgid_plural "{count} installed copies"
+msgstr[0] "{count} ఇన్‌స్టాల్ చేసిన కాపీ"
+msgstr[1] "{count} ఇన్‌స్టాల్ చేసిన కాపీలు"
 
 msgid "running apk"
 msgstr "apk నడపడం"
@@ -1035,6 +1131,9 @@ msgstr "ఫైల్ వివరాలను చదవడం"
 
 msgid "creating package snapshot"
 msgstr "ప్యాకేజీ స్నాప్‌షాట్‌ను సృష్టించడం"
+
+msgid "There is not enough space to stage this package."
+msgstr "ఈ ప్యాకేజీకి తగిన స్థలం లేదు."
 
 msgid "reading package bytes"
 msgstr "ప్యాకేజీ బైట్లను చదవడం"
@@ -1084,7 +1183,6 @@ msgstr "ఈ ఆపరేషన్ ప్రస్తుత సెషన్‌క
 msgid "Another transaction is still running."
 msgstr "మరో మార్పు ఇంకా నడుస్తోంది."
 
-#, rust-format
 msgid "No such {what}."
 msgstr "{what} లేదు."
 
@@ -1099,15 +1197,11 @@ msgstr "Flatpak రిపోజిటరీ వర్ణనలు HTTPS వా�
 
 msgid ""
 "The official Flatpak source is disabled, missing, or could not be verified."
-msgstr ""
-"అధికారిక Flatpak మూలం నిష్క్రియం చేయబడింది, కనిపించడం లేదు, లేదా ధృవీకరించడం"
-" సాధ్యం కాలేదు."
+msgstr "అధికారిక Flatpak మూలం నిష్క్రియం చేయబడింది, కనిపించడం లేదు, లేదా ధృవీకరించడం సాధ్యం కాలేదు."
 
 msgid ""
-"An app or runtime would come from a Flatpak source outside the official "
-"list."
-msgstr ""
-"యాప్ లేదా రన్‌టైమ్ అధికారిక జాబితా బయట ఉన్న Flatpak మూలం నుండి వస్తుంది."
+"An app or runtime would come from a Flatpak source outside the official list."
+msgstr "యాప్ లేదా రన్‌టైమ్ అధికారిక జాబితా బయట ఉన్న Flatpak మూలం నుండి వస్తుంది."
 
 msgid "Unknown built-in Flatpak source."
 msgstr "తెలియని అంతర్నిర్మిత Flatpak మూలం."
@@ -1118,6 +1212,15 @@ msgstr "వ్యక్తిగత Flatpak మూలం ఆఫ్ చేయబ�
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "ఈ Flatpak సూచన మద్దతు లేని రిపోజిటరీ URL‌ను వాడుతోంది."
+
+msgid "This Flatpak bundle is built for a different architecture."
+msgstr "ఈ Flatpak బండిల్ వేరే ఆర్కిటెక్చర్ కోసం నిర్మించారు."
+
+msgid "The Flatpak bundle uses an unsupported repository URL."
+msgstr "ఈ Flatpak బండిల్ మద్దతు లేని రిపోజిటరీ URL వాడుతోంది."
+
+msgid "The Flatpak bundle has no application ID."
+msgstr "ఈ Flatpak బండిల్‌కు అప్లికేషన్ ID లేదు."
 
 msgid "software cache"
 msgstr "సాఫ్ట్‌వేర్ కాష్"
@@ -1144,8 +1247,7 @@ msgid "Find, install and update applications"
 msgstr "అప్లికేషన్లను కనుగొనండి, ఇన్‌స్టాల్ చేయండి మరియు అప్‌డేట్ చేయండి"
 
 msgid "app;store;install;update;upgrade;package;software;repository;"
-msgstr ""
-"యాప్;స్టోర్;ఇన్‌స్టాల్;అప్‌డేట్;అప్‌గ్రేడ్;ప్యాకేజీ;సాఫ్ట్‌వేర్;రిపాజిటరీ;"
+msgstr "యాప్;స్టోర్;ఇన్‌స్టాల్;అప్‌డేట్;అప్‌గ్రేడ్;ప్యాకేజీ;సాఫ్ట్‌వేర్;రిపాజిటరీ;"
 
 msgid "Install applications and the packages they need"
 msgstr "అప్లికేషన్లను మరియు వాటికి అవసరమైన ప్యాకేజీలను ఇన్‌స్టాల్ చేయండి"
@@ -1154,8 +1256,7 @@ msgid "Authorization is required to install software"
 msgstr "సాఫ్ట్‌వేర్‌ను ఇన్‌స్టాల్ చేయడానికి అధికారం అవసరం"
 
 msgid "Install an application from the official UFlinux software sources"
-msgstr ""
-"అధికారిక UFlinux సాఫ్ట్‌వేర్ మూలాల నుండి ఒక అప్లికేషన్‌ను ఇన్‌స్టాల్ చేయండి"
+msgstr "అధికారిక UFlinux సాఫ్ట్‌వేర్ మూలాల నుండి ఒక అప్లికేషన్‌ను ఇన్‌స్టాల్ చేయండి"
 
 msgid "This installation requires an active local session"
 msgstr "ఈ ఇన్‌స్టాలేషన్‌కు యాక్టివ్ స్థానిక సెషన్ అవసరం"
@@ -1185,23 +1286,20 @@ msgstr "ధృవీకరించని సంతకం ఉన్న ఆల్
 msgid ""
 "Administrator authorization is required to install an unverified Alpine "
 "package"
-msgstr ""
-"ధృవీకరించని ఆల్పైన్ ప్యాకేజీని ఇన్‌స్టాల్ చేయడానికి అడ్మినిస్ట్రేటర్ అధికారం"
-" అవసరం"
+msgstr "ధృవీకరించని ఆల్పైన్ ప్యాకేజీని ఇన్‌స్టాల్ చేయడానికి అడ్మినిస్ట్రేటర్ అధికారం అవసరం"
 
 msgid "Find, install and update applications on UFlinux"
-msgstr ""
-"UFlinuxపై అప్లికేషన్లను కనుగొనండి, ఇన్‌స్టాల్ చేయండి మరియు నవీకరించండి"
+msgstr "UFlinuxపై అప్లికేషన్లను కనుగొనండి, ఇన్‌స్టాల్ చేయండి మరియు నవీకరించండి"
 
 msgid ""
 "One list of what can be put on this machine, whatever repository it comes "
 "from. An application offered by more than one source is one entry with a "
-"choice of where to take it, and the entry says which source it would use and"
-" why."
+"choice of where to take it, and the entry says which source it would use and "
+"why."
 msgstr ""
-"ఈ మెషీన్‌పై ఏమి ఉంచవచ్చో ఒక జాబితా, అది ఏ రిపోజిటరీ నుండి వచ్చినా. ఒకటి కంటే"
-" ఎక్కువ మూలాల ద్వారా అందించబడే అప్లికేషన్ ఒకే ఎంట్రీగా ఉంటుంది, దాన్ని "
-"ఎక్కడికి తీసుకెళ్లాలో ఎంపిక ఉంటుంది, మరియు ఆ ఎంట్రీ అది ఏ మూలాన్న"
+"ఈ మెషీన్‌పై ఏమి ఉంచవచ్చో ఒక జాబితా, అది ఏ రిపోజిటరీ నుండి వచ్చినా. ఒకటి కంటే ఎక్కువ మూలాల ద్వారా "
+"అందించబడే అప్లికేషన్ ఒకే ఎంట్రీగా ఉంటుంది, దాన్ని ఎక్కడికి తీసుకెళ్లాలో ఎంపిక ఉంటుంది, మరియు ఆ ఎంట్రీ "
+"అది ఏ మూలాన్న"
 
 msgid ""
 "The store answers appstream:// links. A link naming a component id, from a "
@@ -1210,33 +1308,31 @@ msgid ""
 "reference; an id this machine's catalogue does not know is answered by "
 "saying so, on the page you were already looking at."
 msgstr ""
-"స్టోర్ appstream:// లింకులకు స్పందిస్తుంది. వెబ్‌సైట్ నుండి లేదా మరో "
-"ప్రోగ్రామ్ నుండి వచ్చి, ఒక కాంపోనెంట్ ఐడిని పేర్కొనే లింక్, బ్రౌజర్‌కు "
-"అప్పగించబడటానికి బదులుగా ఇక్కడ ఆ అప్లికేషన్ పేజీని తెరుస్తుంది; కమాండ్ లైన్ "
-"కూడా అదే రిఫరెన్స్‌ను తీసుకుంటుంది; ఈ మెషీన్ కేటలాగ్‌కు తెలియని ఐడికి, మీరు "
-"అప్పటికే చూస్తున్న పేజీలోనే అలా చెప్పడం ద్వారా స్పందిస్తుంది."
+"స్టోర్ appstream:// లింకులకు స్పందిస్తుంది. వెబ్‌సైట్ నుండి లేదా మరో ప్రోగ్రామ్ నుండి వచ్చి, ఒక "
+"కాంపోనెంట్ ఐడిని పేర్కొనే లింక్, బ్రౌజర్‌కు అప్పగించబడటానికి బదులుగా ఇక్కడ ఆ అప్లికేషన్ పేజీని తెరుస్తుంది; "
+"కమాండ్ లైన్ కూడా అదే రిఫరెన్స్‌ను తీసుకుంటుంది; ఈ మెషీన్ కేటలాగ్‌కు తెలియని ఐడికి, మీరు అప్పటికే చూస్తున్న "
+"పేజీలోనే అలా చెప్పడం ద్వారా స్పందిస్తుంది."
 
 msgid ""
 "Search over the apk repositories in /etc/apk/repositories and over the "
 "configured flatpak remotes, with results as you type"
 msgstr ""
-"/etc/apk/repositoriesలోని APK రిపోజిటరీలపై మరియు కాన్ఫిగర్ చేసిన ఫ్లాట్‌పాక్"
-" రిమోట్‌లపై శోధించండి, మీరు టైప్ చేస్తున్నప్పుడే ఫలితాలు వస్తాయి"
+"/etc/apk/repositoriesలోని APK రిపోజిటరీలపై మరియు కాన్ఫిగర్ చేసిన ఫ్లాట్‌పాక్ రిమోట్‌లపై శోధించండి, మీరు "
+"టైప్ చేస్తున్నప్పుడే ఫలితాలు వస్తాయి"
 
 msgid ""
 "Install, remove and update apk and machine-wide flatpaks through a root "
 "helper that is asked for authorisation per operation"
 msgstr ""
-"ప్రతి ఆపరేషన్‌కు అధికారం కోరబడే రూట్ హెల్పర్ ద్వారా apk మరియు మెషీన్-వైడ్ "
-"ఫ్లాట్‌ప్యాక్‌లను ఇన్‌స్టాల్ చేయండి, తొలగించండి మరియు అప్‌డేట్ చేయండి"
+"ప్రతి ఆపరేషన్‌కు అధికారం కోరబడే రూట్ హెల్పర్ ద్వారా apk మరియు మెషీన్-వైడ్ ఫ్లాట్‌ప్యాక్‌లను ఇన్‌స్టాల్ చేయండి, "
+"తొలగించండి మరియు అప్‌డేట్ చేయండి"
 
 msgid ""
-"A flatpak application can instead be installed for the current user only, in"
-" that user's own installation, with no authorisation asked for"
+"A flatpak application can instead be installed for the current user only, in "
+"that user's own installation, with no authorisation asked for"
 msgstr ""
-"బదులుగా, ఒక ఫ్లాట్‌ప్యాక్ అప్లికేషన్‌ను ప్రస్తుత వినియోగదారుకు మాత్రమే, ఆ "
-"వినియోగదారు స్వంత ఇన్‌స్టాలేషన్‌లో, ఎలాంటి అధికారం కోరకుండా ఇన్‌స్టాల్ "
-"చేయవచ్చు"
+"బదులుగా, ఒక ఫ్లాట్‌ప్యాక్ అప్లికేషన్‌ను ప్రస్తుత వినియోగదారుకు మాత్రమే, ఆ వినియోగదారు స్వంత ఇన్‌స్టాలేషన్‌లో, "
+"ఎలాంటి అధికారం కోరకుండా ఇన్‌స్టాల్ చేయవచ్చు"
 
 msgid "An updates page listing what has a newer version and where from"
 msgstr "ఏది కొత్త వెర్షన్‌ను కలిగి ఉందో మరియు ఎక్కడ"
@@ -1244,15 +1340,14 @@ msgstr "ఏది కొత్త వెర్షన్‌ను కలిగి
 msgid ""
 "A per-application choice of source, and an ordered list of sources for "
 "everything else"
-msgstr ""
-"ప్రతి అప్లికేషన్‌కు సోర్స్ ఎంపిక, మరియు మిగతా అన్నింటికీ క్రమబద్ధమైన సోర్స్‌"
+msgstr "ప్రతి అప్లికేషన్‌కు సోర్స్ ఎంపిక, మరియు మిగతా అన్నింటికీ క్రమబద్ధమైన సోర్స్‌"
 
 msgid ""
 "System tools and libraries kept out of the way, since neither is a thing a "
 "person picks"
 msgstr ""
-"సిస్టమ్ టూల్స్ మరియు లైబ్రరీలను దారి నుండి తొలగించి ఉంచారు, ఎందుకంటే వాటిలో "
-"ఏదీ ఒక వ్యక్తి ఎంచుకునే వస్తువు కాదు."
+"సిస్టమ్ టూల్స్ మరియు లైబ్రరీలను దారి నుండి తొలగించి ఉంచారు, ఎందుకంటే వాటిలో ఏదీ ఒక వ్యక్తి ఎంచుకునే "
+"వస్తువు కాదు."
 
 msgid "app store"
 msgstr "యాప్ స్టోర్"
@@ -1269,181 +1364,10 @@ msgstr "ప్యాకేజీలు"
 msgid "repositories"
 msgstr "రిపోజిటరీలు"
 
-msgid "creating private package directory"
-msgstr "వ్యక్తిగత ప్యాకేజీ డైరెక్టరీని సృష్టిస్తోంది"
-
-msgid "The package changed after review."
-msgstr "సమీక్ష తర్వాత ప్యాకేజీ మారింది."
-
-msgid "Choose a valid Type 2 AppImage."
-msgstr "చెల్లుబాటు అయ్యే టైప్ 2 AppImage ఎంచుకోండి."
-
-msgid "This AppImage is built for a different architecture."
-msgstr "ఈ AppImage వేరే ఆర్కిటెక్చర్ కోసం నిర్మించబడింది."
-
-msgid "reading AppImage size"
-msgstr "AppImage పరిమాణాన్ని చదువుతోంది"
-
-msgid "reading AppImage header"
-msgstr "AppImage హెడర్‌ను చదువుతోంది"
-
-msgid "creating AppImage directory"
-msgstr "AppImage డైరెక్టరీని సృష్టిస్తోంది"
-
-msgid "creating AppImage review directory"
-msgstr "AppImage సమీక్ష డైరెక్టరీని సృష్టిస్తోంది"
-
-msgid "reading AppImage contents"
-msgstr "AppImage కంటెంట్‌ను చదువుతోంది"
-
-msgid "This AppImage has no AppRun entry point."
-msgstr "ఈ AppImage కు AppRun ఎంట్రీ పాయింట్ లేదు."
-
-msgid "installing AppImage"
-msgstr "AppImage ఇన్‌స్టాల్ అవుతోంది"
-
-msgid "removing AppImage"
-msgstr "AppImage తీసివేయబడుతోంది"
-
-msgid "finding AppImage"
-msgstr "AppImage కోసం వెతుకుతోంది"
-
-msgid "starting AppImage"
-msgstr "AppImage ప్రారంభమవుతోంది"
-
-msgid "reading AppImage output"
-msgstr "AppImage అవుట్‌పుట్‌ను చదువుతోంది"
-
-msgid "running AppImage"
-msgstr "AppImage అమలు అవుతోంది"
-
-msgid "The AppImage exited with an error."
-msgstr "AppImage లోపంతో ముగిసింది."
-
 msgid ""
-"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
-"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
-"to review them for installation.\n"
-"\n"
-"Options:\n"
-"  -h, --help           Show this help\n"
-"  -V, --version        Show the version\n"
-"      --show ID        Open the page of one application\n"
-"      --install ID     Open that page and install the application\n"
+"First release: browsing and search over apk repositories and flatpak "
+"remotes, install, remove and update through a polkit-authorized helper, an "
+"updates page, and a choice of source per application."
 msgstr ""
-"వినియోగం: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"సాఫ్ట్‌వేర్ స్టోర్‌ను తెరుస్తుంది. ఘటకం id, లేదా దాన్ని పేర్కొనే appstream:// లింక్\n"
-"ఆ అప్లికేషన్ పేజీని తెరుస్తుంది. ఇన్‌స్టాల్ కోసం సమీక్షించడానికి .apk, .flatpakref,\n"
-".flatpak లేదా .AppImage ఫైల్‌లను తెరవండి.\n"
-"\n"
-"ఎంపికలు:\n"
-"  -h, --help           ఈ సహాయం చూపించు\n"
-"  -V, --version        వెర్షన్ చూపించు\n"
-"      --show ID        ఒక అప్లికేషన్ పేజీని తెరవండి\n"
-"      --install ID     ఆ పేజీని తెరవండి మరియు అప్లికేషన్ ఇన్‌స్టాల్ చేయండి\n"
-
-msgid "An installed AppImage ID is required."
-msgstr "ఇన్‌స్టాల్ చేసిన AppImage ID అవసరం"
-
-msgid "Alpine packages, Flatpaks and AppImages"
-msgstr "Alpine ప్యాకేజీలు, Flatpak మరియు AppImage"
-
-msgid "Install for This User"
-msgstr "ఈ వినియోగదారు కోసం ఇన్‌స్టాల్ చేయండి"
-
-msgid "creating Flatpak review directory"
-msgstr "Flatpak సమీక్ష డైరెక్టరీని సృష్టిస్తోంది"
-
-#, rust-format
-msgid ""
-"Flatpak bundle {id}\n"
-"Branch {branch} ({architecture})\n"
-"Install {location}"
-msgstr ""
-"Flatpak బండిల్ {id}\n"
-"శాఖ {branch} ({architecture})\n"
-"ఇన్‌స్టాల్ {location}"
-
-#, rust-format
-msgid ""
-"\n"
-"\n"
-"The install may add this repository:\n"
-"{url}"
-msgstr ""
-"\n"
-"\n"
-"ఇన్‌స్టాలేషన్ ఈ రిపోజిటరీని జోడించవచ్చు:\n"
-"{url}"
-
-#, rust-format
-msgid ""
-"AppImage for {architecture} · {size}\n"
-"Install for this user"
-msgstr ""
-"{architecture} కోసం AppImage · {size}\n"
-"ఈ వినియోగదారు కోసం ఇన్‌స్టాల్"
-
-msgid ""
-"Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
-msgstr ""
-"Alpine ప్యాకేజీ, Flatpak రెఫరెన్స్ లేదా బండిల్, లేదా AppImage ఎంచుకోండి."
-
-msgid "AppImage Could Not Be Opened"
-msgstr "AppImage తెరవలేకపోయింది"
-
-msgid "AppImages"
-msgstr "AppImage"
-
-msgid "Could not start the AppImage."
-msgstr "AppImage ప్రారంభించలేకపోయాము."
-
-msgid "Another change is running."
-msgstr "మరో మార్పు జరుగుతోంది."
-
-msgid "Removing AppImage"
-msgstr "AppImage తీసివేస్తోంది"
-
-msgid "AppImage removed"
-msgstr "AppImage తీసేశారు"
-
-msgid "There is not enough space to stage this package."
-msgstr "ఈ ప్యాకేజీకి తగిన స్థలం లేదు."
-
-msgid "This Flatpak bundle is built for a different architecture."
-msgstr "ఈ Flatpak బండిల్ వేరే ఆర్కిటెక్చర్ కోసం నిర్మించారు."
-
-msgid "The Flatpak bundle uses an unsupported repository URL."
-msgstr "ఈ Flatpak బండిల్ మద్దతు లేని రిపోజిటరీ URL వాడుతోంది."
-
-msgid "The Flatpak bundle has no application ID."
-msgstr "ఈ Flatpak బండిల్‌కు అప్లికేషన్ ID లేదు."
-
-msgid "updated"
-msgstr "నవీకరించబడినది"
-
-msgid "unchanged"
-msgstr "మార్పు లేదు"
-
-msgid "from cache"
-msgstr "కాష్ నుండి"
-
-msgid "failed"
-msgstr "విఫలమైంది"
-
-msgid "skipped"
-msgstr "తప్పించబడినది"
-
-#, rust-format
-msgid "{entries} entries · {applications} applications · {utilities} system tools · {components} flatpak components · {installed} installed · {updates} with an update · catalogue {catalogue} · index {index} · {read} read · {took}"
-msgstr "{entries} ఎంట్రీలు · {applications} అనువర్తనాలు · {utilities} సిస్టమ్ సాధనాలు · {components} Flatpak భాగాలు · {installed} ఇన్‌స్టాల్ చేయబడింది · {updates} నవీకరణ ఉన్నవి · కాటలాగ్ {catalogue} · సూచిక {index} · చదివినది {read} · {took}"
-
-#, rust-format
-msgid "{source} · {change} · {records} records · {size}"
-msgstr "{source} · {change} · {records} ఎంట్రీలు · {size}"
-
-msgid "First release: browsing and search over apk repositories and flatpak remotes, install, remove and update through a polkit-authorized helper, an updates page, and a choice of source per application."
-msgstr "మొదటి రిలీజ్: apk రిపాజిటరీలు మరియు flatpak రిమోట్‌లలో బ్రౌజింగ్ మరియు శోధన, polkit ఆమోదించిన సహాయకారి ద్వారా ఇన్‌స్టాల్, తీసివేత మరియు అప్‌డేట్, అప్‌డేట్‌ల పుట, మరియు ప్రతి అప్లికేషన్‌కు మూలం ఎంపిక."
+"మొదటి రిలీజ్: apk రిపాజిటరీలు మరియు flatpak రిమోట్‌లలో బ్రౌజింగ్ మరియు శోధన, polkit ఆమోదించిన సహాయకారి "
+"ద్వారా ఇన్‌స్టాల్, తీసివేత మరియు అప్‌డేట్, అప్‌డేట్‌ల పుట, మరియు ప్రతి అప్లికేషన్‌కు మూలం ఎంపిక."

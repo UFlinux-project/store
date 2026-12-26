@@ -15,6 +15,16 @@ msgstr ""
 msgid "Reading Flatpak sources"
 msgstr "Membaca sumber Flatpak"
 
+msgid "1 update is available"
+msgstr "1 pembaruan tersedia"
+
+msgid "{count} update is available"
+msgid_plural "{count} updates are available"
+msgstr[0] "{count} pembaruan tersedia"
+
+msgid "Software updates"
+msgstr "Pembaruan perangkat lunak"
+
 msgid "Building the search index"
 msgstr "Membangun indeks pencarian"
 
@@ -95,6 +105,12 @@ msgstr "Permintaan berkas pemasangan tidak valid."
 msgid "The Flatpak reference changed after review."
 msgstr "Referensi Flatpak berubah setelah ditinjau."
 
+msgid "creating private package directory"
+msgstr "membuat direktori paket privat"
+
+msgid "The package changed after review."
+msgstr "Paket telah berubah setelah ditinjau."
+
 msgid "Alpine could not verify the package signature."
 msgstr "Alpine tidak dapat memverifikasi tanda tangan paket."
 
@@ -107,18 +123,92 @@ msgstr ""
 msgid "The store's worker stopped while the job was running."
 msgstr "Proses Toko berhenti ketika tugas masih berjalan."
 
-#, rust-format
+msgid "Choose a valid Type 2 AppImage."
+msgstr "Pilih AppImage Tipe 2 yang valid."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "AppImage ini dibangun untuk arsitektur yang berbeda."
+
+msgid "reading AppImage size"
+msgstr "membaca ukuran AppImage"
+
+msgid "reading AppImage header"
+msgstr "membaca header AppImage"
+
+msgid "creating AppImage directory"
+msgstr "membuat direktori AppImage"
+
+msgid "creating AppImage review directory"
+msgstr "membuat direktori peninjauan AppImage"
+
+msgid "reading AppImage contents"
+msgstr "membaca konten AppImage"
+
+msgid "This AppImage has no AppRun entry point."
+msgstr "AppImage ini tidak memiliki titik masuk AppRun."
+
+msgid "installing AppImage"
+msgstr "menginstal AppImage"
+
+msgid "removing AppImage"
+msgstr "menghapus AppImage"
+
+msgid "finding AppImage"
+msgstr "menemukan AppImage"
+
+msgid "starting AppImage"
+msgstr "memulai AppImage"
+
+msgid "reading AppImage output"
+msgstr "membaca keluaran AppImage"
+
+msgid "running AppImage"
+msgstr "menjalankan AppImage"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage keluar dengan galat."
+
+msgid ""
+"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming "
+"one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage "
+"files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+msgstr ""
+"Penggunaan: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Membuka toko perangkat lunak. Id komponen, atau pranala appstream:// yang "
+"menyebut salah\n"
+"satu, membuka halaman aplikasi itu. Buka berkas .apk, .flatpakref, .flatpak, "
+"atau\n"
+".AppImage untuk meninjaunya untuk pemasangan.\n"
+"\n"
+"Opsi:\n"
+"  -h, --help           Tampilkan bantuan ini\n"
+"  -V, --version        Tampilkan versi\n"
+"      --show ID        Buka halaman satu aplikasi\n"
+"      --install ID     Buka halaman itu dan pasang aplikasi\n"
+
+msgid "An installed AppImage ID is required."
+msgstr "Diperlukan ID AppImage yang terpasang"
+
 msgid "This store shows one application at a time, so {list} was left closed."
 msgstr ""
 "Toko ini menampilkan satu aplikasi setiap kali, jadi {list} tetap tertutup."
 
-#, rust-format
 msgid "{word} is not an option this store has; --help lists the ones it does."
 msgstr ""
 "{word} bukan opsi yang tersedia di toko ini; --help mencantumkan opsi yang "
 "ada."
 
-#, rust-format
 msgid ""
 "{flag} names an application and needs one after it, as in {flag} "
 "org.gimp.GIMP."
@@ -126,11 +216,9 @@ msgstr ""
 "{flag} menentukan aplikasi dan harus diikuti sebuah nama, seperti {flag} "
 "org.gimp.GIMP."
 
-#, rust-format
 msgid "the server answered {status}"
 msgstr "server menjawab {status}"
 
-#, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "mengirim {type}, bukan gambar"
 
@@ -146,7 +234,6 @@ msgstr "menulis gambar"
 msgid "publishing artwork"
 msgstr "menerbitkan gambar"
 
-#, rust-format
 msgid "Estimated download including dependencies: {size}"
 msgstr "Perkiraan unduhan termasuk dependensi: {size}"
 
@@ -156,11 +243,9 @@ msgstr "Tugas"
 msgid "Loading catalogue"
 msgstr "Memuat katalog"
 
-#, rust-format
 msgid "Tasks · {title} · {percent}%"
 msgstr "Tugas · {title} · {percent}%"
 
-#, rust-format
 msgid "Tasks · {title}"
 msgstr "Tugas · {title}"
 
@@ -260,6 +345,9 @@ msgstr "Pasang dari File"
 msgid "Review"
 msgstr "Tinjau"
 
+msgid "Alpine packages, Flatpaks and AppImages"
+msgstr "Paket Alpine, Flatpak, dan AppImage"
+
 msgid "This AppStream link does not identify an application."
 msgstr "Tautan AppStream ini tidak mengidentifikasi aplikasi."
 
@@ -276,12 +364,14 @@ msgstr "File Tidak Dapat Dibuka"
 msgid "Close"
 msgstr "Tutup"
 
-#, rust-format
 msgid "Install {name}?"
 msgstr "Pasang {name}?"
 
 msgid "Cancel"
 msgstr "Batal"
+
+msgid "Install for This User"
+msgstr "Pasang untuk Pengguna ini"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Install"
@@ -305,7 +395,6 @@ msgstr "Pasang Paket Tidak Terverifikasi"
 msgid "Another change is running. Try opening the file again when it finishes."
 msgstr "Perubahan lain sedang berjalan. Coba buka file lagi saat selesai."
 
-#, rust-format
 msgid "Installing {name}"
 msgstr "Memasang {name}"
 
@@ -313,7 +402,6 @@ msgstr "Memasang {name}"
 msgid "Installing"
 msgstr "Menginstal"
 
-#, rust-format
 msgid "{name} installed"
 msgstr "{name} terpasang"
 
@@ -323,17 +411,37 @@ msgstr "Memperbarui aplikasi yang terpasang"
 msgid "Finishing…"
 msgstr "Menyelesaikan…"
 
+msgid ""
+"\n"
+"\n"
+"The install may also add this runtime repository:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Instalasi juga dapat menambahkan repositori runtime ini:\n"
+"{runtime}"
+
+msgid ""
+"\n"
+"\n"
+"The runtime repository could not be reviewed:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Repositori runtime tidak dapat ditinjau:\n"
+"{runtime}"
+
 msgid "creating APK review directory"
 msgstr "membuat direktori peninjauan APK"
 
 msgid "reading Alpine architecture"
 msgstr "membaca arsitektur Alpine"
 
-#, rust-format
 msgid "This APK is built for {architecture}."
 msgstr "APK ini dibuat untuk arsitektur {architecture}."
 
-#, rust-format
 msgid ""
 "Alpine package {version} ({architecture})\n"
 "Install for all users\n"
@@ -345,7 +453,6 @@ msgstr ""
 "\n"
 "{summary}"
 
-#, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
 "Install {location}\n"
@@ -359,29 +466,39 @@ msgstr ""
 "Pemasangan ini dapat menambahkan repositori ini:\n"
 "{url}"
 
-#, rust-format
-msgid ""
-"\n"
-"\n"
-"The install may also add this runtime repository:\n"
-"{runtime}"
-msgstr ""
-"\n"
-"\n"
-"Instalasi juga dapat menambahkan repositori runtime ini:\n"
-"{runtime}"
+msgid "creating Flatpak review directory"
+msgstr "membuat direktori peninjauan Flatpak"
 
-#, rust-format
+msgid ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"Install {location}"
+msgstr ""
+"Bundel Flatpak {id}\n"
+"Percabangan {branch} ({architecture})\n"
+"Pasang {location}"
+
 msgid ""
 "\n"
 "\n"
-"The runtime repository could not be reviewed:\n"
-"{runtime}"
+"The install may add this repository:\n"
+"{url}"
 msgstr ""
 "\n"
 "\n"
-"Repositori runtime tidak dapat ditinjau:\n"
-"{runtime}"
+"Instalasi ini dapat menambahkan repositori ini:\n"
+"{url}"
+
+msgid ""
+"AppImage for {architecture} · {size}\n"
+"Install for this user"
+msgstr ""
+"AppImage untuk {architecture} · {size}\n"
+"Pasang untuk pengguna ini"
+
+msgid ""
+"Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
+msgstr "Pilih paket Alpine, referensi atau bundel Flatpak, atau AppImage."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Toggle Sidebar"
@@ -422,7 +539,6 @@ msgstr "Sebagian repositori tidak dapat disegarkan. Hasil mungkin sudah usang."
 msgid "Retry"
 msgstr "Coba Lagi"
 
-#, rust-format
 msgid ""
 "The preferences file could not be read, so the defaults are in use: {reason}"
 msgstr ""
@@ -437,7 +553,6 @@ msgstr ""
 "Aplikasi ini sudah terpasang atau tidak tersedia dari sumber yang "
 "dikonfigurasi."
 
-#, rust-format
 msgid "No application named {name} is known to this catalogue."
 msgstr "Tidak ada aplikasi bernama {name} dalam katalog ini."
 
@@ -469,11 +584,9 @@ msgid "Search Results"
 msgstr "Hasil Pencarian"
 
 # Matched against installed GNOME translation catalogs.
-#, rust-format
 msgid "Remove {name}?"
 msgstr "Hapus {name}?"
 
-#, rust-format
 msgid "Remove {name} from {source}? Other installed copies will be kept."
 msgstr "Hapus {name} dari {source}? Salinan terpasang lain akan tetap ada."
 
@@ -490,23 +603,19 @@ msgstr "Tambahkan sumber Flatpak ini ke akun pengguna Anda sebelum memasang."
 msgid "Updating everything"
 msgstr "Memperbarui semuanya"
 
-#, rust-format
 msgid "Packages: {reason}"
 msgstr "Paket: {reason}"
 
-#, rust-format
 msgid "System Flatpak: {reason}"
 msgstr "Flatpak sistem: {reason}"
 
 msgid "no flatpak applications to update"
 msgstr "tidak ada aplikasi Flatpak untuk diperbarui"
 
-#, rust-format
 msgid "{count} flatpak application updated"
 msgid_plural "{count} flatpak applications updated"
 msgstr[0] "{count} aplikasi Flatpak diperbarui"
 
-#, rust-format
 msgid "flatpak: {reason}"
 msgstr "flatpak: {reason}"
 
@@ -516,31 +625,24 @@ msgstr "Hal lain masih berjalan."
 msgid "Refreshing the catalogue"
 msgstr "Menyegarkan katalog"
 
-#, rust-format
 msgid "Adding {url}"
 msgstr "Menambahkan {url}"
 
-#, rust-format
 msgid "{words} · refresh the catalogue to see what it offers"
 msgstr "{words} · segarkan katalog untuk melihat penawarannya"
 
-#, rust-format
 msgid "{url} added to your own installation"
 msgstr "{url} ditambahkan ke instalasi Anda"
 
-#, rust-format
 msgid "Removing {name}"
 msgstr "Menghapus {name}"
 
-#, rust-format
 msgid "{name} removed from your own installation"
 msgstr "{name} dihapus dari instalasi Anda"
 
-#, rust-format
 msgid "Enabling {url}"
 msgstr "Mengaktifkan {url}"
 
-#, rust-format
 msgid "Disabling {url}"
 msgstr "Menonaktifkan {url}"
 
@@ -553,7 +655,6 @@ msgstr "Tautan disalin"
 msgid "No launcher was found for this Alpine package."
 msgstr "Peluncur tidak ditemukan untuk paket Alpine ini."
 
-#, rust-format
 msgid ""
 "{apps} apps · {packages} packages · {installed} installed · {updates} "
 "updates\n"
@@ -563,7 +664,6 @@ msgstr ""
 "pembaruan\n"
 "{size} di disk"
 
-#, rust-format
 msgid "Catalog updated {date} at {time}"
 msgstr "Katalog diperbarui {date} pada {time}"
 
@@ -612,45 +712,38 @@ msgstr "Memperbarui"
 msgid "Removing"
 msgstr "Menghapus"
 
-#, rust-format
 msgid "Installing {name} for this user only"
 msgstr "Memasang {name} untuk pengguna ini saja"
 
-#, rust-format
 msgid "Updating {name}"
 msgstr "Memperbarui {name}"
 
-#, rust-format
 msgid "Updating {name} for this user only"
 msgstr "Memperbarui {name} untuk pengguna ini saja"
 
-#, rust-format
 msgid "Removing {name} for this user only"
 msgstr "Menghapus {name} untuk pengguna ini saja"
 
-#, rust-format
 msgid "{name} installed for this user only"
 msgstr "{name} terpasang untuk pengguna ini saja"
 
-#, rust-format
 msgid "{name} updated"
 msgstr "{name} diperbarui"
 
-#, rust-format
 msgid "{name} updated for this user only"
 msgstr "{name} diperbarui untuk pengguna ini saja"
 
-#, rust-format
 msgid "{name} removed"
 msgstr "{name} terhapus"
 
-#, rust-format
 msgid "{name} removed for this user only"
 msgstr "{name} terhapus untuk pengguna ini saja"
 
-#, rust-format
 msgid "The catalogue could not be updated. {reason}"
 msgstr "Katalog tidak dapat diperbarui. {reason}"
+
+msgid "AppImage Could Not Be Opened"
+msgstr "AppImage tidak dapat dibuka"
 
 msgid ""
 "One place for applications and system tools, whether they come from apk "
@@ -769,6 +862,9 @@ msgstr "Tidak ada aplikasi yang tersedia"
 msgid "Refresh the catalogue or check your repositories in Manage."
 msgstr "Muat ulang katalog atau periksa repositori Anda di Kelola."
 
+msgid "AppImages"
+msgstr "AppImage"
+
 msgid "Nothing installed yet"
 msgstr "Belum ada yang dipasang"
 
@@ -777,6 +873,18 @@ msgid ""
 "machine."
 msgstr ""
 "Aplikasi yang Anda pasang muncul di sini, beserta versi yang ada di mesin."
+
+msgid "Could not start the AppImage."
+msgstr "Tidak dapat memulai AppImage."
+
+msgid "Another change is running."
+msgstr "Perubahan lain sedang berlangsung."
+
+msgid "Removing AppImage"
+msgstr "Menghapus AppImage"
+
+msgid "AppImage removed"
+msgstr "AppImage dihapus"
 
 msgid "No Results Found"
 msgstr "Tidak Ada Hasil yang Ditemukan"
@@ -804,22 +912,18 @@ msgstr "Periksa pemutakhiran untuk membangun katalog."
 msgid "Press the button below to build it."
 msgstr "Tekan tombol di bawah ini untuk membangunnya."
 
-#, rust-format
 msgid "{count} result"
 msgid_plural "{count} results"
 msgstr[0] "{count} hasil"
 
-#, rust-format
 msgid "{count} installed app"
 msgid_plural "{count} installed apps"
 msgstr[0] "{count} aplikasi terpasang"
 
-#, rust-format
 msgid "{count} update"
 msgid_plural "{count} updates"
 msgstr[0] "{count} pemutakhiran"
 
-#, rust-format
 msgid "Showing {shown} of {total}"
 msgstr "Menampilkan {shown} dari {total}"
 
@@ -865,7 +969,6 @@ msgstr "Dikelola oleh UFlinux · diaktifkan"
 msgid "Managed by UFlinux · off"
 msgstr "Dikelola oleh UFlinux · dimatikan"
 
-#, rust-format
 msgid "{key} · {origin} · managed by the system"
 msgstr "{key} · {origin} · dikelola oleh sistem"
 
@@ -901,22 +1004,45 @@ msgstr "Tidak ada pemutakhiran yang dikonfirmasi"
 msgid "Nothing to update"
 msgstr "Tidak ada yang perlu dimutakhirkan"
 
-#, rust-format
 msgid "{updates} · {size} to download"
 msgstr "{updates} · {size} untuk diunduh"
 
-#, rust-format
 msgid "{base} · {sources} did not answer"
 msgstr "{base} · {sources} tidak merespons"
 
-#, rust-format
+msgid "updated"
+msgstr "diperbarui"
+
+msgid "unchanged"
+msgstr "tidak berubah"
+
+msgid "from cache"
+msgstr "dari tembolok"
+
+msgid "failed"
+msgstr "gagal"
+
+msgid "skipped"
+msgstr "dilewati"
+
 msgid "{entries} entries · {updates} with an update · {size} read · {took}"
 msgstr "{entries} entri · {updates} punya pembaruan · {size} dibaca · {took}"
+
+msgid ""
+"{entries} entries · {applications} applications · {utilities} system tools · "
+"{components} flatpak components · {installed} installed · {updates} with an "
+"update · catalogue {catalogue} · index {index} · {read} read · {took}"
+msgstr ""
+"{entries} entri · {applications} aplikasi · {utilities} peralatan sistem · "
+"{components} komponen Flatpak · {installed} terpasang · {updates} punya "
+"pembaruan · katalog {catalogue} · indeks {index} · {read} dibaca · {took}"
+
+msgid "{source} · {change} · {records} records · {size}"
+msgstr "{source} · {change} · {records} entri · {size}"
 
 msgid "Refresh failed"
 msgstr "Penyegaran gagal"
 
-#, rust-format
 msgid ""
 "the refresh helper is not installed at {path}, so the catalogue cannot be "
 "rebuilt"
@@ -933,31 +1059,27 @@ msgstr "membaca laporan penyegaran"
 msgid "waiting for the refresh helper"
 msgstr "menunggu pembantu penyegaran"
 
-#, rust-format
 msgid "the refresh helper exited with {status}"
 msgstr "pembantu penyegaran keluar dengan {status}"
 
-#, rust-format
 msgid "{error}; the first 200 bytes were: {bytes}"
 msgstr "{error}; 200 bita pertama adalah: {bytes}"
 
-#, rust-format
 msgid "version {version} · {size} to download · {origin}"
 msgstr "versi {version} · {size} untuk diunduh · {origin}"
 
-#, rust-format
 msgid ""
 "version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
 "add to the download."
-msgstr "versi {version} · {size} untuk aplikasi · {origin} · {scope}. Runtime dapat menambah unduhan."
+msgstr ""
+"versi {version} · {size} untuk aplikasi · {origin} · {scope}. Runtime dapat "
+"menambah unduhan."
 
-#, rust-format
 msgid ""
 "version {installed} installed{installation} · {available} available · {size}"
 msgstr ""
 "versi {installed} terpasang{installation} · {available} tersedia · {size}"
 
-#, rust-format
 msgid "version {installed} installed{installation} · {size} on disk"
 msgstr "versi {installed} terpasang{installation} · {size} di disk"
 
@@ -977,7 +1099,6 @@ msgstr "untuk pengguna ini saja"
 msgid "Search applications"
 msgstr "Cari aplikasi"
 
-#, rust-format
 msgid ""
 "cannot reach the privileged helper ({reason}), so nothing can be installed"
 msgstr ""
@@ -999,12 +1120,10 @@ msgstr "pembantu tidak memberi alasan"
 msgid "no system flatpak applications to update"
 msgstr "tidak ada aplikasi Flatpak sistem untuk diperbarui"
 
-#, rust-format
 msgid "{count} system flatpak application updated"
 msgid_plural "{count} system flatpak applications updated"
 msgstr[0] "{count} aplikasi Flatpak sistem diperbarui"
 
-#, rust-format
 msgid ""
 "{bus} is not on the system bus: install uflinux-software-system to make "
 "changes"
@@ -1014,6 +1133,17 @@ msgstr ""
 
 msgid "the authentication was declined, so nothing was changed"
 msgstr "autentikasi ditolak, sehingga tidak ada yang diubah"
+
+msgid "Catalogue unavailable"
+msgstr "Katalog tidak tersedia"
+
+msgid "{count} copy to update"
+msgid_plural "{count} copies to update"
+msgstr[0] "{count} salinan untuk diperbarui"
+
+msgid "{count} installed copy"
+msgid_plural "{count} installed copies"
+msgstr[0] "{count} salinan terpasang"
 
 msgid "running apk"
 msgstr "menjalankan apk"
@@ -1026,6 +1156,9 @@ msgstr "membaca informasi berkas"
 
 msgid "creating package snapshot"
 msgstr "membuat snapshot paket"
+
+msgid "There is not enough space to stage this package."
+msgstr "Tidak cukup ruang untuk menyiapkan paket ini."
 
 msgid "reading package bytes"
 msgstr "membaca bita paket"
@@ -1075,7 +1208,6 @@ msgstr "Operasi ini tidak diizinkan untuk sesi saat ini."
 msgid "Another transaction is still running."
 msgstr "Perubahan lain masih berjalan."
 
-#, rust-format
 msgid "No such {what}."
 msgstr "{what} tidak ada."
 
@@ -1108,6 +1240,15 @@ msgstr "Sumber Flatpak pribadi dinonaktifkan atau berbeda dari sumber bawaan."
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "Referensi Flatpak menggunakan URL repositori yang tidak didukung."
+
+msgid "This Flatpak bundle is built for a different architecture."
+msgstr "Bundel Flatpak ini dibuat untuk arsitektur yang berbeda."
+
+msgid "The Flatpak bundle uses an unsupported repository URL."
+msgstr "Bundel Flatpak ini memakai URL repositori yang tidak didukung."
+
+msgid "The Flatpak bundle has no application ID."
+msgstr "Bundel Flatpak ini tidak punya ID aplikasi."
 
 msgid "software cache"
 msgstr "cache perangkat lunak"
@@ -1263,179 +1404,11 @@ msgstr "paket"
 msgid "repositories"
 msgstr "repositori"
 
-msgid "creating private package directory"
-msgstr "membuat direktori paket privat"
-
-msgid "The package changed after review."
-msgstr "Paket telah berubah setelah ditinjau."
-
-msgid "Choose a valid Type 2 AppImage."
-msgstr "Pilih AppImage Tipe 2 yang valid."
-
-msgid "This AppImage is built for a different architecture."
-msgstr "AppImage ini dibangun untuk arsitektur yang berbeda."
-
-msgid "reading AppImage size"
-msgstr "membaca ukuran AppImage"
-
-msgid "reading AppImage header"
-msgstr "membaca header AppImage"
-
-msgid "creating AppImage directory"
-msgstr "membuat direktori AppImage"
-
-msgid "creating AppImage review directory"
-msgstr "membuat direktori peninjauan AppImage"
-
-msgid "reading AppImage contents"
-msgstr "membaca konten AppImage"
-
-msgid "This AppImage has no AppRun entry point."
-msgstr "AppImage ini tidak memiliki titik masuk AppRun."
-
-msgid "installing AppImage"
-msgstr "menginstal AppImage"
-
-msgid "removing AppImage"
-msgstr "menghapus AppImage"
-
-msgid "finding AppImage"
-msgstr "menemukan AppImage"
-
-msgid "starting AppImage"
-msgstr "memulai AppImage"
-
-msgid "reading AppImage output"
-msgstr "membaca keluaran AppImage"
-
-msgid "running AppImage"
-msgstr "menjalankan AppImage"
-
-msgid "The AppImage exited with an error."
-msgstr "AppImage keluar dengan galat."
-
 msgid ""
-"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
-"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
-"to review them for installation.\n"
-"\n"
-"Options:\n"
-"  -h, --help           Show this help\n"
-"  -V, --version        Show the version\n"
-"      --show ID        Open the page of one application\n"
-"      --install ID     Open that page and install the application\n"
+"First release: browsing and search over apk repositories and flatpak "
+"remotes, install, remove and update through a polkit-authorized helper, an "
+"updates page, and a choice of source per application."
 msgstr ""
-"Penggunaan: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Membuka toko perangkat lunak. Id komponen, atau pranala appstream:// yang menyebut salah\n"
-"satu, membuka halaman aplikasi itu. Buka berkas .apk, .flatpakref, .flatpak, atau\n"
-".AppImage untuk meninjaunya untuk pemasangan.\n"
-"\n"
-"Opsi:\n"
-"  -h, --help           Tampilkan bantuan ini\n"
-"  -V, --version        Tampilkan versi\n"
-"      --show ID        Buka halaman satu aplikasi\n"
-"      --install ID     Buka halaman itu dan pasang aplikasi\n"
-
-msgid "An installed AppImage ID is required."
-msgstr "Diperlukan ID AppImage yang terpasang"
-
-msgid "Alpine packages, Flatpaks and AppImages"
-msgstr "Paket Alpine, Flatpak, dan AppImage"
-
-msgid "Install for This User"
-msgstr "Pasang untuk Pengguna ini"
-
-msgid "creating Flatpak review directory"
-msgstr "membuat direktori peninjauan Flatpak"
-
-#, rust-format
-msgid ""
-"Flatpak bundle {id}\n"
-"Branch {branch} ({architecture})\n"
-"Install {location}"
-msgstr ""
-"Bundel Flatpak {id}\n"
-"Percabangan {branch} ({architecture})\n"
-"Pasang {location}"
-
-#, rust-format
-msgid ""
-"\n"
-"\n"
-"The install may add this repository:\n"
-"{url}"
-msgstr ""
-"\n"
-"\n"
-"Instalasi ini dapat menambahkan repositori ini:\n"
-"{url}"
-
-#, rust-format
-msgid ""
-"AppImage for {architecture} · {size}\n"
-"Install for this user"
-msgstr ""
-"AppImage untuk {architecture} · {size}\n"
-"Pasang untuk pengguna ini"
-
-msgid "Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
-msgstr "Pilih paket Alpine, referensi atau bundel Flatpak, atau AppImage."
-
-msgid "AppImage Could Not Be Opened"
-msgstr "AppImage tidak dapat dibuka"
-
-msgid "AppImages"
-msgstr "AppImage"
-
-msgid "Could not start the AppImage."
-msgstr "Tidak dapat memulai AppImage."
-
-msgid "Another change is running."
-msgstr "Perubahan lain sedang berlangsung."
-
-msgid "Removing AppImage"
-msgstr "Menghapus AppImage"
-
-msgid "AppImage removed"
-msgstr "AppImage dihapus"
-
-msgid "There is not enough space to stage this package."
-msgstr "Tidak cukup ruang untuk menyiapkan paket ini."
-
-msgid "This Flatpak bundle is built for a different architecture."
-msgstr "Bundel Flatpak ini dibuat untuk arsitektur yang berbeda."
-
-msgid "The Flatpak bundle uses an unsupported repository URL."
-msgstr "Bundel Flatpak ini memakai URL repositori yang tidak didukung."
-
-msgid "The Flatpak bundle has no application ID."
-msgstr "Bundel Flatpak ini tidak punya ID aplikasi."
-
-msgid "updated"
-msgstr "diperbarui"
-
-msgid "unchanged"
-msgstr "tidak berubah"
-
-msgid "from cache"
-msgstr "dari tembolok"
-
-msgid "failed"
-msgstr "gagal"
-
-msgid "skipped"
-msgstr "dilewati"
-
-#, rust-format
-msgid "{entries} entries · {applications} applications · {utilities} system tools · {components} flatpak components · {installed} installed · {updates} with an update · catalogue {catalogue} · index {index} · {read} read · {took}"
-msgstr "{entries} entri · {applications} aplikasi · {utilities} peralatan sistem · {components} komponen Flatpak · {installed} terpasang · {updates} punya pembaruan · katalog {catalogue} · indeks {index} · {read} dibaca · {took}"
-
-#, rust-format
-msgid "{source} · {change} · {records} records · {size}"
-msgstr "{source} · {change} · {records} entri · {size}"
-
-msgid "First release: browsing and search over apk repositories and flatpak remotes, install, remove and update through a polkit-authorized helper, an updates page, and a choice of source per application."
-msgstr "Rilis pertama: menelusuri dan mencari di repositori apk dan remote flatpak, pasang, hapus, dan mutakhirkan melalui pembantu yang diotorisasi polkit, halaman pemutakhiran, dan pilihan sumber per aplikasi."
+"Rilis pertama: menelusuri dan mencari di repositori apk dan remote flatpak, "
+"pasang, hapus, dan mutakhirkan melalui pembantu yang diotorisasi polkit, "
+"halaman pemutakhiran, dan pilihan sumber per aplikasi."

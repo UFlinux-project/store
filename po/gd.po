@@ -10,10 +10,24 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=4; plural=(n == 1 || n == 11) ? 0 : (n == 2 || n == 12) ? 1 : (n >= 3 && n <= 10 || n >= 13 && n <= 19) ? 2 : 3;\n"
+"Plural-Forms: nplurals=4; plural=(n == 1 || n == 11) ? 0 : (n == 2 || n == "
+"12) ? 1 : (n >= 3 && n <= 10 || n >= 13 && n <= 19) ? 2 : 3;\n"
 
 msgid "Reading Flatpak sources"
 msgstr "a' leughadh iomradh Flatpak"
+
+msgid "1 update is available"
+msgstr "Tha 1 ùrachadh ri fhaighinn"
+
+msgid "{count} update is available"
+msgid_plural "{count} updates are available"
+msgstr[0] "T"
+msgstr[1] "h"
+msgstr[2] "a"
+msgstr[3] "Tha {count} ùrachadh ri fhaighinn"
+
+msgid "Software updates"
+msgstr "Ùrachaidhean bathair-bhog"
 
 msgid "Building the search index"
 msgstr "clàr-innse rannsachaidh"
@@ -38,8 +52,8 @@ msgstr "a' sgrìobhadh liosta nan stòran APK oifigeil"
 
 msgid "apk is not on this system, so nothing can be installed or removed."
 msgstr ""
-"Chan eil apk air an t-siostam seo, mar sin cha gus dad a stàladh no a thoirt"
-" air falbh."
+"Chan eil apk air an t-siostam seo, mar sin cha gus dad a stàladh no a thoirt "
+"air falbh."
 
 msgid "starting apk"
 msgstr "a' tòiseachadh apk"
@@ -69,8 +83,8 @@ msgid ""
 "The store's refresh helper stopped before it finished. Its own output says "
 "what it was fetching."
 msgstr ""
-"Sguir inneal ùrachaidh na Bùth mus do chrìochnaich e. Tha a thoradh fhèin ag"
-" innse dè bha e a' faighinn."
+"Sguir inneal ùrachaidh na Bùth mus do chrìochnaich e. Tha a thoradh fhèin ag "
+"innse dè bha e a' faighinn."
 
 msgid "Nothing happened."
 msgstr "Cha do thachair dad."
@@ -79,11 +93,11 @@ msgid "The answer could not be written."
 msgstr "Cha b' urrainn dhuinn an fhreagairt a sgrìobhadh."
 
 msgid ""
-"The store's system service has to be activated as root, because none of what"
-" it does can be done without."
+"The store's system service has to be activated as root, because none of what "
+"it does can be done without."
 msgstr ""
-"Feumaidh seirbheis siostaim na Bùth a bhith air a gnìomhachadh mar root, oir"
-" chan urrainnear dad de na nì i a dhèanamh às aonais."
+"Feumaidh seirbheis siostaim na Bùth a bhith air a gnìomhachadh mar root, oir "
+"chan urrainnear dad de na nì i a dhèanamh às aonais."
 
 msgid "The call came with no request in it, so nothing was changed."
 msgstr ""
@@ -98,6 +112,12 @@ msgstr "Iarrtas mì-dhligheach air faidhle stàlaidh."
 msgid "The Flatpak reference changed after review."
 msgstr "Dh'atharraich an t-iomradh Flatpak an dèidh an ath-sgrùdaidh."
 
+msgid "creating private package directory"
+msgstr "a’ cruthachadh pasgan prìobhaideach nam pasgan"
+
+msgid "The package changed after review."
+msgstr "Chaidh am pasgan atharrachadh an dèidh sgrùdaidh."
+
 msgid "Alpine could not verify the package signature."
 msgstr "Cha b' urrainn dha Alpine soidhne na pacaid a dhearbhadh."
 
@@ -110,19 +130,93 @@ msgstr ""
 msgid "The store's worker stopped while the job was running."
 msgstr "Sguir obraiche na Bùth fhad 's a bha an gnìomh ga ruith."
 
-#, rust-format
+msgid "Choose a valid Type 2 AppImage."
+msgstr "Tagh AppImage dligheach Seòrsa 2."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "Tha an AppImage seo air a thogail airson ailtireachd eile."
+
+msgid "reading AppImage size"
+msgstr "a’ leughadh meud AppImage"
+
+msgid "reading AppImage header"
+msgstr "a’ leughadh ceann AppImage"
+
+msgid "creating AppImage directory"
+msgstr "a’ cruthachadh pasgan AppImage"
+
+msgid "creating AppImage review directory"
+msgstr "a’ cruthachadh pasgan sgrùdaidh AppImage"
+
+msgid "reading AppImage contents"
+msgstr "a’ leughadh susaint AppImage"
+
+msgid "This AppImage has no AppRun entry point."
+msgstr "Chan eil ionad-inntrigidh AppRun aig an AppImage seo."
+
+msgid "installing AppImage"
+msgstr "a’ stàladh AppImage"
+
+msgid "removing AppImage"
+msgstr "a’ toirt air falbh AppImage"
+
+msgid "finding AppImage"
+msgstr "a’ lorg AppImage"
+
+msgid "starting AppImage"
+msgstr "a’ tòiseachadh AppImage"
+
+msgid "reading AppImage output"
+msgstr "a’ leughadh toradh AppImage"
+
+msgid "running AppImage"
+msgstr "a’ ruith AppImage"
+
+msgid "The AppImage exited with an error."
+msgstr "Dh’fhalbh an AppImage le mearachd."
+
+msgid ""
+"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming "
+"one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage "
+"files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+msgstr ""
+"Cleachdadh: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Nì e fosgladh air a’ bhùth-bhoghra. Nì id co-phàirte, no ceangal "
+"appstream:// a\n"
+"ainmicheas fear, fosgladh air duilleag an tagraidh sin. Fosgail "
+"faidhlichean .apk,\n"
+".flatpakref, .flatpak no .AppImage airson an ath-sgrùdadh airson stàladh.\n"
+"\n"
+"Roghainnean:\n"
+"  -h, --help           Seall an cuideachadh seo\n"
+"  -V, --version        Seall an dreach\n"
+"      --show ID        Fosgail duilleag aon tagradh\n"
+"      --install ID     Fosgail an duilleag sin agus stàlaich an tagradh\n"
+
+msgid "An installed AppImage ID is required."
+msgstr "Tha ID de AppImage air a chur a-steach dhìth"
+
 msgid "This store shows one application at a time, so {list} was left closed."
 msgstr ""
 "Chan eil anns a’ bhùth seo ach aon aplacaid aig aon àm, mar sin chaidh "
 "{list} fhàgail dùinte."
 
-#, rust-format
 msgid "{word} is not an option this store has; --help lists the ones it does."
 msgstr ""
 "Chan eil roghainn {word} aig a’ bhùth seo; tha --help a’ sealltainn nan "
 "roghainnean a tha ann."
 
-#, rust-format
 msgid ""
 "{flag} names an application and needs one after it, as in {flag} "
 "org.gimp.GIMP."
@@ -130,11 +224,9 @@ msgstr ""
 "Tha {flag} ag ainmeachadh aplacaid agus feumaidh ainm aplacaid tighinn às a "
 "dhèidh, mar ann an {flag} org.gimp.GIMP."
 
-#, rust-format
 msgid "the server answered {status}"
 msgstr "fhreagair am frithealaiche {status}"
 
-#, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "thuirt e {type} seach dealbh a chur"
 
@@ -150,7 +242,6 @@ msgstr "a' sgrìobhadh nan dealbhan-ealain"
 msgid "publishing artwork"
 msgstr "a' foillseachadh nan dealbhan-ealain"
 
-#, rust-format
 msgid "Estimated download including dependencies: {size}"
 msgstr "Tuairmse an luchdaidh, urraichean gabhail a-steach: {size}"
 
@@ -160,11 +251,9 @@ msgstr "Gnìomhan"
 msgid "Loading catalogue"
 msgstr "A' luchdachadh a' chatalog"
 
-#, rust-format
 msgid "Tasks · {title} · {percent}%"
 msgstr "Gnìomhan · {title} · {percent}%"
 
-#, rust-format
 msgid "Tasks · {title}"
 msgstr "Gnìomhan · {title}"
 
@@ -264,6 +353,9 @@ msgstr "Stàlaich bhon fhaidhle"
 msgid "Review"
 msgstr "Lèirmheas"
 
+msgid "Alpine packages, Flatpaks and AppImages"
+msgstr "Pacaidean Alpine, Flatpak agus AppImage"
+
 msgid "This AppStream link does not identify an application."
 msgstr "Chan eil an ceangal AppStream seo a' comharrachadh aplacaid."
 
@@ -280,13 +372,15 @@ msgstr "Cha b' urrainnear am faidhle fhosgladh"
 msgid "Close"
 msgstr "Dùin"
 
-#, rust-format
 msgid "Install {name}?"
 msgstr "Stàlaich {name}?"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cancel"
 msgstr "Sguir dheth"
+
+msgid "Install for This User"
+msgstr "Stàlaich don chleachdaiche seo"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Install"
@@ -297,8 +391,8 @@ msgstr "Pasgan gun dearbhadh"
 
 msgid ""
 "Alpine could not verify this signature. Installing gives the package system "
-"access. Continue only if you trust its origin. Any dependencies must already"
-" be installed."
+"access. Continue only if you trust its origin. Any dependencies must already "
+"be installed."
 msgstr ""
 "Cha b' urrainn do Alpine an soidhne seo a dhearbhadh. Bheir stàladh cothrom "
 "don t-siostam phasgan. Lean air adhart a-mhàin ma tha earbsa agad anns an "
@@ -307,13 +401,11 @@ msgstr ""
 msgid "Install Unverified Package"
 msgstr "Pacaid Neo-dhearbhte a Stàladh"
 
-msgid ""
-"Another change is running. Try opening the file again when it finishes."
+msgid "Another change is running. Try opening the file again when it finishes."
 msgstr ""
 "Tha atharrachadh eile a' ruith. Feuch ri am faidhle fhosgladh a-rithist "
 "nuair a chrìochnaicheas e."
 
-#, rust-format
 msgid "Installing {name}"
 msgstr "A' stàladh {name}"
 
@@ -321,7 +413,6 @@ msgstr "A' stàladh {name}"
 msgid "Installing"
 msgstr "’Ga stàladh"
 
-#, rust-format
 msgid "{name} installed"
 msgstr "{name} air a stàladh"
 
@@ -331,17 +422,37 @@ msgstr "A' ùrachadh aplacaidean a chaidh an stàladh"
 msgid "Finishing…"
 msgstr "’Ga crìochnachadh…"
 
+msgid ""
+"\n"
+"\n"
+"The install may also add this runtime repository:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Dh’fhaoidte gun cuir an stàladh tasgadh an runtime seo ris cuideachd:\n"
+"{runtime}"
+
+msgid ""
+"\n"
+"\n"
+"The runtime repository could not be reviewed:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Cha b’ urrainn dhuinn tasgadh an runtime a sgrùdadh:\n"
+"{runtime}"
+
 msgid "creating APK review directory"
 msgstr "a' cruthachadh pasgan ath-sgrùdaidh APK"
 
 msgid "reading Alpine architecture"
 msgstr "a' leughadh ailtireachd Alpine"
 
-#, rust-format
 msgid "This APK is built for {architecture}."
 msgstr "Tha an APK seo air a thogail airson {architecture}."
 
-#, rust-format
 msgid ""
 "Alpine package {version} ({architecture})\n"
 "Install for all users\n"
@@ -353,7 +464,6 @@ msgstr ""
 "\n"
 "{summary}"
 
-#, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
 "Install {location}\n"
@@ -367,29 +477,39 @@ msgstr ""
 "Dh'fhaoidte gun cuir an stàladh an tasgadh seo ris:\n"
 "{url}"
 
-#, rust-format
-msgid ""
-"\n"
-"\n"
-"The install may also add this runtime repository:\n"
-"{runtime}"
-msgstr ""
-"\n"
-"\n"
-"Dh’fhaoidte gun cuir an stàladh tasgadh an runtime seo ris cuideachd:\n"
-"{runtime}"
+msgid "creating Flatpak review directory"
+msgstr "a’ cruthachadh pasgan sgrùdaidh Flatpak"
 
-#, rust-format
+msgid ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"Install {location}"
+msgstr ""
+"Pasgan Flatpak {id}\n"
+"Geàrr-chasgan {branch} ({architecture})\n"
+"Stàladh {location}"
+
 msgid ""
 "\n"
 "\n"
-"The runtime repository could not be reviewed:\n"
-"{runtime}"
+"The install may add this repository:\n"
+"{url}"
 msgstr ""
 "\n"
 "\n"
-"Cha b’ urrainn dhuinn tasgadh an runtime a sgrùdadh:\n"
-"{runtime}"
+"D’fhaodadh an stàladh an tasglann seo a chur ris:\n"
+"{url}"
+
+msgid ""
+"AppImage for {architecture} · {size}\n"
+"Install for this user"
+msgstr ""
+"AppImage airson {architecture} · {size}\n"
+"Stàlaich don chleachdaiche seo"
+
+msgid ""
+"Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
+msgstr "Tagh pacaid Alpine, iomradh no pasgan Flatpak, no AppImage."
 
 msgid "Toggle Sidebar"
 msgstr "Taobh-chlàr a Thionndadh Air is Dheth"
@@ -425,18 +545,17 @@ msgstr "Geàrr-chunntas na h-aplaid"
 
 msgid "Some repositories could not be refreshed. Results may be out of date."
 msgstr ""
-"Cha do chaidh cuid de na stòran an ùrachadh. Faodaidh nach eil na toraidhean"
-" gnàthach."
+"Cha do chaidh cuid de na stòran an ùrachadh. Faodaidh nach eil na toraidhean "
+"gnàthach."
 
 msgid "Retry"
 msgstr "Ath-fheuchainn"
 
-#, rust-format
 msgid ""
 "The preferences file could not be read, so the defaults are in use: {reason}"
 msgstr ""
-"Cha b’ urrainn dhuinn faidhle nan roghainnean a leughadh, mar sin thathar a’"
-" cleachdadh nan roghainnean bunaiteach: {reason}"
+"Cha b’ urrainn dhuinn faidhle nan roghainnean a leughadh, mar sin thathar a’ "
+"cleachdadh nan roghainnean bunaiteach: {reason}"
 
 msgid "The system service is unavailable. System-wide changes are disabled."
 msgstr ""
@@ -449,7 +568,6 @@ msgstr ""
 "Tha an aplacaid seo mar-thà air a stàladh no chan eil e ri fhaighinn bho na "
 "stòran a chaidh an rèiteachadh."
 
-#, rust-format
 msgid "No application named {name} is known to this catalogue."
 msgstr "Chan eil fios aig a’ chatalog seo air aplacaid leis an ainm {name}."
 
@@ -481,11 +599,9 @@ msgid "Search Results"
 msgstr "Toraidhean na lorg"
 
 # Matched against installed GNOME translation catalogs.
-#, rust-format
 msgid "Remove {name}?"
 msgstr "A bheil thu airson {name} a thoirt air falbh?"
 
-#, rust-format
 msgid "Remove {name} from {source}? Other installed copies will be kept."
 msgstr ""
 "A bheil thu airson {name} a thoirt air falbh o {source}? Thèid lethbhreacan "
@@ -504,18 +620,15 @@ msgstr "Cuir tùs Flatpak seo ris a' chunnta chleachdaiche agad mus stàlaich."
 msgid "Updating everything"
 msgstr "A' nuadhachadh a h-uile rud"
 
-#, rust-format
 msgid "Packages: {reason}"
 msgstr "Pacaidean: {reason}"
 
-#, rust-format
 msgid "System Flatpak: {reason}"
 msgstr "Flatpak an t-siostaim: {reason}"
 
 msgid "no flatpak applications to update"
 msgstr "chan eil aplacaidean Flatpak ann airson ùrachadh"
 
-#, rust-format
 msgid "{count} flatpak application updated"
 msgid_plural "{count} flatpak applications updated"
 msgstr[0] "Chaidh {count} aplacaid Flatpak ùrachadh"
@@ -523,7 +636,6 @@ msgstr[1] "Chaidh {count} aplacaid Flatpak ùrachadh"
 msgstr[2] "Chaidh {count} aplacaidean Flatpak ùrachadh"
 msgstr[3] "Chaidh {count} aplacaid Flatpak ùrachadh"
 
-#, rust-format
 msgid "flatpak: {reason}"
 msgstr "flatpak: {reason}"
 
@@ -533,31 +645,24 @@ msgstr "Tha rudeigin eile fhathast a' ruith."
 msgid "Refreshing the catalogue"
 msgstr "Ag ùrachadh a' chatalòig"
 
-#, rust-format
 msgid "Adding {url}"
 msgstr "A’ cur {url} ris"
 
-#, rust-format
 msgid "{words} · refresh the catalogue to see what it offers"
 msgstr "{words} · ùraich an catalog gus faicinn na tha e a’ tabhann"
 
-#, rust-format
 msgid "{url} added to your own installation"
 msgstr "Chaidh {url} a chur ris an stàladh agad fhèin"
 
-#, rust-format
 msgid "Removing {name}"
 msgstr "A’ toirt {name} air falbh"
 
-#, rust-format
 msgid "{name} removed from your own installation"
 msgstr "Chaidh {name} a thoirt air falbh on stàladh agad fhèin"
 
-#, rust-format
 msgid "Enabling {url}"
 msgstr "A' cur {url} an comas"
 
-#, rust-format
 msgid "Disabling {url}"
 msgstr "A' cur {url} à comas"
 
@@ -570,15 +675,15 @@ msgstr "Chaidh an ceangal a chopaigeadh"
 msgid "No launcher was found for this Alpine package."
 msgstr "Cha deach tòisichear sam bith a lorg airson a' phacaid Alpine seo."
 
-#, rust-format
 msgid ""
-"{apps} apps · {packages} packages · {installed} installed · {updates} updates\n"
+"{apps} apps · {packages} packages · {installed} installed · {updates} "
+"updates\n"
 "{size} on disk"
 msgstr ""
-"{apps} aplacaid · {packages} pasgan · {installed} stàlaichte · {updates} ùrachadh\n"
+"{apps} aplacaid · {packages} pasgan · {installed} stàlaichte · {updates} "
+"ùrachadh\n"
 "{size} air an diosg"
 
-#, rust-format
 msgid "Catalog updated {date} at {time}"
 msgstr "Chaidh an catalog ùrachadh {date} aig {time}"
 
@@ -624,45 +729,38 @@ msgstr "Ùrachadh"
 msgid "Removing"
 msgstr "Toirt air falbh"
 
-#, rust-format
 msgid "Installing {name} for this user only"
 msgstr "A' stàladh {name} airson a' chleachdaiche seo a-mhàin"
 
-#, rust-format
 msgid "Updating {name}"
 msgstr "A' nuadhachadh {name}"
 
-#, rust-format
 msgid "Updating {name} for this user only"
 msgstr "A' nuadhachadh {name} airson a' chleachdaiche seo a-mhàin"
 
-#, rust-format
 msgid "Removing {name} for this user only"
 msgstr "A' toirt {name} air falbh airson a' chleachdaiche seo a-mhàin"
 
-#, rust-format
 msgid "{name} installed for this user only"
 msgstr "{name} air a stàladh airson a' chleachdaiche seo a-mhàin"
 
-#, rust-format
 msgid "{name} updated"
 msgstr "{name} air a nuadhachadh"
 
-#, rust-format
 msgid "{name} updated for this user only"
 msgstr "{name} air a nuadhachadh airson a' chleachdaiche seo a-mhàin"
 
-#, rust-format
 msgid "{name} removed"
 msgstr "{name} air a thoirt air falbh"
 
-#, rust-format
 msgid "{name} removed for this user only"
 msgstr "{name} air a thoirt air falbh airson a' chleachdaiche seo a-mhàin"
 
-#, rust-format
 msgid "The catalogue could not be updated. {reason}"
 msgstr "Cha b’ urrainn dhuinn an catalog ùrachadh. {reason}"
+
+msgid "AppImage Could Not Be Opened"
+msgstr "Cha b’ urrainn dhan AppImage a dh’fhosgladh"
 
 msgid ""
 "One place for applications and system tools, whether they come from apk "
@@ -763,8 +861,8 @@ msgstr "Ùraich a' Chatalog"
 
 msgid "This is taking longer than usual. A mirror may be slow or offline."
 msgstr ""
-"Tha seo a’ toirt barrachd ùine na àbhaist. Dh’fhaoidte gu bheil sgàthan mall"
-" no dheth."
+"Tha seo a’ toirt barrachd ùine na àbhaist. Dh’fhaoidte gu bheil sgàthan mall "
+"no dheth."
 
 msgid "No applications found"
 msgstr "Cha deach aplacaid a lorg"
@@ -778,6 +876,9 @@ msgstr "Chan eil aplacaidean sam bith rim faighinn"
 msgid "Refresh the catalogue or check your repositories in Manage."
 msgstr "Ùraich an catalog no thoir sùil air na stòran agad ann an Stiùireadh."
 
+msgid "AppImages"
+msgstr "AppImage"
+
 msgid "Nothing installed yet"
 msgstr "Cha deach dad a stàladh fhathast"
 
@@ -787,6 +888,18 @@ msgid ""
 msgstr ""
 "Nochdaidh na h-aplacaidean a stàlaicheas tu an-seo, leis an tionndadh a tha "
 "air an inneal."
+
+msgid "Could not start the AppImage."
+msgstr "Cha b’ urrainn dhuinn an AppImage a thòiseachadh."
+
+msgid "Another change is running."
+msgstr "Tha atharrachadh eile ’ga ruith."
+
+msgid "Removing AppImage"
+msgstr "A’ toirt air falbh AppImage"
+
+msgid "AppImage removed"
+msgstr "Chaidh AppImage a thoirt air falbh"
 
 # Matched against installed GNOME translation catalogs.
 msgid "No Results Found"
@@ -814,7 +927,6 @@ msgstr "Thoir sùil air ùrachaidhean gus an catalog a thogail."
 msgid "Press the button below to build it."
 msgstr "Brùth air a’ phutan gu h-ìosal gus a thogail."
 
-#, rust-format
 msgid "{count} result"
 msgid_plural "{count} results"
 msgstr[0] "{count} toradh"
@@ -822,7 +934,6 @@ msgstr[1] "{count} toradh"
 msgstr[2] "{count} toraidhean"
 msgstr[3] "{count} toradh"
 
-#, rust-format
 msgid "{count} installed app"
 msgid_plural "{count} installed apps"
 msgstr[0] "{count} aplacaid air a stàladh"
@@ -830,7 +941,6 @@ msgstr[1] "{count} aplacaid air a stàladh"
 msgstr[2] "{count} aplacaidean air an stàladh"
 msgstr[3] "{count} aplacaid air a stàladh"
 
-#, rust-format
 msgid "{count} update"
 msgid_plural "{count} updates"
 msgstr[0] "{count} ùrachadh"
@@ -838,7 +948,6 @@ msgstr[1] "{count} ùrachadh"
 msgstr[2] "{count} ùrachaidhean"
 msgstr[3] "{count} ùrachadh"
 
-#, rust-format
 msgid "Showing {shown} of {total}"
 msgstr "A' sealltainn {shown} de {total}"
 
@@ -886,7 +995,6 @@ msgstr "Air a stiùireadh le UFlinux · comasach"
 msgid "Managed by UFlinux · off"
 msgstr "Air a stiùireadh le UFlinux · dheth"
 
-#, rust-format
 msgid "{key} · {origin} · managed by the system"
 msgstr "{key} · {origin} · 'ga stiùireadh leis an t-siostam"
 
@@ -921,23 +1029,47 @@ msgstr "Chan eil ùrachaidhean dearbhte"
 msgid "Nothing to update"
 msgstr "Chan eil dad ri ùrachadh"
 
-#, rust-format
 msgid "{updates} · {size} to download"
 msgstr "{updates} · {size} ri luchdadh a-nuas"
 
-#, rust-format
 msgid "{base} · {sources} did not answer"
 msgstr "{base} · cha do fhreagair {sources}"
 
-#, rust-format
+msgid "updated"
+msgstr "air ùrachadh"
+
+msgid "unchanged"
+msgstr "gun atharrachadh"
+
+msgid "from cache"
+msgstr "on tasadan"
+
+msgid "failed"
+msgstr "dh'fhàillig"
+
+msgid "skipped"
+msgstr "air a leum"
+
 msgid "{entries} entries · {updates} with an update · {size} read · {took}"
 msgstr ""
 "{entries} innteart · {updates} ri ùrachadh · {size} air an leughadh · {took}"
 
+msgid ""
+"{entries} entries · {applications} applications · {utilities} system tools · "
+"{components} flatpak components · {installed} installed · {updates} with an "
+"update · catalogue {catalogue} · index {index} · {read} read · {took}"
+msgstr ""
+"{entries} innteart · {applications} aplacaidean · {utilities} innealan-"
+"siostaim · {components} co-phàirtean Flatpak · {installed} air an stàladh · "
+"{updates} ri ùrachadh · catalog {catalogue} · clàr-innse {index} · {read} "
+"air an leughadh · {took}"
+
+msgid "{source} · {change} · {records} records · {size}"
+msgstr "{source} · {change} · {records} innteart · {size}"
+
 msgid "Refresh failed"
 msgstr "Dh’fhàillig leis an ùrachadh"
 
-#, rust-format
 msgid ""
 "the refresh helper is not installed at {path}, so the catalogue cannot be "
 "rebuilt"
@@ -954,19 +1086,15 @@ msgstr "a' leughadh aithris an ùrachaidh"
 msgid "waiting for the refresh helper"
 msgstr "a' feitheamh air an inneal ùrachaidh"
 
-#, rust-format
 msgid "the refresh helper exited with {status}"
 msgstr "sguir an t-inneal ùrachaidh le {status}"
 
-#, rust-format
 msgid "{error}; the first 200 bytes were: {bytes}"
 msgstr "{error}; seo na ciad 200 byte: {bytes}"
 
-#, rust-format
 msgid "version {version} · {size} to download · {origin}"
 msgstr "tionndadh {version} · {size} ri luchdadh a-nuas · {origin}"
 
-#, rust-format
 msgid ""
 "version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
 "add to the download."
@@ -974,14 +1102,12 @@ msgstr ""
 "tionndadh {version} · {size} don aplacaid · {origin} · {scope}. Dh'fhaoidte "
 "gun cuir ruith-ùinean ris an luchdadh."
 
-#, rust-format
 msgid ""
 "version {installed} installed{installation} · {available} available · {size}"
 msgstr ""
 "tionndadh {installed} stàlaichte{installation} · {available} ri fhaighinn · "
 "{size}"
 
-#, rust-format
 msgid "version {installed} installed{installation} · {size} on disk"
 msgstr "tionndadh {installed} stàlaichte{installation} · {size} air an diosg"
 
@@ -1000,7 +1126,6 @@ msgstr "airson a' chleachdaiche seo a-mhàin"
 msgid "Search applications"
 msgstr "Tagraidhean rannsachaidh"
 
-#, rust-format
 msgid ""
 "cannot reach the privileged helper ({reason}), so nothing can be installed"
 msgstr ""
@@ -1022,7 +1147,6 @@ msgstr "cha do thug an t-inneal-cuideachaidh adhbhar sam bith"
 msgid "no system flatpak applications to update"
 msgstr "chan eil aplacaidean Flatpak an t-siostaim ann airson ùrachadh"
 
-#, rust-format
 msgid "{count} system flatpak application updated"
 msgid_plural "{count} system flatpak applications updated"
 msgstr[0] "Chaidh {count} aplacaid Flatpak siostaim ùrachadh"
@@ -1030,7 +1154,6 @@ msgstr[1] "Chaidh {count} aplacaid Flatpak siostaim ùrachadh"
 msgstr[2] "Chaidh {count} aplacaidean Flatpak siostaim ùrachadh"
 msgstr[3] "Chaidh {count} aplacaid Flatpak siostaim ùrachadh"
 
-#, rust-format
 msgid ""
 "{bus} is not on the system bus: install uflinux-software-system to make "
 "changes"
@@ -1040,6 +1163,23 @@ msgstr ""
 
 msgid "the authentication was declined, so nothing was changed"
 msgstr "chaidh an dearbhadh a dhiùltadh, mar sin cha deach dad atharrachadh"
+
+msgid "Catalogue unavailable"
+msgstr "Chan eil an catalog ri fhaighinn"
+
+msgid "{count} copy to update"
+msgid_plural "{count} copies to update"
+msgstr[0] "{count} lethbhreac ri ùrachadh"
+msgstr[1] "{count} lethbhreacan ri ùrachadh"
+msgstr[2] "{count} lethbhrichean ri ùrachadh"
+msgstr[3] "{count} lethbhreac ri ùrachadh"
+
+msgid "{count} installed copy"
+msgid_plural "{count} installed copies"
+msgstr[0] "{count} lethbhreac air a stàladh"
+msgstr[1] "{count} lethbhreacan air an stàladh"
+msgstr[2] "{count} lethbhrichean air an stàladh"
+msgstr[3] "{count} lethbhreac air a stàladh"
 
 msgid "running apk"
 msgstr "a' ruith apk"
@@ -1052,6 +1192,9 @@ msgstr "a' leughadh fiosrachadh an fhaidhle"
 
 msgid "creating package snapshot"
 msgstr "a' cruthachadh snapshot a' phacaid"
+
+msgid "There is not enough space to stage this package."
+msgstr "Chan eil àite gu leòr airson a’ phacaid seo ullachadh."
 
 msgid "reading package bytes"
 msgstr "a' leughadh bytes a' phacaid"
@@ -1101,7 +1244,6 @@ msgstr "Chan eil an gnìomh seo ceadaichte don t-seisean làithreach."
 msgid "Another transaction is still running."
 msgstr "Tha atharrachadh eile fhathast a' ruith."
 
-#, rust-format
 msgid "No such {what}."
 msgstr "Chan eil leithid de {what} ann."
 
@@ -1117,12 +1259,11 @@ msgstr "Feumaidh tuairisgeulan stòr Flatpak HTTPS a chleachdadh."
 msgid ""
 "The official Flatpak source is disabled, missing, or could not be verified."
 msgstr ""
-"Tha am bun-tùs oifigeil Flatpak à comas, a dhìth, no cha b' urrainn dhuinn a"
-" dhearbhadh."
+"Tha am bun-tùs oifigeil Flatpak à comas, a dhìth, no cha b' urrainn dhuinn a "
+"dhearbhadh."
 
 msgid ""
-"An app or runtime would come from a Flatpak source outside the official "
-"list."
+"An app or runtime would come from a Flatpak source outside the official list."
 msgstr ""
 "Thigeadh aplacaid no àm ruith bho bhun-tùs Flatpak nach eil air an liosta "
 "oifigeil."
@@ -1138,6 +1279,15 @@ msgstr ""
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "Tha iomradh Flatpak a' cleachdadh URL stòir nach fhaigh taic."
+
+msgid "This Flatpak bundle is built for a different architecture."
+msgstr "Chaidh a’ phasgan Flatpak seo a thogail airson ailtireachd eile."
+
+msgid "The Flatpak bundle uses an unsupported repository URL."
+msgstr "Tha URL tasglann neo-thaiceach aig a’ phasgan Flatpak."
+
+msgid "The Flatpak bundle has no application ID."
+msgstr "Chan eil ID tagraidh aig a’ phasgan Flatpak."
 
 msgid "software cache"
 msgstr "casga bathar-bog"
@@ -1188,8 +1338,7 @@ msgid "Update installed packages"
 msgstr "Ùraich na pasganan a chaidh an stàladh"
 
 msgid "Authorization is required to update the software on this machine"
-msgstr ""
-"Tha ùghdarrachadh a dhìth gus am bathar-bog air an inneal seo ùrachadh"
+msgstr "Tha ùghdarrachadh a dhìth gus am bathar-bog air an inneal seo ùrachadh"
 
 msgid "Add, switch off or remove a software repository"
 msgstr "Cuir ris, cuir dheth no thoir air falbh stòr bathar-bog"
@@ -1197,8 +1346,8 @@ msgstr "Cuir ris, cuir dheth no thoir air falbh stòr bathar-bog"
 msgid ""
 "Authentication is required to change which repositories this machine uses"
 msgstr ""
-"Tha dearbhadh dearbh-aithne a dhìth gus atharrachadh dè na stòran a bhios an"
-" t-inneal seo a' cleachdadh"
+"Tha dearbhadh dearbh-aithne a dhìth gus atharrachadh dè na stòran a bhios an "
+"t-inneal seo a' cleachdadh"
 
 msgid "Install an Alpine package with an unverified signature"
 msgstr "Stàlaich pasgan Alpine le soidhne nach deach a dhearbhadh"
@@ -1216,13 +1365,13 @@ msgstr "Lorg, stàlaich agus ùraich aplacaidean air UFlinux"
 msgid ""
 "One list of what can be put on this machine, whatever repository it comes "
 "from. An application offered by more than one source is one entry with a "
-"choice of where to take it, and the entry says which source it would use and"
-" why."
+"choice of where to take it, and the entry says which source it would use and "
+"why."
 msgstr ""
-"Aon liosta de na gabhas cur air an inneal seo, ge bith cò às a thig an stòr."
-" Tha aplacaid a tha air a tairgse le barrachd air aon stòr na aon "
-"inntrigeadh le roghainn càite an toir thu e, agus tha an inntrigeadh ag ràdh"
-" dè an stòr a chleachdaidh e agus carson."
+"Aon liosta de na gabhas cur air an inneal seo, ge bith cò às a thig an stòr. "
+"Tha aplacaid a tha air a tairgse le barrachd air aon stòr na aon inntrigeadh "
+"le roghainn càite an toir thu e, agus tha an inntrigeadh ag ràdh dè an stòr "
+"a chleachdaidh e agus carson."
 
 msgid ""
 "The store answers appstream:// links. A link naming a component id, from a "
@@ -1233,9 +1382,9 @@ msgid ""
 msgstr ""
 "Bidh an t-àite-stòraidh a' freagairt ceanglaichean appstream://. Bidh "
 "ceangal a tha a' ainmeachadh id co-phàirt, bho làrach-lìn no bho phrògram "
-"eile, a' fosgladh duilleag an aplacaid sin an seo seach a bhith air a thoirt"
-" do bhrabhsair, agus bidh an loidhne-àithne a' gabhail an aon iomradh; thèid"
-" freagairt do id nach eil catalog an inneil seo eòlach air le bhith ag ràdh "
+"eile, a' fosgladh duilleag an aplacaid sin an seo seach a bhith air a thoirt "
+"do bhrabhsair, agus bidh an loidhne-àithne a' gabhail an aon iomradh; thèid "
+"freagairt do id nach eil catalog an inneil seo eòlach air le bhith ag ràdh "
 "sin, air an duilleag a bha thu mar-thà a' coimhead oirre."
 
 msgid ""
@@ -1254,8 +1403,8 @@ msgstr ""
 "tro neach-cuideachaidh root a thèid iarraidh airson ùghdarras gach gnìomh"
 
 msgid ""
-"A flatpak application can instead be installed for the current user only, in"
-" that user's own installation, with no authorisation asked for"
+"A flatpak application can instead be installed for the current user only, in "
+"that user's own installation, with no authorisation asked for"
 msgstr ""
 "Faodar aplacaid flatpak an àite sin a stàladh dìreach airson a' "
 "chleachdaiche làithreach, ann an stàladh a' chleachdaiche sin fhèin, gun "
@@ -1295,180 +1444,11 @@ msgstr "pasganan"
 msgid "repositories"
 msgstr "taighean-stòir"
 
-msgid "creating private package directory"
-msgstr "a’ cruthachadh pasgan prìobhaideach nam pasgan"
-
-msgid "The package changed after review."
-msgstr "Chaidh am pasgan atharrachadh an dèidh sgrùdaidh."
-
-msgid "Choose a valid Type 2 AppImage."
-msgstr "Tagh AppImage dligheach Seòrsa 2."
-
-msgid "This AppImage is built for a different architecture."
-msgstr "Tha an AppImage seo air a thogail airson ailtireachd eile."
-
-msgid "reading AppImage size"
-msgstr "a’ leughadh meud AppImage"
-
-msgid "reading AppImage header"
-msgstr "a’ leughadh ceann AppImage"
-
-msgid "creating AppImage directory"
-msgstr "a’ cruthachadh pasgan AppImage"
-
-msgid "creating AppImage review directory"
-msgstr "a’ cruthachadh pasgan sgrùdaidh AppImage"
-
-msgid "reading AppImage contents"
-msgstr "a’ leughadh susaint AppImage"
-
-msgid "This AppImage has no AppRun entry point."
-msgstr "Chan eil ionad-inntrigidh AppRun aig an AppImage seo."
-
-msgid "installing AppImage"
-msgstr "a’ stàladh AppImage"
-
-msgid "removing AppImage"
-msgstr "a’ toirt air falbh AppImage"
-
-msgid "finding AppImage"
-msgstr "a’ lorg AppImage"
-
-msgid "starting AppImage"
-msgstr "a’ tòiseachadh AppImage"
-
-msgid "reading AppImage output"
-msgstr "a’ leughadh toradh AppImage"
-
-msgid "running AppImage"
-msgstr "a’ ruith AppImage"
-
-msgid "The AppImage exited with an error."
-msgstr "Dh’fhalbh an AppImage le mearachd."
-
 msgid ""
-"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
-"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
-"to review them for installation.\n"
-"\n"
-"Options:\n"
-"  -h, --help           Show this help\n"
-"  -V, --version        Show the version\n"
-"      --show ID        Open the page of one application\n"
-"      --install ID     Open that page and install the application\n"
+"First release: browsing and search over apk repositories and flatpak "
+"remotes, install, remove and update through a polkit-authorized helper, an "
+"updates page, and a choice of source per application."
 msgstr ""
-"Cleachdadh: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Nì e fosgladh air a’ bhùth-bhoghra. Nì id co-phàirte, no ceangal appstream:// a\n"
-"ainmicheas fear, fosgladh air duilleag an tagraidh sin. Fosgail faidhlichean .apk,\n"
-".flatpakref, .flatpak no .AppImage airson an ath-sgrùdadh airson stàladh.\n"
-"\n"
-"Roghainnean:\n"
-"  -h, --help           Seall an cuideachadh seo\n"
-"  -V, --version        Seall an dreach\n"
-"      --show ID        Fosgail duilleag aon tagradh\n"
-"      --install ID     Fosgail an duilleag sin agus stàlaich an tagradh\n"
-
-msgid "An installed AppImage ID is required."
-msgstr "Tha ID de AppImage air a chur a-steach dhìth"
-
-msgid "Alpine packages, Flatpaks and AppImages"
-msgstr "Pacaidean Alpine, Flatpak agus AppImage"
-
-msgid "Install for This User"
-msgstr "Stàlaich don chleachdaiche seo"
-
-msgid "creating Flatpak review directory"
-msgstr "a’ cruthachadh pasgan sgrùdaidh Flatpak"
-
-#, rust-format
-msgid ""
-"Flatpak bundle {id}\n"
-"Branch {branch} ({architecture})\n"
-"Install {location}"
-msgstr ""
-"Pasgan Flatpak {id}\n"
-"Geàrr-chasgan {branch} ({architecture})\n"
-"Stàladh {location}"
-
-#, rust-format
-msgid ""
-"\n"
-"\n"
-"The install may add this repository:\n"
-"{url}"
-msgstr ""
-"\n"
-"\n"
-"D’fhaodadh an stàladh an tasglann seo a chur ris:\n"
-"{url}"
-
-#, rust-format
-msgid ""
-"AppImage for {architecture} · {size}\n"
-"Install for this user"
-msgstr ""
-"AppImage airson {architecture} · {size}\n"
-"Stàlaich don chleachdaiche seo"
-
-msgid ""
-"Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
-msgstr "Tagh pacaid Alpine, iomradh no pasgan Flatpak, no AppImage."
-
-msgid "AppImage Could Not Be Opened"
-msgstr "Cha b’ urrainn dhan AppImage a dh’fhosgladh"
-
-msgid "AppImages"
-msgstr "AppImage"
-
-msgid "Could not start the AppImage."
-msgstr "Cha b’ urrainn dhuinn an AppImage a thòiseachadh."
-
-msgid "Another change is running."
-msgstr "Tha atharrachadh eile ’ga ruith."
-
-msgid "Removing AppImage"
-msgstr "A’ toirt air falbh AppImage"
-
-msgid "AppImage removed"
-msgstr "Chaidh AppImage a thoirt air falbh"
-
-msgid "There is not enough space to stage this package."
-msgstr "Chan eil àite gu leòr airson a’ phacaid seo ullachadh."
-
-msgid "This Flatpak bundle is built for a different architecture."
-msgstr "Chaidh a’ phasgan Flatpak seo a thogail airson ailtireachd eile."
-
-msgid "The Flatpak bundle uses an unsupported repository URL."
-msgstr "Tha URL tasglann neo-thaiceach aig a’ phasgan Flatpak."
-
-msgid "The Flatpak bundle has no application ID."
-msgstr "Chan eil ID tagraidh aig a’ phasgan Flatpak."
-
-msgid "updated"
-msgstr "air ùrachadh"
-
-msgid "unchanged"
-msgstr "gun atharrachadh"
-
-msgid "from cache"
-msgstr "on tasadan"
-
-msgid "failed"
-msgstr "dh'fhàillig"
-
-msgid "skipped"
-msgstr "air a leum"
-
-#, rust-format
-msgid "{entries} entries · {applications} applications · {utilities} system tools · {components} flatpak components · {installed} installed · {updates} with an update · catalogue {catalogue} · index {index} · {read} read · {took}"
-msgstr "{entries} innteart · {applications} aplacaidean · {utilities} innealan-siostaim · {components} co-phàirtean Flatpak · {installed} air an stàladh · {updates} ri ùrachadh · catalog {catalogue} · clàr-innse {index} · {read} air an leughadh · {took}"
-
-#, rust-format
-msgid "{source} · {change} · {records} records · {size}"
-msgstr "{source} · {change} · {records} innteart · {size}"
-
-msgid "First release: browsing and search over apk repositories and flatpak remotes, install, remove and update through a polkit-authorized helper, an updates page, and a choice of source per application."
-msgstr "A' chiad sgaoileadh: brobhsadh is lorg thar stòran apk is Flatpak iomallach, stàladh, toirt air falbh is ùrachadh tro chuideachdar le cead polkit, duilleag ùrachaidhean, agus roghainn stòir airson gach aplacaid."
+"A' chiad sgaoileadh: brobhsadh is lorg thar stòran apk is Flatpak iomallach, "
+"stàladh, toirt air falbh is ùrachadh tro chuideachdar le cead polkit, "
+"duilleag ùrachaidhean, agus roghainn stòir airson gach aplacaid."

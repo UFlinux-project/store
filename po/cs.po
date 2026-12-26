@@ -15,6 +15,18 @@ msgstr ""
 msgid "Reading Flatpak sources"
 msgstr "Čtou se zdroje Flatpak"
 
+msgid "1 update is available"
+msgstr "Je dostupná 1 aktualizace"
+
+msgid "{count} update is available"
+msgid_plural "{count} updates are available"
+msgstr[0] "Je k dispozici {count} aktualizace"
+msgstr[1] "Dostupné aktualizace: {count}"
+msgstr[2] "Dostupných aktualizací: {count}"
+
+msgid "Software updates"
+msgstr "Aktualizace softwaru"
+
 msgid "Building the search index"
 msgstr "Vytváří se vyhledávací index"
 
@@ -93,6 +105,12 @@ msgstr "Neplatný požadavek na instalační soubor."
 msgid "The Flatpak reference changed after review."
 msgstr "Odkaz Flatpak se po zkontrolování změnil."
 
+msgid "creating private package directory"
+msgstr "vytváření soukromé složky balíčků"
+
+msgid "The package changed after review."
+msgstr "Balíček se po kontrole změnil."
+
 msgid "Alpine could not verify the package signature."
 msgstr "Alpine nemohl ověřit podpis balíčku."
 
@@ -104,16 +122,90 @@ msgstr ""
 msgid "The store's worker stopped while the job was running."
 msgstr "Pracovník Obchodu se zastavil, zatímco úloha ještě běžela."
 
-#, rust-format
+msgid "Choose a valid Type 2 AppImage."
+msgstr "Vyberte platný AppImage typu 2."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "Tento AppImage je sestaven pro jinou architekturu."
+
+msgid "reading AppImage size"
+msgstr "čtení velikosti AppImage"
+
+msgid "reading AppImage header"
+msgstr "čtení hlavičky AppImage"
+
+msgid "creating AppImage directory"
+msgstr "vytváření adresáře AppImage"
+
+msgid "creating AppImage review directory"
+msgstr "vytváření kontrolního adresáře AppImage"
+
+msgid "reading AppImage contents"
+msgstr "čtení obsahu AppImage"
+
+msgid "This AppImage has no AppRun entry point."
+msgstr "Tento AppImage nemá vstupní bod AppRun."
+
+msgid "installing AppImage"
+msgstr "instalace AppImage"
+
+msgid "removing AppImage"
+msgstr "odstraňování AppImage"
+
+msgid "finding AppImage"
+msgstr "hledání AppImage"
+
+msgid "starting AppImage"
+msgstr "spouštění AppImage"
+
+msgid "reading AppImage output"
+msgstr "čtení výstupu AppImage"
+
+msgid "running AppImage"
+msgstr "spouštění AppImage"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage skončil chybou."
+
+msgid ""
+"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming "
+"one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage "
+"files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+msgstr ""
+"Použití: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Otevře obchod s softwarem. Identifikátor komponenty, nebo odkaz appstream:// "
+"který jej\n"
+"určuje, otevře stránku této aplikace. Pro kontrolu před instalací otevírejte "
+"soubory\n"
+".apk, .flatpakref, .flatpak nebo .AppImage.\n"
+"\n"
+"Volby:\n"
+"  -h, --help           Zobrazit tuto nápovědu\n"
+"  -V, --version        Zobrazit verzi\n"
+"      --show ID        Otevřít stránku jedné aplikace\n"
+"      --install ID     Otevřít tuto stránku a aplikaci nainstalovat\n"
+
+msgid "An installed AppImage ID is required."
+msgstr "Je vyžadováno ID nainstalované aplikace AppImage"
+
 msgid "This store shows one application at a time, so {list} was left closed."
 msgstr ""
 "Tento obchod zobrazuje jednu aplikaci najednou, takže {list} zůstal zavřený."
 
-#, rust-format
 msgid "{word} is not an option this store has; --help lists the ones it does."
 msgstr "{word} není volba, kterou tento obchod má; --help vypíše ty dostupné."
 
-#, rust-format
 msgid ""
 "{flag} names an application and needs one after it, as in {flag} "
 "org.gimp.GIMP."
@@ -121,11 +213,9 @@ msgstr ""
 "{flag} uvádí název aplikace a potřebuje ji za sebou, například {flag} "
 "org.gimp.GIMP."
 
-#, rust-format
 msgid "the server answered {status}"
 msgstr "server odpověděl {status}"
 
-#, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "řekl {type} místo odeslání obrázku"
 
@@ -141,7 +231,6 @@ msgstr "zápis obrázků"
 msgid "publishing artwork"
 msgstr "zveřejňování obrázků"
 
-#, rust-format
 msgid "Estimated download including dependencies: {size}"
 msgstr "Odhadované stahování včetně závislostí: {size}"
 
@@ -151,11 +240,9 @@ msgstr "Úlohy"
 msgid "Loading catalogue"
 msgstr "Načítá se katalog"
 
-#, rust-format
 msgid "Tasks · {title} · {percent}%"
 msgstr "Úlohy · {title} · {percent}%"
 
-#, rust-format
 msgid "Tasks · {title}"
 msgstr "Úlohy · {title}"
 
@@ -255,6 +342,9 @@ msgstr "Instalace ze souboru"
 msgid "Review"
 msgstr "Zkontrolovat"
 
+msgid "Alpine packages, Flatpaks and AppImages"
+msgstr "Balíčky Alpine, Flatpak a AppImage"
+
 msgid "This AppStream link does not identify an application."
 msgstr "Tento odkaz AppStream neoznačuje aplikaci."
 
@@ -270,12 +360,14 @@ msgstr "Soubor nelze otevřít"
 msgid "Close"
 msgstr "Zavřít"
 
-#, rust-format
 msgid "Install {name}?"
 msgstr "Nainstalovat {name}?"
 
 msgid "Cancel"
 msgstr "Zrušit"
+
+msgid "Install for This User"
+msgstr "Nainstalovat pro tohoto uživatele"
 
 msgid "Install"
 msgstr "Nainstalovat"
@@ -298,14 +390,12 @@ msgstr "Nainstalovat neověřený balíček"
 msgid "Another change is running. Try opening the file again when it finishes."
 msgstr "Probíhá jiná změna. Po jejím dokončení zkuste soubor otevřít znovu."
 
-#, rust-format
 msgid "Installing {name}"
 msgstr "Instaluje se {name}"
 
 msgid "Installing"
 msgstr "Instaluje se"
 
-#, rust-format
 msgid "{name} installed"
 msgstr "Instalace aplikace {name} byla dokončena"
 
@@ -315,17 +405,37 @@ msgstr "Obnovují se nainstalované aplikace"
 msgid "Finishing…"
 msgstr "Dokončuje se…"
 
+msgid ""
+"\n"
+"\n"
+"The install may also add this runtime repository:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Instalace může také přidat tento repozitář běhového prostředí:\n"
+"{runtime}"
+
+msgid ""
+"\n"
+"\n"
+"The runtime repository could not be reviewed:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Repozitář běhového prostředí se nepodařilo zobrazit:\n"
+"{runtime}"
+
 msgid "creating APK review directory"
 msgstr "vytváření složky pro revizi APK"
 
 msgid "reading Alpine architecture"
 msgstr "čtení architektury Alpine"
 
-#, rust-format
 msgid "This APK is built for {architecture}."
 msgstr "Tento APK je sestaveno pro {architecture}."
 
-#, rust-format
 msgid ""
 "Alpine package {version} ({architecture})\n"
 "Install for all users\n"
@@ -337,7 +447,6 @@ msgstr ""
 "\n"
 "{summary}"
 
-#, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
 "Install {location}\n"
@@ -351,29 +460,39 @@ msgstr ""
 "Instalace může přidat tento repozitář:\n"
 "{url}"
 
-#, rust-format
-msgid ""
-"\n"
-"\n"
-"The install may also add this runtime repository:\n"
-"{runtime}"
-msgstr ""
-"\n"
-"\n"
-"Instalace může také přidat tento repozitář běhového prostředí:\n"
-"{runtime}"
+msgid "creating Flatpak review directory"
+msgstr "vytváření adresáře pro kontrolu Flatpak"
 
-#, rust-format
+msgid ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"Install {location}"
+msgstr ""
+"Balíček Flatpak {id}\n"
+"Větev {branch} ({architecture})\n"
+"Instalace {location}"
+
 msgid ""
 "\n"
 "\n"
-"The runtime repository could not be reviewed:\n"
-"{runtime}"
+"The install may add this repository:\n"
+"{url}"
 msgstr ""
 "\n"
 "\n"
-"Repozitář běhového prostředí se nepodařilo zobrazit:\n"
-"{runtime}"
+"Instalace může přidat tento repozitář:\n"
+"{url}"
+
+msgid ""
+"AppImage for {architecture} · {size}\n"
+"Install for this user"
+msgstr ""
+"AppImage pro {architecture} · {size}\n"
+"Nainstalovat pro tohoto uživatele"
+
+msgid ""
+"Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
+msgstr "Vyberte balíček Alpine, odkaz nebo balíček Flatpak nebo AppImage."
 
 msgid "Toggle Sidebar"
 msgstr "Přepnout postranní panel"
@@ -412,7 +531,6 @@ msgstr ""
 msgid "Retry"
 msgstr "Zkusit znovu"
 
-#, rust-format
 msgid ""
 "The preferences file could not be read, so the defaults are in use: {reason}"
 msgstr ""
@@ -429,7 +547,6 @@ msgid ""
 msgstr ""
 "Tato aplikace je již nainstalovaná nebo není v nastavených zdrojích dostupná."
 
-#, rust-format
 msgid "No application named {name} is known to this catalogue."
 msgstr "V tomto katalogu není známa žádná aplikace jménem {name}."
 
@@ -460,11 +577,9 @@ msgstr "Prohledat aplikace"
 msgid "Search Results"
 msgstr "Výsledky hledání"
 
-#, rust-format
 msgid "Remove {name}?"
 msgstr "Odebrat {name}?"
 
-#, rust-format
 msgid "Remove {name} from {source}? Other installed copies will be kept."
 msgstr ""
 "Odebrat {name} ze zdroje {source}? Ostatní nainstalované kopie zůstanou "
@@ -482,25 +597,21 @@ msgstr "Před instalací přidejte tento zdroj Flatpak pro svůj uživatelský �
 msgid "Updating everything"
 msgstr "Aktualizace všeho"
 
-#, rust-format
 msgid "Packages: {reason}"
 msgstr "Balíčky: {reason}"
 
-#, rust-format
 msgid "System Flatpak: {reason}"
 msgstr "Systémový Flatpak: {reason}"
 
 msgid "no flatpak applications to update"
 msgstr "žádné aplikace flatpak k aktualizaci"
 
-#, rust-format
 msgid "{count} flatpak application updated"
 msgid_plural "{count} flatpak applications updated"
 msgstr[0] "{count} aplikace flatpak aktualizována"
 msgstr[1] "{count} aplikace flatpak aktualizovány"
 msgstr[2] "{count} aplikací flatpak aktualizováno"
 
-#, rust-format
 msgid "flatpak: {reason}"
 msgstr "flatpak: {reason}"
 
@@ -510,31 +621,24 @@ msgstr "Stále probíhá jiná operace."
 msgid "Refreshing the catalogue"
 msgstr "Obnovování katalogu"
 
-#, rust-format
 msgid "Adding {url}"
 msgstr "Přidávání {url}"
 
-#, rust-format
 msgid "{words} · refresh the catalogue to see what it offers"
 msgstr "{words} · zaktualizujte katalog, abyste viděli, co nabízí"
 
-#, rust-format
 msgid "{url} added to your own installation"
 msgstr "{url} přidáno do vaší vlastní instalace"
 
-#, rust-format
 msgid "Removing {name}"
 msgstr "Odebírání {name}"
 
-#, rust-format
 msgid "{name} removed from your own installation"
 msgstr "{name} odebráno z vaší vlastní instalace"
 
-#, rust-format
 msgid "Enabling {url}"
 msgstr "Povolování {url}"
 
-#, rust-format
 msgid "Disabling {url}"
 msgstr "Zakazování {url}"
 
@@ -547,7 +651,6 @@ msgstr "Odkaz zkopírován"
 msgid "No launcher was found for this Alpine package."
 msgstr "Pro tento balíček Alpine nebyl nalezen spouštěč."
 
-#, rust-format
 msgid ""
 "{apps} apps · {packages} packages · {installed} installed · {updates} "
 "updates\n"
@@ -557,7 +660,6 @@ msgstr ""
 "aktualizací\n"
 "{size} na disku"
 
-#, rust-format
 msgid "Catalog updated {date} at {time}"
 msgstr "Katalog aktualizován {date} v {time}"
 
@@ -600,45 +702,38 @@ msgstr "Aktualizace"
 msgid "Removing"
 msgstr "Odebírání"
 
-#, rust-format
 msgid "Installing {name} for this user only"
 msgstr "Instalace {name} pouze pro tohoto uživatele"
 
-#, rust-format
 msgid "Updating {name}"
 msgstr "Aktualizace {name}"
 
-#, rust-format
 msgid "Updating {name} for this user only"
 msgstr "Aktualizace {name} pouze pro tohoto uživatele"
 
-#, rust-format
 msgid "Removing {name} for this user only"
 msgstr "Odebírání {name} pouze pro tohoto uživatele"
 
-#, rust-format
 msgid "{name} installed for this user only"
 msgstr "Instalace aplikace {name} byla dokončena pouze pro tohoto uživatele"
 
-#, rust-format
 msgid "{name} updated"
 msgstr "Aplikace {name} byla aktualizována"
 
-#, rust-format
 msgid "{name} updated for this user only"
 msgstr "Aplikace {name} byla aktualizována pouze pro tohoto uživatele"
 
-#, rust-format
 msgid "{name} removed"
 msgstr "Aplikace {name} byla odebrána"
 
-#, rust-format
 msgid "{name} removed for this user only"
 msgstr "Aplikace {name} byla odebrána pouze pro tohoto uživatele"
 
-#, rust-format
 msgid "The catalogue could not be updated. {reason}"
 msgstr "Katalog se nepodařilo aktualizovat. {reason}"
+
+msgid "AppImage Could Not Be Opened"
+msgstr "Nelze otevřít AppImage"
 
 msgid ""
 "One place for applications and system tools, whether they come from apk "
@@ -746,6 +841,9 @@ msgstr "Nejsou dostupné žádné aplikace"
 msgid "Refresh the catalogue or check your repositories in Manage."
 msgstr "Obnovte katalog nebo zkontrolujte repozitáře v sekci Správa."
 
+msgid "AppImages"
+msgstr "AppImage"
+
 msgid "Nothing installed yet"
 msgstr "Zatím není nic nainstalováno"
 
@@ -753,6 +851,18 @@ msgid ""
 "Applications you install appear here, with the version that is on the "
 "machine."
 msgstr "Nainstalované aplikace se zde zobrazí ve verzi, která je v počítači."
+
+msgid "Could not start the AppImage."
+msgstr "Nelze spustit AppImage."
+
+msgid "Another change is running."
+msgstr "Probíhá jiná změna."
+
+msgid "Removing AppImage"
+msgstr "Odstraňuje se AppImage"
+
+msgid "AppImage removed"
+msgstr "AppImage byl odebrán"
 
 msgid "No Results Found"
 msgstr "Nic nenalezeno"
@@ -779,28 +889,24 @@ msgstr "Pro sestavení katalogu nechte vyhledat aktualizace."
 msgid "Press the button below to build it."
 msgstr "Sestavte ho stisknutím tlačítka níže."
 
-#, rust-format
 msgid "{count} result"
 msgid_plural "{count} results"
 msgstr[0] "{count} výsledek"
 msgstr[1] "{count} výsledky"
 msgstr[2] "{count} výsledků"
 
-#, rust-format
 msgid "{count} installed app"
 msgid_plural "{count} installed apps"
 msgstr[0] "{count} nainstalovaná aplikace"
 msgstr[1] "{count} nainstalované aplikace"
 msgstr[2] "{count} nainstalovaných aplikací"
 
-#, rust-format
 msgid "{count} update"
 msgid_plural "{count} updates"
 msgstr[0] "{count} aktualizace"
 msgstr[1] "{count} aktualizace"
 msgstr[2] "{count} aktualizací"
 
-#, rust-format
 msgid "Showing {shown} of {total}"
 msgstr "Zobrazeno {shown} z {total}"
 
@@ -846,7 +952,6 @@ msgstr "Spravováno UFlinux · zapnuto"
 msgid "Managed by UFlinux · off"
 msgstr "Spravováno UFlinux · vypnuto"
 
-#, rust-format
 msgid "{key} · {origin} · managed by the system"
 msgstr "{key} · {origin} · spravováno systémem"
 
@@ -880,22 +985,46 @@ msgstr "Žádné potvrzené aktualizace"
 msgid "Nothing to update"
 msgstr "Není co aktualizovat"
 
-#, rust-format
 msgid "{updates} · {size} to download"
 msgstr "{updates} · {size} ke stažení"
 
-#, rust-format
 msgid "{base} · {sources} did not answer"
 msgstr "{base} · {sources} neodpověděly"
 
-#, rust-format
+msgid "updated"
+msgstr "aktualizováno"
+
+msgid "unchanged"
+msgstr "beze změny"
+
+msgid "from cache"
+msgstr "z mezipaměti"
+
+msgid "failed"
+msgstr "selhalo"
+
+msgid "skipped"
+msgstr "přeskočeno"
+
 msgid "{entries} entries · {updates} with an update · {size} read · {took}"
 msgstr "{entries} záznamů · {updates} s aktualizací · {size} načteno · {took}"
+
+msgid ""
+"{entries} entries · {applications} applications · {utilities} system tools · "
+"{components} flatpak components · {installed} installed · {updates} with an "
+"update · catalogue {catalogue} · index {index} · {read} read · {took}"
+msgstr ""
+"{entries} záznamů · {applications} aplikací · {utilities} systémových "
+"nástrojů · {components} součástí Flatpak · {installed} nainstalováno · "
+"{updates} s aktualizací · katalog {catalogue} · index {index} · {read} "
+"načteno · {took}"
+
+msgid "{source} · {change} · {records} records · {size}"
+msgstr "{source} · {change} · {records} záznamů · {size}"
 
 msgid "Refresh failed"
 msgstr "Obnovení selhalo"
 
-#, rust-format
 msgid ""
 "the refresh helper is not installed at {path}, so the catalogue cannot be "
 "rebuilt"
@@ -912,31 +1041,27 @@ msgstr "čtení hlášení o obnovení"
 msgid "waiting for the refresh helper"
 msgstr "čekání na obnovovacího pomocníka"
 
-#, rust-format
 msgid "the refresh helper exited with {status}"
 msgstr "pomocník pro obnovení skončil s {status}"
 
-#, rust-format
 msgid "{error}; the first 200 bytes were: {bytes}"
 msgstr "{error}; prvních 200 bajtů bylo: {bytes}"
 
-#, rust-format
 msgid "version {version} · {size} to download · {origin}"
 msgstr "verze {version} · {size} ke stažení · {origin}"
 
-#, rust-format
 msgid ""
 "version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
 "add to the download."
-msgstr "verze {version} · {size} pro aplikaci · {origin} · {scope}. Běhová prostředí mohou zvětšit stahování."
+msgstr ""
+"verze {version} · {size} pro aplikaci · {origin} · {scope}. Běhová prostředí "
+"mohou zvětšit stahování."
 
-#, rust-format
 msgid ""
 "version {installed} installed{installation} · {available} available · {size}"
 msgstr ""
 "verze {installed} nainstalováno{installation} · {available} dostupná · {size}"
 
-#, rust-format
 msgid "version {installed} installed{installation} · {size} on disk"
 msgstr "verze {installed} nainstalováno{installation} · {size} na disku"
 
@@ -955,7 +1080,6 @@ msgstr "pouze pro tohoto uživatele"
 msgid "Search applications"
 msgstr "Hledat aplikace"
 
-#, rust-format
 msgid ""
 "cannot reach the privileged helper ({reason}), so nothing can be installed"
 msgstr ""
@@ -977,14 +1101,12 @@ msgstr "pomocník neuvedl žádný důvod"
 msgid "no system flatpak applications to update"
 msgstr "žádné systémové aplikace flatpak k aktualizaci"
 
-#, rust-format
 msgid "{count} system flatpak application updated"
 msgid_plural "{count} system flatpak applications updated"
 msgstr[0] "{count} systémová aplikace flatpak aktualizována"
 msgstr[1] "{count} systémové aplikace flatpak aktualizovány"
 msgstr[2] "{count} systémových aplikací flatpak aktualizováno"
 
-#, rust-format
 msgid ""
 "{bus} is not on the system bus: install uflinux-software-system to make "
 "changes"
@@ -994,6 +1116,21 @@ msgstr ""
 
 msgid "the authentication was declined, so nothing was changed"
 msgstr "ověření bylo zamítnuto, takže se nic nezměnilo"
+
+msgid "Catalogue unavailable"
+msgstr "Katalog není dostupný"
+
+msgid "{count} copy to update"
+msgid_plural "{count} copies to update"
+msgstr[0] "Ke aktualizaci {count} kopie"
+msgstr[1] "Ke aktualizaci {count} kopie"
+msgstr[2] "Ke aktualizaci {count} kopií"
+
+msgid "{count} installed copy"
+msgid_plural "{count} installed copies"
+msgstr[0] "{count} nainstalovaná kopie"
+msgstr[1] "{count} nainstalované kopie"
+msgstr[2] "{count} nainstalovaných kopií"
 
 msgid "running apk"
 msgstr "spouštění apk"
@@ -1006,6 +1143,9 @@ msgstr "čtení informací o souboru"
 
 msgid "creating package snapshot"
 msgstr "vytváření snímku balíčku"
+
+msgid "There is not enough space to stage this package."
+msgstr "Není dostatek místa k přípravě tohoto balíčku."
 
 msgid "reading package bytes"
 msgstr "čtení bajtů balíčku"
@@ -1055,7 +1195,6 @@ msgstr "Tato operace není pro aktuální relaci povolena."
 msgid "Another transaction is still running."
 msgstr "Jiná transakce ještě běží."
 
-#, rust-format
 msgid "No such {what}."
 msgstr "{what} nenalezeno."
 
@@ -1088,6 +1227,15 @@ msgstr "Osobní zdroj Flatpak je zakázán nebo se liší od dodaného zdroje."
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "Odkaz Flatpak používá nepodporovanou URL repozitáře."
+
+msgid "This Flatpak bundle is built for a different architecture."
+msgstr "Tento balíček Flatpak je sestaven pro jinou architekturu."
+
+msgid "The Flatpak bundle uses an unsupported repository URL."
+msgstr "Tento balíček Flatpak používá nepodporovanou URL repozitáře."
+
+msgid "The Flatpak bundle has no application ID."
+msgstr "Tento balíček Flatpak nemá ID aplikace."
 
 msgid "software cache"
 msgstr "mezipaměť softwaru"
@@ -1229,179 +1377,11 @@ msgstr "balíčky"
 msgid "repositories"
 msgstr "repozitáře"
 
-msgid "creating private package directory"
-msgstr "vytváření soukromé složky balíčků"
-
-msgid "The package changed after review."
-msgstr "Balíček se po kontrole změnil."
-
-msgid "Choose a valid Type 2 AppImage."
-msgstr "Vyberte platný AppImage typu 2."
-
-msgid "This AppImage is built for a different architecture."
-msgstr "Tento AppImage je sestaven pro jinou architekturu."
-
-msgid "reading AppImage size"
-msgstr "čtení velikosti AppImage"
-
-msgid "reading AppImage header"
-msgstr "čtení hlavičky AppImage"
-
-msgid "creating AppImage directory"
-msgstr "vytváření adresáře AppImage"
-
-msgid "creating AppImage review directory"
-msgstr "vytváření kontrolního adresáře AppImage"
-
-msgid "reading AppImage contents"
-msgstr "čtení obsahu AppImage"
-
-msgid "This AppImage has no AppRun entry point."
-msgstr "Tento AppImage nemá vstupní bod AppRun."
-
-msgid "installing AppImage"
-msgstr "instalace AppImage"
-
-msgid "removing AppImage"
-msgstr "odstraňování AppImage"
-
-msgid "finding AppImage"
-msgstr "hledání AppImage"
-
-msgid "starting AppImage"
-msgstr "spouštění AppImage"
-
-msgid "reading AppImage output"
-msgstr "čtení výstupu AppImage"
-
-msgid "running AppImage"
-msgstr "spouštění AppImage"
-
-msgid "The AppImage exited with an error."
-msgstr "AppImage skončil chybou."
-
 msgid ""
-"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
-"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
-"to review them for installation.\n"
-"\n"
-"Options:\n"
-"  -h, --help           Show this help\n"
-"  -V, --version        Show the version\n"
-"      --show ID        Open the page of one application\n"
-"      --install ID     Open that page and install the application\n"
+"First release: browsing and search over apk repositories and flatpak "
+"remotes, install, remove and update through a polkit-authorized helper, an "
+"updates page, and a choice of source per application."
 msgstr ""
-"Použití: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Otevře obchod s softwarem. Identifikátor komponenty, nebo odkaz appstream:// který jej\n"
-"určuje, otevře stránku této aplikace. Pro kontrolu před instalací otevírejte soubory\n"
-".apk, .flatpakref, .flatpak nebo .AppImage.\n"
-"\n"
-"Volby:\n"
-"  -h, --help           Zobrazit tuto nápovědu\n"
-"  -V, --version        Zobrazit verzi\n"
-"      --show ID        Otevřít stránku jedné aplikace\n"
-"      --install ID     Otevřít tuto stránku a aplikaci nainstalovat\n"
-
-msgid "An installed AppImage ID is required."
-msgstr "Je vyžadováno ID nainstalované aplikace AppImage"
-
-msgid "Alpine packages, Flatpaks and AppImages"
-msgstr "Balíčky Alpine, Flatpak a AppImage"
-
-msgid "Install for This User"
-msgstr "Nainstalovat pro tohoto uživatele"
-
-msgid "creating Flatpak review directory"
-msgstr "vytváření adresáře pro kontrolu Flatpak"
-
-#, rust-format
-msgid ""
-"Flatpak bundle {id}\n"
-"Branch {branch} ({architecture})\n"
-"Install {location}"
-msgstr ""
-"Balíček Flatpak {id}\n"
-"Větev {branch} ({architecture})\n"
-"Instalace {location}"
-
-#, rust-format
-msgid ""
-"\n"
-"\n"
-"The install may add this repository:\n"
-"{url}"
-msgstr ""
-"\n"
-"\n"
-"Instalace může přidat tento repozitář:\n"
-"{url}"
-
-#, rust-format
-msgid ""
-"AppImage for {architecture} · {size}\n"
-"Install for this user"
-msgstr ""
-"AppImage pro {architecture} · {size}\n"
-"Nainstalovat pro tohoto uživatele"
-
-msgid "Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
-msgstr "Vyberte balíček Alpine, odkaz nebo balíček Flatpak nebo AppImage."
-
-msgid "AppImage Could Not Be Opened"
-msgstr "Nelze otevřít AppImage"
-
-msgid "AppImages"
-msgstr "AppImage"
-
-msgid "Could not start the AppImage."
-msgstr "Nelze spustit AppImage."
-
-msgid "Another change is running."
-msgstr "Probíhá jiná změna."
-
-msgid "Removing AppImage"
-msgstr "Odstraňuje se AppImage"
-
-msgid "AppImage removed"
-msgstr "AppImage byl odebrán"
-
-msgid "There is not enough space to stage this package."
-msgstr "Není dostatek místa k přípravě tohoto balíčku."
-
-msgid "This Flatpak bundle is built for a different architecture."
-msgstr "Tento balíček Flatpak je sestaven pro jinou architekturu."
-
-msgid "The Flatpak bundle uses an unsupported repository URL."
-msgstr "Tento balíček Flatpak používá nepodporovanou URL repozitáře."
-
-msgid "The Flatpak bundle has no application ID."
-msgstr "Tento balíček Flatpak nemá ID aplikace."
-
-msgid "updated"
-msgstr "aktualizováno"
-
-msgid "unchanged"
-msgstr "beze změny"
-
-msgid "from cache"
-msgstr "z mezipaměti"
-
-msgid "failed"
-msgstr "selhalo"
-
-msgid "skipped"
-msgstr "přeskočeno"
-
-#, rust-format
-msgid "{entries} entries · {applications} applications · {utilities} system tools · {components} flatpak components · {installed} installed · {updates} with an update · catalogue {catalogue} · index {index} · {read} read · {took}"
-msgstr "{entries} záznamů · {applications} aplikací · {utilities} systémových nástrojů · {components} součástí Flatpak · {installed} nainstalováno · {updates} s aktualizací · katalog {catalogue} · index {index} · {read} načteno · {took}"
-
-#, rust-format
-msgid "{source} · {change} · {records} records · {size}"
-msgstr "{source} · {change} · {records} záznamů · {size}"
-
-msgid "First release: browsing and search over apk repositories and flatpak remotes, install, remove and update through a polkit-authorized helper, an updates page, and a choice of source per application."
-msgstr "První vydání: procházání a hledání v apk repozitářích a zdrojích Flatpaku, instalace, odinstalace a aktualizace prostřednictvím pomocníka s oprávněním polkit, přehled aktualizací a volba zdroje pro jednotlivé aplikace."
+"První vydání: procházání a hledání v apk repozitářích a zdrojích Flatpaku, "
+"instalace, odinstalace a aktualizace prostřednictvím pomocníka s oprávněním "
+"polkit, přehled aktualizací a volba zdroje pro jednotlivé aplikace."

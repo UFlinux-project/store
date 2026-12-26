@@ -16,6 +16,18 @@ msgstr ""
 msgid "Reading Flatpak sources"
 msgstr "Se citesc sursele Flatpak"
 
+msgid "1 update is available"
+msgstr "1 actualizare disponibilă"
+
+msgid "{count} update is available"
+msgid_plural "{count} updates are available"
+msgstr[0] "{"
+msgstr[1] "c"
+msgstr[2] "o"
+
+msgid "Software updates"
+msgstr "Actualizări de software"
+
 msgid "Building the search index"
 msgstr "Se construiește indexul de căutare"
 
@@ -97,6 +109,12 @@ msgstr "Cerere nevalidă de fișier de instalare."
 msgid "The Flatpak reference changed after review."
 msgstr "Referința Flatpak s-a modificat după verificare."
 
+msgid "creating private package directory"
+msgstr "crearea directorului privat de pachete"
+
+msgid "The package changed after review."
+msgstr "Pachetul s-a modificat după revizuire."
+
 msgid "Alpine could not verify the package signature."
 msgstr "Alpine nu a putut verifica semnătura pachetului."
 
@@ -109,18 +127,92 @@ msgstr ""
 msgid "The store's worker stopped while the job was running."
 msgstr "Procesul Magazinului s-a oprit în timp ce sarcina era în desfășurare."
 
-#, rust-format
+msgid "Choose a valid Type 2 AppImage."
+msgstr "Alegeți un AppImage valid de tip 2."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "Acest AppImage este construit pentru o altă arhitectură."
+
+msgid "reading AppImage size"
+msgstr "citirea dimensiunii AppImage"
+
+msgid "reading AppImage header"
+msgstr "citirea antetului AppImage"
+
+msgid "creating AppImage directory"
+msgstr "crearea directorului AppImage"
+
+msgid "creating AppImage review directory"
+msgstr "crearea directorului de revizuire AppImage"
+
+msgid "reading AppImage contents"
+msgstr "citirea conținutului AppImage"
+
+msgid "This AppImage has no AppRun entry point."
+msgstr "Acest AppImage nu are punct de intrare AppRun."
+
+msgid "installing AppImage"
+msgstr "instalare AppImage"
+
+msgid "removing AppImage"
+msgstr "eliminare AppImage"
+
+msgid "finding AppImage"
+msgstr "căutare AppImage"
+
+msgid "starting AppImage"
+msgstr "pornire AppImage"
+
+msgid "reading AppImage output"
+msgstr "citirea ieșirii AppImage"
+
+msgid "running AppImage"
+msgstr "rularea AppImage"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage s-a închis cu o eroare."
+
+msgid ""
+"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming "
+"one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage "
+"files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+msgstr ""
+"Utilizare: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Deschide magazinul de software. Un id de componentă, sau o legătură "
+"appstream:// care\n"
+"numește una, deschide pagina acelei aplicații. Deschideți "
+"fișiere .apk, .flatpakref,\n"
+".flatpak sau .AppImage pentru a le revizui în vederea instalării.\n"
+"\n"
+"Opțiuni:\n"
+"  -h, --help           Afișează acest ajutor\n"
+"  -V, --version        Afișează versiunea\n"
+"      --show ID        Deschide pagina unei aplicații\n"
+"      --install ID     Deschide acea pagină și instalează aplicația\n"
+
+msgid "An installed AppImage ID is required."
+msgstr "Este necesar un ID pentru o AppImage instalată"
+
 msgid "This store shows one application at a time, so {list} was left closed."
 msgstr ""
 "Acest magazin afișează câte o aplicație, așa că {list} a rămas închisă."
 
-#, rust-format
 msgid "{word} is not an option this store has; --help lists the ones it does."
 msgstr ""
 "{word} nu este o opțiune disponibilă în acest magazin; --help le enumeră pe "
 "cele disponibile."
 
-#, rust-format
 msgid ""
 "{flag} names an application and needs one after it, as in {flag} "
 "org.gimp.GIMP."
@@ -128,11 +220,9 @@ msgstr ""
 "{flag} indică o aplicație și necesită numele acesteia după el, ca în {flag} "
 "org.gimp.GIMP."
 
-#, rust-format
 msgid "the server answered {status}"
 msgstr "serverul a răspuns {status}"
 
-#, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "a indicat {type} în loc să trimită o imagine"
 
@@ -148,7 +238,6 @@ msgstr "se scriu resursele grafice"
 msgid "publishing artwork"
 msgstr "se publică resursele grafice"
 
-#, rust-format
 msgid "Estimated download including dependencies: {size}"
 msgstr "Descărcare estimată, incluzând dependențele: {size}"
 
@@ -158,11 +247,9 @@ msgstr "Sarcini"
 msgid "Loading catalogue"
 msgstr "Se încarcă catalogul"
 
-#, rust-format
 msgid "Tasks · {title} · {percent}%"
 msgstr "Sarcini · {title} · {percent}%"
 
-#, rust-format
 msgid "Tasks · {title}"
 msgstr "Sarcini · {title}"
 
@@ -262,6 +349,9 @@ msgstr "Instalare din fișier"
 msgid "Review"
 msgstr "Verificare"
 
+msgid "Alpine packages, Flatpaks and AppImages"
+msgstr "Pachete Alpine, Flatpak și AppImage"
+
 msgid "This AppStream link does not identify an application."
 msgstr "Acest link AppStream nu identifică o aplicație."
 
@@ -278,12 +368,14 @@ msgstr "Fișierul nu a putut fi deschis"
 msgid "Close"
 msgstr "Închide"
 
-#, rust-format
 msgid "Install {name}?"
 msgstr "Se instalează {name}?"
 
 msgid "Cancel"
 msgstr "Anulează"
+
+msgid "Install for This User"
+msgstr "Instalează pentru acest utilizator"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Install"
@@ -309,7 +401,6 @@ msgstr ""
 "Se execută o altă modificare. Încercați să deschideți din nou fișierul când "
 "se termină."
 
-#, rust-format
 msgid "Installing {name}"
 msgstr "Se instalează {name}"
 
@@ -317,7 +408,6 @@ msgstr "Se instalează {name}"
 msgid "Installing"
 msgstr "Se instalează"
 
-#, rust-format
 msgid "{name} installed"
 msgstr "{name} instalat"
 
@@ -327,17 +417,37 @@ msgstr "Se reîmprospătează aplicațiile instalate"
 msgid "Finishing…"
 msgstr "Se finalizează…"
 
+msgid ""
+"\n"
+"\n"
+"The install may also add this runtime repository:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Instalarea poate adăuga și acest depozit pentru mediul de execuție:\n"
+"{runtime}"
+
+msgid ""
+"\n"
+"\n"
+"The runtime repository could not be reviewed:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Depozitul pentru mediul de execuție nu a putut fi verificat:\n"
+"{runtime}"
+
 msgid "creating APK review directory"
 msgstr "se creează directorul de verificare APK"
 
 msgid "reading Alpine architecture"
 msgstr "se citește arhitectura Alpine"
 
-#, rust-format
 msgid "This APK is built for {architecture}."
 msgstr "Acest APK este creat pentru {architecture}."
 
-#, rust-format
 msgid ""
 "Alpine package {version} ({architecture})\n"
 "Install for all users\n"
@@ -349,7 +459,6 @@ msgstr ""
 "\n"
 "{summary}"
 
-#, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
 "Install {location}\n"
@@ -363,29 +472,40 @@ msgstr ""
 "Instalarea poate adăuga acest depozit:\n"
 "{url}"
 
-#, rust-format
-msgid ""
-"\n"
-"\n"
-"The install may also add this runtime repository:\n"
-"{runtime}"
-msgstr ""
-"\n"
-"\n"
-"Instalarea poate adăuga și acest depozit pentru mediul de execuție:\n"
-"{runtime}"
+msgid "creating Flatpak review directory"
+msgstr "crearea directorului de examinare Flatpak"
 
-#, rust-format
+msgid ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"Install {location}"
+msgstr ""
+"Pachet Flatpak {id}\n"
+"Ramură {branch} ({architecture})\n"
+"Instalare {location}"
+
 msgid ""
 "\n"
 "\n"
-"The runtime repository could not be reviewed:\n"
-"{runtime}"
+"The install may add this repository:\n"
+"{url}"
 msgstr ""
 "\n"
 "\n"
-"Depozitul pentru mediul de execuție nu a putut fi verificat:\n"
-"{runtime}"
+"Instalarea poate adăuga acest depozit:\n"
+"{url}"
+
+msgid ""
+"AppImage for {architecture} · {size}\n"
+"Install for this user"
+msgstr ""
+"AppImage pentru {architecture} · {size}\n"
+"Instalează pentru acest utilizator"
+
+msgid ""
+"Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
+msgstr ""
+"Alegeți un pachet Alpine, o referință sau un pachet Flatpak, sau o AppImage."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Toggle Sidebar"
@@ -427,7 +547,6 @@ msgstr ""
 msgid "Retry"
 msgstr "Reîncearcă"
 
-#, rust-format
 msgid ""
 "The preferences file could not be read, so the defaults are in use: {reason}"
 msgstr ""
@@ -445,7 +564,6 @@ msgstr ""
 "Această aplicație este deja instalată sau nu este disponibilă din sursele "
 "configurate."
 
-#, rust-format
 msgid "No application named {name} is known to this catalogue."
 msgstr "Acest catalog nu cunoaște nicio aplicație cu numele {name}."
 
@@ -477,11 +595,9 @@ msgid "Search Results"
 msgstr "Rezultatele căutării"
 
 # Matched against installed GNOME translation catalogs.
-#, rust-format
 msgid "Remove {name}?"
 msgstr "Elimină {name}?"
 
-#, rust-format
 msgid "Remove {name} from {source}? Other installed copies will be kept."
 msgstr ""
 "Elimini {name} din {source}? Celelalte copii instalate vor fi păstrate."
@@ -494,30 +610,28 @@ msgid "Another change is still running."
 msgstr "O altă modificare este încă în curs de execuție."
 
 msgid "Add this Flatpak source for your user account before installing."
-msgstr "Adaugă această sursă Flatpak pentru contul tău de utilizator înainte de instalare."
+msgstr ""
+"Adaugă această sursă Flatpak pentru contul tău de utilizator înainte de "
+"instalare."
 
 msgid "Updating everything"
 msgstr "Se actualizează totul"
 
-#, rust-format
 msgid "Packages: {reason}"
 msgstr "Pachete: {reason}"
 
-#, rust-format
 msgid "System Flatpak: {reason}"
 msgstr "Flatpak de sistem: {reason}"
 
 msgid "no flatpak applications to update"
 msgstr "nu există aplicații Flatpak de actualizat"
 
-#, rust-format
 msgid "{count} flatpak application updated"
 msgid_plural "{count} flatpak applications updated"
 msgstr[0] "{count} aplicație Flatpak actualizată"
 msgstr[1] "{count} aplicații Flatpak actualizate"
 msgstr[2] "{count} de aplicații Flatpak actualizate"
 
-#, rust-format
 msgid "flatpak: {reason}"
 msgstr "flatpak: {reason}"
 
@@ -527,31 +641,24 @@ msgstr "Altceva este încă în curs de execuție."
 msgid "Refreshing the catalogue"
 msgstr "Se reîmprospătează catalogul"
 
-#, rust-format
 msgid "Adding {url}"
 msgstr "Se adaugă {url}"
 
-#, rust-format
 msgid "{words} · refresh the catalogue to see what it offers"
 msgstr "{words} · reîmprospătează catalogul pentru a vedea ce oferă"
 
-#, rust-format
 msgid "{url} added to your own installation"
 msgstr "{url} a fost adăugat la instalarea ta personală"
 
-#, rust-format
 msgid "Removing {name}"
 msgstr "Se elimină {name}"
 
-#, rust-format
 msgid "{name} removed from your own installation"
 msgstr "{name} a fost eliminat din instalarea ta personală"
 
-#, rust-format
 msgid "Enabling {url}"
 msgstr "Se activează {url}"
 
-#, rust-format
 msgid "Disabling {url}"
 msgstr "Se dezactivează {url}"
 
@@ -564,7 +671,6 @@ msgstr "Legătură copiată"
 msgid "No launcher was found for this Alpine package."
 msgstr "Nu s-a găsit nicio lansare pentru acest pachet Alpine."
 
-#, rust-format
 msgid ""
 "{apps} apps · {packages} packages · {installed} installed · {updates} "
 "updates\n"
@@ -574,7 +680,6 @@ msgstr ""
 "actualizări\n"
 "{size} pe disc"
 
-#, rust-format
 msgid "Catalog updated {date} at {time}"
 msgstr "Catalog actualizat la {time} pe {date}"
 
@@ -622,45 +727,38 @@ msgstr "Actualizare"
 msgid "Removing"
 msgstr "Se elimină"
 
-#, rust-format
 msgid "Installing {name} for this user only"
 msgstr "Se instalează {name} doar pentru acest utilizator"
 
-#, rust-format
 msgid "Updating {name}"
 msgstr "Se actualizează {name}"
 
-#, rust-format
 msgid "Updating {name} for this user only"
 msgstr "Se actualizează {name} doar pentru acest utilizator"
 
-#, rust-format
 msgid "Removing {name} for this user only"
 msgstr "Se elimină {name} doar pentru acest utilizator"
 
-#, rust-format
 msgid "{name} installed for this user only"
 msgstr "{name} instalat doar pentru acest utilizator"
 
-#, rust-format
 msgid "{name} updated"
 msgstr "{name} actualizat"
 
-#, rust-format
 msgid "{name} updated for this user only"
 msgstr "{name} actualizat doar pentru acest utilizator"
 
-#, rust-format
 msgid "{name} removed"
 msgstr "{name} eliminat"
 
-#, rust-format
 msgid "{name} removed for this user only"
 msgstr "{name} eliminat doar pentru acest utilizator"
 
-#, rust-format
 msgid "The catalogue could not be updated. {reason}"
 msgstr "Catalogul nu a putut fi actualizat. {reason}"
+
+msgid "AppImage Could Not Be Opened"
+msgstr "Nu s-a putut deschide AppImage"
 
 msgid ""
 "One place for applications and system tools, whether they come from apk "
@@ -777,6 +875,9 @@ msgstr "Nicio aplicație disponibilă"
 msgid "Refresh the catalogue or check your repositories in Manage."
 msgstr "Reîmprospătează catalogul sau verifică depozitele în Gestionare."
 
+msgid "AppImages"
+msgstr "AppImage"
+
 msgid "Nothing installed yet"
 msgstr "Nu este instalat nimic încă"
 
@@ -786,6 +887,18 @@ msgid ""
 msgstr ""
 "Aplicațiile pe care le instalați apar aici, cu versiunea care se află pe "
 "calculator."
+
+msgid "Could not start the AppImage."
+msgstr "Nu s-a putut porni AppImage."
+
+msgid "Another change is running."
+msgstr "O altă modificare este în desfășurare."
+
+msgid "Removing AppImage"
+msgstr "Se elimină AppImage"
+
+msgid "AppImage removed"
+msgstr "AppImage eliminată"
 
 msgid "No Results Found"
 msgstr "Nu s-au găsit rezultate"
@@ -812,28 +925,24 @@ msgstr "Verifică actualizările pentru a construi catalogul."
 msgid "Press the button below to build it."
 msgstr "Apasă butonul de mai jos pentru a-l construi."
 
-#, rust-format
 msgid "{count} result"
 msgid_plural "{count} results"
 msgstr[0] "{count} rezultat"
 msgstr[1] "{count} rezultate"
 msgstr[2] "{count} de rezultate"
 
-#, rust-format
 msgid "{count} installed app"
 msgid_plural "{count} installed apps"
 msgstr[0] "{count} aplicație instalată"
 msgstr[1] "{count} aplicații instalate"
 msgstr[2] "{count} de aplicații instalate"
 
-#, rust-format
 msgid "{count} update"
 msgid_plural "{count} updates"
 msgstr[0] "{count} actualizare"
 msgstr[1] "{count} actualizări"
 msgstr[2] "{count} de actualizări"
 
-#, rust-format
 msgid "Showing {shown} of {total}"
 msgstr "Se afișează {shown} din {total}"
 
@@ -880,7 +989,6 @@ msgstr "Gestionat de UFlinux · activat"
 msgid "Managed by UFlinux · off"
 msgstr "Gestionat de UFlinux · dezactivat"
 
-#, rust-format
 msgid "{key} · {origin} · managed by the system"
 msgstr "{key} · {origin} · gestionat de sistem"
 
@@ -915,22 +1023,45 @@ msgstr "Nicio actualizare confirmată"
 msgid "Nothing to update"
 msgstr "Nimic de actualizat"
 
-#, rust-format
 msgid "{updates} · {size} to download"
 msgstr "{updates} · {size} de descărcat"
 
-#, rust-format
 msgid "{base} · {sources} did not answer"
 msgstr "{base} · {sources} nu au răspuns"
 
-#, rust-format
+msgid "updated"
+msgstr "actualizat"
+
+msgid "unchanged"
+msgstr "neschimbat"
+
+msgid "from cache"
+msgstr "din cache"
+
+msgid "failed"
+msgstr "a eșuat"
+
+msgid "skipped"
+msgstr "omis"
+
 msgid "{entries} entries · {updates} with an update · {size} read · {took}"
 msgstr "{entries} intrări · {updates} cu actualizări · {size} citite · {took}"
+
+msgid ""
+"{entries} entries · {applications} applications · {utilities} system tools · "
+"{components} flatpak components · {installed} installed · {updates} with an "
+"update · catalogue {catalogue} · index {index} · {read} read · {took}"
+msgstr ""
+"{entries} intrări · {applications} aplicații · {utilities} utilitare de "
+"sistem · {components} componente Flatpak · {installed} instalate · {updates} "
+"cu actualizări · catalog {catalogue} · index {index} · {read} citite · {took}"
+
+msgid "{source} · {change} · {records} records · {size}"
+msgstr "{source} · {change} · {records} intrări · {size}"
 
 msgid "Refresh failed"
 msgstr "Reîmprospătare eșuată"
 
-#, rust-format
 msgid ""
 "the refresh helper is not installed at {path}, so the catalogue cannot be "
 "rebuilt"
@@ -947,32 +1078,28 @@ msgstr "se citește raportul de reîmprospătare"
 msgid "waiting for the refresh helper"
 msgstr "se așteaptă utilitarul de reîmprospătare"
 
-#, rust-format
 msgid "the refresh helper exited with {status}"
 msgstr "utilitarul de reîmprospătare s-a încheiat cu starea {status}"
 
-#, rust-format
 msgid "{error}; the first 200 bytes were: {bytes}"
 msgstr "{error}; primii 200 de octeți au fost: {bytes}"
 
-#, rust-format
 msgid "version {version} · {size} to download · {origin}"
 msgstr "versiunea {version} · {size} de descărcat · {origin}"
 
-#, rust-format
 msgid ""
 "version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
 "add to the download."
-msgstr "versiune {version} · {size} pentru aplicație · {origin} · {scope}. Timpii de execuție pot mări descărcarea."
+msgstr ""
+"versiune {version} · {size} pentru aplicație · {origin} · {scope}. Timpii de "
+"execuție pot mări descărcarea."
 
-#, rust-format
 msgid ""
 "version {installed} installed{installation} · {available} available · {size}"
 msgstr ""
 "versiunea {installed} instalată{installation} · {available} disponibilă · "
 "{size}"
 
-#, rust-format
 msgid "version {installed} installed{installation} · {size} on disk"
 msgstr "versiunea {installed} instalată{installation} · {size} pe disc"
 
@@ -992,7 +1119,6 @@ msgstr "doar pentru acest utilizator"
 msgid "Search applications"
 msgstr "Caută aplicații"
 
-#, rust-format
 msgid ""
 "cannot reach the privileged helper ({reason}), so nothing can be installed"
 msgstr ""
@@ -1014,14 +1140,12 @@ msgstr "utilitarul nu a indicat niciun motiv"
 msgid "no system flatpak applications to update"
 msgstr "nu există aplicații Flatpak de sistem de actualizat"
 
-#, rust-format
 msgid "{count} system flatpak application updated"
 msgid_plural "{count} system flatpak applications updated"
 msgstr[0] "{count} aplicație Flatpak de sistem actualizată"
 msgstr[1] "{count} aplicații Flatpak de sistem actualizate"
 msgstr[2] "{count} de aplicații Flatpak de sistem actualizate"
 
-#, rust-format
 msgid ""
 "{bus} is not on the system bus: install uflinux-software-system to make "
 "changes"
@@ -1031,6 +1155,21 @@ msgstr ""
 
 msgid "the authentication was declined, so nothing was changed"
 msgstr "autentificarea a fost respinsă, deci nu s-a modificat nimic"
+
+msgid "Catalogue unavailable"
+msgstr "Catalog indisponibil"
+
+msgid "{count} copy to update"
+msgid_plural "{count} copies to update"
+msgstr[0] "{count} copie de actualizat"
+msgstr[1] "{count} copii de actualizat"
+msgstr[2] "{count} de copii de actualizat"
+
+msgid "{count} installed copy"
+msgid_plural "{count} installed copies"
+msgstr[0] "{count} copie instalată"
+msgstr[1] "{count} copii instalate"
+msgstr[2] "{count} de copii instalate"
 
 msgid "running apk"
 msgstr "se rulează apk"
@@ -1043,6 +1182,9 @@ msgstr "se citesc informațiile despre fișier"
 
 msgid "creating package snapshot"
 msgstr "se creează instantaneul pachetului"
+
+msgid "There is not enough space to stage this package."
+msgstr "Spațiul nu este suficient pentru a pregăti acest pachet."
 
 msgid "reading package bytes"
 msgstr "se citesc octeții pachetului"
@@ -1092,7 +1234,6 @@ msgstr "Această operație nu este autorizată pentru sesiunea curentă."
 msgid "Another transaction is still running."
 msgstr "O altă tranzacție este încă în curs de execuție."
 
-#, rust-format
 msgid "No such {what}."
 msgstr "Nu există: {what}."
 
@@ -1126,6 +1267,15 @@ msgstr "Sursa Flatpak personală este dezactivată sau diferă de sursa livrată
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "Referința Flatpak utilizează un URL de depozit care nu este acceptat."
+
+msgid "This Flatpak bundle is built for a different architecture."
+msgstr "Acest pachet Flatpak este construit pentru altă arhitectură."
+
+msgid "The Flatpak bundle uses an unsupported repository URL."
+msgstr "Acest pachet Flatpak folosește un URL de depozit nesuportat."
+
+msgid "The Flatpak bundle has no application ID."
+msgstr "Acest pachet Flatpak nu are un ID pentru aplicație."
 
 msgid "software cache"
 msgstr "cache software"
@@ -1282,179 +1432,12 @@ msgstr "pachet|pachete|pachete"
 msgid "repositories"
 msgstr "depozit|depozite|depozite"
 
-msgid "creating private package directory"
-msgstr "crearea directorului privat de pachete"
-
-msgid "The package changed after review."
-msgstr "Pachetul s-a modificat după revizuire."
-
-msgid "Choose a valid Type 2 AppImage."
-msgstr "Alegeți un AppImage valid de tip 2."
-
-msgid "This AppImage is built for a different architecture."
-msgstr "Acest AppImage este construit pentru o altă arhitectură."
-
-msgid "reading AppImage size"
-msgstr "citirea dimensiunii AppImage"
-
-msgid "reading AppImage header"
-msgstr "citirea antetului AppImage"
-
-msgid "creating AppImage directory"
-msgstr "crearea directorului AppImage"
-
-msgid "creating AppImage review directory"
-msgstr "crearea directorului de revizuire AppImage"
-
-msgid "reading AppImage contents"
-msgstr "citirea conținutului AppImage"
-
-msgid "This AppImage has no AppRun entry point."
-msgstr "Acest AppImage nu are punct de intrare AppRun."
-
-msgid "installing AppImage"
-msgstr "instalare AppImage"
-
-msgid "removing AppImage"
-msgstr "eliminare AppImage"
-
-msgid "finding AppImage"
-msgstr "căutare AppImage"
-
-msgid "starting AppImage"
-msgstr "pornire AppImage"
-
-msgid "reading AppImage output"
-msgstr "citirea ieșirii AppImage"
-
-msgid "running AppImage"
-msgstr "rularea AppImage"
-
-msgid "The AppImage exited with an error."
-msgstr "AppImage s-a închis cu o eroare."
-
 msgid ""
-"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
-"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
-"to review them for installation.\n"
-"\n"
-"Options:\n"
-"  -h, --help           Show this help\n"
-"  -V, --version        Show the version\n"
-"      --show ID        Open the page of one application\n"
-"      --install ID     Open that page and install the application\n"
+"First release: browsing and search over apk repositories and flatpak "
+"remotes, install, remove and update through a polkit-authorized helper, an "
+"updates page, and a choice of source per application."
 msgstr ""
-"Utilizare: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Deschide magazinul de software. Un id de componentă, sau o legătură appstream:// care\n"
-"numește una, deschide pagina acelei aplicații. Deschideți fișiere .apk, .flatpakref,\n"
-".flatpak sau .AppImage pentru a le revizui în vederea instalării.\n"
-"\n"
-"Opțiuni:\n"
-"  -h, --help           Afișează acest ajutor\n"
-"  -V, --version        Afișează versiunea\n"
-"      --show ID        Deschide pagina unei aplicații\n"
-"      --install ID     Deschide acea pagină și instalează aplicația\n"
-
-msgid "An installed AppImage ID is required."
-msgstr "Este necesar un ID pentru o AppImage instalată"
-
-msgid "Alpine packages, Flatpaks and AppImages"
-msgstr "Pachete Alpine, Flatpak și AppImage"
-
-msgid "Install for This User"
-msgstr "Instalează pentru acest utilizator"
-
-msgid "creating Flatpak review directory"
-msgstr "crearea directorului de examinare Flatpak"
-
-#, rust-format
-msgid ""
-"Flatpak bundle {id}\n"
-"Branch {branch} ({architecture})\n"
-"Install {location}"
-msgstr ""
-"Pachet Flatpak {id}\n"
-"Ramură {branch} ({architecture})\n"
-"Instalare {location}"
-
-#, rust-format
-msgid ""
-"\n"
-"\n"
-"The install may add this repository:\n"
-"{url}"
-msgstr ""
-"\n"
-"\n"
-"Instalarea poate adăuga acest depozit:\n"
-"{url}"
-
-#, rust-format
-msgid ""
-"AppImage for {architecture} · {size}\n"
-"Install for this user"
-msgstr ""
-"AppImage pentru {architecture} · {size}\n"
-"Instalează pentru acest utilizator"
-
-msgid "Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
-msgstr "Alegeți un pachet Alpine, o referință sau un pachet Flatpak, sau o AppImage."
-
-msgid "AppImage Could Not Be Opened"
-msgstr "Nu s-a putut deschide AppImage"
-
-msgid "AppImages"
-msgstr "AppImage"
-
-msgid "Could not start the AppImage."
-msgstr "Nu s-a putut porni AppImage."
-
-msgid "Another change is running."
-msgstr "O altă modificare este în desfășurare."
-
-msgid "Removing AppImage"
-msgstr "Se elimină AppImage"
-
-msgid "AppImage removed"
-msgstr "AppImage eliminată"
-
-msgid "There is not enough space to stage this package."
-msgstr "Spațiul nu este suficient pentru a pregăti acest pachet."
-
-msgid "This Flatpak bundle is built for a different architecture."
-msgstr "Acest pachet Flatpak este construit pentru altă arhitectură."
-
-msgid "The Flatpak bundle uses an unsupported repository URL."
-msgstr "Acest pachet Flatpak folosește un URL de depozit nesuportat."
-
-msgid "The Flatpak bundle has no application ID."
-msgstr "Acest pachet Flatpak nu are un ID pentru aplicație."
-
-msgid "updated"
-msgstr "actualizat"
-
-msgid "unchanged"
-msgstr "neschimbat"
-
-msgid "from cache"
-msgstr "din cache"
-
-msgid "failed"
-msgstr "a eșuat"
-
-msgid "skipped"
-msgstr "omis"
-
-#, rust-format
-msgid "{entries} entries · {applications} applications · {utilities} system tools · {components} flatpak components · {installed} installed · {updates} with an update · catalogue {catalogue} · index {index} · {read} read · {took}"
-msgstr "{entries} intrări · {applications} aplicații · {utilities} utilitare de sistem · {components} componente Flatpak · {installed} instalate · {updates} cu actualizări · catalog {catalogue} · index {index} · {read} citite · {took}"
-
-#, rust-format
-msgid "{source} · {change} · {records} records · {size}"
-msgstr "{source} · {change} · {records} intrări · {size}"
-
-msgid "First release: browsing and search over apk repositories and flatpak remotes, install, remove and update through a polkit-authorized helper, an updates page, and a choice of source per application."
-msgstr "Prima lansare: răsfoire și căutare în depozitele apk și în remotele flatpak, instalare, dezinstalare și actualizare printr-un auxiliar autorizat de polkit, o pagină de actualizări și o alegere a sursei pentru fiecare aplicație."
+"Prima lansare: răsfoire și căutare în depozitele apk și în remotele flatpak, "
+"instalare, dezinstalare și actualizare printr-un auxiliar autorizat de "
+"polkit, o pagină de actualizări și o alegere a sursei pentru fiecare "
+"aplicație."

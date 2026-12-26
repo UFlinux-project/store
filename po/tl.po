@@ -18,6 +18,17 @@ msgstr ""
 msgid "Reading Flatpak sources"
 msgstr "Binabasa ang mga Flatpak reference"
 
+msgid "1 update is available"
+msgstr "May 1 update"
+
+msgid "{count} update is available"
+msgid_plural "{count} updates are available"
+msgstr[0] "May {count} update"
+msgstr[1] "May {count} na update"
+
+msgid "Software updates"
+msgstr "Mga update ng software"
+
 msgid "Building the search index"
 msgstr "Ikinabuo ang index sa paghahanap"
 
@@ -100,6 +111,12 @@ msgstr "Di-wasto ang kahilingan sa installation file."
 msgid "The Flatpak reference changed after review."
 msgstr "Nagbago ang Flatpak reference pagkatapos ng pagsusuri."
 
+msgid "creating private package directory"
+msgstr "lumilikha ng pribadong direktoryo ng package"
+
+msgid "The package changed after review."
+msgstr "Nagbago ang package pagkatapos suriin."
+
 msgid "Alpine could not verify the package signature."
 msgstr "Hindi ma-verify ng Alpine ang signature ng package."
 
@@ -112,19 +129,94 @@ msgstr ""
 msgid "The store's worker stopped while the job was running."
 msgstr "Huminto ang tagtuki ng tindahan habang tumatakbo pa ang gawain."
 
-#, rust-format
+msgid "Choose a valid Type 2 AppImage."
+msgstr "Pumili ng wastong Type 2 AppImage."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "Ang AppImage na ito ay binuo para sa ibang arkitektura."
+
+msgid "reading AppImage size"
+msgstr "binabasa ang laki ng AppImage"
+
+msgid "reading AppImage header"
+msgstr "binabasa ang header ng AppImage"
+
+msgid "creating AppImage directory"
+msgstr "lumilikha ng direktoryo ng AppImage"
+
+msgid "creating AppImage review directory"
+msgstr "lumilikha ng direktoryo ng pagsusuri ng AppImage"
+
+msgid "reading AppImage contents"
+msgstr "binabasa ang nilalaman ng AppImage"
+
+msgid "This AppImage has no AppRun entry point."
+msgstr "Ang AppImage na ito ay walang AppRun entry point."
+
+msgid "installing AppImage"
+msgstr "ini-install ang AppImage"
+
+msgid "removing AppImage"
+msgstr "inalis ang AppImage"
+
+msgid "finding AppImage"
+msgstr "hinahanap ang AppImage"
+
+msgid "starting AppImage"
+msgstr "sinisimulan ang AppImage"
+
+msgid "reading AppImage output"
+msgstr "binabasa ang output ng AppImage"
+
+msgid "running AppImage"
+msgstr "pinapatakbo ang AppImage"
+
+msgid "The AppImage exited with an error."
+msgstr "Natapos ang AppImage may error."
+
+msgid ""
+"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming "
+"one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage "
+"files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+msgstr ""
+"Paggamit: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Binubuksan ang tindahan ng software. Ang id ng komponente, o isang "
+"appstream:// link na\n"
+"nagpapangalan sa isa, ay binubuksan ang pahina ng aplikasyong iyon. Buksan "
+"ang mga\n"
+".apk, .flatpakref, .flatpak o .AppImage file upang suriin para sa pag-"
+"install.\n"
+"\n"
+"Mga pagpipilian:\n"
+"  -h, --help           Ipakita ang tulong na ito\n"
+"  -V, --version        Ipakita ang bersyon\n"
+"      --show ID        Buksan ang pahina ng isang aplikasyon\n"
+"      --install ID     Buksan ang pahinang iyon at i-install ang aplikasyon\n"
+
+msgid "An installed AppImage ID is required."
+msgstr "Kailangan ng ID ng naka-install na AppImage"
+
 msgid "This store shows one application at a time, so {list} was left closed."
 msgstr ""
 "Isang application lang ang ipinapakita ng tindahang ito sa bawat "
 "pagkakataon, kaya nanatiling nakasara ang {list}."
 
-#, rust-format
 msgid "{word} is not an option this store has; --help lists the ones it does."
 msgstr ""
 "Walang opsyong {word} ang tindahang ito; nakalista sa --help ang mga "
 "suportado."
 
-#, rust-format
 msgid ""
 "{flag} names an application and needs one after it, as in {flag} "
 "org.gimp.GIMP."
@@ -132,11 +224,9 @@ msgstr ""
 "Tinutukoy ng {flag} ang isang application at kailangan itong sundan ng "
 "pangalan, gaya ng {flag} org.gimp.GIMP."
 
-#, rust-format
 msgid "the server answered {status}"
 msgstr "sumagot ang server ng {status}"
 
-#, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "nagbigay ng {type} sa halip na magpadala ng larawan"
 
@@ -152,7 +242,6 @@ msgstr "pagsulat ng mga larawan"
 msgid "publishing artwork"
 msgstr "paglalathala ng mga larawan"
 
-#, rust-format
 msgid "Estimated download including dependencies: {size}"
 msgstr "Tantyang laki ng download kasama ang mga dependency: {size}"
 
@@ -162,11 +251,9 @@ msgstr "Mga Gawain"
 msgid "Loading catalogue"
 msgstr "Naglo-load ng katalogo"
 
-#, rust-format
 msgid "Tasks · {title} · {percent}%"
 msgstr "Mga Gawain · {title} · {percent}%"
 
-#, rust-format
 msgid "Tasks · {title}"
 msgstr "Mga Gawain · {title}"
 
@@ -268,6 +355,9 @@ msgstr "I-install mula sa File"
 msgid "Review"
 msgstr "Suriin"
 
+msgid "Alpine packages, Flatpaks and AppImages"
+msgstr "Mga Alpine package, Flatpak at AppImage"
+
 msgid "This AppStream link does not identify an application."
 msgstr "Hindi pinapaliwanag ng AppStream link na ito ang isang aplikasyon."
 
@@ -283,12 +373,14 @@ msgstr "Hindi Mabuksan ang File"
 msgid "Close"
 msgstr "Isara"
 
-#, rust-format
 msgid "Install {name}?"
 msgstr "I-install ang {name}?"
 
 msgid "Cancel"
 msgstr "Kanselahin"
+
+msgid "Install for This User"
+msgstr "I-install para sa user na ito"
 
 msgid "Install"
 msgstr "I-install"
@@ -312,14 +404,12 @@ msgid "Another change is running. Try opening the file again when it finishes."
 msgstr ""
 "May tumatakbo na pagbabago. Subukang buksan muli ang file kapag tapos na ito."
 
-#, rust-format
 msgid "Installing {name}"
 msgstr "Ina-install ang {name}"
 
 msgid "Installing"
 msgstr "Ini-install"
 
-#, rust-format
 msgid "{name} installed"
 msgstr "{name} ang naka-install"
 
@@ -329,17 +419,37 @@ msgstr "Ina-refresh ang mga naka-install na app"
 msgid "Finishing…"
 msgstr "Tinatapos…"
 
+msgid ""
+"\n"
+"\n"
+"The install may also add this runtime repository:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Maaari ring idagdag ng pag-install ang repositoryong runtime na ito:\n"
+"{runtime}"
+
+msgid ""
+"\n"
+"\n"
+"The runtime repository could not be reviewed:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Hindi masuri ang repositoryong runtime na ito:\n"
+"{runtime}"
+
 msgid "creating APK review directory"
 msgstr "paggawa ng directory ng pagsusuri ng APK"
 
 msgid "reading Alpine architecture"
 msgstr "pagbasa ng arkitektura ng Alpine"
 
-#, rust-format
 msgid "This APK is built for {architecture}."
 msgstr "Ginawa ang APK na ito para sa {architecture}."
 
-#, rust-format
 msgid ""
 "Alpine package {version} ({architecture})\n"
 "Install for all users\n"
@@ -351,7 +461,6 @@ msgstr ""
 "\n"
 "{summary}"
 
-#, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
 "Install {location}\n"
@@ -365,29 +474,39 @@ msgstr ""
 "Maaaring magdagdag ang pag-install na ito ng repository na ito:\n"
 "{url}"
 
-#, rust-format
-msgid ""
-"\n"
-"\n"
-"The install may also add this runtime repository:\n"
-"{runtime}"
-msgstr ""
-"\n"
-"\n"
-"Maaari ring idagdag ng pag-install ang repositoryong runtime na ito:\n"
-"{runtime}"
+msgid "creating Flatpak review directory"
+msgstr "lumilikha ng Flatpak review directory"
 
-#, rust-format
+msgid ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"Install {location}"
+msgstr ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"I-install {location}"
+
 msgid ""
 "\n"
 "\n"
-"The runtime repository could not be reviewed:\n"
-"{runtime}"
+"The install may add this repository:\n"
+"{url}"
 msgstr ""
 "\n"
 "\n"
-"Hindi masuri ang repositoryong runtime na ito:\n"
-"{runtime}"
+"Maaaring magdagdag ang install ng repositoryong ito:\n"
+"{url}"
+
+msgid ""
+"AppImage for {architecture} · {size}\n"
+"Install for this user"
+msgstr ""
+"AppImage para sa {architecture} · {size}\n"
+"I-install para sa user na ito"
+
+msgid ""
+"Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
+msgstr "Pumili ng Alpine package, Flatpak reference o bundle, o AppImage."
 
 msgid "Toggle Sidebar"
 msgstr "I-toggle ang Sidebar"
@@ -425,7 +544,6 @@ msgstr "Hindi ma-refresh ang ilang repository. Maaaring luma ang mga resulta."
 msgid "Retry"
 msgstr "Subukang Muling"
 
-#, rust-format
 msgid ""
 "The preferences file could not be read, so the defaults are in use: {reason}"
 msgstr ""
@@ -443,7 +561,6 @@ msgstr ""
 "Naka-install na ang app na ito o hindi ito available mula sa mga configured "
 "na sources."
 
-#, rust-format
 msgid "No application named {name} is known to this catalogue."
 msgstr "Walang application na {name} sa katalogong ito."
 
@@ -474,11 +591,9 @@ msgstr "Maghanap ng mga aplikasyon"
 msgid "Search Results"
 msgstr "Mga Resulta ng Paghahanap"
 
-#, rust-format
 msgid "Remove {name}?"
 msgstr "Alisin ang {name}?"
 
-#, rust-format
 msgid "Remove {name} from {source}? Other installed copies will be kept."
 msgstr ""
 "Alisin ang {name} mula sa {source}? Pananatiliin ang iba pang naka-install "
@@ -491,29 +606,26 @@ msgid "Another change is still running."
 msgstr "May tumatakbo pa ring ibang pagbabago."
 
 msgid "Add this Flatpak source for your user account before installing."
-msgstr "Idagdag ang Flatpak source na ito sa iyong account ng user bago i-install."
+msgstr ""
+"Idagdag ang Flatpak source na ito sa iyong account ng user bago i-install."
 
 msgid "Updating everything"
 msgstr "Pag-update ng lahat"
 
-#, rust-format
 msgid "Packages: {reason}"
 msgstr "Mga package: {reason}"
 
-#, rust-format
 msgid "System Flatpak: {reason}"
 msgstr "System Flatpak: {reason}"
 
 msgid "no flatpak applications to update"
 msgstr "walang flatpak application na ia-update"
 
-#, rust-format
 msgid "{count} flatpak application updated"
 msgid_plural "{count} flatpak applications updated"
 msgstr[0] "{count} flatpak application ang na-update"
 msgstr[1] "{count} flatpak application ang na-update"
 
-#, rust-format
 msgid "flatpak: {reason}"
 msgstr "flatpak: {reason}"
 
@@ -523,31 +635,24 @@ msgstr "May tumatakbo pa ring ibang bagay."
 msgid "Refreshing the catalogue"
 msgstr "Pag-refresh ng katalogo"
 
-#, rust-format
 msgid "Adding {url}"
 msgstr "Idinadagdag ang {url}"
 
-#, rust-format
 msgid "{words} · refresh the catalogue to see what it offers"
 msgstr "{words} · i-refresh ang katalogo para makita ang mga iniaalok nito"
 
-#, rust-format
 msgid "{url} added to your own installation"
 msgstr "Idinagdag ang {url} sa sarili mong installation"
 
-#, rust-format
 msgid "Removing {name}"
 msgstr "Inaalis ang {name}"
 
-#, rust-format
 msgid "{name} removed from your own installation"
 msgstr "Inalis ang {name} sa sarili mong installation"
 
-#, rust-format
 msgid "Enabling {url}"
 msgstr "Pagpapagana ng {url}"
 
-#, rust-format
 msgid "Disabling {url}"
 msgstr "Pag-disable ng {url}"
 
@@ -560,7 +665,6 @@ msgstr "Nakopya ang link"
 msgid "No launcher was found for this Alpine package."
 msgstr "Walang nahanap na launcher para sa Alpine package na ito."
 
-#, rust-format
 msgid ""
 "{apps} apps · {packages} packages · {installed} installed · {updates} "
 "updates\n"
@@ -570,7 +674,6 @@ msgstr ""
 "update\n"
 "{size} sa disk"
 
-#, rust-format
 msgid "Catalog updated {date} at {time}"
 msgstr "In-update ang Catalog {date} sa {time}"
 
@@ -613,45 +716,38 @@ msgstr "Pag-update"
 msgid "Removing"
 msgstr "Pag-aalis"
 
-#, rust-format
 msgid "Installing {name} for this user only"
 msgstr "Ina-install ang {name} para sa user na ito lamang"
 
-#, rust-format
 msgid "Updating {name}"
 msgstr "Ina-update ang {name}"
 
-#, rust-format
 msgid "Updating {name} for this user only"
 msgstr "Ina-update ang {name} para sa user na ito lamang"
 
-#, rust-format
 msgid "Removing {name} for this user only"
 msgstr "Inaalis ang {name} para sa user na ito lamang"
 
-#, rust-format
 msgid "{name} installed for this user only"
 msgstr "{name} ang naka-install para sa user na ito lamang"
 
-#, rust-format
 msgid "{name} updated"
 msgstr "{name} ang na-update"
 
-#, rust-format
 msgid "{name} updated for this user only"
 msgstr "{name} ang na-update para sa user na ito lamang"
 
-#, rust-format
 msgid "{name} removed"
 msgstr "{name} ang naalis"
 
-#, rust-format
 msgid "{name} removed for this user only"
 msgstr "{name} ang naalis para sa user na ito lamang"
 
-#, rust-format
 msgid "The catalogue could not be updated. {reason}"
 msgstr "Hindi na-update ang katalogo. {reason}"
+
+msgid "AppImage Could Not Be Opened"
+msgstr "Hindi mabuksan ang AppImage"
 
 msgid ""
 "One place for applications and system tools, whether they come from apk "
@@ -762,6 +858,9 @@ msgid "Refresh the catalogue or check your repositories in Manage."
 msgstr ""
 "I-refresh ang katalogo o suriin ang iyong mga repositoryo sa Pamahalaan."
 
+msgid "AppImages"
+msgstr "AppImage"
+
 msgid "Nothing installed yet"
 msgstr "Wala pa nang naka-install"
 
@@ -771,6 +870,18 @@ msgid ""
 msgstr ""
 "Dito lumalabas ang mga ini-install mong app, kasama ang bersyon na nasa "
 "makina."
+
+msgid "Could not start the AppImage."
+msgstr "Hindi masimulan ang AppImage."
+
+msgid "Another change is running."
+msgstr "May ibang pagbabago na isinasagawa."
+
+msgid "Removing AppImage"
+msgstr "Inaalis ang AppImage"
+
+msgid "AppImage removed"
+msgstr "Naalis ang AppImage"
 
 msgid "No Results Found"
 msgstr "Walang Nahanap na Resulta"
@@ -797,25 +908,21 @@ msgstr "Suriin ang mga update para mabuo ang katalogo."
 msgid "Press the button below to build it."
 msgstr "Pindutin ang pindutan sa ibaba upang buuin ito."
 
-#, rust-format
 msgid "{count} result"
 msgid_plural "{count} results"
 msgstr[0] "{count} resulta"
 msgstr[1] "{count} mga resulta"
 
-#, rust-format
 msgid "{count} installed app"
 msgid_plural "{count} installed apps"
 msgstr[0] "{count} na naka-install na app"
 msgstr[1] "{count} mga naka-install na app"
 
-#, rust-format
 msgid "{count} update"
 msgid_plural "{count} updates"
 msgstr[0] "{count} update"
 msgstr[1] "{count} update"
 
-#, rust-format
 msgid "Showing {shown} of {total}"
 msgstr "Ipinapakita ang {shown} sa {total}"
 
@@ -862,7 +969,6 @@ msgstr "Pinapangasiwaan ng UFlinux · pinagana"
 msgid "Managed by UFlinux · off"
 msgstr "Pinapangasiwaan ng UFlinux · pinatay"
 
-#, rust-format
 msgid "{key} · {origin} · managed by the system"
 msgstr "{key} · {origin} · pinapangasiwaan ng sistema"
 
@@ -896,22 +1002,45 @@ msgstr "Walang napatibay na update"
 msgid "Nothing to update"
 msgstr "Walang dapat i-update"
 
-#, rust-format
 msgid "{updates} · {size} to download"
 msgstr "{updates} · {size} ida-download"
 
-#, rust-format
 msgid "{base} · {sources} did not answer"
 msgstr "{base} · hindi sumagot ang {sources}"
 
-#, rust-format
+msgid "updated"
+msgstr "na-update"
+
+msgid "unchanged"
+msgstr "hindi nagbago"
+
+msgid "from cache"
+msgstr "mula sa cache"
+
+msgid "failed"
+msgstr "nabigo"
+
+msgid "skipped"
+msgstr "laktawan"
+
 msgid "{entries} entries · {updates} with an update · {size} read · {took}"
 msgstr "{entries} entry · {updates} may update · {size} nabasa · {took}"
+
+msgid ""
+"{entries} entries · {applications} applications · {utilities} system tools · "
+"{components} flatpak components · {installed} installed · {updates} with an "
+"update · catalogue {catalogue} · index {index} · {read} read · {took}"
+msgstr ""
+"{entries} entry · {applications} aplikasyon · {utilities} tool ng sistema · "
+"{components} sangkap ng Flatpak · {installed} naka-install · {updates} may "
+"update · katalogo {catalogue} · indeks {index} · {read} nabasa · {took}"
+
+msgid "{source} · {change} · {records} records · {size}"
+msgstr "{source} · {change} · {records} entry · {size}"
 
 msgid "Refresh failed"
 msgstr "Nabigo ang pag-refresh"
 
-#, rust-format
 msgid ""
 "the refresh helper is not installed at {path}, so the catalogue cannot be "
 "rebuilt"
@@ -928,32 +1057,28 @@ msgstr "pagbasa ng ulat ng pag-refresh"
 msgid "waiting for the refresh helper"
 msgstr "paghintay sa refresh helper"
 
-#, rust-format
 msgid "the refresh helper exited with {status}"
 msgstr "natapos ang refresh helper nang may {status}"
 
-#, rust-format
 msgid "{error}; the first 200 bytes were: {bytes}"
 msgstr "{error}; ang unang 200 byte ay: {bytes}"
 
-#, rust-format
 msgid "version {version} · {size} to download · {origin}"
 msgstr "bersyong {version} · {size} ida-download · {origin}"
 
-#, rust-format
 msgid ""
 "version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
 "add to the download."
-msgstr "bersyon {version} · {size} para sa app · {origin} · {scope}. Maaaring magdagdag ang mga runtime sa download."
+msgstr ""
+"bersyon {version} · {size} para sa app · {origin} · {scope}. Maaaring "
+"magdagdag ang mga runtime sa download."
 
-#, rust-format
 msgid ""
 "version {installed} installed{installation} · {available} available · {size}"
 msgstr ""
 "naka-install ang bersyong {installed}{installation} · available ang "
 "{available} · {size}"
 
-#, rust-format
 msgid "version {installed} installed{installation} · {size} on disk"
 msgstr "naka-install ang bersyong {installed}{installation} · {size} sa disk"
 
@@ -972,7 +1097,6 @@ msgstr "para sa user na ito lamang"
 msgid "Search applications"
 msgstr "Maghanap ng mga aplikasyon"
 
-#, rust-format
 msgid ""
 "cannot reach the privileged helper ({reason}), so nothing can be installed"
 msgstr "hindi maabot ang privileged helper ({reason}), kaya walang mai-install"
@@ -992,13 +1116,11 @@ msgstr "walang ibinigay na dahilan ang helper"
 msgid "no system flatpak applications to update"
 msgstr "walang system flatpak application na ia-update"
 
-#, rust-format
 msgid "{count} system flatpak application updated"
 msgid_plural "{count} system flatpak applications updated"
 msgstr[0] "{count} system flatpak application ang na-update"
 msgstr[1] "{count} system flatpak application ang na-update"
 
-#, rust-format
 msgid ""
 "{bus} is not on the system bus: install uflinux-software-system to make "
 "changes"
@@ -1008,6 +1130,19 @@ msgstr ""
 
 msgid "the authentication was declined, so nothing was changed"
 msgstr "tumanggi sa pagpapatunay, kaya walang nabago"
+
+msgid "Catalogue unavailable"
+msgstr "Hindi available ang catalogue"
+
+msgid "{count} copy to update"
+msgid_plural "{count} copies to update"
+msgstr[0] "{"
+msgstr[1] "c"
+
+msgid "{count} installed copy"
+msgid_plural "{count} installed copies"
+msgstr[0] "{"
+msgstr[1] "c"
 
 msgid "running apk"
 msgstr "pinapatakbo ang apk"
@@ -1020,6 +1155,9 @@ msgstr "pagbasa ng impormasyon ng file"
 
 msgid "creating package snapshot"
 msgstr "paggawa ng snapshot ng package"
+
+msgid "There is not enough space to stage this package."
+msgstr "Walang sapat na espasyo para sa paketeng ito."
 
 msgid "reading package bytes"
 msgstr "pagbasa ng mga byte ng package"
@@ -1069,7 +1207,6 @@ msgstr "Hindi awtorisado ang operasyong ito para sa kasalukuyang sesyon."
 msgid "Another transaction is still running."
 msgstr "May tumatakbo pa ring ibang transaksyon."
 
-#, rust-format
 msgid "No such {what}."
 msgstr "Walang ganitong {what}."
 
@@ -1097,11 +1234,21 @@ msgstr "Hindi nakikilalang built-in na Flatpak source."
 
 msgid ""
 "The personal Flatpak source is disabled or differs from the shipped source."
-msgstr "Naka-disable o naiiba sa kasamang source ang personal na Flatpak source."
+msgstr ""
+"Naka-disable o naiiba sa kasamang source ang personal na Flatpak source."
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr ""
 "Gumagamit ang Flatpak reference ng hindi suportadong URL ng repository."
+
+msgid "This Flatpak bundle is built for a different architecture."
+msgstr "Ang Flatpak bundle na ito ay ginawa para sa ibang architecture."
+
+msgid "The Flatpak bundle uses an unsupported repository URL."
+msgstr "Gumagamit ang Flatpak bundle ng hindi suportadong repository URL."
+
+msgid "The Flatpak bundle has no application ID."
+msgstr "Walang application ID ang Flatpak bundle."
 
 msgid "software cache"
 msgstr "cache ng software"
@@ -1259,179 +1406,12 @@ msgstr "mga package"
 msgid "repositories"
 msgstr "mga repository"
 
-msgid "creating private package directory"
-msgstr "lumilikha ng pribadong direktoryo ng package"
-
-msgid "The package changed after review."
-msgstr "Nagbago ang package pagkatapos suriin."
-
-msgid "Choose a valid Type 2 AppImage."
-msgstr "Pumili ng wastong Type 2 AppImage."
-
-msgid "This AppImage is built for a different architecture."
-msgstr "Ang AppImage na ito ay binuo para sa ibang arkitektura."
-
-msgid "reading AppImage size"
-msgstr "binabasa ang laki ng AppImage"
-
-msgid "reading AppImage header"
-msgstr "binabasa ang header ng AppImage"
-
-msgid "creating AppImage directory"
-msgstr "lumilikha ng direktoryo ng AppImage"
-
-msgid "creating AppImage review directory"
-msgstr "lumilikha ng direktoryo ng pagsusuri ng AppImage"
-
-msgid "reading AppImage contents"
-msgstr "binabasa ang nilalaman ng AppImage"
-
-msgid "This AppImage has no AppRun entry point."
-msgstr "Ang AppImage na ito ay walang AppRun entry point."
-
-msgid "installing AppImage"
-msgstr "ini-install ang AppImage"
-
-msgid "removing AppImage"
-msgstr "inalis ang AppImage"
-
-msgid "finding AppImage"
-msgstr "hinahanap ang AppImage"
-
-msgid "starting AppImage"
-msgstr "sinisimulan ang AppImage"
-
-msgid "reading AppImage output"
-msgstr "binabasa ang output ng AppImage"
-
-msgid "running AppImage"
-msgstr "pinapatakbo ang AppImage"
-
-msgid "The AppImage exited with an error."
-msgstr "Natapos ang AppImage may error."
-
 msgid ""
-"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
-"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
-"to review them for installation.\n"
-"\n"
-"Options:\n"
-"  -h, --help           Show this help\n"
-"  -V, --version        Show the version\n"
-"      --show ID        Open the page of one application\n"
-"      --install ID     Open that page and install the application\n"
+"First release: browsing and search over apk repositories and flatpak "
+"remotes, install, remove and update through a polkit-authorized helper, an "
+"updates page, and a choice of source per application."
 msgstr ""
-"Paggamit: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Binubuksan ang tindahan ng software. Ang id ng komponente, o isang appstream:// link na\n"
-"nagpapangalan sa isa, ay binubuksan ang pahina ng aplikasyong iyon. Buksan ang mga\n"
-".apk, .flatpakref, .flatpak o .AppImage file upang suriin para sa pag-install.\n"
-"\n"
-"Mga pagpipilian:\n"
-"  -h, --help           Ipakita ang tulong na ito\n"
-"  -V, --version        Ipakita ang bersyon\n"
-"      --show ID        Buksan ang pahina ng isang aplikasyon\n"
-"      --install ID     Buksan ang pahinang iyon at i-install ang aplikasyon\n"
-
-msgid "An installed AppImage ID is required."
-msgstr "Kailangan ng ID ng naka-install na AppImage"
-
-msgid "Alpine packages, Flatpaks and AppImages"
-msgstr "Mga Alpine package, Flatpak at AppImage"
-
-msgid "Install for This User"
-msgstr "I-install para sa user na ito"
-
-msgid "creating Flatpak review directory"
-msgstr "lumilikha ng Flatpak review directory"
-
-#, rust-format
-msgid ""
-"Flatpak bundle {id}\n"
-"Branch {branch} ({architecture})\n"
-"Install {location}"
-msgstr ""
-"Flatpak bundle {id}\n"
-"Branch {branch} ({architecture})\n"
-"I-install {location}"
-
-#, rust-format
-msgid ""
-"\n"
-"\n"
-"The install may add this repository:\n"
-"{url}"
-msgstr ""
-"\n"
-"\n"
-"Maaaring magdagdag ang install ng repositoryong ito:\n"
-"{url}"
-
-#, rust-format
-msgid ""
-"AppImage for {architecture} · {size}\n"
-"Install for this user"
-msgstr ""
-"AppImage para sa {architecture} · {size}\n"
-"I-install para sa user na ito"
-
-msgid "Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
-msgstr "Pumili ng Alpine package, Flatpak reference o bundle, o AppImage."
-
-msgid "AppImage Could Not Be Opened"
-msgstr "Hindi mabuksan ang AppImage"
-
-msgid "AppImages"
-msgstr "AppImage"
-
-msgid "Could not start the AppImage."
-msgstr "Hindi masimulan ang AppImage."
-
-msgid "Another change is running."
-msgstr "May ibang pagbabago na isinasagawa."
-
-msgid "Removing AppImage"
-msgstr "Inaalis ang AppImage"
-
-msgid "AppImage removed"
-msgstr "Naalis ang AppImage"
-
-msgid "There is not enough space to stage this package."
-msgstr "Walang sapat na espasyo para sa paketeng ito."
-
-msgid "This Flatpak bundle is built for a different architecture."
-msgstr "Ang Flatpak bundle na ito ay ginawa para sa ibang architecture."
-
-msgid "The Flatpak bundle uses an unsupported repository URL."
-msgstr "Gumagamit ang Flatpak bundle ng hindi suportadong repository URL."
-
-msgid "The Flatpak bundle has no application ID."
-msgstr "Walang application ID ang Flatpak bundle."
-
-msgid "updated"
-msgstr "na-update"
-
-msgid "unchanged"
-msgstr "hindi nagbago"
-
-msgid "from cache"
-msgstr "mula sa cache"
-
-msgid "failed"
-msgstr "nabigo"
-
-msgid "skipped"
-msgstr "laktawan"
-
-#, rust-format
-msgid "{entries} entries · {applications} applications · {utilities} system tools · {components} flatpak components · {installed} installed · {updates} with an update · catalogue {catalogue} · index {index} · {read} read · {took}"
-msgstr "{entries} entry · {applications} aplikasyon · {utilities} tool ng sistema · {components} sangkap ng Flatpak · {installed} naka-install · {updates} may update · katalogo {catalogue} · indeks {index} · {read} nabasa · {took}"
-
-#, rust-format
-msgid "{source} · {change} · {records} records · {size}"
-msgstr "{source} · {change} · {records} entry · {size}"
-
-msgid "First release: browsing and search over apk repositories and flatpak remotes, install, remove and update through a polkit-authorized helper, an updates page, and a choice of source per application."
-msgstr "Unang labas: pag-browse at paghanap sa mga apk repository at flatpak remote, pag-install, pag-alis, at pag-update sa pamamagitan ng isang helper na beripikado ng polkit, isang pahina ng mga update, at isang pinagmumulan bawat aplikasyon."
+"Unang labas: pag-browse at paghanap sa mga apk repository at flatpak remote, "
+"pag-install, pag-alis, at pag-update sa pamamagitan ng isang helper na "
+"beripikado ng polkit, isang pahina ng mga update, at isang pinagmumulan "
+"bawat aplikasyon."

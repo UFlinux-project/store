@@ -15,6 +15,17 @@ msgstr ""
 msgid "Reading Flatpak sources"
 msgstr "Akhrinta kataloogyada Flatpak"
 
+msgid "1 update is available"
+msgstr "1 cusboonaysiin ayaa la heli karaa"
+
+msgid "{count} update is available"
+msgid_plural "{count} updates are available"
+msgstr[0] "{"
+msgstr[1] "c"
+
+msgid "Software updates"
+msgstr "Cusboonaysiinta software-ka"
+
 msgid "Building the search index"
 msgstr "Dhisidda tusmada raadinta"
 
@@ -49,8 +60,8 @@ msgid ""
 "apk was still going after half an hour and was stopped. Run it by hand to "
 "see what it is waiting for."
 msgstr ""
-"apk weli wuu socday nus saac ka dib, waana la joojiyay. Adigu gacanta ku wad"
-" si aad u aragto waxa uu sugayo."
+"apk weli wuu socday nus saac ka dib, waana la joojiyay. Adigu gacanta ku wad "
+"si aad u aragto waxa uu sugayo."
 
 msgid "waiting for apk"
 msgstr "sugitaanka apk"
@@ -80,16 +91,16 @@ msgid "The answer could not be written."
 msgstr "Jawaabta lama qori karin."
 
 msgid ""
-"The store's system service has to be activated as root, because none of what"
-" it does can be done without."
+"The store's system service has to be activated as root, because none of what "
+"it does can be done without."
 msgstr ""
 "Adeegga nidaamka ee dukaanka waa in lagu hawlgeliyaa root, waayo "
 "shaqooyinkiisa oo dhan la'aanteed ma qaban karo."
 
 msgid "The call came with no request in it, so nothing was changed."
 msgstr ""
-"Wicitaanku wuxuu yimid isagoon wax codsi ah sidan, sidaas darteed waxba lama"
-" beddelin."
+"Wicitaanku wuxuu yimid isagoon wax codsi ah sidan, sidaas darteed waxba lama "
+"beddelin."
 
 msgid "That request is too large to be a list of packages."
 msgstr "Codsigaas aad buu u weyn yahay, liis xirmooyin ah ma noqon karo."
@@ -99,6 +110,12 @@ msgstr "Codsiga faylka rakibidda waa mid aan sax ahayn."
 
 msgid "The Flatpak reference changed after review."
 msgstr "Tixraaca Flatpak wuu isbeddelay ka dib markii dib loo eegay."
+
+msgid "creating private package directory"
+msgstr "samaynta tusaha gaarka ah ee xidhmo"
+
+msgid "The package changed after review."
+msgstr "Xidhmadii way isbeddelay dib u eegis ka dib."
 
 msgid "Alpine could not verify the package signature."
 msgstr "Alpine ma awoodin inuu xaqiijiyo saxeexa xirmada."
@@ -112,19 +129,93 @@ msgstr ""
 msgid "The store's worker stopped while the job was running."
 msgstr "Howlgalka dukaanka ayaa istaagay xilli shaqadu socotay."
 
-#, rust-format
+msgid "Choose a valid Type 2 AppImage."
+msgstr "Door AppImage Nooca 2 oo ansax ah."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "AppImage-kan waxaa loo dhisay qaybo kala duwan."
+
+msgid "reading AppImage size"
+msgstr "akhrinta cabbirka AppImage"
+
+msgid "reading AppImage header"
+msgstr "akhrinta cinwaanaka AppImage"
+
+msgid "creating AppImage directory"
+msgstr "samaynta tusaha AppImage"
+
+msgid "creating AppImage review directory"
+msgstr "samaynta tusaha dib u eegista AppImage"
+
+msgid "reading AppImage contents"
+msgstr "akhrinta waxyaabaha AppImage"
+
+msgid "This AppImage has no AppRun entry point."
+msgstr "AppImage-kan ma laha meel gelid AppRun."
+
+msgid "installing AppImage"
+msgstr "rakibidda AppImage"
+
+msgid "removing AppImage"
+msgstr "ka saaridda AppImage"
+
+msgid "finding AppImage"
+msgstr "raadinta AppImage"
+
+msgid "starting AppImage"
+msgstr "bilaabidda AppImage"
+
+msgid "reading AppImage output"
+msgstr "akhrinta bixitaanka AppImage"
+
+msgid "running AppImage"
+msgstr "shididda AppImage"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage wuu ku dhamaaday qalad."
+
+msgid ""
+"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming "
+"one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage "
+"files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+msgstr ""
+"Isticmaalka: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Wuxuu furayaa dukaanka softiweerka. Aqoonsiga qayb, ama xiriir appstream:// "
+"oo mid magacaaba,\n"
+"wuxuu furayaa bogga abkaas. Fur faylasha .apk, .flatpakref, .flatpak "
+"ama .AppImage\n"
+"si aad u dib u eegto rakibaadda.\n"
+"\n"
+"Doorashooyin:\n"
+"  -h, --help           Tus caawimaaddan\n"
+"  -V, --version        Tus nooca\n"
+"      --show ID        Fur bogga hal ab\n"
+"      --install ID     Fur boggaas oo rakib abka\n"
+
+msgid "An installed AppImage ID is required."
+msgstr "Waxaa loo baahan yahay ID-da AppImage la rakibay"
+
 msgid "This store shows one application at a time, so {list} was left closed."
 msgstr ""
 "Dukaankani wuxuu mar keliya muujiyaa hal app, sidaas darteed {list} waa la "
 "xiray."
 
-#, rust-format
 msgid "{word} is not an option this store has; --help lists the ones it does."
 msgstr ""
 "{word} ma aha ikhtiyaar uu dukaankani leeyahay; --help ayaa taxaya kuwa uu "
 "leeyahay."
 
-#, rust-format
 msgid ""
 "{flag} names an application and needs one after it, as in {flag} "
 "org.gimp.GIMP."
@@ -132,11 +223,9 @@ msgstr ""
 "{flag} wuxuu tilmaamayaa app, waana in magaciisa lagu xigsiiyo, sida {flag} "
 "org.gimp.GIMP."
 
-#, rust-format
 msgid "the server answered {status}"
 msgstr "server-ku wuxuu ku jawaabay {status}"
 
-#, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "wuxuu sheegay {type} halkii uu sawir diri lahaa"
 
@@ -152,7 +241,6 @@ msgstr "qorista sawirada"
 msgid "publishing artwork"
 msgstr "daabicidda sawirada"
 
-#, rust-format
 msgid "Estimated download including dependencies: {size}"
 msgstr "Qiyaasta soo dejinta oo ay ku jiraan ku-tiirsanaanta: {size}"
 
@@ -162,11 +250,9 @@ msgstr "Hawlo"
 msgid "Loading catalogue"
 msgstr "Soo dejinta kataloogga"
 
-#, rust-format
 msgid "Tasks · {title} · {percent}%"
 msgstr "Hawlo · {title} · {percent}%"
 
-#, rust-format
 msgid "Tasks · {title}"
 msgstr "Hawlo · {title}"
 
@@ -266,6 +352,9 @@ msgstr "Ku rakib Faylka"
 msgid "Review"
 msgstr "Dib u eeg"
 
+msgid "Alpine packages, Flatpaks and AppImages"
+msgstr "Xirmooyinka Alpine, Flatpak iyo AppImage"
+
 msgid "This AppStream link does not identify an application."
 msgstr "Xiriirkan AppStream ma aqoonsanayo barnaamij."
 
@@ -281,12 +370,14 @@ msgstr "Faylka lama furin karin"
 msgid "Close"
 msgstr "Xidh"
 
-#, rust-format
 msgid "Install {name}?"
 msgstr "Ku rakib {name}?"
 
 msgid "Cancel"
 msgstr "Jooji"
+
+msgid "Install for This User"
+msgstr "U rakib isticmaalahan"
 
 msgid "Install"
 msgstr "Rakib"
@@ -296,8 +387,8 @@ msgstr "Xirmo aan la xaqiijin"
 
 msgid ""
 "Alpine could not verify this signature. Installing gives the package system "
-"access. Continue only if you trust its origin. Any dependencies must already"
-" be installed."
+"access. Continue only if you trust its origin. Any dependencies must already "
+"be installed."
 msgstr ""
 "Alpine ma awoodo inuu xaqiijiyo saxeexanadan. Rakibiddu waxay nidaamka "
 "xirmooyinka siisaa gelitaan. Sii wad kaliya haddii aad kalsoon tahay "
@@ -306,20 +397,17 @@ msgstr ""
 msgid "Install Unverified Package"
 msgstr "Rakib Xirmada aan la Xaqiijin"
 
-msgid ""
-"Another change is running. Try opening the file again when it finishes."
+msgid "Another change is running. Try opening the file again when it finishes."
 msgstr ""
 "Isbeddel kale ayaa socda. Isku day inaad faylka mar kale furto markuu "
 "dhammaado."
 
-#, rust-format
 msgid "Installing {name}"
 msgstr "Rakibidda {name}"
 
 msgid "Installing"
 msgstr "Rakibidda"
 
-#, rust-format
 msgid "{name} installed"
 msgstr "{name} waa la rakibay"
 
@@ -329,17 +417,37 @@ msgstr "Dib-u-cusboonaysiinta abka la rakibay"
 msgid "Finishing…"
 msgstr "Dhammeystiraya…"
 
+msgid ""
+"\n"
+"\n"
+"The install may also add this runtime repository:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Rakibiddu waxay sidoo kale ku dari kartaa kaydkan runtime-ka:\n"
+"{runtime}"
+
+msgid ""
+"\n"
+"\n"
+"The runtime repository could not be reviewed:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Kaydka runtime-ka lama hubin karin:\n"
+"{runtime}"
+
 msgid "creating APK review directory"
 msgstr "sameynta buug lagu dib u eegayo APK"
 
 msgid "reading Alpine architecture"
 msgstr "akhrinta qaab-dhismeedka Alpine"
 
-#, rust-format
 msgid "This APK is built for {architecture}."
 msgstr "APK-gan waxaa loo dhisay {architecture}."
 
-#, rust-format
 msgid ""
 "Alpine package {version} ({architecture})\n"
 "Install for all users\n"
@@ -351,7 +459,6 @@ msgstr ""
 "\n"
 "{summary}"
 
-#, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
 "Install {location}\n"
@@ -365,29 +472,39 @@ msgstr ""
 "Rakibiddani waxay laga yaabaa inay ku darto kaydkan:\n"
 "{url}"
 
-#, rust-format
-msgid ""
-"\n"
-"\n"
-"The install may also add this runtime repository:\n"
-"{runtime}"
-msgstr ""
-"\n"
-"\n"
-"Rakibiddu waxay sidoo kale ku dari kartaa kaydkan runtime-ka:\n"
-"{runtime}"
+msgid "creating Flatpak review directory"
+msgstr "abuurista buugga dib u eegista Flatpak"
 
-#, rust-format
+msgid ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"Install {location}"
+msgstr ""
+"Xirmo Flatpak {id}\n"
+"Laan {branch} ({architecture})\n"
+"Rakibid {location}"
+
 msgid ""
 "\n"
 "\n"
-"The runtime repository could not be reviewed:\n"
-"{runtime}"
+"The install may add this repository:\n"
+"{url}"
 msgstr ""
 "\n"
 "\n"
-"Kaydka runtime-ka lama hubin karin:\n"
-"{runtime}"
+"Rakibistu waxay ku dari kartaa kaydkan:\n"
+"{url}"
+
+msgid ""
+"AppImage for {architecture} · {size}\n"
+"Install for this user"
+msgstr ""
+"AppImage ee {architecture} · {size}\n"
+"U rakib isticmaalahan"
+
+msgid ""
+"Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
+msgstr "Dooro xirmo Alpine, tixraac Flatpak ama xirmo, ama AppImage."
 
 msgid "Toggle Sidebar"
 msgstr "Beddel Bar-jiifka"
@@ -427,22 +544,19 @@ msgstr ""
 msgid "Retry"
 msgstr "Mar kale isku day"
 
-#, rust-format
 msgid ""
 "The preferences file could not be read, so the defaults are in use: {reason}"
 msgstr ""
-"Faylka doorbidyada lama akhrin karin, sidaas darteed hab-dhigyada caadiga ah"
-" ayaa la adeegsanayaa: {reason}"
+"Faylka doorbidyada lama akhrin karin, sidaas darteed hab-dhigyada caadiga ah "
+"ayaa la adeegsanayaa: {reason}"
 
 msgid "The system service is unavailable. System-wide changes are disabled."
-msgstr ""
-"Adeegga nidaamka ma jiro. Isbeddelada nidaamka oo dhan waa la damiyay."
+msgstr "Adeegga nidaamka ma jiro. Isbeddelada nidaamka oo dhan waa la damiyay."
 
 msgid ""
 "This app is already installed or unavailable from the configured sources."
 msgstr "Abkan hore ayaa loo rakibay ama lama heli karo ilaha la habeeyay."
 
-#, rust-format
 msgid "No application named {name} is known to this catalogue."
 msgstr "Buug-yarahani ma yaqaan app la yiraahdo {name}."
 
@@ -473,15 +587,12 @@ msgstr "Raadi barnaamijyo"
 msgid "Search Results"
 msgstr "Natiijooyinka Raadinta"
 
-#, rust-format
 msgid "Remove {name}?"
 msgstr "Ma laga saaraa {name}?"
 
-#, rust-format
 msgid "Remove {name} from {source}? Other installed copies will be kept."
 msgstr ""
-"{name} ma laga saaraa {source}? Nuqullada kale ee rakiban waa la hayn "
-"doonaa."
+"{name} ma laga saaraa {source}? Nuqullada kale ee rakiban waa la hayn doonaa."
 
 msgid "Remove"
 msgstr "Ka saar"
@@ -496,24 +607,20 @@ msgstr ""
 msgid "Updating everything"
 msgstr "Cusboonaysiin wax walba"
 
-#, rust-format
 msgid "Packages: {reason}"
 msgstr "Xirmooyinka: {reason}"
 
-#, rust-format
 msgid "System Flatpak: {reason}"
 msgstr "Flatpak-ka nidaamka: {reason}"
 
 msgid "no flatpak applications to update"
 msgstr "ma jiraan apps Flatpak ah oo la cusboonaysiinayo"
 
-#, rust-format
 msgid "{count} flatpak application updated"
 msgid_plural "{count} flatpak applications updated"
 msgstr[0] "{count} app Flatpak ah ayaa la cusboonaysiiyay"
 msgstr[1] "{count} apps Flatpak ah ayaa la cusboonaysiiyay"
 
-#, rust-format
 msgid "flatpak: {reason}"
 msgstr "flatpak: {reason}"
 
@@ -523,31 +630,24 @@ msgstr "Wax kale wali wuu socdaa."
 msgid "Refreshing the catalogue"
 msgstr "Dib u cusboonaysiinta kataloogga"
 
-#, rust-format
 msgid "Adding {url}"
 msgstr "Waxaa lagu darayaa {url}"
 
-#, rust-format
 msgid "{words} · refresh the catalogue to see what it offers"
 msgstr "{words} · cusboonaysii buug-yaraha si aad u aragto waxa ku jira"
 
-#, rust-format
 msgid "{url} added to your own installation"
 msgstr "{url} waxaa lagu daray rakibiddaada gaarka ah"
 
-#, rust-format
 msgid "Removing {name}"
 msgstr "Waxaa la saarayaa {name}"
 
-#, rust-format
 msgid "{name} removed from your own installation"
 msgstr "{name} waxaa laga saaray rakibiddaada gaarka ah"
 
-#, rust-format
 msgid "Enabling {url}"
 msgstr "Shidda {url}"
 
-#, rust-format
 msgid "Disabling {url}"
 msgstr "Daminta {url}"
 
@@ -560,15 +660,15 @@ msgstr "Xiriirinta waa la koobiyeeyay"
 msgid "No launcher was found for this Alpine package."
 msgstr "Ma lahayn bilaabiyaha loogu talagalay xirmadan Alpine."
 
-#, rust-format
 msgid ""
-"{apps} apps · {packages} packages · {installed} installed · {updates} updates\n"
+"{apps} apps · {packages} packages · {installed} installed · {updates} "
+"updates\n"
 "{size} on disk"
 msgstr ""
-"{apps} apps · {packages} xirmooyin · {installed} rakiban · {updates} cusboonaysiin\n"
+"{apps} apps · {packages} xirmooyin · {installed} rakiban · {updates} "
+"cusboonaysiin\n"
 "{size} disk-ka"
 
-#, rust-format
 msgid "Catalog updated {date} at {time}"
 msgstr "Kataloogga waa la cusboonaysiiyay {date} waqtiga {time}"
 
@@ -611,52 +711,45 @@ msgstr "Cusboonaysiin"
 msgid "Removing"
 msgstr "Ka saarid"
 
-#, rust-format
 msgid "Installing {name} for this user only"
 msgstr "Rakibidda {name} adiga oo keliya"
 
-#, rust-format
 msgid "Updating {name}"
 msgstr "Cusboonaysiin {name}"
 
-#, rust-format
 msgid "Updating {name} for this user only"
 msgstr "Cusboonaysiin {name} adiga oo keliya"
 
-#, rust-format
 msgid "Removing {name} for this user only"
 msgstr "Waxaa la saarayaa {name} adiga oo keliya"
 
-#, rust-format
 msgid "{name} installed for this user only"
 msgstr "{name} waa la rakibay adiga oo keliya"
 
-#, rust-format
 msgid "{name} updated"
 msgstr "{name} waa la cusbooneysiiyay"
 
-#, rust-format
 msgid "{name} updated for this user only"
 msgstr "{name} waa la cusbooneysiiyay adiga oo keliya"
 
-#, rust-format
 msgid "{name} removed"
 msgstr "{name} waa laga saaray"
 
-#, rust-format
 msgid "{name} removed for this user only"
 msgstr "{name} waxaa laga saaray adiga oo keliya"
 
-#, rust-format
 msgid "The catalogue could not be updated. {reason}"
 msgstr "Buug-yaraha lama cusboonaysiin karin. {reason}"
+
+msgid "AppImage Could Not Be Opened"
+msgstr "Lama furi karin AppImage"
 
 msgid ""
 "One place for applications and system tools, whether they come from apk "
 "repositories or from flatpak."
 msgstr ""
-"Hal meel oo ay ku jiraan barnaamijyada iyo qalabka nidaamka, ha ka yimaadeen"
-" kaydka apk ama flatpak."
+"Hal meel oo ay ku jiraan barnaamijyada iyo qalabka nidaamka, ha ka yimaadeen "
+"kaydka apk ama flatpak."
 
 msgid "Application"
 msgstr "Barnaamij"
@@ -759,6 +852,9 @@ msgstr "Ma jiraan abka la heli karo"
 msgid "Refresh the catalogue or check your repositories in Manage."
 msgstr "Dib u cusboonaysii kataloogga ama hubi kaydkaaga ku yaal Manage."
 
+msgid "AppImages"
+msgstr "AppImage"
+
 msgid "Nothing installed yet"
 msgstr "Wali wax lama rakibin"
 
@@ -768,6 +864,18 @@ msgid ""
 msgstr ""
 "Abka aad rakibto ayaa halkan ka muuqda, iyagoo la socda nooca ku jira "
 "mashiinkan."
+
+msgid "Could not start the AppImage."
+msgstr "Lama bilaabi karin AppImage-ka."
+
+msgid "Another change is running."
+msgstr "Isbeddel kale wuu socdaa."
+
+msgid "Removing AppImage"
+msgstr "I saaraya AppImage"
+
+msgid "AppImage removed"
+msgstr "AppImage waa la saaray"
 
 msgid "No Results Found"
 msgstr "Natiijooyin lama helin"
@@ -782,8 +890,8 @@ msgid ""
 "The store reads one file that a first refresh writes. Nothing has been "
 "downloaded and nothing has been installed yet."
 msgstr ""
-"Dukaanku wuxuu akhriyaa hal fayl oo ay qorto cusboonaysiintii ugu horraysay."
-" Waxba lama soo dejin waxna lama rakibin weli."
+"Dukaanku wuxuu akhriyaa hal fayl oo ay qorto cusboonaysiintii ugu horraysay. "
+"Waxba lama soo dejin waxna lama rakibin weli."
 
 msgid "Build the catalogue now"
 msgstr "Hadda dhis kataloogga"
@@ -794,25 +902,21 @@ msgstr "Hubi cusboonaysiinta si kataloogga loo dhiso."
 msgid "Press the button below to build it."
 msgstr "Riix badhanka hoose si aad u dhisto."
 
-#, rust-format
 msgid "{count} result"
 msgid_plural "{count} results"
 msgstr[0] "{count} natiijo"
 msgstr[1] "{count} natiijooyin"
 
-#, rust-format
 msgid "{count} installed app"
 msgid_plural "{count} installed apps"
 msgstr[0] "{count} abka la rakibay"
 msgstr[1] "{count} abka la rakibay"
 
-#, rust-format
 msgid "{count} update"
 msgid_plural "{count} updates"
 msgstr[0] "{count} cusboonaysii"
 msgstr[1] "{count} cusboonaysiin"
 
-#, rust-format
 msgid "Showing {shown} of {total}"
 msgstr "Waxaa la muujinayaa {shown} oo ka mid ah {total}"
 
@@ -858,7 +962,6 @@ msgstr "Waxaa maamula UFlinux · shidnaa"
 msgid "Managed by UFlinux · off"
 msgstr "Waxaa maamula UFlinux · xiran"
 
-#, rust-format
 msgid "{key} · {origin} · managed by the system"
 msgstr "{key} · {origin} · waxaa maamula nidaamka"
 
@@ -893,23 +996,47 @@ msgstr "Cusboonaysiin la xaqiijin maayo"
 msgid "Nothing to update"
 msgstr "Wax la cusboonaysiinayo ma jiro"
 
-#, rust-format
 msgid "{updates} · {size} to download"
 msgstr "{updates} · {size} la soo dejinayo"
 
-#, rust-format
 msgid "{base} · {sources} did not answer"
 msgstr "{base} · {sources} kama jawaabin"
 
-#, rust-format
+msgid "updated"
+msgstr "la cusbooneysiiyay"
+
+msgid "unchanged"
+msgstr "aan isbeddelin"
+
+msgid "from cache"
+msgstr "ka keydka"
+
+msgid "failed"
+msgstr "guuldaraystay"
+
+msgid "skipped"
+msgstr "la boodday"
+
 msgid "{entries} entries · {updates} with an update · {size} read · {took}"
 msgstr ""
 "{entries} gelin · {updates} leh cusboonaysiin · {size} la akhriyey · {took}"
 
+msgid ""
+"{entries} entries · {applications} applications · {utilities} system tools · "
+"{components} flatpak components · {installed} installed · {updates} with an "
+"update · catalogue {catalogue} · index {index} · {read} read · {took}"
+msgstr ""
+"{entries} gelin · {applications} abka · {utilities} qalab nidaamka ah · "
+"{components} qaybaha Flatpak · {installed} la rakibay · {updates} leh "
+"cusboonaysiin · kataloogga {catalogue} · tusaha {index} · {read} la akhriyey "
+"· {took}"
+
+msgid "{source} · {change} · {records} records · {size}"
+msgstr "{source} · {change} · {records} gelin · {size}"
+
 msgid "Refresh failed"
 msgstr "Cusbooneysiintu waa fashilantay"
 
-#, rust-format
 msgid ""
 "the refresh helper is not installed at {path}, so the catalogue cannot be "
 "rebuilt"
@@ -926,19 +1053,15 @@ msgstr "akhrinta warbixinta cusboonaysiinta"
 msgid "waiting for the refresh helper"
 msgstr "sugitaanka caawiyaha cusboonaysiinta"
 
-#, rust-format
 msgid "the refresh helper exited with {status}"
 msgstr "caawiyaha cusboonaysiintu wuxuu ku dhammaaday {status}"
 
-#, rust-format
 msgid "{error}; the first 200 bytes were: {bytes}"
 msgstr "{error}; 200-ka bayt ee ugu horreeya waxay ahaayeen: {bytes}"
 
-#, rust-format
 msgid "version {version} · {size} to download · {origin}"
 msgstr "nooca {version} · {size} la soo dejinayo · {origin}"
 
-#, rust-format
 msgid ""
 "version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
 "add to the download."
@@ -946,13 +1069,11 @@ msgstr ""
 "nooca {version} · {size} abka · {origin} · {scope}. Runtimes-ka waxay laga "
 "yaabaa inay ku daraan soo dejinta."
 
-#, rust-format
 msgid ""
 "version {installed} installed{installation} · {available} available · {size}"
 msgstr ""
 "nooca {installed} rakiban{installation} · {available} diyaar ah · {size}"
 
-#, rust-format
 msgid "version {installed} installed{installation} · {size} on disk"
 msgstr "nooca {installed} rakiban{installation} · {size} disk-ka"
 
@@ -971,7 +1092,6 @@ msgstr "adiga oo keliya"
 msgid "Search applications"
 msgstr "Raadi barnaamijyada"
 
-#, rust-format
 msgid ""
 "cannot reach the privileged helper ({reason}), so nothing can be installed"
 msgstr ""
@@ -993,22 +1113,33 @@ msgstr "caawiyuhu sabab ma bixin"
 msgid "no system flatpak applications to update"
 msgstr "ma jiraan apps Flatpak nidaam ah oo la cusboonaysiinayo"
 
-#, rust-format
 msgid "{count} system flatpak application updated"
 msgid_plural "{count} system flatpak applications updated"
 msgstr[0] "{count} app Flatpak nidaam ah ayaa la cusboonaysiiyay"
 msgstr[1] "{count} apps Flatpak nidaam ah ayaa la cusboonaysiiyay"
 
-#, rust-format
 msgid ""
 "{bus} is not on the system bus: install uflinux-software-system to make "
 "changes"
 msgstr ""
-"{bus} kuma jiro baska nidaamka: rakib uflinux-software-system si aad wax uga"
-" beddesho"
+"{bus} kuma jiro baska nidaamka: rakib uflinux-software-system si aad wax uga "
+"beddesho"
 
 msgid "the authentication was declined, so nothing was changed"
 msgstr "aqoonsiga waa la diiday, sidaas darteed waxba lama beddelin"
+
+msgid "Catalogue unavailable"
+msgstr "Katalogga lama heli karo"
+
+msgid "{count} copy to update"
+msgid_plural "{count} copies to update"
+msgstr[0] "{count} koobi oo la cusbooneysiinayo"
+msgstr[1] "{count} koobiyo oo la cusbooneysiinayo"
+
+msgid "{count} installed copy"
+msgid_plural "{count} installed copies"
+msgstr[0] "{count} koobi la rakibay"
+msgstr[1] "{count} koobiyo la rakibay"
 
 msgid "running apk"
 msgstr "fulinta apk"
@@ -1021,6 +1152,9 @@ msgstr "akhrinta macluumaadka faylka"
 
 msgid "creating package snapshot"
 msgstr "sameynta nuqulka xirmada"
+
+msgid "There is not enough space to stage this package."
+msgstr "Boos ku filan oo lagu diyaariyo xirmadan ma jirto."
 
 msgid "reading package bytes"
 msgstr "akhrinta baytka xirmada"
@@ -1070,7 +1204,6 @@ msgstr "Hawlgalkan looma oggolaan karo kalfadhiga hadda socda."
 msgid "Another transaction is still running."
 msgstr "Isbeddel kale wali wuu socdaa."
 
-#, rust-format
 msgid "No such {what}."
 msgstr "Ma jiro {what}."
 
@@ -1090,11 +1223,9 @@ msgstr ""
 "karin."
 
 msgid ""
-"An app or runtime would come from a Flatpak source outside the official "
-"list."
+"An app or runtime would come from a Flatpak source outside the official list."
 msgstr ""
-"Ab ama runtime waxa uu ka imanayaa il Flatpak oo ka baxsan liiska rasmiga "
-"ah."
+"Ab ama runtime waxa uu ka imanayaa il Flatpak oo ka baxsan liiska rasmiga ah."
 
 msgid "Unknown built-in Flatpak source."
 msgstr "Ilaha Flatpak ee ku jira aan la aqoon."
@@ -1107,6 +1238,15 @@ msgstr ""
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "Tixraaca Flatpak wuxuu isticmaalaa URL kayd oo aan la taageerin."
+
+msgid "This Flatpak bundle is built for a different architecture."
+msgstr "Xirmadan Flatpak waxaa loo dhisay qaab-dhismeed kale."
+
+msgid "The Flatpak bundle uses an unsupported repository URL."
+msgstr "Xirmadan Flatpak waxay isticmaashaa URL kayd aan la taageerin."
+
+msgid "The Flatpak bundle has no application ID."
+msgstr "Xirmadan Flatpak ma laha ID-ka barnaamijka."
 
 msgid "software cache"
 msgstr "kaydka software-ka"
@@ -1159,8 +1299,7 @@ msgstr "Cusboonaysii baakadaha la rakibay"
 
 msgid "Authorization is required to update the software on this machine"
 msgstr ""
-"Ogolaansho ayaa loo baahan yahay si loo cusboonaysiiyo software-ka "
-"mashiinkan"
+"Ogolaansho ayaa loo baahan yahay si loo cusboonaysiiyo software-ka mashiinkan"
 
 msgid "Add, switch off or remove a software repository"
 msgstr "Ku dar, dami ama ka saar kaydka software-ka"
@@ -1187,8 +1326,8 @@ msgstr "Hel, ku rakib oo cusboonaysii barnaamijyada ku yaal UFlinux"
 msgid ""
 "One list of what can be put on this machine, whatever repository it comes "
 "from. An application offered by more than one source is one entry with a "
-"choice of where to take it, and the entry says which source it would use and"
-" why."
+"choice of where to take it, and the entry says which source it would use and "
+"why."
 msgstr ""
 "Liis keliya oo ku saabsan waxa lagu dari karo mishiinkan, iyadoon loo eegin "
 "kaydka uu ka yimid. Barnaamij ay bixiyaan in ka badan hal isha waa hal "
@@ -1205,15 +1344,15 @@ msgstr ""
 "Kaydka wuxuu ka jawaabaa xiriiriyeyaasha appstream://. Xiriirin magacaabiya "
 "id qayb, oo ka imanaya websayt ama barnaamij kale, wuxuu halkan furaa bogga "
 "barnaamijkaas halkii loo gudbin lahaa browser, safka amarkuna wuxuu qaataa "
-"isla tixraaca; id aan kataloogga mishiinkani aqoon ayaa lagu jawaabaa iyadoo"
-" sidaas la sheegayo, bogga aad horey u eegayay."
+"isla tixraaca; id aan kataloogga mishiinkani aqoon ayaa lagu jawaabaa iyadoo "
+"sidaas la sheegayo, bogga aad horey u eegayay."
 
 msgid ""
 "Search over the apk repositories in /etc/apk/repositories and over the "
 "configured flatpak remotes, with results as you type"
 msgstr ""
-"Raadi kaydka apk ee ku yaal /etc/apk/repositories iyo fogeynta flatpak ee la"
-" habeeyay, natiijooyinkana waxay soo baxaan intaad qorayso"
+"Raadi kaydka apk ee ku yaal /etc/apk/repositories iyo fogeynta flatpak ee la "
+"habeeyay, natiijooyinkana waxay soo baxaan intaad qorayso"
 
 msgid ""
 "Install, remove and update apk and machine-wide flatpaks through a root "
@@ -1223,8 +1362,8 @@ msgstr ""
 "iyada oo loo marayo root helper oo looga codsado ogolaansho hawlgal kasta"
 
 msgid ""
-"A flatpak application can instead be installed for the current user only, in"
-" that user's own installation, with no authorisation asked for"
+"A flatpak application can instead be installed for the current user only, in "
+"that user's own installation, with no authorisation asked for"
 msgstr ""
 "Beddel ahaan, barnaamij flatpak waxaa lagu rakibi karaa isticmaalaha hadda "
 "oo keliya, rakibiddaas isticmaalahaas gaar ah, iyada oo aan la codsan "
@@ -1262,180 +1401,12 @@ msgstr "baakadaha"
 msgid "repositories"
 msgstr "kaydka"
 
-msgid "creating private package directory"
-msgstr "samaynta tusaha gaarka ah ee xidhmo"
-
-msgid "The package changed after review."
-msgstr "Xidhmadii way isbeddelay dib u eegis ka dib."
-
-msgid "Choose a valid Type 2 AppImage."
-msgstr "Door AppImage Nooca 2 oo ansax ah."
-
-msgid "This AppImage is built for a different architecture."
-msgstr "AppImage-kan waxaa loo dhisay qaybo kala duwan."
-
-msgid "reading AppImage size"
-msgstr "akhrinta cabbirka AppImage"
-
-msgid "reading AppImage header"
-msgstr "akhrinta cinwaanaka AppImage"
-
-msgid "creating AppImage directory"
-msgstr "samaynta tusaha AppImage"
-
-msgid "creating AppImage review directory"
-msgstr "samaynta tusaha dib u eegista AppImage"
-
-msgid "reading AppImage contents"
-msgstr "akhrinta waxyaabaha AppImage"
-
-msgid "This AppImage has no AppRun entry point."
-msgstr "AppImage-kan ma laha meel gelid AppRun."
-
-msgid "installing AppImage"
-msgstr "rakibidda AppImage"
-
-msgid "removing AppImage"
-msgstr "ka saaridda AppImage"
-
-msgid "finding AppImage"
-msgstr "raadinta AppImage"
-
-msgid "starting AppImage"
-msgstr "bilaabidda AppImage"
-
-msgid "reading AppImage output"
-msgstr "akhrinta bixitaanka AppImage"
-
-msgid "running AppImage"
-msgstr "shididda AppImage"
-
-msgid "The AppImage exited with an error."
-msgstr "AppImage wuu ku dhamaaday qalad."
-
 msgid ""
-"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
-"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
-"to review them for installation.\n"
-"\n"
-"Options:\n"
-"  -h, --help           Show this help\n"
-"  -V, --version        Show the version\n"
-"      --show ID        Open the page of one application\n"
-"      --install ID     Open that page and install the application\n"
+"First release: browsing and search over apk repositories and flatpak "
+"remotes, install, remove and update through a polkit-authorized helper, an "
+"updates page, and a choice of source per application."
 msgstr ""
-"Isticmaalka: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Wuxuu furayaa dukaanka softiweerka. Aqoonsiga qayb, ama xiriir appstream:// oo mid magacaaba,\n"
-"wuxuu furayaa bogga abkaas. Fur faylasha .apk, .flatpakref, .flatpak ama .AppImage\n"
-"si aad u dib u eegto rakibaadda.\n"
-"\n"
-"Doorashooyin:\n"
-"  -h, --help           Tus caawimaaddan\n"
-"  -V, --version        Tus nooca\n"
-"      --show ID        Fur bogga hal ab\n"
-"      --install ID     Fur boggaas oo rakib abka\n"
-
-msgid "An installed AppImage ID is required."
-msgstr "Waxaa loo baahan yahay ID-da AppImage la rakibay"
-
-msgid "Alpine packages, Flatpaks and AppImages"
-msgstr "Xirmooyinka Alpine, Flatpak iyo AppImage"
-
-msgid "Install for This User"
-msgstr "U rakib isticmaalahan"
-
-msgid "creating Flatpak review directory"
-msgstr "abuurista buugga dib u eegista Flatpak"
-
-#, rust-format
-msgid ""
-"Flatpak bundle {id}\n"
-"Branch {branch} ({architecture})\n"
-"Install {location}"
-msgstr ""
-"Xirmo Flatpak {id}\n"
-"Laan {branch} ({architecture})\n"
-"Rakibid {location}"
-
-#, rust-format
-msgid ""
-"\n"
-"\n"
-"The install may add this repository:\n"
-"{url}"
-msgstr ""
-"\n"
-"\n"
-"Rakibistu waxay ku dari kartaa kaydkan:\n"
-"{url}"
-
-#, rust-format
-msgid ""
-"AppImage for {architecture} · {size}\n"
-"Install for this user"
-msgstr ""
-"AppImage ee {architecture} · {size}\n"
-"U rakib isticmaalahan"
-
-msgid ""
-"Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
-msgstr "Dooro xirmo Alpine, tixraac Flatpak ama xirmo, ama AppImage."
-
-msgid "AppImage Could Not Be Opened"
-msgstr "Lama furi karin AppImage"
-
-msgid "AppImages"
-msgstr "AppImage"
-
-msgid "Could not start the AppImage."
-msgstr "Lama bilaabi karin AppImage-ka."
-
-msgid "Another change is running."
-msgstr "Isbeddel kale wuu socdaa."
-
-msgid "Removing AppImage"
-msgstr "I saaraya AppImage"
-
-msgid "AppImage removed"
-msgstr "AppImage waa la saaray"
-
-msgid "There is not enough space to stage this package."
-msgstr "Boos ku filan oo lagu diyaariyo xirmadan ma jirto."
-
-msgid "This Flatpak bundle is built for a different architecture."
-msgstr "Xirmadan Flatpak waxaa loo dhisay qaab-dhismeed kale."
-
-msgid "The Flatpak bundle uses an unsupported repository URL."
-msgstr "Xirmadan Flatpak waxay isticmaashaa URL kayd aan la taageerin."
-
-msgid "The Flatpak bundle has no application ID."
-msgstr "Xirmadan Flatpak ma laha ID-ka barnaamijka."
-
-msgid "updated"
-msgstr "la cusbooneysiiyay"
-
-msgid "unchanged"
-msgstr "aan isbeddelin"
-
-msgid "from cache"
-msgstr "ka keydka"
-
-msgid "failed"
-msgstr "guuldaraystay"
-
-msgid "skipped"
-msgstr "la boodday"
-
-#, rust-format
-msgid "{entries} entries · {applications} applications · {utilities} system tools · {components} flatpak components · {installed} installed · {updates} with an update · catalogue {catalogue} · index {index} · {read} read · {took}"
-msgstr "{entries} gelin · {applications} abka · {utilities} qalab nidaamka ah · {components} qaybaha Flatpak · {installed} la rakibay · {updates} leh cusboonaysiin · kataloogga {catalogue} · tusaha {index} · {read} la akhriyey · {took}"
-
-#, rust-format
-msgid "{source} · {change} · {records} records · {size}"
-msgstr "{source} · {change} · {records} gelin · {size}"
-
-msgid "First release: browsing and search over apk repositories and flatpak remotes, install, remove and update through a polkit-authorized helper, an updates page, and a choice of source per application."
-msgstr "Soo saarista kowaad: daalakan iyo raadin lagu sameeyo kaydada apk iyo isku-xirryada flatpak, rakid, saar iyo cusboonaysiin iyada oo loo marayo caawiye ay polkit ogolaatay, bogga cusboonaysiinta, iyo doorashada isha ee barnaamij kasta."
+"Soo saarista kowaad: daalakan iyo raadin lagu sameeyo kaydada apk iyo isku-"
+"xirryada flatpak, rakid, saar iyo cusboonaysiin iyada oo loo marayo caawiye "
+"ay polkit ogolaatay, bogga cusboonaysiinta, iyo doorashada isha ee barnaamij "
+"kasta."

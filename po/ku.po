@@ -15,6 +15,17 @@ msgstr ""
 msgid "Reading Flatpak sources"
 msgstr "Xwendina referansa Flatpak"
 
+msgid "1 update is available"
+msgstr "1 nûvekirin heye"
+
+msgid "{count} update is available"
+msgid_plural "{count} updates are available"
+msgstr[0] "{"
+msgstr[1] "c"
+
+msgid "Software updates"
+msgstr "Nûvekirinên nivîsbariyê"
+
 msgid "Building the search index"
 msgstr "Avakirina îndeksa lêgerînê"
 
@@ -58,8 +69,7 @@ msgstr "apk"
 
 msgid "Another copy of the store's system service already owns its bus name."
 msgstr ""
-"Kopiyakeke din a xizmeta pergalê ya Firoşgehê berê xwediyê navê rehela wê "
-"ye."
+"Kopiyakeke din a xizmeta pergalê ya Firoşgehê berê xwediyê navê rehela wê ye."
 
 msgid "starting the store's refresh helper"
 msgstr "destpêkirina alîkarê nûkirinê yê Firoşgehê"
@@ -78,11 +88,11 @@ msgid "The answer could not be written."
 msgstr "Bersiv nekarî were nivîsandin."
 
 msgid ""
-"The store's system service has to be activated as root, because none of what"
-" it does can be done without."
+"The store's system service has to be activated as root, because none of what "
+"it does can be done without."
 msgstr ""
-"Divê xizmeta pergalê ya Firoşgehê wekî root were çalakkirin, ji ber ku tiştê"
-" wê dike bêyî wê nayê kirin."
+"Divê xizmeta pergalê ya Firoşgehê wekî root were çalakkirin, ji ber ku tiştê "
+"wê dike bêyî wê nayê kirin."
 
 msgid "The call came with no request in it, so nothing was changed."
 msgstr "Gazî bê xwestek hat, lewma tiştek nehat guhertin."
@@ -96,6 +106,12 @@ msgstr "Xwesteka pelê sazkirinê nederbasdar e."
 msgid "The Flatpak reference changed after review."
 msgstr "Referansa Flatpak piştî vekolînê guherî."
 
+msgid "creating private package directory"
+msgstr "afirandina derbeya taybet a pakêj"
+
+msgid "The package changed after review."
+msgstr "Pakêj piştî vekolînê guherî."
+
 msgid "Alpine could not verify the package signature."
 msgstr "Alpine nekarî îmzeya pakêtê piştrast bike."
 
@@ -108,15 +124,89 @@ msgstr ""
 msgid "The store's worker stopped while the job was running."
 msgstr "Xebatkarê Firoşgehê dema ku kar dimeşiya rawestîya."
 
-#, rust-format
+msgid "Choose a valid Type 2 AppImage."
+msgstr "AppImage ya derbasdar a Cureyê 2 hilbijêre."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "Ev AppImage ji bo mîmarehiyeke cuda hatiye avakirin."
+
+msgid "reading AppImage size"
+msgstr "xwendina mezinahiya AppImage"
+
+msgid "reading AppImage header"
+msgstr "xwendina serê AppImage"
+
+msgid "creating AppImage directory"
+msgstr "afirandina derbeya AppImage"
+
+msgid "creating AppImage review directory"
+msgstr "afirandina derbeya vekolîna AppImage"
+
+msgid "reading AppImage contents"
+msgstr "xwendina naveroka AppImage"
+
+msgid "This AppImage has no AppRun entry point."
+msgstr "Ev AppImage xala destpêkê ya AppRun tune ye."
+
+msgid "installing AppImage"
+msgstr "sazkirina AppImage"
+
+msgid "removing AppImage"
+msgstr "rakirina AppImage"
+
+msgid "finding AppImage"
+msgstr "dîtina AppImage"
+
+msgid "starting AppImage"
+msgstr "destpêkirina AppImage"
+
+msgid "reading AppImage output"
+msgstr "xwendina derketina AppImage"
+
+msgid "running AppImage"
+msgstr "xebitandina AppImage"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage bi çewtiyekê derket."
+
+msgid ""
+"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming "
+"one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage "
+"files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+msgstr ""
+"Bikaranîn: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Firoşgeha nermalavê vedike. Nasnavê pêkhateyekê, an jî girêdanek "
+"appstream:// ku yekê\n"
+"binav dike, rûpela wê sepanê vedike. Dosyên .apk, .flatpakref, .flatpak "
+"an .AppImage\n"
+"veke ji bo vekolîna sazkirinê.\n"
+"\n"
+"Vebijark:\n"
+"  -h, --help           Ev alîkarî nîşan bide\n"
+"  -V, --version        Versiyonê nîşan bide\n"
+"      --show ID        Rûpela yek sepanê veke\n"
+"      --install ID     Wê rûpelê veke û sepanê saz bike\n"
+
+msgid "An installed AppImage ID is required."
+msgstr "Nasnameya AppImageeke sazkirî pêwîst e"
+
 msgid "This store shows one application at a time, so {list} was left closed."
 msgstr "Ev firotgeh carê de yek bername nîşan dide, lewa {list} girtî hişt."
 
-#, rust-format
 msgid "{word} is not an option this store has; --help lists the ones it does."
 msgstr "{word} ne vebijarkek e ku ev firotgeh heye; --help yên heyî rêz dike."
 
-#, rust-format
 msgid ""
 "{flag} names an application and needs one after it, as in {flag} "
 "org.gimp.GIMP."
@@ -124,11 +214,9 @@ msgstr ""
 "{flag} navê bernameyekê dide û piştî xwe nav dixwaze, wek {flag} "
 "org.gimp.GIMP."
 
-#, rust-format
 msgid "the server answered {status}"
 msgstr "pêşkêşkarê {status} bersiv da"
 
-#, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "got {type} li şûna ku wêneyekê bişîne"
 
@@ -144,7 +232,6 @@ msgstr "nivîsandina wêneyan"
 msgid "publishing artwork"
 msgstr "belavkirina wêneyan"
 
-#, rust-format
 msgid "Estimated download including dependencies: {size}"
 msgstr "Mezinahiya daxistinê ya texmînkirî tevî pêdiviyan: {size}"
 
@@ -154,11 +241,9 @@ msgstr "Erk"
 msgid "Loading catalogue"
 msgstr "Barkirina katalogê"
 
-#, rust-format
 msgid "Tasks · {title} · {percent}%"
 msgstr "Peywir · {title} · {percent}%"
 
-#, rust-format
 msgid "Tasks · {title}"
 msgstr "Peywir · {title}"
 
@@ -258,6 +343,9 @@ msgstr "Ji Pelê saz bike"
 msgid "Review"
 msgstr "Binêre"
 
+msgid "Alpine packages, Flatpaks and AppImages"
+msgstr "Pakêtên Alpine, Flatpak û AppImage"
+
 msgid "This AppStream link does not identify an application."
 msgstr "Ev girêdana AppStream sepanekê nas nake."
 
@@ -273,13 +361,15 @@ msgstr "Ne mimkûn bû ku pel were vekirin"
 msgid "Close"
 msgstr "Bigire"
 
-#, rust-format
 msgid "Install {name}?"
 msgstr "Saz bike {name}?"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cancel"
 msgstr "Betal"
+
+msgid "Install for This User"
+msgstr "Ji bo vê bikarhênerê saz bike"
 
 msgid "Install"
 msgstr "Saz bike"
@@ -289,8 +379,8 @@ msgstr "Pakêteya neverastkirî"
 
 msgid ""
 "Alpine could not verify this signature. Installing gives the package system "
-"access. Continue only if you trust its origin. Any dependencies must already"
-" be installed."
+"access. Continue only if you trust its origin. Any dependencies must already "
+"be installed."
 msgstr ""
 "Alpine nikaribû vê îmzeyê piştrast bike. Sazkirin destûrê dide pergala "
 "pakêtan. Tenê berdewam bike heke tu bawerî bi eslê wê bikî. Divê hemû "
@@ -299,18 +389,15 @@ msgstr ""
 msgid "Install Unverified Package"
 msgstr "Pakêta Ne-Piştrast Saz Bike"
 
-msgid ""
-"Another change is running. Try opening the file again when it finishes."
+msgid "Another change is running. Try opening the file again when it finishes."
 msgstr "Guherîneke din tê meşandin. Dema ew qediya, hewl bide dîsa pelê vekî."
 
-#, rust-format
 msgid "Installing {name}"
 msgstr "Sazkirina {name}"
 
 msgid "Installing"
 msgstr "Sazkirin"
 
-#, rust-format
 msgid "{name} installed"
 msgstr "{name} hat sazkirin"
 
@@ -320,17 +407,37 @@ msgstr "Nûkirina sepanên hatine sazkirin"
 msgid "Finishing…"
 msgstr "Dawîkirin…"
 
+msgid ""
+"\n"
+"\n"
+"The install may also add this runtime repository:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Sazkirin dikare vê komgeha runtime jî zêde bike:\n"
+"{runtime}"
+
+msgid ""
+"\n"
+"\n"
+"The runtime repository could not be reviewed:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Komgeha runtime nekarî were kontrolkirin:\n"
+"{runtime}"
+
 msgid "creating APK review directory"
 msgstr "afirandina peldanka vekolîna APK"
 
 msgid "reading Alpine architecture"
 msgstr "xwendina mîmariya Alpine"
 
-#, rust-format
 msgid "This APK is built for {architecture}."
 msgstr "Ev APK ji {architecture} re hatiye avakirin."
 
-#, rust-format
 msgid ""
 "Alpine package {version} ({architecture})\n"
 "Install for all users\n"
@@ -342,7 +449,6 @@ msgstr ""
 "\n"
 "{summary}"
 
-#, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
 "Install {location}\n"
@@ -356,29 +462,39 @@ msgstr ""
 "Dibe ku sazkirin vê depoyê zêde bike:\n"
 "{url}"
 
-#, rust-format
-msgid ""
-"\n"
-"\n"
-"The install may also add this runtime repository:\n"
-"{runtime}"
-msgstr ""
-"\n"
-"\n"
-"Sazkirin dikare vê komgeha runtime jî zêde bike:\n"
-"{runtime}"
+msgid "creating Flatpak review directory"
+msgstr " afirandina rêbira vekolîna Flatpak"
 
-#, rust-format
+msgid ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"Install {location}"
+msgstr ""
+"Pakêta Flatpak {id}\n"
+"Şax {branch} ({architecture})\n"
+"Sazkirin {location}"
+
 msgid ""
 "\n"
 "\n"
-"The runtime repository could not be reviewed:\n"
-"{runtime}"
+"The install may add this repository:\n"
+"{url}"
 msgstr ""
 "\n"
 "\n"
-"Komgeha runtime nekarî were kontrolkirin:\n"
-"{runtime}"
+"Sazkirin dikare vê depoyê zêde bike:\n"
+"{url}"
+
+msgid ""
+"AppImage for {architecture} · {size}\n"
+"Install for this user"
+msgstr ""
+"AppImage ji bo {architecture} · {size}\n"
+"Ji bo vê bikarhênerê saz bike"
+
+msgid ""
+"Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
+msgstr "Pakêteke Alpine, referas an pakêta Flatpak, an AppImage hilbijêre."
 
 msgid "Toggle Sidebar"
 msgstr "Panela Aliyê Vegerîne"
@@ -416,7 +532,6 @@ msgstr "Hin depo nehatin nûkirin. Encam dibe ke kevn bin."
 msgid "Retry"
 msgstr "Dîsa hewl bidin"
 
-#, rust-format
 msgid ""
 "The preferences file could not be read, so the defaults are in use: {reason}"
 msgstr ""
@@ -431,7 +546,6 @@ msgstr ""
 "Ev sepan jixwe hatiye sazkirin an ji çavkaniyên hatine mîheng kirin berdest "
 "nîne."
 
-#, rust-format
 msgid "No application named {name} is known to this catalogue."
 msgstr "Di vê katalogê de bernameya bi navê {name} nayê naskirin."
 
@@ -462,11 +576,9 @@ msgstr "Li bernameyan bigere"
 msgid "Search Results"
 msgstr "Encamên lêgerînê"
 
-#, rust-format
 msgid "Remove {name}?"
 msgstr "{name} rake?"
 
-#, rust-format
 msgid "Remove {name} from {source}? Other installed copies will be kept."
 msgstr "{name} ji {source} rake? Kopiyên din ên sazkirî tên parastin."
 
@@ -482,24 +594,20 @@ msgstr "Berî sazkirinê vê çavkaniya Flatpak ji bo hesabê xwe zêde bike."
 msgid "Updating everything"
 msgstr "Hemû tiştan nûve dike"
 
-#, rust-format
 msgid "Packages: {reason}"
 msgstr "Pakêj: {reason}"
 
-#, rust-format
 msgid "System Flatpak: {reason}"
 msgstr "Flatpaka pergalê: {reason}"
 
 msgid "no flatpak applications to update"
 msgstr "tu bernameya flatpak ji nûvekirinê tune"
 
-#, rust-format
 msgid "{count} flatpak application updated"
 msgid_plural "{count} flatpak applications updated"
 msgstr[0] "{count} bernameya flatpak nûve bû"
 msgstr[1] "{count} bernameyên flatpak nûve bûn"
 
-#, rust-format
 msgid "flatpak: {reason}"
 msgstr "flatpak: {reason}"
 
@@ -509,31 +617,24 @@ msgstr "Tiştekî din hîn jî dimeşe."
 msgid "Refreshing the catalogue"
 msgstr "Kataloga nûve dike"
 
-#, rust-format
 msgid "Adding {url}"
 msgstr "Zêdekirina {url}"
 
-#, rust-format
 msgid "{words} · refresh the catalogue to see what it offers"
 msgstr "{words} · katalogê nû bike da bibînî ka çi pêşkêş dike"
 
-#, rust-format
 msgid "{url} added to your own installation"
 msgstr "{url} li sazkirina te ya taybet hate zêdekirin"
 
-#, rust-format
 msgid "Removing {name}"
 msgstr "Rakirina {name}"
 
-#, rust-format
 msgid "{name} removed from your own installation"
 msgstr "{name} ji sazkirina te ya taybet hate rakirin"
 
-#, rust-format
 msgid "Enabling {url}"
 msgstr "{url} tê çalak kirin"
 
-#, rust-format
 msgid "Disabling {url}"
 msgstr "{url} tê neçalak kirin"
 
@@ -546,15 +647,15 @@ msgstr "Girêdan hate kopîkirin"
 msgid "No launcher was found for this Alpine package."
 msgstr "Ji bo vê pakêta Alpine ti destpêker nehat dîtin."
 
-#, rust-format
 msgid ""
-"{apps} apps · {packages} packages · {installed} installed · {updates} updates\n"
+"{apps} apps · {packages} packages · {installed} installed · {updates} "
+"updates\n"
 "{size} on disk"
 msgstr ""
-"{apps} bername · {packages} pakêj · {installed} sazkirî · {updates} nûvekirin\n"
+"{apps} bername · {packages} pakêj · {installed} sazkirî · {updates} "
+"nûvekirin\n"
 "{size} li ser dîskê"
 
-#, rust-format
 msgid "Catalog updated {date} at {time}"
 msgstr "Katalog hat nûvekirin {date} li {time}"
 
@@ -599,45 +700,38 @@ msgstr "Nûvekirin"
 msgid "Removing"
 msgstr "Rakirin"
 
-#, rust-format
 msgid "Installing {name} for this user only"
 msgstr "{name} ji bo vê bikarhênerê tenê tê sazkirin"
 
-#, rust-format
 msgid "Updating {name}"
 msgstr "{name} nûve dike"
 
-#, rust-format
 msgid "Updating {name} for this user only"
 msgstr "{name} ji bo vê bikarhênerê tenê nûve dike"
 
-#, rust-format
 msgid "Removing {name} for this user only"
 msgstr "{name} ji bo vê bikarhênerê tenê tê rakirin"
 
-#, rust-format
 msgid "{name} installed for this user only"
 msgstr "{name} ji bo vê bikarhênerê tenê hat sazkirin"
 
-#, rust-format
 msgid "{name} updated"
 msgstr "{name} hate nûvekirin"
 
-#, rust-format
 msgid "{name} updated for this user only"
 msgstr "{name} tenê ji bo vê bikarhênerê hate nûvekirin"
 
-#, rust-format
 msgid "{name} removed"
 msgstr "{name} hate rakirin"
 
-#, rust-format
 msgid "{name} removed for this user only"
 msgstr "{name} tenê ji bo vê bikarhênerê hate rakirin"
 
-#, rust-format
 msgid "The catalogue could not be updated. {reason}"
 msgstr "Katalog nekarî were nûvekirin. {reason}"
+
+msgid "AppImage Could Not Be Opened"
+msgstr "AppImage nehate vekirin"
 
 msgid ""
 "One place for applications and system tools, whether they come from apk "
@@ -748,6 +842,9 @@ msgstr "Ti sepan tune ne"
 msgid "Refresh the catalogue or check your repositories in Manage."
 msgstr "Katalogê nûve bike an jî depoyên xwe di Rêvebirinê de kontrol bike."
 
+msgid "AppImages"
+msgstr "AppImage"
+
 msgid "Nothing installed yet"
 msgstr "Hîn tiştek nehatiye sazkirin"
 
@@ -756,6 +853,18 @@ msgid ""
 "machine."
 msgstr ""
 "Sepanên ku tu saz dikî li vir xuya dikin, bi guherto ya li ser makîneyê re."
+
+msgid "Could not start the AppImage."
+msgstr "AppImage nekarî dest pê bike."
+
+msgid "Another change is running."
+msgstr "Guherîneke din tê kirin."
+
+msgid "Removing AppImage"
+msgstr "AppImage tê rakirin"
+
+msgid "AppImage removed"
+msgstr "AppImage rakirî ye"
 
 msgid "No Results Found"
 msgstr "Ti encam nehatin dîtin"
@@ -770,8 +879,8 @@ msgid ""
 "The store reads one file that a first refresh writes. Nothing has been "
 "downloaded and nothing has been installed yet."
 msgstr ""
-"Firoşgeh tenê fêlekî dixwîne ku nûkirina yekem dinivîse. Hîn tiştek nehatiye"
-" daxistin û tiştek nehatiye sazkirin."
+"Firoşgeh tenê fêlekî dixwîne ku nûkirina yekem dinivîse. Hîn tiştek nehatiye "
+"daxistin û tiştek nehatiye sazkirin."
 
 msgid "Build the catalogue now"
 msgstr "Niha katalogê ava bike"
@@ -782,25 +891,21 @@ msgstr "Ji bo avakirina katalogê nûvekirinan kontrol bike."
 msgid "Press the button below to build it."
 msgstr "Ji bo avakirinê bişkoja jêr bitixibîne."
 
-#, rust-format
 msgid "{count} result"
 msgid_plural "{count} results"
 msgstr[0] "{count} encam"
 msgstr[1] "{count} encam"
 
-#, rust-format
 msgid "{count} installed app"
 msgid_plural "{count} installed apps"
 msgstr[0] "{count} sepana sazkirî"
 msgstr[1] "{count} sepanên sazkirî"
 
-#, rust-format
 msgid "{count} update"
 msgid_plural "{count} updates"
 msgstr[0] "{count} nûvekirin"
 msgstr[1] "{count} nûvekirinan"
 
-#, rust-format
 msgid "Showing {shown} of {total}"
 msgstr "{shown} ji {total} tê nîşandan"
 
@@ -847,7 +952,6 @@ msgstr "Ji aliyê UFlinux ve tê birêvebirin · çalak"
 msgid "Managed by UFlinux · off"
 msgstr "Ji aliyê UFlinux ve tê birêvebirin · vemirandî"
 
-#, rust-format
 msgid "{key} · {origin} · managed by the system"
 msgstr "{key} · {origin} · ji aliyê pergalê ve tê birêvebirin"
 
@@ -881,23 +985,47 @@ msgstr "Ti nûvekirin nehatine piştrastkirin"
 msgid "Nothing to update"
 msgstr "Tiştek ji bo nûvekirinê tune"
 
-#, rust-format
 msgid "{updates} · {size} to download"
 msgstr "{updates} · {size} ji bo daxistinê"
 
-#, rust-format
 msgid "{base} · {sources} did not answer"
 msgstr "{base} · {sources} bersiv nedan"
 
-#, rust-format
+msgid "updated"
+msgstr "nûvekirî"
+
+msgid "unchanged"
+msgstr "bêguherîn"
+
+msgid "from cache"
+msgstr "ji veşêrê"
+
+msgid "failed"
+msgstr "serneket"
+
+msgid "skipped"
+msgstr "hat derbas kirin"
+
 msgid "{entries} entries · {updates} with an update · {size} read · {took}"
 msgstr ""
 "{entries} tomar · {updates} bi nûvekirinê · {size} hat xwendin · {took}"
 
+msgid ""
+"{entries} entries · {applications} applications · {utilities} system tools · "
+"{components} flatpak components · {installed} installed · {updates} with an "
+"update · catalogue {catalogue} · index {index} · {read} read · {took}"
+msgstr ""
+"{entries} tomar · {applications} sepan · {utilities} amûrên pergalê · "
+"{components} pêkhateyên Flatpak · {installed} hat sazkirin · {updates} bi "
+"nûvekirinê · katalog {catalogue} · indeks {index} · {read} hat xwendin · "
+"{took}"
+
+msgid "{source} · {change} · {records} records · {size}"
+msgstr "{source} · {change} · {records} tomar · {size}"
+
 msgid "Refresh failed"
 msgstr "Nûkirin serneket"
 
-#, rust-format
 msgid ""
 "the refresh helper is not installed at {path}, so the catalogue cannot be "
 "rebuilt"
@@ -914,19 +1042,15 @@ msgstr "xwendina rapora nûkirinê"
 msgid "waiting for the refresh helper"
 msgstr "çaverêkirina alîkarê nûkirinê"
 
-#, rust-format
 msgid "the refresh helper exited with {status}"
 msgstr "alîkarê nûkirinê bi {status} derket"
 
-#, rust-format
 msgid "{error}; the first 200 bytes were: {bytes}"
 msgstr "{error}; 200 baytên pêşîn ev bûn: {bytes}"
 
-#, rust-format
 msgid "version {version} · {size} to download · {origin}"
 msgstr "weşana {version} · {size} ji dakêşandinê · {origin}"
 
-#, rust-format
 msgid ""
 "version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
 "add to the download."
@@ -934,13 +1058,11 @@ msgstr ""
 "guherto {version} · {size} ji bo sepanê · {origin} · {scope}. Dibe ku "
 "hawîrdorên xebitandinê li daxistinê zêde bikin."
 
-#, rust-format
 msgid ""
 "version {installed} installed{installation} · {available} available · {size}"
 msgstr ""
 "weşana {installed} sazkirî{installation} · {available} berdest · {size}"
 
-#, rust-format
 msgid "version {installed} installed{installation} · {size} on disk"
 msgstr "weşana {installed} sazkirî{installation} · {size} li ser dîskê"
 
@@ -960,12 +1082,10 @@ msgstr "ji bo vê bikarhênerê tenê"
 msgid "Search applications"
 msgstr "Lêgerîna sepanan"
 
-#, rust-format
 msgid ""
 "cannot reach the privileged helper ({reason}), so nothing can be installed"
 msgstr ""
-"alîkarê bi imtiyaz ({reason}) nayê gihîştin, lewa tiştek nikare were "
-"sazkirin"
+"alîkarê bi imtiyaz ({reason}) nayê gihîştin, lewa tiştek nikare were sazkirin"
 
 msgid "The system helper is unavailable."
 msgstr "Alîkarê pergalê berdest nîne."
@@ -982,13 +1102,11 @@ msgstr "alîkar sedemek ne da"
 msgid "no system flatpak applications to update"
 msgstr "tu bernameya flatpak ya pergalê ji nûvekirinê tune"
 
-#, rust-format
 msgid "{count} system flatpak application updated"
 msgid_plural "{count} system flatpak applications updated"
 msgstr[0] "{count} bernameya flatpak ya pergalê nûve bû"
 msgstr[1] "{count} bernameyên flatpak yên pergalê nûve bûn"
 
-#, rust-format
 msgid ""
 "{bus} is not on the system bus: install uflinux-software-system to make "
 "changes"
@@ -998,6 +1116,19 @@ msgstr ""
 
 msgid "the authentication was declined, so nothing was changed"
 msgstr "rastkirin hate redkirin, lewma tiştek nehat guhertin"
+
+msgid "Catalogue unavailable"
+msgstr "Katalog ne berdest e"
+
+msgid "{count} copy to update"
+msgid_plural "{count} copies to update"
+msgstr[0] "{"
+msgstr[1] "c"
+
+msgid "{count} installed copy"
+msgid_plural "{count} installed copies"
+msgstr[0] "{count} kopî ya sazkirî"
+msgstr[1] "{count} kopiyên sazkirî"
 
 msgid "running apk"
 msgstr "meşandina apk"
@@ -1010,6 +1141,9 @@ msgstr "xwendina agahiyên pelê"
 
 msgid "creating package snapshot"
 msgstr "afirandina wêneya demkî ya pakêtê"
+
+msgid "There is not enough space to stage this package."
+msgstr "Ji bo amadekirina vê pakêtê cih têra xwe nîne."
 
 msgid "reading package bytes"
 msgstr "xwendina baytên pakêtê"
@@ -1059,7 +1193,6 @@ msgstr "Ev operasyon ji bo seansa niha ne destûrdar e."
 msgid "Another transaction is still running."
 msgstr "Operasyoneke din hîn jî tê meşandin."
 
-#, rust-format
 msgid "No such {what}."
 msgstr "Tiştekî wek {what} tune."
 
@@ -1079,8 +1212,7 @@ msgstr ""
 "piştrastkirin."
 
 msgid ""
-"An app or runtime would come from a Flatpak source outside the official "
-"list."
+"An app or runtime would come from a Flatpak source outside the official list."
 msgstr ""
 "Dê sepan an runtime ji çavkaniyeke Flatpak a derveyî lîsteya fermî were."
 
@@ -1094,6 +1226,15 @@ msgstr ""
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "Referansa Flatpak URLya depoyeke piştgirînayî bikar tîne."
+
+msgid "This Flatpak bundle is built for a different architecture."
+msgstr "Ev pakêta Flatpak ji bo mimariyeke din hatiye avakirin."
+
+msgid "The Flatpak bundle uses an unsupported repository URL."
+msgstr "Ev pakêta Flatpak URLê depoyekê yê piştgirnekirî bi kar tîne."
+
+msgid "The Flatpak bundle has no application ID."
+msgstr "Ev pakêta Flatpak IDê sepanê tune ye."
 
 msgid "software cache"
 msgstr "bîra demkî ya nermalavê"
@@ -1170,8 +1311,8 @@ msgstr "Serlêdan li UFlinux bibîne, saz bike û nûve bike"
 msgid ""
 "One list of what can be put on this machine, whatever repository it comes "
 "from. An application offered by more than one source is one entry with a "
-"choice of where to take it, and the entry says which source it would use and"
-" why."
+"choice of where to take it, and the entry says which source it would use and "
+"why."
 msgstr ""
 "Lîsteke yekane ya tiştên ku dikarin li ser vê makîneyê bên danîn, çi ji "
 "kîjan reposîtoriyê be jî. Serlêdaneke ku ji zêdetirî çavkaniyeke yek tê "
@@ -1202,15 +1343,15 @@ msgid ""
 "Install, remove and update apk and machine-wide flatpaks through a root "
 "helper that is asked for authorisation per operation"
 msgstr ""
-"apk û flatpaksên li ser tevahiya makîneyê bi alîkariyeke root saz bike, rake"
-" û nûve bike, ku ji bo her kiryarê destûr tê xwestin"
+"apk û flatpaksên li ser tevahiya makîneyê bi alîkariyeke root saz bike, rake "
+"û nûve bike, ku ji bo her kiryarê destûr tê xwestin"
 
 msgid ""
-"A flatpak application can instead be installed for the current user only, in"
-" that user's own installation, with no authorisation asked for"
+"A flatpak application can instead be installed for the current user only, in "
+"that user's own installation, with no authorisation asked for"
 msgstr ""
-"Li şûna wê, sepanek flatpak dikare tenê ji bo bikarhênerê niha, di sazkirina"
-" wî bikarhênerî de, bêyî ku destûr were xwestin, were sazkirin"
+"Li şûna wê, sepanek flatpak dikare tenê ji bo bikarhênerê niha, di sazkirina "
+"wî bikarhênerî de, bêyî ku destûr were xwestin, were sazkirin"
 
 msgid "An updates page listing what has a newer version and where from"
 msgstr ""
@@ -1221,8 +1362,8 @@ msgid ""
 "A per-application choice of source, and an ordered list of sources for "
 "everything else"
 msgstr ""
-"Hilbijartina çavkaniyê ji bo her sepanê, û rêzikeke rêzkirî ya çavkaniyan ji"
-" bo hemû tiştên din"
+"Hilbijartina çavkaniyê ji bo her sepanê, û rêzikeke rêzkirî ya çavkaniyan ji "
+"bo hemû tiştên din"
 
 msgid ""
 "System tools and libraries kept out of the way, since neither is a thing a "
@@ -1246,180 +1387,11 @@ msgstr "pakêt"
 msgid "repositories"
 msgstr "depoyên pakêtan"
 
-msgid "creating private package directory"
-msgstr "afirandina derbeya taybet a pakêj"
-
-msgid "The package changed after review."
-msgstr "Pakêj piştî vekolînê guherî."
-
-msgid "Choose a valid Type 2 AppImage."
-msgstr "AppImage ya derbasdar a Cureyê 2 hilbijêre."
-
-msgid "This AppImage is built for a different architecture."
-msgstr "Ev AppImage ji bo mîmarehiyeke cuda hatiye avakirin."
-
-msgid "reading AppImage size"
-msgstr "xwendina mezinahiya AppImage"
-
-msgid "reading AppImage header"
-msgstr "xwendina serê AppImage"
-
-msgid "creating AppImage directory"
-msgstr "afirandina derbeya AppImage"
-
-msgid "creating AppImage review directory"
-msgstr "afirandina derbeya vekolîna AppImage"
-
-msgid "reading AppImage contents"
-msgstr "xwendina naveroka AppImage"
-
-msgid "This AppImage has no AppRun entry point."
-msgstr "Ev AppImage xala destpêkê ya AppRun tune ye."
-
-msgid "installing AppImage"
-msgstr "sazkirina AppImage"
-
-msgid "removing AppImage"
-msgstr "rakirina AppImage"
-
-msgid "finding AppImage"
-msgstr "dîtina AppImage"
-
-msgid "starting AppImage"
-msgstr "destpêkirina AppImage"
-
-msgid "reading AppImage output"
-msgstr "xwendina derketina AppImage"
-
-msgid "running AppImage"
-msgstr "xebitandina AppImage"
-
-msgid "The AppImage exited with an error."
-msgstr "AppImage bi çewtiyekê derket."
-
 msgid ""
-"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
-"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
-"to review them for installation.\n"
-"\n"
-"Options:\n"
-"  -h, --help           Show this help\n"
-"  -V, --version        Show the version\n"
-"      --show ID        Open the page of one application\n"
-"      --install ID     Open that page and install the application\n"
+"First release: browsing and search over apk repositories and flatpak "
+"remotes, install, remove and update through a polkit-authorized helper, an "
+"updates page, and a choice of source per application."
 msgstr ""
-"Bikaranîn: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Firoşgeha nermalavê vedike. Nasnavê pêkhateyekê, an jî girêdanek appstream:// ku yekê\n"
-"binav dike, rûpela wê sepanê vedike. Dosyên .apk, .flatpakref, .flatpak an .AppImage\n"
-"veke ji bo vekolîna sazkirinê.\n"
-"\n"
-"Vebijark:\n"
-"  -h, --help           Ev alîkarî nîşan bide\n"
-"  -V, --version        Versiyonê nîşan bide\n"
-"      --show ID        Rûpela yek sepanê veke\n"
-"      --install ID     Wê rûpelê veke û sepanê saz bike\n"
-
-msgid "An installed AppImage ID is required."
-msgstr "Nasnameya AppImageeke sazkirî pêwîst e"
-
-msgid "Alpine packages, Flatpaks and AppImages"
-msgstr "Pakêtên Alpine, Flatpak û AppImage"
-
-msgid "Install for This User"
-msgstr "Ji bo vê bikarhênerê saz bike"
-
-msgid "creating Flatpak review directory"
-msgstr " afirandina rêbira vekolîna Flatpak"
-
-#, rust-format
-msgid ""
-"Flatpak bundle {id}\n"
-"Branch {branch} ({architecture})\n"
-"Install {location}"
-msgstr ""
-"Pakêta Flatpak {id}\n"
-"Şax {branch} ({architecture})\n"
-"Sazkirin {location}"
-
-#, rust-format
-msgid ""
-"\n"
-"\n"
-"The install may add this repository:\n"
-"{url}"
-msgstr ""
-"\n"
-"\n"
-"Sazkirin dikare vê depoyê zêde bike:\n"
-"{url}"
-
-#, rust-format
-msgid ""
-"AppImage for {architecture} · {size}\n"
-"Install for this user"
-msgstr ""
-"AppImage ji bo {architecture} · {size}\n"
-"Ji bo vê bikarhênerê saz bike"
-
-msgid ""
-"Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
-msgstr "Pakêteke Alpine, referas an pakêta Flatpak, an AppImage hilbijêre."
-
-msgid "AppImage Could Not Be Opened"
-msgstr "AppImage nehate vekirin"
-
-msgid "AppImages"
-msgstr "AppImage"
-
-msgid "Could not start the AppImage."
-msgstr "AppImage nekarî dest pê bike."
-
-msgid "Another change is running."
-msgstr "Guherîneke din tê kirin."
-
-msgid "Removing AppImage"
-msgstr "AppImage tê rakirin"
-
-msgid "AppImage removed"
-msgstr "AppImage rakirî ye"
-
-msgid "There is not enough space to stage this package."
-msgstr "Ji bo amadekirina vê pakêtê cih têra xwe nîne."
-
-msgid "This Flatpak bundle is built for a different architecture."
-msgstr "Ev pakêta Flatpak ji bo mimariyeke din hatiye avakirin."
-
-msgid "The Flatpak bundle uses an unsupported repository URL."
-msgstr "Ev pakêta Flatpak URLê depoyekê yê piştgirnekirî bi kar tîne."
-
-msgid "The Flatpak bundle has no application ID."
-msgstr "Ev pakêta Flatpak IDê sepanê tune ye."
-
-msgid "updated"
-msgstr "nûvekirî"
-
-msgid "unchanged"
-msgstr "bêguherîn"
-
-msgid "from cache"
-msgstr "ji veşêrê"
-
-msgid "failed"
-msgstr "serneket"
-
-msgid "skipped"
-msgstr "hat derbas kirin"
-
-#, rust-format
-msgid "{entries} entries · {applications} applications · {utilities} system tools · {components} flatpak components · {installed} installed · {updates} with an update · catalogue {catalogue} · index {index} · {read} read · {took}"
-msgstr "{entries} tomar · {applications} sepan · {utilities} amûrên pergalê · {components} pêkhateyên Flatpak · {installed} hat sazkirin · {updates} bi nûvekirinê · katalog {catalogue} · indeks {index} · {read} hat xwendin · {took}"
-
-#, rust-format
-msgid "{source} · {change} · {records} records · {size}"
-msgstr "{source} · {change} · {records} tomar · {size}"
-
-msgid "First release: browsing and search over apk repositories and flatpak remotes, install, remove and update through a polkit-authorized helper, an updates page, and a choice of source per application."
-msgstr "Weşana yekem: gerîn û lêgerîn di depoyên apk û depoyên dûr ên flatpak de, sazkirin, jêbirin û nûkirin bi alîkarekî ku polkit destûr daye, rûpelek nûvekirinan, û hilbijartina çavkaniyê ji bo her sepanekê."
+"Weşana yekem: gerîn û lêgerîn di depoyên apk û depoyên dûr ên flatpak de, "
+"sazkirin, jêbirin û nûkirin bi alîkarekî ku polkit destûr daye, rûpelek "
+"nûvekirinan, û hilbijartina çavkaniyê ji bo her sepanekê."

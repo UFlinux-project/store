@@ -16,6 +16,21 @@ msgstr ""
 msgid "Reading Flatpak sources"
 msgstr "جارٍ قراءة مصادر Flatpak"
 
+msgid "1 update is available"
+msgstr "يتوفر تحديث واحد"
+
+msgid "{count} update is available"
+msgid_plural "{count} updates are available"
+msgstr[0] "ي"
+msgstr[1] "ت"
+msgstr[2] "و"
+msgstr[3] "ف"
+msgstr[4] "ر"
+msgstr[5] "يتوفر {count} تحديث"
+
+msgid "Software updates"
+msgstr "تحديثات البرامج"
+
 msgid "Building the search index"
 msgstr "جارٍ إنشاء فهرس البحث"
 
@@ -92,6 +107,12 @@ msgstr "طلب ملف تثبيت غير صالح."
 msgid "The Flatpak reference changed after review."
 msgstr "تغيّر مرجع Flatpak بعد المراجعة."
 
+msgid "creating private package directory"
+msgstr "إنشاء دليل الحزم الخاص"
+
+msgid "The package changed after review."
+msgstr "تغيّرت الحزمة بعد المراجعة."
+
 msgid "Alpine could not verify the package signature."
 msgstr "لم يستطع Alpine التحقق من توقيع الحزمة."
 
@@ -103,25 +124,95 @@ msgstr ""
 msgid "The store's worker stopped while the job was running."
 msgstr "توقف عامل المتجر أثناء تنفيذ المهمة."
 
-#, rust-format
+msgid "Choose a valid Type 2 AppImage."
+msgstr "اختر AppImage صالحًا من النوع ٢."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "هذا AppImage مبني لمعمارية مختلفة."
+
+msgid "reading AppImage size"
+msgstr "قراءة حجم AppImage"
+
+msgid "reading AppImage header"
+msgstr "قراءة ترويسة AppImage"
+
+msgid "creating AppImage directory"
+msgstr "إنشاء دليل AppImage"
+
+msgid "creating AppImage review directory"
+msgstr "إنشاء دليل مراجعة AppImage"
+
+msgid "reading AppImage contents"
+msgstr "قراءة محتويات AppImage"
+
+msgid "This AppImage has no AppRun entry point."
+msgstr "لا يحتوي هذا AppImage على نقطة دخول AppRun."
+
+msgid "installing AppImage"
+msgstr "تثبيت AppImage"
+
+msgid "removing AppImage"
+msgstr "إزالة AppImage"
+
+msgid "finding AppImage"
+msgstr "العثور على AppImage"
+
+msgid "starting AppImage"
+msgstr "بدء AppImage"
+
+msgid "reading AppImage output"
+msgstr "قراءة مخرجات AppImage"
+
+msgid "running AppImage"
+msgstr "تشغيل AppImage"
+
+msgid "The AppImage exited with an error."
+msgstr "انتهى AppImage بخطأ."
+
+msgid ""
+"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming "
+"one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage "
+"files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+msgstr ""
+"الاستخدام: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"يفتح متجر البرمجيات. معرّف المكوِّن، أو رابط appstream:// يشير إليه، يفتح\n"
+"صفحة ذلك التطبيق. افتح ملفات ‎.apk أو ‎.flatpakref أو ‎.flatpak أو ‎.AppImage\n"
+"لمراجعتها بغرض التثبيت.\n"
+"\n"
+"خيارات:\n"
+"  -h, --help           اعرض هذا المساعدة\n"
+"  -V, --version        اعرض الإصدار\n"
+"      --show ID        افتح صفحة تطبيق واحد\n"
+"      --install ID     افتح تلك الصفحة وثبّت التطبيق\n"
+
+msgid "An installed AppImage ID is required."
+msgstr "مطلوب معرّف AppImage مثبَّت"
+
 msgid "This store shows one application at a time, so {list} was left closed."
 msgstr "هذا المتجر يعرض تطبيقًا واحدًا في كل مرة، لذلك بقي {list} مغلقًا."
 
-#, rust-format
 msgid "{word} is not an option this store has; --help lists the ones it does."
 msgstr "{word} ليس خيارًا متوفرًا في هذا المتجر؛ يعرض --help الخيارات المتاحة."
 
-#, rust-format
 msgid ""
 "{flag} names an application and needs one after it, as in {flag} "
 "org.gimp.GIMP."
 msgstr "يُسمّي {flag} تطبيقًا ويحتاج إلى واحد بعده، مثل {flag} org.gimp.GIMP."
 
-#, rust-format
 msgid "the server answered {status}"
 msgstr "أجاب الخادم بـ {status}"
 
-#, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "ذكر {type} بدلًا من إرسال صورة"
 
@@ -137,7 +228,6 @@ msgstr "كتابة الصور"
 msgid "publishing artwork"
 msgstr "نشر الصور"
 
-#, rust-format
 msgid "Estimated download including dependencies: {size}"
 msgstr "حجم التنزيل التقديري بما في ذلك التبعيات: {size}"
 
@@ -147,11 +237,9 @@ msgstr "المهام"
 msgid "Loading catalogue"
 msgstr "جارٍ تحميل الكتالوج"
 
-#, rust-format
 msgid "Tasks · {title} · {percent}%"
 msgstr "مهام · {title} · {percent}%"
 
-#, rust-format
 msgid "Tasks · {title}"
 msgstr "مهام · {title}"
 
@@ -251,6 +339,9 @@ msgstr "التثبيت من ملف"
 msgid "Review"
 msgstr "مراجعة"
 
+msgid "Alpine packages, Flatpaks and AppImages"
+msgstr "حزم Alpine وFlatpak وAppImage"
+
 msgid "This AppStream link does not identify an application."
 msgstr "رابط AppStream هذا لا يحدد تطبيقًا."
 
@@ -266,13 +357,15 @@ msgstr "تعذّر فتح الملف"
 msgid "Close"
 msgstr "أغلق"
 
-#, rust-format
 msgid "Install {name}?"
 msgstr "هل تريد تثبيت {name}؟"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cancel"
 msgstr "ألغِ"
+
+msgid "Install for This User"
+msgstr "تثبيت لهذا المستخدم"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Install"
@@ -295,7 +388,6 @@ msgstr "تثبيت حزمة غير موثّقة"
 msgid "Another change is running. Try opening the file again when it finishes."
 msgstr "تعمل تغيير آخر. حاول فتح الملف مرة أخرى عند انتهائه."
 
-#, rust-format
 msgid "Installing {name}"
 msgstr "جارٍ تثبيت {name}"
 
@@ -303,7 +395,6 @@ msgstr "جارٍ تثبيت {name}"
 msgid "Installing"
 msgstr "جارٍ التثبيت"
 
-#, rust-format
 msgid "{name} installed"
 msgstr "تم تثبيت {name}"
 
@@ -313,17 +404,37 @@ msgstr "جارٍ تحديث التطبيقات المثبتة"
 msgid "Finishing…"
 msgstr "جارٍ الإنهاء…"
 
+msgid ""
+"\n"
+"\n"
+"The install may also add this runtime repository:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"قد يضيف التثبيت أيضًا مستودع وقت التشغيل هذا:\n"
+"{runtime}"
+
+msgid ""
+"\n"
+"\n"
+"The runtime repository could not be reviewed:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"لم يمكن مراجعة مستودع وقت التشغيل:\n"
+"{runtime}"
+
 msgid "creating APK review directory"
 msgstr "إنشاء مجلد مراجعة APK"
 
 msgid "reading Alpine architecture"
 msgstr "قراءة بنية Alpine"
 
-#, rust-format
 msgid "This APK is built for {architecture}."
 msgstr "حزمة APK هذه مبنية لمعمارية {architecture}."
 
-#, rust-format
 msgid ""
 "Alpine package {version} ({architecture})\n"
 "Install for all users\n"
@@ -335,7 +446,6 @@ msgstr ""
 "\n"
 "{summary}"
 
-#, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
 "Install {location}\n"
@@ -349,29 +459,39 @@ msgstr ""
 "قد يضيف التثبيت هذا المستودع:\n"
 "{url}"
 
-#, rust-format
-msgid ""
-"\n"
-"\n"
-"The install may also add this runtime repository:\n"
-"{runtime}"
-msgstr ""
-"\n"
-"\n"
-"قد يضيف التثبيت أيضًا مستودع وقت التشغيل هذا:\n"
-"{runtime}"
+msgid "creating Flatpak review directory"
+msgstr "إنشاء مجلد مراجعة Flatpak"
 
-#, rust-format
+msgid ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"Install {location}"
+msgstr ""
+"حزمة Flatpak {id}\n"
+"فرع {branch} ({architecture})\n"
+"تثبيت {location}"
+
 msgid ""
 "\n"
 "\n"
-"The runtime repository could not be reviewed:\n"
-"{runtime}"
+"The install may add this repository:\n"
+"{url}"
 msgstr ""
 "\n"
 "\n"
-"لم يمكن مراجعة مستودع وقت التشغيل:\n"
-"{runtime}"
+"قد يضيف التثبيت هذا المستودع:\n"
+"{url}"
+
+msgid ""
+"AppImage for {architecture} · {size}\n"
+"Install for this user"
+msgstr ""
+"AppImage لـ{architecture} · {size}\n"
+"تثبيت لهذا المستخدم"
+
+msgid ""
+"Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
+msgstr "اختر حزمة Alpine أو مرجعًا أو حزمة Flatpak، أو AppImage."
 
 msgid "Toggle Sidebar"
 msgstr "تبديل الشريط الجانبي"
@@ -411,7 +531,6 @@ msgstr "تعذر تحديث بعض المستودعات. قد تكون النت�
 msgid "Retry"
 msgstr "إعادة المحاولة"
 
-#, rust-format
 msgid ""
 "The preferences file could not be read, so the defaults are in use: {reason}"
 msgstr "تعذّرت قراءة ملف التفضيلات، لذلك تُستخدم القيم الافتراضية: {reason}"
@@ -423,7 +542,6 @@ msgid ""
 "This app is already installed or unavailable from the configured sources."
 msgstr "هذا التطبيق مثبّت بالفعل أو غير متوفر من المصادر المهيأة."
 
-#, rust-format
 msgid "No application named {name} is known to this catalogue."
 msgstr "لا يوجد تطبيق يُدعى {name} معروف في هذا الفهرس."
 
@@ -455,11 +573,9 @@ msgid "Search Results"
 msgstr "نتائج البحث"
 
 # Matched against installed GNOME translation catalogs.
-#, rust-format
 msgid "Remove {name}?"
 msgstr "إزالة {name}؟"
 
-#, rust-format
 msgid "Remove {name} from {source}? Other installed copies will be kept."
 msgstr "إزالة {name} من {source}؟ ستُحتفظ النسخ المثبتة الأخرى."
 
@@ -476,18 +592,15 @@ msgstr "أضف مصدر Flatpak هذا إلى حسابك قبل التثبيت."
 msgid "Updating everything"
 msgstr "جارٍ تحديث الكل"
 
-#, rust-format
 msgid "Packages: {reason}"
 msgstr "الحزم: {reason}"
 
-#, rust-format
 msgid "System Flatpak: {reason}"
 msgstr "Flatpak النظام: {reason}"
 
 msgid "no flatpak applications to update"
 msgstr "لا توجد تطبيقات flatpak للتحديث"
 
-#, rust-format
 msgid "{count} flatpak application updated"
 msgid_plural "{count} flatpak applications updated"
 msgstr[0] "تم تحديث {count} من تطبيقات Flatpak"
@@ -497,7 +610,6 @@ msgstr[3] "تم تحديث {count} تطبيقات Flatpak"
 msgstr[4] "تم تحديث {count} تطبيقًا Flatpak"
 msgstr[5] "تم تحديث {count} تطبيق Flatpak"
 
-#, rust-format
 msgid "flatpak: {reason}"
 msgstr "flatpak: {reason}"
 
@@ -507,31 +619,24 @@ msgstr "لا يزال شيء آخر قيد التنفيذ."
 msgid "Refreshing the catalogue"
 msgstr "جارٍ تحديث الفهرس"
 
-#, rust-format
 msgid "Adding {url}"
 msgstr "إضافة {url}"
 
-#, rust-format
 msgid "{words} · refresh the catalogue to see what it offers"
 msgstr "{words} · حدّث الفهرس لترى ما يقدمه"
 
-#, rust-format
 msgid "{url} added to your own installation"
 msgstr "أُضيف {url} إلى تثبيتك الخاص"
 
-#, rust-format
 msgid "Removing {name}"
 msgstr "إزالة {name}"
 
-#, rust-format
 msgid "{name} removed from your own installation"
 msgstr "أُزيل {name} من تثبيتك الخاص"
 
-#, rust-format
 msgid "Enabling {url}"
 msgstr "جارٍ تفعيل {url}"
 
-#, rust-format
 msgid "Disabling {url}"
 msgstr "جارٍ تعطيل {url}"
 
@@ -544,7 +649,6 @@ msgstr "تم نسخ الرابط"
 msgid "No launcher was found for this Alpine package."
 msgstr "لم يتم العثور على مُشغِّل لهذا الحزمة الخاصة بنظام Alpine."
 
-#, rust-format
 msgid ""
 "{apps} apps · {packages} packages · {installed} installed · {updates} "
 "updates\n"
@@ -553,7 +657,6 @@ msgstr ""
 "{apps} تطبيق · {packages} حزمة · {installed} مثبّت · {updates} تحديث\n"
 "{size} على القرص"
 
-#, rust-format
 msgid "Catalog updated {date} at {time}"
 msgstr "تم تحديث الكتالوج {date} في {time}"
 
@@ -601,45 +704,38 @@ msgstr "التحديث"
 msgid "Removing"
 msgstr "جارٍ الإزالة"
 
-#, rust-format
 msgid "Installing {name} for this user only"
 msgstr "جارٍ تثبيت {name} لهذا المستخدم فقط"
 
-#, rust-format
 msgid "Updating {name}"
 msgstr "جارٍ تحديث {name}"
 
-#, rust-format
 msgid "Updating {name} for this user only"
 msgstr "جارٍ تحديث {name} لهذا المستخدم فقط"
 
-#, rust-format
 msgid "Removing {name} for this user only"
 msgstr "جارٍ إزالة {name} لهذا المستخدم فقط"
 
-#, rust-format
 msgid "{name} installed for this user only"
 msgstr "تم تثبيت {name} لهذا المستخدم فقط"
 
-#, rust-format
 msgid "{name} updated"
 msgstr "تم تحديث {name}"
 
-#, rust-format
 msgid "{name} updated for this user only"
 msgstr "تم تحديث {name} لهذا المستخدم فقط"
 
-#, rust-format
 msgid "{name} removed"
 msgstr "أُزيل {name}"
 
-#, rust-format
 msgid "{name} removed for this user only"
 msgstr "أُزيل {name} لهذا المستخدم فقط"
 
-#, rust-format
 msgid "The catalogue could not be updated. {reason}"
 msgstr "لم يمكن تحديث الفهرس. {reason}"
+
+msgid "AppImage Could Not Be Opened"
+msgstr "تعذّر فتح AppImage"
 
 msgid ""
 "One place for applications and system tools, whether they come from apk "
@@ -756,6 +852,9 @@ msgstr "لا توجد تطبيقات متاحة"
 msgid "Refresh the catalogue or check your repositories in Manage."
 msgstr "حدّث الكتالوج أو تحقّق من مستودعاتك في قسم الإدارة."
 
+msgid "AppImages"
+msgstr "تطبيقات AppImage"
+
 msgid "Nothing installed yet"
 msgstr "لم يُثبَّت شيء بعد"
 
@@ -763,6 +862,18 @@ msgid ""
 "Applications you install appear here, with the version that is on the "
 "machine."
 msgstr "ستظهر هنا التطبيقات التي تثبّتها، مع الإصدار الموجود على الجهاز."
+
+msgid "Could not start the AppImage."
+msgstr "تعذّر بدء AppImage."
+
+msgid "Another change is running."
+msgstr "تغيير آخر قيد التنفيذ."
+
+msgid "Removing AppImage"
+msgstr "إزالة AppImage"
+
+msgid "AppImage removed"
+msgstr "أُزيلت AppImage"
 
 msgid "No Results Found"
 msgstr "لم يُعثر على نتائج"
@@ -788,7 +899,6 @@ msgstr "التمس التحديثات لإنشاء الكتالوج."
 msgid "Press the button below to build it."
 msgstr "اضغط الزر أدناه لإنشائه."
 
-#, rust-format
 msgid "{count} result"
 msgid_plural "{count} results"
 msgstr[0] "{count} نتيجة"
@@ -798,7 +908,6 @@ msgstr[3] "{count} نتائج"
 msgstr[4] "{count} نتيجة"
 msgstr[5] "{count} نتيجة"
 
-#, rust-format
 msgid "{count} installed app"
 msgid_plural "{count} installed apps"
 msgstr[0] "{count} تطبيق مثبّت"
@@ -808,7 +917,6 @@ msgstr[3] "{count} تطبيقات مثبّتة"
 msgstr[4] "{count} تطبيقًا مثبّتًا"
 msgstr[5] "{count} تطبيق مثبّت"
 
-#, rust-format
 msgid "{count} update"
 msgid_plural "{count} updates"
 msgstr[0] "{count} تحديث"
@@ -818,7 +926,6 @@ msgstr[3] "{count} تحديثات"
 msgstr[4] "{count} تحديثًا"
 msgstr[5] "{count} تحديث"
 
-#, rust-format
 msgid "Showing {shown} of {total}"
 msgstr "عرض {shown} من أصل {total}"
 
@@ -862,7 +969,6 @@ msgstr "تديره UFlinux · مُفعّل"
 msgid "Managed by UFlinux · off"
 msgstr "تديره UFlinux · متوقف"
 
-#, rust-format
 msgid "{key} · {origin} · managed by the system"
 msgstr "{key} · {origin} · تديره النظام"
 
@@ -898,22 +1004,45 @@ msgstr "لم يتأكد توفر أي تحديثات"
 msgid "Nothing to update"
 msgstr "لا شيء للتحديث"
 
-#, rust-format
 msgid "{updates} · {size} to download"
 msgstr "{updates} · {size} للتحميل"
 
-#, rust-format
 msgid "{base} · {sources} did not answer"
 msgstr "{base} · لم يُجب {sources}"
 
-#, rust-format
+msgid "updated"
+msgstr "تم تحديثه"
+
+msgid "unchanged"
+msgstr "بدون تغيير"
+
+msgid "from cache"
+msgstr "من التخزين المؤقت"
+
+msgid "failed"
+msgstr "فشل"
+
+msgid "skipped"
+msgstr "تم تجاهله"
+
 msgid "{entries} entries · {updates} with an update · {size} read · {took}"
 msgstr "{entries} مدخل · {updates} لديها تحديث · قرئ {size} · {took}"
+
+msgid ""
+"{entries} entries · {applications} applications · {utilities} system tools · "
+"{components} flatpak components · {installed} installed · {updates} with an "
+"update · catalogue {catalogue} · index {index} · {read} read · {took}"
+msgstr ""
+"{entries} مدخل · {applications} تطبيق · {utilities} أداة نظام · {components} "
+"مكوّن Flatpak · {installed} مثبّت · {updates} لديها تحديث · الكتالوج "
+"{catalogue} · الفهرس {index} · قرئ {read} · {took}"
+
+msgid "{source} · {change} · {records} records · {size}"
+msgstr "{source} · {change} · {records} مدخل · {size}"
 
 msgid "Refresh failed"
 msgstr "فشل التحديث"
 
-#, rust-format
 msgid ""
 "the refresh helper is not installed at {path}, so the catalogue cannot be "
 "rebuilt"
@@ -929,30 +1058,26 @@ msgstr "قراءة تقرير التحديث"
 msgid "waiting for the refresh helper"
 msgstr "انتظار أداة التحديث"
 
-#, rust-format
 msgid "the refresh helper exited with {status}"
 msgstr "انتهت أداة التحديث المساعدة بالحالة {status}"
 
-#, rust-format
 msgid "{error}; the first 200 bytes were: {bytes}"
 msgstr "{error}؛ كانت أول 200 بايت: {bytes}"
 
-#, rust-format
 msgid "version {version} · {size} to download · {origin}"
 msgstr "الإصدار {version} · {size} للتحميل · {origin}"
 
-#, rust-format
 msgid ""
 "version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
 "add to the download."
-msgstr "الإصدار {version} · {size} للتطبيق · {origin} · {scope}. قد تضيف بيئات التشغيل إلى التنزيل."
+msgstr ""
+"الإصدار {version} · {size} للتطبيق · {origin} · {scope}. قد تضيف بيئات "
+"التشغيل إلى التنزيل."
 
-#, rust-format
 msgid ""
 "version {installed} installed{installation} · {available} available · {size}"
 msgstr "الإصدار {installed} مثبّت{installation} · {available} متاح · {size}"
 
-#, rust-format
 msgid "version {installed} installed{installation} · {size} on disk"
 msgstr "الإصدار {installed} مثبّت{installation} · {size} على القرص"
 
@@ -972,7 +1097,6 @@ msgstr "لهذا المستخدم فقط"
 msgid "Search applications"
 msgstr "البحث في التطبيقات"
 
-#, rust-format
 msgid ""
 "cannot reach the privileged helper ({reason}), so nothing can be installed"
 msgstr ""
@@ -994,7 +1118,6 @@ msgstr "لم يذكر المساعد أي سبب"
 msgid "no system flatpak applications to update"
 msgstr "لا توجد تطبيقات flatpak نظامية للتحديث"
 
-#, rust-format
 msgid "{count} system flatpak application updated"
 msgid_plural "{count} system flatpak applications updated"
 msgstr[0] "تم تحديث {count} من تطبيقات Flatpak النظامية"
@@ -1004,7 +1127,6 @@ msgstr[3] "تم تحديث {count} تطبيقات Flatpak نظامية"
 msgstr[4] "تم تحديث {count} تطبيقًا Flatpak نظاميًا"
 msgstr[5] "تم تحديث {count} تطبيق Flatpak نظامي"
 
-#, rust-format
 msgid ""
 "{bus} is not on the system bus: install uflinux-software-system to make "
 "changes"
@@ -1013,6 +1135,27 @@ msgstr ""
 
 msgid "the authentication was declined, so nothing was changed"
 msgstr "رُفض التحقق من الهوية، لذا لم يتغيّر شيء"
+
+msgid "Catalogue unavailable"
+msgstr "الفهرس غير متاح"
+
+msgid "{count} copy to update"
+msgid_plural "{count} copies to update"
+msgstr[0] "{count} نسخة للتحديث"
+msgstr[1] "{count} نسخ للتحديث"
+msgstr[2] "{count} نسختان للتحديث"
+msgstr[3] "{count} نسخ للتحديث"
+msgstr[4] "{count} نسخةً للتحديث"
+msgstr[5] "{count} نسخة للتحديث"
+
+msgid "{count} installed copy"
+msgid_plural "{count} installed copies"
+msgstr[0] "{count} نسخة مثبتة"
+msgstr[1] "{count} نسخ مثبتة"
+msgstr[2] "{count} نسختان مثبتتان"
+msgstr[3] "{count} نسخ مثبتة"
+msgstr[4] "{count} نسخةً مثبتةً"
+msgstr[5] "{count} نسخة مثبتة"
 
 msgid "running apk"
 msgstr "تشغيل apk"
@@ -1025,6 +1168,9 @@ msgstr "قراءة معلومات الملف"
 
 msgid "creating package snapshot"
 msgstr "إنشاء لقطة الحزمة"
+
+msgid "There is not enough space to stage this package."
+msgstr "لا توجد مساحة كافية لتمهيد هذه الحزمة."
 
 msgid "reading package bytes"
 msgstr "قراءة بايتات الحزمة"
@@ -1074,7 +1220,6 @@ msgstr "هذه العملية غير مصرّح بها للجلسة الحالي
 msgid "Another transaction is still running."
 msgstr "توجد معاملة أخرى ما زالت جارية."
 
-#, rust-format
 msgid "No such {what}."
 msgstr "لم يُعثر على {what}."
 
@@ -1104,6 +1249,15 @@ msgstr "مصدر Flatpak الشخصي معطّل أو يختلف عن المصد
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "يستخدم مرجع Flatpak عنوان URL لمستودع غير مدعوم."
+
+msgid "This Flatpak bundle is built for a different architecture."
+msgstr "حزمة Flatpak هذه مبنية لمعمارية مختلفة."
+
+msgid "The Flatpak bundle uses an unsupported repository URL."
+msgstr "تستخدم حزمة Flatpak عنوان مستودع غير مدعوم."
+
+msgid "The Flatpak bundle has no application ID."
+msgstr "حزمة Flatpak لا تحتوي على معرّف تطبيق."
 
 msgid "software cache"
 msgstr "ذاكرة البرمجيات المؤقتة"
@@ -1247,179 +1401,11 @@ msgstr "الحزم"
 msgid "repositories"
 msgstr "المستودعات"
 
-msgid "creating private package directory"
-msgstr "إنشاء دليل الحزم الخاص"
-
-msgid "The package changed after review."
-msgstr "تغيّرت الحزمة بعد المراجعة."
-
-msgid "Choose a valid Type 2 AppImage."
-msgstr "اختر AppImage صالحًا من النوع ٢."
-
-msgid "This AppImage is built for a different architecture."
-msgstr "هذا AppImage مبني لمعمارية مختلفة."
-
-msgid "reading AppImage size"
-msgstr "قراءة حجم AppImage"
-
-msgid "reading AppImage header"
-msgstr "قراءة ترويسة AppImage"
-
-msgid "creating AppImage directory"
-msgstr "إنشاء دليل AppImage"
-
-msgid "creating AppImage review directory"
-msgstr "إنشاء دليل مراجعة AppImage"
-
-msgid "reading AppImage contents"
-msgstr "قراءة محتويات AppImage"
-
-msgid "This AppImage has no AppRun entry point."
-msgstr "لا يحتوي هذا AppImage على نقطة دخول AppRun."
-
-msgid "installing AppImage"
-msgstr "تثبيت AppImage"
-
-msgid "removing AppImage"
-msgstr "إزالة AppImage"
-
-msgid "finding AppImage"
-msgstr "العثور على AppImage"
-
-msgid "starting AppImage"
-msgstr "بدء AppImage"
-
-msgid "reading AppImage output"
-msgstr "قراءة مخرجات AppImage"
-
-msgid "running AppImage"
-msgstr "تشغيل AppImage"
-
-msgid "The AppImage exited with an error."
-msgstr "انتهى AppImage بخطأ."
-
 msgid ""
-"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
-"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
-"to review them for installation.\n"
-"\n"
-"Options:\n"
-"  -h, --help           Show this help\n"
-"  -V, --version        Show the version\n"
-"      --show ID        Open the page of one application\n"
-"      --install ID     Open that page and install the application\n"
+"First release: browsing and search over apk repositories and flatpak "
+"remotes, install, remove and update through a polkit-authorized helper, an "
+"updates page, and a choice of source per application."
 msgstr ""
-"الاستخدام: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"يفتح متجر البرمجيات. معرّف المكوِّن، أو رابط appstream:// يشير إليه، يفتح\n"
-"صفحة ذلك التطبيق. افتح ملفات ‎.apk أو ‎.flatpakref أو ‎.flatpak أو ‎.AppImage\n"
-"لمراجعتها بغرض التثبيت.\n"
-"\n"
-"خيارات:\n"
-"  -h, --help           اعرض هذا المساعدة\n"
-"  -V, --version        اعرض الإصدار\n"
-"      --show ID        افتح صفحة تطبيق واحد\n"
-"      --install ID     افتح تلك الصفحة وثبّت التطبيق\n"
-
-msgid "An installed AppImage ID is required."
-msgstr "مطلوب معرّف AppImage مثبَّت"
-
-msgid "Alpine packages, Flatpaks and AppImages"
-msgstr "حزم Alpine وFlatpak وAppImage"
-
-msgid "Install for This User"
-msgstr "تثبيت لهذا المستخدم"
-
-msgid "creating Flatpak review directory"
-msgstr "إنشاء مجلد مراجعة Flatpak"
-
-#, rust-format
-msgid ""
-"Flatpak bundle {id}\n"
-"Branch {branch} ({architecture})\n"
-"Install {location}"
-msgstr ""
-"حزمة Flatpak {id}\n"
-"فرع {branch} ({architecture})\n"
-"تثبيت {location}"
-
-#, rust-format
-msgid ""
-"\n"
-"\n"
-"The install may add this repository:\n"
-"{url}"
-msgstr ""
-"\n"
-"\n"
-"قد يضيف التثبيت هذا المستودع:\n"
-"{url}"
-
-#, rust-format
-msgid ""
-"AppImage for {architecture} · {size}\n"
-"Install for this user"
-msgstr ""
-"AppImage لـ{architecture} · {size}\n"
-"تثبيت لهذا المستخدم"
-
-msgid "Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
-msgstr "اختر حزمة Alpine أو مرجعًا أو حزمة Flatpak، أو AppImage."
-
-msgid "AppImage Could Not Be Opened"
-msgstr "تعذّر فتح AppImage"
-
-msgid "AppImages"
-msgstr "تطبيقات AppImage"
-
-msgid "Could not start the AppImage."
-msgstr "تعذّر بدء AppImage."
-
-msgid "Another change is running."
-msgstr "تغيير آخر قيد التنفيذ."
-
-msgid "Removing AppImage"
-msgstr "إزالة AppImage"
-
-msgid "AppImage removed"
-msgstr "أُزيلت AppImage"
-
-msgid "There is not enough space to stage this package."
-msgstr "لا توجد مساحة كافية لتمهيد هذه الحزمة."
-
-msgid "This Flatpak bundle is built for a different architecture."
-msgstr "حزمة Flatpak هذه مبنية لمعمارية مختلفة."
-
-msgid "The Flatpak bundle uses an unsupported repository URL."
-msgstr "تستخدم حزمة Flatpak عنوان مستودع غير مدعوم."
-
-msgid "The Flatpak bundle has no application ID."
-msgstr "حزمة Flatpak لا تحتوي على معرّف تطبيق."
-
-msgid "updated"
-msgstr "تم تحديثه"
-
-msgid "unchanged"
-msgstr "بدون تغيير"
-
-msgid "from cache"
-msgstr "من التخزين المؤقت"
-
-msgid "failed"
-msgstr "فشل"
-
-msgid "skipped"
-msgstr "تم تجاهله"
-
-#, rust-format
-msgid "{entries} entries · {applications} applications · {utilities} system tools · {components} flatpak components · {installed} installed · {updates} with an update · catalogue {catalogue} · index {index} · {read} read · {took}"
-msgstr "{entries} مدخل · {applications} تطبيق · {utilities} أداة نظام · {components} مكوّن Flatpak · {installed} مثبّت · {updates} لديها تحديث · الكتالوج {catalogue} · الفهرس {index} · قرئ {read} · {took}"
-
-#, rust-format
-msgid "{source} · {change} · {records} records · {size}"
-msgstr "{source} · {change} · {records} مدخل · {size}"
-
-msgid "First release: browsing and search over apk repositories and flatpak remotes, install, remove and update through a polkit-authorized helper, an updates page, and a choice of source per application."
-msgstr "الإصدار الأول: تصفّح وبحث في مستودعات apk ومصادر flatpak البعيدة، وتثبيت وإزالة وتحديث عبر مساعد مفوَّض من polkit، وصفحة تحديثات، واختيار المصدر لكل تطبيق."
+"الإصدار الأول: تصفّح وبحث في مستودعات apk ومصادر flatpak البعيدة، وتثبيت "
+"وإزالة وتحديث عبر مساعد مفوَّض من polkit، وصفحة تحديثات، واختيار المصدر لكل "
+"تطبيق."

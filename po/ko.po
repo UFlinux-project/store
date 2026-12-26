@@ -15,6 +15,16 @@ msgstr ""
 msgid "Reading Flatpak sources"
 msgstr "Flatpak 참조 읽는 중"
 
+msgid "1 update is available"
+msgstr "사용 가능한 업데이트 1개"
+
+msgid "{count} update is available"
+msgid_plural "{count} updates are available"
+msgstr[0] "사용 가능한 업데이트 {count}개"
+
+msgid "Software updates"
+msgstr "소프트웨어 업데이트"
+
 msgid "Building the search index"
 msgstr "검색 인덱스 생성 중"
 
@@ -94,6 +104,12 @@ msgstr "설치 파일 요청이 올바르지 않습니다."
 msgid "The Flatpak reference changed after review."
 msgstr "검토를 마친 뒤에 Flatpak 참조가 바뀌었습니다."
 
+msgid "creating private package directory"
+msgstr "개인 패키지 디렉터리 만드는 중"
+
+msgid "The package changed after review."
+msgstr "검토 후 패키지가 변경되었습니다."
+
 msgid "Alpine could not verify the package signature."
 msgstr "Alpine에서 패키지 서명을 검증할 수 없습니다."
 
@@ -106,16 +122,90 @@ msgstr ""
 msgid "The store's worker stopped while the job was running."
 msgstr "작업이 진행되는 동안 스토어 워커가 중단되었습니다."
 
-#, rust-format
+msgid "Choose a valid Type 2 AppImage."
+msgstr "유효한 Type 2 AppImage를 선택하세요."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "이 AppImage는 다른 아키텍처용으로 빌드되었습니다."
+
+msgid "reading AppImage size"
+msgstr "AppImage 크기 읽는 중"
+
+msgid "reading AppImage header"
+msgstr "AppImage 헤더 읽는 중"
+
+msgid "creating AppImage directory"
+msgstr "AppImage 디렉터리 만드는 중"
+
+msgid "creating AppImage review directory"
+msgstr "AppImage 검토 디렉터리 만드는 중"
+
+msgid "reading AppImage contents"
+msgstr "AppImage 내용 읽는 중"
+
+msgid "This AppImage has no AppRun entry point."
+msgstr "이 AppImage에는 AppRun 진입점이 없습니다."
+
+msgid "installing AppImage"
+msgstr "AppImage 설치 중"
+
+msgid "removing AppImage"
+msgstr "AppImage 제거 중"
+
+msgid "finding AppImage"
+msgstr "AppImage 검색 중"
+
+msgid "starting AppImage"
+msgstr "AppImage 시작 중"
+
+msgid "reading AppImage output"
+msgstr "AppImage 출력 읽는 중"
+
+msgid "running AppImage"
+msgstr "AppImage 실행 중"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage가 오류로 종료되었습니다."
+
+msgid ""
+"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming "
+"one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage "
+"files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+msgstr ""
+"사용법: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"소프트웨어 스토어를 엽니다. 컴포넌트 ID 또는 이를 가리키는 appstream:// 링크"
+"가\n"
+"해당 애플리케이션 페이지를 엽니다. 설치를 위해 검토하려"
+"면 .apk, .flatpakref, .flatpak\n"
+"또는 .AppImage 파일을 여십시오.\n"
+"\n"
+"옵션:\n"
+"  -h, --help           이 도움말 표시\n"
+"  -V, --version        버전 표시\n"
+"      --show ID        한 애플리케이션의 페이지 열기\n"
+"      --install ID     해당 페이지를 열고 애플리케이션 설치\n"
+
+msgid "An installed AppImage ID is required."
+msgstr "설치된 AppImage ID가 필요합니다"
+
 msgid "This store shows one application at a time, so {list} was left closed."
 msgstr "이 상점은 한 번에 하나의 앱만 표시하므로 {list}를 열지 않았습니다."
 
-#, rust-format
 msgid "{word} is not an option this store has; --help lists the ones it does."
 msgstr ""
 "{word}는 이 상점이 가진 옵션이 아닙니다. 쓸 수 있는 옵션은 --help에 있습니다."
 
-#, rust-format
 msgid ""
 "{flag} names an application and needs one after it, as in {flag} "
 "org.gimp.GIMP."
@@ -123,11 +213,9 @@ msgstr ""
 "{flag}는 앱 이름을 지정하는 옵션으로 뒤에 이름이 필요합니다. 예: {flag} "
 "org.gimp.GIMP."
 
-#, rust-format
 msgid "the server answered {status}"
 msgstr "서버가 {status}로 응답했습니다"
 
-#, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "그림을 보내지 않고 {type}을 알려왔습니다"
 
@@ -143,7 +231,6 @@ msgstr "그림 쓰는 중"
 msgid "publishing artwork"
 msgstr "그림 게시 중"
 
-#, rust-format
 msgid "Estimated download including dependencies: {size}"
 msgstr "의존성을 포함한 예상 다운로드 크기: {size}"
 
@@ -153,11 +240,9 @@ msgstr "작업"
 msgid "Loading catalogue"
 msgstr "카탈로그 로딩 중"
 
-#, rust-format
 msgid "Tasks · {title} · {percent}%"
 msgstr "작업 · {title} · {percent}%"
 
-#, rust-format
 msgid "Tasks · {title}"
 msgstr "작업 · {title}"
 
@@ -257,6 +342,9 @@ msgstr "파일에서 설치"
 msgid "Review"
 msgstr "검토"
 
+msgid "Alpine packages, Flatpaks and AppImages"
+msgstr "Alpine 패키지, Flatpak 및 AppImage"
+
 msgid "This AppStream link does not identify an application."
 msgstr "이 AppStream 링크는 애플리케이션을 식별하지 않습니다."
 
@@ -273,13 +361,15 @@ msgstr "파일을 열 수 없습니다"
 msgid "Close"
 msgstr "닫기"
 
-#, rust-format
 msgid "Install {name}?"
 msgstr "{name}을(를) 설치할까요?"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cancel"
 msgstr "취소"
+
+msgid "Install for This User"
+msgstr "이 사용자에게 설치"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Install"
@@ -303,7 +393,6 @@ msgstr "미검증 패키지 설치"
 msgid "Another change is running. Try opening the file again when it finishes."
 msgstr "다른 변경 사항이 실행 중입니다. 완료되면 파일을 다시 열어 보세요."
 
-#, rust-format
 msgid "Installing {name}"
 msgstr "{name} 설치 중"
 
@@ -311,7 +400,6 @@ msgstr "{name} 설치 중"
 msgid "Installing"
 msgstr "설치 중"
 
-#, rust-format
 msgid "{name} installed"
 msgstr "{name} 설치됨"
 
@@ -321,17 +409,37 @@ msgstr "설치된 앱 새로고침"
 msgid "Finishing…"
 msgstr "마무리 중…"
 
+msgid ""
+"\n"
+"\n"
+"The install may also add this runtime repository:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"설치 중에 이 런타임 저장소도 추가될 수 있습니다:\n"
+"{runtime}"
+
+msgid ""
+"\n"
+"\n"
+"The runtime repository could not be reviewed:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"런타임 저장소를 확인할 수 없습니다:\n"
+"{runtime}"
+
 msgid "creating APK review directory"
 msgstr "APK 검토 디렉터리 만드는 중"
 
 msgid "reading Alpine architecture"
 msgstr "Alpine 아키텍처 읽는 중"
 
-#, rust-format
 msgid "This APK is built for {architecture}."
 msgstr "이 APK는 {architecture}용으로 빌드되었습니다."
 
-#, rust-format
 msgid ""
 "Alpine package {version} ({architecture})\n"
 "Install for all users\n"
@@ -343,7 +451,6 @@ msgstr ""
 "\n"
 "{summary}"
 
-#, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
 "Install {location}\n"
@@ -357,29 +464,39 @@ msgstr ""
 "설치 중에 이 리포지토리가 추가될 수 있습니다:\n"
 "{url}"
 
-#, rust-format
-msgid ""
-"\n"
-"\n"
-"The install may also add this runtime repository:\n"
-"{runtime}"
-msgstr ""
-"\n"
-"\n"
-"설치 중에 이 런타임 저장소도 추가될 수 있습니다:\n"
-"{runtime}"
+msgid "creating Flatpak review directory"
+msgstr "Flatpak 검토 디렉터리 만드는 중"
 
-#, rust-format
+msgid ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"Install {location}"
+msgstr ""
+"Flatpak 번들 {id}\n"
+"분기 {branch} ({architecture})\n"
+"설치 {location}"
+
 msgid ""
 "\n"
 "\n"
-"The runtime repository could not be reviewed:\n"
-"{runtime}"
+"The install may add this repository:\n"
+"{url}"
 msgstr ""
 "\n"
 "\n"
-"런타임 저장소를 확인할 수 없습니다:\n"
-"{runtime}"
+"설치로 이 저장소를 추가할 수 있습니다:\n"
+"{url}"
+
+msgid ""
+"AppImage for {architecture} · {size}\n"
+"Install for this user"
+msgstr ""
+"{architecture}용 AppImage · {size}\n"
+"이 사용자에게 설치"
+
+msgid ""
+"Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
+msgstr "Alpine 패키지, Flatpak 참조 또는 번들, AppImage 중 하나를 선택하세요."
 
 msgid "Toggle Sidebar"
 msgstr "사이드바 전환"
@@ -419,7 +536,6 @@ msgstr "일부 저장소를 갱신할 수 없습니다. 결과가 최신이 아�
 msgid "Retry"
 msgstr "다시 시도"
 
-#, rust-format
 msgid ""
 "The preferences file could not be read, so the defaults are in use: {reason}"
 msgstr "기본 설정 파일을 읽을 수 없어 기본값을 사용합니다: {reason}"
@@ -432,7 +548,6 @@ msgid ""
 "This app is already installed or unavailable from the configured sources."
 msgstr "이 앱은 이미 설치되었거나 구성된 소스에서 사용할 수 없습니다."
 
-#, rust-format
 msgid "No application named {name} is known to this catalogue."
 msgstr "이 카탈로그에 {name}이라는 앱이 없습니다."
 
@@ -464,11 +579,9 @@ msgid "Search Results"
 msgstr "검색 결과"
 
 # Matched against installed GNOME translation catalogs.
-#, rust-format
 msgid "Remove {name}?"
 msgstr "{name}을(를) 제거할까요?"
 
-#, rust-format
 msgid "Remove {name} from {source}? Other installed copies will be kept."
 msgstr "{source}에서 {name}을(를) 제거할까요? 다른 설치본은 그대로 둡니다."
 
@@ -485,23 +598,19 @@ msgstr "설치하기 전에 사용자 계정에 이 Flatpak 소스를 추가하�
 msgid "Updating everything"
 msgstr "모든 항목 업데이트 중"
 
-#, rust-format
 msgid "Packages: {reason}"
 msgstr "패키지: {reason}"
 
-#, rust-format
 msgid "System Flatpak: {reason}"
 msgstr "시스템 Flatpak: {reason}"
 
 msgid "no flatpak applications to update"
 msgstr "업데이트할 flatpak 앱이 없습니다"
 
-#, rust-format
 msgid "{count} flatpak application updated"
 msgid_plural "{count} flatpak applications updated"
 msgstr[0] "flatpak 앱 {count}개를 업데이트했습니다"
 
-#, rust-format
 msgid "flatpak: {reason}"
 msgstr "flatpak: {reason}"
 
@@ -511,31 +620,24 @@ msgstr "다른 작업이 아직 실행 중입니다."
 msgid "Refreshing the catalogue"
 msgstr "카탈로그 새로고침 중"
 
-#, rust-format
 msgid "Adding {url}"
 msgstr "{url} 추가 중"
 
-#, rust-format
 msgid "{words} · refresh the catalogue to see what it offers"
 msgstr "{words} · 카탈로그를 새로고침해 무엇을 제공하는지 보세요"
 
-#, rust-format
 msgid "{url} added to your own installation"
 msgstr "{url}을 사용자 설치에 추가했습니다"
 
-#, rust-format
 msgid "Removing {name}"
 msgstr "{name} 제거 중"
 
-#, rust-format
 msgid "{name} removed from your own installation"
 msgstr "{name}을 사용자 설치에서 제거했습니다"
 
-#, rust-format
 msgid "Enabling {url}"
 msgstr "{url} 활성화 중"
 
-#, rust-format
 msgid "Disabling {url}"
 msgstr "{url} 비활성화 중"
 
@@ -548,7 +650,6 @@ msgstr "링크를 복사했습니다"
 msgid "No launcher was found for this Alpine package."
 msgstr "이 Alpine 패키지에 대한 런처를 찾을 수 없습니다."
 
-#, rust-format
 msgid ""
 "{apps} apps · {packages} packages · {installed} installed · {updates} "
 "updates\n"
@@ -558,7 +659,6 @@ msgstr ""
 "개\n"
 "디스크 {size}"
 
-#, rust-format
 msgid "Catalog updated {date} at {time}"
 msgstr "카탈로그가 {time}에 {date}로 업데이트되었습니다"
 
@@ -607,45 +707,38 @@ msgstr "업데이트"
 msgid "Removing"
 msgstr "제거 중"
 
-#, rust-format
 msgid "Installing {name} for this user only"
 msgstr "이 사용자 전용으로 {name} 설치 중"
 
-#, rust-format
 msgid "Updating {name}"
 msgstr "{name} 업데이트 중"
 
-#, rust-format
 msgid "Updating {name} for this user only"
 msgstr "이 사용자 전용으로 {name} 업데이트 중"
 
-#, rust-format
 msgid "Removing {name} for this user only"
 msgstr "이 사용자 전용으로 {name} 제거 중"
 
-#, rust-format
 msgid "{name} installed for this user only"
 msgstr "이 사용자 전용으로 {name} 설치됨"
 
-#, rust-format
 msgid "{name} updated"
 msgstr "{name} 업데이트됨"
 
-#, rust-format
 msgid "{name} updated for this user only"
 msgstr "이 사용자 전용으로 {name} 업데이트됨"
 
-#, rust-format
 msgid "{name} removed"
 msgstr "{name} 제거됨"
 
-#, rust-format
 msgid "{name} removed for this user only"
 msgstr "이 사용자 전용으로 {name} 제거됨"
 
-#, rust-format
 msgid "The catalogue could not be updated. {reason}"
 msgstr "카탈로그를 업데이트할 수 없습니다. {reason}"
+
+msgid "AppImage Could Not Be Opened"
+msgstr "AppImage를 열 수 없습니다"
 
 msgid ""
 "One place for applications and system tools, whether they come from apk "
@@ -760,6 +853,9 @@ msgstr "사용 가능한 앱이 없습니다"
 msgid "Refresh the catalogue or check your repositories in Manage."
 msgstr "카탈로그를 새로고침하거나 관리에서 저장소를 확인하세요."
 
+msgid "AppImages"
+msgstr "AppImage"
+
 msgid "Nothing installed yet"
 msgstr "설치된 항목이 없습니다"
 
@@ -767,6 +863,18 @@ msgid ""
 "Applications you install appear here, with the version that is on the "
 "machine."
 msgstr "설치한 앱은 기기에 있는 버전과 함께 여기에 표시됩니다."
+
+msgid "Could not start the AppImage."
+msgstr "AppImage를 시작할 수 없습니다."
+
+msgid "Another change is running."
+msgstr "다른 변경 사항이 진행 중입니다."
+
+msgid "Removing AppImage"
+msgstr "AppImage 제거 중"
+
+msgid "AppImage removed"
+msgstr "AppImage 제거됨"
 
 msgid "No Results Found"
 msgstr "결과를 찾을 수 없습니다"
@@ -793,22 +901,18 @@ msgstr "카탈로그를 빌드하려면 업데이트를 확인하세요."
 msgid "Press the button below to build it."
 msgstr "아래 버튼을 눌러 빌드하세요."
 
-#, rust-format
 msgid "{count} result"
 msgid_plural "{count} results"
 msgstr[0] "{count}개 결과"
 
-#, rust-format
 msgid "{count} installed app"
 msgid_plural "{count} installed apps"
 msgstr[0] "{count}개 설치된 앱"
 
-#, rust-format
 msgid "{count} update"
 msgid_plural "{count} updates"
 msgstr[0] "{count}개 업데이트"
 
-#, rust-format
 msgid "Showing {shown} of {total}"
 msgstr "{total}개 중 {shown}개 표시 중"
 
@@ -852,7 +956,6 @@ msgstr "UFlinux에서 관리 · 사용"
 msgid "Managed by UFlinux · off"
 msgstr "UFlinux에서 관리 · 사용 안 함"
 
-#, rust-format
 msgid "{key} · {origin} · managed by the system"
 msgstr "{key} · {origin} · 시스템에서 관리"
 
@@ -887,22 +990,45 @@ msgstr "업데이트가 확인되지 않았습니다"
 msgid "Nothing to update"
 msgstr "업데이트할 항목이 없습니다"
 
-#, rust-format
 msgid "{updates} · {size} to download"
 msgstr "{updates} · {size} 다운로드"
 
-#, rust-format
 msgid "{base} · {sources} did not answer"
 msgstr "{base} · {sources} 응답 없음"
 
-#, rust-format
+msgid "updated"
+msgstr "업데이트됨"
+
+msgid "unchanged"
+msgstr "변경 없음"
+
+msgid "from cache"
+msgstr "캐시에서"
+
+msgid "failed"
+msgstr "실패"
+
+msgid "skipped"
+msgstr "건너뜀"
+
 msgid "{entries} entries · {updates} with an update · {size} read · {took}"
 msgstr "{entries} 항목 · 업데이트 있음 {updates}개 · 읽은 크기 {size} · {took}"
+
+msgid ""
+"{entries} entries · {applications} applications · {utilities} system tools · "
+"{components} flatpak components · {installed} installed · {updates} with an "
+"update · catalogue {catalogue} · index {index} · {read} read · {took}"
+msgstr ""
+"{entries} 항목 · 앱 {applications}개 · 시스템 도구 {utilities}개 · Flatpak 구"
+"성 요소 {components}개 · 설치됨 {installed}개 · 업데이트 있음 {updates}개 · "
+"카탈로그 {catalogue} · 인덱스 {index} · 읽은 크기 {read} · {took}"
+
+msgid "{source} · {change} · {records} records · {size}"
+msgstr "{source} · {change} · {records} 항목 · {size}"
 
 msgid "Refresh failed"
 msgstr "갱신 실패"
 
-#, rust-format
 msgid ""
 "the refresh helper is not installed at {path}, so the catalogue cannot be "
 "rebuilt"
@@ -918,30 +1044,26 @@ msgstr "새로고침 보고서 읽는 중"
 msgid "waiting for the refresh helper"
 msgstr "새로고침 도구 대기 중"
 
-#, rust-format
 msgid "the refresh helper exited with {status}"
 msgstr "새로고침 도구가 {status}으로 종료했습니다"
 
-#, rust-format
 msgid "{error}; the first 200 bytes were: {bytes}"
 msgstr "{error}; 처음 200바이트는 {bytes}"
 
-#, rust-format
 msgid "version {version} · {size} to download · {origin}"
 msgstr "버전 {version} · 받을 크기 {size} · {origin}"
 
-#, rust-format
 msgid ""
 "version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
 "add to the download."
-msgstr "버전 {version} · 앱 {size} · {origin} · {scope}. 런타임으로 다운로드가 늘어날 수 있습니다."
+msgstr ""
+"버전 {version} · 앱 {size} · {origin} · {scope}. 런타임으로 다운로드가 늘어"
+"날 수 있습니다."
 
-#, rust-format
 msgid ""
 "version {installed} installed{installation} · {available} available · {size}"
 msgstr "버전 {installed} 설치됨{installation} · 사용 가능 {available} · {size}"
 
-#, rust-format
 msgid "version {installed} installed{installation} · {size} on disk"
 msgstr "버전 {installed} 설치됨{installation} · 디스크 {size}"
 
@@ -960,7 +1082,6 @@ msgstr "이 사용자 전용"
 msgid "Search applications"
 msgstr "앱 검색"
 
-#, rust-format
 msgid ""
 "cannot reach the privileged helper ({reason}), so nothing can be installed"
 msgstr "권한 도구에 연결할 수 없어 ({reason}) 아무것도 설치할 수 없습니다"
@@ -980,12 +1101,10 @@ msgstr "도구에서 이유를 알려 주지 않았습니다"
 msgid "no system flatpak applications to update"
 msgstr "업데이트할 시스템 flatpak 앱이 없습니다"
 
-#, rust-format
 msgid "{count} system flatpak application updated"
 msgid_plural "{count} system flatpak applications updated"
 msgstr[0] "시스템 flatpak 앱 {count}개를 업데이트했습니다"
 
-#, rust-format
 msgid ""
 "{bus} is not on the system bus: install uflinux-software-system to make "
 "changes"
@@ -995,6 +1114,17 @@ msgstr ""
 
 msgid "the authentication was declined, so nothing was changed"
 msgstr "인증을 거부하여 아무것도 변경하지 않았습니다"
+
+msgid "Catalogue unavailable"
+msgstr "카탈로그를 사용할 수 없음"
+
+msgid "{count} copy to update"
+msgid_plural "{count} copies to update"
+msgstr[0] "업데이트할 사본 {count}개"
+
+msgid "{count} installed copy"
+msgid_plural "{count} installed copies"
+msgstr[0] "설치된 사본 {count}개"
 
 msgid "running apk"
 msgstr "apk 실행 중"
@@ -1007,6 +1137,9 @@ msgstr "파일 정보 읽는 중"
 
 msgid "creating package snapshot"
 msgstr "패키지 스냅샷 만드는 중"
+
+msgid "There is not enough space to stage this package."
+msgstr "이 패키지를 준비할 공간이 충분하지 않습니다."
 
 msgid "reading package bytes"
 msgstr "패키지 바이트 읽는 중"
@@ -1056,7 +1189,6 @@ msgstr "현재 세션에서는 이 작업을 할 수 없습니다."
 msgid "Another transaction is still running."
 msgstr "다른 트랜잭션이 아직 실행 중입니다."
 
-#, rust-format
 msgid "No such {what}."
 msgstr "{what}(이) 없습니다."
 
@@ -1086,6 +1218,15 @@ msgstr "개인 Flatpak 소스가 비활성화되었거나 기본 제공 소스�
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "Flatpak 참조가 지원되지 않는 저장소 URL을 사용합니다."
+
+msgid "This Flatpak bundle is built for a different architecture."
+msgstr "이 Flatpak 번들은 다른 아키텍처용입니다."
+
+msgid "The Flatpak bundle uses an unsupported repository URL."
+msgstr "이 Flatpak 번들은 지원되지 않는 저장소 URL을 사용합니다."
+
+msgid "The Flatpak bundle has no application ID."
+msgstr "이 Flatpak 번들에 앱 ID가 없습니다."
 
 msgid "software cache"
 msgstr "소프트웨어 캐시"
@@ -1230,179 +1371,11 @@ msgstr "패키지"
 msgid "repositories"
 msgstr "리포지토리"
 
-msgid "creating private package directory"
-msgstr "개인 패키지 디렉터리 만드는 중"
-
-msgid "The package changed after review."
-msgstr "검토 후 패키지가 변경되었습니다."
-
-msgid "Choose a valid Type 2 AppImage."
-msgstr "유효한 Type 2 AppImage를 선택하세요."
-
-msgid "This AppImage is built for a different architecture."
-msgstr "이 AppImage는 다른 아키텍처용으로 빌드되었습니다."
-
-msgid "reading AppImage size"
-msgstr "AppImage 크기 읽는 중"
-
-msgid "reading AppImage header"
-msgstr "AppImage 헤더 읽는 중"
-
-msgid "creating AppImage directory"
-msgstr "AppImage 디렉터리 만드는 중"
-
-msgid "creating AppImage review directory"
-msgstr "AppImage 검토 디렉터리 만드는 중"
-
-msgid "reading AppImage contents"
-msgstr "AppImage 내용 읽는 중"
-
-msgid "This AppImage has no AppRun entry point."
-msgstr "이 AppImage에는 AppRun 진입점이 없습니다."
-
-msgid "installing AppImage"
-msgstr "AppImage 설치 중"
-
-msgid "removing AppImage"
-msgstr "AppImage 제거 중"
-
-msgid "finding AppImage"
-msgstr "AppImage 검색 중"
-
-msgid "starting AppImage"
-msgstr "AppImage 시작 중"
-
-msgid "reading AppImage output"
-msgstr "AppImage 출력 읽는 중"
-
-msgid "running AppImage"
-msgstr "AppImage 실행 중"
-
-msgid "The AppImage exited with an error."
-msgstr "AppImage가 오류로 종료되었습니다."
-
 msgid ""
-"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
-"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
-"to review them for installation.\n"
-"\n"
-"Options:\n"
-"  -h, --help           Show this help\n"
-"  -V, --version        Show the version\n"
-"      --show ID        Open the page of one application\n"
-"      --install ID     Open that page and install the application\n"
+"First release: browsing and search over apk repositories and flatpak "
+"remotes, install, remove and update through a polkit-authorized helper, an "
+"updates page, and a choice of source per application."
 msgstr ""
-"사용법: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"소프트웨어 스토어를 엽니다. 컴포넌트 ID 또는 이를 가리키는 appstream:// 링크가\n"
-"해당 애플리케이션 페이지를 엽니다. 설치를 위해 검토하려면 .apk, .flatpakref, .flatpak\n"
-"또는 .AppImage 파일을 여십시오.\n"
-"\n"
-"옵션:\n"
-"  -h, --help           이 도움말 표시\n"
-"  -V, --version        버전 표시\n"
-"      --show ID        한 애플리케이션의 페이지 열기\n"
-"      --install ID     해당 페이지를 열고 애플리케이션 설치\n"
-
-msgid "An installed AppImage ID is required."
-msgstr "설치된 AppImage ID가 필요합니다"
-
-msgid "Alpine packages, Flatpaks and AppImages"
-msgstr "Alpine 패키지, Flatpak 및 AppImage"
-
-msgid "Install for This User"
-msgstr "이 사용자에게 설치"
-
-msgid "creating Flatpak review directory"
-msgstr "Flatpak 검토 디렉터리 만드는 중"
-
-#, rust-format
-msgid ""
-"Flatpak bundle {id}\n"
-"Branch {branch} ({architecture})\n"
-"Install {location}"
-msgstr ""
-"Flatpak 번들 {id}\n"
-"분기 {branch} ({architecture})\n"
-"설치 {location}"
-
-#, rust-format
-msgid ""
-"\n"
-"\n"
-"The install may add this repository:\n"
-"{url}"
-msgstr ""
-"\n"
-"\n"
-"설치로 이 저장소를 추가할 수 있습니다:\n"
-"{url}"
-
-#, rust-format
-msgid ""
-"AppImage for {architecture} · {size}\n"
-"Install for this user"
-msgstr ""
-"{architecture}용 AppImage · {size}\n"
-"이 사용자에게 설치"
-
-msgid "Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
-msgstr "Alpine 패키지, Flatpak 참조 또는 번들, AppImage 중 하나를 선택하세요."
-
-msgid "AppImage Could Not Be Opened"
-msgstr "AppImage를 열 수 없습니다"
-
-msgid "AppImages"
-msgstr "AppImage"
-
-msgid "Could not start the AppImage."
-msgstr "AppImage를 시작할 수 없습니다."
-
-msgid "Another change is running."
-msgstr "다른 변경 사항이 진행 중입니다."
-
-msgid "Removing AppImage"
-msgstr "AppImage 제거 중"
-
-msgid "AppImage removed"
-msgstr "AppImage 제거됨"
-
-msgid "There is not enough space to stage this package."
-msgstr "이 패키지를 준비할 공간이 충분하지 않습니다."
-
-msgid "This Flatpak bundle is built for a different architecture."
-msgstr "이 Flatpak 번들은 다른 아키텍처용입니다."
-
-msgid "The Flatpak bundle uses an unsupported repository URL."
-msgstr "이 Flatpak 번들은 지원되지 않는 저장소 URL을 사용합니다."
-
-msgid "The Flatpak bundle has no application ID."
-msgstr "이 Flatpak 번들에 앱 ID가 없습니다."
-
-msgid "updated"
-msgstr "업데이트됨"
-
-msgid "unchanged"
-msgstr "변경 없음"
-
-msgid "from cache"
-msgstr "캐시에서"
-
-msgid "failed"
-msgstr "실패"
-
-msgid "skipped"
-msgstr "건너뜀"
-
-#, rust-format
-msgid "{entries} entries · {applications} applications · {utilities} system tools · {components} flatpak components · {installed} installed · {updates} with an update · catalogue {catalogue} · index {index} · {read} read · {took}"
-msgstr "{entries} 항목 · 앱 {applications}개 · 시스템 도구 {utilities}개 · Flatpak 구성 요소 {components}개 · 설치됨 {installed}개 · 업데이트 있음 {updates}개 · 카탈로그 {catalogue} · 인덱스 {index} · 읽은 크기 {read} · {took}"
-
-#, rust-format
-msgid "{source} · {change} · {records} records · {size}"
-msgstr "{source} · {change} · {records} 항목 · {size}"
-
-msgid "First release: browsing and search over apk repositories and flatpak remotes, install, remove and update through a polkit-authorized helper, an updates page, and a choice of source per application."
-msgstr "첫 릴리스: apk 저장소와 flatpak 원격 저장소 찾아보기 및 검색, polkit 인가를 받은 도우미를 통한 설치, 제거 및 업데이트, 업데이트 페이지, 그리고 앱별 소스 선택."
+"첫 릴리스: apk 저장소와 flatpak 원격 저장소 찾아보기 및 검색, polkit 인가를 "
+"받은 도우미를 통한 설치, 제거 및 업데이트, 업데이트 페이지, 그리고 앱별 소스 "
+"선택."

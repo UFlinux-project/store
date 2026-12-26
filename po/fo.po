@@ -15,6 +15,17 @@ msgstr ""
 msgid "Reading Flatpak sources"
 msgstr "Lesur Flatpak-keldurnar"
 
+msgid "1 update is available"
+msgstr "1 dagføring er tøk"
+
+msgid "{count} update is available"
+msgid_plural "{count} updates are available"
+msgstr[0] "{"
+msgstr[1] "c"
+
+msgid "Software updates"
+msgstr "Ritbúnaðardagføringar"
+
 msgid "Building the search index"
 msgstr "Ger leitarvís"
 
@@ -96,6 +107,12 @@ msgstr "Ógyldur fyrispurnur um innleggingarfílu."
 msgid "The Flatpak reference changed after review."
 msgstr "Flatpak-vísingin broyttist eftir kanningina."
 
+msgid "creating private package directory"
+msgstr "ger privat pakku-mappu"
+
+msgid "The package changed after review."
+msgstr "Pakkin broyttist eftir gjøgnumgongd."
+
 msgid "Alpine could not verify the package signature."
 msgstr "Alpine kundi ikki staðfesta undirskriftina hjá pakkanum."
 
@@ -108,17 +125,91 @@ msgstr ""
 msgid "The store's worker stopped while the job was running."
 msgstr "Arbeiðarin hjá handlinum steðgaði meðan uppgávan var í gongd."
 
-#, rust-format
+msgid "Choose a valid Type 2 AppImage."
+msgstr "Vel eitt giltugt Type 2 AppImage."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "Hesin AppImage er bygdur til eina aðra arkitektur."
+
+msgid "reading AppImage size"
+msgstr "lesur AppImage stødd"
+
+msgid "reading AppImage header"
+msgstr "lesur AppImage høvuð"
+
+msgid "creating AppImage directory"
+msgstr "ger AppImage-mappu"
+
+msgid "creating AppImage review directory"
+msgstr "ger gjøgnumgongdu-mappu fyri AppImage"
+
+msgid "reading AppImage contents"
+msgstr "lesur AppImage innihald"
+
+msgid "This AppImage has no AppRun entry point."
+msgstr "Hesin AppImage hevur ikki AppRun inngongdar punkt."
+
+msgid "installing AppImage"
+msgstr "installera AppImage"
+
+msgid "removing AppImage"
+msgstr "tekur AppImage burt"
+
+msgid "finding AppImage"
+msgstr "leitar eftir AppImage"
+
+msgid "starting AppImage"
+msgstr "byrjar AppImage"
+
+msgid "reading AppImage output"
+msgstr "lesur AppImage úrslit"
+
+msgid "running AppImage"
+msgstr "keyrir AppImage"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage endaði við einum villum."
+
+msgid ""
+"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming "
+"one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage "
+"files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+msgstr ""
+"Brúk: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Letur forritsbúðina upp. Eitt bólks-auðkenni, ella ein appstream:// leinkja "
+"ið nevnir eitt,\n"
+"letur síðuna hjá forritinum upp. Let .apk, .flatpakref, .flatpak "
+"ella .AppImage fílur\n"
+"upp fyri at hyggja at teimum til installatión.\n"
+"\n"
+"Møguleikar:\n"
+"  -h, --help           Vís hesa hjálpina\n"
+"  -V, --version        Vís útgávan\n"
+"      --show ID        Let síðuna hjá einum forriti\n"
+"      --install ID     Let ta síðuna og installera forritið\n"
+
+msgid "An installed AppImage ID is required."
+msgstr "Ein ID fyri eina installeraða AppImage krevst"
+
 msgid "This store shows one application at a time, so {list} was left closed."
 msgstr "Henda app-búðin vísir eitt forrit í senn, so {list} varð latið aftur."
 
-#, rust-format
 msgid "{word} is not an option this store has; --help lists the ones it does."
 msgstr ""
 "{word} er ikki ein møguleiki í hesi búðini; --help vísir teir møguleikarnar, "
 "sum eru tøkir."
 
-#, rust-format
 msgid ""
 "{flag} names an application and needs one after it, as in {flag} "
 "org.gimp.GIMP."
@@ -126,11 +217,9 @@ msgstr ""
 "{flag} nevnir eitt forrit og krevur eitt eftir sær, sum í {flag} "
 "org.gimp.GIMP."
 
-#, rust-format
 msgid "the server answered {status}"
 msgstr "ambætarin svaraði {status}"
 
-#, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "segði {type} í staðin fyri at senda eina mynd"
 
@@ -146,7 +235,6 @@ msgstr "skrivar myndir"
 msgid "publishing artwork"
 msgstr "gevur myndir út"
 
-#, rust-format
 msgid "Estimated download including dependencies: {size}"
 msgstr "Væntað niðurhøli íroknað treytir: {size}"
 
@@ -156,11 +244,9 @@ msgstr "Uppgávur"
 msgid "Loading catalogue"
 msgstr "Lesur katalog"
 
-#, rust-format
 msgid "Tasks · {title} · {percent}%"
 msgstr "Uppgávur · {title} · {percent}%"
 
-#, rust-format
 msgid "Tasks · {title}"
 msgstr "Uppgávur · {title}"
 
@@ -260,6 +346,9 @@ msgstr "Leið inn frá fílu"
 msgid "Review"
 msgstr "Yvirfara"
 
+msgid "Alpine packages, Flatpaks and AppImages"
+msgstr "Alpine pakkar, Flatpaks og AppImages"
+
 msgid "This AppStream link does not identify an application."
 msgstr "Hesin AppStream tunnin kennir ikki eitt forrit."
 
@@ -275,12 +364,14 @@ msgstr "Fílan kundi ikki opnast"
 msgid "Close"
 msgstr "Lutka"
 
-#, rust-format
 msgid "Install {name}?"
 msgstr "Leiða {name} inn?"
 
 msgid "Cancel"
 msgstr "Avlýs"
+
+msgid "Install for This User"
+msgstr "Installera til hendan brúkaran"
 
 msgid "Install"
 msgstr "Leiða inn"
@@ -304,14 +395,12 @@ msgid "Another change is running. Try opening the file again when it finishes."
 msgstr ""
 "Ein annar broyting er í gongd. Royn at opna fílu aftur tá ið hon er liðug."
 
-#, rust-format
 msgid "Installing {name}"
 msgstr "Seti {name}"
 
 msgid "Installing"
 msgstr "Leggur inn"
 
-#, rust-format
 msgid "{name} installed"
 msgstr "{name} sett"
 
@@ -321,17 +410,38 @@ msgstr "Endurskoðaði sett forrit"
 msgid "Finishing…"
 msgstr "Liðugtger…"
 
+msgid ""
+"\n"
+"\n"
+"The install may also add this runtime repository:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Innleggingin kann eisini leggja hetta goymslustaðið hjá koyritíðini "
+"afturat:\n"
+"{runtime}"
+
+msgid ""
+"\n"
+"\n"
+"The runtime repository could not be reviewed:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Ikki bar til at kanna goymslustaðið hjá koyritíðini:\n"
+"{runtime}"
+
 msgid "creating APK review directory"
 msgstr "ger eina mappu til kanning av APK"
 
 msgid "reading Alpine architecture"
 msgstr "lesur Alpine-arkitektur"
 
-#, rust-format
 msgid "This APK is built for {architecture}."
 msgstr "Hetta APK er bygt til {architecture}."
 
-#, rust-format
 msgid ""
 "Alpine package {version} ({architecture})\n"
 "Install for all users\n"
@@ -343,7 +453,6 @@ msgstr ""
 "\n"
 "{summary}"
 
-#, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
 "Install {location}\n"
@@ -357,30 +466,40 @@ msgstr ""
 "Innleggingin kann leggja hetta goymslustaðið afturat:\n"
 "{url}"
 
-#, rust-format
-msgid ""
-"\n"
-"\n"
-"The install may also add this runtime repository:\n"
-"{runtime}"
-msgstr ""
-"\n"
-"\n"
-"Innleggingin kann eisini leggja hetta goymslustaðið hjá koyritíðini "
-"afturat:\n"
-"{runtime}"
+msgid "creating Flatpak review directory"
+msgstr "ger Flatpak eftirkøcanar maptu"
 
-#, rust-format
+msgid ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"Install {location}"
+msgstr ""
+"Flatpak bunting {id}\n"
+"Grein {branch} ({architecture})\n"
+"Installera {location}"
+
 msgid ""
 "\n"
 "\n"
-"The runtime repository could not be reviewed:\n"
-"{runtime}"
+"The install may add this repository:\n"
+"{url}"
 msgstr ""
 "\n"
 "\n"
-"Ikki bar til at kanna goymslustaðið hjá koyritíðini:\n"
-"{runtime}"
+"Installasjónin kann leggja hetta savnið afturat:\n"
+"{url}"
+
+msgid ""
+"AppImage for {architecture} · {size}\n"
+"Install for this user"
+msgstr ""
+"AppImage til {architecture} · {size}\n"
+"Installera til hendan brúkaran"
+
+msgid ""
+"Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
+msgstr ""
+"Vel ein Alpine pakka, eina Flatpak tilvísan ella bunting, ella eina AppImage."
 
 msgid "Toggle Sidebar"
 msgstr "Skifta um hliðarlist"
@@ -419,7 +538,6 @@ msgstr "Nøkur søvn kundu ikki endurnýggjast. Úrslitini kunnu vera gomul."
 msgid "Retry"
 msgstr "Royn aftur"
 
-#, rust-format
 msgid ""
 "The preferences file could not be read, so the defaults are in use: {reason}"
 msgstr ""
@@ -433,7 +551,6 @@ msgid ""
 "This app is already installed or unavailable from the configured sources."
 msgstr "Hetta forrit er longu sett ella ikki til fáan frá innstøddu kjeldunum."
 
-#, rust-format
 msgid "No application named {name} is known to this catalogue."
 msgstr "Einki forrit við navninum {name} er kent í hesum kataloginum."
 
@@ -465,11 +582,9 @@ msgid "Search Results"
 msgstr "Leitiúrslit"
 
 # Matched against installed GNOME translation catalogs.
-#, rust-format
 msgid "Remove {name}?"
 msgstr "Skal {name} takast burtur?"
 
-#, rust-format
 msgid "Remove {name} from {source}? Other installed copies will be kept."
 msgstr ""
 "Skal {name} takast burtur úr {source}? Aðrar innlagdar útgávur verða "
@@ -483,29 +598,26 @@ msgid "Another change is still running."
 msgstr "Eitt annað broyting er framvegis í gongd."
 
 msgid "Add this Flatpak source for your user account before installing."
-msgstr "Legg hesa Flatpak-kelduna afturat tínum brúkarakonta, áðrenn tú setur inn."
+msgstr ""
+"Legg hesa Flatpak-kelduna afturat tínum brúkarakonta, áðrenn tú setur inn."
 
 msgid "Updating everything"
 msgstr "Dagførir alt"
 
-#, rust-format
 msgid "Packages: {reason}"
 msgstr "Pakkar: {reason}"
 
-#, rust-format
 msgid "System Flatpak: {reason}"
 msgstr "Flatpak í skipanini: {reason}"
 
 msgid "no flatpak applications to update"
 msgstr "eingi Flatpak-forrit at dagføra"
 
-#, rust-format
 msgid "{count} flatpak application updated"
 msgid_plural "{count} flatpak applications updated"
 msgstr[0] "{count} Flatpak-forrit dagført"
 msgstr[1] "{count} Flatpak-forrit dagførd"
 
-#, rust-format
 msgid "flatpak: {reason}"
 msgstr "flatpak: {reason}"
 
@@ -515,31 +627,24 @@ msgstr "Nokk annað er framvegis í gongd."
 msgid "Refreshing the catalogue"
 msgstr "Dagførir katalogið"
 
-#, rust-format
 msgid "Adding {url}"
 msgstr "Leggur {url} afturat"
 
-#, rust-format
 msgid "{words} · refresh the catalogue to see what it offers"
 msgstr "{words} · endurnýggja katalogið fyri at síggja úrvalið"
 
-#, rust-format
 msgid "{url} added to your own installation"
 msgstr "{url} lagt afturat tíni egnu innlegging"
 
-#, rust-format
 msgid "Removing {name}"
 msgstr "Tekur {name} burtur"
 
-#, rust-format
 msgid "{name} removed from your own installation"
 msgstr "{name} tikið burtur úr tíni egnu innlegging"
 
-#, rust-format
 msgid "Enabling {url}"
 msgstr "Ger {url} virkið"
 
-#, rust-format
 msgid "Disabling {url}"
 msgstr "Ger {url} óvirkið"
 
@@ -552,7 +657,6 @@ msgstr "Leinkja avritað"
 msgid "No launcher was found for this Alpine package."
 msgstr "Einki startari var funnin fyri hesa Alpine pakka."
 
-#, rust-format
 msgid ""
 "{apps} apps · {packages} packages · {installed} installed · {updates} "
 "updates\n"
@@ -562,7 +666,6 @@ msgstr ""
 "dagføringar\n"
 "{size} á diskinum"
 
-#, rust-format
 msgid "Catalog updated {date} at {time}"
 msgstr "Katalógur upprættaður {date} kl. {time}"
 
@@ -607,45 +710,38 @@ msgstr "Uppfæra"
 msgid "Removing"
 msgstr "Tekur burtur"
 
-#, rust-format
 msgid "Installing {name} for this user only"
 msgstr "Setur {name} inn bert fyri henda brúkaran"
 
-#, rust-format
 msgid "Updating {name}"
 msgstr "Dagførir {name}"
 
-#, rust-format
 msgid "Updating {name} for this user only"
 msgstr "Dagførir {name} bert fyri henda brúkaran"
 
-#, rust-format
 msgid "Removing {name} for this user only"
 msgstr "Tekur {name} burtur bert fyri henda brúkaran"
 
-#, rust-format
 msgid "{name} installed for this user only"
 msgstr "{name} sett inn bert fyri henda brúkaran"
 
-#, rust-format
 msgid "{name} updated"
 msgstr "{name} dagførd"
 
-#, rust-format
 msgid "{name} updated for this user only"
 msgstr "{name} dagførd bert fyri henda brúkaran"
 
-#, rust-format
 msgid "{name} removed"
 msgstr "{name} tikin burtur"
 
-#, rust-format
 msgid "{name} removed for this user only"
 msgstr "{name} tikin burtur bert fyri henda brúkaran"
 
-#, rust-format
 msgid "The catalogue could not be updated. {reason}"
 msgstr "Ikki bar til at dagføra katalogið. {reason}"
+
+msgid "AppImage Could Not Be Opened"
+msgstr "Kundi ikki lata AppImage upp"
 
 msgid ""
 "One place for applications and system tools, whether they come from apk "
@@ -756,6 +852,9 @@ msgstr "Onki forrit til rættis"
 msgid "Refresh the catalogue or check your repositories in Manage."
 msgstr "Upprætta katalóg ella kanna vørukjarnir í Stjórna."
 
+msgid "AppImages"
+msgstr "AppImages"
+
 msgid "Nothing installed yet"
 msgstr "Einki er sett upp enn"
 
@@ -763,6 +862,18 @@ msgid ""
 "Applications you install appear here, with the version that is on the "
 "machine."
 msgstr "Forritini, tú setur inn, síggjast her við útgávuni, sum er á telduni."
+
+msgid "Could not start the AppImage."
+msgstr "Kundi ikki byrja AppImage."
+
+msgid "Another change is running."
+msgstr "Ein aðra broyting er í gongd."
+
+msgid "Removing AppImage"
+msgstr "Strika AppImage"
+
+msgid "AppImage removed"
+msgstr "AppImage strikað"
 
 msgid "No Results Found"
 msgstr "Einki avkomið funnið"
@@ -790,25 +901,21 @@ msgstr "Kanna eftir uppfriðingum at byggja katalogn."
 msgid "Press the button below to build it."
 msgstr "Trýst á knøttin niðanfyri at byggja hann."
 
-#, rust-format
 msgid "{count} result"
 msgid_plural "{count} results"
 msgstr[0] "{count} úrslit"
 msgstr[1] "{count} úrslit"
 
-#, rust-format
 msgid "{count} installed app"
 msgid_plural "{count} installed apps"
 msgstr[0] "{count} innbygt forrit"
 msgstr[1] "{count} innbygd forrit"
 
-#, rust-format
 msgid "{count} update"
 msgid_plural "{count} updates"
 msgstr[0] "{count} uppfriðjan"
 msgstr[1] "{count} uppfriðjanir"
 
-#, rust-format
 msgid "Showing {shown} of {total}"
 msgstr "Vísir {shown} av {total}"
 
@@ -853,7 +960,6 @@ msgstr "Stýrt av UFlinux · virkið"
 msgid "Managed by UFlinux · off"
 msgstr "Stýrt av UFlinux · sløkt"
 
-#, rust-format
 msgid "{key} · {origin} · managed by the system"
 msgstr "{key} · {origin} · stýrt av skipanini"
 
@@ -887,22 +993,45 @@ msgstr "Ingar uppfriðingar staðfestar"
 msgid "Nothing to update"
 msgstr "Einki at uppfriða"
 
-#, rust-format
 msgid "{updates} · {size} to download"
 msgstr "{updates} · {size} at heinta"
 
-#, rust-format
 msgid "{base} · {sources} did not answer"
 msgstr "{base} · {sources} svaraðu ikki"
 
-#, rust-format
+msgid "updated"
+msgstr "dagført"
+
+msgid "unchanged"
+msgstr "óbroytt"
+
+msgid "from cache"
+msgstr "frá cache"
+
+msgid "failed"
+msgstr "miseydnaðist"
+
+msgid "skipped"
+msgstr "sprennt"
+
 msgid "{entries} entries · {updates} with an update · {size} read · {took}"
 msgstr "{entries} innsløg · {updates} við dagføring · {size} lisin · {took}"
+
+msgid ""
+"{entries} entries · {applications} applications · {utilities} system tools · "
+"{components} flatpak components · {installed} installed · {updates} with an "
+"update · catalogue {catalogue} · index {index} · {read} read · {took}"
+msgstr ""
+"{entries} innsløg · {applications} forrit · {utilities} tól í kerinum · "
+"{components} Flatpak-partar · {installed} sett · {updates} við dagføring · "
+"katalogur {catalogue} · skrávisari {index} · {read} lisin · {took}"
+
+msgid "{source} · {change} · {records} records · {size}"
+msgstr "{source} · {change} · {records} innsløg · {size}"
 
 msgid "Refresh failed"
 msgstr "Endurnýggjanin miseydnaðist"
 
-#, rust-format
 msgid ""
 "the refresh helper is not installed at {path}, so the catalogue cannot be "
 "rebuilt"
@@ -919,30 +1048,26 @@ msgstr "lesur endurnýggjarapport"
 msgid "waiting for the refresh helper"
 msgstr "bíðar eftir endurnýggingarhjálpini"
 
-#, rust-format
 msgid "the refresh helper exited with {status}"
 msgstr "endurnýggingarhjálpin endaði við {status}"
 
-#, rust-format
 msgid "{error}; the first 200 bytes were: {bytes}"
 msgstr "{error}; fyrstu 200 bytini vóru: {bytes}"
 
-#, rust-format
 msgid "version {version} · {size} to download · {origin}"
 msgstr "útgáva {version} · {size} at heinta · {origin}"
 
-#, rust-format
 msgid ""
 "version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
 "add to the download."
-msgstr "útgáva {version} · {size} fyri forritið · {origin} · {scope}. Koyrsluumhvørvi kunnu leggja afturat niðurhølinum."
+msgstr ""
+"útgáva {version} · {size} fyri forritið · {origin} · {scope}. "
+"Koyrsluumhvørvi kunnu leggja afturat niðurhølinum."
 
-#, rust-format
 msgid ""
 "version {installed} installed{installation} · {available} available · {size}"
 msgstr "útgáva {installed} innløgd{installation} · {available} tøk · {size}"
 
-#, rust-format
 msgid "version {installed} installed{installation} · {size} on disk"
 msgstr "útgáva {installed} innløgd{installation} · {size} á diskinum"
 
@@ -961,7 +1086,6 @@ msgstr "bert fyri henda brúkaran"
 msgid "Search applications"
 msgstr "Leita eftir forritum"
 
-#, rust-format
 msgid ""
 "cannot reach the privileged helper ({reason}), so nothing can be installed"
 msgstr ""
@@ -983,13 +1107,11 @@ msgstr "hjálpin gav ikki orsøk"
 msgid "no system flatpak applications to update"
 msgstr "eingin Flatpak-forrit í skipanini at dagføra"
 
-#, rust-format
 msgid "{count} system flatpak application updated"
 msgid_plural "{count} system flatpak applications updated"
 msgstr[0] "{count} Flatpak-forrit í skipanini dagført"
 msgstr[1] "{count} Flatpak-forrit í skipanini dagførd"
 
-#, rust-format
 msgid ""
 "{bus} is not on the system bus: install uflinux-software-system to make "
 "changes"
@@ -999,6 +1121,19 @@ msgstr ""
 
 msgid "the authentication was declined, so nothing was changed"
 msgstr "váttanin varð havnað, so einki varð broytt"
+
+msgid "Catalogue unavailable"
+msgstr "Katalogur ikki tøkur"
+
+msgid "{count} copy to update"
+msgid_plural "{count} copies to update"
+msgstr[0] "{count} avrit skal dagførast"
+msgstr[1] "{count} avrit skulu dagførast"
+
+msgid "{count} installed copy"
+msgid_plural "{count} installed copies"
+msgstr[0] "{"
+msgstr[1] "c"
 
 msgid "running apk"
 msgstr "koyrir apk"
@@ -1011,6 +1146,9 @@ msgstr "lesur fíluupplýsingar"
 
 msgid "creating package snapshot"
 msgstr "ger avtrykk av pakkunum"
+
+msgid "There is not enough space to stage this package."
+msgstr "Ikki er nóg mikið av plássi at leggja hesan pakkan."
 
 msgid "reading package bytes"
 msgstr "lesur pakkabytes"
@@ -1060,7 +1198,6 @@ msgstr "Henda atgerð er ikki heimilað fyri verandi session."
 msgid "Another transaction is still running."
 msgstr "Ein onnur transaktión er framvegis í gongd."
 
-#, rust-format
 msgid "No such {what}."
 msgstr "Ókent {what}."
 
@@ -1088,10 +1225,21 @@ msgstr "Ókend innbygd Flatpak-kelda."
 
 msgid ""
 "The personal Flatpak source is disabled or differs from the shipped source."
-msgstr "Persónliga Flatpak-keldan er óvirkin ella er øðrvísi enn keldan, sum fylgir við."
+msgstr ""
+"Persónliga Flatpak-keldan er óvirkin ella er øðrvísi enn keldan, sum fylgir "
+"við."
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "Flatpak-vísingin brúkar eina goymslu-URL, sum ikki verður undirstudd."
+
+msgid "This Flatpak bundle is built for a different architecture."
+msgstr "Hesin Flatpak-bunturin er bygdir til eina aðra arkitektur."
+
+msgid "The Flatpak bundle uses an unsupported repository URL."
+msgstr "Flatpak-bunturin nýtir eina ikki undirstudda URL til savn."
+
+msgid "The Flatpak bundle has no application ID."
+msgstr "Flatpak-bunturin hevur eina forrits-ID."
 
 msgid "software cache"
 msgstr "forritsmillumgoymsla"
@@ -1241,179 +1389,11 @@ msgstr "pakkar"
 msgid "repositories"
 msgstr "uppsjóttir"
 
-msgid "creating private package directory"
-msgstr "ger privat pakku-mappu"
-
-msgid "The package changed after review."
-msgstr "Pakkin broyttist eftir gjøgnumgongd."
-
-msgid "Choose a valid Type 2 AppImage."
-msgstr "Vel eitt giltugt Type 2 AppImage."
-
-msgid "This AppImage is built for a different architecture."
-msgstr "Hesin AppImage er bygdur til eina aðra arkitektur."
-
-msgid "reading AppImage size"
-msgstr "lesur AppImage stødd"
-
-msgid "reading AppImage header"
-msgstr "lesur AppImage høvuð"
-
-msgid "creating AppImage directory"
-msgstr "ger AppImage-mappu"
-
-msgid "creating AppImage review directory"
-msgstr "ger gjøgnumgongdu-mappu fyri AppImage"
-
-msgid "reading AppImage contents"
-msgstr "lesur AppImage innihald"
-
-msgid "This AppImage has no AppRun entry point."
-msgstr "Hesin AppImage hevur ikki AppRun inngongdar punkt."
-
-msgid "installing AppImage"
-msgstr "installera AppImage"
-
-msgid "removing AppImage"
-msgstr "tekur AppImage burt"
-
-msgid "finding AppImage"
-msgstr "leitar eftir AppImage"
-
-msgid "starting AppImage"
-msgstr "byrjar AppImage"
-
-msgid "reading AppImage output"
-msgstr "lesur AppImage úrslit"
-
-msgid "running AppImage"
-msgstr "keyrir AppImage"
-
-msgid "The AppImage exited with an error."
-msgstr "AppImage endaði við einum villum."
-
 msgid ""
-"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
-"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
-"to review them for installation.\n"
-"\n"
-"Options:\n"
-"  -h, --help           Show this help\n"
-"  -V, --version        Show the version\n"
-"      --show ID        Open the page of one application\n"
-"      --install ID     Open that page and install the application\n"
+"First release: browsing and search over apk repositories and flatpak "
+"remotes, install, remove and update through a polkit-authorized helper, an "
+"updates page, and a choice of source per application."
 msgstr ""
-"Brúk: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Letur forritsbúðina upp. Eitt bólks-auðkenni, ella ein appstream:// leinkja ið nevnir eitt,\n"
-"letur síðuna hjá forritinum upp. Let .apk, .flatpakref, .flatpak ella .AppImage fílur\n"
-"upp fyri at hyggja at teimum til installatión.\n"
-"\n"
-"Møguleikar:\n"
-"  -h, --help           Vís hesa hjálpina\n"
-"  -V, --version        Vís útgávan\n"
-"      --show ID        Let síðuna hjá einum forriti\n"
-"      --install ID     Let ta síðuna og installera forritið\n"
-
-msgid "An installed AppImage ID is required."
-msgstr "Ein ID fyri eina installeraða AppImage krevst"
-
-msgid "Alpine packages, Flatpaks and AppImages"
-msgstr "Alpine pakkar, Flatpaks og AppImages"
-
-msgid "Install for This User"
-msgstr "Installera til hendan brúkaran"
-
-msgid "creating Flatpak review directory"
-msgstr "ger Flatpak eftirkøcanar maptu"
-
-#, rust-format
-msgid ""
-"Flatpak bundle {id}\n"
-"Branch {branch} ({architecture})\n"
-"Install {location}"
-msgstr ""
-"Flatpak bunting {id}\n"
-"Grein {branch} ({architecture})\n"
-"Installera {location}"
-
-#, rust-format
-msgid ""
-"\n"
-"\n"
-"The install may add this repository:\n"
-"{url}"
-msgstr ""
-"\n"
-"\n"
-"Installasjónin kann leggja hetta savnið afturat:\n"
-"{url}"
-
-#, rust-format
-msgid ""
-"AppImage for {architecture} · {size}\n"
-"Install for this user"
-msgstr ""
-"AppImage til {architecture} · {size}\n"
-"Installera til hendan brúkaran"
-
-msgid "Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
-msgstr "Vel ein Alpine pakka, eina Flatpak tilvísan ella bunting, ella eina AppImage."
-
-msgid "AppImage Could Not Be Opened"
-msgstr "Kundi ikki lata AppImage upp"
-
-msgid "AppImages"
-msgstr "AppImages"
-
-msgid "Could not start the AppImage."
-msgstr "Kundi ikki byrja AppImage."
-
-msgid "Another change is running."
-msgstr "Ein aðra broyting er í gongd."
-
-msgid "Removing AppImage"
-msgstr "Strika AppImage"
-
-msgid "AppImage removed"
-msgstr "AppImage strikað"
-
-msgid "There is not enough space to stage this package."
-msgstr "Ikki er nóg mikið av plássi at leggja hesan pakkan."
-
-msgid "This Flatpak bundle is built for a different architecture."
-msgstr "Hesin Flatpak-bunturin er bygdir til eina aðra arkitektur."
-
-msgid "The Flatpak bundle uses an unsupported repository URL."
-msgstr "Flatpak-bunturin nýtir eina ikki undirstudda URL til savn."
-
-msgid "The Flatpak bundle has no application ID."
-msgstr "Flatpak-bunturin hevur eina forrits-ID."
-
-msgid "updated"
-msgstr "dagført"
-
-msgid "unchanged"
-msgstr "óbroytt"
-
-msgid "from cache"
-msgstr "frá cache"
-
-msgid "failed"
-msgstr "miseydnaðist"
-
-msgid "skipped"
-msgstr "sprennt"
-
-#, rust-format
-msgid "{entries} entries · {applications} applications · {utilities} system tools · {components} flatpak components · {installed} installed · {updates} with an update · catalogue {catalogue} · index {index} · {read} read · {took}"
-msgstr "{entries} innsløg · {applications} forrit · {utilities} tól í kerinum · {components} Flatpak-partar · {installed} sett · {updates} við dagføring · katalogur {catalogue} · skrávisari {index} · {read} lisin · {took}"
-
-#, rust-format
-msgid "{source} · {change} · {records} records · {size}"
-msgstr "{source} · {change} · {records} innsløg · {size}"
-
-msgid "First release: browsing and search over apk repositories and flatpak remotes, install, remove and update through a polkit-authorized helper, an updates page, and a choice of source per application."
-msgstr "Fyrsta útgáva: leita og granska í apk-veitum og flatpak fjarleiðum, seta inn, taka burtur og uppføra gjøgnum ein polkit-góðkendan hjálpara, ei uppføringarsíða, og val av uppsjótti fyri hvørt forrit."
+"Fyrsta útgáva: leita og granska í apk-veitum og flatpak fjarleiðum, seta "
+"inn, taka burtur og uppføra gjøgnum ein polkit-góðkendan hjálpara, ei "
+"uppføringarsíða, og val av uppsjótti fyri hvørt forrit."

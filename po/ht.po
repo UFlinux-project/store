@@ -15,6 +15,16 @@ msgstr ""
 msgid "Reading Flatpak sources"
 msgstr "li referans Flatpak la"
 
+msgid "1 update is available"
+msgstr "Gen 1 mizajou disponib"
+
+msgid "{count} update is available"
+msgid_plural "{count} updates are available"
+msgstr[0] "{count} aktualizasyon disponib"
+
+msgid "Software updates"
+msgstr "Mizajou lojisyèl"
+
 msgid "Building the search index"
 msgstr "endeks rechèch"
 
@@ -93,6 +103,12 @@ msgstr "Demann fichye enstalasyon an envalid."
 msgid "The Flatpak reference changed after review."
 msgstr "Referans Flatpak la te chanje apre revizyon an."
 
+msgid "creating private package directory"
+msgstr "kreye dosye prive pakè a"
+
+msgid "The package changed after review."
+msgstr "Pakè a chanje apre verifikasyon."
+
 msgid "Alpine could not verify the package signature."
 msgstr "Alpine pa t kapab verifye siyati pake a."
 
@@ -105,17 +121,91 @@ msgstr ""
 msgid "The store's worker stopped while the job was running."
 msgstr "Travayè Boutik la kanpe pandan travay la t ap kouri."
 
-#, rust-format
+msgid "Choose a valid Type 2 AppImage."
+msgstr "Chwazi yon AppImage Tip 2 valab."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "AppImage sa a bati pou yon lòt achitekti."
+
+msgid "reading AppImage size"
+msgstr "li gwosè AppImage"
+
+msgid "reading AppImage header"
+msgstr "li tèt AppImage"
+
+msgid "creating AppImage directory"
+msgstr "kreye dosye AppImage"
+
+msgid "creating AppImage review directory"
+msgstr "kreye dosye verifikasyon AppImage"
+
+msgid "reading AppImage contents"
+msgstr "li kontni AppImage"
+
+msgid "This AppImage has no AppRun entry point."
+msgstr "AppImage sa a pa gen pwen antre AppRun."
+
+msgid "installing AppImage"
+msgstr "ap enstale AppImage"
+
+msgid "removing AppImage"
+msgstr "ap retire AppImage"
+
+msgid "finding AppImage"
+msgstr "ap chèche AppImage"
+
+msgid "starting AppImage"
+msgstr "ap demare AppImage"
+
+msgid "reading AppImage output"
+msgstr "li sòti AppImage"
+
+msgid "running AppImage"
+msgstr "ap egzekite AppImage"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage la fini ak yon erè."
+
+msgid ""
+"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming "
+"one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage "
+"files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+msgstr ""
+"Itilizasyon: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Li louvri magazen lojisyèl an. Yon id konpozan, oswa yon lyen appstream:// "
+"ki nonmen youn,\n"
+"louvri paj aplikasyon sa a. Louvri fichye .apk, .flatpakref, .flatpak "
+"oswa .AppImage\n"
+"pou egzaminen yo pou enstalasyon.\n"
+"\n"
+"Opsyon:\n"
+"  -h, --help           Montre èd sa a\n"
+"  -V, --version        Montre vèsyon an\n"
+"      --show ID        Louvri paj yon aplikasyon\n"
+"      --install ID     Louvri paj sa a epi enstale aplikasyon an\n"
+
+msgid "An installed AppImage ID is required."
+msgstr "Yon ID yon AppImage enstale obligatwa"
+
 msgid "This store shows one application at a time, so {list} was left closed."
 msgstr ""
 "Boutik sa a montre yon aplikasyon alafwa, se poutèt sa {list} rete fèmen."
 
-#, rust-format
 msgid "{word} is not an option this store has; --help lists the ones it does."
 msgstr ""
 "{word} pa yon opsyon boutik sa a genyen; --help bay lis sa li genyen yo."
 
-#, rust-format
 msgid ""
 "{flag} names an application and needs one after it, as in {flag} "
 "org.gimp.GIMP."
@@ -123,11 +213,9 @@ msgstr ""
 "{flag} bay non yon aplikasyon epi li bezwen youn apre li, tankou {flag} "
 "org.gimp.GIMP."
 
-#, rust-format
 msgid "the server answered {status}"
 msgstr "sèvè a reponn {status}"
 
-#, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "te di {type} olye li voye yon imaj"
 
@@ -143,7 +231,6 @@ msgstr "ekri imaj yo"
 msgid "publishing artwork"
 msgstr "pibliye imaj yo"
 
-#, rust-format
 msgid "Estimated download including dependencies: {size}"
 msgstr "Telechajman estimativ ki gen depandans yo: {size}"
 
@@ -153,11 +240,9 @@ msgstr "Tas"
 msgid "Loading catalogue"
 msgstr "Chaje katoloj la"
 
-#, rust-format
 msgid "Tasks · {title} · {percent}%"
 msgstr "Tas · {title} · {percent}%"
 
-#, rust-format
 msgid "Tasks · {title}"
 msgstr "Tas · {title}"
 
@@ -257,6 +342,9 @@ msgstr "Enstale soti nan yon fichye"
 msgid "Review"
 msgstr "Revize"
 
+msgid "Alpine packages, Flatpaks and AppImages"
+msgstr "Pake Alpine, Flatpak ak AppImage"
+
 msgid "This AppStream link does not identify an application."
 msgstr "Lyen AppStream sa a pa idantifye yon aplikasyon."
 
@@ -272,12 +360,14 @@ msgstr "Nou pa t kapab louvri fichye a"
 msgid "Close"
 msgstr "Fèmen"
 
-#, rust-format
 msgid "Install {name}?"
 msgstr "Enstale {name}?"
 
 msgid "Cancel"
 msgstr "Anile"
+
+msgid "Install for This User"
+msgstr "Enstale pou itilizatè sa a"
 
 msgid "Install"
 msgstr "Enstale"
@@ -300,14 +390,12 @@ msgstr "Enstale Pake ki pa verifye"
 msgid "Another change is running. Try opening the file again when it finishes."
 msgstr "Yon lòt chanjman ap kouri. Eseye louvri fichye a ankò lè li fini."
 
-#, rust-format
 msgid "Installing {name}"
 msgstr "N ap enstale {name}"
 
 msgid "Installing"
 msgstr "Enstalasyon"
 
-#, rust-format
 msgid "{name} installed"
 msgstr "{name} enstale"
 
@@ -317,17 +405,37 @@ msgstr "Ranfrachi aplikasyon ki enstale yo"
 msgid "Finishing…"
 msgstr "Fini…"
 
+msgid ""
+"\n"
+"\n"
+"The install may also add this runtime repository:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Enstalasyon an ka ajoute depo runtime sa a tou:\n"
+"{runtime}"
+
+msgid ""
+"\n"
+"\n"
+"The runtime repository could not be reviewed:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Nou pa t kapab revize depo runtime la:\n"
+"{runtime}"
+
 msgid "creating APK review directory"
 msgstr "kreye dosye revizyon APK la"
 
 msgid "reading Alpine architecture"
 msgstr "li achitekti Alpine a"
 
-#, rust-format
 msgid "This APK is built for {architecture}."
 msgstr "APK sa a fèt pou achitekti {architecture}."
 
-#, rust-format
 msgid ""
 "Alpine package {version} ({architecture})\n"
 "Install for all users\n"
@@ -339,7 +447,6 @@ msgstr ""
 "\n"
 "{summary}"
 
-#, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
 "Install {location}\n"
@@ -353,29 +460,40 @@ msgstr ""
 "Enstalasyon an ka ajoute depo sa a:\n"
 "{url}"
 
-#, rust-format
-msgid ""
-"\n"
-"\n"
-"The install may also add this runtime repository:\n"
-"{runtime}"
-msgstr ""
-"\n"
-"\n"
-"Enstalasyon an ka ajoute depo runtime sa a tou:\n"
-"{runtime}"
+msgid "creating Flatpak review directory"
+msgstr "ap kreye repwotwa revizyon Flatpak"
 
-#, rust-format
+msgid ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"Install {location}"
+msgstr ""
+"Chaj Flatpak {id}\n"
+"Branch {branch} ({architecture})\n"
+"Enstale {location}"
+
 msgid ""
 "\n"
 "\n"
-"The runtime repository could not be reviewed:\n"
-"{runtime}"
+"The install may add this repository:\n"
+"{url}"
 msgstr ""
 "\n"
 "\n"
-"Nou pa t kapab revize depo runtime la:\n"
-"{runtime}"
+"Enstalasyon an ka ajoute depo sa a:\n"
+"{url}"
+
+msgid ""
+"AppImage for {architecture} · {size}\n"
+"Install for this user"
+msgstr ""
+"AppImage pou {architecture} · {size}\n"
+"Enstale pou itilizatè sa a"
+
+msgid ""
+"Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
+msgstr ""
+"Chwazi yon pake Alpine, yon referans oswa chaj Flatpak, oswa yon AppImage."
 
 msgid "Toggle Sidebar"
 msgstr "Baklaj Barlatè"
@@ -413,7 +531,6 @@ msgstr "Gen kèk depo ki pa t ka ranfrèch. Rezilta yo ka pa ajou."
 msgid "Retry"
 msgstr "Eseye ankò"
 
-#, rust-format
 msgid ""
 "The preferences file could not be read, so the defaults are in use: {reason}"
 msgstr ""
@@ -429,7 +546,6 @@ msgstr ""
 "Aplikasyon sa a deja enstale oswa li pa disponib soti nan sous ki konfigire "
 "yo."
 
-#, rust-format
 msgid "No application named {name} is known to this catalogue."
 msgstr "Katalòg sa a pa konnen okenn aplikasyon ki rele {name}."
 
@@ -460,11 +576,9 @@ msgstr "Chèche aplikasyon"
 msgid "Search Results"
 msgstr "Rezilta Rechèch"
 
-#, rust-format
 msgid "Remove {name}?"
 msgstr "Retire {name}?"
 
-#, rust-format
 msgid "Remove {name} from {source}? Other installed copies will be kept."
 msgstr "Retire {name} nan {source}? Lòt kopi ki enstale yo ap rete."
 
@@ -480,23 +594,19 @@ msgstr "Ajoute sous Flatpak sa a pou kont itilizatè ou an anvan ou enstale."
 msgid "Updating everything"
 msgstr "N ap mete tout bagay ajou"
 
-#, rust-format
 msgid "Packages: {reason}"
 msgstr "Pakè yo: {reason}"
 
-#, rust-format
 msgid "System Flatpak: {reason}"
 msgstr "Flatpak sistèm nan: {reason}"
 
 msgid "no flatpak applications to update"
 msgstr "pa gen aplikasyon Flatpak pou mete ajou"
 
-#, rust-format
 msgid "{count} flatpak application updated"
 msgid_plural "{count} flatpak applications updated"
 msgstr[0] "{count} aplikasyon Flatpak mete ajou"
 
-#, rust-format
 msgid "flatpak: {reason}"
 msgstr "flatpak: {reason}"
 
@@ -506,31 +616,24 @@ msgstr "Yon lòt bagay ap toujou kouri."
 msgid "Refreshing the catalogue"
 msgstr "N ap rafrechi katalog la"
 
-#, rust-format
 msgid "Adding {url}"
 msgstr "Ajoute {url}"
 
-#, rust-format
 msgid "{words} · refresh the catalogue to see what it offers"
 msgstr "{words} · rafrechi katalòg la pou wè sa li ofri"
 
-#, rust-format
 msgid "{url} added to your own installation"
 msgstr "{url} ajoute nan enstalasyon pa ou"
 
-#, rust-format
 msgid "Removing {name}"
 msgstr "Retire {name}"
 
-#, rust-format
 msgid "{name} removed from your own installation"
 msgstr "{name} retire nan enstalasyon pa ou"
 
-#, rust-format
 msgid "Enabling {url}"
 msgstr "N ap aktive {url}"
 
-#, rust-format
 msgid "Disabling {url}"
 msgstr "N ap dezaktive {url}"
 
@@ -543,7 +646,6 @@ msgstr "Lyen an kopye"
 msgid "No launcher was found for this Alpine package."
 msgstr "Pa t jwenn okenn lansè pou pake Alpine sa a."
 
-#, rust-format
 msgid ""
 "{apps} apps · {packages} packages · {installed} installed · {updates} "
 "updates\n"
@@ -553,7 +655,6 @@ msgstr ""
 "mizajou\n"
 "{size} sou disk"
 
-#, rust-format
 msgid "Catalog updated {date} at {time}"
 msgstr "Mizajou katalog la {date} a {time}"
 
@@ -596,45 +697,38 @@ msgstr "Mizajou"
 msgid "Removing"
 msgstr "N ap retire"
 
-#, rust-format
 msgid "Installing {name} for this user only"
 msgstr "N ap enstale {name} pou itilizatè sa a sèlman"
 
-#, rust-format
 msgid "Updating {name}"
 msgstr "N ap mete {name} ajou"
 
-#, rust-format
 msgid "Updating {name} for this user only"
 msgstr "N ap mete {name} ajou pou itilizatè sa a sèlman"
 
-#, rust-format
 msgid "Removing {name} for this user only"
 msgstr "N ap retire {name} pou itilizatè sa a sèlman"
 
-#, rust-format
 msgid "{name} installed for this user only"
 msgstr "{name} enstale pou itilizatè sa a sèlman"
 
-#, rust-format
 msgid "{name} updated"
 msgstr "{name} mete ajou"
 
-#, rust-format
 msgid "{name} updated for this user only"
 msgstr "{name} mete ajou pou itilizatè sa a sèlman"
 
-#, rust-format
 msgid "{name} removed"
 msgstr "{name} retire"
 
-#, rust-format
 msgid "{name} removed for this user only"
 msgstr "{name} retire pou itilizatè sa a sèlman"
 
-#, rust-format
 msgid "The catalogue could not be updated. {reason}"
 msgstr "Nou pa t kapab mete katalòg la ajou. {reason}"
+
+msgid "AppImage Could Not Be Opened"
+msgstr "Pa t ka ouvri AppImage la"
 
 msgid ""
 "One place for applications and system tools, whether they come from apk "
@@ -743,6 +837,9 @@ msgstr "Pa gen aplikasyon ki disponib"
 msgid "Refresh the catalogue or check your repositories in Manage."
 msgstr "Ranouvle katalòg la oswa tcheke depò yo nan Jere a."
 
+msgid "AppImages"
+msgstr "AppImage"
+
 msgid "Nothing installed yet"
 msgstr "Anyen poko enstale"
 
@@ -750,6 +847,18 @@ msgid ""
 "Applications you install appear here, with the version that is on the "
 "machine."
 msgstr "Aplikasyon ou enstale yo parèt isit la, ak vèsyon ki sou machin nan."
+
+msgid "Could not start the AppImage."
+msgstr "Pa t ka demare AppImage la."
+
+msgid "Another change is running."
+msgstr "Yon lòt chanjman ap fèt."
+
+msgid "Removing AppImage"
+msgstr "Ap retire AppImage"
+
+msgid "AppImage removed"
+msgstr "AppImage retire"
 
 msgid "No Results Found"
 msgstr "Pa jwenn okenn rezilta"
@@ -776,22 +885,18 @@ msgstr "Tcheke mizajou yo pou bati katalòg la."
 msgid "Press the button below to build it."
 msgstr "Peze bouton ki anba a pou bati katalòg la."
 
-#, rust-format
 msgid "{count} result"
 msgid_plural "{count} results"
 msgstr[0] "{count} rezilta"
 
-#, rust-format
 msgid "{count} installed app"
 msgid_plural "{count} installed apps"
 msgstr[0] "{count} aplikasyon ki enstale"
 
-#, rust-format
 msgid "{count} update"
 msgid_plural "{count} updates"
 msgstr[0] "{count} maj"
 
-#, rust-format
 msgid "Showing {shown} of {total}"
 msgstr "N ap montre {shown} sou {total}"
 
@@ -835,7 +940,6 @@ msgstr "Jere pa UFlinux · aktive"
 msgid "Managed by UFlinux · off"
 msgstr "Jere pa UFlinux · dezaktive"
 
-#, rust-format
 msgid "{key} · {origin} · managed by the system"
 msgstr "{key} · {origin} · jere pa sistèm nan"
 
@@ -869,22 +973,45 @@ msgstr "Pa gen okenn mete ajou ki konfime"
 msgid "Nothing to update"
 msgstr "Pa gen anyen pou mete ajou"
 
-#, rust-format
 msgid "{updates} · {size} to download"
 msgstr "{updates} · {size} pou telechaje"
 
-#, rust-format
 msgid "{base} · {sources} did not answer"
 msgstr "{base} · {sources} pa t reponn"
 
-#, rust-format
+msgid "updated"
+msgstr "mete ajou"
+
+msgid "unchanged"
+msgstr "san chanjman"
+
+msgid "from cache"
+msgstr "nan sitach"
+
+msgid "failed"
+msgstr "echwe"
+
+msgid "skipped"
+msgstr "sote"
+
 msgid "{entries} entries · {updates} with an update · {size} read · {took}"
 msgstr "{entries} antre · {updates} ak mizajou · {size} li · {took}"
+
+msgid ""
+"{entries} entries · {applications} applications · {utilities} system tools · "
+"{components} flatpak components · {installed} installed · {updates} with an "
+"update · catalogue {catalogue} · index {index} · {read} read · {took}"
+msgstr ""
+"{entries} antre · {applications} aplikasyon · {utilities} zouti sistèm · "
+"{components} konpozan Flatpak · {installed} enstale · {updates} ak mizajou · "
+"katalog {catalogue} · endèks {index} · {read} li · {took}"
+
+msgid "{source} · {change} · {records} records · {size}"
+msgstr "{source} · {change} · {records} antre · {size}"
 
 msgid "Refresh failed"
 msgstr "Ranfrèchman echwe"
 
-#, rust-format
 msgid ""
 "the refresh helper is not installed at {path}, so the catalogue cannot be "
 "rebuilt"
@@ -901,31 +1028,27 @@ msgstr "li rapò rafrechisman an"
 msgid "waiting for the refresh helper"
 msgstr "tann zouti rafrechisman an"
 
-#, rust-format
 msgid "the refresh helper exited with {status}"
 msgstr "zouti rafrechisman an soti ak {status}"
 
-#, rust-format
 msgid "{error}; the first 200 bytes were: {bytes}"
 msgstr "{error}; premye 200 byte yo se: {bytes}"
 
-#, rust-format
 msgid "version {version} · {size} to download · {origin}"
 msgstr "vèsyon {version} · {size} pou telechaje · {origin}"
 
-#, rust-format
 msgid ""
 "version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
 "add to the download."
-msgstr "vèsyon {version} · {size} pou aplikasyon an · {origin} · {scope}. Anvironnman egzekisyon yo ka ajoute ak telechajman an."
+msgstr ""
+"vèsyon {version} · {size} pou aplikasyon an · {origin} · {scope}. "
+"Anvironnman egzekisyon yo ka ajoute ak telechajman an."
 
-#, rust-format
 msgid ""
 "version {installed} installed{installation} · {available} available · {size}"
 msgstr ""
 "vèsyon {installed} enstale{installation} · {available} disponib · {size}"
 
-#, rust-format
 msgid "version {installed} installed{installation} · {size} on disk"
 msgstr "vèsyon {installed} enstale{installation} · {size} sou disk"
 
@@ -944,7 +1067,6 @@ msgstr "pou itilizatè sa a sèlman"
 msgid "Search applications"
 msgstr "Chèche aplikasyon"
 
-#, rust-format
 msgid ""
 "cannot reach the privileged helper ({reason}), so nothing can be installed"
 msgstr ""
@@ -966,12 +1088,10 @@ msgstr "zouti a pa t bay okenn rezon"
 msgid "no system flatpak applications to update"
 msgstr "pa gen aplikasyon Flatpak sistèm pou mete ajou"
 
-#, rust-format
 msgid "{count} system flatpak application updated"
 msgid_plural "{count} system flatpak applications updated"
 msgstr[0] "{count} aplikasyon Flatpak sistèm mete ajou"
 
-#, rust-format
 msgid ""
 "{bus} is not on the system bus: install uflinux-software-system to make "
 "changes"
@@ -980,6 +1100,17 @@ msgstr ""
 
 msgid "the authentication was declined, so nothing was changed"
 msgstr "yo refize otantifikasyon an, konsa yo pa t chanje anyen"
+
+msgid "Catalogue unavailable"
+msgstr "Katalog la pa disponib"
+
+msgid "{count} copy to update"
+msgid_plural "{count} copies to update"
+msgstr[0] "{count} kopi pou mete ajou"
+
+msgid "{count} installed copy"
+msgid_plural "{count} installed copies"
+msgstr[0] "{count} kopi enstale"
 
 msgid "running apk"
 msgstr "egzekite apk"
@@ -992,6 +1123,9 @@ msgstr "li enfòmasyon fichye a"
 
 msgid "creating package snapshot"
 msgstr "kreye enstantane pake a"
+
+msgid "There is not enough space to stage this package."
+msgstr "Pa gen espas ase pou prepare pake sa a."
 
 msgid "reading package bytes"
 msgstr "li bit pake yo"
@@ -1041,7 +1175,6 @@ msgstr "Operasyon sa a pa otorize pou sesyon aktyèl la."
 msgid "Another transaction is still running."
 msgstr "Yon lòt chanjman ap toujou kouri."
 
-#, rust-format
 msgid "No such {what}."
 msgstr "Pa gen okenn {what} konsa."
 
@@ -1073,6 +1206,15 @@ msgstr "Sous Flatpak pèsonèl la bloke oswa li diferan de sous ki te livere a."
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "Referans Flatpak la itilize yon URL depozitwa ki pa sipòte."
+
+msgid "This Flatpak bundle is built for a different architecture."
+msgstr "Chaj Flatpak sa a fèt pou yon lòt achitekti."
+
+msgid "The Flatpak bundle uses an unsupported repository URL."
+msgstr "Chaj Flatpak sa a itilize yon URL depo ki pa sipòte."
+
+msgid "The Flatpak bundle has no application ID."
+msgstr "Chaj Flatpak sa a pa gen yon ID aplikasyon."
 
 msgid "software cache"
 msgstr "kach lojisyèl"
@@ -1221,179 +1363,11 @@ msgstr "pakè"
 msgid "repositories"
 msgstr "depò"
 
-msgid "creating private package directory"
-msgstr "kreye dosye prive pakè a"
-
-msgid "The package changed after review."
-msgstr "Pakè a chanje apre verifikasyon."
-
-msgid "Choose a valid Type 2 AppImage."
-msgstr "Chwazi yon AppImage Tip 2 valab."
-
-msgid "This AppImage is built for a different architecture."
-msgstr "AppImage sa a bati pou yon lòt achitekti."
-
-msgid "reading AppImage size"
-msgstr "li gwosè AppImage"
-
-msgid "reading AppImage header"
-msgstr "li tèt AppImage"
-
-msgid "creating AppImage directory"
-msgstr "kreye dosye AppImage"
-
-msgid "creating AppImage review directory"
-msgstr "kreye dosye verifikasyon AppImage"
-
-msgid "reading AppImage contents"
-msgstr "li kontni AppImage"
-
-msgid "This AppImage has no AppRun entry point."
-msgstr "AppImage sa a pa gen pwen antre AppRun."
-
-msgid "installing AppImage"
-msgstr "ap enstale AppImage"
-
-msgid "removing AppImage"
-msgstr "ap retire AppImage"
-
-msgid "finding AppImage"
-msgstr "ap chèche AppImage"
-
-msgid "starting AppImage"
-msgstr "ap demare AppImage"
-
-msgid "reading AppImage output"
-msgstr "li sòti AppImage"
-
-msgid "running AppImage"
-msgstr "ap egzekite AppImage"
-
-msgid "The AppImage exited with an error."
-msgstr "AppImage la fini ak yon erè."
-
 msgid ""
-"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
-"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
-"to review them for installation.\n"
-"\n"
-"Options:\n"
-"  -h, --help           Show this help\n"
-"  -V, --version        Show the version\n"
-"      --show ID        Open the page of one application\n"
-"      --install ID     Open that page and install the application\n"
+"First release: browsing and search over apk repositories and flatpak "
+"remotes, install, remove and update through a polkit-authorized helper, an "
+"updates page, and a choice of source per application."
 msgstr ""
-"Itilizasyon: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Li louvri magazen lojisyèl an. Yon id konpozan, oswa yon lyen appstream:// ki nonmen youn,\n"
-"louvri paj aplikasyon sa a. Louvri fichye .apk, .flatpakref, .flatpak oswa .AppImage\n"
-"pou egzaminen yo pou enstalasyon.\n"
-"\n"
-"Opsyon:\n"
-"  -h, --help           Montre èd sa a\n"
-"  -V, --version        Montre vèsyon an\n"
-"      --show ID        Louvri paj yon aplikasyon\n"
-"      --install ID     Louvri paj sa a epi enstale aplikasyon an\n"
-
-msgid "An installed AppImage ID is required."
-msgstr "Yon ID yon AppImage enstale obligatwa"
-
-msgid "Alpine packages, Flatpaks and AppImages"
-msgstr "Pake Alpine, Flatpak ak AppImage"
-
-msgid "Install for This User"
-msgstr "Enstale pou itilizatè sa a"
-
-msgid "creating Flatpak review directory"
-msgstr "ap kreye repwotwa revizyon Flatpak"
-
-#, rust-format
-msgid ""
-"Flatpak bundle {id}\n"
-"Branch {branch} ({architecture})\n"
-"Install {location}"
-msgstr ""
-"Chaj Flatpak {id}\n"
-"Branch {branch} ({architecture})\n"
-"Enstale {location}"
-
-#, rust-format
-msgid ""
-"\n"
-"\n"
-"The install may add this repository:\n"
-"{url}"
-msgstr ""
-"\n"
-"\n"
-"Enstalasyon an ka ajoute depo sa a:\n"
-"{url}"
-
-#, rust-format
-msgid ""
-"AppImage for {architecture} · {size}\n"
-"Install for this user"
-msgstr ""
-"AppImage pou {architecture} · {size}\n"
-"Enstale pou itilizatè sa a"
-
-msgid "Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
-msgstr "Chwazi yon pake Alpine, yon referans oswa chaj Flatpak, oswa yon AppImage."
-
-msgid "AppImage Could Not Be Opened"
-msgstr "Pa t ka ouvri AppImage la"
-
-msgid "AppImages"
-msgstr "AppImage"
-
-msgid "Could not start the AppImage."
-msgstr "Pa t ka demare AppImage la."
-
-msgid "Another change is running."
-msgstr "Yon lòt chanjman ap fèt."
-
-msgid "Removing AppImage"
-msgstr "Ap retire AppImage"
-
-msgid "AppImage removed"
-msgstr "AppImage retire"
-
-msgid "There is not enough space to stage this package."
-msgstr "Pa gen espas ase pou prepare pake sa a."
-
-msgid "This Flatpak bundle is built for a different architecture."
-msgstr "Chaj Flatpak sa a fèt pou yon lòt achitekti."
-
-msgid "The Flatpak bundle uses an unsupported repository URL."
-msgstr "Chaj Flatpak sa a itilize yon URL depo ki pa sipòte."
-
-msgid "The Flatpak bundle has no application ID."
-msgstr "Chaj Flatpak sa a pa gen yon ID aplikasyon."
-
-msgid "updated"
-msgstr "mete ajou"
-
-msgid "unchanged"
-msgstr "san chanjman"
-
-msgid "from cache"
-msgstr "nan sitach"
-
-msgid "failed"
-msgstr "echwe"
-
-msgid "skipped"
-msgstr "sote"
-
-#, rust-format
-msgid "{entries} entries · {applications} applications · {utilities} system tools · {components} flatpak components · {installed} installed · {updates} with an update · catalogue {catalogue} · index {index} · {read} read · {took}"
-msgstr "{entries} antre · {applications} aplikasyon · {utilities} zouti sistèm · {components} konpozan Flatpak · {installed} enstale · {updates} ak mizajou · katalog {catalogue} · endèks {index} · {read} li · {took}"
-
-#, rust-format
-msgid "{source} · {change} · {records} records · {size}"
-msgstr "{source} · {change} · {records} antre · {size}"
-
-msgid "First release: browsing and search over apk repositories and flatpak remotes, install, remove and update through a polkit-authorized helper, an updates page, and a choice of source per application."
-msgstr "Premye vèsyon: navige ak chèche nan depò apk ak Flatpak distan, enstale, retire e mete ajou atravè yon asistan polkit otorize, yon paj mete ajou, ak yon chwa sous pou chak aplikasyon."
+"Premye vèsyon: navige ak chèche nan depò apk ak Flatpak distan, enstale, "
+"retire e mete ajou atravè yon asistan polkit otorize, yon paj mete ajou, ak "
+"yon chwa sous pou chak aplikasyon."

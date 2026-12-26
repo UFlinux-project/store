@@ -15,6 +15,17 @@ msgstr ""
 msgid "Reading Flatpak sources"
 msgstr "Flatpak kaynakları okunuyor"
 
+msgid "1 update is available"
+msgstr "1 güncelleme var"
+
+msgid "{count} update is available"
+msgid_plural "{count} updates are available"
+msgstr[0] "{count} güncelleme var"
+msgstr[1] "{count} güncelleme var"
+
+msgid "Software updates"
+msgstr "Yazılım güncellemeleri"
+
 msgid "Building the search index"
 msgstr "Arama dizini oluşturuluyor"
 
@@ -97,6 +108,12 @@ msgstr "Geçersiz kurulum dosyası isteği."
 msgid "The Flatpak reference changed after review."
 msgstr "Flatpak referansı incelemeden sonra değişti."
 
+msgid "creating private package directory"
+msgstr "özel paket dizini oluşturma"
+
+msgid "The package changed after review."
+msgstr "Paket incelemeden sonra değişti."
+
 msgid "Alpine could not verify the package signature."
 msgstr "Alpine paket imzasını doğrulayamadı."
 
@@ -109,19 +126,93 @@ msgstr ""
 msgid "The store's worker stopped while the job was running."
 msgstr "Mağazanın işçisi görev sürerken durdu."
 
-#, rust-format
+msgid "Choose a valid Type 2 AppImage."
+msgstr "Geçerli bir 2 Türü AppImage seçin."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "Bu AppImage farklı bir mimari için derlendi."
+
+msgid "reading AppImage size"
+msgstr "AppImage boyutu okunuyor"
+
+msgid "reading AppImage header"
+msgstr "AppImage başlığı okunuyor"
+
+msgid "creating AppImage directory"
+msgstr "AppImage dizini oluşturma"
+
+msgid "creating AppImage review directory"
+msgstr "AppImage inceleme dizini oluşturma"
+
+msgid "reading AppImage contents"
+msgstr "AppImage içeriği okunuyor"
+
+msgid "This AppImage has no AppRun entry point."
+msgstr "Bu AppImage’ın bir AppRun giriş noktası yok."
+
+msgid "installing AppImage"
+msgstr "AppImage yükleniyor"
+
+msgid "removing AppImage"
+msgstr "AppImage kaldırılıyor"
+
+msgid "finding AppImage"
+msgstr "AppImage aranıyor"
+
+msgid "starting AppImage"
+msgstr "AppImage başlatılıyor"
+
+msgid "reading AppImage output"
+msgstr "AppImage çıktısı okunuyor"
+
+msgid "running AppImage"
+msgstr "AppImage çalıştırılıyor"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage bir hatayla çıktı."
+
+msgid ""
+"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming "
+"one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage "
+"files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+msgstr ""
+"Kullanım: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Yazılım mağazasını açar. Bir bileşen kimliği veya onu adlandıran bir "
+"appstream:// bağlantısı,\n"
+"uygulamanın sayfasını açar. Kurulum için incelemek "
+"üzere .apk, .flatpakref, .flatpak\n"
+"veya .AppImage dosyalarını açın.\n"
+"\n"
+"Seçenekler:\n"
+"  -h, --help           Bu yardımı göster\n"
+"  -V, --version        Sürümü göster\n"
+"      --show ID        Bir uygulamanın sayfasını aç\n"
+"      --install ID     O sayfayı aç ve uygulamayı kur\n"
+
+msgid "An installed AppImage ID is required."
+msgstr "Yüklü bir AppImage kimliği gerekli"
+
 msgid "This store shows one application at a time, so {list} was left closed."
 msgstr ""
 "Bu mağaza aynı anda tek uygulama gösterir; bu nedenle {list} kapalı "
 "bırakıldı."
 
-#, rust-format
 msgid "{word} is not an option this store has; --help lists the ones it does."
 msgstr ""
 "{word} bu mağazanın desteklediği bir seçenek değil; desteklenenler --help "
 "içinde listelenir."
 
-#, rust-format
 msgid ""
 "{flag} names an application and needs one after it, as in {flag} "
 "org.gimp.GIMP."
@@ -129,11 +220,9 @@ msgstr ""
 "{flag} bir uygulama belirtir ve ardından bir ad gelmelidir; örneğin {flag} "
 "org.gimp.GIMP."
 
-#, rust-format
 msgid "the server answered {status}"
 msgstr "sunucu {status} yanıtını verdi"
 
-#, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "resim göndermek yerine {type} dedi"
 
@@ -149,7 +238,6 @@ msgstr "görselleri yazma"
 msgid "publishing artwork"
 msgstr "görselleri yayımlama"
 
-#, rust-format
 msgid "Estimated download including dependencies: {size}"
 msgstr "Bağımlılıklar dahil tahmini indirme: {size}"
 
@@ -159,11 +247,9 @@ msgstr "Görevler"
 msgid "Loading catalogue"
 msgstr "Katalog yükleniyor"
 
-#, rust-format
 msgid "Tasks · {title} · {percent}%"
 msgstr "Görevler · {title} · {percent}%"
 
-#, rust-format
 msgid "Tasks · {title}"
 msgstr "Görevler · {title}"
 
@@ -263,6 +349,9 @@ msgstr "Dosyadan Kur"
 msgid "Review"
 msgstr "İncele"
 
+msgid "Alpine packages, Flatpaks and AppImages"
+msgstr "Alpine paketleri, Flatpak ve AppImage"
+
 msgid "This AppStream link does not identify an application."
 msgstr "Bu AppStream bağlantısı bir uygulamayı tanımlamıyor."
 
@@ -279,12 +368,14 @@ msgstr "Dosya Açılamadı"
 msgid "Close"
 msgstr "Kapat"
 
-#, rust-format
 msgid "Install {name}?"
 msgstr "{name} kuralım mı?"
 
 msgid "Cancel"
 msgstr "İptal"
+
+msgid "Install for This User"
+msgstr "Bu kullanıcı için yükle"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Install"
@@ -309,7 +400,6 @@ msgid "Another change is running. Try opening the file again when it finishes."
 msgstr ""
 "Başka bir değişiklik çalışıyor. Bittiğinde dosyayı tekrar açmayı deneyin."
 
-#, rust-format
 msgid "Installing {name}"
 msgstr "{name} kuruluyor"
 
@@ -317,7 +407,6 @@ msgstr "{name} kuruluyor"
 msgid "Installing"
 msgstr "Yükleniyor"
 
-#, rust-format
 msgid "{name} installed"
 msgstr "{name} kuruldu"
 
@@ -327,17 +416,37 @@ msgstr "Yüklü uygulamalar yenileniyor"
 msgid "Finishing…"
 msgstr "Tamamlanıyor…"
 
+msgid ""
+"\n"
+"\n"
+"The install may also add this runtime repository:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Yükleme şu çalışma zamanı deposunu da ekleyebilir:\n"
+"{runtime}"
+
+msgid ""
+"\n"
+"\n"
+"The runtime repository could not be reviewed:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Çalışma zamanı deposu incelenemedi:\n"
+"{runtime}"
+
 msgid "creating APK review directory"
 msgstr "APK inceleme dizini oluşturma"
 
 msgid "reading Alpine architecture"
 msgstr "Alpine mimarisini okuma"
 
-#, rust-format
 msgid "This APK is built for {architecture}."
 msgstr "Bu APK {architecture} için derlenmiştir."
 
-#, rust-format
 msgid ""
 "Alpine package {version} ({architecture})\n"
 "Install for all users\n"
@@ -349,7 +458,6 @@ msgstr ""
 "\n"
 "{summary}"
 
-#, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
 "Install {location}\n"
@@ -363,29 +471,41 @@ msgstr ""
 "Kurulum şu depoyu ekleyebilir:\n"
 "{url}"
 
-#, rust-format
-msgid ""
-"\n"
-"\n"
-"The install may also add this runtime repository:\n"
-"{runtime}"
-msgstr ""
-"\n"
-"\n"
-"Yükleme şu çalışma zamanı deposunu da ekleyebilir:\n"
-"{runtime}"
+msgid "creating Flatpak review directory"
+msgstr "Flatpak inceleme dizini oluşturuluyor"
 
-#, rust-format
+msgid ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"Install {location}"
+msgstr ""
+"Flatpak paketi {id}\n"
+"Dal {branch} ({architecture})\n"
+"Yükleme {location}"
+
 msgid ""
 "\n"
 "\n"
-"The runtime repository could not be reviewed:\n"
-"{runtime}"
+"The install may add this repository:\n"
+"{url}"
 msgstr ""
 "\n"
 "\n"
-"Çalışma zamanı deposu incelenemedi:\n"
-"{runtime}"
+"Kurulum bu depoyu ekleyebilir:\n"
+"{url}"
+
+msgid ""
+"AppImage for {architecture} · {size}\n"
+"Install for this user"
+msgstr ""
+"{architecture} için AppImage · {size}\n"
+"Bu kullanıcı için yükle"
+
+msgid ""
+"Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
+msgstr ""
+"Bir Alpine paketi, bir Flatpak başvurusu veya demeti ya da bir AppImage "
+"seçin."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Toggle Sidebar"
@@ -426,7 +546,6 @@ msgstr "Bazı depolar yenilenemedi. Sonuçlar güncel olmayabilir."
 msgid "Retry"
 msgstr "Tekrar Dene"
 
-#, rust-format
 msgid ""
 "The preferences file could not be read, so the defaults are in use: {reason}"
 msgstr ""
@@ -440,7 +559,6 @@ msgid ""
 msgstr ""
 "Bu uygulama zaten yüklü veya yapılandırılan kaynaklardan kullanılamıyor."
 
-#, rust-format
 msgid "No application named {name} is known to this catalogue."
 msgstr "Bu katalogda {name} adlı bir uygulama bulunmuyor."
 
@@ -472,11 +590,9 @@ msgid "Search Results"
 msgstr "Arama Sonuçları"
 
 # Matched against installed GNOME translation catalogs.
-#, rust-format
 msgid "Remove {name}?"
 msgstr "{name} kaldırılsın mı?"
 
-#, rust-format
 msgid "Remove {name} from {source}? Other installed copies will be kept."
 msgstr ""
 "{name}, {source} kaynağından kaldırılsın mı? Yüklü diğer kopyalar korunacak."
@@ -494,24 +610,20 @@ msgstr "Kurmadan önce bu Flatpak kaynağını kullanıcı hesabınıza ekleyin.
 msgid "Updating everything"
 msgstr "Her şey güncelleniyor"
 
-#, rust-format
 msgid "Packages: {reason}"
 msgstr "Paketler: {reason}"
 
-#, rust-format
 msgid "System Flatpak: {reason}"
 msgstr "Sistem Flatpak: {reason}"
 
 msgid "no flatpak applications to update"
 msgstr "güncellenecek flatpak uygulaması yok"
 
-#, rust-format
 msgid "{count} flatpak application updated"
 msgid_plural "{count} flatpak applications updated"
 msgstr[0] "{count} flatpak uygulaması güncellendi"
 msgstr[1] "{count} flatpak uygulaması güncellendi"
 
-#, rust-format
 msgid "flatpak: {reason}"
 msgstr "flatpak: {reason}"
 
@@ -521,31 +633,24 @@ msgstr "Başka bir işlem hâlâ çalışıyor."
 msgid "Refreshing the catalogue"
 msgstr "Katalog yenileniyor"
 
-#, rust-format
 msgid "Adding {url}"
 msgstr "{url} ekleniyor"
 
-#, rust-format
 msgid "{words} · refresh the catalogue to see what it offers"
 msgstr "{words} · sunduklarını görmek için kataloğu yenileyin"
 
-#, rust-format
 msgid "{url} added to your own installation"
 msgstr "{url} kişisel kurulumunuza eklendi"
 
-#, rust-format
 msgid "Removing {name}"
 msgstr "{name} kaldırılıyor"
 
-#, rust-format
 msgid "{name} removed from your own installation"
 msgstr "{name} kişisel kurulumunuzdan kaldırıldı"
 
-#, rust-format
 msgid "Enabling {url}"
 msgstr "{url} etkinleştiriliyor"
 
-#, rust-format
 msgid "Disabling {url}"
 msgstr "{url} devre dışı bırakılıyor"
 
@@ -558,7 +663,6 @@ msgstr "Bağlantı kopyalandı"
 msgid "No launcher was found for this Alpine package."
 msgstr "Bu Alpine paketi için başlatıcı bulunamadı."
 
-#, rust-format
 msgid ""
 "{apps} apps · {packages} packages · {installed} installed · {updates} "
 "updates\n"
@@ -568,7 +672,6 @@ msgstr ""
 "güncelleme\n"
 "Diskte {size}"
 
-#, rust-format
 msgid "Catalog updated {date} at {time}"
 msgstr "Katalog {date} tarihinde {time} saatinde güncellendi"
 
@@ -617,45 +720,38 @@ msgstr "Güncelleme"
 msgid "Removing"
 msgstr "Kaldırılıyor"
 
-#, rust-format
 msgid "Installing {name} for this user only"
 msgstr "{name} yalnızca bu kullanıcı için kuruluyor"
 
-#, rust-format
 msgid "Updating {name}"
 msgstr "{name} güncelleniyor"
 
-#, rust-format
 msgid "Updating {name} for this user only"
 msgstr "{name} yalnızca bu kullanıcı için güncelleniyor"
 
-#, rust-format
 msgid "Removing {name} for this user only"
 msgstr "{name} yalnızca bu kullanıcı için kaldırılıyor"
 
-#, rust-format
 msgid "{name} installed for this user only"
 msgstr "{name} yalnızca bu kullanıcı için kuruldu"
 
-#, rust-format
 msgid "{name} updated"
 msgstr "{name} güncellendi"
 
-#, rust-format
 msgid "{name} updated for this user only"
 msgstr "{name} yalnızca bu kullanıcı için güncellendi"
 
-#, rust-format
 msgid "{name} removed"
 msgstr "{name} kaldırıldı"
 
-#, rust-format
 msgid "{name} removed for this user only"
 msgstr "{name} yalnızca bu kullanıcı için kaldırıldı"
 
-#, rust-format
 msgid "The catalogue could not be updated. {reason}"
 msgstr "Katalog güncellenemedi. {reason}"
+
+msgid "AppImage Could Not Be Opened"
+msgstr "AppImage açılamadı"
 
 msgid ""
 "One place for applications and system tools, whether they come from apk "
@@ -771,6 +867,9 @@ msgstr "Kullanılabilir uygulama yok"
 msgid "Refresh the catalogue or check your repositories in Manage."
 msgstr "Kataloğu yenileyin veya Yönet bölümünde depolarınızı kontrol edin."
 
+msgid "AppImages"
+msgstr "AppImage"
+
 msgid "Nothing installed yet"
 msgstr "Henüz bir şey kurulmadı"
 
@@ -779,6 +878,18 @@ msgid ""
 "machine."
 msgstr ""
 "Kurduğunuz uygulamalar, makinede bulunan sürümüyle birlikte burada görünür."
+
+msgid "Could not start the AppImage."
+msgstr "AppImage başlatılamadı."
+
+msgid "Another change is running."
+msgstr "Başka bir değişiklik sürüyor."
+
+msgid "Removing AppImage"
+msgstr "AppImage kaldırılıyor"
+
+msgid "AppImage removed"
+msgstr "AppImage kaldırıldı"
 
 msgid "No Results Found"
 msgstr "Sonuç Bulunamadı"
@@ -805,25 +916,21 @@ msgstr "Kataloğu oluşturmak için güncellemeleri denetle."
 msgid "Press the button below to build it."
 msgstr "Oluşturmak için aşağıdaki düğmeye basın."
 
-#, rust-format
 msgid "{count} result"
 msgid_plural "{count} results"
 msgstr[0] "{count} sonuç"
 msgstr[1] "{count} sonuç"
 
-#, rust-format
 msgid "{count} installed app"
 msgid_plural "{count} installed apps"
 msgstr[0] "{count} kurulu uygulama"
 msgstr[1] "{count} kurulu uygulama"
 
-#, rust-format
 msgid "{count} update"
 msgid_plural "{count} updates"
 msgstr[0] "{count} güncelleme"
 msgstr[1] "{count} güncelleme"
 
-#, rust-format
 msgid "Showing {shown} of {total}"
 msgstr "{total} öğeden {shown} tanesi gösteriliyor"
 
@@ -869,7 +976,6 @@ msgstr "UFlinux tarafından yönetiliyor · etkin"
 msgid "Managed by UFlinux · off"
 msgstr "UFlinux tarafından yönetiliyor · kapalı"
 
-#, rust-format
 msgid "{key} · {origin} · managed by the system"
 msgstr "{key} · {origin} · sistem tarafından yönetiliyor"
 
@@ -904,22 +1010,46 @@ msgstr "Güncelleme onaylanmadı"
 msgid "Nothing to update"
 msgstr "Güncellenecek bir şey yok"
 
-#, rust-format
 msgid "{updates} · {size} to download"
 msgstr "{updates} · indirilecek {size}"
 
-#, rust-format
 msgid "{base} · {sources} did not answer"
 msgstr "{base} · {sources} yanıt vermedi"
 
-#, rust-format
+msgid "updated"
+msgstr "güncellendi"
+
+msgid "unchanged"
+msgstr "değişmedi"
+
+msgid "from cache"
+msgstr "önbellekten"
+
+msgid "failed"
+msgstr "başarısız"
+
+msgid "skipped"
+msgstr "atlandı"
+
 msgid "{entries} entries · {updates} with an update · {size} read · {took}"
 msgstr "{entries} kayıt · {updates} güncellenebilir · {size} okundu · {took}"
+
+msgid ""
+"{entries} entries · {applications} applications · {utilities} system tools · "
+"{components} flatpak components · {installed} installed · {updates} with an "
+"update · catalogue {catalogue} · index {index} · {read} read · {took}"
+msgstr ""
+"{entries} kayıt · {applications} uygulama · {utilities} sistem aracı · "
+"{components} Flatpak bileşeni · {installed} yüklü · {updates} "
+"güncellenebilir · katalog {catalogue} · dizin {index} · {read} okundu · "
+"{took}"
+
+msgid "{source} · {change} · {records} records · {size}"
+msgstr "{source} · {change} · {records} kayıt · {size}"
 
 msgid "Refresh failed"
 msgstr "Yenileme başarısız"
 
-#, rust-format
 msgid ""
 "the refresh helper is not installed at {path}, so the catalogue cannot be "
 "rebuilt"
@@ -936,30 +1066,26 @@ msgstr "yenileme raporunu okuma"
 msgid "waiting for the refresh helper"
 msgstr "yenileme yardımcısını bekleme"
 
-#, rust-format
 msgid "the refresh helper exited with {status}"
 msgstr "yenileme yardımcısı {status} koduyla çıktı"
 
-#, rust-format
 msgid "{error}; the first 200 bytes were: {bytes}"
 msgstr "{error}; ilk 200 bayt: {bytes}"
 
-#, rust-format
 msgid "version {version} · {size} to download · {origin}"
 msgstr "sürüm {version} · indirilecek {size} · {origin}"
 
-#, rust-format
 msgid ""
 "version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
 "add to the download."
-msgstr "sürüm {version} · uygulama için {size} · {origin} · {scope}. Çalışma ortamları indirme boyutunu artırabilir."
+msgstr ""
+"sürüm {version} · uygulama için {size} · {origin} · {scope}. Çalışma "
+"ortamları indirme boyutunu artırabilir."
 
-#, rust-format
 msgid ""
 "version {installed} installed{installation} · {available} available · {size}"
 msgstr "{installed} sürümü yüklü{installation} · {available} mevcut · {size}"
 
-#, rust-format
 msgid "version {installed} installed{installation} · {size} on disk"
 msgstr "{installed} sürümü yüklü{installation} · diskte {size}"
 
@@ -978,7 +1104,6 @@ msgstr "yalnızca bu kullanıcı için"
 msgid "Search applications"
 msgstr "Uygulamaları ara"
 
-#, rust-format
 msgid ""
 "cannot reach the privileged helper ({reason}), so nothing can be installed"
 msgstr ""
@@ -1000,13 +1125,11 @@ msgstr "yardımcı bir gerekçe belirtmedi"
 msgid "no system flatpak applications to update"
 msgstr "güncellenecek sistem flatpak uygulaması yok"
 
-#, rust-format
 msgid "{count} system flatpak application updated"
 msgid_plural "{count} system flatpak applications updated"
 msgstr[0] "{count} sistem flatpak uygulaması güncellendi"
 msgstr[1] "{count} sistem flatpak uygulaması güncellendi"
 
-#, rust-format
 msgid ""
 "{bus} is not on the system bus: install uflinux-software-system to make "
 "changes"
@@ -1016,6 +1139,19 @@ msgstr ""
 
 msgid "the authentication was declined, so nothing was changed"
 msgstr "kimlik doğrulama reddedildi, bu nedenle hiçbir şey değiştirilmedi"
+
+msgid "Catalogue unavailable"
+msgstr "Katalog kullanılamıyor"
+
+msgid "{count} copy to update"
+msgid_plural "{count} copies to update"
+msgstr[0] "{count} güncellenecek kopya"
+msgstr[1] "{count} güncellenecek kopya"
+
+msgid "{count} installed copy"
+msgid_plural "{count} installed copies"
+msgstr[0] "{count} kurulu kopya"
+msgstr[1] "{count} kurulu kopya"
 
 msgid "running apk"
 msgstr "apk çalıştırma"
@@ -1028,6 +1164,9 @@ msgstr "dosya bilgilerini okuma"
 
 msgid "creating package snapshot"
 msgstr "paket anlık görüntüsü oluşturma"
+
+msgid "There is not enough space to stage this package."
+msgstr "Bu paketi hazırlamak için yeterli alan yok."
 
 msgid "reading package bytes"
 msgstr "paket baytlarını okuma"
@@ -1077,7 +1216,6 @@ msgstr "Bu işleme geçerli oturumda izin verilmedi."
 msgid "Another transaction is still running."
 msgstr "Başka bir işlem hâlâ çalışıyor."
 
-#, rust-format
 msgid "No such {what}."
 msgstr "Böyle bir {what} yok."
 
@@ -1105,10 +1243,21 @@ msgstr "Bilinmeyen yerleşik Flatpak kaynağı."
 
 msgid ""
 "The personal Flatpak source is disabled or differs from the shipped source."
-msgstr "Kişisel Flatpak kaynağı devre dışı bırakılmış veya paketle gelen kaynaktan farklı."
+msgstr ""
+"Kişisel Flatpak kaynağı devre dışı bırakılmış veya paketle gelen kaynaktan "
+"farklı."
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "Flatpak referansı desteklenmeyen bir depo URL'si kullanıyor."
+
+msgid "This Flatpak bundle is built for a different architecture."
+msgstr "Bu Flatpak paketi başka bir mimari için derlendi."
+
+msgid "The Flatpak bundle uses an unsupported repository URL."
+msgstr "Bu Flatpak paketi desteklenmeyen bir depo URL’si kullanıyor."
+
+msgid "The Flatpak bundle has no application ID."
+msgstr "Bu Flatpak paketinde uygulama kimliği yok."
 
 msgid "software cache"
 msgstr "yazılım önbelleği"
@@ -1261,179 +1410,11 @@ msgstr "paketler"
 msgid "repositories"
 msgstr "depoları"
 
-msgid "creating private package directory"
-msgstr "özel paket dizini oluşturma"
-
-msgid "The package changed after review."
-msgstr "Paket incelemeden sonra değişti."
-
-msgid "Choose a valid Type 2 AppImage."
-msgstr "Geçerli bir 2 Türü AppImage seçin."
-
-msgid "This AppImage is built for a different architecture."
-msgstr "Bu AppImage farklı bir mimari için derlendi."
-
-msgid "reading AppImage size"
-msgstr "AppImage boyutu okunuyor"
-
-msgid "reading AppImage header"
-msgstr "AppImage başlığı okunuyor"
-
-msgid "creating AppImage directory"
-msgstr "AppImage dizini oluşturma"
-
-msgid "creating AppImage review directory"
-msgstr "AppImage inceleme dizini oluşturma"
-
-msgid "reading AppImage contents"
-msgstr "AppImage içeriği okunuyor"
-
-msgid "This AppImage has no AppRun entry point."
-msgstr "Bu AppImage’ın bir AppRun giriş noktası yok."
-
-msgid "installing AppImage"
-msgstr "AppImage yükleniyor"
-
-msgid "removing AppImage"
-msgstr "AppImage kaldırılıyor"
-
-msgid "finding AppImage"
-msgstr "AppImage aranıyor"
-
-msgid "starting AppImage"
-msgstr "AppImage başlatılıyor"
-
-msgid "reading AppImage output"
-msgstr "AppImage çıktısı okunuyor"
-
-msgid "running AppImage"
-msgstr "AppImage çalıştırılıyor"
-
-msgid "The AppImage exited with an error."
-msgstr "AppImage bir hatayla çıktı."
-
 msgid ""
-"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
-"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
-"to review them for installation.\n"
-"\n"
-"Options:\n"
-"  -h, --help           Show this help\n"
-"  -V, --version        Show the version\n"
-"      --show ID        Open the page of one application\n"
-"      --install ID     Open that page and install the application\n"
+"First release: browsing and search over apk repositories and flatpak "
+"remotes, install, remove and update through a polkit-authorized helper, an "
+"updates page, and a choice of source per application."
 msgstr ""
-"Kullanım: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Yazılım mağazasını açar. Bir bileşen kimliği veya onu adlandıran bir appstream:// bağlantısı,\n"
-"uygulamanın sayfasını açar. Kurulum için incelemek üzere .apk, .flatpakref, .flatpak\n"
-"veya .AppImage dosyalarını açın.\n"
-"\n"
-"Seçenekler:\n"
-"  -h, --help           Bu yardımı göster\n"
-"  -V, --version        Sürümü göster\n"
-"      --show ID        Bir uygulamanın sayfasını aç\n"
-"      --install ID     O sayfayı aç ve uygulamayı kur\n"
-
-msgid "An installed AppImage ID is required."
-msgstr "Yüklü bir AppImage kimliği gerekli"
-
-msgid "Alpine packages, Flatpaks and AppImages"
-msgstr "Alpine paketleri, Flatpak ve AppImage"
-
-msgid "Install for This User"
-msgstr "Bu kullanıcı için yükle"
-
-msgid "creating Flatpak review directory"
-msgstr "Flatpak inceleme dizini oluşturuluyor"
-
-#, rust-format
-msgid ""
-"Flatpak bundle {id}\n"
-"Branch {branch} ({architecture})\n"
-"Install {location}"
-msgstr ""
-"Flatpak paketi {id}\n"
-"Dal {branch} ({architecture})\n"
-"Yükleme {location}"
-
-#, rust-format
-msgid ""
-"\n"
-"\n"
-"The install may add this repository:\n"
-"{url}"
-msgstr ""
-"\n"
-"\n"
-"Kurulum bu depoyu ekleyebilir:\n"
-"{url}"
-
-#, rust-format
-msgid ""
-"AppImage for {architecture} · {size}\n"
-"Install for this user"
-msgstr ""
-"{architecture} için AppImage · {size}\n"
-"Bu kullanıcı için yükle"
-
-msgid "Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
-msgstr "Bir Alpine paketi, bir Flatpak başvurusu veya demeti ya da bir AppImage seçin."
-
-msgid "AppImage Could Not Be Opened"
-msgstr "AppImage açılamadı"
-
-msgid "AppImages"
-msgstr "AppImage"
-
-msgid "Could not start the AppImage."
-msgstr "AppImage başlatılamadı."
-
-msgid "Another change is running."
-msgstr "Başka bir değişiklik sürüyor."
-
-msgid "Removing AppImage"
-msgstr "AppImage kaldırılıyor"
-
-msgid "AppImage removed"
-msgstr "AppImage kaldırıldı"
-
-msgid "There is not enough space to stage this package."
-msgstr "Bu paketi hazırlamak için yeterli alan yok."
-
-msgid "This Flatpak bundle is built for a different architecture."
-msgstr "Bu Flatpak paketi başka bir mimari için derlendi."
-
-msgid "The Flatpak bundle uses an unsupported repository URL."
-msgstr "Bu Flatpak paketi desteklenmeyen bir depo URL’si kullanıyor."
-
-msgid "The Flatpak bundle has no application ID."
-msgstr "Bu Flatpak paketinde uygulama kimliği yok."
-
-msgid "updated"
-msgstr "güncellendi"
-
-msgid "unchanged"
-msgstr "değişmedi"
-
-msgid "from cache"
-msgstr "önbellekten"
-
-msgid "failed"
-msgstr "başarısız"
-
-msgid "skipped"
-msgstr "atlandı"
-
-#, rust-format
-msgid "{entries} entries · {applications} applications · {utilities} system tools · {components} flatpak components · {installed} installed · {updates} with an update · catalogue {catalogue} · index {index} · {read} read · {took}"
-msgstr "{entries} kayıt · {applications} uygulama · {utilities} sistem aracı · {components} Flatpak bileşeni · {installed} yüklü · {updates} güncellenebilir · katalog {catalogue} · dizin {index} · {read} okundu · {took}"
-
-#, rust-format
-msgid "{source} · {change} · {records} records · {size}"
-msgstr "{source} · {change} · {records} kayıt · {size}"
-
-msgid "First release: browsing and search over apk repositories and flatpak remotes, install, remove and update through a polkit-authorized helper, an updates page, and a choice of source per application."
-msgstr "İlk sürüm: apk depoları ve flatpak uzak depolarında gezinme ve arama, polkit tarafından yetkilendirilmiş bir yardımcıcıyla kurma, kaldırma ve güncelleme, bir güncellemeler sayfası ve uygulama başına kaynak seçimi."
+"İlk sürüm: apk depoları ve flatpak uzak depolarında gezinme ve arama, polkit "
+"tarafından yetkilendirilmiş bir yardımcıcıyla kurma, kaldırma ve güncelleme, "
+"bir güncellemeler sayfası ve uygulama başına kaynak seçimi."

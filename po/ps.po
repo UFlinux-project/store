@@ -15,6 +15,17 @@ msgstr ""
 msgid "Reading Flatpak sources"
 msgstr "د Flatpak سرچینو لوستل"
 
+msgid "1 update is available"
+msgstr "1 اپډیټ شتون لري"
+
+msgid "{count} update is available"
+msgid_plural "{count} updates are available"
+msgstr[0] "{"
+msgstr[1] "c"
+
+msgid "Software updates"
+msgstr "د ساوتری اپډیټونه"
+
 msgid "Building the search index"
 msgstr "د لټون انډکس جوړول"
 
@@ -75,8 +86,8 @@ msgid "The answer could not be written."
 msgstr "ځواب وليکل نه شو."
 
 msgid ""
-"The store's system service has to be activated as root, because none of what"
-" it does can be done without."
+"The store's system service has to be activated as root, because none of what "
+"it does can be done without."
 msgstr ""
 "د پلورنځي د سیستم خدمت باید د root په توګه فعال شي، ځکه پرته له هغه د هغه "
 "هیڅ کار نشي کېدای."
@@ -93,6 +104,12 @@ msgstr "د نصب فایل غوښتنه ناسمه ده."
 msgid "The Flatpak reference changed after review."
 msgstr "د بیاکتنې وروسته Flatpak مرجع بدله شوه."
 
+msgid "creating private package directory"
+msgstr "د خصوصی بستې ډایرکټري جوړول"
+
+msgid "The package changed after review."
+msgstr "بسته له کتنې بدله شوه."
+
 msgid "Alpine could not verify the package signature."
 msgstr "Alpine د پیکج لاسلیک ونه شوای تاییدول."
 
@@ -104,15 +121,89 @@ msgstr ""
 msgid "The store's worker stopped while the job was running."
 msgstr "د پلورنځي وړونکی د دندې د ترسره کېدو پر مهال ودرېد."
 
-#, rust-format
+msgid "Choose a valid Type 2 AppImage."
+msgstr "یو وړ ډول 2 AppImage وټاکئ."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "دا AppImage د بل معمارۍ لپاره جوړ شوی دی."
+
+msgid "reading AppImage size"
+msgstr "د AppImage کچه لوستل"
+
+msgid "reading AppImage header"
+msgstr "د AppImage سرلیک لوستل"
+
+msgid "creating AppImage directory"
+msgstr "د AppImage ډایرکټري جوړول"
+
+msgid "creating AppImage review directory"
+msgstr "د AppImage کتنې ډایرکټري جوړول"
+
+msgid "reading AppImage contents"
+msgstr "د AppImage منځپانګه لوستل"
+
+msgid "This AppImage has no AppRun entry point."
+msgstr "دا AppImage د AppRun ننوت ټکی نلري."
+
+msgid "installing AppImage"
+msgstr "د AppImage نصبول"
+
+msgid "removing AppImage"
+msgstr "د AppImage لرې کول"
+
+msgid "finding AppImage"
+msgstr "د AppImage موندل"
+
+msgid "starting AppImage"
+msgstr "د AppImage پیل"
+
+msgid "reading AppImage output"
+msgstr "د AppImage وتنه لوستل"
+
+msgid "running AppImage"
+msgstr "د AppImage چلول"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage د تېروتنې سره وت."
+
+msgid ""
+"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming "
+"one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage "
+"files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+msgstr ""
+"کارونه: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"د سافټوېر پلورنځی خلاصوي. د یې بڼې پېژند، یا appstream:// اړیکه چې یو یې "
+"نوموي،\n"
+"د هغه پلي کال پاڼه خلاصوي. د نصب لپاره د کتلو لپاره ‎.apk، ‎.flatpakref، "
+"‎.flatpak\n"
+"یا ‎.AppImage فایلونه خلاص کړئ.\n"
+"\n"
+"خيارونه:\n"
+"  -h, --help           دا مرسته وښیه\n"
+"  -V, --version        نسخه وښیه\n"
+"      --show ID        د یو پلي کال پاڼه خلاصه کړه\n"
+"      --install ID     هغه پاڼه خلاصه کړه او پلي کال ونصب کړه\n"
+
+msgid "An installed AppImage ID is required."
+msgstr "یو نصب شوی AppImage ID اړین دی"
+
 msgid "This store shows one application at a time, so {list} was left closed."
 msgstr "دا پلورنځی په یو وخت کې یو غوښتنلیک ښيي، نو {list} تړلی پاتې شو."
 
-#, rust-format
 msgid "{word} is not an option this store has; --help lists the ones it does."
 msgstr "{word} د دې پلورنځي انتخاب نه دی؛ --help د شته انتخابونو لړ ښيي."
 
-#, rust-format
 msgid ""
 "{flag} names an application and needs one after it, as in {flag} "
 "org.gimp.GIMP."
@@ -120,11 +211,9 @@ msgstr ""
 "{flag} د غوښتنلیک نوم ټاکي او ورپسې نوم ته اړتیا لري، لکه {flag} "
 "org.gimp.GIMP."
 
-#, rust-format
 msgid "the server answered {status}"
 msgstr "پالنګر {status} ځواب ورکړ"
 
-#, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "د انځور پر ځای یې {type} وویل"
 
@@ -140,7 +229,6 @@ msgstr "د انځورونو لیکل"
 msgid "publishing artwork"
 msgstr "د انځورونو خپرول"
 
-#, rust-format
 msgid "Estimated download including dependencies: {size}"
 msgstr "د اړوندو کڅوړو په ګډون د ښکته کولو اټکلي کچ: {size}"
 
@@ -150,11 +238,9 @@ msgstr "دندې"
 msgid "Loading catalogue"
 msgstr "د کټلاګ بارول"
 
-#, rust-format
 msgid "Tasks · {title} · {percent}%"
 msgstr "دندې · {title} · {percent}%"
 
-#, rust-format
 msgid "Tasks · {title}"
 msgstr "دندې · {title}"
 
@@ -254,6 +340,9 @@ msgstr "له فایل څخه نصب کړئ"
 msgid "Review"
 msgstr "بیاکتنه"
 
+msgid "Alpine packages, Flatpaks and AppImages"
+msgstr "الپاین بسته‌ګانې، Flatpak او AppImage"
+
 msgid "This AppStream link does not identify an application."
 msgstr "دا د AppStream لینک یوه اپلیکیشن نه پېژني."
 
@@ -269,13 +358,15 @@ msgstr "فایل نشو خلاصېدای"
 msgid "Close"
 msgstr "وتړل"
 
-#, rust-format
 msgid "Install {name}?"
 msgstr "{name} نصب کړئ؟"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cancel"
 msgstr "بندول"
+
+msgid "Install for This User"
+msgstr "د دې کارونکي لپاره نصبول"
 
 msgid "Install"
 msgstr "نصب کړه"
@@ -285,8 +376,8 @@ msgstr "غیرتایید شوی پیکج"
 
 msgid ""
 "Alpine could not verify this signature. Installing gives the package system "
-"access. Continue only if you trust its origin. Any dependencies must already"
-" be installed."
+"access. Continue only if you trust its origin. Any dependencies must already "
+"be installed."
 msgstr ""
 "Alpine نشو کولی دا لاسلیک تایید کړي. نصبول د پیکج سیستم ته لاسرسی ورکوي. "
 "یوازې هغه وخت دوام ورکړئ چې تاسو د هغې اصل ته باور لرئ. هر ډول تړاوونه باید "
@@ -295,18 +386,15 @@ msgstr ""
 msgid "Install Unverified Package"
 msgstr "غیرتایید شوی پیکج نصب کړئ"
 
-msgid ""
-"Another change is running. Try opening the file again when it finishes."
+msgid "Another change is running. Try opening the file again when it finishes."
 msgstr "بل بدلون روان دی. کله چې بشپړ شي، هڅه وکړئ فایل بیا خلاص کړئ."
 
-#, rust-format
 msgid "Installing {name}"
 msgstr "نصبول {name}"
 
 msgid "Installing"
 msgstr "لګول"
 
-#, rust-format
 msgid "{name} installed"
 msgstr "{name} نصب شو"
 
@@ -316,17 +404,37 @@ msgstr "نصب شوې اپلیکیشنونه تازه کوم"
 msgid "Finishing…"
 msgstr "پای ته رسول…"
 
+msgid ""
+"\n"
+"\n"
+"The install may also add this runtime repository:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"لګول ښايي دا د چلولو چاپېریال زېرمتون هم ورزیات کړي:\n"
+"{runtime}"
+
+msgid ""
+"\n"
+"\n"
+"The runtime repository could not be reviewed:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"د چلولو چاپېریال زېرمتون ونه شو کتل کېدای:\n"
+"{runtime}"
+
 msgid "creating APK review directory"
 msgstr "د APK د بیاکتنې ډایرکټرۍ جوړول"
 
 msgid "reading Alpine architecture"
 msgstr "د Alpine جوړښت لوستل"
 
-#, rust-format
 msgid "This APK is built for {architecture}."
 msgstr "دا APK د {architecture} لپاره جوړ شوی دی."
 
-#, rust-format
 msgid ""
 "Alpine package {version} ({architecture})\n"
 "Install for all users\n"
@@ -338,7 +446,6 @@ msgstr ""
 "\n"
 "{summary}"
 
-#, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
 "Install {location}\n"
@@ -352,29 +459,39 @@ msgstr ""
 "نصب کېدای شي دا زېرمتون ورزیات کړي:\n"
 "{url}"
 
-#, rust-format
-msgid ""
-"\n"
-"\n"
-"The install may also add this runtime repository:\n"
-"{runtime}"
-msgstr ""
-"\n"
-"\n"
-"لګول ښايي دا د چلولو چاپېریال زېرمتون هم ورزیات کړي:\n"
-"{runtime}"
+msgid "creating Flatpak review directory"
+msgstr "د Flatpak بیاکتنې ډایرکټرۍ جوړول"
 
-#, rust-format
+msgid ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"Install {location}"
+msgstr ""
+"Flatpak بنډل {id}\n"
+"څانګه {branch} ({architecture})\n"
+"نصب {location}"
+
 msgid ""
 "\n"
 "\n"
-"The runtime repository could not be reviewed:\n"
-"{runtime}"
+"The install may add this repository:\n"
+"{url}"
 msgstr ""
 "\n"
 "\n"
-"د چلولو چاپېریال زېرمتون ونه شو کتل کېدای:\n"
-"{runtime}"
+"نصب کولی شي دا زېږون اضافه کړي:\n"
+"{url}"
+
+msgid ""
+"AppImage for {architecture} · {size}\n"
+"Install for this user"
+msgstr ""
+"د {architecture} لپاره AppImage · {size}\n"
+"د دې کارونکي لپاره نصبول"
+
+msgid ""
+"Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
+msgstr "یوه Alpine بسته، د Flatpak مرجع یا بنډل، یا AppImage وټاکئ."
 
 msgid "Toggle Sidebar"
 msgstr "د اړخ بار بدل کړئ"
@@ -412,7 +529,6 @@ msgstr "ځینې ریپوزیټوريانې تازه نشوې. پایلې کېد
 msgid "Retry"
 msgstr "بیا هڅه وکړه"
 
-#, rust-format
 msgid ""
 "The preferences file could not be read, so the defaults are in use: {reason}"
 msgstr "د غوره‌توبونو فایل لوستل کېدای نه شو، نو تلواله کارول کېږي: {reason}"
@@ -424,7 +540,6 @@ msgid ""
 "This app is already installed or unavailable from the configured sources."
 msgstr "دا اپلیکیشن لا دمخه نصب شوی یا د تنظیم شوو سرچینو څخه نه شته."
 
-#, rust-format
 msgid "No application named {name} is known to this catalogue."
 msgstr "په دې لړلیک کې د {name} په نوم غوښتنلیک نشته."
 
@@ -456,11 +571,9 @@ msgid "Search Results"
 msgstr "د لټون پاېلې"
 
 # Matched against installed GNOME translation catalogs.
-#, rust-format
 msgid "Remove {name}?"
 msgstr "{name} لرې کړئ؟"
 
-#, rust-format
 msgid "Remove {name} from {source}? Other installed copies will be kept."
 msgstr "{name} له {source} لرې کړئ؟ نورې لګېدلې نسخې به وساتل شي."
 
@@ -477,24 +590,20 @@ msgstr "له نصبولو مخکې دا Flatpak سرچینه خپل کارن ح�
 msgid "Updating everything"
 msgstr "هرڅه تازه کېږي"
 
-#, rust-format
 msgid "Packages: {reason}"
 msgstr "بستې: {reason}"
 
-#, rust-format
 msgid "System Flatpak: {reason}"
 msgstr "سیسټمي Flatpak: {reason}"
 
 msgid "no flatpak applications to update"
 msgstr "د تازه کولو لپاره د Flatpak غوښتنلیکونه نشته"
 
-#, rust-format
 msgid "{count} flatpak application updated"
 msgid_plural "{count} flatpak applications updated"
 msgstr[0] "{count} د Flatpak غوښتنلیک تازه شو"
 msgstr[1] "{count} د Flatpak غوښتنلیکونه تازه شول"
 
-#, rust-format
 msgid "flatpak: {reason}"
 msgstr "flatpak: {reason}"
 
@@ -504,31 +613,24 @@ msgstr "بل څه لا هم روان دی."
 msgid "Refreshing the catalogue"
 msgstr "کتلاګ تازه کېږي"
 
-#, rust-format
 msgid "Adding {url}"
 msgstr "{url} ورزیاتېږي"
 
-#, rust-format
 msgid "{words} · refresh the catalogue to see what it offers"
 msgstr "{words} · لړلیک تازه کړئ چې شته توکي وګورئ"
 
-#, rust-format
 msgid "{url} added to your own installation"
 msgstr "{url} ستاسو په خپل نصب کې ورزیات شو"
 
-#, rust-format
 msgid "Removing {name}"
 msgstr "{name} لرې کېږي"
 
-#, rust-format
 msgid "{name} removed from your own installation"
 msgstr "{name} ستاسو له خپل نصب څخه لرې شو"
 
-#, rust-format
 msgid "Enabling {url}"
 msgstr "{url} فعال کېږي"
 
-#, rust-format
 msgid "Disabling {url}"
 msgstr "{url} غیرفعال کېږي"
 
@@ -541,15 +643,15 @@ msgstr "لینک کاپي شو"
 msgid "No launcher was found for this Alpine package."
 msgstr "د دې Alpine پیکیج لپاره هیڅ لانچر ونه موندل شو."
 
-#, rust-format
 msgid ""
-"{apps} apps · {packages} packages · {installed} installed · {updates} updates\n"
+"{apps} apps · {packages} packages · {installed} installed · {updates} "
+"updates\n"
 "{size} on disk"
 msgstr ""
-"{apps} غوښتنلیکونه · {packages} بستې · {installed} لګېدلي · {updates} تازه‌کونې\n"
+"{apps} غوښتنلیکونه · {packages} بستې · {installed} لګېدلي · {updates} "
+"تازه‌کونې\n"
 "{size} پر ډیسک"
 
-#, rust-format
 msgid "Catalog updated {date} at {time}"
 msgstr "کټلاګ تازه شو {date} په {time}"
 
@@ -593,45 +695,38 @@ msgstr "تازه کول"
 msgid "Removing"
 msgstr "لرې کول"
 
-#, rust-format
 msgid "Installing {name} for this user only"
 msgstr "یوازې د دې کارن لپاره {name} نصبېږي"
 
-#, rust-format
 msgid "Updating {name}"
 msgstr "{name} تازه کېږي"
 
-#, rust-format
 msgid "Updating {name} for this user only"
 msgstr "یوازې د دې کارن لپاره {name} تازه کېږي"
 
-#, rust-format
 msgid "Removing {name} for this user only"
 msgstr "یوازې د دې کارن لپاره {name} لرې کېږي"
 
-#, rust-format
 msgid "{name} installed for this user only"
 msgstr "{name} یوازې د دې کارن لپاره نصب شو"
 
-#, rust-format
 msgid "{name} updated"
 msgstr "{name} تازه شو"
 
-#, rust-format
 msgid "{name} updated for this user only"
 msgstr "{name} یوازې د دې کارن لپاره تازه شو"
 
-#, rust-format
 msgid "{name} removed"
 msgstr "{name} لرې شو"
 
-#, rust-format
 msgid "{name} removed for this user only"
 msgstr "{name} یوازې د دې کارن لپاره لرې شو"
 
-#, rust-format
 msgid "The catalogue could not be updated. {reason}"
 msgstr "لړلیک تازه کېدای نه شو. {reason}"
+
+msgid "AppImage Could Not Be Opened"
+msgstr "AppImage نه شو پرانى"
 
 msgid ""
 "One place for applications and system tools, whether they come from apk "
@@ -741,6 +836,9 @@ msgstr "هیڅ اپلیکیشنونه شتون نلري"
 msgid "Refresh the catalogue or check your repositories in Manage."
 msgstr "کټلاګ تازه کړئ یا په مدیریت کې خپل ریپوزیټوریونه وګورئ."
 
+msgid "AppImages"
+msgstr "AppImage"
+
 msgid "Nothing installed yet"
 msgstr "تر اوسه هیڅ شی نصب شوی نه دی"
 
@@ -750,6 +848,18 @@ msgid ""
 msgstr ""
 "هغه اپلیکیشنونه چې تاسو یې نصبوئ دلته ښکاري، په دې ماشین باندې د شته نسخې "
 "سره."
+
+msgid "Could not start the AppImage."
+msgstr "AppImage نه شو پیل کول."
+
+msgid "Another change is running."
+msgstr "بل بدلون روان دی."
+
+msgid "Removing AppImage"
+msgstr "AppImage لرې کېږي"
+
+msgid "AppImage removed"
+msgstr "AppImage لرې شو"
 
 msgid "No Results Found"
 msgstr "هیڅ پایلې نه دي موندل شوې"
@@ -764,8 +874,8 @@ msgid ""
 "The store reads one file that a first refresh writes. Nothing has been "
 "downloaded and nothing has been installed yet."
 msgstr ""
-"پلورنځی یو داسې فایل لولي چې لومړنی تازه‌کول یې لیکي. تر اوسه هیڅ ښکته شوی "
-"او هیڅ نصب شوی نه دی."
+"پلورنځی یو داسې فایل لولي چې لومړنی تازه‌کول یې لیکي. تر اوسه هیڅ ښکته شوی او "
+"هیڅ نصب شوی نه دی."
 
 msgid "Build the catalogue now"
 msgstr "اوس کټلاګ جوړ کړئ"
@@ -776,25 +886,21 @@ msgstr "د کټلاګ د جوړولو لپاره تازه‌موندنې وګو�
 msgid "Press the button below to build it."
 msgstr "د هغه د جوړولو لپاره لاندې تڼۍ وکړئ."
 
-#, rust-format
 msgid "{count} result"
 msgid_plural "{count} results"
 msgstr[0] "{count} پایله"
 msgstr[1] "{count} پایلې"
 
-#, rust-format
 msgid "{count} installed app"
 msgid_plural "{count} installed apps"
 msgstr[0] "{count} نصب شوې اپلیکیشن"
 msgstr[1] "{count} نصب شوې اپلیکیشنونه"
 
-#, rust-format
 msgid "{count} update"
 msgid_plural "{count} updates"
 msgstr[0] "{count} تازه کول"
 msgstr[1] "{count} تازه کولونه"
 
-#, rust-format
 msgid "Showing {shown} of {total}"
 msgstr "{shown} له {total} څخه ښودل کیږي"
 
@@ -838,7 +944,6 @@ msgstr "د UFlinux لخوا مدیریت کیږي · فعال"
 msgid "Managed by UFlinux · off"
 msgstr "د UFlinux لخوا مدیریت کیږي · غیر فعال"
 
-#, rust-format
 msgid "{key} · {origin} · managed by the system"
 msgstr "{key} · {origin} · د سیسټم لخوا مدیریت کیږي"
 
@@ -872,22 +977,45 @@ msgstr "هیڅ تازه‌موندنې نه دي تایید شوې"
 msgid "Nothing to update"
 msgstr "هیڅ شی نشته چې تازه شي"
 
-#, rust-format
 msgid "{updates} · {size} to download"
 msgstr "{updates} · د ښکته کولو لپاره {size}"
 
-#, rust-format
 msgid "{base} · {sources} did not answer"
 msgstr "{base} · د {sources} ځواب رانغی"
 
-#, rust-format
+msgid "updated"
+msgstr "تازه شو"
+
+msgid "unchanged"
+msgstr "پر بدلون"
+
+msgid "from cache"
+msgstr "له کنډول څخه"
+
+msgid "failed"
+msgstr "ناکام"
+
+msgid "skipped"
+msgstr "پریښودل شوی"
+
 msgid "{entries} entries · {updates} with an update · {size} read · {took}"
 msgstr "{entries} توکي · {updates} تازه‌کېدونکي · {size} ولوستل شول · {took}"
+
+msgid ""
+"{entries} entries · {applications} applications · {utilities} system tools · "
+"{components} flatpak components · {installed} installed · {updates} with an "
+"update · catalogue {catalogue} · index {index} · {read} read · {took}"
+msgstr ""
+"{entries} توکي · {applications} اپلیکېشنونه · {utilities} د سیستم وسیلې · "
+"{components} د Flatpak برخې · {installed} نصب شوي · {updates} تازه‌کېدونکي · "
+"کېټالوګ {catalogue} · لړلیک {index} · {read} ولوستل شول · {took}"
+
+msgid "{source} · {change} · {records} records · {size}"
+msgstr "{source} · {change} · {records} توکي · {size}"
 
 msgid "Refresh failed"
 msgstr "تازه کول ناکام شول"
 
-#, rust-format
 msgid ""
 "the refresh helper is not installed at {path}, so the catalogue cannot be "
 "rebuilt"
@@ -903,19 +1031,15 @@ msgstr "د تازه کولو راپور لوستل"
 msgid "waiting for the refresh helper"
 msgstr "د تازه کولو مرستندوی ته انتظار"
 
-#, rust-format
 msgid "the refresh helper exited with {status}"
 msgstr "د تازه کولو مرستندوی له {status} حالت سره ووت"
 
-#, rust-format
 msgid "{error}; the first 200 bytes were: {bytes}"
 msgstr "{error}؛ لومړني ۲۰۰ بایټه دا وو: {bytes}"
 
-#, rust-format
 msgid "version {version} · {size} to download · {origin}"
 msgstr "نسخه {version} · د ښکته کولو لپاره {size} · {origin}"
 
-#, rust-format
 msgid ""
 "version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
 "add to the download."
@@ -923,12 +1047,10 @@ msgstr ""
 "نسخه {version} · د کاریال لپاره {size} · {origin} · {scope}. د چلولو "
 "چاپېریالونه کېدای شي ډاونلوډ زیات کړي."
 
-#, rust-format
 msgid ""
 "version {installed} installed{installation} · {available} available · {size}"
 msgstr "نسخه {installed} لګېدلې{installation} · {available} شته · {size}"
 
-#, rust-format
 msgid "version {installed} installed{installation} · {size} on disk"
 msgstr "نسخه {installed} لګېدلې{installation} · {size} پر ډیسک"
 
@@ -947,7 +1069,6 @@ msgstr "یوازې د دې کارن لپاره"
 msgid "Search applications"
 msgstr "اپلیکیشنونه ولټوه"
 
-#, rust-format
 msgid ""
 "cannot reach the privileged helper ({reason}), so nothing can be installed"
 msgstr ""
@@ -969,13 +1090,11 @@ msgstr "مرستندوی کوم دلیل نه دی ورکړی"
 msgid "no system flatpak applications to update"
 msgstr "د تازه کولو لپاره سیسټمي Flatpak غوښتنلیکونه نشته"
 
-#, rust-format
 msgid "{count} system flatpak application updated"
 msgid_plural "{count} system flatpak applications updated"
 msgstr[0] "{count} سیسټمي Flatpak غوښتنلیک تازه شو"
 msgstr[1] "{count} سیسټمي Flatpak غوښتنلیکونه تازه شول"
 
-#, rust-format
 msgid ""
 "{bus} is not on the system bus: install uflinux-software-system to make "
 "changes"
@@ -984,6 +1103,19 @@ msgstr ""
 
 msgid "the authentication was declined, so nothing was changed"
 msgstr "تصدیق ونه منل شوه، نو هیڅ څه ونه بدله شول"
+
+msgid "Catalogue unavailable"
+msgstr "کتلاګ شتون نه لري"
+
+msgid "{count} copy to update"
+msgid_plural "{count} copies to update"
+msgstr[0] "{count} کاپي د اپډیټ لپاره"
+msgstr[1] "{count} کاپۍ د اپډیټ لپاره"
+
+msgid "{count} installed copy"
+msgid_plural "{count} installed copies"
+msgstr[0] "{count} نصب شوې کاپي"
+msgstr[1] "{count} نصب شوې کاپۍ"
 
 msgid "running apk"
 msgstr "د apk چلول"
@@ -996,6 +1128,9 @@ msgstr "د فایل د معلوماتو لوستل"
 
 msgid "creating package snapshot"
 msgstr "د پیکج د ثبت جوړول"
+
+msgid "There is not enough space to stage this package."
+msgstr "د دې بستې د چمتو کولو لپاره ځای نشته."
 
 msgid "reading package bytes"
 msgstr "د پیکج بایټونه لوستل"
@@ -1045,7 +1180,6 @@ msgstr "دا عملیه د اوسني سیشن لپاره اجازه نه لري
 msgid "Another transaction is still running."
 msgstr "بل ترامل لا هم روان دی."
 
-#, rust-format
 msgid "No such {what}."
 msgstr "شتون نلري: {what}."
 
@@ -1063,8 +1197,7 @@ msgid ""
 msgstr "رسمي Flatpak سرچینه غیر فعاله ده، شتون نلري، یا یې تاییدول ونه شوای."
 
 msgid ""
-"An app or runtime would come from a Flatpak source outside the official "
-"list."
+"An app or runtime would come from a Flatpak source outside the official list."
 msgstr "یو اپ یا رنټایم به د رسمي لړلیک څخه بهرې Flatpak سرچینې څخه راځي."
 
 msgid "Unknown built-in Flatpak source."
@@ -1076,6 +1209,15 @@ msgstr "د شخصي Flatpak سرچینه بنده ده یا له ورکړل شو
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "Flatpak مرجع د ریپوزیټري داسې URL کاروي چې ملاتړ یې نه کېږي."
+
+msgid "This Flatpak bundle is built for a different architecture."
+msgstr "دا Flatpak بنډل د بل معمارۍ لپاره جوړ شوی."
+
+msgid "The Flatpak bundle uses an unsupported repository URL."
+msgstr "دا Flatpak بنډل د نه ملاتړ سوې زېږون URL کاروي."
+
+msgid "The Flatpak bundle has no application ID."
+msgstr "دا Flatpak بنډل د غوښتنلیک ID نلري."
 
 msgid "software cache"
 msgstr "د سافټویر کیش"
@@ -1149,13 +1291,13 @@ msgstr "په UFlinux کې اپلیکیشنونه ومومئ، نصب کړئ او
 msgid ""
 "One list of what can be put on this machine, whatever repository it comes "
 "from. An application offered by more than one source is one entry with a "
-"choice of where to take it, and the entry says which source it would use and"
-" why."
+"choice of where to take it, and the entry says which source it would use and "
+"why."
 msgstr ""
 "یو لیست د هغو شیانو چې پر دې ماشین کېدای شي ایښودل شي، پرته له دې چې له کوم "
 "ریپوزیټوري راځي. هغه اپلیکیشن چې له یو څخه زیاتو سرچینو وړاندې کیږي، یوه "
-"نوټه ده چې په کې د دې انتخاب شته چې هغه چېرې واخلئ، او نوټه بیانوي چې هغه به"
-" کومه سرچینه وکاروي او ولې."
+"نوټه ده چې په کې د دې انتخاب شته چې هغه چېرې واخلئ، او نوټه بیانوي چې هغه به "
+"کومه سرچینه وکاروي او ولې."
 
 msgid ""
 "The store answers appstream:// links. A link naming a component id, from a "
@@ -1186,8 +1328,8 @@ msgstr ""
 "کول، چې د هر عملیات لپاره ورته اجازه غوښتل کیږي"
 
 msgid ""
-"A flatpak application can instead be installed for the current user only, in"
-" that user's own installation, with no authorisation asked for"
+"A flatpak application can instead be installed for the current user only, in "
+"that user's own installation, with no authorisation asked for"
 msgstr ""
 "پرځای یې، د flatpak اپلیکیشن یوازې د اوسني کاروونکي لپاره، د هماغه کاروونکي "
 "په خپل نصب کې نصب کیدای شي، پرته له دې چې اجازه وغوښتل شي"
@@ -1224,180 +1366,11 @@ msgstr "پیکیجونه"
 msgid "repositories"
 msgstr "ریپوزیټوریونه"
 
-msgid "creating private package directory"
-msgstr "د خصوصی بستې ډایرکټري جوړول"
-
-msgid "The package changed after review."
-msgstr "بسته له کتنې بدله شوه."
-
-msgid "Choose a valid Type 2 AppImage."
-msgstr "یو وړ ډول 2 AppImage وټاکئ."
-
-msgid "This AppImage is built for a different architecture."
-msgstr "دا AppImage د بل معمارۍ لپاره جوړ شوی دی."
-
-msgid "reading AppImage size"
-msgstr "د AppImage کچه لوستل"
-
-msgid "reading AppImage header"
-msgstr "د AppImage سرلیک لوستل"
-
-msgid "creating AppImage directory"
-msgstr "د AppImage ډایرکټري جوړول"
-
-msgid "creating AppImage review directory"
-msgstr "د AppImage کتنې ډایرکټري جوړول"
-
-msgid "reading AppImage contents"
-msgstr "د AppImage منځپانګه لوستل"
-
-msgid "This AppImage has no AppRun entry point."
-msgstr "دا AppImage د AppRun ننوت ټکی نلري."
-
-msgid "installing AppImage"
-msgstr "د AppImage نصبول"
-
-msgid "removing AppImage"
-msgstr "د AppImage لرې کول"
-
-msgid "finding AppImage"
-msgstr "د AppImage موندل"
-
-msgid "starting AppImage"
-msgstr "د AppImage پیل"
-
-msgid "reading AppImage output"
-msgstr "د AppImage وتنه لوستل"
-
-msgid "running AppImage"
-msgstr "د AppImage چلول"
-
-msgid "The AppImage exited with an error."
-msgstr "AppImage د تېروتنې سره وت."
-
 msgid ""
-"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
-"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
-"to review them for installation.\n"
-"\n"
-"Options:\n"
-"  -h, --help           Show this help\n"
-"  -V, --version        Show the version\n"
-"      --show ID        Open the page of one application\n"
-"      --install ID     Open that page and install the application\n"
+"First release: browsing and search over apk repositories and flatpak "
+"remotes, install, remove and update through a polkit-authorized helper, an "
+"updates page, and a choice of source per application."
 msgstr ""
-"کارونه: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"د سافټوېر پلورنځی خلاصوي. د یې بڼې پېژند، یا appstream:// اړیکه چې یو یې نوموي،\n"
-"د هغه پلي کال پاڼه خلاصوي. د نصب لپاره د کتلو لپاره ‎.apk، ‎.flatpakref، ‎.flatpak\n"
-"یا ‎.AppImage فایلونه خلاص کړئ.\n"
-"\n"
-"خيارونه:\n"
-"  -h, --help           دا مرسته وښیه\n"
-"  -V, --version        نسخه وښیه\n"
-"      --show ID        د یو پلي کال پاڼه خلاصه کړه\n"
-"      --install ID     هغه پاڼه خلاصه کړه او پلي کال ونصب کړه\n"
-
-msgid "An installed AppImage ID is required."
-msgstr "یو نصب شوی AppImage ID اړین دی"
-
-msgid "Alpine packages, Flatpaks and AppImages"
-msgstr "الپاین بسته‌ګانې، Flatpak او AppImage"
-
-msgid "Install for This User"
-msgstr "د دې کارونکي لپاره نصبول"
-
-msgid "creating Flatpak review directory"
-msgstr "د Flatpak بیاکتنې ډایرکټرۍ جوړول"
-
-#, rust-format
-msgid ""
-"Flatpak bundle {id}\n"
-"Branch {branch} ({architecture})\n"
-"Install {location}"
-msgstr ""
-"Flatpak بنډل {id}\n"
-"څانګه {branch} ({architecture})\n"
-"نصب {location}"
-
-#, rust-format
-msgid ""
-"\n"
-"\n"
-"The install may add this repository:\n"
-"{url}"
-msgstr ""
-"\n"
-"\n"
-"نصب کولی شي دا زېږون اضافه کړي:\n"
-"{url}"
-
-#, rust-format
-msgid ""
-"AppImage for {architecture} · {size}\n"
-"Install for this user"
-msgstr ""
-"د {architecture} لپاره AppImage · {size}\n"
-"د دې کارونکي لپاره نصبول"
-
-msgid ""
-"Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
-msgstr "یوه Alpine بسته، د Flatpak مرجع یا بنډل، یا AppImage وټاکئ."
-
-msgid "AppImage Could Not Be Opened"
-msgstr "AppImage نه شو پرانى"
-
-msgid "AppImages"
-msgstr "AppImage"
-
-msgid "Could not start the AppImage."
-msgstr "AppImage نه شو پیل کول."
-
-msgid "Another change is running."
-msgstr "بل بدلون روان دی."
-
-msgid "Removing AppImage"
-msgstr "AppImage لرې کېږي"
-
-msgid "AppImage removed"
-msgstr "AppImage لرې شو"
-
-msgid "There is not enough space to stage this package."
-msgstr "د دې بستې د چمتو کولو لپاره ځای نشته."
-
-msgid "This Flatpak bundle is built for a different architecture."
-msgstr "دا Flatpak بنډل د بل معمارۍ لپاره جوړ شوی."
-
-msgid "The Flatpak bundle uses an unsupported repository URL."
-msgstr "دا Flatpak بنډل د نه ملاتړ سوې زېږون URL کاروي."
-
-msgid "The Flatpak bundle has no application ID."
-msgstr "دا Flatpak بنډل د غوښتنلیک ID نلري."
-
-msgid "updated"
-msgstr "تازه شو"
-
-msgid "unchanged"
-msgstr "پر بدلون"
-
-msgid "from cache"
-msgstr "له کنډول څخه"
-
-msgid "failed"
-msgstr "ناکام"
-
-msgid "skipped"
-msgstr "پریښودل شوی"
-
-#, rust-format
-msgid "{entries} entries · {applications} applications · {utilities} system tools · {components} flatpak components · {installed} installed · {updates} with an update · catalogue {catalogue} · index {index} · {read} read · {took}"
-msgstr "{entries} توکي · {applications} اپلیکېشنونه · {utilities} د سیستم وسیلې · {components} د Flatpak برخې · {installed} نصب شوي · {updates} تازه‌کېدونکي · کېټالوګ {catalogue} · لړلیک {index} · {read} ولوستل شول · {took}"
-
-#, rust-format
-msgid "{source} · {change} · {records} records · {size}"
-msgstr "{source} · {change} · {records} توکي · {size}"
-
-msgid "First release: browsing and search over apk repositories and flatpak remotes, install, remove and update through a polkit-authorized helper, an updates page, and a choice of source per application."
-msgstr "لومړۍ نسخه: په apk ریپوزیټوریونو او flatpak ریموټونو کې لټون او موندل، د polkit تایید شوي مرستیال له لارې نصب، لرې کول او تازه کول، د تازه کولو پاڼه، او د هر اپلیکیشن لپاره د سرچینې ټاکنه."
+"لومړۍ نسخه: په apk ریپوزیټوریونو او flatpak ریموټونو کې لټون او موندل، د "
+"polkit تایید شوي مرستیال له لارې نصب، لرې کول او تازه کول، د تازه کولو پاڼه، "
+"او د هر اپلیکیشن لپاره د سرچینې ټاکنه."

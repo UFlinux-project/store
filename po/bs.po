@@ -16,6 +16,18 @@ msgstr ""
 msgid "Reading Flatpak sources"
 msgstr "Čitanje Flatpak izvora"
 
+msgid "1 update is available"
+msgstr "1 ažuriranje je dostupno"
+
+msgid "{count} update is available"
+msgid_plural "{count} updates are available"
+msgstr[0] "{"
+msgstr[1] "c"
+msgstr[2] "o"
+
+msgid "Software updates"
+msgstr "Ažuriranja softvera"
+
 msgid "Building the search index"
 msgstr "Izrada indeksa pretrage"
 
@@ -94,6 +106,12 @@ msgstr "Nevažeći zahtjev za instalacijskom datotekom."
 msgid "The Flatpak reference changed after review."
 msgstr "Flatpak referenca se promijenila nakon provjere."
 
+msgid "creating private package directory"
+msgstr "kreiranje privatnog direktorija paketa"
+
+msgid "The package changed after review."
+msgstr "Paket se promijenio nakon pregleda."
+
 msgid "Alpine could not verify the package signature."
 msgstr "Alpine nije mogao provjeriti potpis paketa."
 
@@ -106,18 +124,92 @@ msgstr ""
 msgid "The store's worker stopped while the job was running."
 msgstr "Radnik trgovine je stao dok je zadatak još trajao."
 
-#, rust-format
+msgid "Choose a valid Type 2 AppImage."
+msgstr "Odaberite ispravan AppImage tipa 2."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "Ovaj AppImage je izgrađen za drugu arhitekturu."
+
+msgid "reading AppImage size"
+msgstr "čitanje veličine AppImage-a"
+
+msgid "reading AppImage header"
+msgstr "čitanje zaglavlja AppImage-a"
+
+msgid "creating AppImage directory"
+msgstr "kreiranje direktorija AppImage-a"
+
+msgid "creating AppImage review directory"
+msgstr "kreiranje direktorija pregleda AppImage-a"
+
+msgid "reading AppImage contents"
+msgstr "čitanje sadržaja AppImage-a"
+
+msgid "This AppImage has no AppRun entry point."
+msgstr "Ovaj AppImage nema ulaznu tačku AppRun."
+
+msgid "installing AppImage"
+msgstr "instaliranje AppImage-a"
+
+msgid "removing AppImage"
+msgstr "uklanjanje AppImage-a"
+
+msgid "finding AppImage"
+msgstr "pronalaženje AppImage-a"
+
+msgid "starting AppImage"
+msgstr "pokretanje AppImage-a"
+
+msgid "reading AppImage output"
+msgstr "čitanje izlaza AppImage-a"
+
+msgid "running AppImage"
+msgstr "pokretanje AppImage-a"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage je završio s greškom."
+
+msgid ""
+"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming "
+"one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage "
+"files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+msgstr ""
+"Korištenje: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Otvara prodavnicu softvera. Id komponente, ili appstream:// veza koja je "
+"imenuje, otvara\n"
+"stranicu te aplikacije. Otvorite .apk, .flatpakref, .flatpak ili .AppImage "
+"datoteke\n"
+"da ih pregledate za instalaciju.\n"
+"\n"
+"Opcije:\n"
+"  -h, --help           Prikaži ovu pomoć\n"
+"  -V, --version        Prikaži verziju\n"
+"      --show ID        Otvori stranicu jedne aplikacije\n"
+"      --install ID     Otvori tu stranicu i instaliraj aplikaciju\n"
+
+msgid "An installed AppImage ID is required."
+msgstr "Potreban je ID instaliranog AppImage-a"
+
 msgid "This store shows one application at a time, so {list} was left closed."
 msgstr ""
 "Ova radnja prikazuje jednu aplikaciju odjednom, pa je {list} ostala "
 "zatvorena."
 
-#, rust-format
 msgid "{word} is not an option this store has; --help lists the ones it does."
 msgstr ""
 "{word} nije opcija koju ova radnja nudi; --help nabraja one koje postoje."
 
-#, rust-format
 msgid ""
 "{flag} names an application and needs one after it, as in {flag} "
 "org.gimp.GIMP."
@@ -125,11 +217,9 @@ msgstr ""
 "{flag} imenuje aplikaciju i zahtijeva jednu iza sebe, npr. {flag} "
 "org.gimp.GIMP."
 
-#, rust-format
 msgid "the server answered {status}"
 msgstr "server je odgovorio {status}"
 
-#, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "navedio je {type} umjesto da pošalje sliku"
 
@@ -145,7 +235,6 @@ msgstr "zapisivanje ilustracija"
 msgid "publishing artwork"
 msgstr "objavljivanje ilustracija"
 
-#, rust-format
 msgid "Estimated download including dependencies: {size}"
 msgstr "Procijenjeno preuzimanje uključujući zavisnosti: {size}"
 
@@ -155,11 +244,9 @@ msgstr "Zadaci"
 msgid "Loading catalogue"
 msgstr "Učitavanje kataloga"
 
-#, rust-format
 msgid "Tasks · {title} · {percent}%"
 msgstr "Poslovi · {title} · {percent}%"
 
-#, rust-format
 msgid "Tasks · {title}"
 msgstr "Poslovi · {title}"
 
@@ -259,6 +346,9 @@ msgstr "Instaliraj iz datoteke"
 msgid "Review"
 msgstr "Pregled"
 
+msgid "Alpine packages, Flatpaks and AppImages"
+msgstr "Alpine paketi, Flatpak i AppImage"
+
 msgid "This AppStream link does not identify an application."
 msgstr "Ova AppStream veza ne identificira aplikaciju."
 
@@ -274,12 +364,14 @@ msgstr "Datoteka se nije mogla otvoriti"
 msgid "Close"
 msgstr "Zatvori"
 
-#, rust-format
 msgid "Install {name}?"
 msgstr "Instalirati {name}?"
 
 msgid "Cancel"
 msgstr "Otkaži"
+
+msgid "Install for This User"
+msgstr "Instaliraj za ovog korisnika"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Install"
@@ -304,7 +396,6 @@ msgid "Another change is running. Try opening the file again when it finishes."
 msgstr ""
 "Druga promjena se izvršava. Pokušajte ponovno otvoriti datoteku kada završi."
 
-#, rust-format
 msgid "Installing {name}"
 msgstr "Instaliranje {name}"
 
@@ -312,7 +403,6 @@ msgstr "Instaliranje {name}"
 msgid "Installing"
 msgstr "Instaliranje"
 
-#, rust-format
 msgid "{name} installed"
 msgstr "{name} instalirano"
 
@@ -322,17 +412,37 @@ msgstr "Osvježavanje instaliranih aplikacija"
 msgid "Finishing…"
 msgstr "Završavanje…"
 
+msgid ""
+"\n"
+"\n"
+"The install may also add this runtime repository:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Instalacija može dodati i ovaj repozitorij radnog okruženja:\n"
+"{runtime}"
+
+msgid ""
+"\n"
+"\n"
+"The runtime repository could not be reviewed:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Repozitorij radnog okruženja se nije mogao pregledati:\n"
+"{runtime}"
+
 msgid "creating APK review directory"
 msgstr "stvaranje mape za provjeru APK-a"
 
 msgid "reading Alpine architecture"
 msgstr "čitanje Alpine arhitekture"
 
-#, rust-format
 msgid "This APK is built for {architecture}."
 msgstr "Ovaj APK je izgrađen za {architecture}."
 
-#, rust-format
 msgid ""
 "Alpine package {version} ({architecture})\n"
 "Install for all users\n"
@@ -344,7 +454,6 @@ msgstr ""
 "\n"
 "{summary}"
 
-#, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
 "Install {location}\n"
@@ -358,29 +467,39 @@ msgstr ""
 "Instalacija može dodati ovaj repozitorij:\n"
 "{url}"
 
-#, rust-format
-msgid ""
-"\n"
-"\n"
-"The install may also add this runtime repository:\n"
-"{runtime}"
-msgstr ""
-"\n"
-"\n"
-"Instalacija može dodati i ovaj repozitorij radnog okruženja:\n"
-"{runtime}"
+msgid "creating Flatpak review directory"
+msgstr "kreiranje Flatpak pregledne mape"
 
-#, rust-format
+msgid ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"Install {location}"
+msgstr ""
+"Flatpak paket {id}\n"
+"Grana {branch} ({architecture})\n"
+"Instaliraj {location}"
+
 msgid ""
 "\n"
 "\n"
-"The runtime repository could not be reviewed:\n"
-"{runtime}"
+"The install may add this repository:\n"
+"{url}"
 msgstr ""
 "\n"
 "\n"
-"Repozitorij radnog okruženja se nije mogao pregledati:\n"
-"{runtime}"
+"Instalacija može dodati ovo spremište:\n"
+"{url}"
+
+msgid ""
+"AppImage for {architecture} · {size}\n"
+"Install for this user"
+msgstr ""
+"AppImage za {architecture} · {size}\n"
+"Instaliraj za ovog korisnika"
+
+msgid ""
+"Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
+msgstr "Odaberite Alpine paket, Flatpak referencu ili paket ili AppImage."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Toggle Sidebar"
@@ -422,7 +541,6 @@ msgstr ""
 msgid "Retry"
 msgstr "Pokušaj ponovo"
 
-#, rust-format
 msgid ""
 "The preferences file could not be read, so the defaults are in use: {reason}"
 msgstr ""
@@ -437,7 +555,6 @@ msgid ""
 msgstr ""
 "Ova aplikacija je već instalirana ili nije dostupna iz konfigurisanih izvora."
 
-#, rust-format
 msgid "No application named {name} is known to this catalogue."
 msgstr "Ovaj katalog ne poznaje aplikaciju pod imenom {name}."
 
@@ -469,11 +586,9 @@ msgid "Search Results"
 msgstr "Rezultati pretrage"
 
 # Matched against installed GNOME translation catalogs.
-#, rust-format
 msgid "Remove {name}?"
 msgstr "Ukloniti {name}?"
 
-#, rust-format
 msgid "Remove {name} from {source}? Other installed copies will be kept."
 msgstr "Ukloniti {name} iz {source}? Druge instalirane kopije bit će zadržane."
 
@@ -490,25 +605,21 @@ msgstr "Dodajte ovaj Flatpak izvor svom korisničkom računu prije instaliranja.
 msgid "Updating everything"
 msgstr "Ažuriranje svega"
 
-#, rust-format
 msgid "Packages: {reason}"
 msgstr "Paketi: {reason}"
 
-#, rust-format
 msgid "System Flatpak: {reason}"
 msgstr "Sistemski Flatpak: {reason}"
 
 msgid "no flatpak applications to update"
 msgstr "nema flatpak aplikacija za ažuriranje"
 
-#, rust-format
 msgid "{count} flatpak application updated"
 msgid_plural "{count} flatpak applications updated"
 msgstr[0] "Ažurirana {count} flatpak aplikacija"
 msgstr[1] "Ažurirane {count} flatpak aplikacije"
 msgstr[2] "Ažurirano {count} flatpak aplikacija"
 
-#, rust-format
 msgid "flatpak: {reason}"
 msgstr "flatpak: {reason}"
 
@@ -518,31 +629,24 @@ msgstr "Nešto drugo je još uvijek u toku."
 msgid "Refreshing the catalogue"
 msgstr "Osvježavanje kataloga"
 
-#, rust-format
 msgid "Adding {url}"
 msgstr "Dodavanje {url}"
 
-#, rust-format
 msgid "{words} · refresh the catalogue to see what it offers"
 msgstr "{words} · osvježite katalog da vidite šta nudi"
 
-#, rust-format
 msgid "{url} added to your own installation"
 msgstr "{url} je dodano u vašu vlastitu instalaciju"
 
-#, rust-format
 msgid "Removing {name}"
 msgstr "Uklanjanje {name}"
 
-#, rust-format
 msgid "{name} removed from your own installation"
 msgstr "{name} je uklonjeno iz vaše vlastite instalacije"
 
-#, rust-format
 msgid "Enabling {url}"
 msgstr "Omogućavanje {url}"
 
-#, rust-format
 msgid "Disabling {url}"
 msgstr "Onemogućavanje {url}"
 
@@ -555,7 +659,6 @@ msgstr "Link je kopiran"
 msgid "No launcher was found for this Alpine package."
 msgstr "Nije pronađen pokretač za ovaj Alpine paket."
 
-#, rust-format
 msgid ""
 "{apps} apps · {packages} packages · {installed} installed · {updates} "
 "updates\n"
@@ -565,7 +668,6 @@ msgstr ""
 "ažuriranja\n"
 "{size} na disku"
 
-#, rust-format
 msgid "Catalog updated {date} at {time}"
 msgstr "Katalog ažuriran {date} u {time}"
 
@@ -612,45 +714,38 @@ msgstr "Ažuriranje"
 msgid "Removing"
 msgstr "Uklanjanje"
 
-#, rust-format
 msgid "Installing {name} for this user only"
 msgstr "Instaliranje {name} samo za ovog korisnika"
 
-#, rust-format
 msgid "Updating {name}"
 msgstr "Ažuriranje {name}"
 
-#, rust-format
 msgid "Updating {name} for this user only"
 msgstr "Ažuriranje {name} samo za ovog korisnika"
 
-#, rust-format
 msgid "Removing {name} for this user only"
 msgstr "Uklanjanje {name} samo za ovog korisnika"
 
-#, rust-format
 msgid "{name} installed for this user only"
 msgstr "{name} instalirano samo za ovog korisnika"
 
-#, rust-format
 msgid "{name} updated"
 msgstr "{name} ažurirano"
 
-#, rust-format
 msgid "{name} updated for this user only"
 msgstr "{name} ažurirano samo za ovog korisnika"
 
-#, rust-format
 msgid "{name} removed"
 msgstr "{name} uklonjeno"
 
-#, rust-format
 msgid "{name} removed for this user only"
 msgstr "{name} uklonjeno samo za ovog korisnika"
 
-#, rust-format
 msgid "The catalogue could not be updated. {reason}"
 msgstr "Katalog nije bilo moguće ažurirati. {reason}"
+
+msgid "AppImage Could Not Be Opened"
+msgstr "Nije moguće otvoriti AppImage"
 
 msgid ""
 "One place for applications and system tools, whether they come from apk "
@@ -767,6 +862,9 @@ msgstr "Nema dostupnih aplikacija"
 msgid "Refresh the catalogue or check your repositories in Manage."
 msgstr "Osvježite katalog ili provjerite repozitorije u Upravljanju."
 
+msgid "AppImages"
+msgstr "AppImage-i"
+
 msgid "Nothing installed yet"
 msgstr "Još ništa nije instalirano"
 
@@ -776,6 +874,18 @@ msgid ""
 msgstr ""
 "Aplikacije koje instalirate prikazat će se ovdje s verzijom koja je na "
 "računaru."
+
+msgid "Could not start the AppImage."
+msgstr "Nije bilo moguće pokrenuti AppImage."
+
+msgid "Another change is running."
+msgstr "Druga promjena je u toku."
+
+msgid "Removing AppImage"
+msgstr "Uklanjanje AppImage-a"
+
+msgid "AppImage removed"
+msgstr "AppImage je uklonjen"
 
 # Matched against installed GNOME translation catalogs.
 msgid "No Results Found"
@@ -803,28 +913,24 @@ msgstr "Provjerite ažuriranja kako biste izgradili katalog."
 msgid "Press the button below to build it."
 msgstr "Pritisnite dugme ispod da ga izgradite."
 
-#, rust-format
 msgid "{count} result"
 msgid_plural "{count} results"
 msgstr[0] "{count} rezultat"
 msgstr[1] "{count} rezultata"
 msgstr[2] "{count} rezultata"
 
-#, rust-format
 msgid "{count} installed app"
 msgid_plural "{count} installed apps"
 msgstr[0] "{count} instalirana aplikacija"
 msgstr[1] "{count} instalirane aplikacije"
 msgstr[2] "{count} instaliranih aplikacija"
 
-#, rust-format
 msgid "{count} update"
 msgid_plural "{count} updates"
 msgstr[0] "{count} ažuriranje"
 msgstr[1] "{count} ažuriranja"
 msgstr[2] "{count} ažuriranja"
 
-#, rust-format
 msgid "Showing {shown} of {total}"
 msgstr "Prikazano {shown} od {total}"
 
@@ -869,7 +975,6 @@ msgstr "Upravlja UFlinux · omogućeno"
 msgid "Managed by UFlinux · off"
 msgstr "Upravlja UFlinux · isključeno"
 
-#, rust-format
 msgid "{key} · {origin} · managed by the system"
 msgstr "{key} · {origin} · upravlja sistemom"
 
@@ -905,22 +1010,46 @@ msgstr "Nema potvrđenih ažuriranja"
 msgid "Nothing to update"
 msgstr "Nema šta ažurirati"
 
-#, rust-format
 msgid "{updates} · {size} to download"
 msgstr "{updates} · {size} za preuzimanje"
 
-#, rust-format
 msgid "{base} · {sources} did not answer"
 msgstr "{base} · {sources} nije odgovorilo"
 
-#, rust-format
+msgid "updated"
+msgstr "ažurirano"
+
+msgid "unchanged"
+msgstr "nepromijenjeno"
+
+msgid "from cache"
+msgstr "iz keša"
+
+msgid "failed"
+msgstr "neuspješno"
+
+msgid "skipped"
+msgstr "preskočeno"
+
 msgid "{entries} entries · {updates} with an update · {size} read · {took}"
 msgstr "{entries} stavki · {updates} s ažuriranjem · {size} pročitano · {took}"
+
+msgid ""
+"{entries} entries · {applications} applications · {utilities} system tools · "
+"{components} flatpak components · {installed} installed · {updates} with an "
+"update · catalogue {catalogue} · index {index} · {read} read · {took}"
+msgstr ""
+"{entries} stavki · {applications} aplikacija · {utilities} sistemskih alata "
+"· {components} Flatpak komponenti · {installed} instalirano · {updates} s "
+"ažuriranjem · katalog {catalogue} · indeks {index} · {read} pročitano · "
+"{took}"
+
+msgid "{source} · {change} · {records} records · {size}"
+msgstr "{source} · {change} · {records} stavki · {size}"
 
 msgid "Refresh failed"
 msgstr "Osvježavanje nije uspjelo"
 
-#, rust-format
 msgid ""
 "the refresh helper is not installed at {path}, so the catalogue cannot be "
 "rebuilt"
@@ -937,31 +1066,27 @@ msgstr "čitanje izvješća o osvježavanju"
 msgid "waiting for the refresh helper"
 msgstr "čekanje pomoćnika za osvježavanje"
 
-#, rust-format
 msgid "the refresh helper exited with {status}"
 msgstr "pomoćnik za osvježavanje je izašao sa {status}"
 
-#, rust-format
 msgid "{error}; the first 200 bytes were: {bytes}"
 msgstr "{error}; prvih 200 bajtova je bilo: {bytes}"
 
-#, rust-format
 msgid "version {version} · {size} to download · {origin}"
 msgstr "verzija {version} · {size} za preuzimanje · {origin}"
 
-#, rust-format
 msgid ""
 "version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
 "add to the download."
-msgstr "verzija {version} · {size} za aplikaciju · {origin} · {scope}. Okruženja za izvršavanje mogu povećati preuzimanje."
+msgstr ""
+"verzija {version} · {size} za aplikaciju · {origin} · {scope}. Okruženja za "
+"izvršavanje mogu povećati preuzimanje."
 
-#, rust-format
 msgid ""
 "version {installed} installed{installation} · {available} available · {size}"
 msgstr ""
 "verzija {installed} instalirano{installation} · {available} dostupno · {size}"
 
-#, rust-format
 msgid "version {installed} installed{installation} · {size} on disk"
 msgstr "verzija {installed} instalirano{installation} · {size} na disku"
 
@@ -981,7 +1106,6 @@ msgstr "samo za ovog korisnika"
 msgid "Search applications"
 msgstr "Pretraži aplikacije"
 
-#, rust-format
 msgid ""
 "cannot reach the privileged helper ({reason}), so nothing can be installed"
 msgstr ""
@@ -1003,14 +1127,12 @@ msgstr "pomoćnik nije naveo razlog"
 msgid "no system flatpak applications to update"
 msgstr "nema sistemskih flatpak aplikacija za ažuriranje"
 
-#, rust-format
 msgid "{count} system flatpak application updated"
 msgid_plural "{count} system flatpak applications updated"
 msgstr[0] "Ažurirana {count} sistemska flatpak aplikacija"
 msgstr[1] "Ažurirane {count} sistemske flatpak aplikacije"
 msgstr[2] "Ažurirano {count} sistemskih flatpak aplikacija"
 
-#, rust-format
 msgid ""
 "{bus} is not on the system bus: install uflinux-software-system to make "
 "changes"
@@ -1020,6 +1142,21 @@ msgstr ""
 
 msgid "the authentication was declined, so nothing was changed"
 msgstr "provjera identiteta je odbijena, pa ništa nije promijenjeno"
+
+msgid "Catalogue unavailable"
+msgstr "Katalog nije dostupan"
+
+msgid "{count} copy to update"
+msgid_plural "{count} copies to update"
+msgstr[0] "{"
+msgstr[1] "c"
+msgstr[2] "o"
+
+msgid "{count} installed copy"
+msgid_plural "{count} installed copies"
+msgstr[0] "{count} instalirana kopija"
+msgstr[1] "{count} instaliranih kopija"
+msgstr[2] "{count} instaliranih kopija"
 
 msgid "running apk"
 msgstr "pokretanje apk-a"
@@ -1032,6 +1169,9 @@ msgstr "čitanje podataka o datoteci"
 
 msgid "creating package snapshot"
 msgstr "stvaranje snimke paketa"
+
+msgid "There is not enough space to stage this package."
+msgstr "Nema dovoljno prostora za pripremu ovog paketa."
 
 msgid "reading package bytes"
 msgstr "čitanje bajtova paketa"
@@ -1081,7 +1221,6 @@ msgstr "Ova radnja nije dopuštena za trenutnu sesiju."
 msgid "Another transaction is still running."
 msgstr "Druga transakcija je još u tijeku."
 
-#, rust-format
 msgid "No such {what}."
 msgstr "{what} nije pronađeno."
 
@@ -1111,10 +1250,20 @@ msgstr "Nepoznat ugrađeni Flatpak izvor."
 
 msgid ""
 "The personal Flatpak source is disabled or differs from the shipped source."
-msgstr "Lični Flatpak izvor je onemogućen ili se razlikuje od isporučenog izvora."
+msgstr ""
+"Lični Flatpak izvor je onemogućen ili se razlikuje od isporučenog izvora."
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "Flatpak referenca koristi nepodržani URL spremišta."
+
+msgid "This Flatpak bundle is built for a different architecture."
+msgstr "Ovaj Flatpak paket je izgrađen za drugu arhitekturu."
+
+msgid "The Flatpak bundle uses an unsupported repository URL."
+msgstr "Ovaj Flatpak paket koristi nepodržani URL spremišta."
+
+msgid "The Flatpak bundle has no application ID."
+msgstr "Ovaj Flatpak paket nema ID aplikacije."
 
 msgid "software cache"
 msgstr "predmemorija softvera"
@@ -1265,179 +1414,11 @@ msgstr "paketi"
 msgid "repositories"
 msgstr "spremišta"
 
-msgid "creating private package directory"
-msgstr "kreiranje privatnog direktorija paketa"
-
-msgid "The package changed after review."
-msgstr "Paket se promijenio nakon pregleda."
-
-msgid "Choose a valid Type 2 AppImage."
-msgstr "Odaberite ispravan AppImage tipa 2."
-
-msgid "This AppImage is built for a different architecture."
-msgstr "Ovaj AppImage je izgrađen za drugu arhitekturu."
-
-msgid "reading AppImage size"
-msgstr "čitanje veličine AppImage-a"
-
-msgid "reading AppImage header"
-msgstr "čitanje zaglavlja AppImage-a"
-
-msgid "creating AppImage directory"
-msgstr "kreiranje direktorija AppImage-a"
-
-msgid "creating AppImage review directory"
-msgstr "kreiranje direktorija pregleda AppImage-a"
-
-msgid "reading AppImage contents"
-msgstr "čitanje sadržaja AppImage-a"
-
-msgid "This AppImage has no AppRun entry point."
-msgstr "Ovaj AppImage nema ulaznu tačku AppRun."
-
-msgid "installing AppImage"
-msgstr "instaliranje AppImage-a"
-
-msgid "removing AppImage"
-msgstr "uklanjanje AppImage-a"
-
-msgid "finding AppImage"
-msgstr "pronalaženje AppImage-a"
-
-msgid "starting AppImage"
-msgstr "pokretanje AppImage-a"
-
-msgid "reading AppImage output"
-msgstr "čitanje izlaza AppImage-a"
-
-msgid "running AppImage"
-msgstr "pokretanje AppImage-a"
-
-msgid "The AppImage exited with an error."
-msgstr "AppImage je završio s greškom."
-
 msgid ""
-"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
-"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
-"to review them for installation.\n"
-"\n"
-"Options:\n"
-"  -h, --help           Show this help\n"
-"  -V, --version        Show the version\n"
-"      --show ID        Open the page of one application\n"
-"      --install ID     Open that page and install the application\n"
+"First release: browsing and search over apk repositories and flatpak "
+"remotes, install, remove and update through a polkit-authorized helper, an "
+"updates page, and a choice of source per application."
 msgstr ""
-"Korištenje: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Otvara prodavnicu softvera. Id komponente, ili appstream:// veza koja je imenuje, otvara\n"
-"stranicu te aplikacije. Otvorite .apk, .flatpakref, .flatpak ili .AppImage datoteke\n"
-"da ih pregledate za instalaciju.\n"
-"\n"
-"Opcije:\n"
-"  -h, --help           Prikaži ovu pomoć\n"
-"  -V, --version        Prikaži verziju\n"
-"      --show ID        Otvori stranicu jedne aplikacije\n"
-"      --install ID     Otvori tu stranicu i instaliraj aplikaciju\n"
-
-msgid "An installed AppImage ID is required."
-msgstr "Potreban je ID instaliranog AppImage-a"
-
-msgid "Alpine packages, Flatpaks and AppImages"
-msgstr "Alpine paketi, Flatpak i AppImage"
-
-msgid "Install for This User"
-msgstr "Instaliraj za ovog korisnika"
-
-msgid "creating Flatpak review directory"
-msgstr "kreiranje Flatpak pregledne mape"
-
-#, rust-format
-msgid ""
-"Flatpak bundle {id}\n"
-"Branch {branch} ({architecture})\n"
-"Install {location}"
-msgstr ""
-"Flatpak paket {id}\n"
-"Grana {branch} ({architecture})\n"
-"Instaliraj {location}"
-
-#, rust-format
-msgid ""
-"\n"
-"\n"
-"The install may add this repository:\n"
-"{url}"
-msgstr ""
-"\n"
-"\n"
-"Instalacija može dodati ovo spremište:\n"
-"{url}"
-
-#, rust-format
-msgid ""
-"AppImage for {architecture} · {size}\n"
-"Install for this user"
-msgstr ""
-"AppImage za {architecture} · {size}\n"
-"Instaliraj za ovog korisnika"
-
-msgid "Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
-msgstr "Odaberite Alpine paket, Flatpak referencu ili paket ili AppImage."
-
-msgid "AppImage Could Not Be Opened"
-msgstr "Nije moguće otvoriti AppImage"
-
-msgid "AppImages"
-msgstr "AppImage-i"
-
-msgid "Could not start the AppImage."
-msgstr "Nije bilo moguće pokrenuti AppImage."
-
-msgid "Another change is running."
-msgstr "Druga promjena je u toku."
-
-msgid "Removing AppImage"
-msgstr "Uklanjanje AppImage-a"
-
-msgid "AppImage removed"
-msgstr "AppImage je uklonjen"
-
-msgid "There is not enough space to stage this package."
-msgstr "Nema dovoljno prostora za pripremu ovog paketa."
-
-msgid "This Flatpak bundle is built for a different architecture."
-msgstr "Ovaj Flatpak paket je izgrađen za drugu arhitekturu."
-
-msgid "The Flatpak bundle uses an unsupported repository URL."
-msgstr "Ovaj Flatpak paket koristi nepodržani URL spremišta."
-
-msgid "The Flatpak bundle has no application ID."
-msgstr "Ovaj Flatpak paket nema ID aplikacije."
-
-msgid "updated"
-msgstr "ažurirano"
-
-msgid "unchanged"
-msgstr "nepromijenjeno"
-
-msgid "from cache"
-msgstr "iz keša"
-
-msgid "failed"
-msgstr "neuspješno"
-
-msgid "skipped"
-msgstr "preskočeno"
-
-#, rust-format
-msgid "{entries} entries · {applications} applications · {utilities} system tools · {components} flatpak components · {installed} installed · {updates} with an update · catalogue {catalogue} · index {index} · {read} read · {took}"
-msgstr "{entries} stavki · {applications} aplikacija · {utilities} sistemskih alata · {components} Flatpak komponenti · {installed} instalirano · {updates} s ažuriranjem · katalog {catalogue} · indeks {index} · {read} pročitano · {took}"
-
-#, rust-format
-msgid "{source} · {change} · {records} records · {size}"
-msgstr "{source} · {change} · {records} stavki · {size}"
-
-msgid "First release: browsing and search over apk repositories and flatpak remotes, install, remove and update through a polkit-authorized helper, an updates page, and a choice of source per application."
-msgstr "Prvo izdanje: pregled i pretraga apk repozitorija i Flatpak udaljenih izvora, instaliranje, uklanjanje i nadogradnja kroz pomoćni program ovlašten polkitom, stranica nadogradnji i izbor izvora za svaku aplikaciju."
+"Prvo izdanje: pregled i pretraga apk repozitorija i Flatpak udaljenih "
+"izvora, instaliranje, uklanjanje i nadogradnja kroz pomoćni program ovlašten "
+"polkitom, stranica nadogradnji i izbor izvora za svaku aplikaciju."

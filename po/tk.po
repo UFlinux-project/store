@@ -15,6 +15,17 @@ msgstr ""
 msgid "Reading Flatpak sources"
 msgstr "Flatpak salgylary okalýar"
 
+msgid "1 update is available"
+msgstr "1 täzelik bar"
+
+msgid "{count} update is available"
+msgid_plural "{count} updates are available"
+msgstr[0] "{"
+msgstr[1] "c"
+
+msgid "Software updates"
+msgstr "Programma üpjünçiliginiň täzelenmeleri"
+
 msgid "Building the search index"
 msgstr "Gözleg indeksi gurulýar"
 
@@ -57,8 +68,7 @@ msgstr "apk"
 
 msgid "Another copy of the store's system service already owns its bus name."
 msgstr ""
-"Dükanyň ulgam hyzmatynyň başga bir nusgasy onuň awtobus adyny eýýäm "
-"eýeleýär."
+"Dükanyň ulgam hyzmatynyň başga bir nusgasy onuň awtobus adyny eýýäm eýeleýär."
 
 msgid "starting the store's refresh helper"
 msgstr "dükanyň täzeleýiş kömekçisini başlatmak"
@@ -77,8 +87,8 @@ msgid "The answer could not be written."
 msgstr "Jogaby ýazyp bolmady."
 
 msgid ""
-"The store's system service has to be activated as root, because none of what"
-" it does can be done without."
+"The store's system service has to be activated as root, because none of what "
+"it does can be done without."
 msgstr ""
 "Dükanyň ulgam hyzmaty root hökmünde işjeňleşdirilmeli, sebäbi onuň edýän "
 "işleriniň hiç birini onsuz edip bolmaýar."
@@ -95,31 +105,111 @@ msgstr "Gurnama faýl soraýyşy nädogry."
 msgid "The Flatpak reference changed after review."
 msgstr "Flatpak salgysy barlagdan soň üýtgedi."
 
+msgid "creating private package directory"
+msgstr "şahsy paket katalogyny döretmek"
+
+msgid "The package changed after review."
+msgstr "Barlagdan soň paket üýtgedi."
+
 msgid "Alpine could not verify the package signature."
 msgstr "Alpine paketiň gol çekimini tassyklap bilmedi."
 
 msgid ""
 "The bus would not say who is asking, so the refresh cannot run as anybody."
 msgstr ""
-"Awtobus soraýjynyň kimdigini aýtmady, şonuň üçin täzelemäni hiç hili ulanyjy"
-" hökmünde ýerine ýetirip bolmaýar."
+"Awtobus soraýjynyň kimdigini aýtmady, şonuň üçin täzelemäni hiç hili ulanyjy "
+"hökmünde ýerine ýetirip bolmaýar."
 
 msgid "The store's worker stopped while the job was running."
 msgstr "Dükanyň işçisi iş ýerine ýetirilýärkä durdy."
 
-#, rust-format
+msgid "Choose a valid Type 2 AppImage."
+msgstr "Dogry 2-nji Görnüşli AppImage saýlaň."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "Bu AppImage başga arhitektura üçin gurlupdyr."
+
+msgid "reading AppImage size"
+msgstr "AppImage ölçügini okamak"
+
+msgid "reading AppImage header"
+msgstr "AppImage sözbaşysyny okamak"
+
+msgid "creating AppImage directory"
+msgstr "AppImage katalogyny döretmek"
+
+msgid "creating AppImage review directory"
+msgstr "AppImage barlag katalogyny döretmek"
+
+msgid "reading AppImage contents"
+msgstr "AppImage mazmunyny okamak"
+
+msgid "This AppImage has no AppRun entry point."
+msgstr "Bu AppImage-de AppRun giriş nokady ýok."
+
+msgid "installing AppImage"
+msgstr "AppImage gurnalýar"
+
+msgid "removing AppImage"
+msgstr "AppImage aýrylýar"
+
+msgid "finding AppImage"
+msgstr "AppImage gözlenýär"
+
+msgid "starting AppImage"
+msgstr "AppImage başlaýar"
+
+msgid "reading AppImage output"
+msgstr "AppImage çykysyny okamak"
+
+msgid "running AppImage"
+msgstr "AppImage işledilýär"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage ýalňyşlyk bilen çykdy."
+
+msgid ""
+"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming "
+"one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage "
+"files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+msgstr ""
+"Ulanylyşy: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Programma dükanyny açýar. Komponent id-i, ýa-da ony atlandyrýan appstream:// "
+"baglanyşygy,\n"
+"şol programmanyň sahypasyny açýar. Gurnamak üçin barlamak maksady "
+"bilen .apk,\n"
+".flatpakref, .flatpak ýa-da .AppImage faýllary açyň.\n"
+"\n"
+"Saýlawlar:\n"
+"  -h, --help           Bu kömegi görkez\n"
+"  -V, --version        Versiýany görkez\n"
+"      --show ID        Bir programmanyň sahypasyny aç\n"
+"      --install ID     Şol sahypany aç we programmany gurn\n"
+
+msgid "An installed AppImage ID is required."
+msgstr "Ornaşdyrylan AppImage ID talap edilýär"
+
 msgid "This store shows one application at a time, so {list} was left closed."
 msgstr ""
 "Bu mağaza bir gezekde diňe bir programmany görkezýär, şonuň üçin {list} "
 "ýapyk galdyryldy."
 
-#, rust-format
 msgid "{word} is not an option this store has; --help lists the ones it does."
 msgstr ""
 "{word} bu dükanyň goldaýan opsiýasy däl; bar bolan opsiýalar --help "
 "bölüminde görkezilýär."
 
-#, rust-format
 msgid ""
 "{flag} names an application and needs one after it, as in {flag} "
 "org.gimp.GIMP."
@@ -127,11 +217,9 @@ msgstr ""
 "{flag} programmanyň adyny görkezýär we ondan soň bir at gerek; mysal üçin "
 "{flag} org.gimp.GIMP."
 
-#, rust-format
 msgid "the server answered {status}"
 msgstr "serweriň jogaby: {status}"
 
-#, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "surat ibermegiň ýerine {type} diýdi"
 
@@ -147,7 +235,6 @@ msgstr "suratlary ýazmak"
 msgid "publishing artwork"
 msgstr "suratlary neşirmek"
 
-#, rust-format
 msgid "Estimated download including dependencies: {size}"
 msgstr "Garaşlylyklar bilen çaklanan ýük: {size}"
 
@@ -157,11 +244,9 @@ msgstr "Wezipeler"
 msgid "Loading catalogue"
 msgstr "Katalog ýüklenýär"
 
-#, rust-format
 msgid "Tasks · {title} · {percent}%"
 msgstr "Wezipeler · {title} · {percent}%"
 
-#, rust-format
 msgid "Tasks · {title}"
 msgstr "Wezipeler · {title}"
 
@@ -261,6 +346,9 @@ msgstr "Faýldan gurna"
 msgid "Review"
 msgstr "Barla"
 
+msgid "Alpine packages, Flatpaks and AppImages"
+msgstr "Alpine paketleri, Flatpak we AppImage"
+
 msgid "This AppStream link does not identify an application."
 msgstr "Bu AppStream salgysy programma kesgitlemeýär."
 
@@ -276,13 +364,15 @@ msgstr "Faýl açyp bolmady"
 msgid "Close"
 msgstr "Ýap"
 
-#, rust-format
 msgid "Install {name}?"
 msgstr "{name} gurna?"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cancel"
 msgstr "Ybtal"
+
+msgid "Install for This User"
+msgstr "Bu ulanyjy üçin ornaşdyr"
 
 msgid "Install"
 msgstr "Gurşylyş"
@@ -292,8 +382,8 @@ msgstr "Tassyklanmadyk paket"
 
 msgid ""
 "Alpine could not verify this signature. Installing gives the package system "
-"access. Continue only if you trust its origin. Any dependencies must already"
-" be installed."
+"access. Continue only if you trust its origin. Any dependencies must already "
+"be installed."
 msgstr ""
 "Alpine bu gol çekimi tassyk edip bilmedi. Ornaşdyrmak paket ulgamyna girişi "
 "berýär. Diňe onuň gelip çykyşyna ynanýan bolsaňyz dowam ediň. Ähli "
@@ -302,18 +392,15 @@ msgstr ""
 msgid "Install Unverified Package"
 msgstr "Tassyklanmadyk paketi ornaşdyr"
 
-msgid ""
-"Another change is running. Try opening the file again when it finishes."
+msgid "Another change is running. Try opening the file again when it finishes."
 msgstr "Başga bir üýtgetme işleýär. Ol gutaransoň faýly ýene açyp görüň."
 
-#, rust-format
 msgid "Installing {name}"
 msgstr "Ornaşdyrylýar {name}"
 
 msgid "Installing"
 msgstr "Gurnalýar"
 
-#, rust-format
 msgid "{name} installed"
 msgstr "{name} ornaşdyryldy"
 
@@ -323,17 +410,37 @@ msgstr "Ornaşdyrylan programmalar täzelenýär"
 msgid "Finishing…"
 msgstr "Tamamlanýar…"
 
+msgid ""
+"\n"
+"\n"
+"The install may also add this runtime repository:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Gurnama şu iş gurşawy ammaryny hem goşup biler:\n"
+"{runtime}"
+
+msgid ""
+"\n"
+"\n"
+"The runtime repository could not be reviewed:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Iş gurşawy ammaryny gözden geçirmek mümkin bolmady:\n"
+"{runtime}"
+
 msgid "creating APK review directory"
 msgstr "APK barlag katalogyny döretmek"
 
 msgid "reading Alpine architecture"
 msgstr "Alpine arhitekturasyny okamak"
 
-#, rust-format
 msgid "This APK is built for {architecture}."
 msgstr "Bu APK {architecture} üçin ýygnaldy."
 
-#, rust-format
 msgid ""
 "Alpine package {version} ({architecture})\n"
 "Install for all users\n"
@@ -345,7 +452,6 @@ msgstr ""
 "\n"
 "{summary}"
 
-#, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
 "Install {location}\n"
@@ -359,29 +465,40 @@ msgstr ""
 "Ornaşdyrma şu ammary goşup biler:\n"
 "{url}"
 
-#, rust-format
-msgid ""
-"\n"
-"\n"
-"The install may also add this runtime repository:\n"
-"{runtime}"
-msgstr ""
-"\n"
-"\n"
-"Gurnama şu iş gurşawy ammaryny hem goşup biler:\n"
-"{runtime}"
+msgid "creating Flatpak review directory"
+msgstr "Flatpak seredilýän katalogyny döretmek"
 
-#, rust-format
+msgid ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"Install {location}"
+msgstr ""
+"Flatpak toplumy {id}\n"
+"Şahasi {branch} ({architecture})\n"
+"Ornaşdyrma {location}"
+
 msgid ""
 "\n"
 "\n"
-"The runtime repository could not be reviewed:\n"
-"{runtime}"
+"The install may add this repository:\n"
+"{url}"
 msgstr ""
 "\n"
 "\n"
-"Iş gurşawy ammaryny gözden geçirmek mümkin bolmady:\n"
-"{runtime}"
+"Ornaşdyrylyş bu ammary goşup biler:\n"
+"{url}"
+
+msgid ""
+"AppImage for {architecture} · {size}\n"
+"Install for this user"
+msgstr ""
+"{architecture} üçin AppImage · {size}\n"
+"Bu ulanyjy üçin ornaşdyr"
+
+msgid ""
+"Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
+msgstr ""
+"Alpine paketi, Flatpak salgylanmasy ýa-da toplummy, ýa-da AppImage saýlaň."
 
 msgid "Toggle Sidebar"
 msgstr "Gapdal paneli aç-ýap"
@@ -419,7 +536,6 @@ msgstr "Käbir repozitoriýalary täzelep bolmady. Netijeler köne bolup biler."
 msgid "Retry"
 msgstr "Täzeden synanyş"
 
-#, rust-format
 msgid ""
 "The preferences file could not be read, so the defaults are in use: {reason}"
 msgstr ""
@@ -435,7 +551,6 @@ msgid ""
 msgstr ""
 "Bu programma eýýäm ornaşdyrylandyr ýa-da sazlanan çeşmelerden elýeterli däl."
 
-#, rust-format
 msgid "No application named {name} is known to this catalogue."
 msgstr "Bu katalogda {name} atly programma ýok."
 
@@ -467,11 +582,9 @@ msgid "Search Results"
 msgstr "Gözleg netijeleri"
 
 # Matched against installed GNOME translation catalogs.
-#, rust-format
 msgid "Remove {name}?"
 msgstr "{name} aýrylsynmy?"
 
-#, rust-format
 msgid "Remove {name} from {source}? Other installed copies will be kept."
 msgstr ""
 "{name} {source} çeşmesinden aýrylsynmy? Beýleki gurnalan nusgalary saklanar."
@@ -489,24 +602,20 @@ msgstr "Ornaşdyrmazdan öň bu Flatpak çeşmesini ulanyjy hasabyňyz üçin go
 msgid "Updating everything"
 msgstr "Ähli zat täzelenýär"
 
-#, rust-format
 msgid "Packages: {reason}"
 msgstr "Bukjalar: {reason}"
 
-#, rust-format
 msgid "System Flatpak: {reason}"
 msgstr "Ulgam Flatpak: {reason}"
 
 msgid "no flatpak applications to update"
 msgstr "täzelenmeli flatpak programmasy ýok"
 
-#, rust-format
 msgid "{count} flatpak application updated"
 msgid_plural "{count} flatpak applications updated"
 msgstr[0] "{count} flatpak programmasy täzelendi"
 msgstr[1] "{count} flatpak programmasy täzelendi"
 
-#, rust-format
 msgid "flatpak: {reason}"
 msgstr "flatpak: {reason}"
 
@@ -516,31 +625,24 @@ msgstr "Başga bir zat henizem işleýär."
 msgid "Refreshing the catalogue"
 msgstr "Katalog täzelenýär"
 
-#, rust-format
 msgid "Adding {url}"
 msgstr "{url} goşulýar"
 
-#, rust-format
 msgid "{words} · refresh the catalogue to see what it offers"
 msgstr "{words} · näme hödürleýändigini görmek üçin katalogy täzeläň"
 
-#, rust-format
 msgid "{url} added to your own installation"
 msgstr "{url} şahsy gurnamaňyza goşuldy"
 
-#, rust-format
 msgid "Removing {name}"
 msgstr "{name} aýrylýar"
 
-#, rust-format
 msgid "{name} removed from your own installation"
 msgstr "{name} şahsy gurnamaňyzdan aýryldy"
 
-#, rust-format
 msgid "Enabling {url}"
 msgstr "{url} işjeňleşdirilýär"
 
-#, rust-format
 msgid "Disabling {url}"
 msgstr "{url} söndürilýär"
 
@@ -553,15 +655,15 @@ msgstr "Salgy göçürildi"
 msgid "No launcher was found for this Alpine package."
 msgstr "Bu Alpine paketi üçin hiç hili başlatyjy tapylmady."
 
-#, rust-format
 msgid ""
-"{apps} apps · {packages} packages · {installed} installed · {updates} updates\n"
+"{apps} apps · {packages} packages · {installed} installed · {updates} "
+"updates\n"
 "{size} on disk"
 msgstr ""
-"{apps} programma · {packages} bukja · {installed} gurnalan · {updates} täzelenme\n"
+"{apps} programma · {packages} bukja · {installed} gurnalan · {updates} "
+"täzelenme\n"
 "Diskde {size}"
 
-#, rust-format
 msgid "Catalog updated {date} at {time}"
 msgstr "Katalog {date} wagtynda {time} täzelendi"
 
@@ -605,45 +707,38 @@ msgstr "Täzeläp durmak"
 msgid "Removing"
 msgstr "Aýrylýar"
 
-#, rust-format
 msgid "Installing {name} for this user only"
 msgstr "{name} diňe şu ulanyjy üçin ornaşdyrylýar"
 
-#, rust-format
 msgid "Updating {name}"
 msgstr "{name} täzelenýär"
 
-#, rust-format
 msgid "Updating {name} for this user only"
 msgstr "{name} diňe şu ulanyjy üçin täzelenýär"
 
-#, rust-format
 msgid "Removing {name} for this user only"
 msgstr "{name} diňe şu ulanyjy üçin aýrylýar"
 
-#, rust-format
 msgid "{name} installed for this user only"
 msgstr "{name} diňe şu ulanyjy üçin ornaşdyryldy"
 
-#, rust-format
 msgid "{name} updated"
 msgstr "{name} täzelendi"
 
-#, rust-format
 msgid "{name} updated for this user only"
 msgstr "{name} diňe şu ulanyjy üçin täzelendi"
 
-#, rust-format
 msgid "{name} removed"
 msgstr "{name} aýryldy"
 
-#, rust-format
 msgid "{name} removed for this user only"
 msgstr "{name} diňe şu ulanyjy üçin aýryldy"
 
-#, rust-format
 msgid "The catalogue could not be updated. {reason}"
 msgstr "Katalogy täzeläp bolmady. {reason}"
+
+msgid "AppImage Could Not Be Opened"
+msgstr "AppImage açılmady"
 
 msgid ""
 "One place for applications and system tools, whether they come from apk "
@@ -755,6 +850,9 @@ msgstr "Elýeterli programmalar ýok"
 msgid "Refresh the catalogue or check your repositories in Manage."
 msgstr "Katalogy täzeleniň ýa-da Dolandyryş bölüminde depolarynyzy barlaň."
 
+msgid "AppImages"
+msgstr "AppImage"
+
 msgid "Nothing installed yet"
 msgstr "Entek hiç zat gurnalmady"
 
@@ -762,8 +860,20 @@ msgid ""
 "Applications you install appear here, with the version that is on the "
 "machine."
 msgstr ""
-"Siz ornaşdyrýan programmalaryňyz, enjamda bar bolan wersiýasy bilen şu ýerde"
-" görner."
+"Siz ornaşdyrýan programmalaryňyz, enjamda bar bolan wersiýasy bilen şu ýerde "
+"görner."
+
+msgid "Could not start the AppImage."
+msgstr "AppImage başlap bolmady."
+
+msgid "Another change is running."
+msgstr "Başga üýtgeşme ýerine ýetirilýär."
+
+msgid "Removing AppImage"
+msgstr "AppImage aýrylýar"
+
+msgid "AppImage removed"
+msgstr "AppImage aýryldy"
 
 msgid "No Results Found"
 msgstr "Netije tapylmady"
@@ -790,25 +900,21 @@ msgstr "Katalogy döretmek üçin täzelikleri barla."
 msgid "Press the button below to build it."
 msgstr "Ony döretmek üçin aşakdaky düwmä basyň."
 
-#, rust-format
 msgid "{count} result"
 msgid_plural "{count} results"
 msgstr[0] "{count} netije"
 msgstr[1] "{count} netijeler"
 
-#, rust-format
 msgid "{count} installed app"
 msgid_plural "{count} installed apps"
 msgstr[0] "{count} oturdylan programma"
 msgstr[1] "{count} oturdylan programmalar"
 
-#, rust-format
 msgid "{count} update"
 msgid_plural "{count} updates"
 msgstr[0] "{count} täzeläň"
 msgstr[1] "{count} täzelänişler"
 
-#, rust-format
 msgid "Showing {shown} of {total}"
 msgstr "{total}-niň {shown}-i görkezilýär"
 
@@ -854,7 +960,6 @@ msgstr "UFlinux tarapyndan dolandyrylýar · işjeň"
 msgid "Managed by UFlinux · off"
 msgstr "UFlinux tarapyndan dolandyrylýar · öçürilen"
 
-#, rust-format
 msgid "{key} · {origin} · managed by the system"
 msgstr "{key} · {origin} · ulgam tarapyndan dolandyrylýar"
 
@@ -888,22 +993,45 @@ msgstr "Täzelik tassyklanmady"
 msgid "Nothing to update"
 msgstr "Täzelenjek zat ýok"
 
-#, rust-format
 msgid "{updates} · {size} to download"
 msgstr "{updates} · ýüklemek üçin {size}"
 
-#, rust-format
 msgid "{base} · {sources} did not answer"
 msgstr "{base} · {sources} jogap bermedi"
 
-#, rust-format
+msgid "updated"
+msgstr "täzelendi"
+
+msgid "unchanged"
+msgstr "üýtgeşmesiz"
+
+msgid "from cache"
+msgstr "keşden"
+
+msgid "failed"
+msgstr "şowsal"
+
+msgid "skipped"
+msgstr "geçildi"
+
 msgid "{entries} entries · {updates} with an update · {size} read · {took}"
 msgstr "{entries} ýazgy · {updates} täzelenmeli · {size} okaldy · {took}"
+
+msgid ""
+"{entries} entries · {applications} applications · {utilities} system tools · "
+"{components} flatpak components · {installed} installed · {updates} with an "
+"update · catalogue {catalogue} · index {index} · {read} read · {took}"
+msgstr ""
+"{entries} ýazgy · {applications} programmalar · {utilities} ulgam gurallary "
+"· {components} Flatpak düzüjileri · {installed} ornaşdyryldy · {updates} "
+"täzelenmeli · katalog {catalogue} · indeks {index} · {read} okaldy · {took}"
+
+msgid "{source} · {change} · {records} records · {size}"
+msgstr "{source} · {change} · {records} ýazgy · {size}"
 
 msgid "Refresh failed"
 msgstr "Täzelemek şowsuz boldy"
 
-#, rust-format
 msgid ""
 "the refresh helper is not installed at {path}, so the catalogue cannot be "
 "rebuilt"
@@ -920,19 +1048,15 @@ msgstr "täzeleýiş hasabatyny okamak"
 msgid "waiting for the refresh helper"
 msgstr "täzeleýiş kömekçisine garaşmak"
 
-#, rust-format
 msgid "the refresh helper exited with {status}"
 msgstr "täzeleýiş kömekçisi {status} bilen tamamlandy"
 
-#, rust-format
 msgid "{error}; the first 200 bytes were: {bytes}"
 msgstr "{error}; ilkinji 200 baýt: {bytes}"
 
-#, rust-format
 msgid "version {version} · {size} to download · {origin}"
 msgstr "{version} wersiýasy · ýüklemek üçin {size} · {origin}"
 
-#, rust-format
 msgid ""
 "version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
 "add to the download."
@@ -940,14 +1064,11 @@ msgstr ""
 "wersiýasy {version} · programma üçin {size} · {origin} · {scope}. Ýerine "
 "ýetiriji gurşawlar ýüki artdyryp biler."
 
-#, rust-format
 msgid ""
 "version {installed} installed{installation} · {available} available · {size}"
 msgstr ""
-"{installed} wersiýasy gurnalan{installation} · {available} elýeterli · "
-"{size}"
+"{installed} wersiýasy gurnalan{installation} · {available} elýeterli · {size}"
 
-#, rust-format
 msgid "version {installed} installed{installation} · {size} on disk"
 msgstr "{installed} wersiýasy gurnalan{installation} · diskde {size}"
 
@@ -966,7 +1087,6 @@ msgstr "diňe şu ulanyjy üçin"
 msgid "Search applications"
 msgstr "Programmalary gözlemek"
 
-#, rust-format
 msgid ""
 "cannot reach the privileged helper ({reason}), so nothing can be installed"
 msgstr ""
@@ -988,13 +1108,11 @@ msgstr "kömekçi sebäp görkezmedi"
 msgid "no system flatpak applications to update"
 msgstr "täzelenmeli ulgam flatpak programmasy ýok"
 
-#, rust-format
 msgid "{count} system flatpak application updated"
 msgid_plural "{count} system flatpak applications updated"
 msgstr[0] "{count} ulgam flatpak programmasy täzelendi"
 msgstr[1] "{count} ulgam flatpak programmasy täzelendi"
 
-#, rust-format
 msgid ""
 "{bus} is not on the system bus: install uflinux-software-system to make "
 "changes"
@@ -1004,6 +1122,19 @@ msgstr ""
 
 msgid "the authentication was declined, so nothing was changed"
 msgstr "ulanyjy tassyklamasy ret edildi, şonuň üçin hiç zat üýtgedilmedi"
+
+msgid "Catalogue unavailable"
+msgstr "Katalog elýeterli däl"
+
+msgid "{count} copy to update"
+msgid_plural "{count} copies to update"
+msgstr[0] "{"
+msgstr[1] "c"
+
+msgid "{count} installed copy"
+msgid_plural "{count} installed copies"
+msgstr[0] "{"
+msgstr[1] "c"
 
 msgid "running apk"
 msgstr "apk işletmek"
@@ -1016,6 +1147,9 @@ msgstr "faýl baradaky maglumaty okamak"
 
 msgid "creating package snapshot"
 msgstr "paket nusgasyny döretmek"
+
+msgid "There is not enough space to stage this package."
+msgstr "Bu paket üçin ýer ýetarli däl."
 
 msgid "reading package bytes"
 msgstr "paketiň baýtlaryny okamak"
@@ -1065,7 +1199,6 @@ msgstr "Bu amal üçin häzirki sessiýa ygtyýar berilmändir."
 msgid "Another transaction is still running."
 msgstr "Başga bir amal entek dowam edýär."
 
-#, rust-format
 msgid "No such {what}."
 msgstr "Şeýle {what} ýok."
 
@@ -1083,8 +1216,7 @@ msgid ""
 msgstr "Resmi Flatpak çeşmesi söndürilen, ýok ýa-da ony tassyklap bolmady."
 
 msgid ""
-"An app or runtime would come from a Flatpak source outside the official "
-"list."
+"An app or runtime would come from a Flatpak source outside the official list."
 msgstr ""
 "Programma ýa-da işleýiş gurşawy resmi sanawdan daşary Flatpak çeşmesinden "
 "gelmeli bolar."
@@ -1099,6 +1231,15 @@ msgstr ""
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "Flatpak salgysy goldanmaýan repozitoriýa URL-ni ulanýar."
+
+msgid "This Flatpak bundle is built for a different architecture."
+msgstr "Bu Flatpak toplummy başga arhitektura üçin gurlan."
+
+msgid "The Flatpak bundle uses an unsupported repository URL."
+msgstr "Bu Flatpak toplummy goldawaýan ammaryň URL-sini ulanýar."
+
+msgid "The Flatpak bundle has no application ID."
+msgstr "Bu Flatpak toplummynda programmasyň ID-si ýok."
 
 msgid "software cache"
 msgstr "programma keşi"
@@ -1135,8 +1276,7 @@ msgid "Authorization is required to install software"
 msgstr "Programma üpjünçiligini oturtmak üçin ygtyýarlyk zerur"
 
 msgid "Install an application from the official UFlinux software sources"
-msgstr ""
-"Resmi UFlinux programma üpjünçiligi çeşmelerinden programmany oturtmak"
+msgstr "Resmi UFlinux programma üpjünçiligi çeşmelerinden programmany oturtmak"
 
 msgid "This installation requires an active local session"
 msgstr "Bu oturtmak işjeň lokal sesiýany talap edýär"
@@ -1160,8 +1300,8 @@ msgstr "Programma üpjünçiligi repositoryny goş, öçür ýa-da aýyr"
 msgid ""
 "Authentication is required to change which repositories this machine uses"
 msgstr ""
-"Bu maşynyň haýsy repositorileri ulanýandygyny üýtgetmek üçin autentifikasiýa"
-" zerur"
+"Bu maşynyň haýsy repositorileri ulanýandygyny üýtgetmek üçin autentifikasiýa "
+"zerur"
 
 msgid "Install an Alpine package with an unverified signature"
 msgstr "Tassyklanmadyk golýazma bilen Alpine paketini gurna"
@@ -1179,8 +1319,8 @@ msgstr "UFlinux üstünde programmalar tap, gurna we täzele"
 msgid ""
 "One list of what can be put on this machine, whatever repository it comes "
 "from. An application offered by more than one source is one entry with a "
-"choice of where to take it, and the entry says which source it would use and"
-" why."
+"choice of where to take it, and the entry says which source it would use and "
+"why."
 msgstr ""
 "Bu maşyna nämeleriň goýulyp bilinjekdigi baradaky bir sanaw, ol haýsy "
 "repositoriden gelse-de. Birden köp çeşmeden hödürlenýän programma — ony "
@@ -1215,8 +1355,8 @@ msgstr ""
 "kömekçisi arkaly gurnamak, aýyrmak we täzelemek"
 
 msgid ""
-"A flatpak application can instead be installed for the current user only, in"
-" that user's own installation, with no authorisation asked for"
+"A flatpak application can instead be installed for the current user only, in "
+"that user's own installation, with no authorisation asked for"
 msgstr ""
 "⟦1⟧ Flatpak programmasynyň ýerine häzirki ulanyjy üçin diňe, şol ulanyjynyň "
 "öz gurnamasynda, hiç hili rugsat soralmazdan oturdylmagy mümkin."
@@ -1255,181 +1395,11 @@ msgstr "paketler"
 msgid "repositories"
 msgstr "repositariler"
 
-msgid "creating private package directory"
-msgstr "şahsy paket katalogyny döretmek"
-
-msgid "The package changed after review."
-msgstr "Barlagdan soň paket üýtgedi."
-
-msgid "Choose a valid Type 2 AppImage."
-msgstr "Dogry 2-nji Görnüşli AppImage saýlaň."
-
-msgid "This AppImage is built for a different architecture."
-msgstr "Bu AppImage başga arhitektura üçin gurlupdyr."
-
-msgid "reading AppImage size"
-msgstr "AppImage ölçügini okamak"
-
-msgid "reading AppImage header"
-msgstr "AppImage sözbaşysyny okamak"
-
-msgid "creating AppImage directory"
-msgstr "AppImage katalogyny döretmek"
-
-msgid "creating AppImage review directory"
-msgstr "AppImage barlag katalogyny döretmek"
-
-msgid "reading AppImage contents"
-msgstr "AppImage mazmunyny okamak"
-
-msgid "This AppImage has no AppRun entry point."
-msgstr "Bu AppImage-de AppRun giriş nokady ýok."
-
-msgid "installing AppImage"
-msgstr "AppImage gurnalýar"
-
-msgid "removing AppImage"
-msgstr "AppImage aýrylýar"
-
-msgid "finding AppImage"
-msgstr "AppImage gözlenýär"
-
-msgid "starting AppImage"
-msgstr "AppImage başlaýar"
-
-msgid "reading AppImage output"
-msgstr "AppImage çykysyny okamak"
-
-msgid "running AppImage"
-msgstr "AppImage işledilýär"
-
-msgid "The AppImage exited with an error."
-msgstr "AppImage ýalňyşlyk bilen çykdy."
-
 msgid ""
-"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
-"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
-"to review them for installation.\n"
-"\n"
-"Options:\n"
-"  -h, --help           Show this help\n"
-"  -V, --version        Show the version\n"
-"      --show ID        Open the page of one application\n"
-"      --install ID     Open that page and install the application\n"
+"First release: browsing and search over apk repositories and flatpak "
+"remotes, install, remove and update through a polkit-authorized helper, an "
+"updates page, and a choice of source per application."
 msgstr ""
-"Ulanylyşy: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Programma dükanyny açýar. Komponent id-i, ýa-da ony atlandyrýan appstream:// baglanyşygy,\n"
-"şol programmanyň sahypasyny açýar. Gurnamak üçin barlamak maksady bilen .apk,\n"
-".flatpakref, .flatpak ýa-da .AppImage faýllary açyň.\n"
-"\n"
-"Saýlawlar:\n"
-"  -h, --help           Bu kömegi görkez\n"
-"  -V, --version        Versiýany görkez\n"
-"      --show ID        Bir programmanyň sahypasyny aç\n"
-"      --install ID     Şol sahypany aç we programmany gurn\n"
-
-msgid "An installed AppImage ID is required."
-msgstr "Ornaşdyrylan AppImage ID talap edilýär"
-
-msgid "Alpine packages, Flatpaks and AppImages"
-msgstr "Alpine paketleri, Flatpak we AppImage"
-
-msgid "Install for This User"
-msgstr "Bu ulanyjy üçin ornaşdyr"
-
-msgid "creating Flatpak review directory"
-msgstr "Flatpak seredilýän katalogyny döretmek"
-
-#, rust-format
-msgid ""
-"Flatpak bundle {id}\n"
-"Branch {branch} ({architecture})\n"
-"Install {location}"
-msgstr ""
-"Flatpak toplumy {id}\n"
-"Şahasi {branch} ({architecture})\n"
-"Ornaşdyrma {location}"
-
-#, rust-format
-msgid ""
-"\n"
-"\n"
-"The install may add this repository:\n"
-"{url}"
-msgstr ""
-"\n"
-"\n"
-"Ornaşdyrylyş bu ammary goşup biler:\n"
-"{url}"
-
-#, rust-format
-msgid ""
-"AppImage for {architecture} · {size}\n"
-"Install for this user"
-msgstr ""
-"{architecture} üçin AppImage · {size}\n"
-"Bu ulanyjy üçin ornaşdyr"
-
-msgid ""
-"Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
-msgstr ""
-"Alpine paketi, Flatpak salgylanmasy ýa-da toplummy, ýa-da AppImage saýlaň."
-
-msgid "AppImage Could Not Be Opened"
-msgstr "AppImage açılmady"
-
-msgid "AppImages"
-msgstr "AppImage"
-
-msgid "Could not start the AppImage."
-msgstr "AppImage başlap bolmady."
-
-msgid "Another change is running."
-msgstr "Başga üýtgeşme ýerine ýetirilýär."
-
-msgid "Removing AppImage"
-msgstr "AppImage aýrylýar"
-
-msgid "AppImage removed"
-msgstr "AppImage aýryldy"
-
-msgid "There is not enough space to stage this package."
-msgstr "Bu paket üçin ýer ýetarli däl."
-
-msgid "This Flatpak bundle is built for a different architecture."
-msgstr "Bu Flatpak toplummy başga arhitektura üçin gurlan."
-
-msgid "The Flatpak bundle uses an unsupported repository URL."
-msgstr "Bu Flatpak toplummy goldawaýan ammaryň URL-sini ulanýar."
-
-msgid "The Flatpak bundle has no application ID."
-msgstr "Bu Flatpak toplummynda programmasyň ID-si ýok."
-
-msgid "updated"
-msgstr "täzelendi"
-
-msgid "unchanged"
-msgstr "üýtgeşmesiz"
-
-msgid "from cache"
-msgstr "keşden"
-
-msgid "failed"
-msgstr "şowsal"
-
-msgid "skipped"
-msgstr "geçildi"
-
-#, rust-format
-msgid "{entries} entries · {applications} applications · {utilities} system tools · {components} flatpak components · {installed} installed · {updates} with an update · catalogue {catalogue} · index {index} · {read} read · {took}"
-msgstr "{entries} ýazgy · {applications} programmalar · {utilities} ulgam gurallary · {components} Flatpak düzüjileri · {installed} ornaşdyryldy · {updates} täzelenmeli · katalog {catalogue} · indeks {index} · {read} okaldy · {took}"
-
-#, rust-format
-msgid "{source} · {change} · {records} records · {size}"
-msgstr "{source} · {change} · {records} ýazgy · {size}"
-
-msgid "First release: browsing and search over apk repositories and flatpak remotes, install, remove and update through a polkit-authorized helper, an updates page, and a choice of source per application."
-msgstr "Ilkinji çykyş: apk depolary we flatpak uzak depolar boýunça gezelenç we gözleg, polkit tarapyndan ygtyýarlanan kömekçi arkaly oturtmak, aýyrmak we täzelemek, täzelikler sahypasy, we her programma üçin çeşmäni saýlamak."
+"Ilkinji çykyş: apk depolary we flatpak uzak depolar boýunça gezelenç we "
+"gözleg, polkit tarapyndan ygtyýarlanan kömekçi arkaly oturtmak, aýyrmak we "
+"täzelemek, täzelikler sahypasy, we her programma üçin çeşmäni saýlamak."

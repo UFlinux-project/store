@@ -15,6 +15,17 @@ msgstr ""
 msgid "Reading Flatpak sources"
 msgstr "Flatpak эх сурвалжуудыг уншиж байна"
 
+msgid "1 update is available"
+msgstr "1 шинэчлэл боломжтой"
+
+msgid "{count} update is available"
+msgid_plural "{count} updates are available"
+msgstr[0] "{"
+msgstr[1] "c"
+
+msgid "Software updates"
+msgstr "Програм хангамжийн шинэчлэл"
+
 msgid "Building the search index"
 msgstr "Хайлтын индексийг бүтээж байна"
 
@@ -77,8 +88,8 @@ msgid "The answer could not be written."
 msgstr "Хариуг бичиж чадсангүй."
 
 msgid ""
-"The store's system service has to be activated as root, because none of what"
-" it does can be done without."
+"The store's system service has to be activated as root, because none of what "
+"it does can be done without."
 msgstr ""
 "Дэлгүүрийн системийн үйлчилгээг root эрхээр идэвхжүүлэх ёстой, учир нь "
 "түүний хийдэг зүйлсийн аль нь ч root-гүйгээр боломжгүй."
@@ -95,6 +106,12 @@ msgstr "Суулгалтын файлын хүсэлт хүчингүй байн
 msgid "The Flatpak reference changed after review."
 msgstr "Шалгалтын дараа Flatpak лавлагаа өөрчлөгдсөн."
 
+msgid "creating private package directory"
+msgstr "хувийн багцын лавлах үүсгэж байна"
+
+msgid "The package changed after review."
+msgstr "Шалгасны дараа багц өөрчлөгдсөн."
+
 msgid "Alpine could not verify the package signature."
 msgstr "Alpine пакетийн гарын үсгийг баталгаажуулж чадсангүй."
 
@@ -107,17 +124,91 @@ msgstr ""
 msgid "The store's worker stopped while the job was running."
 msgstr "Дэлгүүрийн процесс ажил явагдаж байх үед зогссон."
 
-#, rust-format
+msgid "Choose a valid Type 2 AppImage."
+msgstr "Хэвийн 2 дугаар төрлийн AppImage сонго."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "Энэ AppImage өөр архитектурт зориулан барьсан."
+
+msgid "reading AppImage size"
+msgstr "AppImage хэмжээг уншиж байна"
+
+msgid "reading AppImage header"
+msgstr "AppImage гарчгийг уншиж байна"
+
+msgid "creating AppImage directory"
+msgstr "AppImage лавлах үүсгэж байна"
+
+msgid "creating AppImage review directory"
+msgstr "AppImage шалгалтын лавлах үүсгэж байна"
+
+msgid "reading AppImage contents"
+msgstr "AppImage агуулгыг уншиж байна"
+
+msgid "This AppImage has no AppRun entry point."
+msgstr "Энэ AppImage-д AppRun орох цэг байхгүй байна."
+
+msgid "installing AppImage"
+msgstr "AppImage суулгаж байна"
+
+msgid "removing AppImage"
+msgstr "AppImage устгаж байна"
+
+msgid "finding AppImage"
+msgstr "AppImage хайж байна"
+
+msgid "starting AppImage"
+msgstr "AppImage эхлүүлж байна"
+
+msgid "reading AppImage output"
+msgstr "AppImage гаралтыг уншиж байна"
+
+msgid "running AppImage"
+msgstr "AppImage ажиллаж байна"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage алдаатай хаагдсан."
+
+msgid ""
+"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming "
+"one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage "
+"files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+msgstr ""
+"Хэрэглээ: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Програм дэлгүүрийг нээнэ. Компоненты id, эсвэл түүнийг нэрлэсэн appstream:// "
+"холбоос\n"
+"тухайн програмын хуудсыг нээнэ. Суулгахад шалгахын "
+"тулд .apk, .flatpakref, .flatpak\n"
+"эсвэл .AppImage файлуудыг нээгээрэй.\n"
+"\n"
+"Солонго:\n"
+"  -h, --help           Энэ тусламжийг харуул\n"
+"  -V, --version        Хувилбарыг харуул\n"
+"      --show ID        Нэг програмын хуудсыг нээх\n"
+"      --install ID     Тэр хуудсыг нээж програмыг суулгах\n"
+
+msgid "An installed AppImage ID is required."
+msgstr "Суулгасан AppImage-ийн ID шаардлагатай"
+
 msgid "This store shows one application at a time, so {list} was left closed."
 msgstr ""
 "Энэхүү дэлгүүр нэг удаад нэг програмыг харуулдаг тул {list} хаалттай хэвээр "
 "байна."
 
-#, rust-format
 msgid "{word} is not an option this store has; --help lists the ones it does."
 msgstr "{word} нь энэ дэлгүүрт байхгүй сонголт; бусдыг нь --help харуулна."
 
-#, rust-format
 msgid ""
 "{flag} names an application and needs one after it, as in {flag} "
 "org.gimp.GIMP."
@@ -125,11 +216,9 @@ msgstr ""
 "{flag} нь программын нэрийг зааж, дараа нь нэг шаарддаг, жишээ нь {flag} "
 "org.gimp.GIMP."
 
-#, rust-format
 msgid "the server answered {status}"
 msgstr "сервер {status} хариулав"
 
-#, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "зураг илгээхгүйгээр {type} гэж хэлэв"
 
@@ -145,7 +234,6 @@ msgstr "дүрс бичих"
 msgid "publishing artwork"
 msgstr "дүрс нийтлэх"
 
-#, rust-format
 msgid "Estimated download including dependencies: {size}"
 msgstr "Орлуулгуудыг багтаасан таамаглаж буй татах хэмжээ: {size}"
 
@@ -155,11 +243,9 @@ msgstr "Даалгаврууд"
 msgid "Loading catalogue"
 msgstr "Каталог ачаалах"
 
-#, rust-format
 msgid "Tasks · {title} · {percent}%"
 msgstr "Даалгавар · {title} · {percent}%"
 
-#, rust-format
 msgid "Tasks · {title}"
 msgstr "Даалгавар · {title}"
 
@@ -259,6 +345,9 @@ msgstr "Файлаас суулгах"
 msgid "Review"
 msgstr "Хянах"
 
+msgid "Alpine packages, Flatpaks and AppImages"
+msgstr "Alpine багц, Flatpak, AppImage"
+
 msgid "This AppStream link does not identify an application."
 msgstr "Энэ AppStream холбоос нь аппликейшныг тодорхойлохгүй."
 
@@ -274,13 +363,15 @@ msgstr "Файлыг нээж чадсангүй"
 msgid "Close"
 msgstr "Хаах"
 
-#, rust-format
 msgid "Install {name}?"
 msgstr "{name} суулгах уу?"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cancel"
 msgstr "Таслан зогсоох"
+
+msgid "Install for This User"
+msgstr "Энэ хэрэглэгчид суулгах"
 
 msgid "Install"
 msgstr "Суулгах"
@@ -290,29 +381,26 @@ msgstr "Баталгаажаагүй пакет"
 
 msgid ""
 "Alpine could not verify this signature. Installing gives the package system "
-"access. Continue only if you trust its origin. Any dependencies must already"
-" be installed."
+"access. Continue only if you trust its origin. Any dependencies must already "
+"be installed."
 msgstr ""
-"Alpine энэ гарын үсгийг баталгаажуулж чадсангүй. Суулгах нь пакетийн системд"
-" хандах эрх олгоно. Гарал үүслийг нь итгэж байвал л үргэлжлүүлнэ үү. Аливаа "
+"Alpine энэ гарын үсгийг баталгаажуулж чадсангүй. Суулгах нь пакетийн системд "
+"хандах эрх олгоно. Гарал үүслийг нь итгэж байвал л үргэлжлүүлнэ үү. Аливаа "
 "хамаарал аль хэдийн суулгагдсан байх ёстой."
 
 msgid "Install Unverified Package"
 msgstr "Баталгаажуулаагүй пакет суулгах"
 
-msgid ""
-"Another change is running. Try opening the file again when it finishes."
+msgid "Another change is running. Try opening the file again when it finishes."
 msgstr ""
 "Өөр нэг өөрчлөлт явагдаж байна. Дууссаны дараа файлыг дахин нээж үзнэ үү."
 
-#, rust-format
 msgid "Installing {name}"
 msgstr "{name} суулгаж байна"
 
 msgid "Installing"
 msgstr "Суулгаж байна"
 
-#, rust-format
 msgid "{name} installed"
 msgstr "{name} суулгагдлаа"
 
@@ -322,17 +410,37 @@ msgstr "Суулгагдсан аппуудыг шинэчлэж байна"
 msgid "Finishing…"
 msgstr "Дуусаж байна…"
 
+msgid ""
+"\n"
+"\n"
+"The install may also add this runtime repository:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Суулгалтаар энэ ажиллах орчны агуулах мөн нэмэгдэж болно:\n"
+"{runtime}"
+
+msgid ""
+"\n"
+"\n"
+"The runtime repository could not be reviewed:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Ажиллах орчны агуулахыг шалгаж чадсангүй:\n"
+"{runtime}"
+
 msgid "creating APK review directory"
 msgstr "APK шалгах лавлах үүсгэх"
 
 msgid "reading Alpine architecture"
 msgstr "Alpine архитектурыг унших"
 
-#, rust-format
 msgid "This APK is built for {architecture}."
 msgstr "Энэ APK нь {architecture}-д зориулан бүтээгдсэн."
 
-#, rust-format
 msgid ""
 "Alpine package {version} ({architecture})\n"
 "Install for all users\n"
@@ -344,7 +452,6 @@ msgstr ""
 "\n"
 "{summary}"
 
-#, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
 "Install {location}\n"
@@ -358,29 +465,39 @@ msgstr ""
 "Суулгалтаар энэ агуулах нэмэгдэж болно:\n"
 "{url}"
 
-#, rust-format
-msgid ""
-"\n"
-"\n"
-"The install may also add this runtime repository:\n"
-"{runtime}"
-msgstr ""
-"\n"
-"\n"
-"Суулгалтаар энэ ажиллах орчны агуулах мөн нэмэгдэж болно:\n"
-"{runtime}"
+msgid "creating Flatpak review directory"
+msgstr "Flatpak шалгах лавлах үүсгэж байна"
 
-#, rust-format
+msgid ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"Install {location}"
+msgstr ""
+"Flatpak багц {id}\n"
+"Салаа {branch} ({architecture})\n"
+"Суулгах {location}"
+
 msgid ""
 "\n"
 "\n"
-"The runtime repository could not be reviewed:\n"
-"{runtime}"
+"The install may add this repository:\n"
+"{url}"
 msgstr ""
 "\n"
 "\n"
-"Ажиллах орчны агуулахыг шалгаж чадсангүй:\n"
-"{runtime}"
+"Суулгалт энэ агуулахыг нэмж болно:\n"
+"{url}"
+
+msgid ""
+"AppImage for {architecture} · {size}\n"
+"Install for this user"
+msgstr ""
+"{architecture} дээрх AppImage · {size}\n"
+"Энэ хэрэглэгчид суулгах"
+
+msgid ""
+"Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
+msgstr "Alpine багц, Flatpak ишлэл эсвэл багц, эсвэл AppImage сонго."
 
 msgid "Toggle Sidebar"
 msgstr "Хажуугийн самбарыг асаах/унтраах"
@@ -419,7 +536,6 @@ msgstr ""
 msgid "Retry"
 msgstr "Дахин оролдох"
 
-#, rust-format
 msgid ""
 "The preferences file could not be read, so the defaults are in use: {reason}"
 msgstr ""
@@ -434,7 +550,6 @@ msgstr ""
 "Энэ апп аль хэдийн суулгагдсан эсвэл тохируулсан эх сурвалжуудаас авах "
 "боломжгүй."
 
-#, rust-format
 msgid "No application named {name} is known to this catalogue."
 msgstr "{name} нэртэй програм энэ каталогт алга."
 
@@ -465,14 +580,11 @@ msgstr "Программ хайх"
 msgid "Search Results"
 msgstr "Хайлтын үр дүн"
 
-#, rust-format
 msgid "Remove {name}?"
 msgstr "{name}-г устгах уу?"
 
-#, rust-format
 msgid "Remove {name} from {source}? Other installed copies will be kept."
-msgstr ""
-"{source}-аас {name}-г устгах уу? Суусан бусад хуулбарууд хадгалагдана."
+msgstr "{source}-аас {name}-г устгах уу? Суусан бусад хуулбарууд хадгалагдана."
 
 msgid "Remove"
 msgstr "Устгах"
@@ -488,24 +600,20 @@ msgstr ""
 msgid "Updating everything"
 msgstr "Бүх зүйлийг шинэчилж байна"
 
-#, rust-format
 msgid "Packages: {reason}"
 msgstr "Багцууд: {reason}"
 
-#, rust-format
 msgid "System Flatpak: {reason}"
 msgstr "Системийн Flatpak: {reason}"
 
 msgid "no flatpak applications to update"
 msgstr "шинэчлэх flatpak програм алга"
 
-#, rust-format
 msgid "{count} flatpak application updated"
 msgid_plural "{count} flatpak applications updated"
 msgstr[0] "{count} flatpak програм шинэчлэгдлээ"
 msgstr[1] "{count} flatpak програм шинэчлэгдлээ"
 
-#, rust-format
 msgid "flatpak: {reason}"
 msgstr "flatpak: {reason}"
 
@@ -515,31 +623,24 @@ msgstr "Өөр нэг зүйл одоо ч ажиллаж байна."
 msgid "Refreshing the catalogue"
 msgstr "Каталоги шинэчлэгдэж байна"
 
-#, rust-format
 msgid "Adding {url}"
 msgstr "{url} нэмж байна"
 
-#, rust-format
 msgid "{words} · refresh the catalogue to see what it offers"
 msgstr "{words} · каталогыг шинэчлээд юу санал болгож байгааг харна уу"
 
-#, rust-format
 msgid "{url} added to your own installation"
 msgstr "{url} таны хувийн суулгалтд нэмэгдлээ"
 
-#, rust-format
 msgid "Removing {name}"
 msgstr "{name}-г устгаж байна"
 
-#, rust-format
 msgid "{name} removed from your own installation"
 msgstr "{name} таны хувийн суулгалтаас устгагдлаа"
 
-#, rust-format
 msgid "Enabling {url}"
 msgstr "{url}-г идэвхжүүлж байна"
 
-#, rust-format
 msgid "Disabling {url}"
 msgstr "{url}-г идэвхгүй болгож байна"
 
@@ -552,15 +653,14 @@ msgstr "Холбоосыг хуулав"
 msgid "No launcher was found for this Alpine package."
 msgstr "Энэ Alpine пакетийн хувьд эхлүүлэгч олдоогүй."
 
-#, rust-format
 msgid ""
-"{apps} apps · {packages} packages · {installed} installed · {updates} updates\n"
+"{apps} apps · {packages} packages · {installed} installed · {updates} "
+"updates\n"
 "{size} on disk"
 msgstr ""
 "{apps} апп · {packages} багц · {installed} суусан · {updates} шинэчлэл\n"
 "{size} диск дээр"
 
-#, rust-format
 msgid "Catalog updated {date} at {time}"
 msgstr "Каталог шинэчлэгдсэн {date} {time}-д"
 
@@ -605,52 +705,45 @@ msgstr "Шинэчлэх"
 msgid "Removing"
 msgstr "Устгаж байна"
 
-#, rust-format
 msgid "Installing {name} for this user only"
 msgstr "{name}-г зөвхөн энэ хэрэглэгчид суулгаж байна"
 
-#, rust-format
 msgid "Updating {name}"
 msgstr "{name}-г шинэчилж байна"
 
-#, rust-format
 msgid "Updating {name} for this user only"
 msgstr "{name}-г зөвхөн энэ хэрэглэгчид шинэчилж байна"
 
-#, rust-format
 msgid "Removing {name} for this user only"
 msgstr "{name}-г зөвхөн энэ хэрэглэгчээс устгаж байна"
 
-#, rust-format
 msgid "{name} installed for this user only"
 msgstr "{name} зөвхөн энэ хэрэглэгчид суугдлаа"
 
-#, rust-format
 msgid "{name} updated"
 msgstr "{name} шинэчлэгдлээ"
 
-#, rust-format
 msgid "{name} updated for this user only"
 msgstr "{name} зөвхөн энэ хэрэглэгчид шинэчлэгдлээ"
 
-#, rust-format
 msgid "{name} removed"
 msgstr "{name} устгагдлаа"
 
-#, rust-format
 msgid "{name} removed for this user only"
 msgstr "{name} зөвхөн энэ хэрэглэгчээс устгагдлаа"
 
-#, rust-format
 msgid "The catalogue could not be updated. {reason}"
 msgstr "Каталогыг шинэчилж чадсангүй. {reason}"
+
+msgid "AppImage Could Not Be Opened"
+msgstr "AppImage нээж чадсангүй"
 
 msgid ""
 "One place for applications and system tools, whether they come from apk "
 "repositories or from flatpak."
 msgstr ""
-"Аппликешн болон системийн хэрэгслүүдэд зориулсан нэг газар — apk репозиторос"
-" ч, flatpak-аас ч ирсэн байж болно."
+"Аппликешн болон системийн хэрэгслүүдэд зориулсан нэг газар — apk репозиторос "
+"ч, flatpak-аас ч ирсэн байж болно."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Application"
@@ -756,6 +849,9 @@ msgstr "Апп байхгүй"
 msgid "Refresh the catalogue or check your repositories in Manage."
 msgstr "Каталогыг шинэчлэх эсвэл Удирдах хэсэгт репозиториудаа шалгана уу."
 
+msgid "AppImages"
+msgstr "AppImage"
+
 msgid "Nothing installed yet"
 msgstr "Одоогоор юу ч суулгаагүй"
 
@@ -764,6 +860,18 @@ msgid ""
 "machine."
 msgstr ""
 "Та суулгасан програмууд энд, машин дээр байгаа хувилбарын хамт харагдана."
+
+msgid "Could not start the AppImage."
+msgstr "AppImage эхлүүлэхгүй байна."
+
+msgid "Another change is running."
+msgstr "Өөр өөрчлөлт явагдаж байна."
+
+msgid "Removing AppImage"
+msgstr "AppImage-ийг устгаж байна"
+
+msgid "AppImage removed"
+msgstr "AppImage устгав"
 
 msgid "No Results Found"
 msgstr "Үр дүн олдоогүй"
@@ -790,25 +898,21 @@ msgstr "Каталогыг бүрдүүлэхийн тулд шинэчлэлт�
 msgid "Press the button below to build it."
 msgstr "Доорх товчийг дарж бүрдүүлнэ үү."
 
-#, rust-format
 msgid "{count} result"
 msgid_plural "{count} results"
 msgstr[0] "{count} үр дүн"
 msgstr[1] "{count} үр дүнүүд"
 
-#, rust-format
 msgid "{count} installed app"
 msgid_plural "{count} installed apps"
 msgstr[0] "{count} суулгасан апп"
 msgstr[1] "{count} суулгасан аппс"
 
-#, rust-format
 msgid "{count} update"
 msgid_plural "{count} updates"
 msgstr[0] "{count} шинэчлэх"
 msgstr[1] "{count} шинэчлэлүүд"
 
-#, rust-format
 msgid "Showing {shown} of {total}"
 msgstr "{total}-ын {shown}-ийг харуулж байна"
 
@@ -852,7 +956,6 @@ msgstr "UFlinux-ийн удирддаг · идэвхтэй"
 msgid "Managed by UFlinux · off"
 msgstr "UFlinux-ийн удирддаг · идэвхгүй"
 
-#, rust-format
 msgid "{key} · {origin} · managed by the system"
 msgstr "{key} · {origin} · системийн удирддаг"
 
@@ -886,22 +989,45 @@ msgstr "Шинэчлэлт батлагдаагүй"
 msgid "Nothing to update"
 msgstr "Шинэчлэх зүйл байхгүй"
 
-#, rust-format
 msgid "{updates} · {size} to download"
 msgstr "{updates} · {size} татах"
 
-#, rust-format
 msgid "{base} · {sources} did not answer"
 msgstr "{base} · {sources} хариу өгсөнгүй"
 
-#, rust-format
+msgid "updated"
+msgstr "шинэчлэгдсэн"
+
+msgid "unchanged"
+msgstr "өөрчлөлтгүй"
+
+msgid "from cache"
+msgstr "санах ойгоос"
+
+msgid "failed"
+msgstr "амжилтгүй"
+
+msgid "skipped"
+msgstr "алгассан"
+
 msgid "{entries} entries · {updates} with an update · {size} read · {took}"
 msgstr "{entries} бичлэг · {updates} шинэчлэлтэй · уншсан {size} · {took}"
+
+msgid ""
+"{entries} entries · {applications} applications · {utilities} system tools · "
+"{components} flatpak components · {installed} installed · {updates} with an "
+"update · catalogue {catalogue} · index {index} · {read} read · {took}"
+msgstr ""
+"{entries} бичлэг · {applications} програм · {utilities} системийн хэрэгсэл · "
+"{components} Flatpak бүрдүүлэгч · {installed} суулгагдсан · {updates} "
+"шинэчлэлтэй · каталог {catalogue} · индекс {index} · {read} уншсан · {took}"
+
+msgid "{source} · {change} · {records} records · {size}"
+msgstr "{source} · {change} · {records} бичлэг · {size}"
 
 msgid "Refresh failed"
 msgstr "Шинэчлэл амжилтгүй"
 
-#, rust-format
 msgid ""
 "the refresh helper is not installed at {path}, so the catalogue cannot be "
 "rebuilt"
@@ -917,19 +1043,15 @@ msgstr "шинэчлэлийн тайланг унших"
 msgid "waiting for the refresh helper"
 msgstr "шинэчлэгч туслахаа хүлээх"
 
-#, rust-format
 msgid "the refresh helper exited with {status}"
 msgstr "шинэчлэгч туслах {status} кодоор гарлаа"
 
-#, rust-format
 msgid "{error}; the first 200 bytes were: {bytes}"
 msgstr "{error}; эхний 200 байт нь: {bytes}"
 
-#, rust-format
 msgid "version {version} · {size} to download · {origin}"
 msgstr "хувилбар {version} · татах {size} · {origin}"
 
-#, rust-format
 msgid ""
 "version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
 "add to the download."
@@ -937,13 +1059,11 @@ msgstr ""
 "хувилбар {version} · {size} апп-д · {origin} · {scope}. Рантаймүүд татах "
 "хэмжээг нэмж болно."
 
-#, rust-format
 msgid ""
 "version {installed} installed{installation} · {available} available · {size}"
 msgstr ""
 "хувилбар {installed} суусан{installation} · {available} боломжтой · {size}"
 
-#, rust-format
 msgid "version {installed} installed{installation} · {size} on disk"
 msgstr "хувилбар {installed} суусан{installation} · диск дээр {size}"
 
@@ -963,7 +1083,6 @@ msgstr "зөвхөн энэ хэрэглэгчид"
 msgid "Search applications"
 msgstr "Аппликейшнуудыг хай"
 
-#, rust-format
 msgid ""
 "cannot reach the privileged helper ({reason}), so nothing can be installed"
 msgstr ""
@@ -984,22 +1103,33 @@ msgstr "туслах ямар ч шалтгаан заагаагүй"
 msgid "no system flatpak applications to update"
 msgstr "шинэчлэх системийн flatpak програм алга"
 
-#, rust-format
 msgid "{count} system flatpak application updated"
 msgid_plural "{count} system flatpak applications updated"
 msgstr[0] "{count} системийн flatpak програм шинэчлэгдлээ"
 msgstr[1] "{count} системийн flatpak програм шинэчлэгдлээ"
 
-#, rust-format
 msgid ""
 "{bus} is not on the system bus: install uflinux-software-system to make "
 "changes"
 msgstr ""
-"{bus} системийн зам дээр алга: өөрчлөлт хийхийн тулд uflinux-software-system"
-" суулгана уу"
+"{bus} системийн зам дээр алга: өөрчлөлт хийхийн тулд uflinux-software-system "
+"суулгана уу"
 
 msgid "the authentication was declined, so nothing was changed"
 msgstr "баталгаажуулалтыг татгалзсан тул юу ч өөрчлөгдөөгүй"
+
+msgid "Catalogue unavailable"
+msgstr "Каталог боломжгүй"
+
+msgid "{count} copy to update"
+msgid_plural "{count} copies to update"
+msgstr[0] "{count} хуулбар шинэчлэх ёстой"
+msgstr[1] "{count} хуулбарууд шинэчлэх ёстой"
+
+msgid "{count} installed copy"
+msgid_plural "{count} installed copies"
+msgstr[0] "{count} суусан хуулбар"
+msgstr[1] "{count} суусан хуулбарууд"
 
 msgid "running apk"
 msgstr "apk ажиллуулах"
@@ -1012,6 +1142,9 @@ msgstr "файлын мэдээллийг унших"
 
 msgid "creating package snapshot"
 msgstr "пакетийн хуулбар үүсгэх"
+
+msgid "There is not enough space to stage this package."
+msgstr "Энэ багцыг бэлтгэх зай хүрэлцэхгүй байна."
 
 msgid "reading package bytes"
 msgstr "пакетийн байтуудыг унших"
@@ -1061,7 +1194,6 @@ msgstr "Одоогийн сессияд энэ үйлдэл зөвшөөрөгд
 msgid "Another transaction is still running."
 msgstr "Өөр нэг гүйлгээ одоо ч явагдаж байна."
 
-#, rust-format
 msgid "No such {what}."
 msgstr "Ийм {what} алга."
 
@@ -1079,8 +1211,7 @@ msgid ""
 msgstr "Албан ёсны Flatpak эх сурвалж идэвхгүй, алга, эсвэл баталгаажаагүй."
 
 msgid ""
-"An app or runtime would come from a Flatpak source outside the official "
-"list."
+"An app or runtime would come from a Flatpak source outside the official list."
 msgstr ""
 "Апп эсвэл ажиллах орчин албан ёсны жагсаалтын гаднах Flatpak эх сурвалжаас "
 "ирэхээр байна."
@@ -1091,11 +1222,19 @@ msgstr "Үл мэдэгдэх багтсан Flatpak эх сурвалж."
 msgid ""
 "The personal Flatpak source is disabled or differs from the shipped source."
 msgstr ""
-"Хувийн Flatpak эх сурвалж идэвхгүй эсвэл багцад буй эх сурвалжаасаа "
-"ялгаатай."
+"Хувийн Flatpak эх сурвалж идэвхгүй эсвэл багцад буй эх сурвалжаасаа ялгаатай."
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "Энэ Flatpak лавлагаа дэмжигдээгүй репозиторийн URL ашиглаж байна."
+
+msgid "This Flatpak bundle is built for a different architecture."
+msgstr "Энэ Flatpak багц өөр архитектурт зориулагдсан."
+
+msgid "The Flatpak bundle uses an unsupported repository URL."
+msgstr "Энэ Flatpak багц дэмжигдээгүй агуулахын URL ашиглаж байна."
+
+msgid "The Flatpak bundle has no application ID."
+msgstr "Энэ Flatpak багц аппликэйшнийн IDгүй байна."
 
 msgid "software cache"
 msgstr "софтын кэш"
@@ -1173,13 +1312,13 @@ msgstr "UFlinux дээр програмуудыг олох, суулгах, ши
 msgid ""
 "One list of what can be put on this machine, whatever repository it comes "
 "from. An application offered by more than one source is one entry with a "
-"choice of where to take it, and the entry says which source it would use and"
-" why."
+"choice of where to take it, and the entry says which source it would use and "
+"why."
 msgstr ""
 "Энэ машин дээр юу байрлуулж болохын нэг жагсаалт, тэр нь ямар репозиториос "
 "ирсэнээс үл хамааран. Нэгээс олон эх сурвалжаас санал болгож буй програм нь "
-"түүнийг хаашаа авахыг сонгох боломжтой нэг зүйл бөгөөд тухайн зүйлд тэр ямар"
-" эх сурвалжийг ашиглах, яагаад гэдгийг заана."
+"түүнийг хаашаа авахыг сонгох боломжтой нэг зүйл бөгөөд тухайн зүйлд тэр ямар "
+"эх сурвалжийг ашиглах, яагаад гэдгийг заана."
 
 msgid ""
 "The store answers appstream:// links. A link naming a component id, from a "
@@ -1189,8 +1328,8 @@ msgid ""
 "saying so, on the page you were already looking at."
 msgstr ""
 "Стор appstream:// холбоосуудад хариу өгнө. Вэбсайтаас эсвэл өөр програмаас "
-"ирсэн компонентийн id-г нэрлэсэн холбоос нь тухайн програмын хуудсыг хөтчинд"
-" шилжүүлэхийн оронд энд нээгдэх ба командын мөрийн хувьд мөн адил лавлагааг "
+"ирсэн компонентийн id-г нэрлэсэн холбоос нь тухайн програмын хуудсыг хөтчинд "
+"шилжүүлэхийн оронд энд нээгдэх ба командын мөрийн хувьд мөн адил лавлагааг "
 "авна; энэ машины каталог мэдэхгүй id-д та аль хэдийн үзэж байсан хуудсан "
 "дээр үүнийг тэгж хэлснээр хариу өгнө."
 
@@ -1209,8 +1348,8 @@ msgstr ""
 "туслахаар суулгах, устгах, шинэчлэх"
 
 msgid ""
-"A flatpak application can instead be installed for the current user only, in"
-" that user's own installation, with no authorisation asked for"
+"A flatpak application can instead be installed for the current user only, in "
+"that user's own installation, with no authorisation asked for"
 msgstr ""
 "Өөр хувилбараар flatpak аппликейшныг зөвхөн одоогийн хэрэглэгчид зориулж, "
 "тэр хэрэглэгчийн өөрийн суулгалтад, зөвшөөрөл гуйхгүйгээр суулгаж болно"
@@ -1224,8 +1363,8 @@ msgid ""
 "A per-application choice of source, and an ordered list of sources for "
 "everything else"
 msgstr ""
-"Аппликейшн бүрт эх сурвалжийг сонгох боломж, бусад бүх зүйлд эх сурвалжуудын"
-" дараалалтай жагсаалт"
+"Аппликейшн бүрт эх сурвалжийг сонгох боломж, бусад бүх зүйлд эх сурвалжуудын "
+"дараалалтай жагсаалт"
 
 msgid ""
 "System tools and libraries kept out of the way, since neither is a thing a "
@@ -1249,180 +1388,11 @@ msgstr "пакетууд"
 msgid "repositories"
 msgstr "сан хөмрөгүүд"
 
-msgid "creating private package directory"
-msgstr "хувийн багцын лавлах үүсгэж байна"
-
-msgid "The package changed after review."
-msgstr "Шалгасны дараа багц өөрчлөгдсөн."
-
-msgid "Choose a valid Type 2 AppImage."
-msgstr "Хэвийн 2 дугаар төрлийн AppImage сонго."
-
-msgid "This AppImage is built for a different architecture."
-msgstr "Энэ AppImage өөр архитектурт зориулан барьсан."
-
-msgid "reading AppImage size"
-msgstr "AppImage хэмжээг уншиж байна"
-
-msgid "reading AppImage header"
-msgstr "AppImage гарчгийг уншиж байна"
-
-msgid "creating AppImage directory"
-msgstr "AppImage лавлах үүсгэж байна"
-
-msgid "creating AppImage review directory"
-msgstr "AppImage шалгалтын лавлах үүсгэж байна"
-
-msgid "reading AppImage contents"
-msgstr "AppImage агуулгыг уншиж байна"
-
-msgid "This AppImage has no AppRun entry point."
-msgstr "Энэ AppImage-д AppRun орох цэг байхгүй байна."
-
-msgid "installing AppImage"
-msgstr "AppImage суулгаж байна"
-
-msgid "removing AppImage"
-msgstr "AppImage устгаж байна"
-
-msgid "finding AppImage"
-msgstr "AppImage хайж байна"
-
-msgid "starting AppImage"
-msgstr "AppImage эхлүүлж байна"
-
-msgid "reading AppImage output"
-msgstr "AppImage гаралтыг уншиж байна"
-
-msgid "running AppImage"
-msgstr "AppImage ажиллаж байна"
-
-msgid "The AppImage exited with an error."
-msgstr "AppImage алдаатай хаагдсан."
-
 msgid ""
-"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
-"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
-"to review them for installation.\n"
-"\n"
-"Options:\n"
-"  -h, --help           Show this help\n"
-"  -V, --version        Show the version\n"
-"      --show ID        Open the page of one application\n"
-"      --install ID     Open that page and install the application\n"
+"First release: browsing and search over apk repositories and flatpak "
+"remotes, install, remove and update through a polkit-authorized helper, an "
+"updates page, and a choice of source per application."
 msgstr ""
-"Хэрэглээ: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Програм дэлгүүрийг нээнэ. Компоненты id, эсвэл түүнийг нэрлэсэн appstream:// холбоос\n"
-"тухайн програмын хуудсыг нээнэ. Суулгахад шалгахын тулд .apk, .flatpakref, .flatpak\n"
-"эсвэл .AppImage файлуудыг нээгээрэй.\n"
-"\n"
-"Солонго:\n"
-"  -h, --help           Энэ тусламжийг харуул\n"
-"  -V, --version        Хувилбарыг харуул\n"
-"      --show ID        Нэг програмын хуудсыг нээх\n"
-"      --install ID     Тэр хуудсыг нээж програмыг суулгах\n"
-
-msgid "An installed AppImage ID is required."
-msgstr "Суулгасан AppImage-ийн ID шаардлагатай"
-
-msgid "Alpine packages, Flatpaks and AppImages"
-msgstr "Alpine багц, Flatpak, AppImage"
-
-msgid "Install for This User"
-msgstr "Энэ хэрэглэгчид суулгах"
-
-msgid "creating Flatpak review directory"
-msgstr "Flatpak шалгах лавлах үүсгэж байна"
-
-#, rust-format
-msgid ""
-"Flatpak bundle {id}\n"
-"Branch {branch} ({architecture})\n"
-"Install {location}"
-msgstr ""
-"Flatpak багц {id}\n"
-"Салаа {branch} ({architecture})\n"
-"Суулгах {location}"
-
-#, rust-format
-msgid ""
-"\n"
-"\n"
-"The install may add this repository:\n"
-"{url}"
-msgstr ""
-"\n"
-"\n"
-"Суулгалт энэ агуулахыг нэмж болно:\n"
-"{url}"
-
-#, rust-format
-msgid ""
-"AppImage for {architecture} · {size}\n"
-"Install for this user"
-msgstr ""
-"{architecture} дээрх AppImage · {size}\n"
-"Энэ хэрэглэгчид суулгах"
-
-msgid ""
-"Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
-msgstr "Alpine багц, Flatpak ишлэл эсвэл багц, эсвэл AppImage сонго."
-
-msgid "AppImage Could Not Be Opened"
-msgstr "AppImage нээж чадсангүй"
-
-msgid "AppImages"
-msgstr "AppImage"
-
-msgid "Could not start the AppImage."
-msgstr "AppImage эхлүүлэхгүй байна."
-
-msgid "Another change is running."
-msgstr "Өөр өөрчлөлт явагдаж байна."
-
-msgid "Removing AppImage"
-msgstr "AppImage-ийг устгаж байна"
-
-msgid "AppImage removed"
-msgstr "AppImage устгав"
-
-msgid "There is not enough space to stage this package."
-msgstr "Энэ багцыг бэлтгэх зай хүрэлцэхгүй байна."
-
-msgid "This Flatpak bundle is built for a different architecture."
-msgstr "Энэ Flatpak багц өөр архитектурт зориулагдсан."
-
-msgid "The Flatpak bundle uses an unsupported repository URL."
-msgstr "Энэ Flatpak багц дэмжигдээгүй агуулахын URL ашиглаж байна."
-
-msgid "The Flatpak bundle has no application ID."
-msgstr "Энэ Flatpak багц аппликэйшнийн IDгүй байна."
-
-msgid "updated"
-msgstr "шинэчлэгдсэн"
-
-msgid "unchanged"
-msgstr "өөрчлөлтгүй"
-
-msgid "from cache"
-msgstr "санах ойгоос"
-
-msgid "failed"
-msgstr "амжилтгүй"
-
-msgid "skipped"
-msgstr "алгассан"
-
-#, rust-format
-msgid "{entries} entries · {applications} applications · {utilities} system tools · {components} flatpak components · {installed} installed · {updates} with an update · catalogue {catalogue} · index {index} · {read} read · {took}"
-msgstr "{entries} бичлэг · {applications} програм · {utilities} системийн хэрэгсэл · {components} Flatpak бүрдүүлэгч · {installed} суулгагдсан · {updates} шинэчлэлтэй · каталог {catalogue} · индекс {index} · {read} уншсан · {took}"
-
-#, rust-format
-msgid "{source} · {change} · {records} records · {size}"
-msgstr "{source} · {change} · {records} бичлэг · {size}"
-
-msgid "First release: browsing and search over apk repositories and flatpak remotes, install, remove and update through a polkit-authorized helper, an updates page, and a choice of source per application."
-msgstr "Эхний хувилбар: apk репозиторит болон flatpak алсын эх сурвалж даяар үзэж хайх, polkit-ийн зөвшөөрөл авсан туслах програмаар суулгах, устгах, шинэчлэх, шинэчлэлийн хуудас, болон аппликешн бүрт эх сурвалж сонгох."
+"Эхний хувилбар: apk репозиторит болон flatpak алсын эх сурвалж даяар үзэж "
+"хайх, polkit-ийн зөвшөөрөл авсан туслах програмаар суулгах, устгах, "
+"шинэчлэх, шинэчлэлийн хуудас, болон аппликешн бүрт эх сурвалж сонгох."

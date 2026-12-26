@@ -15,6 +15,17 @@ msgstr ""
 msgid "Reading Flatpak sources"
 msgstr "Luetaan Flatpak-lähteitä"
 
+msgid "1 update is available"
+msgstr "1 päivitys on saatavilla"
+
+msgid "{count} update is available"
+msgid_plural "{count} updates are available"
+msgstr[0] "S"
+msgstr[1] "a"
+
+msgid "Software updates"
+msgstr "Ohjelmistopäivitykset"
+
 msgid "Building the search index"
 msgstr "Rakennetaan hakuindeksiä"
 
@@ -94,6 +105,12 @@ msgstr "Asennustiedostopyyntö on virheellinen."
 msgid "The Flatpak reference changed after review."
 msgstr "Flatpak-viite muuttui tarkastuksen jälkeen."
 
+msgid "creating private package directory"
+msgstr "luodaan yksityinen pakastihakemisto"
+
+msgid "The package changed after review."
+msgstr "Paketti on muuttunut tarkistuksen jälkeen."
+
 msgid "Alpine could not verify the package signature."
 msgstr "Alpine ei voinut varmistaa paketin allekirjoitusta."
 
@@ -106,19 +123,93 @@ msgstr ""
 msgid "The store's worker stopped while the job was running."
 msgstr "Kaupan työntekijä pysähtyi työn ollessa käynnissä."
 
-#, rust-format
+msgid "Choose a valid Type 2 AppImage."
+msgstr "Valitse kelvollinen Tyypin 2 AppImage."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "Tämä AppImage on koottu toiseen arkkitehtuuriin."
+
+msgid "reading AppImage size"
+msgstr "luetaan AppImage-kokoa"
+
+msgid "reading AppImage header"
+msgstr "luetaan AppImage-otsikkoa"
+
+msgid "creating AppImage directory"
+msgstr "luodaan AppImage-hakemistoa"
+
+msgid "creating AppImage review directory"
+msgstr "luodaan AppImage-tarkistushakemistoa"
+
+msgid "reading AppImage contents"
+msgstr "luetaan AppImage-sisältöä"
+
+msgid "This AppImage has no AppRun entry point."
+msgstr "Tässä AppImage-tiedostossa ei ole AppRun-sisääntulopistettä."
+
+msgid "installing AppImage"
+msgstr "asennetaan AppImagea"
+
+msgid "removing AppImage"
+msgstr "poistetaan AppImagea"
+
+msgid "finding AppImage"
+msgstr "etsitään AppImagea"
+
+msgid "starting AppImage"
+msgstr "käynnistetään AppImagea"
+
+msgid "reading AppImage output"
+msgstr "luetaan AppImage-tulostetta"
+
+msgid "running AppImage"
+msgstr "suoritetaan AppImagea"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage päättyi virheeseen."
+
+msgid ""
+"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming "
+"one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage "
+"files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+msgstr ""
+"Käyttö: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Avaa ohjelmakaupan. Komponentin tunnus tai appstream://-linkki, joka nimeää "
+"sellaisen,\n"
+"avaa ohjelman sivun. Avaa .apk-, .flatpakref-, .flatpak- tai .AppImage-"
+"tiedostot\n"
+"tarkistaaksesi ne asennettavaksi.\n"
+"\n"
+"Valitsimet:\n"
+"  -h, --help           Näytä tämä ohje\n"
+"  -V, --version        Näytä versio\n"
+"      --show ID        Avaa yhden ohjelman sivu\n"
+"      --install ID     Avaa kyseinen sivu ja asenna ohjelma\n"
+
+msgid "An installed AppImage ID is required."
+msgstr "Asennettu AppImage-tunniste vaaditaan"
+
 msgid "This store shows one application at a time, so {list} was left closed."
 msgstr ""
 "Tämä sovelluskauppa näyttää yhden sovelluksen kerrallaan, joten {list} "
 "jätettiin suljetuksi."
 
-#, rust-format
 msgid "{word} is not an option this store has; --help lists the ones it does."
 msgstr ""
 "Tässä kaupassa ei ole valintaa {word}; --help luettelee käytettävissä olevat "
 "valinnat."
 
-#, rust-format
 msgid ""
 "{flag} names an application and needs one after it, as in {flag} "
 "org.gimp.GIMP."
@@ -126,11 +217,9 @@ msgstr ""
 "{flag} määrittää sovelluksen, ja sen jälkeen tarvitaan sovellus, kuten "
 "komennossa {flag} org.gimp.GIMP."
 
-#, rust-format
 msgid "the server answered {status}"
 msgstr "palvelin vastasi {status}"
 
-#, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "ilmoitti {type} kuvan lähettämisen sijaan"
 
@@ -146,7 +235,6 @@ msgstr "kirjoitetaan kuvitusta"
 msgid "publishing artwork"
 msgstr "julkaistaan kuvitusta"
 
-#, rust-format
 msgid "Estimated download including dependencies: {size}"
 msgstr "Arvioitu lataus riippuvuuksineen: {size}"
 
@@ -156,11 +244,9 @@ msgstr "Tehtävät"
 msgid "Loading catalogue"
 msgstr "Luettelo ladataan"
 
-#, rust-format
 msgid "Tasks · {title} · {percent}%"
 msgstr "Tehtävät · {title} · {percent}%"
 
-#, rust-format
 msgid "Tasks · {title}"
 msgstr "Tehtävät · {title}"
 
@@ -260,6 +346,9 @@ msgstr "Asenna tiedostosta"
 msgid "Review"
 msgstr "Tarkista"
 
+msgid "Alpine packages, Flatpaks and AppImages"
+msgstr "Alpine-paketit, Flatpakit ja AppImage-t"
+
 msgid "This AppStream link does not identify an application."
 msgstr "Tämä AppStream-linkki ei tunnistaa sovellusta."
 
@@ -276,13 +365,15 @@ msgstr "Tiedostoa ei voitu avata"
 msgid "Close"
 msgstr "Sulje"
 
-#, rust-format
 msgid "Install {name}?"
 msgstr "Asennetaanko {name}?"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cancel"
 msgstr "Peru"
+
+msgid "Install for This User"
+msgstr "Asenna tätä käyttäjää varten"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Install"
@@ -307,7 +398,6 @@ msgid "Another change is running. Try opening the file again when it finishes."
 msgstr ""
 "Toinen muutos on käynnissä. Yritä avata tiedosto uudelleen, kun se on valmis."
 
-#, rust-format
 msgid "Installing {name}"
 msgstr "Asennetaan {name}"
 
@@ -315,7 +405,6 @@ msgstr "Asennetaan {name}"
 msgid "Installing"
 msgstr "Asennetaan"
 
-#, rust-format
 msgid "{name} installed"
 msgstr "{name} asennettu"
 
@@ -325,17 +414,37 @@ msgstr "Päivitetään asennettuja sovelluksia"
 msgid "Finishing…"
 msgstr "Viimeistellään…"
 
+msgid ""
+"\n"
+"\n"
+"The install may also add this runtime repository:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Asennus voi lisätä myös tämän runtime-ohjelmistolähteen:\n"
+"{runtime}"
+
+msgid ""
+"\n"
+"\n"
+"The runtime repository could not be reviewed:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Runtime-ohjelmistolähteen tarkistaminen ei onnistunut:\n"
+"{runtime}"
+
 msgid "creating APK review directory"
 msgstr "luodaan APK:n tarkastushakemistoa"
 
 msgid "reading Alpine architecture"
 msgstr "luetaan Alpinen arkkitehtuuria"
 
-#, rust-format
 msgid "This APK is built for {architecture}."
 msgstr "Tämä APK on koottu arkkitehtuurille {architecture}."
 
-#, rust-format
 msgid ""
 "Alpine package {version} ({architecture})\n"
 "Install for all users\n"
@@ -347,7 +456,6 @@ msgstr ""
 "\n"
 "{summary}"
 
-#, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
 "Install {location}\n"
@@ -361,29 +469,39 @@ msgstr ""
 "Asennus voi lisätä tämän varaston:\n"
 "{url}"
 
-#, rust-format
-msgid ""
-"\n"
-"\n"
-"The install may also add this runtime repository:\n"
-"{runtime}"
-msgstr ""
-"\n"
-"\n"
-"Asennus voi lisätä myös tämän runtime-ohjelmistolähteen:\n"
-"{runtime}"
+msgid "creating Flatpak review directory"
+msgstr "luodaan Flatpak-katseluo hakemistoa"
 
-#, rust-format
+msgid ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"Install {location}"
+msgstr ""
+"Flatpak-nippu {id}\n"
+"Haara {branch} ({architecture})\n"
+"Asenna {location}"
+
 msgid ""
 "\n"
 "\n"
-"The runtime repository could not be reviewed:\n"
-"{runtime}"
+"The install may add this repository:\n"
+"{url}"
 msgstr ""
 "\n"
 "\n"
-"Runtime-ohjelmistolähteen tarkistaminen ei onnistunut:\n"
-"{runtime}"
+"Asennus voi lisätä tämän arkiston:\n"
+"{url}"
+
+msgid ""
+"AppImage for {architecture} · {size}\n"
+"Install for this user"
+msgstr ""
+"AppImage laitearkkitehtuurille {architecture} · {size}\n"
+"Asenna tätä käyttäjää varten"
+
+msgid ""
+"Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
+msgstr "Valitse Alpine-paketti, Flatpak-viittaus tai -nippu tai AppImage."
 
 msgid "Toggle Sidebar"
 msgstr "Näytä piilopalkki"
@@ -425,7 +543,6 @@ msgstr ""
 msgid "Retry"
 msgstr "Yritä uudelleen"
 
-#, rust-format
 msgid ""
 "The preferences file could not be read, so the defaults are in use: {reason}"
 msgstr ""
@@ -443,7 +560,6 @@ msgstr ""
 "Tämä sovellus on jo asennettu tai sitä ei ole saatavilla määritetyistä "
 "lähteistä."
 
-#, rust-format
 msgid "No application named {name} is known to this catalogue."
 msgstr "Tässä luettelossa ei tunneta sovellusta nimeltä {name}."
 
@@ -475,11 +591,9 @@ msgid "Search Results"
 msgstr "Hakutulokset"
 
 # Matched against installed GNOME translation catalogs.
-#, rust-format
 msgid "Remove {name}?"
 msgstr "Poistetaanko {name}?"
 
-#, rust-format
 msgid "Remove {name} from {source}? Other installed copies will be kept."
 msgstr ""
 "Poistetaanko {name} lähteestä {source}? Muut asennetut kopiot säilytetään."
@@ -497,24 +611,20 @@ msgstr "Lisää tämä Flatpak-lähde käyttäjätilillesi ennen asennusta."
 msgid "Updating everything"
 msgstr "Päivitetään kaikki"
 
-#, rust-format
 msgid "Packages: {reason}"
 msgstr "Paketit: {reason}"
 
-#, rust-format
 msgid "System Flatpak: {reason}"
 msgstr "Järjestelmän Flatpak: {reason}"
 
 msgid "no flatpak applications to update"
 msgstr "ei päivitettäviä Flatpak-sovelluksia"
 
-#, rust-format
 msgid "{count} flatpak application updated"
 msgid_plural "{count} flatpak applications updated"
 msgstr[0] "{count} Flatpak-sovellus päivitetty"
 msgstr[1] "{count} Flatpak-sovellusta päivitetty"
 
-#, rust-format
 msgid "flatpak: {reason}"
 msgstr "flatpak: {reason}"
 
@@ -524,31 +634,24 @@ msgstr "Jokin muu on edelleen käynnissä."
 msgid "Refreshing the catalogue"
 msgstr "Luetteloa päivitetään"
 
-#, rust-format
 msgid "Adding {url}"
 msgstr "Lisätään {url}"
 
-#, rust-format
 msgid "{words} · refresh the catalogue to see what it offers"
 msgstr "{words} · päivitä luettelo nähdäksesi sen tarjonnan"
 
-#, rust-format
 msgid "{url} added to your own installation"
 msgstr "{url} lisättiin omaan asennukseesi"
 
-#, rust-format
 msgid "Removing {name}"
 msgstr "Poistetaan {name}"
 
-#, rust-format
 msgid "{name} removed from your own installation"
 msgstr "{name} poistettiin omasta asennuksestasi"
 
-#, rust-format
 msgid "Enabling {url}"
 msgstr "Otetaan käyttöön {url}"
 
-#, rust-format
 msgid "Disabling {url}"
 msgstr "Poistetaan käytöstä {url}"
 
@@ -561,7 +664,6 @@ msgstr "Linkki kopioitu"
 msgid "No launcher was found for this Alpine package."
 msgstr "Tälle Alpine-paketille ei löytynyt käynnistintä."
 
-#, rust-format
 msgid ""
 "{apps} apps · {packages} packages · {installed} installed · {updates} "
 "updates\n"
@@ -571,7 +673,6 @@ msgstr ""
 "päivitystä\n"
 "{size} levyllä"
 
-#, rust-format
 msgid "Catalog updated {date} at {time}"
 msgstr "Luettelo päivitetty {date} klo {time}"
 
@@ -620,45 +721,38 @@ msgstr "Päivittäminen"
 msgid "Removing"
 msgstr "Poistetaan"
 
-#, rust-format
 msgid "Installing {name} for this user only"
 msgstr "Asennetaan {name} vain tälle käyttäjälle"
 
-#, rust-format
 msgid "Updating {name}"
 msgstr "Päivitetään {name}"
 
-#, rust-format
 msgid "Updating {name} for this user only"
 msgstr "Päivitetään {name} vain tälle käyttäjälle"
 
-#, rust-format
 msgid "Removing {name} for this user only"
 msgstr "Poistetaan {name} vain tälle käyttäjälle"
 
-#, rust-format
 msgid "{name} installed for this user only"
 msgstr "{name} asennettu vain tälle käyttäjälle"
 
-#, rust-format
 msgid "{name} updated"
 msgstr "{name} päivitetty"
 
-#, rust-format
 msgid "{name} updated for this user only"
 msgstr "{name} päivitetty vain tälle käyttäjälle"
 
-#, rust-format
 msgid "{name} removed"
 msgstr "{name} poistettu"
 
-#, rust-format
 msgid "{name} removed for this user only"
 msgstr "{name} poistettu vain tältä käyttäjältä"
 
-#, rust-format
 msgid "The catalogue could not be updated. {reason}"
 msgstr "Luettelon päivittäminen epäonnistui. {reason}"
+
+msgid "AppImage Could Not Be Opened"
+msgstr "AppImagea ei voitu avata"
 
 msgid ""
 "One place for applications and system tools, whether they come from apk "
@@ -777,6 +871,9 @@ msgstr "Sovelluksia ei ole saatavilla"
 msgid "Refresh the catalogue or check your repositories in Manage."
 msgstr "Päivitä luettelo tai tarkista varastot kohdassa Hallitse."
 
+msgid "AppImages"
+msgstr "AppImage-t"
+
 msgid "Nothing installed yet"
 msgstr "Mitään ei ole vielä asennettu"
 
@@ -784,6 +881,18 @@ msgid ""
 "Applications you install appear here, with the version that is on the "
 "machine."
 msgstr "Asentamasi sovellukset näkyvät täällä koneessa olevine versioineen."
+
+msgid "Could not start the AppImage."
+msgstr "AppImage-ta ei voitu käynnistää."
+
+msgid "Another change is running."
+msgstr "Toinen muutos on käynnissä."
+
+msgid "Removing AppImage"
+msgstr "Poistetaan AppImagea"
+
+msgid "AppImage removed"
+msgstr "AppImage poistettu"
 
 # Matched against installed GNOME translation catalogs.
 msgid "No Results Found"
@@ -811,25 +920,21 @@ msgstr "Tarkista päivitykset luettelon luomista varten."
 msgid "Press the button below to build it."
 msgstr "Luo se painamalla alla olevaa painiketta."
 
-#, rust-format
 msgid "{count} result"
 msgid_plural "{count} results"
 msgstr[0] "{count} tulos"
 msgstr[1] "{count} tulosta"
 
-#, rust-format
 msgid "{count} installed app"
 msgid_plural "{count} installed apps"
 msgstr[0] "{count} asennettu sovellus"
 msgstr[1] "{count} asennettua sovellusta"
 
-#, rust-format
 msgid "{count} update"
 msgid_plural "{count} updates"
 msgstr[0] "{count} päivitys"
 msgstr[1] "{count} päivitystä"
 
-#, rust-format
 msgid "Showing {shown} of {total}"
 msgstr "Näytetään {shown} / {total}"
 
@@ -875,7 +980,6 @@ msgstr "UFlinuxin hallinnoima · käytössä"
 msgid "Managed by UFlinux · off"
 msgstr "UFlinuxin hallinnoima · pois käytöstä"
 
-#, rust-format
 msgid "{key} · {origin} · managed by the system"
 msgstr "{key} · {origin} · järjestelmän hallinnoima"
 
@@ -910,23 +1014,47 @@ msgstr "Päivityksiä ei vahvistettu"
 msgid "Nothing to update"
 msgstr "Ei päivitettäviä kohteita"
 
-#, rust-format
 msgid "{updates} · {size} to download"
 msgstr "{updates} · ladattavaa {size}"
 
-#, rust-format
 msgid "{base} · {sources} did not answer"
 msgstr "{base} · {sources} eivät vastanneet"
 
-#, rust-format
+msgid "updated"
+msgstr "päivitetty"
+
+msgid "unchanged"
+msgstr "muuttumaton"
+
+msgid "from cache"
+msgstr "välimuistista"
+
+msgid "failed"
+msgstr "epäonnistui"
+
+msgid "skipped"
+msgstr "ohitettu"
+
 msgid "{entries} entries · {updates} with an update · {size} read · {took}"
 msgstr ""
 "{entries} merkintää · {updates} päivitettävissä · {size} luettu · {took}"
 
+msgid ""
+"{entries} entries · {applications} applications · {utilities} system tools · "
+"{components} flatpak components · {installed} installed · {updates} with an "
+"update · catalogue {catalogue} · index {index} · {read} read · {took}"
+msgstr ""
+"{entries} merkintää · {applications} sovellusta · {utilities} "
+"järjestelmätyökalua · {components} Flatpak-komponenttia · {installed} "
+"asennettu · {updates} päivitettävissä · luettelo {catalogue} · indeksi "
+"{index} · {read} luettu · {took}"
+
+msgid "{source} · {change} · {records} records · {size}"
+msgstr "{source} · {change} · {records} merkintää · {size}"
+
 msgid "Refresh failed"
 msgstr "Päivitys epäonnistui"
 
-#, rust-format
 msgid ""
 "the refresh helper is not installed at {path}, so the catalogue cannot be "
 "rebuilt"
@@ -943,31 +1071,27 @@ msgstr "luetaan päivitysraporttia"
 msgid "waiting for the refresh helper"
 msgstr "odotetaan päivitysapuohjelmaa"
 
-#, rust-format
 msgid "the refresh helper exited with {status}"
 msgstr "päivitysapuohjelma päättyi tilaan {status}"
 
-#, rust-format
 msgid "{error}; the first 200 bytes were: {bytes}"
 msgstr "{error}; ensimmäiset 200 tavua olivat: {bytes}"
 
-#, rust-format
 msgid "version {version} · {size} to download · {origin}"
 msgstr "versio {version} · ladattavaa {size} · {origin}"
 
-#, rust-format
 msgid ""
 "version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
 "add to the download."
-msgstr "versio {version} · {size} sovelluksen osalta · {origin} · {scope}. Aikalisinnot voivat lisätä latausmäärää."
+msgstr ""
+"versio {version} · {size} sovelluksen osalta · {origin} · {scope}. "
+"Aikalisinnot voivat lisätä latausmäärää."
 
-#, rust-format
 msgid ""
 "version {installed} installed{installation} · {available} available · {size}"
 msgstr ""
 "versio {installed} asennettu{installation} · {available} saatavilla · {size}"
 
-#, rust-format
 msgid "version {installed} installed{installation} · {size} on disk"
 msgstr "versio {installed} asennettu{installation} · {size} levyllä"
 
@@ -987,7 +1111,6 @@ msgstr "vain tälle käyttäjälle"
 msgid "Search applications"
 msgstr "Hae sovelluksia"
 
-#, rust-format
 msgid ""
 "cannot reach the privileged helper ({reason}), so nothing can be installed"
 msgstr ""
@@ -1009,13 +1132,11 @@ msgstr "apuohjelma ei antanut syytä"
 msgid "no system flatpak applications to update"
 msgstr "ei päivitettäviä järjestelmän Flatpak-sovelluksia"
 
-#, rust-format
 msgid "{count} system flatpak application updated"
 msgid_plural "{count} system flatpak applications updated"
 msgstr[0] "{count} järjestelmän Flatpak-sovellus päivitetty"
 msgstr[1] "{count} järjestelmän Flatpak-sovellusta päivitetty"
 
-#, rust-format
 msgid ""
 "{bus} is not on the system bus: install uflinux-software-system to make "
 "changes"
@@ -1025,6 +1146,19 @@ msgstr ""
 
 msgid "the authentication was declined, so nothing was changed"
 msgstr "tunnistautuminen hylättiin, joten mitään ei muutettu"
+
+msgid "Catalogue unavailable"
+msgstr "Luettelo ei ole käytettävissä"
+
+msgid "{count} copy to update"
+msgid_plural "{count} copies to update"
+msgstr[0] "{"
+msgstr[1] "c"
+
+msgid "{count} installed copy"
+msgid_plural "{count} installed copies"
+msgstr[0] "{count} asennettu kopio"
+msgstr[1] "{count} asennettua kopiota"
 
 msgid "running apk"
 msgstr "suoritetaan apk:tä"
@@ -1037,6 +1171,9 @@ msgstr "luetaan tiedoston tietoja"
 
 msgid "creating package snapshot"
 msgstr "luodaan hetkikuvaa paketeista"
+
+msgid "There is not enough space to stage this package."
+msgstr "Tämän paketin valmisteluun ei ole tilaa."
 
 msgid "reading package bytes"
 msgstr "luetaan paketin tavuja"
@@ -1086,7 +1223,6 @@ msgstr "Tätä toimintoa ei ole valtuutettu nykyiselle istunnolle."
 msgid "Another transaction is still running."
 msgstr "Toinen transaktio on edelleen käynnissä."
 
-#, rust-format
 msgid "No such {what}."
 msgstr "Tuntematon {what}."
 
@@ -1116,10 +1252,21 @@ msgstr "Tuntematon sisäänrakennettu Flatpak-lähde."
 
 msgid ""
 "The personal Flatpak source is disabled or differs from the shipped source."
-msgstr "Henkilökohtainen Flatpak-lähde on pois käytöstä tai se poikkeaa toimitetusta lähteestä."
+msgstr ""
+"Henkilökohtainen Flatpak-lähde on pois käytöstä tai se poikkeaa toimitetusta "
+"lähteestä."
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "Flatpak-viite käyttää varaston osoitetta, jota ei tueta."
+
+msgid "This Flatpak bundle is built for a different architecture."
+msgstr "Tämä Flatpak-nippu on käännetty toiselle arkkitehtuurille."
+
+msgid "The Flatpak bundle uses an unsupported repository URL."
+msgstr "Tämä Flatpak-nippu käyttää ei-tuettua arkiston URL-osoitetta."
+
+msgid "The Flatpak bundle has no application ID."
+msgstr "tältä Flatpak-nipulta puuttuu sovellustunniste."
 
 msgid "software cache"
 msgstr "ohjelmistovälimuisti"
@@ -1270,179 +1417,11 @@ msgstr "paketit"
 msgid "repositories"
 msgstr "pakettivarastot"
 
-msgid "creating private package directory"
-msgstr "luodaan yksityinen pakastihakemisto"
-
-msgid "The package changed after review."
-msgstr "Paketti on muuttunut tarkistuksen jälkeen."
-
-msgid "Choose a valid Type 2 AppImage."
-msgstr "Valitse kelvollinen Tyypin 2 AppImage."
-
-msgid "This AppImage is built for a different architecture."
-msgstr "Tämä AppImage on koottu toiseen arkkitehtuuriin."
-
-msgid "reading AppImage size"
-msgstr "luetaan AppImage-kokoa"
-
-msgid "reading AppImage header"
-msgstr "luetaan AppImage-otsikkoa"
-
-msgid "creating AppImage directory"
-msgstr "luodaan AppImage-hakemistoa"
-
-msgid "creating AppImage review directory"
-msgstr "luodaan AppImage-tarkistushakemistoa"
-
-msgid "reading AppImage contents"
-msgstr "luetaan AppImage-sisältöä"
-
-msgid "This AppImage has no AppRun entry point."
-msgstr "Tässä AppImage-tiedostossa ei ole AppRun-sisääntulopistettä."
-
-msgid "installing AppImage"
-msgstr "asennetaan AppImagea"
-
-msgid "removing AppImage"
-msgstr "poistetaan AppImagea"
-
-msgid "finding AppImage"
-msgstr "etsitään AppImagea"
-
-msgid "starting AppImage"
-msgstr "käynnistetään AppImagea"
-
-msgid "reading AppImage output"
-msgstr "luetaan AppImage-tulostetta"
-
-msgid "running AppImage"
-msgstr "suoritetaan AppImagea"
-
-msgid "The AppImage exited with an error."
-msgstr "AppImage päättyi virheeseen."
-
 msgid ""
-"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
-"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
-"to review them for installation.\n"
-"\n"
-"Options:\n"
-"  -h, --help           Show this help\n"
-"  -V, --version        Show the version\n"
-"      --show ID        Open the page of one application\n"
-"      --install ID     Open that page and install the application\n"
+"First release: browsing and search over apk repositories and flatpak "
+"remotes, install, remove and update through a polkit-authorized helper, an "
+"updates page, and a choice of source per application."
 msgstr ""
-"Käyttö: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Avaa ohjelmakaupan. Komponentin tunnus tai appstream://-linkki, joka nimeää sellaisen,\n"
-"avaa ohjelman sivun. Avaa .apk-, .flatpakref-, .flatpak- tai .AppImage-tiedostot\n"
-"tarkistaaksesi ne asennettavaksi.\n"
-"\n"
-"Valitsimet:\n"
-"  -h, --help           Näytä tämä ohje\n"
-"  -V, --version        Näytä versio\n"
-"      --show ID        Avaa yhden ohjelman sivu\n"
-"      --install ID     Avaa kyseinen sivu ja asenna ohjelma\n"
-
-msgid "An installed AppImage ID is required."
-msgstr "Asennettu AppImage-tunniste vaaditaan"
-
-msgid "Alpine packages, Flatpaks and AppImages"
-msgstr "Alpine-paketit, Flatpakit ja AppImage-t"
-
-msgid "Install for This User"
-msgstr "Asenna tätä käyttäjää varten"
-
-msgid "creating Flatpak review directory"
-msgstr "luodaan Flatpak-katseluo hakemistoa"
-
-#, rust-format
-msgid ""
-"Flatpak bundle {id}\n"
-"Branch {branch} ({architecture})\n"
-"Install {location}"
-msgstr ""
-"Flatpak-nippu {id}\n"
-"Haara {branch} ({architecture})\n"
-"Asenna {location}"
-
-#, rust-format
-msgid ""
-"\n"
-"\n"
-"The install may add this repository:\n"
-"{url}"
-msgstr ""
-"\n"
-"\n"
-"Asennus voi lisätä tämän arkiston:\n"
-"{url}"
-
-#, rust-format
-msgid ""
-"AppImage for {architecture} · {size}\n"
-"Install for this user"
-msgstr ""
-"AppImage laitearkkitehtuurille {architecture} · {size}\n"
-"Asenna tätä käyttäjää varten"
-
-msgid "Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
-msgstr "Valitse Alpine-paketti, Flatpak-viittaus tai -nippu tai AppImage."
-
-msgid "AppImage Could Not Be Opened"
-msgstr "AppImagea ei voitu avata"
-
-msgid "AppImages"
-msgstr "AppImage-t"
-
-msgid "Could not start the AppImage."
-msgstr "AppImage-ta ei voitu käynnistää."
-
-msgid "Another change is running."
-msgstr "Toinen muutos on käynnissä."
-
-msgid "Removing AppImage"
-msgstr "Poistetaan AppImagea"
-
-msgid "AppImage removed"
-msgstr "AppImage poistettu"
-
-msgid "There is not enough space to stage this package."
-msgstr "Tämän paketin valmisteluun ei ole tilaa."
-
-msgid "This Flatpak bundle is built for a different architecture."
-msgstr "Tämä Flatpak-nippu on käännetty toiselle arkkitehtuurille."
-
-msgid "The Flatpak bundle uses an unsupported repository URL."
-msgstr "Tämä Flatpak-nippu käyttää ei-tuettua arkiston URL-osoitetta."
-
-msgid "The Flatpak bundle has no application ID."
-msgstr "tältä Flatpak-nipulta puuttuu sovellustunniste."
-
-msgid "updated"
-msgstr "päivitetty"
-
-msgid "unchanged"
-msgstr "muuttumaton"
-
-msgid "from cache"
-msgstr "välimuistista"
-
-msgid "failed"
-msgstr "epäonnistui"
-
-msgid "skipped"
-msgstr "ohitettu"
-
-#, rust-format
-msgid "{entries} entries · {applications} applications · {utilities} system tools · {components} flatpak components · {installed} installed · {updates} with an update · catalogue {catalogue} · index {index} · {read} read · {took}"
-msgstr "{entries} merkintää · {applications} sovellusta · {utilities} järjestelmätyökalua · {components} Flatpak-komponenttia · {installed} asennettu · {updates} päivitettävissä · luettelo {catalogue} · indeksi {index} · {read} luettu · {took}"
-
-#, rust-format
-msgid "{source} · {change} · {records} records · {size}"
-msgstr "{source} · {change} · {records} merkintää · {size}"
-
-msgid "First release: browsing and search over apk repositories and flatpak remotes, install, remove and update through a polkit-authorized helper, an updates page, and a choice of source per application."
-msgstr "Ensimmäinen julkaisu: selaus ja haku Alpine-varastoissa ja Flatpak-etävarastoissa, asennus, poisto ja päivitys polkit-valtuutetun avustajan kautta, päivityssivu sekä lähteen valinta sovelluksittain."
+"Ensimmäinen julkaisu: selaus ja haku Alpine-varastoissa ja Flatpak-"
+"etävarastoissa, asennus, poisto ja päivitys polkit-valtuutetun avustajan "
+"kautta, päivityssivu sekä lähteen valinta sovelluksittain."

@@ -10,10 +10,26 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=6; plural=(n == 0 ? 0 : n == 1 ? 1 : n == 2 ? 2 : n == 3 ? 3 : n == 6 ? 4 : 5);\n"
+"Plural-Forms: nplurals=6; plural=(n == 0 ? 0 : n == 1 ? 1 : n == 2 ? 2 : n "
+"== 3 ? 3 : n == 6 ? 4 : 5);\n"
 
 msgid "Reading Flatpak sources"
 msgstr "Darllen ffynonellau Flatpak"
+
+msgid "1 update is available"
+msgstr "Mae 1 diweddariad ar gael"
+
+msgid "{count} update is available"
+msgid_plural "{count} updates are available"
+msgstr[0] "M"
+msgstr[1] "a"
+msgstr[2] "e"
+msgstr[3] "Mae {count} diweddariad ar gael"
+msgstr[4] "{"
+msgstr[5] "c"
+
+msgid "Software updates"
+msgstr "Diweddariadau meddalwedd"
 
 msgid "Building the search index"
 msgstr "Adeiladu'r mynegai chwilio"
@@ -67,8 +83,8 @@ msgid ""
 "The store's refresh helper stopped before it finished. Its own output says "
 "what it was fetching."
 msgstr ""
-"Stopiodd cynorthwyydd ail-lwytho'r Siop cyn gorffen. Mae ei allbwn ei hun yn"
-" dweud beth oedd yn ei lawrlwytho."
+"Stopiodd cynorthwyydd ail-lwytho'r Siop cyn gorffen. Mae ei allbwn ei hun yn "
+"dweud beth oedd yn ei lawrlwytho."
 
 msgid "Nothing happened."
 msgstr "Ni ddigwyddodd dim."
@@ -77,8 +93,8 @@ msgid "The answer could not be written."
 msgstr "Methwyd ysgrifennu'r ateb."
 
 msgid ""
-"The store's system service has to be activated as root, because none of what"
-" it does can be done without."
+"The store's system service has to be activated as root, because none of what "
+"it does can be done without."
 msgstr ""
 "Rhaid cychwyn gwasanaeth system y Siop fel root, achos ni ellir gwneud dim "
 "o'r hyn mae'n ei wneud hebddo."
@@ -95,6 +111,12 @@ msgstr "Cais ffeil osod annilys."
 msgid "The Flatpak reference changed after review."
 msgstr "Newidiodd y cyfeiriad Flatpak ar ôl yr adolygiad."
 
+msgid "creating private package directory"
+msgstr "creu cyfeiriadur preifat y pecynnu"
+
+msgid "The package changed after review."
+msgstr "Newidiodd y pecyn ar ôl adolygu."
+
 msgid "Alpine could not verify the package signature."
 msgstr "Ni allodd Alpine wirio llofnod y pecyn."
 
@@ -107,19 +129,92 @@ msgstr ""
 msgid "The store's worker stopped while the job was running."
 msgstr "Stopiodd gweithwr y Siop tra'r oedd y dasg yn rhedeg."
 
-#, rust-format
+msgid "Choose a valid Type 2 AppImage."
+msgstr "Dewiswch AppImage Math 2 dilys."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "Adeiladwyd yr AppImage hwn ar gyfer pensaernïaeth wahanol."
+
+msgid "reading AppImage size"
+msgstr "darllen maint AppImage"
+
+msgid "reading AppImage header"
+msgstr "darllen pennawd AppImage"
+
+msgid "creating AppImage directory"
+msgstr "creu cyfeiriadur AppImage"
+
+msgid "creating AppImage review directory"
+msgstr "creu cyfeiriadur adolygu AppImage"
+
+msgid "reading AppImage contents"
+msgstr "darllen cynnwys AppImage"
+
+msgid "This AppImage has no AppRun entry point."
+msgstr "Ndoes gan yr AppImage hwn o bwynt mynediad AppRun."
+
+msgid "installing AppImage"
+msgstr "yn gosod AppImage"
+
+msgid "removing AppImage"
+msgstr "yn tynnu AppImage"
+
+msgid "finding AppImage"
+msgstr "yn canfod AppImage"
+
+msgid "starting AppImage"
+msgstr "yn cychwyn AppImage"
+
+msgid "reading AppImage output"
+msgstr "darllen allbwn AppImage"
+
+msgid "running AppImage"
+msgstr "yn rhedeg AppImage"
+
+msgid "The AppImage exited with an error."
+msgstr "Gorffennodd yr AppImage gyda gwall."
+
+msgid ""
+"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming "
+"one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage "
+"files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+msgstr ""
+"Defnydd: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Agora'r siop feddalwedd. Mae id cyfansoddyn, neu gyswllt appstream:// sy'n "
+"enwi un, yn\n"
+"agor tudalen y cymhwysiad hwnnw. Agorwch "
+"ffeiliau .apk, .flatpakref, .flatpak neu .AppImage\n"
+"i'w hadolygu ar gyfer gosod.\n"
+"\n"
+"Opsiynau:\n"
+"  -h, --help           Dangoswch y help hwn\n"
+"  -V, --version        Dangoswch y fersiwn\n"
+"      --show ID        Agor tudalen un cymhwysiad\n"
+"      --install ID     Agor y dudalen honno a gosod y cymhwysiad\n"
+
+msgid "An installed AppImage ID is required."
+msgstr "Angen yr ID AppImage wedi’i osod"
+
 msgid "This store shows one application at a time, so {list} was left closed."
 msgstr ""
-"Mae'r siop hon yn dangos un cymhwysiad ar y tro, felly gadawyd {list} ar "
-"gau."
+"Mae'r siop hon yn dangos un cymhwysiad ar y tro, felly gadawyd {list} ar gau."
 
-#, rust-format
 msgid "{word} is not an option this store has; --help lists the ones it does."
 msgstr ""
 "Nid yw {word} yn opsiwn sydd gan y siop hon; mae --help yn rhestru'r rhai "
 "sydd."
 
-#, rust-format
 msgid ""
 "{flag} names an application and needs one after it, as in {flag} "
 "org.gimp.GIMP."
@@ -127,11 +222,9 @@ msgstr ""
 "Mae {flag} yn enwi cymhwysiad ac mae angen un ar ei ôl, fel yn {flag} "
 "org.gimp.GIMP."
 
-#, rust-format
 msgid "the server answered {status}"
 msgstr "atebodd y gweinydd {status}"
 
-#, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "dywedodd {type} yn hytrach nag anfon llun"
 
@@ -147,7 +240,6 @@ msgstr "ysgrifennu'r darluniau"
 msgid "publishing artwork"
 msgstr "cyhoeddi'r darluniau"
 
-#, rust-format
 msgid "Estimated download including dependencies: {size}"
 msgstr "Lawrlwytho amcangyfrifedig gan gynnwys dibyniaethau: {size}"
 
@@ -157,11 +249,9 @@ msgstr "Tasgau"
 msgid "Loading catalogue"
 msgstr "Llwytho catalog"
 
-#, rust-format
 msgid "Tasks · {title} · {percent}%"
 msgstr "Tasgau · {title} · {percent}%"
 
-#, rust-format
 msgid "Tasks · {title}"
 msgstr "Tasgau · {title}"
 
@@ -261,6 +351,9 @@ msgstr "Gosod o Ffeil"
 msgid "Review"
 msgstr "Adolygu"
 
+msgid "Alpine packages, Flatpaks and AppImages"
+msgstr "Pecynnu Alpine, Flatpak a AppImage"
+
 msgid "This AppStream link does not identify an application."
 msgstr "Nid yw'r ddolen AppStream hon yn nodi cymhwysiad."
 
@@ -276,13 +369,15 @@ msgstr "Ni lwyddwyd i agor y ffeil"
 msgid "Close"
 msgstr "Cau"
 
-#, rust-format
 msgid "Install {name}?"
 msgstr "Gosod {name}?"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cancel"
 msgstr "Diddymu"
+
+msgid "Install for This User"
+msgstr "Gosod i’r defnyddiwr hwn"
 
 msgid "Install"
 msgstr "Gosod"
@@ -292,8 +387,8 @@ msgstr "Pecyn heb ei ddilysu"
 
 msgid ""
 "Alpine could not verify this signature. Installing gives the package system "
-"access. Continue only if you trust its origin. Any dependencies must already"
-" be installed."
+"access. Continue only if you trust its origin. Any dependencies must already "
+"be installed."
 msgstr ""
 "Ni allai Alpine wirio'r llofnod hwn. Mae gosod yn rhoi mynediad i'r system "
 "becynnau. Parhewch dim ond os ydych yn ymddiried yn ei darddiad. Rhaid bod "
@@ -302,19 +397,16 @@ msgstr ""
 msgid "Install Unverified Package"
 msgstr "Gosod Pecyn Heb ei Wirio"
 
-msgid ""
-"Another change is running. Try opening the file again when it finishes."
+msgid "Another change is running. Try opening the file again when it finishes."
 msgstr ""
 "Mae newid arall yn rhedeg. Ceisiwch agor y ffeil eto pan fydd yn gorffen."
 
-#, rust-format
 msgid "Installing {name}"
 msgstr "Gosod {name}"
 
 msgid "Installing"
 msgstr "Yn gosod"
 
-#, rust-format
 msgid "{name} installed"
 msgstr "{name} wedi'i osod"
 
@@ -324,17 +416,37 @@ msgstr "Adnewyddu apiau sydd wedi'u gosod"
 msgid "Finishing…"
 msgstr "Yn gorffen…"
 
+msgid ""
+"\n"
+"\n"
+"The install may also add this runtime repository:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Efallai y bydd y gosodiad hefyd yn ychwanegu'r storfa amser rhedeg hon:\n"
+"{runtime}"
+
+msgid ""
+"\n"
+"\n"
+"The runtime repository could not be reviewed:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Methodd adolygu'r storfa amser rhedeg:\n"
+"{runtime}"
+
 msgid "creating APK review directory"
 msgstr "creu'r gyferiadell adolygu APK"
 
 msgid "reading Alpine architecture"
 msgstr "darllen pensaernïaeth Alpine"
 
-#, rust-format
 msgid "This APK is built for {architecture}."
 msgstr "Adeiladwyd yr APK hwn ar gyfer {architecture}."
 
-#, rust-format
 msgid ""
 "Alpine package {version} ({architecture})\n"
 "Install for all users\n"
@@ -346,7 +458,6 @@ msgstr ""
 "\n"
 "{summary}"
 
-#, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
 "Install {location}\n"
@@ -360,29 +471,39 @@ msgstr ""
 "Efallai y bydd y gosodiad yn ychwanegu'r storfa hon:\n"
 "{url}"
 
-#, rust-format
-msgid ""
-"\n"
-"\n"
-"The install may also add this runtime repository:\n"
-"{runtime}"
-msgstr ""
-"\n"
-"\n"
-"Efallai y bydd y gosodiad hefyd yn ychwanegu'r storfa amser rhedeg hon:\n"
-"{runtime}"
+msgid "creating Flatpak review directory"
+msgstr "creu’r gyferlen adolygu Flatpak"
 
-#, rust-format
+msgid ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"Install {location}"
+msgstr ""
+"Buntel Flatpak {id}\n"
+"Cangen {branch} ({architecture})\n"
+"Gosod {location}"
+
 msgid ""
 "\n"
 "\n"
-"The runtime repository could not be reviewed:\n"
-"{runtime}"
+"The install may add this repository:\n"
+"{url}"
 msgstr ""
 "\n"
 "\n"
-"Methodd adolygu'r storfa amser rhedeg:\n"
-"{runtime}"
+"Efallai y bydd y gosod yn ychwanegu’r storfa hon:\n"
+"{url}"
+
+msgid ""
+"AppImage for {architecture} · {size}\n"
+"Install for this user"
+msgstr ""
+"AppImage ar gyfer {architecture} · {size}\n"
+"Gosod i’r defnyddiwr hwn"
+
+msgid ""
+"Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
+msgstr "Dewiswch becyn Alpine, cyfeiriad neu buntel Flatpak, neu AppImage."
 
 msgid "Toggle Sidebar"
 msgstr "Trowch y Bar ochr ymlaen ac i ffwrdd"
@@ -420,7 +541,6 @@ msgstr "Methwyd adnewyddu rhai repositariau. Efallai bod y canlyniadau'n hen."
 msgid "Retry"
 msgstr "Ailgeisio"
 
-#, rust-format
 msgid ""
 "The preferences file could not be read, so the defaults are in use: {reason}"
 msgstr ""
@@ -437,7 +557,6 @@ msgstr ""
 "Mae'r ap hwn eisoes wedi'i osod neu nid yw ar gael o'r ffynonellau a "
 "ffurfweddir."
 
-#, rust-format
 msgid "No application named {name} is known to this catalogue."
 msgstr "Does dim cymhwysiad o'r enw {name} yn hysbys i'r catalog hwn."
 
@@ -468,11 +587,9 @@ msgstr "Chwilio apiau"
 msgid "Search Results"
 msgstr "Canlyniadau Chwilio"
 
-#, rust-format
 msgid "Remove {name}?"
 msgstr "Tynnu {name}?"
 
-#, rust-format
 msgid "Remove {name} from {source}? Other installed copies will be kept."
 msgstr ""
 "Tynnu {name} o {source}? Bydd copïau eraill wedi'u gosod yn cael eu cadw."
@@ -490,18 +607,15 @@ msgstr ""
 msgid "Updating everything"
 msgstr "Diweddaru popeth"
 
-#, rust-format
 msgid "Packages: {reason}"
 msgstr "Pecynnau: {reason}"
 
-#, rust-format
 msgid "System Flatpak: {reason}"
 msgstr "Flatpak system: {reason}"
 
 msgid "no flatpak applications to update"
 msgstr "does dim cymwysiadau flatpak i'w diweddaru"
 
-#, rust-format
 msgid "{count} flatpak application updated"
 msgid_plural "{count} flatpak applications updated"
 msgstr[0] "{count} o apiau flatpak wedi'u diweddaru"
@@ -511,7 +625,6 @@ msgstr[3] "{count} o apiau flatpak wedi'u diweddaru"
 msgstr[4] "{count} o apiau flatpak wedi'u diweddaru"
 msgstr[5] "{count} o apiau flatpak wedi'u diweddaru"
 
-#, rust-format
 msgid "flatpak: {reason}"
 msgstr "flatpak: {reason}"
 
@@ -521,31 +634,24 @@ msgstr "Mae rhywbeth arall yn dal i redeg."
 msgid "Refreshing the catalogue"
 msgstr "Adnewyddu'r catalog"
 
-#, rust-format
 msgid "Adding {url}"
 msgstr "Ychwanegu {url}"
 
-#, rust-format
 msgid "{words} · refresh the catalogue to see what it offers"
 msgstr "{words} · adnewyddwch y catalog i weld beth mae'n cynnig"
 
-#, rust-format
 msgid "{url} added to your own installation"
 msgstr "{url} wedi'i ychwanegu at eich gosodiad eich hun"
 
-#, rust-format
 msgid "Removing {name}"
 msgstr "Tynnu {name}"
 
-#, rust-format
 msgid "{name} removed from your own installation"
 msgstr "{name} wedi'i dynnu o'ch gosodiad eich hun"
 
-#, rust-format
 msgid "Enabling {url}"
 msgstr "Galluogi {url}"
 
-#, rust-format
 msgid "Disabling {url}"
 msgstr "Analluogi {url}"
 
@@ -558,15 +664,15 @@ msgstr "Copïwyd y ddolen"
 msgid "No launcher was found for this Alpine package."
 msgstr "Ni chanfuwyd unrhyw lansydd ar gyfer y pecyn Alpine hwn."
 
-#, rust-format
 msgid ""
-"{apps} apps · {packages} packages · {installed} installed · {updates} updates\n"
+"{apps} apps · {packages} packages · {installed} installed · {updates} "
+"updates\n"
 "{size} on disk"
 msgstr ""
-"{apps} ap · {packages} pecyn · {installed} wedi'i osod · {updates} diweddariad\n"
+"{apps} ap · {packages} pecyn · {installed} wedi'i osod · {updates} "
+"diweddariad\n"
 "{size} ar y ddisg"
 
-#, rust-format
 msgid "Catalog updated {date} at {time}"
 msgstr "Diweddariwyd y catalog {date} ar {time}"
 
@@ -610,52 +716,45 @@ msgstr "Diweddaru"
 msgid "Removing"
 msgstr "Tynnu"
 
-#, rust-format
 msgid "Installing {name} for this user only"
 msgstr "Gosod {name} ar gyfer y defnyddiwr hwn yn unig"
 
-#, rust-format
 msgid "Updating {name}"
 msgstr "Diweddaru {name}"
 
-#, rust-format
 msgid "Updating {name} for this user only"
 msgstr "Diweddaru {name} ar gyfer y defnyddiwr hwn yn unig"
 
-#, rust-format
 msgid "Removing {name} for this user only"
 msgstr "Tynnu {name} ar gyfer y defnyddiwr hwn yn unig"
 
-#, rust-format
 msgid "{name} installed for this user only"
 msgstr "{name} wedi'i osod ar gyfer y defnyddiwr hwn yn unig"
 
-#, rust-format
 msgid "{name} updated"
 msgstr "{name} wedi'i ddiweddaru"
 
-#, rust-format
 msgid "{name} updated for this user only"
 msgstr "{name} wedi'i ddiweddaru ar gyfer y defnyddiwr hwn yn unig"
 
-#, rust-format
 msgid "{name} removed"
 msgstr "{name} wedi'i dynnu"
 
-#, rust-format
 msgid "{name} removed for this user only"
 msgstr "{name} wedi'i dynnu ar gyfer y defnyddiwr hwn yn unig"
 
-#, rust-format
 msgid "The catalogue could not be updated. {reason}"
 msgstr "Methodd diweddaru'r catalog. {reason}"
+
+msgid "AppImage Could Not Be Opened"
+msgstr "Methwyd agor yr AppImage"
 
 msgid ""
 "One place for applications and system tools, whether they come from apk "
 "repositories or from flatpak."
 msgstr ""
-"Un lle ar gyfer rhaglenni ac offer system, paill fo’n dod o storfa apk neu o"
-" flatpak."
+"Un lle ar gyfer rhaglenni ac offer system, paill fo’n dod o storfa apk neu o "
+"flatpak."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Application"
@@ -760,6 +859,9 @@ msgstr "Dim apiau ar gael"
 msgid "Refresh the catalogue or check your repositories in Manage."
 msgstr "Adnewyddu'r catalog neu wirio eich storfaeau yn Rheoli."
 
+msgid "AppImages"
+msgstr "AppImage"
+
 msgid "Nothing installed yet"
 msgstr "Heb osod dim eto"
 
@@ -769,6 +871,18 @@ msgid ""
 msgstr ""
 "Bydd yr apiau rydych yn eu gosod yn ymddangos yma, gyda'r fersiwn sydd ar y "
 "peiriant."
+
+msgid "Could not start the AppImage."
+msgstr "Methwyd cychwyn yr AppImage."
+
+msgid "Another change is running."
+msgstr "Mae newid arall yn mynd yn ei flaen."
+
+msgid "Removing AppImage"
+msgstr "Yn tynnu’r AppImage"
+
+msgid "AppImage removed"
+msgstr "Tynnwyd yr AppImage"
 
 msgid "No Results Found"
 msgstr "Dim canlyniadau wedi'u canfod"
@@ -795,7 +909,6 @@ msgstr "Gwiriwch am ddiweddariadau i adeiladu’r catalog."
 msgid "Press the button below to build it."
 msgstr "Pwyswch y botan isod i’w adeiladu."
 
-#, rust-format
 msgid "{count} result"
 msgid_plural "{count} results"
 msgstr[0] "{count} canlyniadau"
@@ -805,7 +918,6 @@ msgstr[3] "{count} canlyniadau"
 msgstr[4] "{count} canlyniadau"
 msgstr[5] "{count} canlyniadau"
 
-#, rust-format
 msgid "{count} installed app"
 msgid_plural "{count} installed apps"
 msgstr[0] "{count} apiau wedi'u gosod"
@@ -815,7 +927,6 @@ msgstr[3] "{count} apiau wedi'u gosod"
 msgstr[4] "{count} apiau wedi'u gosod"
 msgstr[5] "{count} apiau wedi'u gosod"
 
-#, rust-format
 msgid "{count} update"
 msgid_plural "{count} updates"
 msgstr[0] "{count} diweddariadau"
@@ -825,7 +936,6 @@ msgstr[3] "{count} diweddariadau"
 msgstr[4] "{count} diweddariadau"
 msgstr[5] "{count} diweddariadau"
 
-#, rust-format
 msgid "Showing {shown} of {total}"
 msgstr "Dangos {shown} o {total}"
 
@@ -869,7 +979,6 @@ msgstr "Rheolir gan UFlinux · wedi galluogi"
 msgid "Managed by UFlinux · off"
 msgstr "Rheolir gan UFlinux · i ffwrdd"
 
-#, rust-format
 msgid "{key} · {origin} · managed by the system"
 msgstr "{key} · {origin} · yn cael ei reoli gan y system"
 
@@ -904,23 +1013,47 @@ msgstr "Dim diweddariadau wedi'u cadarnhau"
 msgid "Nothing to update"
 msgstr "Nid oes dim i'w ddiweddaru"
 
-#, rust-format
 msgid "{updates} · {size} to download"
 msgstr "{updates} · {size} i’w lawrlwytho"
 
-#, rust-format
 msgid "{base} · {sources} did not answer"
 msgstr "{base} · {sources} heb ateb"
 
-#, rust-format
+msgid "updated"
+msgstr "wedi'i ddiweddaru"
+
+msgid "unchanged"
+msgstr "heb newid"
+
+msgid "from cache"
+msgstr "o'r gwddb"
+
+msgid "failed"
+msgstr "wedi methu"
+
+msgid "skipped"
+msgstr "wedi'i hepgor"
+
 msgid "{entries} entries · {updates} with an update · {size} read · {took}"
 msgstr ""
 "{entries} cofnod · {updates} â diweddariad · {size} wedi'i ddarllen · {took}"
 
+msgid ""
+"{entries} entries · {applications} applications · {utilities} system tools · "
+"{components} flatpak components · {installed} installed · {updates} with an "
+"update · catalogue {catalogue} · index {index} · {read} read · {took}"
+msgstr ""
+"{entries} cofnod · {applications} rhaglen · {utilities} offer system · "
+"{components} cydran Flatpak · {installed} wedi'i osod · {updates} â "
+"diweddariad · catalog {catalogue} · mynegai {index} · {read} wedi'i ddarllen "
+"· {took}"
+
+msgid "{source} · {change} · {records} records · {size}"
+msgstr "{source} · {change} · {records} cofnod · {size}"
+
 msgid "Refresh failed"
 msgstr "Methodd yr adnewyddu"
 
-#, rust-format
 msgid ""
 "the refresh helper is not installed at {path}, so the catalogue cannot be "
 "rebuilt"
@@ -937,19 +1070,15 @@ msgstr "darllen adroddiad ail-lwytho"
 msgid "waiting for the refresh helper"
 msgstr "aros am y cynorthwyydd ail-lwytho"
 
-#, rust-format
 msgid "the refresh helper exited with {status}"
 msgstr "gadaesodd y cynorthwydd adnewyddu gyda {status}"
 
-#, rust-format
 msgid "{error}; the first 200 bytes were: {bytes}"
 msgstr "{error}; y 200 o fetau cyntaf oedd: {bytes}"
 
-#, rust-format
 msgid "version {version} · {size} to download · {origin}"
 msgstr "fersiwn {version} · {size} i'w lawrlwytho · {origin}"
 
-#, rust-format
 msgid ""
 "version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
 "add to the download."
@@ -957,13 +1086,11 @@ msgstr ""
 "fersiwn {version} · {size} ar gyfer y rhaglen · {origin} · {scope}. Gall yr "
 "amseroedd rhedeg ychwanegu at y lawrlwythiad."
 
-#, rust-format
 msgid ""
 "version {installed} installed{installation} · {available} available · {size}"
 msgstr ""
 "fersiwn {installed} wedi'i osod{installation} · {available} ar gael · {size}"
 
-#, rust-format
 msgid "version {installed} installed{installation} · {size} on disk"
 msgstr "fersiwn {installed} wedi'i osod{installation} · {size} ar y ddisg"
 
@@ -982,7 +1109,6 @@ msgstr "ar gyfer y defnyddiwr hwn yn unig"
 msgid "Search applications"
 msgstr "Cymwysiadau chwilio"
 
-#, rust-format
 msgid ""
 "cannot reach the privileged helper ({reason}), so nothing can be installed"
 msgstr ""
@@ -1004,7 +1130,6 @@ msgstr "ni roddodd y cynorthwyydd reswm"
 msgid "no system flatpak applications to update"
 msgstr "does dim cymwysiadau flatpak system i'w diweddaru"
 
-#, rust-format
 msgid "{count} system flatpak application updated"
 msgid_plural "{count} system flatpak applications updated"
 msgstr[0] "{count} o apiau flatpak system wedi'u diweddaru"
@@ -1014,7 +1139,6 @@ msgstr[3] "{count} o apiau flatpak system wedi'u diweddaru"
 msgstr[4] "{count} o apiau flatpak system wedi'u diweddaru"
 msgstr[5] "{count} o apiau flatpak system wedi'u diweddaru"
 
-#, rust-format
 msgid ""
 "{bus} is not on the system bus: install uflinux-software-system to make "
 "changes"
@@ -1024,6 +1148,27 @@ msgstr ""
 
 msgid "the authentication was declined, so nothing was changed"
 msgstr "gwrthodwyd yr dilysu, felly ni newidiwyd dim"
+
+msgid "Catalogue unavailable"
+msgstr "Nid yw'r catalog ar gael"
+
+msgid "{count} copy to update"
+msgid_plural "{count} copies to update"
+msgstr[0] "{count} copi i'w diweddaru"
+msgstr[1] "{count} copi i'w diweddaru"
+msgstr[2] "{count} copïau i'w diweddaru"
+msgstr[3] "{count} copïau i'w diweddaru"
+msgstr[4] "{count} copïau i'w diweddaru"
+msgstr[5] "{count} copïau i'w diweddaru"
+
+msgid "{count} installed copy"
+msgid_plural "{count} installed copies"
+msgstr[0] "{count} copi wedi'i osod"
+msgstr[1] "{count} copi wedi'u gosod"
+msgstr[2] "{count} copïau wedi'u gosod"
+msgstr[3] "{count} copïau wedi'u gosod"
+msgstr[4] "{count} copïau wedi'u gosod"
+msgstr[5] "{count} copïau wedi'u gosod"
 
 msgid "running apk"
 msgstr "rhedeg apk"
@@ -1036,6 +1181,9 @@ msgstr "darllen gwybodaeth y ffeil"
 
 msgid "creating package snapshot"
 msgstr "creu cipiad o'r pecyn"
+
+msgid "There is not enough space to stage this package."
+msgstr "Does dim digon o le i osod y pecyn hwn."
 
 msgid "reading package bytes"
 msgstr "darllen beitiau'r pecyn"
@@ -1085,7 +1233,6 @@ msgstr "Nid yw'r weithred hon wedi'i hawdurdodi ar gyfer y sesiwn gyfredol."
 msgid "Another transaction is still running."
 msgstr "Mae trafodiad arall yn dal i redeg."
 
-#, rust-format
 msgid "No such {what}."
 msgstr "Heb ganfod {what}."
 
@@ -1105,8 +1252,7 @@ msgstr ""
 "gwirio."
 
 msgid ""
-"An app or runtime would come from a Flatpak source outside the official "
-"list."
+"An app or runtime would come from a Flatpak source outside the official list."
 msgstr ""
 "Byddai ap neu amgylchedd rhedeg yn dod o ffynhonnell Flatpak y tu allan i'r "
 "rhestr swyddogol."
@@ -1122,6 +1268,15 @@ msgstr ""
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "Mae'r cyfeiriad Flatpak yn defnyddio URL storfa heb ei chynnal."
+
+msgid "This Flatpak bundle is built for a different architecture."
+msgstr "Adeiladwyd y buntel Flatpak hwn ar gyfer pensaernïaeth wahanol."
+
+msgid "The Flatpak bundle uses an unsupported repository URL."
+msgstr "Mae’r buntel Flatpak yn defnyddio URL storfa heb ei chefnogi."
+
+msgid "The Flatpak bundle has no application ID."
+msgstr "Does gan y buntel Flatpak dim ID cymhwysiad."
 
 msgid "software cache"
 msgstr "gelwfan meddalwedd"
@@ -1172,8 +1327,7 @@ msgid "Update installed packages"
 msgstr "Diweddaru pecynnau sydd wedi'u gosod"
 
 msgid "Authorization is required to update the software on this machine"
-msgstr ""
-"Mae awdurdodiad yn ofynnol i ddiweddaru'r feddalwedd ar y peiriant hwn"
+msgstr "Mae awdurdodiad yn ofynnol i ddiweddaru'r feddalwedd ar y peiriant hwn"
 
 msgid "Add, switch off or remove a software repository"
 msgstr "Ychwanegu, diffodd neu dynnu storfa feddalwedd"
@@ -1199,12 +1353,12 @@ msgstr "Chwilio, gosod ac uwchraddio cymwysiadau ar UFlinux"
 msgid ""
 "One list of what can be put on this machine, whatever repository it comes "
 "from. An application offered by more than one source is one entry with a "
-"choice of where to take it, and the entry says which source it would use and"
-" why."
+"choice of where to take it, and the entry says which source it would use and "
+"why."
 msgstr ""
 "Un rhestr o'r hyn y gellir ei roi ar y peiriant hwn, waeth pa storfa y daw "
-"ohoni. Mae cymhwysiad a gynigir gan fwy nag un ffynhonnell yn un cofnod gyda"
-" dewis o ble i'w gymryd, ac mae'r cofnod yn dweud pa ffynhonnell y byddai'n "
+"ohoni. Mae cymhwysiad a gynigir gan fwy nag un ffynhonnell yn un cofnod gyda "
+"dewis o ble i'w gymryd, ac mae'r cofnod yn dweud pa ffynhonnell y byddai'n "
 "ei defnyddio a pham."
 
 msgid ""
@@ -1217,8 +1371,8 @@ msgstr ""
 "Mae'r siop yn ateb dolenni appstream://. Mae dolen sy'n enwi id cydran, o "
 "wefan neu o raglen arall, yn agor tudalen y cymhwysiad hwnnw yma yn hytrach "
 "na'i throsglwyddo i porwr, ac mae'r llinell gorchymyn yn cymryd yr un "
-"cyfeiriad; atebir id nad yw catalog y peiriant hwn yn adnabod id drwy ddweud"
-" hynny, ar y dudalen yr oeddech eisoes yn ei harchwilio."
+"cyfeiriad; atebir id nad yw catalog y peiriant hwn yn adnabod id drwy ddweud "
+"hynny, ar y dudalen yr oeddech eisoes yn ei harchwilio."
 
 msgid ""
 "Search over the apk repositories in /etc/apk/repositories and over the "
@@ -1235,8 +1389,8 @@ msgstr ""
 "root y gofynnir iddo am awdurdodiad ar gyfer pob gweithrediad"
 
 msgid ""
-"A flatpak application can instead be installed for the current user only, in"
-" that user's own installation, with no authorisation asked for"
+"A flatpak application can instead be installed for the current user only, in "
+"that user's own installation, with no authorisation asked for"
 msgstr ""
 "Gellir, yn lle hynny, osod cymhwysiad flatpak ar gyfer y defnyddiwr "
 "presennol yn unig, yn y gosodiad ei hun i'r defnyddiwr hwnnw, heb ofyn am "
@@ -1250,8 +1404,8 @@ msgid ""
 "A per-application choice of source, and an ordered list of sources for "
 "everything else"
 msgstr ""
-"Dewis ffynhonnell ar gyfer pob cymhwysiad, a rhestr drefnus o ffynonellau ar"
-" gyfer popeth arall"
+"Dewis ffynhonnell ar gyfer pob cymhwysiad, a rhestr drefnus o ffynonellau ar "
+"gyfer popeth arall"
 
 msgid ""
 "System tools and libraries kept out of the way, since neither is a thing a "
@@ -1275,180 +1429,11 @@ msgstr "pecynnau"
 msgid "repositories"
 msgstr "storfae"
 
-msgid "creating private package directory"
-msgstr "creu cyfeiriadur preifat y pecynnu"
-
-msgid "The package changed after review."
-msgstr "Newidiodd y pecyn ar ôl adolygu."
-
-msgid "Choose a valid Type 2 AppImage."
-msgstr "Dewiswch AppImage Math 2 dilys."
-
-msgid "This AppImage is built for a different architecture."
-msgstr "Adeiladwyd yr AppImage hwn ar gyfer pensaernïaeth wahanol."
-
-msgid "reading AppImage size"
-msgstr "darllen maint AppImage"
-
-msgid "reading AppImage header"
-msgstr "darllen pennawd AppImage"
-
-msgid "creating AppImage directory"
-msgstr "creu cyfeiriadur AppImage"
-
-msgid "creating AppImage review directory"
-msgstr "creu cyfeiriadur adolygu AppImage"
-
-msgid "reading AppImage contents"
-msgstr "darllen cynnwys AppImage"
-
-msgid "This AppImage has no AppRun entry point."
-msgstr "Ndoes gan yr AppImage hwn o bwynt mynediad AppRun."
-
-msgid "installing AppImage"
-msgstr "yn gosod AppImage"
-
-msgid "removing AppImage"
-msgstr "yn tynnu AppImage"
-
-msgid "finding AppImage"
-msgstr "yn canfod AppImage"
-
-msgid "starting AppImage"
-msgstr "yn cychwyn AppImage"
-
-msgid "reading AppImage output"
-msgstr "darllen allbwn AppImage"
-
-msgid "running AppImage"
-msgstr "yn rhedeg AppImage"
-
-msgid "The AppImage exited with an error."
-msgstr "Gorffennodd yr AppImage gyda gwall."
-
 msgid ""
-"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
-"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
-"to review them for installation.\n"
-"\n"
-"Options:\n"
-"  -h, --help           Show this help\n"
-"  -V, --version        Show the version\n"
-"      --show ID        Open the page of one application\n"
-"      --install ID     Open that page and install the application\n"
+"First release: browsing and search over apk repositories and flatpak "
+"remotes, install, remove and update through a polkit-authorized helper, an "
+"updates page, and a choice of source per application."
 msgstr ""
-"Defnydd: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Agora'r siop feddalwedd. Mae id cyfansoddyn, neu gyswllt appstream:// sy'n enwi un, yn\n"
-"agor tudalen y cymhwysiad hwnnw. Agorwch ffeiliau .apk, .flatpakref, .flatpak neu .AppImage\n"
-"i'w hadolygu ar gyfer gosod.\n"
-"\n"
-"Opsiynau:\n"
-"  -h, --help           Dangoswch y help hwn\n"
-"  -V, --version        Dangoswch y fersiwn\n"
-"      --show ID        Agor tudalen un cymhwysiad\n"
-"      --install ID     Agor y dudalen honno a gosod y cymhwysiad\n"
-
-msgid "An installed AppImage ID is required."
-msgstr "Angen yr ID AppImage wedi’i osod"
-
-msgid "Alpine packages, Flatpaks and AppImages"
-msgstr "Pecynnu Alpine, Flatpak a AppImage"
-
-msgid "Install for This User"
-msgstr "Gosod i’r defnyddiwr hwn"
-
-msgid "creating Flatpak review directory"
-msgstr "creu’r gyferlen adolygu Flatpak"
-
-#, rust-format
-msgid ""
-"Flatpak bundle {id}\n"
-"Branch {branch} ({architecture})\n"
-"Install {location}"
-msgstr ""
-"Buntel Flatpak {id}\n"
-"Cangen {branch} ({architecture})\n"
-"Gosod {location}"
-
-#, rust-format
-msgid ""
-"\n"
-"\n"
-"The install may add this repository:\n"
-"{url}"
-msgstr ""
-"\n"
-"\n"
-"Efallai y bydd y gosod yn ychwanegu’r storfa hon:\n"
-"{url}"
-
-#, rust-format
-msgid ""
-"AppImage for {architecture} · {size}\n"
-"Install for this user"
-msgstr ""
-"AppImage ar gyfer {architecture} · {size}\n"
-"Gosod i’r defnyddiwr hwn"
-
-msgid ""
-"Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
-msgstr "Dewiswch becyn Alpine, cyfeiriad neu buntel Flatpak, neu AppImage."
-
-msgid "AppImage Could Not Be Opened"
-msgstr "Methwyd agor yr AppImage"
-
-msgid "AppImages"
-msgstr "AppImage"
-
-msgid "Could not start the AppImage."
-msgstr "Methwyd cychwyn yr AppImage."
-
-msgid "Another change is running."
-msgstr "Mae newid arall yn mynd yn ei flaen."
-
-msgid "Removing AppImage"
-msgstr "Yn tynnu’r AppImage"
-
-msgid "AppImage removed"
-msgstr "Tynnwyd yr AppImage"
-
-msgid "There is not enough space to stage this package."
-msgstr "Does dim digon o le i osod y pecyn hwn."
-
-msgid "This Flatpak bundle is built for a different architecture."
-msgstr "Adeiladwyd y buntel Flatpak hwn ar gyfer pensaernïaeth wahanol."
-
-msgid "The Flatpak bundle uses an unsupported repository URL."
-msgstr "Mae’r buntel Flatpak yn defnyddio URL storfa heb ei chefnogi."
-
-msgid "The Flatpak bundle has no application ID."
-msgstr "Does gan y buntel Flatpak dim ID cymhwysiad."
-
-msgid "updated"
-msgstr "wedi'i ddiweddaru"
-
-msgid "unchanged"
-msgstr "heb newid"
-
-msgid "from cache"
-msgstr "o'r gwddb"
-
-msgid "failed"
-msgstr "wedi methu"
-
-msgid "skipped"
-msgstr "wedi'i hepgor"
-
-#, rust-format
-msgid "{entries} entries · {applications} applications · {utilities} system tools · {components} flatpak components · {installed} installed · {updates} with an update · catalogue {catalogue} · index {index} · {read} read · {took}"
-msgstr "{entries} cofnod · {applications} rhaglen · {utilities} offer system · {components} cydran Flatpak · {installed} wedi'i osod · {updates} â diweddariad · catalog {catalogue} · mynegai {index} · {read} wedi'i ddarllen · {took}"
-
-#, rust-format
-msgid "{source} · {change} · {records} records · {size}"
-msgstr "{source} · {change} · {records} cofnod · {size}"
-
-msgid "First release: browsing and search over apk repositories and flatpak remotes, install, remove and update through a polkit-authorized helper, an updates page, and a choice of source per application."
-msgstr "Rhyddhad cyntaf: pori a chwilio drwy storfaeau apk a phellteroedd flatpak, gosod, tynnu a diweddaru drwy gynorthwyydd a awdurdodir gan polkit, tudalen diweddariadau, a dewis ffynhonnell ar gyfer pob cais."
+"Rhyddhad cyntaf: pori a chwilio drwy storfaeau apk a phellteroedd flatpak, "
+"gosod, tynnu a diweddaru drwy gynorthwyydd a awdurdodir gan polkit, tudalen "
+"diweddariadau, a dewis ffynhonnell ar gyfer pob cais."

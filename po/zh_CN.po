@@ -15,6 +15,16 @@ msgstr ""
 msgid "Reading Flatpak sources"
 msgstr "正在读取 Flatpak 引用文件"
 
+msgid "1 update is available"
+msgstr "有 1 个更新可用"
+
+msgid "{count} update is available"
+msgid_plural "{count} updates are available"
+msgstr[0] "有 {count} 个更新可用"
+
+msgid "Software updates"
+msgstr "软件更新"
+
 msgid "Building the search index"
 msgstr "正在构建搜索索引"
 
@@ -88,6 +98,12 @@ msgstr "安装文件请求无效。"
 msgid "The Flatpak reference changed after review."
 msgstr "Flatpak 引用文件在审核后发生了更改。"
 
+msgid "creating private package directory"
+msgstr "正在创建私有软件包目录"
+
+msgid "The package changed after review."
+msgstr "软件包在查看后已更改。"
+
 msgid "Alpine could not verify the package signature."
 msgstr "Alpine 无法验证软件包签名。"
 
@@ -98,25 +114,95 @@ msgstr "总线没有说明请求来自谁，因此无法以任何用户身份运
 msgid "The store's worker stopped while the job was running."
 msgstr "商店的工作进程在任务运行过程中停止。"
 
-#, rust-format
+msgid "Choose a valid Type 2 AppImage."
+msgstr "选择有效的 Type 2 AppImage。"
+
+msgid "This AppImage is built for a different architecture."
+msgstr "此 AppImage 是为另一种架构构建的。"
+
+msgid "reading AppImage size"
+msgstr "正在读取 AppImage 大小"
+
+msgid "reading AppImage header"
+msgstr "正在读取 AppImage 头部"
+
+msgid "creating AppImage directory"
+msgstr "正在创建 AppImage 目录"
+
+msgid "creating AppImage review directory"
+msgstr "正在创建 AppImage 查看目录"
+
+msgid "reading AppImage contents"
+msgstr "正在读取 AppImage 内容"
+
+msgid "This AppImage has no AppRun entry point."
+msgstr "此 AppImage 没有 AppRun 入口点。"
+
+msgid "installing AppImage"
+msgstr "正在安装 AppImage"
+
+msgid "removing AppImage"
+msgstr "正在删除 AppImage"
+
+msgid "finding AppImage"
+msgstr "正在查找 AppImage"
+
+msgid "starting AppImage"
+msgstr "正在启动 AppImage"
+
+msgid "reading AppImage output"
+msgstr "正在读取 AppImage 输出"
+
+msgid "running AppImage"
+msgstr "正在运行 AppImage"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage 因错误而退出。"
+
+msgid ""
+"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming "
+"one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage "
+"files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+msgstr ""
+"用法：uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"打开软件商店。组件 id，或指明组件的 appstream:// 链接，会打开\n"
+"该应用页面。打开 .apk、.flatpakref、.flatpak 或 .AppImage 文件\n"
+"以在安装前查看它们。\n"
+"\n"
+"选项：\n"
+"  -h, --help           显示此帮助\n"
+"  -V, --version        显示版本\n"
+"      --show ID        打开一个应用的页面\n"
+"      --install ID     打开该页面并安装该应用\n"
+
+msgid "An installed AppImage ID is required."
+msgstr "需要已安装的 AppImage ID"
+
 msgid "This store shows one application at a time, so {list} was left closed."
 msgstr "此软件商店一次只显示一个应用，因此保持关闭了 {list}。"
 
-#, rust-format
 msgid "{word} is not an option this store has; --help lists the ones it does."
 msgstr "此软件商店没有 {word} 选项；--help 列出了可用选项。"
 
-#, rust-format
 msgid ""
 "{flag} names an application and needs one after it, as in {flag} "
 "org.gimp.GIMP."
 msgstr "{flag} 用于指定应用，后面需要跟一个名称，例如 {flag} org.gimp.GIMP。"
 
-#, rust-format
 msgid "the server answered {status}"
 msgstr "服务器响应 {status}"
 
-#, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "返回了 {type}，而不是发送图片"
 
@@ -132,7 +218,6 @@ msgstr "正在写入图形"
 msgid "publishing artwork"
 msgstr "正在发布图形"
 
-#, rust-format
 msgid "Estimated download including dependencies: {size}"
 msgstr "预计下载大小（包括依赖项）：{size}"
 
@@ -142,11 +227,9 @@ msgstr "任务"
 msgid "Loading catalogue"
 msgstr "正在加载目录"
 
-#, rust-format
 msgid "Tasks · {title} · {percent}%"
 msgstr "任务 · {title} · {percent}%"
 
-#, rust-format
 msgid "Tasks · {title}"
 msgstr "任务 · {title}"
 
@@ -246,6 +329,9 @@ msgstr "从文件安装"
 msgid "Review"
 msgstr "审查"
 
+msgid "Alpine packages, Flatpaks and AppImages"
+msgstr "Alpine 软件包、Flatpak 和 AppImage"
+
 msgid "This AppStream link does not identify an application."
 msgstr "此 AppStream 链接未指定应用程序。"
 
@@ -262,13 +348,15 @@ msgstr "无法打开文件"
 msgid "Close"
 msgstr "关闭"
 
-#, rust-format
 msgid "Install {name}?"
 msgstr "安装 {name}？"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cancel"
 msgstr "取消"
+
+msgid "Install for This User"
+msgstr "为当前用户安装"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Install"
@@ -291,7 +379,6 @@ msgstr "安装未验证的软件包"
 msgid "Another change is running. Try opening the file again when it finishes."
 msgstr "另一个更改正在运行。完成后请尝试重新打开文件。"
 
-#, rust-format
 msgid "Installing {name}"
 msgstr "正在安装 {name}"
 
@@ -299,7 +386,6 @@ msgstr "正在安装 {name}"
 msgid "Installing"
 msgstr "正在安装"
 
-#, rust-format
 msgid "{name} installed"
 msgstr "{name} 已安装"
 
@@ -309,38 +395,6 @@ msgstr "正在刷新已安装的应用程序"
 msgid "Finishing…"
 msgstr "正在完成…"
 
-msgid "creating APK review directory"
-msgstr "正在创建 APK 审核目录"
-
-msgid "reading Alpine architecture"
-msgstr "正在读取 Alpine 架构"
-
-#, rust-format
-msgid "This APK is built for {architecture}."
-msgstr "此 APK 是为 {architecture} 架构构建的。"
-
-#, rust-format
-msgid ""
-"Alpine package {version} ({architecture})\n"
-"Install for all users\n"
-"\n"
-"{summary}"
-msgstr ""
-"Alpine 软件包 {version}（{architecture}）\n"
-"为所有用户安装\n"
-"\n"
-"{summary}"
-
-#, rust-format
-msgid ""
-"Flatpak branch {branch}\n"
-"Install {location}\n"
-"\n"
-"The install may add this repository:\n"
-"{url}"
-msgstr "Flatpak 分支 {branch}\n{location}安装\n\n安装时可能会添加此软件源：\n{url}"
-
-#, rust-format
 msgid ""
 "\n"
 "\n"
@@ -352,7 +406,6 @@ msgstr ""
 "安装还可能添加此运行时软件源：\n"
 "{runtime}"
 
-#, rust-format
 msgid ""
 "\n"
 "\n"
@@ -363,6 +416,73 @@ msgstr ""
 "\n"
 "无法检查此运行时软件源：\n"
 "{runtime}"
+
+msgid "creating APK review directory"
+msgstr "正在创建 APK 审核目录"
+
+msgid "reading Alpine architecture"
+msgstr "正在读取 Alpine 架构"
+
+msgid "This APK is built for {architecture}."
+msgstr "此 APK 是为 {architecture} 架构构建的。"
+
+msgid ""
+"Alpine package {version} ({architecture})\n"
+"Install for all users\n"
+"\n"
+"{summary}"
+msgstr ""
+"Alpine 软件包 {version}（{architecture}）\n"
+"为所有用户安装\n"
+"\n"
+"{summary}"
+
+msgid ""
+"Flatpak branch {branch}\n"
+"Install {location}\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"Flatpak 分支 {branch}\n"
+"{location}安装\n"
+"\n"
+"安装时可能会添加此软件源：\n"
+"{url}"
+
+msgid "creating Flatpak review directory"
+msgstr "正在创建 Flatpak 审查目录"
+
+msgid ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"Install {location}"
+msgstr ""
+"Flatpak 捆绑包 {id}\n"
+"分支 {branch}（{architecture}）\n"
+"安装位置 {location}"
+
+msgid ""
+"\n"
+"\n"
+"The install may add this repository:\n"
+"{url}"
+msgstr ""
+"\n"
+"\n"
+"安装可能会添加此软件仓库：\n"
+"{url}"
+
+msgid ""
+"AppImage for {architecture} · {size}\n"
+"Install for this user"
+msgstr ""
+"适用于 {architecture} 的 AppImage · {size}\n"
+"为当前用户安装"
+
+msgid ""
+"Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
+msgstr "请选择 Alpine 软件包、Flatpak 引用或捆绑包，或 AppImage 文件。"
 
 msgid "Toggle Sidebar"
 msgstr "切换侧边栏"
@@ -402,7 +522,6 @@ msgstr "部分软件源无法刷新，结果可能已过期."
 msgid "Retry"
 msgstr "重试"
 
-#, rust-format
 msgid ""
 "The preferences file could not be read, so the defaults are in use: {reason}"
 msgstr "无法读取首选项文件，因此正在使用默认设置：{reason}"
@@ -414,7 +533,6 @@ msgid ""
 "This app is already installed or unavailable from the configured sources."
 msgstr "此应用程序已安装或无法从已配置的来源获取。"
 
-#, rust-format
 msgid "No application named {name} is known to this catalogue."
 msgstr "此目录中没有名为 {name} 的应用。"
 
@@ -446,11 +564,9 @@ msgid "Search Results"
 msgstr "搜索结果"
 
 # Matched against installed GNOME translation catalogs.
-#, rust-format
 msgid "Remove {name}?"
 msgstr "要移除 {name} 吗？"
 
-#, rust-format
 msgid "Remove {name} from {source}? Other installed copies will be kept."
 msgstr "要从 {source} 移除 {name} 吗？其他已安装的副本会保留。"
 
@@ -467,23 +583,19 @@ msgstr "安装前请先为你的用户账户添加此 Flatpak 源。"
 msgid "Updating everything"
 msgstr "正在更新全部内容"
 
-#, rust-format
 msgid "Packages: {reason}"
 msgstr "软件包：{reason}"
 
-#, rust-format
 msgid "System Flatpak: {reason}"
 msgstr "系统 Flatpak：{reason}"
 
 msgid "no flatpak applications to update"
 msgstr "没有要更新的 flatpak 应用"
 
-#, rust-format
 msgid "{count} flatpak application updated"
 msgid_plural "{count} flatpak applications updated"
 msgstr[0] "已更新 {count} 个 flatpak 应用"
 
-#, rust-format
 msgid "flatpak: {reason}"
 msgstr "flatpak：{reason}"
 
@@ -493,31 +605,24 @@ msgstr "其他操作仍在运行中。"
 msgid "Refreshing the catalogue"
 msgstr "正在刷新目录"
 
-#, rust-format
 msgid "Adding {url}"
 msgstr "正在添加 {url}"
 
-#, rust-format
 msgid "{words} · refresh the catalogue to see what it offers"
 msgstr "{words} · 刷新软件目录以查看可用内容"
 
-#, rust-format
 msgid "{url} added to your own installation"
 msgstr "已将 {url} 添加到你的个人安装"
 
-#, rust-format
 msgid "Removing {name}"
 msgstr "正在移除 {name}"
 
-#, rust-format
 msgid "{name} removed from your own installation"
 msgstr "已从你的个人安装中移除 {name}"
 
-#, rust-format
 msgid "Enabling {url}"
 msgstr "正在启用 {url}"
 
-#, rust-format
 msgid "Disabling {url}"
 msgstr "正在禁用 {url}"
 
@@ -530,7 +635,6 @@ msgstr "链接已复制"
 msgid "No launcher was found for this Alpine package."
 msgstr "未找到此 Alpine 软件包的启动器。"
 
-#, rust-format
 msgid ""
 "{apps} apps · {packages} packages · {installed} installed · {updates} "
 "updates\n"
@@ -540,7 +644,6 @@ msgstr ""
 "新\n"
 "磁盘占用 {size}"
 
-#, rust-format
 msgid "Catalog updated {date} at {time}"
 msgstr "目录已于 {time} 的 {date} 更新"
 
@@ -589,45 +692,38 @@ msgstr "正在更新"
 msgid "Removing"
 msgstr "正在移除"
 
-#, rust-format
 msgid "Installing {name} for this user only"
 msgstr "正在仅为此用户安装 {name}"
 
-#, rust-format
 msgid "Updating {name}"
 msgstr "正在更新 {name}"
 
-#, rust-format
 msgid "Updating {name} for this user only"
 msgstr "正在仅为此用户更新 {name}"
 
-#, rust-format
 msgid "Removing {name} for this user only"
 msgstr "正在仅为此用户移除 {name}"
 
-#, rust-format
 msgid "{name} installed for this user only"
 msgstr "{name} 已仅为此用户安装"
 
-#, rust-format
 msgid "{name} updated"
 msgstr "{name} 已更新"
 
-#, rust-format
 msgid "{name} updated for this user only"
 msgstr "{name} 已仅为此用户更新"
 
-#, rust-format
 msgid "{name} removed"
 msgstr "{name} 已移除"
 
-#, rust-format
 msgid "{name} removed for this user only"
 msgstr "{name} 已仅为此用户移除"
 
-#, rust-format
 msgid "The catalogue could not be updated. {reason}"
 msgstr "无法更新软件目录。{reason}"
+
+msgid "AppImage Could Not Be Opened"
+msgstr "无法打开 AppImage"
 
 msgid ""
 "One place for applications and system tools, whether they come from apk "
@@ -741,6 +837,9 @@ msgstr "没有可用的应用程序"
 msgid "Refresh the catalogue or check your repositories in Manage."
 msgstr "刷新目录或在“管理”中检查您的软件源。"
 
+msgid "AppImages"
+msgstr "AppImage"
+
 msgid "Nothing installed yet"
 msgstr "尚未安装任何内容"
 
@@ -748,6 +847,18 @@ msgid ""
 "Applications you install appear here, with the version that is on the "
 "machine."
 msgstr "您安装的应用程序会显示在这里，并标注本机上的版本。"
+
+msgid "Could not start the AppImage."
+msgstr "无法启动 AppImage。"
+
+msgid "Another change is running."
+msgstr "另一个更改正在进行。"
+
+msgid "Removing AppImage"
+msgstr "正在移除 AppImage"
+
+msgid "AppImage removed"
+msgstr "AppImage 已移除"
 
 msgid "No Results Found"
 msgstr "未找到结果"
@@ -772,22 +883,18 @@ msgstr "检查更新以建立目录。"
 msgid "Press the button below to build it."
 msgstr "按下下方按钮即可建立目录。"
 
-#, rust-format
 msgid "{count} result"
 msgid_plural "{count} results"
 msgstr[0] "{count} 个结果"
 
-#, rust-format
 msgid "{count} installed app"
 msgid_plural "{count} installed apps"
 msgstr[0] "{count} 个已安装应用"
 
-#, rust-format
 msgid "{count} update"
 msgid_plural "{count} updates"
 msgstr[0] "{count} 个更新"
 
-#, rust-format
 msgid "Showing {shown} of {total}"
 msgstr "共 {total} 项，显示 {shown} 项"
 
@@ -831,7 +938,6 @@ msgstr "由 UFlinux 管理 · 已启用"
 msgid "Managed by UFlinux · off"
 msgstr "由 UFlinux 管理 · 已关闭"
 
-#, rust-format
 msgid "{key} · {origin} · managed by the system"
 msgstr "{key} · {origin} · 由系统管理"
 
@@ -866,22 +972,45 @@ msgstr "尚未确认有可用更新"
 msgid "Nothing to update"
 msgstr "没有可更新的项目"
 
-#, rust-format
 msgid "{updates} · {size} to download"
 msgstr "{updates} · 需下载 {size}"
 
-#, rust-format
 msgid "{base} · {sources} did not answer"
 msgstr "{base} · {sources} 未响应"
 
-#, rust-format
+msgid "updated"
+msgstr "已更新"
+
+msgid "unchanged"
+msgstr "无变化"
+
+msgid "from cache"
+msgstr "来自缓存"
+
+msgid "failed"
+msgstr "失败"
+
+msgid "skipped"
+msgstr "已跳过"
+
 msgid "{entries} entries · {updates} with an update · {size} read · {took}"
 msgstr "{entries} 个条目 · {updates} 个有更新 · 已读取 {size} · {took}"
+
+msgid ""
+"{entries} entries · {applications} applications · {utilities} system tools · "
+"{components} flatpak components · {installed} installed · {updates} with an "
+"update · catalogue {catalogue} · index {index} · {read} read · {took}"
+msgstr ""
+"{entries} 个条目 · {applications} 个应用 · {utilities} 个系统工具 · "
+"{components} 个 Flatpak 组件 · {installed} 个已安装 · {updates} 个有更新 · 目"
+"录 {catalogue} · 索引 {index} · 已读取 {read} · {took}"
+
+msgid "{source} · {change} · {records} records · {size}"
+msgstr "{source} · {change} · {records} 条记录 · {size}"
 
 msgid "Refresh failed"
 msgstr "刷新失败"
 
-#, rust-format
 msgid ""
 "the refresh helper is not installed at {path}, so the catalogue cannot be "
 "rebuilt"
@@ -896,30 +1025,25 @@ msgstr "正在读取刷新报告"
 msgid "waiting for the refresh helper"
 msgstr "正在等待刷新辅助程序"
 
-#, rust-format
 msgid "the refresh helper exited with {status}"
 msgstr "刷新辅助程序以状态 {status} 退出"
 
-#, rust-format
 msgid "{error}; the first 200 bytes were: {bytes}"
 msgstr "{error}；前 200 字节为：{bytes}"
 
-#, rust-format
 msgid "version {version} · {size} to download · {origin}"
 msgstr "版本 {version} · 需下载 {size} · {origin}"
 
-#, rust-format
 msgid ""
 "version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
 "add to the download."
-msgstr "版本 {version} · 应用 {size} · {origin} · {scope}。运行时可能增加下载量。"
+msgstr ""
+"版本 {version} · 应用 {size} · {origin} · {scope}。运行时可能增加下载量。"
 
-#, rust-format
 msgid ""
 "version {installed} installed{installation} · {available} available · {size}"
 msgstr "已安装版本 {installed}{installation} · 可用版本 {available} · {size}"
 
-#, rust-format
 msgid "version {installed} installed{installation} · {size} on disk"
 msgstr "已安装版本 {installed}{installation} · 磁盘占用 {size}"
 
@@ -938,7 +1062,6 @@ msgstr "仅为此用户"
 msgid "Search applications"
 msgstr "搜索应用程序"
 
-#, rust-format
 msgid ""
 "cannot reach the privileged helper ({reason}), so nothing can be installed"
 msgstr "无法连接到特权辅助程序（{reason}），因此无法安装任何内容"
@@ -958,12 +1081,10 @@ msgstr "辅助程序未说明原因"
 msgid "no system flatpak applications to update"
 msgstr "没有要更新的系统 flatpak 应用"
 
-#, rust-format
 msgid "{count} system flatpak application updated"
 msgid_plural "{count} system flatpak applications updated"
 msgstr[0] "已更新 {count} 个系统 flatpak 应用"
 
-#, rust-format
 msgid ""
 "{bus} is not on the system bus: install uflinux-software-system to make "
 "changes"
@@ -971,6 +1092,17 @@ msgstr "{bus} 不在系统总线上：安装 uflinux-software-system 以进行�
 
 msgid "the authentication was declined, so nothing was changed"
 msgstr "身份验证被拒绝，因此未作任何更改"
+
+msgid "Catalogue unavailable"
+msgstr "目录不可用"
+
+msgid "{count} copy to update"
+msgid_plural "{count} copies to update"
+msgstr[0] "要更新的副本 {count} 个"
+
+msgid "{count} installed copy"
+msgid_plural "{count} installed copies"
+msgstr[0] "已安装副本 {count} 个"
 
 msgid "running apk"
 msgstr "正在运行 apk"
@@ -983,6 +1115,9 @@ msgstr "正在读取文件信息"
 
 msgid "creating package snapshot"
 msgstr "正在创建软件包快照"
+
+msgid "There is not enough space to stage this package."
+msgstr "没有足够空间来暂存此软件包。"
 
 msgid "reading package bytes"
 msgstr "正在读取软件包字节"
@@ -1032,7 +1167,6 @@ msgstr "当前会话未获授权执行此操作。"
 msgid "Another transaction is still running."
 msgstr "另一个事务仍在运行中。"
 
-#, rust-format
 msgid "No such {what}."
 msgstr "没有所请求的{what}。"
 
@@ -1062,6 +1196,15 @@ msgstr "个人 Flatpak 源已禁用，或与随系统提供的源不一致。"
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "该 Flatpak 引用文件使用了不受支持的软件源 URL。"
+
+msgid "This Flatpak bundle is built for a different architecture."
+msgstr "此 Flatpak 捆绑包是为另一种架构构建的。"
+
+msgid "The Flatpak bundle uses an unsupported repository URL."
+msgstr "此 Flatpak 捆绑包使用了不受支持的软件仓库 URL。"
+
+msgid "The Flatpak bundle has no application ID."
+msgstr "此 Flatpak 捆绑包没有应用 ID。"
 
 msgid "software cache"
 msgstr "软件缓存"
@@ -1200,179 +1343,10 @@ msgstr "软件包"
 msgid "repositories"
 msgstr "软件源"
 
-msgid "creating private package directory"
-msgstr "正在创建私有软件包目录"
-
-msgid "The package changed after review."
-msgstr "软件包在查看后已更改。"
-
-msgid "Choose a valid Type 2 AppImage."
-msgstr "选择有效的 Type 2 AppImage。"
-
-msgid "This AppImage is built for a different architecture."
-msgstr "此 AppImage 是为另一种架构构建的。"
-
-msgid "reading AppImage size"
-msgstr "正在读取 AppImage 大小"
-
-msgid "reading AppImage header"
-msgstr "正在读取 AppImage 头部"
-
-msgid "creating AppImage directory"
-msgstr "正在创建 AppImage 目录"
-
-msgid "creating AppImage review directory"
-msgstr "正在创建 AppImage 查看目录"
-
-msgid "reading AppImage contents"
-msgstr "正在读取 AppImage 内容"
-
-msgid "This AppImage has no AppRun entry point."
-msgstr "此 AppImage 没有 AppRun 入口点。"
-
-msgid "installing AppImage"
-msgstr "正在安装 AppImage"
-
-msgid "removing AppImage"
-msgstr "正在删除 AppImage"
-
-msgid "finding AppImage"
-msgstr "正在查找 AppImage"
-
-msgid "starting AppImage"
-msgstr "正在启动 AppImage"
-
-msgid "reading AppImage output"
-msgstr "正在读取 AppImage 输出"
-
-msgid "running AppImage"
-msgstr "正在运行 AppImage"
-
-msgid "The AppImage exited with an error."
-msgstr "AppImage 因错误而退出。"
-
 msgid ""
-"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
-"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
-"to review them for installation.\n"
-"\n"
-"Options:\n"
-"  -h, --help           Show this help\n"
-"  -V, --version        Show the version\n"
-"      --show ID        Open the page of one application\n"
-"      --install ID     Open that page and install the application\n"
+"First release: browsing and search over apk repositories and flatpak "
+"remotes, install, remove and update through a polkit-authorized helper, an "
+"updates page, and a choice of source per application."
 msgstr ""
-"用法：uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"打开软件商店。组件 id，或指明组件的 appstream:// 链接，会打开\n"
-"该应用页面。打开 .apk、.flatpakref、.flatpak 或 .AppImage 文件\n"
-"以在安装前查看它们。\n"
-"\n"
-"选项：\n"
-"  -h, --help           显示此帮助\n"
-"  -V, --version        显示版本\n"
-"      --show ID        打开一个应用的页面\n"
-"      --install ID     打开该页面并安装该应用\n"
-
-msgid "An installed AppImage ID is required."
-msgstr "需要已安装的 AppImage ID"
-
-msgid "Alpine packages, Flatpaks and AppImages"
-msgstr "Alpine 软件包、Flatpak 和 AppImage"
-
-msgid "Install for This User"
-msgstr "为当前用户安装"
-
-msgid "creating Flatpak review directory"
-msgstr "正在创建 Flatpak 审查目录"
-
-#, rust-format
-msgid ""
-"Flatpak bundle {id}\n"
-"Branch {branch} ({architecture})\n"
-"Install {location}"
-msgstr ""
-"Flatpak 捆绑包 {id}\n"
-"分支 {branch}（{architecture}）\n"
-"安装位置 {location}"
-
-#, rust-format
-msgid ""
-"\n"
-"\n"
-"The install may add this repository:\n"
-"{url}"
-msgstr ""
-"\n"
-"\n"
-"安装可能会添加此软件仓库：\n"
-"{url}"
-
-#, rust-format
-msgid ""
-"AppImage for {architecture} · {size}\n"
-"Install for this user"
-msgstr ""
-"适用于 {architecture} 的 AppImage · {size}\n"
-"为当前用户安装"
-
-msgid "Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
-msgstr "请选择 Alpine 软件包、Flatpak 引用或捆绑包，或 AppImage 文件。"
-
-msgid "AppImage Could Not Be Opened"
-msgstr "无法打开 AppImage"
-
-msgid "AppImages"
-msgstr "AppImage"
-
-msgid "Could not start the AppImage."
-msgstr "无法启动 AppImage。"
-
-msgid "Another change is running."
-msgstr "另一个更改正在进行。"
-
-msgid "Removing AppImage"
-msgstr "正在移除 AppImage"
-
-msgid "AppImage removed"
-msgstr "AppImage 已移除"
-
-msgid "There is not enough space to stage this package."
-msgstr "没有足够空间来暂存此软件包。"
-
-msgid "This Flatpak bundle is built for a different architecture."
-msgstr "此 Flatpak 捆绑包是为另一种架构构建的。"
-
-msgid "The Flatpak bundle uses an unsupported repository URL."
-msgstr "此 Flatpak 捆绑包使用了不受支持的软件仓库 URL。"
-
-msgid "The Flatpak bundle has no application ID."
-msgstr "此 Flatpak 捆绑包没有应用 ID。"
-
-msgid "updated"
-msgstr "已更新"
-
-msgid "unchanged"
-msgstr "无变化"
-
-msgid "from cache"
-msgstr "来自缓存"
-
-msgid "failed"
-msgstr "失败"
-
-msgid "skipped"
-msgstr "已跳过"
-
-#, rust-format
-msgid "{entries} entries · {applications} applications · {utilities} system tools · {components} flatpak components · {installed} installed · {updates} with an update · catalogue {catalogue} · index {index} · {read} read · {took}"
-msgstr "{entries} 个条目 · {applications} 个应用 · {utilities} 个系统工具 · {components} 个 Flatpak 组件 · {installed} 个已安装 · {updates} 个有更新 · 目录 {catalogue} · 索引 {index} · 已读取 {read} · {took}"
-
-#, rust-format
-msgid "{source} · {change} · {records} records · {size}"
-msgstr "{source} · {change} · {records} 条记录 · {size}"
-
-msgid "First release: browsing and search over apk repositories and flatpak remotes, install, remove and update through a polkit-authorized helper, an updates page, and a choice of source per application."
-msgstr "首次发布：跨 apk 软件源和 flatpak 远程仓库进行浏览和搜索，通过经 polkit 授权的助手完成安装、移除和更新，一个更新页面，以及按应用选择来源。"
+"首次发布：跨 apk 软件源和 flatpak 远程仓库进行浏览和搜索，通过经 polkit 授权"
+"的助手完成安装、移除和更新，一个更新页面，以及按应用选择来源。"

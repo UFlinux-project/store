@@ -15,6 +15,17 @@ msgstr ""
 msgid "Reading Flatpak sources"
 msgstr "Kusoma katalogi za Flatpak"
 
+msgid "1 update is available"
+msgstr "Sasisho 1 linapatikana"
+
+msgid "{count} update is available"
+msgid_plural "{count} updates are available"
+msgstr[0] "M"
+msgstr[1] "a"
+
+msgid "Software updates"
+msgstr "Sasisho za programu"
+
 msgid "Building the search index"
 msgstr "Kujenga fahirisi ya utafutaji"
 
@@ -69,8 +80,8 @@ msgid ""
 "The store's refresh helper stopped before it finished. Its own output says "
 "what it was fetching."
 msgstr ""
-"Msaidizi wa kuonyesha upya wa duka alisimama kabla ya kumaliza. Matokeo yake"
-" yenyewe yanaonyesha alichokuwa anakopaka."
+"Msaidizi wa kuonyesha upya wa duka alisimama kabla ya kumaliza. Matokeo yake "
+"yenyewe yanaonyesha alichokuwa anakopaka."
 
 msgid "Nothing happened."
 msgstr "Hakuna kilichotokea."
@@ -79,15 +90,14 @@ msgid "The answer could not be written."
 msgstr "Jibu halikuweza kuandikwa."
 
 msgid ""
-"The store's system service has to be activated as root, because none of what"
-" it does can be done without."
+"The store's system service has to be activated as root, because none of what "
+"it does can be done without."
 msgstr ""
 "Huduma ya mfumo ya duka lazima ianzishwe kama root, kwa sababu hakuna kati "
 "ya kazi zake kinachoweza kufanyika bila hivyo."
 
 msgid "The call came with no request in it, so nothing was changed."
-msgstr ""
-"Wito ulifika bila ombi ndani yake, kwa hivyo hakuna kilichobadilishwa."
+msgstr "Wito ulifika bila ombi ndani yake, kwa hivyo hakuna kilichobadilishwa."
 
 msgid "That request is too large to be a list of packages."
 msgstr "Ombi hilo ni kubwa mno kuwa orodha ya vifurushi."
@@ -97,6 +107,12 @@ msgstr "Ombi batili kuhusu faili la usakinishaji."
 
 msgid "The Flatpak reference changed after review."
 msgstr "Rejea ya Flatpak ilibadilika baada ya kukaguliwa."
+
+msgid "creating private package directory"
+msgstr "kuunda saraka ya kibinafsi ya kifurushi"
+
+msgid "The package changed after review."
+msgstr "Kifurushi kimebadilika baada ya ukaguzi."
 
 msgid "Alpine could not verify the package signature."
 msgstr "Alpine haikuweza kuthibitisha saini ya paketi."
@@ -110,17 +126,91 @@ msgstr ""
 msgid "The store's worker stopped while the job was running."
 msgstr "Mchakato wa duka ulisimama kazi bado ikiendelea."
 
-#, rust-format
+msgid "Choose a valid Type 2 AppImage."
+msgstr "Chagua AppImage halali ya Aina ya 2."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "AppImage hii imejengwa kwa usanifu mwingine."
+
+msgid "reading AppImage size"
+msgstr "kusoma ukubwa wa AppImage"
+
+msgid "reading AppImage header"
+msgstr "kusoma kichwa cha AppImage"
+
+msgid "creating AppImage directory"
+msgstr "kuunda saraka ya AppImage"
+
+msgid "creating AppImage review directory"
+msgstr "kuunda saraka ya ukaguzi wa AppImage"
+
+msgid "reading AppImage contents"
+msgstr "kusoma yaliyomo katika AppImage"
+
+msgid "This AppImage has no AppRun entry point."
+msgstr "AppImage hii haina kituo cha kuingia cha AppRun."
+
+msgid "installing AppImage"
+msgstr "kuusakinisha AppImage"
+
+msgid "removing AppImage"
+msgstr "kuondoa AppImage"
+
+msgid "finding AppImage"
+msgstr "kutafuta AppImage"
+
+msgid "starting AppImage"
+msgstr "kuanzisha AppImage"
+
+msgid "reading AppImage output"
+msgstr "kusoma pato la AppImage"
+
+msgid "running AppImage"
+msgstr "kuendesha AppImage"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage ilisimama na kosa."
+
+msgid ""
+"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming "
+"one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage "
+"files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+msgstr ""
+"Matumizi: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Hufungua duka la programu. Kitambulisho cha kipengele, au kiungo cha "
+"appstream:// kinachotaja\n"
+"kimoja, hufungua ukurasa wa programu hiyo. Fungua faili "
+"za .apk, .flatpakref, .flatpak\n"
+"au .AppImage ili ikague kwa usakinishaji.\n"
+"\n"
+"Chaguzi:\n"
+"  -h, --help           Onyesha msaada huu\n"
+"  -V, --version        Onyesha toleo\n"
+"      --show ID        Fungua ukurasa wa programu moja\n"
+"      --install ID     Fungua ukurasa huo na usakinishi programu\n"
+
+msgid "An installed AppImage ID is required."
+msgstr "hitaji kitambulisho cha AppImage iliyowekwa"
+
 msgid "This store shows one application at a time, so {list} was left closed."
 msgstr ""
 "Duka hili huonyesha programu moja kwa wakati, kwa hivyo {list} iliachwa "
 "imefungwa."
 
-#, rust-format
 msgid "{word} is not an option this store has; --help lists the ones it does."
 msgstr "{word} si chaguo la duka hili; --help inaorodhesha chaguo zilizopo."
 
-#, rust-format
 msgid ""
 "{flag} names an application and needs one after it, as in {flag} "
 "org.gimp.GIMP."
@@ -128,11 +218,9 @@ msgstr ""
 "{flag} hutaja programu na huhitaji jina lake baada yake, kama {flag} "
 "org.gimp.GIMP."
 
-#, rust-format
 msgid "the server answered {status}"
 msgstr "seva ilijibu {status}"
 
-#, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "ilisema {type} badala ya kutuma picha"
 
@@ -148,7 +236,6 @@ msgstr "kuandika picha"
 msgid "publishing artwork"
 msgstr "kuchapisha picha"
 
-#, rust-format
 msgid "Estimated download including dependencies: {size}"
 msgstr "Kadirio la upakuaji ikiwa ni pamoja na tegemezi: {size}"
 
@@ -158,11 +245,9 @@ msgstr "Kazi"
 msgid "Loading catalogue"
 msgstr "Kupakia katalogi"
 
-#, rust-format
 msgid "Tasks · {title} · {percent}%"
 msgstr "Kazi · {title} · {percent}%"
 
-#, rust-format
 msgid "Tasks · {title}"
 msgstr "Kazi · {title}"
 
@@ -262,6 +347,9 @@ msgstr "Sasisha kutoka Faili"
 msgid "Review"
 msgstr "Angalia"
 
+msgid "Alpine packages, Flatpaks and AppImages"
+msgstr "vipaketi vya Alpine, Flatpak na AppImage"
+
 msgid "This AppStream link does not identify an application."
 msgstr "Kiungo hiki cha AppStream hakibainishi programu."
 
@@ -278,13 +366,15 @@ msgstr "Faili Haikuweza Kufunguliwa"
 msgid "Close"
 msgstr "Funga"
 
-#, rust-format
 msgid "Install {name}?"
 msgstr "Sasisha {name}?"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cancel"
 msgstr "Ghairi"
+
+msgid "Install for This User"
+msgstr "weka kwa mtumiaji huyu"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Install"
@@ -295,8 +385,8 @@ msgstr "Paketi Isiyothibitishwa"
 
 msgid ""
 "Alpine could not verify this signature. Installing gives the package system "
-"access. Continue only if you trust its origin. Any dependencies must already"
-" be installed."
+"access. Continue only if you trust its origin. Any dependencies must already "
+"be installed."
 msgstr ""
 "Alpine haikuweza kuthibitisha saini hii. Kuweka husababisha mfumo wa paketi "
 "kupata ufikiaji. Endelea tu ikiwa unamwamini chanzo chake. Mategemeo yoyote "
@@ -305,12 +395,10 @@ msgstr ""
 msgid "Install Unverified Package"
 msgstr "Weka Paketi Isiyothibitishwa"
 
-msgid ""
-"Another change is running. Try opening the file again when it finishes."
+msgid "Another change is running. Try opening the file again when it finishes."
 msgstr ""
 "Mabadiliko mengine yanafanyika. Jaribu kufungua faili tena unapokamilika."
 
-#, rust-format
 msgid "Installing {name}"
 msgstr "Kuweka {name}"
 
@@ -318,7 +406,6 @@ msgstr "Kuweka {name}"
 msgid "Installing"
 msgstr "Inasakinisha"
 
-#, rust-format
 msgid "{name} installed"
 msgstr "{name} kimewekwa"
 
@@ -328,17 +415,37 @@ msgstr "Kusasisha programu zilizowekwa"
 msgid "Finishing…"
 msgstr "Inakamilisha…"
 
+msgid ""
+"\n"
+"\n"
+"The install may also add this runtime repository:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Usakinishaji unaweza pia kuongeza hazina hii ya mazingira ya utekelezaji:\n"
+"{runtime}"
+
+msgid ""
+"\n"
+"\n"
+"The runtime repository could not be reviewed:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Hazina ya mazingira ya utekelezaji haikuweza kukaguliwa:\n"
+"{runtime}"
+
 msgid "creating APK review directory"
 msgstr "kuunda saraka ya kukagua APK"
 
 msgid "reading Alpine architecture"
 msgstr "kusoma muundo wa Alpine"
 
-#, rust-format
 msgid "This APK is built for {architecture}."
 msgstr "APK hii imeundwa kwa ajili ya {architecture}."
 
-#, rust-format
 msgid ""
 "Alpine package {version} ({architecture})\n"
 "Install for all users\n"
@@ -350,7 +457,6 @@ msgstr ""
 "\n"
 "{summary}"
 
-#, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
 "Install {location}\n"
@@ -364,29 +470,40 @@ msgstr ""
 "Usakinishaji huu unaweza kuongeza hifadhidata hii:\n"
 "{url}"
 
-#, rust-format
-msgid ""
-"\n"
-"\n"
-"The install may also add this runtime repository:\n"
-"{runtime}"
-msgstr ""
-"\n"
-"\n"
-"Usakinishaji unaweza pia kuongeza hazina hii ya mazingira ya utekelezaji:\n"
-"{runtime}"
+msgid "creating Flatpak review directory"
+msgstr "kuunda saraka ya ukaguzi wa Flatpak"
 
-#, rust-format
+msgid ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"Install {location}"
+msgstr ""
+"kifurushi cha Flatpak {id}\n"
+"Tawi {branch} ({architecture})\n"
+"sakinisha {location}"
+
 msgid ""
 "\n"
 "\n"
-"The runtime repository could not be reviewed:\n"
-"{runtime}"
+"The install may add this repository:\n"
+"{url}"
 msgstr ""
 "\n"
 "\n"
-"Hazina ya mazingira ya utekelezaji haikuweza kukaguliwa:\n"
-"{runtime}"
+"usakinishaji unaweza kuongeza hifadhi hii:\n"
+"{url}"
+
+msgid ""
+"AppImage for {architecture} · {size}\n"
+"Install for this user"
+msgstr ""
+"AppImage kwa {architecture} · {size}\n"
+"weka kwa mtumiaji huyu"
+
+msgid ""
+"Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
+msgstr ""
+"chagua kifurushi cha Alpine, marejeo au kifurushi cha Flatpak, au AppImage."
 
 msgid "Toggle Sidebar"
 msgstr "Badilisha Kipengele cha Kando"
@@ -426,7 +543,6 @@ msgstr ""
 msgid "Retry"
 msgstr "Jaribu tena"
 
-#, rust-format
 msgid ""
 "The preferences file could not be read, so the defaults are in use: {reason}"
 msgstr ""
@@ -439,10 +555,8 @@ msgstr "Huduma ya mfumo haipatikani. Mabadiliko ya mfumo mzima yamezimwa."
 msgid ""
 "This app is already installed or unavailable from the configured sources."
 msgstr ""
-"Programu hii tayari imesakinishwa au haiapatikani kutoka vyanzo "
-"vilivyowekwa."
+"Programu hii tayari imesakinishwa au haiapatikani kutoka vyanzo vilivyowekwa."
 
-#, rust-format
 msgid "No application named {name} is known to this catalogue."
 msgstr "Katalogi hii haitambui programu inayoitwa {name}."
 
@@ -473,11 +587,9 @@ msgstr "Tafuta programu"
 msgid "Search Results"
 msgstr "Matokeo ya Utafutaji"
 
-#, rust-format
 msgid "Remove {name}?"
 msgstr "Ondoa {name}?"
 
-#, rust-format
 msgid "Remove {name} from {source}? Other installed copies will be kept."
 msgstr ""
 "Ondoa {name} kutoka {source}? Nakala nyingine zilizosakinishwa zitabaki."
@@ -496,24 +608,20 @@ msgstr ""
 msgid "Updating everything"
 msgstr "Inasasisha kila kitu"
 
-#, rust-format
 msgid "Packages: {reason}"
 msgstr "Vifurushi: {reason}"
 
-#, rust-format
 msgid "System Flatpak: {reason}"
 msgstr "Flatpak ya mfumo: {reason}"
 
 msgid "no flatpak applications to update"
 msgstr "hakuna programu za Flatpak za kusasisha"
 
-#, rust-format
 msgid "{count} flatpak application updated"
 msgid_plural "{count} flatpak applications updated"
 msgstr[0] "Programu {count} ya Flatpak imesasishwa"
 msgstr[1] "Programu {count} za Flatpak zimesasishwa"
 
-#, rust-format
 msgid "flatpak: {reason}"
 msgstr "flatpak: {reason}"
 
@@ -523,31 +631,24 @@ msgstr "Kitu kingine bado kinaendelea."
 msgid "Refreshing the catalogue"
 msgstr "Inasasisha katalogi"
 
-#, rust-format
 msgid "Adding {url}"
 msgstr "Inaongeza {url}"
 
-#, rust-format
 msgid "{words} · refresh the catalogue to see what it offers"
 msgstr "{words} · onyesha upya katalogi kuona inachotoa"
 
-#, rust-format
 msgid "{url} added to your own installation"
 msgstr "{url} imeongezwa kwenye usakinishaji wako binafsi"
 
-#, rust-format
 msgid "Removing {name}"
 msgstr "Inaondoa {name}"
 
-#, rust-format
 msgid "{name} removed from your own installation"
 msgstr "{name} imeondolewa kwenye usakinishaji wako binafsi"
 
-#, rust-format
 msgid "Enabling {url}"
 msgstr "Inawasha {url}"
 
-#, rust-format
 msgid "Disabling {url}"
 msgstr "Inazima {url}"
 
@@ -560,15 +661,15 @@ msgstr "Kiungo kimenakiliwa"
 msgid "No launcher was found for this Alpine package."
 msgstr "Hakuna kianzishaji kilichopatikana kwa paketi hii ya Alpine."
 
-#, rust-format
 msgid ""
-"{apps} apps · {packages} packages · {installed} installed · {updates} updates\n"
+"{apps} apps · {packages} packages · {installed} installed · {updates} "
+"updates\n"
 "{size} on disk"
 msgstr ""
-"Programu {apps} · vifurushi {packages} · zilizosakinishwa {installed} · masasisho {updates}\n"
+"Programu {apps} · vifurushi {packages} · zilizosakinishwa {installed} · "
+"masasisho {updates}\n"
 "{size} kwenye diski"
 
-#, rust-format
 msgid "Catalog updated {date} at {time}"
 msgstr "Katalogi imesasishwa {date} tarehe {time}"
 
@@ -614,45 +715,38 @@ msgstr "Kusasisha"
 msgid "Removing"
 msgstr "Inaondoa"
 
-#, rust-format
 msgid "Installing {name} for this user only"
 msgstr "Kuweka {name} kwa mtumiaji huyu pekee"
 
-#, rust-format
 msgid "Updating {name}"
 msgstr "Inasasisha {name}"
 
-#, rust-format
 msgid "Updating {name} for this user only"
 msgstr "Inasasisha {name} kwa mtumiaji huyu pekee"
 
-#, rust-format
 msgid "Removing {name} for this user only"
 msgstr "Inaondoa {name} kwa mtumiaji huyu pekee"
 
-#, rust-format
 msgid "{name} installed for this user only"
 msgstr "{name} kimewekwa kwa mtumiaji huyu pekee"
 
-#, rust-format
 msgid "{name} updated"
 msgstr "{name} imesasishwa"
 
-#, rust-format
 msgid "{name} updated for this user only"
 msgstr "{name} imesasishwa kwa mtumiaji huyu pekee"
 
-#, rust-format
 msgid "{name} removed"
 msgstr "{name} imeondolewa"
 
-#, rust-format
 msgid "{name} removed for this user only"
 msgstr "{name} imeondolewa kwa mtumiaji huyu pekee"
 
-#, rust-format
 msgid "The catalogue could not be updated. {reason}"
 msgstr "Katalogi haikuweza kusasishwa. {reason}"
+
+msgid "AppImage Could Not Be Opened"
+msgstr "haikuweza kufungua AppImage"
 
 msgid ""
 "One place for applications and system tools, whether they come from apk "
@@ -765,6 +859,9 @@ msgstr "Hakuna programu zinazopatikana"
 msgid "Refresh the catalogue or check your repositories in Manage."
 msgstr "Sasisha orodha au angalia hifadhidata zako katika Usimamizi."
 
+msgid "AppImages"
+msgstr "AppImage"
+
 msgid "Nothing installed yet"
 msgstr "Hakuna kilichosakinishwa bado"
 
@@ -774,6 +871,18 @@ msgid ""
 msgstr ""
 "Programu unazoweka zinaonekana hapa, pamoja na toleo lililo kwenye kifaa "
 "hiki."
+
+msgid "Could not start the AppImage."
+msgstr "Haikuweza kuanzisha AppImage."
+
+msgid "Another change is running."
+msgstr "mabadiliko mengine yanaendelea."
+
+msgid "Removing AppImage"
+msgstr "inaondoa AppImage"
+
+msgid "AppImage removed"
+msgstr "imeondolewa AppImage"
 
 msgid "No Results Found"
 msgstr "Hakuna Matokeo Yaliyopatikana"
@@ -800,25 +909,21 @@ msgstr "Angalia masasisho ili kujenga katalogi."
 msgid "Press the button below to build it."
 msgstr "Bofya kitufe kilicho hapa chini ili ijenge."
 
-#, rust-format
 msgid "{count} result"
 msgid_plural "{count} results"
 msgstr[0] "{count} matokeo"
 msgstr[1] "{count} matokeo"
 
-#, rust-format
 msgid "{count} installed app"
 msgid_plural "{count} installed apps"
 msgstr[0] "{count} programu iliyosakinishwa"
 msgstr[1] "{count} programu zilizosakinishwa"
 
-#, rust-format
 msgid "{count} update"
 msgid_plural "{count} updates"
 msgstr[0] "{count} Sasisha"
 msgstr[1] "{count} Sasisho"
 
-#, rust-format
 msgid "Showing {shown} of {total}"
 msgstr "Inaonyesha {shown} kati ya {total}"
 
@@ -865,7 +970,6 @@ msgstr "Inasimamiwa na UFlinux · imewashwa"
 msgid "Managed by UFlinux · off"
 msgstr "Inasimamiwa na UFlinux · imezimwa"
 
-#, rust-format
 msgid "{key} · {origin} · managed by the system"
 msgstr "{key} · {origin} · inasimamiwa na mfumo"
 
@@ -899,23 +1003,47 @@ msgstr "Hakuna masasisho yaliyothibitishwa"
 msgid "Nothing to update"
 msgstr "Hakuna kitu cha kusasisha"
 
-#, rust-format
 msgid "{updates} · {size} to download"
 msgstr "{updates} · {size} la kupakua"
 
-#, rust-format
 msgid "{base} · {sources} did not answer"
 msgstr "{base} · {sources} hazikujibu"
 
-#, rust-format
+msgid "updated"
+msgstr "isasishwa"
+
+msgid "unchanged"
+msgstr "haijabadilika"
+
+msgid "from cache"
+msgstr "kutoka akiba"
+
+msgid "failed"
+msgstr "imeshindwa"
+
+msgid "skipped"
+msgstr "ilirukwa"
+
 msgid "{entries} entries · {updates} with an update · {size} read · {took}"
 msgstr ""
 "Maingizo {entries} · yenye sasisho {updates} · yaliyosomwa {size} · {took}"
 
+msgid ""
+"{entries} entries · {applications} applications · {utilities} system tools · "
+"{components} flatpak components · {installed} installed · {updates} with an "
+"update · catalogue {catalogue} · index {index} · {read} read · {took}"
+msgstr ""
+"Maingizo {entries} · programu {applications} · zana za mfumo {utilities} · "
+"vipengele vya Flatpak {components} · zilizowekwa {installed} · yenye sasisho "
+"{updates} · katalogi {catalogue} · faharasa {index} · yaliyosomwa {read} · "
+"{took}"
+
+msgid "{source} · {change} · {records} records · {size}"
+msgstr "{source} · {change} · maingizo {records} · {size}"
+
 msgid "Refresh failed"
 msgstr "Kuonyesha upya kumeshindwa"
 
-#, rust-format
 msgid ""
 "the refresh helper is not installed at {path}, so the catalogue cannot be "
 "rebuilt"
@@ -932,19 +1060,15 @@ msgstr "kusoma ripoti ya kuonyesha upya"
 msgid "waiting for the refresh helper"
 msgstr "kusubiri msaidizi wa kuonyesha upya"
 
-#, rust-format
 msgid "the refresh helper exited with {status}"
 msgstr "msaidizi wa kuonyesha upya amemaliza kwa hali {status}"
 
-#, rust-format
 msgid "{error}; the first 200 bytes were: {bytes}"
 msgstr "{error}; baiti 200 za kwanza zilikuwa: {bytes}"
 
-#, rust-format
 msgid "version {version} · {size} to download · {origin}"
 msgstr "toleo {version} · {size} la kupakua · {origin}"
 
-#, rust-format
 msgid ""
 "version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
 "add to the download."
@@ -952,14 +1076,12 @@ msgstr ""
 "toleo {version} · {size} kwa programu · {origin} · {scope}. Runtimes "
 "zinaweza kuongeza upakuaji."
 
-#, rust-format
 msgid ""
 "version {installed} installed{installation} · {available} available · {size}"
 msgstr ""
 "toleo {installed} limesakinishwa{installation} · {available} linapatikana · "
 "{size}"
 
-#, rust-format
 msgid "version {installed} installed{installation} · {size} on disk"
 msgstr "toleo {installed} limesakinishwa{installation} · {size} kwenye diski"
 
@@ -979,7 +1101,6 @@ msgstr "kwa mtumiaji huyu pekee"
 msgid "Search applications"
 msgstr "Tafuta programu"
 
-#, rust-format
 msgid ""
 "cannot reach the privileged helper ({reason}), so nothing can be installed"
 msgstr ""
@@ -1001,13 +1122,11 @@ msgstr "msaidizi hakutoa sababu yoyote"
 msgid "no system flatpak applications to update"
 msgstr "hakuna programu za Flatpak za mfumo za kusasisha"
 
-#, rust-format
 msgid "{count} system flatpak application updated"
 msgid_plural "{count} system flatpak applications updated"
 msgstr[0] "Programu {count} ya Flatpak ya mfumo imesasishwa"
 msgstr[1] "Programu {count} za Flatpak za mfumo zimesasishwa"
 
-#, rust-format
 msgid ""
 "{bus} is not on the system bus: install uflinux-software-system to make "
 "changes"
@@ -1017,6 +1136,19 @@ msgstr ""
 
 msgid "the authentication was declined, so nothing was changed"
 msgstr "uthibitishaji ulikataliwa, kwa hivyo hakuna kilichobadilishwa"
+
+msgid "Catalogue unavailable"
+msgstr "Katalogu haipatikani"
+
+msgid "{count} copy to update"
+msgid_plural "{count} copies to update"
+msgstr[0] "Nakala {count} ya kusasishwa"
+msgstr[1] "Nakala {count} za kusasishwa"
+
+msgid "{count} installed copy"
+msgid_plural "{count} installed copies"
+msgstr[0] "Nakala {count} iliyosakinishwa"
+msgstr[1] "Nakala {count} zilizosakinishwa"
 
 msgid "running apk"
 msgstr "kuendesha apk"
@@ -1029,6 +1161,9 @@ msgstr "kusoma maelezo ya faili"
 
 msgid "creating package snapshot"
 msgstr "kuunda nakala ya paketi"
+
+msgid "There is not enough space to stage this package."
+msgstr "hakuna nafasi ya kutosha kuandaa kifurushi hiki."
 
 msgid "reading package bytes"
 msgstr "kusoma baiti za paketi"
@@ -1078,7 +1213,6 @@ msgstr "Uendeshaji huu haujaidhinishwa kwa sesheni ya sasa."
 msgid "Another transaction is still running."
 msgstr "Mabadiliko mengine bado yanaendelea."
 
-#, rust-format
 msgid "No such {what}."
 msgstr "Hakuna {what}."
 
@@ -1098,8 +1232,7 @@ msgstr ""
 "kuthibitishwa."
 
 msgid ""
-"An app or runtime would come from a Flatpak source outside the official "
-"list."
+"An app or runtime would come from a Flatpak source outside the official list."
 msgstr ""
 "Programu au mazingira ya utekelezaji yangekutoka chanzo cha Flatpak nje ya "
 "orodha rasmi."
@@ -1115,6 +1248,15 @@ msgstr ""
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "Rejea ya Flatpak inatumia URL ya hifadhidata ambayo haiungwi mkono."
+
+msgid "This Flatpak bundle is built for a different architecture."
+msgstr "kifurushi hiki cha Flatpak kimejengwa kwa usanifu mwingine."
+
+msgid "The Flatpak bundle uses an unsupported repository URL."
+msgstr "kifurushi hiki cha Flatpak kinatumia URL ya hifadhi isiyoungwa mkono."
+
+msgid "The Flatpak bundle has no application ID."
+msgstr "kifurushi hiki cha Flatpak hakina kitambulisho cha programu."
 
 msgid "software cache"
 msgstr "hifadhi ya muda ya programu-jalizi"
@@ -1141,8 +1283,7 @@ msgid "Find, install and update applications"
 msgstr "Pata, sasisha na usasishe programu"
 
 msgid "app;store;install;update;upgrade;package;software;repository;"
-msgstr ""
-"aplikesheni;duka;usakinishe;sasisha;boresha;pakiti;programu;hifadhidata;"
+msgstr "aplikesheni;duka;usakinishe;sasisha;boresha;pakiti;programu;hifadhidata;"
 
 msgid "Install applications and the packages they need"
 msgstr "Sasisha programu na paketi zinazohitajiwa na programu hizo"
@@ -1193,8 +1334,8 @@ msgstr "Tafuta, usakinishe na sasisha programu kwenye UFlinux"
 msgid ""
 "One list of what can be put on this machine, whatever repository it comes "
 "from. An application offered by more than one source is one entry with a "
-"choice of where to take it, and the entry says which source it would use and"
-" why."
+"choice of where to take it, and the entry says which source it would use and "
+"why."
 msgstr ""
 "Orodha moja ya kile kinachoweza kuwekwa kwenye mashine hii, bila kujali "
 "hifadhidata inatoka wapi. Programu inayotolewa na vyanzo zaidi ya moja ni "
@@ -1209,8 +1350,8 @@ msgid ""
 "saying so, on the page you were already looking at."
 msgstr ""
 "Hifadhi hujibu viungo vya appstream://. Kiungo kinachotoa jina la "
-"kitambulisho cha sehemu, kutoka tovuti au kutoka programu nyingine, hufungua"
-" ukurasa wa programu hiyo hapa badala ya kupelekwa kwenye kivinjari, na "
+"kitambulisho cha sehemu, kutoka tovuti au kutoka programu nyingine, hufungua "
+"ukurasa wa programu hiyo hapa badala ya kupelekwa kwenye kivinjari, na "
 "mstari wa amri unachukua marejeleo yale yale; kitambulisho ambacho katalogi "
 "ya mashine hii haijui kinajibiwa kwa kusema hivyo, kwenye ukurasa ulikuwa "
 "tayari ukikiona."
@@ -1231,8 +1372,8 @@ msgstr ""
 "kupitia msaidizi wa root ambaye huombwa idhini kwa kila utendakazi"
 
 msgid ""
-"A flatpak application can instead be installed for the current user only, in"
-" that user's own installation, with no authorisation asked for"
+"A flatpak application can instead be installed for the current user only, in "
+"that user's own installation, with no authorisation asked for"
 msgstr ""
 "Kinyume chake, programu ya flatpak inaweza kuwekwa tu kwa mtumiaji wa sasa, "
 "katika nafasi yake ya usakinishaji mwenyewe, bila ombi la ruhusa."
@@ -1246,15 +1387,15 @@ msgid ""
 "A per-application choice of source, and an ordered list of sources for "
 "everything else"
 msgstr ""
-"Chaguo la chanzo kwa kila programu, na orodha iliyopangwa ya vyanzo kwa kila"
-" kitu kingine."
+"Chaguo la chanzo kwa kila programu, na orodha iliyopangwa ya vyanzo kwa kila "
+"kitu kingine."
 
 msgid ""
 "System tools and libraries kept out of the way, since neither is a thing a "
 "person picks"
 msgstr ""
-"Zana na maktaba za mfumo zinawekwa mbali, kwa kuwa hakuna kimoja kati yao ni"
-" kitu ambacho mtu huchagua."
+"Zana na maktaba za mfumo zinawekwa mbali, kwa kuwa hakuna kimoja kati yao ni "
+"kitu ambacho mtu huchagua."
 
 msgid "app store"
 msgstr "duka la programu"
@@ -1271,181 +1412,12 @@ msgstr "pakiti"
 msgid "repositories"
 msgstr "hifadhidata za pakiti"
 
-msgid "creating private package directory"
-msgstr "kuunda saraka ya kibinafsi ya kifurushi"
-
-msgid "The package changed after review."
-msgstr "Kifurushi kimebadilika baada ya ukaguzi."
-
-msgid "Choose a valid Type 2 AppImage."
-msgstr "Chagua AppImage halali ya Aina ya 2."
-
-msgid "This AppImage is built for a different architecture."
-msgstr "AppImage hii imejengwa kwa usanifu mwingine."
-
-msgid "reading AppImage size"
-msgstr "kusoma ukubwa wa AppImage"
-
-msgid "reading AppImage header"
-msgstr "kusoma kichwa cha AppImage"
-
-msgid "creating AppImage directory"
-msgstr "kuunda saraka ya AppImage"
-
-msgid "creating AppImage review directory"
-msgstr "kuunda saraka ya ukaguzi wa AppImage"
-
-msgid "reading AppImage contents"
-msgstr "kusoma yaliyomo katika AppImage"
-
-msgid "This AppImage has no AppRun entry point."
-msgstr "AppImage hii haina kituo cha kuingia cha AppRun."
-
-msgid "installing AppImage"
-msgstr "kuusakinisha AppImage"
-
-msgid "removing AppImage"
-msgstr "kuondoa AppImage"
-
-msgid "finding AppImage"
-msgstr "kutafuta AppImage"
-
-msgid "starting AppImage"
-msgstr "kuanzisha AppImage"
-
-msgid "reading AppImage output"
-msgstr "kusoma pato la AppImage"
-
-msgid "running AppImage"
-msgstr "kuendesha AppImage"
-
-msgid "The AppImage exited with an error."
-msgstr "AppImage ilisimama na kosa."
-
 msgid ""
-"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
-"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
-"to review them for installation.\n"
-"\n"
-"Options:\n"
-"  -h, --help           Show this help\n"
-"  -V, --version        Show the version\n"
-"      --show ID        Open the page of one application\n"
-"      --install ID     Open that page and install the application\n"
+"First release: browsing and search over apk repositories and flatpak "
+"remotes, install, remove and update through a polkit-authorized helper, an "
+"updates page, and a choice of source per application."
 msgstr ""
-"Matumizi: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Hufungua duka la programu. Kitambulisho cha kipengele, au kiungo cha appstream:// kinachotaja\n"
-"kimoja, hufungua ukurasa wa programu hiyo. Fungua faili za .apk, .flatpakref, .flatpak\n"
-"au .AppImage ili ikague kwa usakinishaji.\n"
-"\n"
-"Chaguzi:\n"
-"  -h, --help           Onyesha msaada huu\n"
-"  -V, --version        Onyesha toleo\n"
-"      --show ID        Fungua ukurasa wa programu moja\n"
-"      --install ID     Fungua ukurasa huo na usakinishi programu\n"
-
-msgid "An installed AppImage ID is required."
-msgstr "hitaji kitambulisho cha AppImage iliyowekwa"
-
-msgid "Alpine packages, Flatpaks and AppImages"
-msgstr "vipaketi vya Alpine, Flatpak na AppImage"
-
-msgid "Install for This User"
-msgstr "weka kwa mtumiaji huyu"
-
-msgid "creating Flatpak review directory"
-msgstr "kuunda saraka ya ukaguzi wa Flatpak"
-
-#, rust-format
-msgid ""
-"Flatpak bundle {id}\n"
-"Branch {branch} ({architecture})\n"
-"Install {location}"
-msgstr ""
-"kifurushi cha Flatpak {id}\n"
-"Tawi {branch} ({architecture})\n"
-"sakinisha {location}"
-
-#, rust-format
-msgid ""
-"\n"
-"\n"
-"The install may add this repository:\n"
-"{url}"
-msgstr ""
-"\n"
-"\n"
-"usakinishaji unaweza kuongeza hifadhi hii:\n"
-"{url}"
-
-#, rust-format
-msgid ""
-"AppImage for {architecture} · {size}\n"
-"Install for this user"
-msgstr ""
-"AppImage kwa {architecture} · {size}\n"
-"weka kwa mtumiaji huyu"
-
-msgid ""
-"Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
-msgstr ""
-"chagua kifurushi cha Alpine, marejeo au kifurushi cha Flatpak, au AppImage."
-
-msgid "AppImage Could Not Be Opened"
-msgstr "haikuweza kufungua AppImage"
-
-msgid "AppImages"
-msgstr "AppImage"
-
-msgid "Could not start the AppImage."
-msgstr "Haikuweza kuanzisha AppImage."
-
-msgid "Another change is running."
-msgstr "mabadiliko mengine yanaendelea."
-
-msgid "Removing AppImage"
-msgstr "inaondoa AppImage"
-
-msgid "AppImage removed"
-msgstr "imeondolewa AppImage"
-
-msgid "There is not enough space to stage this package."
-msgstr "hakuna nafasi ya kutosha kuandaa kifurushi hiki."
-
-msgid "This Flatpak bundle is built for a different architecture."
-msgstr "kifurushi hiki cha Flatpak kimejengwa kwa usanifu mwingine."
-
-msgid "The Flatpak bundle uses an unsupported repository URL."
-msgstr "kifurushi hiki cha Flatpak kinatumia URL ya hifadhi isiyoungwa mkono."
-
-msgid "The Flatpak bundle has no application ID."
-msgstr "kifurushi hiki cha Flatpak hakina kitambulisho cha programu."
-
-msgid "updated"
-msgstr "isasishwa"
-
-msgid "unchanged"
-msgstr "haijabadilika"
-
-msgid "from cache"
-msgstr "kutoka akiba"
-
-msgid "failed"
-msgstr "imeshindwa"
-
-msgid "skipped"
-msgstr "ilirukwa"
-
-#, rust-format
-msgid "{entries} entries · {applications} applications · {utilities} system tools · {components} flatpak components · {installed} installed · {updates} with an update · catalogue {catalogue} · index {index} · {read} read · {took}"
-msgstr "Maingizo {entries} · programu {applications} · zana za mfumo {utilities} · vipengele vya Flatpak {components} · zilizowekwa {installed} · yenye sasisho {updates} · katalogi {catalogue} · faharasa {index} · yaliyosomwa {read} · {took}"
-
-#, rust-format
-msgid "{source} · {change} · {records} records · {size}"
-msgstr "{source} · {change} · maingizo {records} · {size}"
-
-msgid "First release: browsing and search over apk repositories and flatpak remotes, install, remove and update through a polkit-authorized helper, an updates page, and a choice of source per application."
-msgstr "Toleo la kwanza: vinjari na utafute kati ya hifadhidata za apk na vyanzo vya mbali vya flatpak, sakinisha, ondoa na sasisha kupitia kisaidia kilichoidhinishwa na polkit, ukurasa wa masasisho, na chaguo la chanzo kwa kila programu."
+"Toleo la kwanza: vinjari na utafute kati ya hifadhidata za apk na vyanzo vya "
+"mbali vya flatpak, sakinisha, ondoa na sasisha kupitia kisaidia "
+"kilichoidhinishwa na polkit, ukurasa wa masasisho, na chaguo la chanzo kwa "
+"kila programu."

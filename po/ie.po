@@ -15,6 +15,17 @@ msgstr ""
 msgid "Reading Flatpak sources"
 msgstr "Lection del fontes Flatpak"
 
+msgid "1 update is available"
+msgstr "1 actualisation disponibil"
+
+msgid "{count} update is available"
+msgid_plural "{count} updates are available"
+msgstr[0] "{count} actualisation disponibil"
+msgstr[1] "{count} actualisationes disponibil"
+
+msgid "Software updates"
+msgstr "Actualisationes de programma"
+
 msgid "Building the search index"
 msgstr "Construction del indice de recerca"
 
@@ -95,6 +106,12 @@ msgstr "Li request de file de installation ne es valid."
 msgid "The Flatpak reference changed after review."
 msgstr "Li referentie Flatpak ha changat pos li examination."
 
+msgid "creating private package directory"
+msgstr "crear li directorie privativ del pacchetto"
+
+msgid "The package changed after review."
+msgstr "Li pacchetto changeat pos li revision."
+
 msgid "Alpine could not verify the package signature."
 msgstr "Alpine ne ha potet verificar li signature del pacchetto."
 
@@ -107,17 +124,91 @@ msgstr ""
 msgid "The store's worker stopped while the job was running."
 msgstr "Li laborator del magazin cessava dum li tache esset in execution."
 
-#, rust-format
+msgid "Choose a valid Type 2 AppImage."
+msgstr "Selecta un valid AppImage de Tip 2."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "Ti AppImage es constructet por un alteri architectura."
+
+msgid "reading AppImage size"
+msgstr "leer li grandie del AppImage"
+
+msgid "reading AppImage header"
+msgstr "leer li chevie del AppImage"
+
+msgid "creating AppImage directory"
+msgstr "crear li directorie del AppImage"
+
+msgid "creating AppImage review directory"
+msgstr "crear li directorie de revision del AppImage"
+
+msgid "reading AppImage contents"
+msgstr "leer li contenue del AppImage"
+
+msgid "This AppImage has no AppRun entry point."
+msgstr "Ti AppImage ne have nule intrada punctu AppRun."
+
+msgid "installing AppImage"
+msgstr "installante li AppImage"
+
+msgid "removing AppImage"
+msgstr "remover li AppImage"
+
+msgid "finding AppImage"
+msgstr "trovar li AppImage"
+
+msgid "starting AppImage"
+msgstr "iniciante li AppImage"
+
+msgid "reading AppImage output"
+msgstr "leer li exitu del AppImage"
+
+msgid "running AppImage"
+msgstr "executante li AppImage"
+
+msgid "The AppImage exited with an error."
+msgstr "Li AppImage exiva con un error."
+
+msgid ""
+"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming "
+"one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage "
+"files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+msgstr ""
+"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming "
+"one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage "
+"files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+
+msgid "An installed AppImage ID is required."
+msgstr "Un ID de un instalat AppImage es necessar"
+
 msgid "This store shows one application at a time, so {list} was left closed."
 msgstr ""
 "Ti magazin monstra un application a un vice, por to {list} restat clusset."
 
-#, rust-format
 msgid "{word} is not an option this store has; --help lists the ones it does."
 msgstr ""
 "{word} ne es un option de ti magazin; --help lista les options que il ha."
 
-#, rust-format
 msgid ""
 "{flag} names an application and needs one after it, as in {flag} "
 "org.gimp.GIMP."
@@ -125,11 +216,9 @@ msgstr ""
 "{flag} nomina un application e besona un pos se, quam in {flag} "
 "org.gimp.GIMP."
 
-#, rust-format
 msgid "the server answered {status}"
 msgstr "li servitor respondet {status}"
 
-#, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "dict {type} plu tosto que trimpar un picture"
 
@@ -145,7 +234,6 @@ msgstr "scribent li imagens"
 msgid "publishing artwork"
 msgstr "publicant li imagens"
 
-#, rust-format
 msgid "Estimated download including dependencies: {size}"
 msgstr "Download estimat inclusiv dependenties: {size}"
 
@@ -155,11 +243,9 @@ msgstr "Tascas"
 msgid "Loading catalogue"
 msgstr "Cargante le catalogo"
 
-#, rust-format
 msgid "Tasks · {title} · {percent}%"
 msgstr "Taches · {title} · {percent}%"
 
-#, rust-format
 msgid "Tasks · {title}"
 msgstr "Taches · {title}"
 
@@ -259,6 +345,9 @@ msgstr "Installar de File"
 msgid "Review"
 msgstr "Revider"
 
+msgid "Alpine packages, Flatpaks and AppImages"
+msgstr "Alpine paches, Flatpaks e AppImages"
+
 msgid "This AppStream link does not identify an application."
 msgstr "Iste ligamine AppStream non identifica un application."
 
@@ -274,12 +363,14 @@ msgstr "Le File Non Poteva Esser Aperite"
 msgid "Close"
 msgstr "Closar"
 
-#, rust-format
 msgid "Install {name}?"
 msgstr "Installar {name}?"
 
 msgid "Cancel"
 msgstr "Anullar"
+
+msgid "Install for This User"
+msgstr "Instalar por ti usator"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Install"
@@ -305,7 +396,6 @@ msgstr ""
 "Un altere cambio es in execution. Probar aperir le file de novo quando illo "
 "fini."
 
-#, rust-format
 msgid "Installing {name}"
 msgstr "Installante {name}"
 
@@ -313,7 +403,6 @@ msgstr "Installante {name}"
 msgid "Installing"
 msgstr "Installation"
 
-#, rust-format
 msgid "{name} installed"
 msgstr "{name} installate"
 
@@ -323,17 +412,37 @@ msgstr "Actualisar le applicationes installate"
 msgid "Finishing…"
 msgstr "Finalisation…"
 
+msgid ""
+"\n"
+"\n"
+"The install may also add this runtime repository:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Li installation posse anc adjcter ti repositorie de runtime:\n"
+"{runtime}"
+
+msgid ""
+"\n"
+"\n"
+"The runtime repository could not be reviewed:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Li repositorie de runtime ne esset examinabil:\n"
+"{runtime}"
+
 msgid "creating APK review directory"
 msgstr "creant li directorio de examination de APK"
 
 msgid "reading Alpine architecture"
 msgstr "legent li architectura Alpine"
 
-#, rust-format
 msgid "This APK is built for {architecture}."
 msgstr "Ti APK es constructet por {architecture}."
 
-#, rust-format
 msgid ""
 "Alpine package {version} ({architecture})\n"
 "Install for all users\n"
@@ -345,7 +454,6 @@ msgstr ""
 "\n"
 "{summary}"
 
-#, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
 "Install {location}\n"
@@ -359,29 +467,40 @@ msgstr ""
 "Li installation posse adjunter ti repositoria:\n"
 "{url}"
 
-#, rust-format
-msgid ""
-"\n"
-"\n"
-"The install may also add this runtime repository:\n"
-"{runtime}"
-msgstr ""
-"\n"
-"\n"
-"Li installation posse anc adjcter ti repositorie de runtime:\n"
-"{runtime}"
+msgid "creating Flatpak review directory"
+msgstr "creante li revision directory de Flatpak"
 
-#, rust-format
+msgid ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"Install {location}"
+msgstr ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"Instalar {location}"
+
 msgid ""
 "\n"
 "\n"
-"The runtime repository could not be reviewed:\n"
-"{runtime}"
+"The install may add this repository:\n"
+"{url}"
 msgstr ""
 "\n"
 "\n"
-"Li repositorie de runtime ne esset examinabil:\n"
-"{runtime}"
+"Li installation posse adder ti repository:\n"
+"{url}"
+
+msgid ""
+"AppImage for {architecture} · {size}\n"
+"Install for this user"
+msgstr ""
+"AppImage por {architecture} · {size}\n"
+"Instalar por ti usator"
+
+msgid ""
+"Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
+msgstr ""
+"Selecte un Alpine pache, un referentie o bundle de Flatpak, o un AppImage."
 
 msgid "Toggle Sidebar"
 msgstr "Alternar le barra lateral"
@@ -422,7 +541,6 @@ msgstr ""
 msgid "Retry"
 msgstr "Retentar"
 
-#, rust-format
 msgid ""
 "The preferences file could not be read, so the defaults are in use: {reason}"
 msgstr ""
@@ -439,7 +557,6 @@ msgid ""
 msgstr ""
 "Iste application es jam installate o non disponibile del fontes configurate."
 
-#, rust-format
 msgid "No application named {name} is known to this catalogue."
 msgstr "Null application nominat {name} es conusset in ti catalog."
 
@@ -471,11 +588,9 @@ msgid "Search Results"
 msgstr "Resultates del sercha"
 
 # Matched against installed GNOME translation catalogs.
-#, rust-format
 msgid "Remove {name}?"
 msgstr "Remover {name}?"
 
-#, rust-format
 msgid "Remove {name} from {source}? Other installed copies will be kept."
 msgstr "Remover {name} ex {source}? Li alteri installat copies restar."
 
@@ -492,24 +607,20 @@ msgstr "Adjunte ti fonte Flatpak al vor conto de usator ante de installar."
 msgid "Updating everything"
 msgstr "Actualisante omne"
 
-#, rust-format
 msgid "Packages: {reason}"
 msgstr "Packages: {reason}"
 
-#, rust-format
 msgid "System Flatpak: {reason}"
 msgstr "Flatpak del sistema: {reason}"
 
 msgid "no flatpak applications to update"
 msgstr "null application flatpak por actualisar"
 
-#, rust-format
 msgid "{count} flatpak application updated"
 msgid_plural "{count} flatpak applications updated"
 msgstr[0] "{count} application flatpak actualisat"
 msgstr[1] "{count} applications flatpak actualisat"
 
-#, rust-format
 msgid "flatpak: {reason}"
 msgstr "flatpak: {reason}"
 
@@ -519,31 +630,24 @@ msgstr "Alcun altere cosa es ancora in execution."
 msgid "Refreshing the catalogue"
 msgstr "Refrescante li catalogo"
 
-#, rust-format
 msgid "Adding {url}"
 msgstr "Adjention de {url}"
 
-#, rust-format
 msgid "{words} · refresh the catalogue to see what it offers"
 msgstr "{words} · renovar li catalog por vider quo it offri"
 
-#, rust-format
 msgid "{url} added to your own installation"
 msgstr "{url} adjetat a tui propri installation"
 
-#, rust-format
 msgid "Removing {name}"
 msgstr "Remotion de {name}"
 
-#, rust-format
 msgid "{name} removed from your own installation"
 msgstr "{name} removet ex tui propri installation"
 
-#, rust-format
 msgid "Enabling {url}"
 msgstr "Activante {url}"
 
-#, rust-format
 msgid "Disabling {url}"
 msgstr "Desactivante {url}"
 
@@ -556,7 +660,6 @@ msgstr "Copiat li ligament"
 msgid "No launcher was found for this Alpine package."
 msgstr "Nulle lanciator esseva trovate pro iste pacchetto Alpine."
 
-#, rust-format
 msgid ""
 "{apps} apps · {packages} packages · {installed} installed · {updates} "
 "updates\n"
@@ -566,7 +669,6 @@ msgstr ""
 "actualisationes\n"
 "{size} sur li disco"
 
-#, rust-format
 msgid "Catalog updated {date} at {time}"
 msgstr "Catalogo actualisate {date} a {time}"
 
@@ -614,45 +716,38 @@ msgstr "Actualizando"
 msgid "Removing"
 msgstr "Removente"
 
-#, rust-format
 msgid "Installing {name} for this user only"
 msgstr "Installante {name} solmen por ti usator"
 
-#, rust-format
 msgid "Updating {name}"
 msgstr "Actualisante {name}"
 
-#, rust-format
 msgid "Updating {name} for this user only"
 msgstr "Actualisante {name} solmen por ti usator"
 
-#, rust-format
 msgid "Removing {name} for this user only"
 msgstr "Removente {name} solmen por ti usator"
 
-#, rust-format
 msgid "{name} installed for this user only"
 msgstr "{name} installat solmen por ti usator"
 
-#, rust-format
 msgid "{name} updated"
 msgstr "{name} actualisat"
 
-#, rust-format
 msgid "{name} updated for this user only"
 msgstr "{name} actualisat solmen por ti usator"
 
-#, rust-format
 msgid "{name} removed"
 msgstr "{name} removet"
 
-#, rust-format
 msgid "{name} removed for this user only"
 msgstr "{name} removet solmen por ti usator"
 
-#, rust-format
 msgid "The catalogue could not be updated. {reason}"
 msgstr "Li catalog ne esset actualisabil. {reason}"
+
+msgid "AppImage Could Not Be Opened"
+msgstr "Ne esset posibli aperer li AppImage"
 
 msgid ""
 "One place for applications and system tools, whether they come from apk "
@@ -769,6 +864,9 @@ msgstr "Nulle applicationes disponibile"
 msgid "Refresh the catalogue or check your repositories in Manage."
 msgstr "Actualisar le catalogo o verificar tu repositories in Gestionar."
 
+msgid "AppImages"
+msgstr "AppImage"
+
 msgid "Nothing installed yet"
 msgstr "Nihil installat ankora"
 
@@ -778,6 +876,18 @@ msgid ""
 msgstr ""
 "Le applicationes que tu instala appare ci, con le version que es sur le "
 "machina."
+
+msgid "Could not start the AppImage."
+msgstr "Ne esset posibli iniciar li AppImage."
+
+msgid "Another change is running."
+msgstr "Un alt change es activmen."
+
+msgid "Removing AppImage"
+msgstr "Remover li AppImage"
+
+msgid "AppImage removed"
+msgstr "AppImage removet"
 
 msgid "No Results Found"
 msgstr "Nulle resultatos trovate"
@@ -804,25 +914,21 @@ msgstr "Verfica actualisationes por reconstructer li catalogue."
 msgid "Press the button below to build it."
 msgstr "Pres li button sub por reconstructer it."
 
-#, rust-format
 msgid "{count} result"
 msgid_plural "{count} results"
 msgstr[0] "{count} resultato"
 msgstr[1] "{count} resultatos"
 
-#, rust-format
 msgid "{count} installed app"
 msgid_plural "{count} installed apps"
 msgstr[0] "{count} application installate"
 msgstr[1] "{count} applicationes installate"
 
-#, rust-format
 msgid "{count} update"
 msgid_plural "{count} updates"
 msgstr[0] "{count} actualisation"
 msgstr[1] "{count} actualisationes"
 
-#, rust-format
 msgid "Showing {shown} of {total}"
 msgstr "Monstrante {shown} de {total}"
 
@@ -869,7 +975,6 @@ msgstr "Geret per UFlinux · activate"
 msgid "Managed by UFlinux · off"
 msgstr "Geret per UFlinux · inactiv"
 
-#, rust-format
 msgid "{key} · {origin} · managed by the system"
 msgstr "{key} · {origin} · geret per li sistema"
 
@@ -904,23 +1009,47 @@ msgstr "Nulle actualisationes confirmate"
 msgid "Nothing to update"
 msgstr "Nihil a actualisar"
 
-#, rust-format
 msgid "{updates} · {size} to download"
 msgstr "{updates} · {size} a descargar"
 
-#, rust-format
 msgid "{base} · {sources} did not answer"
 msgstr "{base} · {sources} ne respondet"
 
-#, rust-format
+msgid "updated"
+msgstr "actualisat"
+
+msgid "unchanged"
+msgstr "sin changement"
+
+msgid "from cache"
+msgstr "ex li cache"
+
+msgid "failed"
+msgstr "ne successit"
+
+msgid "skipped"
+msgstr "omisset"
+
 msgid "{entries} entries · {updates} with an update · {size} read · {took}"
 msgstr ""
 "{entries} intratas · {updates} con un actualisation · {size} lect · {took}"
 
+msgid ""
+"{entries} entries · {applications} applications · {utilities} system tools · "
+"{components} flatpak components · {installed} installed · {updates} with an "
+"update · catalogue {catalogue} · index {index} · {read} read · {took}"
+msgstr ""
+"{entries} intratas · {applications} applicationes · {utilities} utiles del "
+"sistema · {components} componentes de Flatpak · {installed} installate · "
+"{updates} con un actualisation · catalogo {catalogue} · índice {index} · "
+"{read} lect · {took}"
+
+msgid "{source} · {change} · {records} records · {size}"
+msgstr "{source} · {change} · {records} intratas · {size}"
+
 msgid "Refresh failed"
 msgstr "Actualisation ne successet"
 
-#, rust-format
 msgid ""
 "the refresh helper is not installed at {path}, so the catalogue cannot be "
 "rebuilt"
@@ -937,31 +1066,27 @@ msgstr "legent li report de renovation"
 msgid "waiting for the refresh helper"
 msgstr "attendente li adjutor de renovation"
 
-#, rust-format
 msgid "the refresh helper exited with {status}"
 msgstr "li adjutor de renovation exivet con {status}"
 
-#, rust-format
 msgid "{error}; the first 200 bytes were: {bytes}"
 msgstr "{error}; li unesim 200 bytes esset: {bytes}"
 
-#, rust-format
 msgid "version {version} · {size} to download · {origin}"
 msgstr "version {version} · {size} por descargar · {origin}"
 
-#, rust-format
 msgid ""
 "version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
 "add to the download."
-msgstr "version {version} · {size} por li application · {origin} · {scope}. Runtimes posse augmentar li download."
+msgstr ""
+"version {version} · {size} por li application · {origin} · {scope}. Runtimes "
+"posse augmentar li download."
 
-#, rust-format
 msgid ""
 "version {installed} installed{installation} · {available} available · {size}"
 msgstr ""
 "version {installed} installat{installation} · {available} disponibil · {size}"
 
-#, rust-format
 msgid "version {installed} installed{installation} · {size} on disk"
 msgstr "version {installed} installat{installation} · {size} sur li disco"
 
@@ -981,7 +1106,6 @@ msgstr "solmen por ti usator"
 msgid "Search applications"
 msgstr "Recercar applicationes"
 
-#, rust-format
 msgid ""
 "cannot reach the privileged helper ({reason}), so nothing can be installed"
 msgstr ""
@@ -1003,13 +1127,11 @@ msgstr "li adjutor ne ha dat un ration"
 msgid "no system flatpak applications to update"
 msgstr "null application flatpak del sistema por actualisar"
 
-#, rust-format
 msgid "{count} system flatpak application updated"
 msgid_plural "{count} system flatpak applications updated"
 msgstr[0] "{count} application flatpak del sistema actualisat"
 msgstr[1] "{count} applications flatpak del sistema actualisat"
 
-#, rust-format
 msgid ""
 "{bus} is not on the system bus: install uflinux-software-system to make "
 "changes"
@@ -1019,6 +1141,19 @@ msgstr ""
 
 msgid "the authentication was declined, so nothing was changed"
 msgstr "li authentication esset refusat, thus nihil esset changat"
+
+msgid "Catalogue unavailable"
+msgstr "Catalogo ídisponibil"
+
+msgid "{count} copy to update"
+msgid_plural "{count} copies to update"
+msgstr[0] "{count} copia a actualisar"
+msgstr[1] "{count} copias a actualisar"
+
+msgid "{count} installed copy"
+msgid_plural "{count} installed copies"
+msgstr[0] "{count} copia installate"
+msgstr[1] "{count} copias installate"
 
 msgid "running apk"
 msgstr "executante apk"
@@ -1031,6 +1166,9 @@ msgstr "legent li information del file"
 
 msgid "creating package snapshot"
 msgstr "creant li snapshot del pacchetto"
+
+msgid "There is not enough space to stage this package."
+msgstr "Ne esset suficient spacy por preparar ti pache."
 
 msgid "reading package bytes"
 msgstr "legent li bytes del pacchetto"
@@ -1080,7 +1218,6 @@ msgstr "Ti operation ne es autorisat por li session actual."
 msgid "Another transaction is still running."
 msgstr "Un altere modification es ancora in execution."
 
-#, rust-format
 msgid "No such {what}."
 msgstr "Nul {what} esset trovat."
 
@@ -1113,6 +1250,15 @@ msgstr "Li personal fonte Flatpak es desactivat o difere del fonte livrat."
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "Li referentie Flatpak usa un URL de repository ne suportat."
+
+msgid "This Flatpak bundle is built for a different architecture."
+msgstr "Li Flatpak bundle es constructet por un alter architectura."
+
+msgid "The Flatpak bundle uses an unsupported repository URL."
+msgstr "Li Flatpak bundle usa un URL de repository neosupportet."
+
+msgid "The Flatpak bundle has no application ID."
+msgstr "Li Flatpak bundle ne have application ID."
 
 msgid "software cache"
 msgstr "cache de software"
@@ -1268,179 +1414,11 @@ msgstr "pacchettos"
 msgid "repositories"
 msgstr "repositorios"
 
-msgid "creating private package directory"
-msgstr "crear li directorie privativ del pacchetto"
-
-msgid "The package changed after review."
-msgstr "Li pacchetto changeat pos li revision."
-
-msgid "Choose a valid Type 2 AppImage."
-msgstr "Selecta un valid AppImage de Tip 2."
-
-msgid "This AppImage is built for a different architecture."
-msgstr "Ti AppImage es constructet por un alteri architectura."
-
-msgid "reading AppImage size"
-msgstr "leer li grandie del AppImage"
-
-msgid "reading AppImage header"
-msgstr "leer li chevie del AppImage"
-
-msgid "creating AppImage directory"
-msgstr "crear li directorie del AppImage"
-
-msgid "creating AppImage review directory"
-msgstr "crear li directorie de revision del AppImage"
-
-msgid "reading AppImage contents"
-msgstr "leer li contenue del AppImage"
-
-msgid "This AppImage has no AppRun entry point."
-msgstr "Ti AppImage ne have nule intrada punctu AppRun."
-
-msgid "installing AppImage"
-msgstr "installante li AppImage"
-
-msgid "removing AppImage"
-msgstr "remover li AppImage"
-
-msgid "finding AppImage"
-msgstr "trovar li AppImage"
-
-msgid "starting AppImage"
-msgstr "iniciante li AppImage"
-
-msgid "reading AppImage output"
-msgstr "leer li exitu del AppImage"
-
-msgid "running AppImage"
-msgstr "executante li AppImage"
-
-msgid "The AppImage exited with an error."
-msgstr "Li AppImage exiva con un error."
-
 msgid ""
-"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
-"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
-"to review them for installation.\n"
-"\n"
-"Options:\n"
-"  -h, --help           Show this help\n"
-"  -V, --version        Show the version\n"
-"      --show ID        Open the page of one application\n"
-"      --install ID     Open that page and install the application\n"
+"First release: browsing and search over apk repositories and flatpak "
+"remotes, install, remove and update through a polkit-authorized helper, an "
+"updates page, and a choice of source per application."
 msgstr ""
-"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
-"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
-"to review them for installation.\n"
-"\n"
-"Options:\n"
-"  -h, --help           Show this help\n"
-"  -V, --version        Show the version\n"
-"      --show ID        Open the page of one application\n"
-"      --install ID     Open that page and install the application\n"
-
-msgid "An installed AppImage ID is required."
-msgstr "Un ID de un instalat AppImage es necessar"
-
-msgid "Alpine packages, Flatpaks and AppImages"
-msgstr "Alpine paches, Flatpaks e AppImages"
-
-msgid "Install for This User"
-msgstr "Instalar por ti usator"
-
-msgid "creating Flatpak review directory"
-msgstr "creante li revision directory de Flatpak"
-
-#, rust-format
-msgid ""
-"Flatpak bundle {id}\n"
-"Branch {branch} ({architecture})\n"
-"Install {location}"
-msgstr ""
-"Flatpak bundle {id}\n"
-"Branch {branch} ({architecture})\n"
-"Instalar {location}"
-
-#, rust-format
-msgid ""
-"\n"
-"\n"
-"The install may add this repository:\n"
-"{url}"
-msgstr ""
-"\n"
-"\n"
-"Li installation posse adder ti repository:\n"
-"{url}"
-
-#, rust-format
-msgid ""
-"AppImage for {architecture} · {size}\n"
-"Install for this user"
-msgstr ""
-"AppImage por {architecture} · {size}\n"
-"Instalar por ti usator"
-
-msgid "Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
-msgstr "Selecte un Alpine pache, un referentie o bundle de Flatpak, o un AppImage."
-
-msgid "AppImage Could Not Be Opened"
-msgstr "Ne esset posibli aperer li AppImage"
-
-msgid "AppImages"
-msgstr "AppImage"
-
-msgid "Could not start the AppImage."
-msgstr "Ne esset posibli iniciar li AppImage."
-
-msgid "Another change is running."
-msgstr "Un alt change es activmen."
-
-msgid "Removing AppImage"
-msgstr "Remover li AppImage"
-
-msgid "AppImage removed"
-msgstr "AppImage removet"
-
-msgid "There is not enough space to stage this package."
-msgstr "Ne esset suficient spacy por preparar ti pache."
-
-msgid "This Flatpak bundle is built for a different architecture."
-msgstr "Li Flatpak bundle es constructet por un alter architectura."
-
-msgid "The Flatpak bundle uses an unsupported repository URL."
-msgstr "Li Flatpak bundle usa un URL de repository neosupportet."
-
-msgid "The Flatpak bundle has no application ID."
-msgstr "Li Flatpak bundle ne have application ID."
-
-msgid "updated"
-msgstr "actualisat"
-
-msgid "unchanged"
-msgstr "sin changement"
-
-msgid "from cache"
-msgstr "ex li cache"
-
-msgid "failed"
-msgstr "ne successit"
-
-msgid "skipped"
-msgstr "omisset"
-
-#, rust-format
-msgid "{entries} entries · {applications} applications · {utilities} system tools · {components} flatpak components · {installed} installed · {updates} with an update · catalogue {catalogue} · index {index} · {read} read · {took}"
-msgstr "{entries} intratas · {applications} applicationes · {utilities} utiles del sistema · {components} componentes de Flatpak · {installed} installate · {updates} con un actualisation · catalogo {catalogue} · índice {index} · {read} lect · {took}"
-
-#, rust-format
-msgid "{source} · {change} · {records} records · {size}"
-msgstr "{source} · {change} · {records} intratas · {size}"
-
-msgid "First release: browsing and search over apk repositories and flatpak remotes, install, remove and update through a polkit-authorized helper, an updates page, and a choice of source per application."
-msgstr "Primi version: navigar e cercar inter le repositories apk e Flatpak remotes, instalar, remover e actualisar per un adjutor autorisate per polkit, un pagina de actualisationes, e un election de fonte per application."
+"Primi version: navigar e cercar inter le repositories apk e Flatpak remotes, "
+"instalar, remover e actualisar per un adjutor autorisate per polkit, un "
+"pagina de actualisationes, e un election de fonte per application."

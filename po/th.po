@@ -15,6 +15,16 @@ msgstr ""
 msgid "Reading Flatpak sources"
 msgstr "กำลังอ่านแคตตาล็อก Flatpak"
 
+msgid "1 update is available"
+msgstr "มีอัปเดตพร้อมใช้งาน 1 รายการ"
+
+msgid "{count} update is available"
+msgid_plural "{count} updates are available"
+msgstr[0] "มีอัปเดตพร้อมใช้งาน {count} รายการ"
+
+msgid "Software updates"
+msgstr "การอัปเดตซอฟต์แวร์"
+
 msgid "Building the search index"
 msgstr "กำลังสร้างดัชนีการค้นหา"
 
@@ -91,6 +101,12 @@ msgstr "คำขอไฟล์ติดตั้งไม่ถูกต้อ
 msgid "The Flatpak reference changed after review."
 msgstr "การอ้างอิง Flatpak เปลี่ยนไปหลังการตรวจสอบ"
 
+msgid "creating private package directory"
+msgstr "กำลังสร้างโฟลเดอร์แพ็กเกจส่วนตัว"
+
+msgid "The package changed after review."
+msgstr "แพ็กเกจเปลี่ยนไปหลังตรวจสอบ"
+
 msgid "Alpine could not verify the package signature."
 msgstr "Alpine ไม่สามารถตรวจสอบลายเซ็นของแพ็กเกจได้"
 
@@ -101,25 +117,95 @@ msgstr "บัสไม่ยอมบอกว่าใครเป็นผู
 msgid "The store's worker stopped while the job was running."
 msgstr "โพรเซสของสโตร์ได้หยุดทำงานระหว่างที่งานกำลังดำเนินอยู่."
 
-#, rust-format
+msgid "Choose a valid Type 2 AppImage."
+msgstr "เลือก AppImage ประเภท 2 ที่ถูกต้อง"
+
+msgid "This AppImage is built for a different architecture."
+msgstr "AppImage นี้ถูกสร้างสำหรับสถาปัตยกรรมอื่น."
+
+msgid "reading AppImage size"
+msgstr "กำลังอ่านขนาด AppImage"
+
+msgid "reading AppImage header"
+msgstr "กำลังอ่านส่วนหัว AppImage"
+
+msgid "creating AppImage directory"
+msgstr "กำลังสร้างโฟลเดอร์ AppImage"
+
+msgid "creating AppImage review directory"
+msgstr "กำลังสร้างโฟลเดอร์ตรวจสอบ AppImage"
+
+msgid "reading AppImage contents"
+msgstr "กำลังอ่านเนื้อหา AppImage"
+
+msgid "This AppImage has no AppRun entry point."
+msgstr "AppImage นี้ไม่มีจุดเริ่มต้น AppRun"
+
+msgid "installing AppImage"
+msgstr "กำลังติดตั้ง AppImage"
+
+msgid "removing AppImage"
+msgstr "กำลังลบ AppImage"
+
+msgid "finding AppImage"
+msgstr "กำลังค้นหา AppImage"
+
+msgid "starting AppImage"
+msgstr "กำลังเริ่ม AppImage"
+
+msgid "reading AppImage output"
+msgstr "กำลังอ่านผลลัพธ์ AppImage"
+
+msgid "running AppImage"
+msgstr "กำลังเรียกใช้ AppImage"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage จบลงพร้อมข้อผิดพลาด"
+
+msgid ""
+"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming "
+"one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage "
+"files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+msgstr ""
+"การใช้งาน: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"เปิดร้านซอฟต์แวร์ รหัสองค์ประกอบ หรือลิงก์ appstream:// ที่ระบุชื่อ เปิด\n"
+"หน้าของโปรแกรมนั้น เปิดไฟล์ .apk, .flatpakref, .flatpak หรือ .AppImage\n"
+"เพื่อตรวจสอบก่อนติดตั้ง\n"
+"\n"
+"ตัวเลือก:\n"
+"  -h, --help           แสดงความช่วยเหลือนี้\n"
+"  -V, --version        แสดงเวอร์ชัน\n"
+"      --show ID        เปิดหน้าของโปรแกรมหนึ่ง\n"
+"      --install ID     เปิดหน้านั้นแล้วติดตั้งโปรแกรม\n"
+
+msgid "An installed AppImage ID is required."
+msgstr "ต้องระบุ ID ของ AppImage ที่ติดตั้ง"
+
 msgid "This store shows one application at a time, so {list} was left closed."
 msgstr "ร้านค้านี้แสดงแอปพลิเคชันครั้งละหนึ่งรายการ จึงปิด {list} ไว้"
 
-#, rust-format
 msgid "{word} is not an option this store has; --help lists the ones it does."
 msgstr "ร้านค้านี้ไม่มีตัวเลือก {word}; ดูตัวเลือกที่มีได้จาก --help"
 
-#, rust-format
 msgid ""
 "{flag} names an application and needs one after it, as in {flag} "
 "org.gimp.GIMP."
 msgstr "{flag} ใช้ระบุแอปพลิเคชันและต้องตามด้วยชื่อ เช่น {flag} org.gimp.GIMP"
 
-#, rust-format
 msgid "the server answered {status}"
 msgstr "เซิร์ฟเวอร์ตอบกลับ {status}"
 
-#, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "ระบุ {type} แทนการส่งรูปภาพ"
 
@@ -135,7 +221,6 @@ msgstr "กำลังเขียนภาพประกอบ"
 msgid "publishing artwork"
 msgstr "กำลังเผยแพร่ภาพประกอบ"
 
-#, rust-format
 msgid "Estimated download including dependencies: {size}"
 msgstr "ขนาดดาวน์โหลดโดยประมาณรวมแพ็กเกจพึ่งพา: {size}"
 
@@ -145,11 +230,9 @@ msgstr "งาน"
 msgid "Loading catalogue"
 msgstr "กำลังโหลดแคตตาล็อก"
 
-#, rust-format
 msgid "Tasks · {title} · {percent}%"
 msgstr "งาน · {title} · {percent}%"
 
-#, rust-format
 msgid "Tasks · {title}"
 msgstr "งาน · {title}"
 
@@ -249,6 +332,9 @@ msgstr "ติดตั้งจากไฟล์"
 msgid "Review"
 msgstr "ทบทวน"
 
+msgid "Alpine packages, Flatpaks and AppImages"
+msgstr "แพ็กเกจ Alpine, Flatpak และ AppImage"
+
 msgid "This AppStream link does not identify an application."
 msgstr "ลิงก์ AppStream นี้ไม่ระบุแอปพลิเคชัน"
 
@@ -265,13 +351,15 @@ msgstr "ไม่สามารถเปิดไฟล์ได้"
 msgid "Close"
 msgstr "ปิด"
 
-#, rust-format
 msgid "Install {name}?"
 msgstr "ติดตั้ง {name}?"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cancel"
 msgstr "ยกเลิก"
+
+msgid "Install for This User"
+msgstr "ติดตั้งสำหรับผู้ใช้คนนี้"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Install"
@@ -294,7 +382,6 @@ msgstr "ติดตั้งแพ็กเกจที่ยังไม่ไ
 msgid "Another change is running. Try opening the file again when it finishes."
 msgstr "มีการเปลี่ยนแปลงอื่นกำลังดำเนินอยู่ ลองเปิดไฟล์อีกครั้งเมื่อเสร็จสิ้น"
 
-#, rust-format
 msgid "Installing {name}"
 msgstr "กำลังติดตั้ง {name}"
 
@@ -302,7 +389,6 @@ msgstr "กำลังติดตั้ง {name}"
 msgid "Installing"
 msgstr "กำลังติดตั้ง"
 
-#, rust-format
 msgid "{name} installed"
 msgstr "{name} ติดตั้งเสร็จแล้ว"
 
@@ -312,17 +398,37 @@ msgstr "กำลังรีเฟรชแอปที่ติดตั้ง
 msgid "Finishing…"
 msgstr "กำลังดำเนินการให้เสร็จ…"
 
+msgid ""
+"\n"
+"\n"
+"The install may also add this runtime repository:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"การติดตั้งอาจเพิ่มที่เก็บ runtime นี้ด้วย:\n"
+"{runtime}"
+
+msgid ""
+"\n"
+"\n"
+"The runtime repository could not be reviewed:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"ไม่สามารถตรวจสอบที่เก็บ runtime ได้:\n"
+"{runtime}"
+
 msgid "creating APK review directory"
 msgstr "กำลังสร้างไดเรกทอรีสำหรับตรวจสอบ APK"
 
 msgid "reading Alpine architecture"
 msgstr "กำลังอ่านสถาปัตยกรรมของ Alpine"
 
-#, rust-format
 msgid "This APK is built for {architecture}."
 msgstr "APK นี้สร้างมาสำหรับ {architecture}"
 
-#, rust-format
 msgid ""
 "Alpine package {version} ({architecture})\n"
 "Install for all users\n"
@@ -334,7 +440,6 @@ msgstr ""
 "\n"
 "{summary}"
 
-#, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
 "Install {location}\n"
@@ -348,29 +453,39 @@ msgstr ""
 "การติดตั้งอาจเพิ่มเรโพซิทอรีนี้:\n"
 "{url}"
 
-#, rust-format
-msgid ""
-"\n"
-"\n"
-"The install may also add this runtime repository:\n"
-"{runtime}"
-msgstr ""
-"\n"
-"\n"
-"การติดตั้งอาจเพิ่มที่เก็บ runtime นี้ด้วย:\n"
-"{runtime}"
+msgid "creating Flatpak review directory"
+msgstr "กำลังสร้างไดเรกทอรีรีวิว Flatpak"
 
-#, rust-format
+msgid ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"Install {location}"
+msgstr ""
+"ชุด Flatpak {id}\n"
+"สาขา {branch} ({architecture})\n"
+"ติดตั้ง {location}"
+
 msgid ""
 "\n"
 "\n"
-"The runtime repository could not be reviewed:\n"
-"{runtime}"
+"The install may add this repository:\n"
+"{url}"
 msgstr ""
 "\n"
 "\n"
-"ไม่สามารถตรวจสอบที่เก็บ runtime ได้:\n"
-"{runtime}"
+"การติดตั้งอาจเพิ่มที่เก็บนี้:\n"
+"{url}"
+
+msgid ""
+"AppImage for {architecture} · {size}\n"
+"Install for this user"
+msgstr ""
+"AppImage สำหรับ {architecture} · {size}\n"
+"ติดตั้งสำหรับผู้ใช้คนนี้"
+
+msgid ""
+"Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
+msgstr "เลือกแพ็กเกจ Alpine, อ้างอิงหรือชุด Flatpak หรือ AppImage"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Toggle Sidebar"
@@ -410,7 +525,6 @@ msgstr "ไม่สามารถรีเฟรชบางเรโพซิ
 msgid "Retry"
 msgstr "ลองใหม่"
 
-#, rust-format
 msgid ""
 "The preferences file could not be read, so the defaults are in use: {reason}"
 msgstr "อ่านไฟล์ค่ากำหนดไม่ได้ จึงใช้ค่าเริ่มต้น: {reason}"
@@ -422,7 +536,6 @@ msgid ""
 "This app is already installed or unavailable from the configured sources."
 msgstr "แอปนี้ติดตั้งอยู่แล้ว หรือไม่พร้อมใช้งานจากแหล่งข้อมูลที่กำหนดค่าไว้"
 
-#, rust-format
 msgid "No application named {name} is known to this catalogue."
 msgstr "ไม่มีแอปพลิเคชันชื่อ {name} ในแค็ตตาล็อกนี้"
 
@@ -454,11 +567,9 @@ msgid "Search Results"
 msgstr "ผลการค้นหา"
 
 # Matched against installed GNOME translation catalogs.
-#, rust-format
 msgid "Remove {name}?"
 msgstr "นำ {name} ออกหรือไม่"
 
-#, rust-format
 msgid "Remove {name} from {source}? Other installed copies will be kept."
 msgstr "นำ {name} ออกจาก {source} หรือไม่ สำเนาอื่นที่ติดตั้งไว้จะยังคงอยู่"
 
@@ -475,23 +586,19 @@ msgstr "เพิ่มแหล่ง Flatpak นี้สำหรับบั
 msgid "Updating everything"
 msgstr "กำลังอัปเดตทั้งหมด"
 
-#, rust-format
 msgid "Packages: {reason}"
 msgstr "แพ็กเกจ: {reason}"
 
-#, rust-format
 msgid "System Flatpak: {reason}"
 msgstr "Flatpak ของระบบ: {reason}"
 
 msgid "no flatpak applications to update"
 msgstr "ไม่มีแอปพลิเคชัน Flatpak ให้ปรับปรุง"
 
-#, rust-format
 msgid "{count} flatpak application updated"
 msgid_plural "{count} flatpak applications updated"
 msgstr[0] "ปรับปรุงแอปพลิเคชัน Flatpak {count} รายการแล้ว"
 
-#, rust-format
 msgid "flatpak: {reason}"
 msgstr "flatpak: {reason}"
 
@@ -501,31 +608,24 @@ msgstr "สิ่งอื่นยังคงดำเนินอยู่"
 msgid "Refreshing the catalogue"
 msgstr "กำลังรีเฟรชแคตตาล็อก"
 
-#, rust-format
 msgid "Adding {url}"
 msgstr "กำลังเพิ่ม {url}"
 
-#, rust-format
 msgid "{words} · refresh the catalogue to see what it offers"
 msgstr "{words} · รีเฟรชแค็ตตาล็อกเพื่อดูรายการที่มี"
 
-#, rust-format
 msgid "{url} added to your own installation"
 msgstr "เพิ่ม {url} ในการติดตั้งส่วนตัวของคุณแล้ว"
 
-#, rust-format
 msgid "Removing {name}"
 msgstr "กำลังนำ {name} ออก"
 
-#, rust-format
 msgid "{name} removed from your own installation"
 msgstr "นำ {name} ออกจากการติดตั้งส่วนตัวของคุณแล้ว"
 
-#, rust-format
 msgid "Enabling {url}"
 msgstr "กำลังเปิดใช้ {url}"
 
-#, rust-format
 msgid "Disabling {url}"
 msgstr "กำลังปิดใช้ {url}"
 
@@ -538,7 +638,6 @@ msgstr "คัดลอกลิงก์แล้ว"
 msgid "No launcher was found for this Alpine package."
 msgstr "ไม่พบตัวเริ่มต้นสำหรับแพ็กเกจ Alpine นี้"
 
-#, rust-format
 msgid ""
 "{apps} apps · {packages} packages · {installed} installed · {updates} "
 "updates\n"
@@ -548,7 +647,6 @@ msgstr ""
 "รายการปรับปรุง {updates}\n"
 "ใช้พื้นที่ดิสก์ {size}"
 
-#, rust-format
 msgid "Catalog updated {date} at {time}"
 msgstr "แคตตาล็อกอัปเดต {date} เมื่อ {time}"
 
@@ -598,45 +696,38 @@ msgstr "การอัปเดต"
 msgid "Removing"
 msgstr "กำลังลบออก"
 
-#, rust-format
 msgid "Installing {name} for this user only"
 msgstr "กำลังติดตั้ง {name} เฉพาะสำหรับคุณ"
 
-#, rust-format
 msgid "Updating {name}"
 msgstr "กำลังอัปเดต {name}"
 
-#, rust-format
 msgid "Updating {name} for this user only"
 msgstr "กำลังอัปเดต {name} เฉพาะสำหรับคุณ"
 
-#, rust-format
 msgid "Removing {name} for this user only"
 msgstr "กำลังนำ {name} ออกเฉพาะสำหรับคุณ"
 
-#, rust-format
 msgid "{name} installed for this user only"
 msgstr "{name} ติดตั้งเสร็จแล้วสำหรับคุณเท่านั้น"
 
-#, rust-format
 msgid "{name} updated"
 msgstr "{name} อัปเดตแล้ว"
 
-#, rust-format
 msgid "{name} updated for this user only"
 msgstr "{name} อัปเดตแล้วสำหรับคุณเท่านั้น"
 
-#, rust-format
 msgid "{name} removed"
 msgstr "{name} ลบออกแล้ว"
 
-#, rust-format
 msgid "{name} removed for this user only"
 msgstr "{name} ลบออกแล้วสำหรับคุณเท่านั้น"
 
-#, rust-format
 msgid "The catalogue could not be updated. {reason}"
 msgstr "ปรับปรุงแค็ตตาล็อกไม่ได้ {reason}"
+
+msgid "AppImage Could Not Be Opened"
+msgstr "เปิด AppImage ไม่ได้"
 
 msgid ""
 "One place for applications and system tools, whether they come from apk "
@@ -750,6 +841,9 @@ msgstr "ไม่มีแอปให้ใช้งาน"
 msgid "Refresh the catalogue or check your repositories in Manage."
 msgstr "รีเฟรชแคตตาล็อก หรือตรวจสอบที่เก็บของคุณในส่วนจัดการ"
 
+msgid "AppImages"
+msgstr "AppImage"
+
 msgid "Nothing installed yet"
 msgstr "ยังไม่ได้ติดตั้งอะไรเลย"
 
@@ -757,6 +851,18 @@ msgid ""
 "Applications you install appear here, with the version that is on the "
 "machine."
 msgstr "แอปที่คุณติดตั้งจะปรากฏที่นี่ พร้อมเวอร์ชันที่อยู่ในเครื่องนี้"
+
+msgid "Could not start the AppImage."
+msgstr "เริ่ม AppImage ไม่ได้"
+
+msgid "Another change is running."
+msgstr "การเปลี่ยนแปลงอื่นกำลังทำงานอยู่"
+
+msgid "Removing AppImage"
+msgstr "กำลังลบ AppImage"
+
+msgid "AppImage removed"
+msgstr "ลบ AppImage แล้ว"
 
 msgid "No Results Found"
 msgstr "ไม่พบผลลัพธ์"
@@ -782,22 +888,18 @@ msgstr "ตรวจสอบการอัปเดตเพื่อสร้
 msgid "Press the button below to build it."
 msgstr "กดปุ่มด้านล่างเพื่อสร้าง."
 
-#, rust-format
 msgid "{count} result"
 msgid_plural "{count} results"
 msgstr[0] "{count} ผลลัพธ์"
 
-#, rust-format
 msgid "{count} installed app"
 msgid_plural "{count} installed apps"
 msgstr[0] "{count} แอปที่ติดตั้งแล้ว"
 
-#, rust-format
 msgid "{count} update"
 msgid_plural "{count} updates"
 msgstr[0] "{count} อัปเดต"
 
-#, rust-format
 msgid "Showing {shown} of {total}"
 msgstr "แสดง {shown} จาก {total}"
 
@@ -840,7 +942,6 @@ msgstr "จัดการโดย UFlinux · เปิดใช้งาน"
 msgid "Managed by UFlinux · off"
 msgstr "จัดการโดย UFlinux · ปิด"
 
-#, rust-format
 msgid "{key} · {origin} · managed by the system"
 msgstr "{key} · {origin} · ระบบจัดการ"
 
@@ -875,24 +976,48 @@ msgstr "ยังไม่พบการอัปเดตที่ยืนย
 msgid "Nothing to update"
 msgstr "ไม่มีอะไรให้อัปเดต"
 
-#, rust-format
 msgid "{updates} · {size} to download"
 msgstr "{updates} · ขนาดดาวน์โหลด {size}"
 
-#, rust-format
 msgid "{base} · {sources} did not answer"
 msgstr "{base} · {sources} ไม่ตอบกลับ"
 
-#, rust-format
+msgid "updated"
+msgstr "ปรับปรุงแล้ว"
+
+msgid "unchanged"
+msgstr "ไม่เปลี่ยน"
+
+msgid "from cache"
+msgstr "จากแคช"
+
+msgid "failed"
+msgstr "ล้มเหลว"
+
+msgid "skipped"
+msgstr "ข้าม"
+
 msgid "{entries} entries · {updates} with an update · {size} read · {took}"
 msgstr ""
 "รายการ {entries} รายการ · มีรายการปรับปรุง {updates} รายการ · อ่านแล้ว {size} · "
 "{took}"
 
+msgid ""
+"{entries} entries · {applications} applications · {utilities} system tools · "
+"{components} flatpak components · {installed} installed · {updates} with an "
+"update · catalogue {catalogue} · index {index} · {read} read · {took}"
+msgstr ""
+"รายการ {entries} รายการ · แอป {applications} รายการ · เครื่องมือของระบบ "
+"{utilities} รายการ · องค์ประกอบ Flatpak {components} รายการ · ติดตั้งแล้ว "
+"{installed} รายการ · มีรายการปรับปรุง {updates} รายการ · แคตตาล็อก {catalogue} · "
+"ดัชนี {index} · อ่านแล้ว {read} · {took}"
+
+msgid "{source} · {change} · {records} records · {size}"
+msgstr "{source} · {change} · {records} รายการ · {size}"
+
 msgid "Refresh failed"
 msgstr "รีเฟรชล้มเหลว"
 
-#, rust-format
 msgid ""
 "the refresh helper is not installed at {path}, so the catalogue cannot be "
 "rebuilt"
@@ -907,31 +1032,27 @@ msgstr "กำลังอ่านรายงานการรีเฟรช
 msgid "waiting for the refresh helper"
 msgstr "กำลังรอตัวช่วยรีเฟรช"
 
-#, rust-format
 msgid "the refresh helper exited with {status}"
 msgstr "ตัวช่วยรีเฟรชออกด้วยสถานะ {status}"
 
-#, rust-format
 msgid "{error}; the first 200 bytes were: {bytes}"
 msgstr "{error}; 200 ไบต์แรกคือ: {bytes}"
 
-#, rust-format
 msgid "version {version} · {size} to download · {origin}"
 msgstr "เวอร์ชัน {version} · ขนาดดาวน์โหลด {size} · {origin}"
 
-#, rust-format
 msgid ""
 "version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
 "add to the download."
-msgstr "เวอร์ชัน {version} · {size} สำหรับแอป · {origin} · {scope}. รันไทม์อาจเพิ่มปริมาณการดาวน์โหลด."
+msgstr ""
+"เวอร์ชัน {version} · {size} สำหรับแอป · {origin} · {scope}. "
+"รันไทม์อาจเพิ่มปริมาณการดาวน์โหลด."
 
-#, rust-format
 msgid ""
 "version {installed} installed{installation} · {available} available · {size}"
 msgstr ""
 "ติดตั้งเวอร์ชัน {installed} แล้ว{installation} · มีเวอร์ชัน {available} · {size}"
 
-#, rust-format
 msgid "version {installed} installed{installation} · {size} on disk"
 msgstr "ติดตั้งเวอร์ชัน {installed} แล้ว{installation} · ใช้พื้นที่ดิสก์ {size}"
 
@@ -951,7 +1072,6 @@ msgstr "สำหรับคุณเท่านั้น"
 msgid "Search applications"
 msgstr "ค้นหาแอปพลิเคชัน"
 
-#, rust-format
 msgid ""
 "cannot reach the privileged helper ({reason}), so nothing can be installed"
 msgstr "ติดต่อเครื่องมือช่วยที่มีสิทธิ์สูงไม่ได้ ({reason}) จึงติดตั้งอะไรไม่ได้"
@@ -971,12 +1091,10 @@ msgstr "ตัวช่วยไม่ได้ระบุเหตุผล"
 msgid "no system flatpak applications to update"
 msgstr "ไม่มีแอปพลิเคชัน Flatpak ของระบบให้ปรับปรุง"
 
-#, rust-format
 msgid "{count} system flatpak application updated"
 msgid_plural "{count} system flatpak applications updated"
 msgstr[0] "ปรับปรุงแอปพลิเคชัน Flatpak ของระบบ {count} รายการแล้ว"
 
-#, rust-format
 msgid ""
 "{bus} is not on the system bus: install uflinux-software-system to make "
 "changes"
@@ -985,6 +1103,17 @@ msgstr ""
 
 msgid "the authentication was declined, so nothing was changed"
 msgstr "การยืนยันตัวตนถูกปฏิเสธ จึงไม่ได้เปลี่ยนแปลงสิ่งใด"
+
+msgid "Catalogue unavailable"
+msgstr "ไม่พบแคตตาล็อก"
+
+msgid "{count} copy to update"
+msgid_plural "{count} copies to update"
+msgstr[0] "สำเนา {count} รายการที่ต้องอัปเดต"
+
+msgid "{count} installed copy"
+msgid_plural "{count} installed copies"
+msgstr[0] "สำเนาที่ติดตั้งแล้ว {count} รายการ"
 
 msgid "running apk"
 msgstr "กำลังรัน apk"
@@ -997,6 +1126,9 @@ msgstr "กำลังอ่านข้อมูลไฟล์"
 
 msgid "creating package snapshot"
 msgstr "กำลังสร้างสแนปช็อตของแพ็กเกจ"
+
+msgid "There is not enough space to stage this package."
+msgstr "พื้นที่ไม่เพียงพอสำหรับเตรียมแพ็กเกจนี้"
 
 msgid "reading package bytes"
 msgstr "กำลังอ่านไบต์ของแพ็กเกจ"
@@ -1046,7 +1178,6 @@ msgstr "การดำเนินการนี้ไม่ได้รับ
 msgid "Another transaction is still running."
 msgstr "การเปลี่ยนแปลงอื่นยังคงดำเนินอยู่"
 
-#, rust-format
 msgid "No such {what}."
 msgstr "ไม่พบ {what}"
 
@@ -1076,6 +1207,15 @@ msgstr "แหล่ง Flatpak ส่วนตัวถูกปิดใช้
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "การอ้างอิง Flatpak นี้ใช้ URL ของเรโพซิทอรีที่ไม่รองรับ"
+
+msgid "This Flatpak bundle is built for a different architecture."
+msgstr "ชุด Flatpak นี้สร้างสำหรับอีกสถาปัตยกรรม"
+
+msgid "The Flatpak bundle uses an unsupported repository URL."
+msgstr "ชุด Flatpak นี้ใช้ URL ที่เก็บที่ไม่รองรับ"
+
+msgid "The Flatpak bundle has no application ID."
+msgstr "ชุด Flatpak นี้ไม่มี ID ของแอป"
 
 msgid "software cache"
 msgstr "แคชซอฟต์แวร์"
@@ -1218,179 +1358,11 @@ msgstr "แพ็กเกจ"
 msgid "repositories"
 msgstr "เรพอซิโทรี"
 
-msgid "creating private package directory"
-msgstr "กำลังสร้างโฟลเดอร์แพ็กเกจส่วนตัว"
-
-msgid "The package changed after review."
-msgstr "แพ็กเกจเปลี่ยนไปหลังตรวจสอบ"
-
-msgid "Choose a valid Type 2 AppImage."
-msgstr "เลือก AppImage ประเภท 2 ที่ถูกต้อง"
-
-msgid "This AppImage is built for a different architecture."
-msgstr "AppImage นี้ถูกสร้างสำหรับสถาปัตยกรรมอื่น."
-
-msgid "reading AppImage size"
-msgstr "กำลังอ่านขนาด AppImage"
-
-msgid "reading AppImage header"
-msgstr "กำลังอ่านส่วนหัว AppImage"
-
-msgid "creating AppImage directory"
-msgstr "กำลังสร้างโฟลเดอร์ AppImage"
-
-msgid "creating AppImage review directory"
-msgstr "กำลังสร้างโฟลเดอร์ตรวจสอบ AppImage"
-
-msgid "reading AppImage contents"
-msgstr "กำลังอ่านเนื้อหา AppImage"
-
-msgid "This AppImage has no AppRun entry point."
-msgstr "AppImage นี้ไม่มีจุดเริ่มต้น AppRun"
-
-msgid "installing AppImage"
-msgstr "กำลังติดตั้ง AppImage"
-
-msgid "removing AppImage"
-msgstr "กำลังลบ AppImage"
-
-msgid "finding AppImage"
-msgstr "กำลังค้นหา AppImage"
-
-msgid "starting AppImage"
-msgstr "กำลังเริ่ม AppImage"
-
-msgid "reading AppImage output"
-msgstr "กำลังอ่านผลลัพธ์ AppImage"
-
-msgid "running AppImage"
-msgstr "กำลังเรียกใช้ AppImage"
-
-msgid "The AppImage exited with an error."
-msgstr "AppImage จบลงพร้อมข้อผิดพลาด"
-
 msgid ""
-"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
-"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
-"to review them for installation.\n"
-"\n"
-"Options:\n"
-"  -h, --help           Show this help\n"
-"  -V, --version        Show the version\n"
-"      --show ID        Open the page of one application\n"
-"      --install ID     Open that page and install the application\n"
+"First release: browsing and search over apk repositories and flatpak "
+"remotes, install, remove and update through a polkit-authorized helper, an "
+"updates page, and a choice of source per application."
 msgstr ""
-"การใช้งาน: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"เปิดร้านซอฟต์แวร์ รหัสองค์ประกอบ หรือลิงก์ appstream:// ที่ระบุชื่อ เปิด\n"
-"หน้าของโปรแกรมนั้น เปิดไฟล์ .apk, .flatpakref, .flatpak หรือ .AppImage\n"
-"เพื่อตรวจสอบก่อนติดตั้ง\n"
-"\n"
-"ตัวเลือก:\n"
-"  -h, --help           แสดงความช่วยเหลือนี้\n"
-"  -V, --version        แสดงเวอร์ชัน\n"
-"      --show ID        เปิดหน้าของโปรแกรมหนึ่ง\n"
-"      --install ID     เปิดหน้านั้นแล้วติดตั้งโปรแกรม\n"
-
-msgid "An installed AppImage ID is required."
-msgstr "ต้องระบุ ID ของ AppImage ที่ติดตั้ง"
-
-msgid "Alpine packages, Flatpaks and AppImages"
-msgstr "แพ็กเกจ Alpine, Flatpak และ AppImage"
-
-msgid "Install for This User"
-msgstr "ติดตั้งสำหรับผู้ใช้คนนี้"
-
-msgid "creating Flatpak review directory"
-msgstr "กำลังสร้างไดเรกทอรีรีวิว Flatpak"
-
-#, rust-format
-msgid ""
-"Flatpak bundle {id}\n"
-"Branch {branch} ({architecture})\n"
-"Install {location}"
-msgstr ""
-"ชุด Flatpak {id}\n"
-"สาขา {branch} ({architecture})\n"
-"ติดตั้ง {location}"
-
-#, rust-format
-msgid ""
-"\n"
-"\n"
-"The install may add this repository:\n"
-"{url}"
-msgstr ""
-"\n"
-"\n"
-"การติดตั้งอาจเพิ่มที่เก็บนี้:\n"
-"{url}"
-
-#, rust-format
-msgid ""
-"AppImage for {architecture} · {size}\n"
-"Install for this user"
-msgstr ""
-"AppImage สำหรับ {architecture} · {size}\n"
-"ติดตั้งสำหรับผู้ใช้คนนี้"
-
-msgid "Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
-msgstr "เลือกแพ็กเกจ Alpine, อ้างอิงหรือชุด Flatpak หรือ AppImage"
-
-msgid "AppImage Could Not Be Opened"
-msgstr "เปิด AppImage ไม่ได้"
-
-msgid "AppImages"
-msgstr "AppImage"
-
-msgid "Could not start the AppImage."
-msgstr "เริ่ม AppImage ไม่ได้"
-
-msgid "Another change is running."
-msgstr "การเปลี่ยนแปลงอื่นกำลังทำงานอยู่"
-
-msgid "Removing AppImage"
-msgstr "กำลังลบ AppImage"
-
-msgid "AppImage removed"
-msgstr "ลบ AppImage แล้ว"
-
-msgid "There is not enough space to stage this package."
-msgstr "พื้นที่ไม่เพียงพอสำหรับเตรียมแพ็กเกจนี้"
-
-msgid "This Flatpak bundle is built for a different architecture."
-msgstr "ชุด Flatpak นี้สร้างสำหรับอีกสถาปัตยกรรม"
-
-msgid "The Flatpak bundle uses an unsupported repository URL."
-msgstr "ชุด Flatpak นี้ใช้ URL ที่เก็บที่ไม่รองรับ"
-
-msgid "The Flatpak bundle has no application ID."
-msgstr "ชุด Flatpak นี้ไม่มี ID ของแอป"
-
-msgid "updated"
-msgstr "ปรับปรุงแล้ว"
-
-msgid "unchanged"
-msgstr "ไม่เปลี่ยน"
-
-msgid "from cache"
-msgstr "จากแคช"
-
-msgid "failed"
-msgstr "ล้มเหลว"
-
-msgid "skipped"
-msgstr "ข้าม"
-
-#, rust-format
-msgid "{entries} entries · {applications} applications · {utilities} system tools · {components} flatpak components · {installed} installed · {updates} with an update · catalogue {catalogue} · index {index} · {read} read · {took}"
-msgstr "รายการ {entries} รายการ · แอป {applications} รายการ · เครื่องมือของระบบ {utilities} รายการ · องค์ประกอบ Flatpak {components} รายการ · ติดตั้งแล้ว {installed} รายการ · มีรายการปรับปรุง {updates} รายการ · แคตตาล็อก {catalogue} · ดัชนี {index} · อ่านแล้ว {read} · {took}"
-
-#, rust-format
-msgid "{source} · {change} · {records} records · {size}"
-msgstr "{source} · {change} · {records} รายการ · {size}"
-
-msgid "First release: browsing and search over apk repositories and flatpak remotes, install, remove and update through a polkit-authorized helper, an updates page, and a choice of source per application."
-msgstr "การออกครั้งแรก: เรียกดูและค้นหาในรีโพซิทอรี apk และรีโมต flatpak ติดตั้ง ถอดถอน และอัปเดตผ่านตัวช่วยที่ polkit อนุญาต หน้ารายการอัปเดต และการเลือกแหล่งที่มาสำหรับแต่ละแอปพลิเคชัน"
+"การออกครั้งแรก: เรียกดูและค้นหาในรีโพซิทอรี apk และรีโมต flatpak ติดตั้ง ถอดถอน "
+"และอัปเดตผ่านตัวช่วยที่ polkit อนุญาต หน้ารายการอัปเดต "
+"และการเลือกแหล่งที่มาสำหรับแต่ละแอปพลิเคชัน"

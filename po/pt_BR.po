@@ -16,6 +16,18 @@ msgstr ""
 msgid "Reading Flatpak sources"
 msgstr "A ler as fontes Flatpak"
 
+msgid "1 update is available"
+msgstr "1 atualização disponível"
+
+msgid "{count} update is available"
+msgid_plural "{count} updates are available"
+msgstr[0] "{"
+msgstr[1] "c"
+msgstr[2] "o"
+
+msgid "Software updates"
+msgstr "Atualizações de software"
+
 msgid "Building the search index"
 msgstr "A construir o índice de pesquisa"
 
@@ -38,7 +50,9 @@ msgid "writing official APK repository list"
 msgstr "a escrever a lista de repositórios APK oficiais"
 
 msgid "apk is not on this system, so nothing can be installed or removed."
-msgstr "O apk não existe neste sistema, por isso não é possível instalar nem remover nada."
+msgstr ""
+"O apk não existe neste sistema, por isso não é possível instalar nem remover "
+"nada."
 
 msgid "starting apk"
 msgstr "a iniciar o apk"
@@ -46,7 +60,9 @@ msgstr "a iniciar o apk"
 msgid ""
 "apk was still going after half an hour and was stopped. Run it by hand to "
 "see what it is waiting for."
-msgstr "O apk continuava a decorrer ao fim de meia hora e foi interrompido. Execute-o manualmente para ver o que ele está à espera."
+msgstr ""
+"O apk continuava a decorrer ao fim de meia hora e foi interrompido. Execute-"
+"o manualmente para ver o que ele está à espera."
 
 msgid "waiting for apk"
 msgstr "a aguardar o apk"
@@ -55,7 +71,8 @@ msgid "apk"
 msgstr "apk"
 
 msgid "Another copy of the store's system service already owns its bus name."
-msgstr "Outra cópia do serviço do sistema da Loja já possui o nome de barramento."
+msgstr ""
+"Outra cópia do serviço do sistema da Loja já possui o nome de barramento."
 
 msgid "starting the store's refresh helper"
 msgstr "a iniciar o auxiliar de atualização da Loja"
@@ -63,7 +80,9 @@ msgstr "a iniciar o auxiliar de atualização da Loja"
 msgid ""
 "The store's refresh helper stopped before it finished. Its own output says "
 "what it was fetching."
-msgstr "O auxiliar de atualização da Loja parou antes de terminar. O seu próprio resultado indica o que estava a obter."
+msgstr ""
+"O auxiliar de atualização da Loja parou antes de terminar. O seu próprio "
+"resultado indica o que estava a obter."
 
 msgid "Nothing happened."
 msgstr "Nada aconteceu."
@@ -74,7 +93,9 @@ msgstr "Não foi possível escrever a resposta."
 msgid ""
 "The store's system service has to be activated as root, because none of what "
 "it does can be done without."
-msgstr "O serviço do sistema da Loja tem de ser ativado como root, porque sem isso nada do que ele faz pode ser feito."
+msgstr ""
+"O serviço do sistema da Loja tem de ser ativado como root, porque sem isso "
+"nada do que ele faz pode ser feito."
 
 msgid "The call came with no request in it, so nothing was changed."
 msgstr "A chamada chegou sem pedido, por isso nada foi alterado."
@@ -88,35 +109,118 @@ msgstr "Pedido de ficheiro de instalação inválido."
 msgid "The Flatpak reference changed after review."
 msgstr "A referência Flatpak mudou após a revisão."
 
+msgid "creating private package directory"
+msgstr "a criar o diretório privado de pacotes"
+
+msgid "The package changed after review."
+msgstr "O pacote foi alterado após a revisão."
+
 msgid "Alpine could not verify the package signature."
 msgstr "O Alpine não conseguiu verificar a assinatura do pacote."
 
 msgid ""
 "The bus would not say who is asking, so the refresh cannot run as anybody."
-msgstr "O barramento não indicou quem fez o pedido, por isso a atualização não pode ser executada em nome de nenhum utilizador."
+msgstr ""
+"O barramento não indicou quem fez o pedido, por isso a atualização não pode "
+"ser executada em nome de nenhum utilizador."
 
 msgid "The store's worker stopped while the job was running."
 msgstr "O trabalhador da Loja parou enquanto a tarefa estava a decorrer."
 
-#, rust-format
-msgid "This store shows one application at a time, so {list} was left closed."
-msgstr "Esta loja mostra uma aplicação de cada vez, por isso {list} ficou fechada."
+msgid "Choose a valid Type 2 AppImage."
+msgstr "Escolha um AppImage válido de tipo 2."
 
-#, rust-format
+msgid "This AppImage is built for a different architecture."
+msgstr "Este AppImage foi compilado para outra arquitetura."
+
+msgid "reading AppImage size"
+msgstr "a ler o tamanho do AppImage"
+
+msgid "reading AppImage header"
+msgstr "a ler o cabeçalho do AppImage"
+
+msgid "creating AppImage directory"
+msgstr "a criar o diretório do AppImage"
+
+msgid "creating AppImage review directory"
+msgstr "a criar o diretório de revisão do AppImage"
+
+msgid "reading AppImage contents"
+msgstr "a ler o conteúdo do AppImage"
+
+msgid "This AppImage has no AppRun entry point."
+msgstr "Este AppImage não tem ponto de entrada AppRun."
+
+msgid "installing AppImage"
+msgstr "instalando o AppImage"
+
+msgid "removing AppImage"
+msgstr "a remover o AppImage"
+
+msgid "finding AppImage"
+msgstr "a procurar o AppImage"
+
+msgid "starting AppImage"
+msgstr "a iniciar o AppImage"
+
+msgid "reading AppImage output"
+msgstr "a ler a saída do AppImage"
+
+msgid "running AppImage"
+msgstr "a executar o AppImage"
+
+msgid "The AppImage exited with an error."
+msgstr "O AppImage terminou com um erro."
+
+msgid ""
+"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming "
+"one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage "
+"files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+msgstr ""
+"Utilização: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Abre a loja de software. Um id de componente, ou uma ligação appstream:// "
+"que nomeie um,\n"
+"abre a página dessa aplicação. Abra ficheiros .apk, .flatpakref, .flatpak "
+"ou .AppImage\n"
+"para os rever para instalação.\n"
+"\n"
+"Opções:\n"
+"  -h, --help           Mostre esta ajuda\n"
+"  -V, --version        Mostre a versão\n"
+"      --show ID        Abrir a página de uma aplicação\n"
+"      --install ID     Abrir essa página e instalar a aplicação\n"
+
+msgid "An installed AppImage ID is required."
+msgstr "É necessário um ID de uma AppImage instalada"
+
+msgid "This store shows one application at a time, so {list} was left closed."
+msgstr ""
+"Esta loja mostra uma aplicação de cada vez, por isso {list} ficou fechada."
+
 msgid "{word} is not an option this store has; --help lists the ones it does."
 msgstr "{word} não é uma opção desta loja; --help lista as opções disponíveis."
 
-#, rust-format
 msgid ""
 "{flag} names an application and needs one after it, as in {flag} "
 "org.gimp.GIMP."
-msgstr "{flag} identifica uma aplicação e precisa de um nome a seguir, como em {flag} org.gimp.GIMP."
+msgstr ""
+"{flag} identifica uma aplicação e precisa de um nome a seguir, como em "
+"{flag} org.gimp.GIMP."
 
-#, rust-format
 msgid "the server answered {status}"
 msgstr "o servidor respondeu {status}"
 
-#, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "indicou {type} em vez de enviar uma imagem"
 
@@ -132,7 +236,6 @@ msgstr "a escrever as imagens"
 msgid "publishing artwork"
 msgstr "a publicar as imagens"
 
-#, rust-format
 msgid "Estimated download including dependencies: {size}"
 msgstr "Transferência estimada incluindo dependências: {size}"
 
@@ -142,11 +245,9 @@ msgstr "Tarefas"
 msgid "Loading catalogue"
 msgstr "A carregar o catálogo"
 
-#, rust-format
 msgid "Tasks · {title} · {percent}%"
 msgstr "Tarefas · {title} · {percent}%"
 
-#, rust-format
 msgid "Tasks · {title}"
 msgstr "Tarefas · {title}"
 
@@ -246,6 +347,9 @@ msgstr "Instalar a partir de ficheiro"
 msgid "Review"
 msgstr "Rever"
 
+msgid "Alpine packages, Flatpaks and AppImages"
+msgstr "Pacotes Alpine, Flatpak e AppImage"
+
 msgid "This AppStream link does not identify an application."
 msgstr "Este link AppStream não identifica uma aplicação."
 
@@ -262,13 +366,15 @@ msgstr "Não foi possível abrir o ficheiro"
 msgid "Close"
 msgstr "Fechar"
 
-#, rust-format
 msgid "Install {name}?"
 msgstr "Instalar {name}?"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cancel"
 msgstr "Cancelar"
+
+msgid "Install for This User"
+msgstr "Instalar para este utilizador"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Install"
@@ -281,15 +387,19 @@ msgid ""
 "Alpine could not verify this signature. Installing gives the package system "
 "access. Continue only if you trust its origin. Any dependencies must already "
 "be installed."
-msgstr "O Alpine não conseguiu verificar esta assinatura. A instalação dá ao sistema de pacotes acesso. Continue apenas se confiar na sua origem. Todas as dependências devem já estar instaladas."
+msgstr ""
+"O Alpine não conseguiu verificar esta assinatura. A instalação dá ao sistema "
+"de pacotes acesso. Continue apenas se confiar na sua origem. Todas as "
+"dependências devem já estar instaladas."
 
 msgid "Install Unverified Package"
 msgstr "Instalar pacote não verificado"
 
 msgid "Another change is running. Try opening the file again when it finishes."
-msgstr "Outra alteração está a decorrer. Tente abrir o ficheiro novamente quando terminar."
+msgstr ""
+"Outra alteração está a decorrer. Tente abrir o ficheiro novamente quando "
+"terminar."
 
-#, rust-format
 msgid "Installing {name}"
 msgstr "A instalar {name}"
 
@@ -297,7 +407,6 @@ msgstr "A instalar {name}"
 msgid "Installing"
 msgstr "A instalar"
 
-#, rust-format
 msgid "{name} installed"
 msgstr "{name} instalado"
 
@@ -307,17 +416,38 @@ msgstr "A atualizar as aplicações instaladas"
 msgid "Finishing…"
 msgstr "A terminar…"
 
+msgid ""
+"\n"
+"\n"
+"The install may also add this runtime repository:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"A instalação também pode adicionar este repositório de ambiente de "
+"execução:\n"
+"{runtime}"
+
+msgid ""
+"\n"
+"\n"
+"The runtime repository could not be reviewed:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Não foi possível verificar o repositório de ambiente de execução:\n"
+"{runtime}"
+
 msgid "creating APK review directory"
 msgstr "a criar o diretório de revisão do APK"
 
 msgid "reading Alpine architecture"
 msgstr "a ler a arquitetura do Alpine"
 
-#, rust-format
 msgid "This APK is built for {architecture}."
 msgstr "Este APK foi compilado para {architecture}."
 
-#, rust-format
 msgid ""
 "Alpine package {version} ({architecture})\n"
 "Install for all users\n"
@@ -329,7 +459,6 @@ msgstr ""
 "\n"
 "{summary}"
 
-#, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
 "Install {location}\n"
@@ -343,30 +472,40 @@ msgstr ""
 "A instalação pode adicionar este repositório:\n"
 "{url}"
 
-#, rust-format
-msgid ""
-"\n"
-"\n"
-"The install may also add this runtime repository:\n"
-"{runtime}"
-msgstr ""
-"\n"
-"\n"
-"A instalação também pode adicionar este repositório de ambiente de "
-"execução:\n"
-"{runtime}"
+msgid "creating Flatpak review directory"
+msgstr "a criar o diretório de revisão do Flatpak"
 
-#, rust-format
+msgid ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"Install {location}"
+msgstr ""
+"Pacote Flatpak {id}\n"
+"Ramificação {branch} ({architecture})\n"
+"Instalação {location}"
+
 msgid ""
 "\n"
 "\n"
-"The runtime repository could not be reviewed:\n"
-"{runtime}"
+"The install may add this repository:\n"
+"{url}"
 msgstr ""
 "\n"
 "\n"
-"Não foi possível verificar o repositório de ambiente de execução:\n"
-"{runtime}"
+"A instalação pode adicionar este repositório:\n"
+"{url}"
+
+msgid ""
+"AppImage for {architecture} · {size}\n"
+"Install for this user"
+msgstr ""
+"AppImage para {architecture} · {size}\n"
+"Instalar para este utilizador"
+
+msgid ""
+"Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
+msgstr ""
+"Escolha um pacote Alpine, uma referência ou pacote Flatpak, ou uma AppImage."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Toggle Sidebar"
@@ -402,24 +541,30 @@ msgid "App Overview"
 msgstr "Vista geral da aplicação"
 
 msgid "Some repositories could not be refreshed. Results may be out of date."
-msgstr "Alguns repositórios não puderam ser atualizados. Os resultados podem estar desatualizados."
+msgstr ""
+"Alguns repositórios não puderam ser atualizados. Os resultados podem estar "
+"desatualizados."
 
 msgid "Retry"
 msgstr "Tentar novamente"
 
-#, rust-format
 msgid ""
 "The preferences file could not be read, so the defaults are in use: {reason}"
-msgstr "Não foi possível ler o ficheiro de preferências, por isso são usados os valores predefinidos: {reason}"
+msgstr ""
+"Não foi possível ler o ficheiro de preferências, por isso são usados os "
+"valores predefinidos: {reason}"
 
 msgid "The system service is unavailable. System-wide changes are disabled."
-msgstr "O serviço do sistema está indisponível. As alterações a todo o sistema estão desativadas."
+msgstr ""
+"O serviço do sistema está indisponível. As alterações a todo o sistema estão "
+"desativadas."
 
 msgid ""
 "This app is already installed or unavailable from the configured sources."
-msgstr "Esta aplicação já está instalada ou não está disponível a partir das fontes configuradas."
+msgstr ""
+"Esta aplicação já está instalada ou não está disponível a partir das fontes "
+"configuradas."
 
-#, rust-format
 msgid "No application named {name} is known to this catalogue."
 msgstr "Este catálogo não conhece nenhuma aplicação com o nome {name}."
 
@@ -451,13 +596,12 @@ msgid "Search Results"
 msgstr "Resultados da pesquisa"
 
 # Matched against installed GNOME translation catalogs.
-#, rust-format
 msgid "Remove {name}?"
 msgstr "Remover {name}?"
 
-#, rust-format
 msgid "Remove {name} from {source}? Other installed copies will be kept."
-msgstr "Remover {name} de {source}? As outras cópias instaladas serão mantidas."
+msgstr ""
+"Remover {name} de {source}? As outras cópias instaladas serão mantidas."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Remove"
@@ -467,30 +611,27 @@ msgid "Another change is still running."
 msgstr "Outra alteração ainda está a decorrer."
 
 msgid "Add this Flatpak source for your user account before installing."
-msgstr "Adicione esta fonte Flatpak para a sua conta de utilizador antes de instalar."
+msgstr ""
+"Adicione esta fonte Flatpak para a sua conta de utilizador antes de instalar."
 
 msgid "Updating everything"
 msgstr "A atualizar tudo"
 
-#, rust-format
 msgid "Packages: {reason}"
 msgstr "Pacotes: {reason}"
 
-#, rust-format
 msgid "System Flatpak: {reason}"
 msgstr "Flatpak do sistema: {reason}"
 
 msgid "no flatpak applications to update"
 msgstr "não há aplicações Flatpak para atualizar"
 
-#, rust-format
 msgid "{count} flatpak application updated"
 msgid_plural "{count} flatpak applications updated"
 msgstr[0] "{count} aplicação Flatpak atualizada"
 msgstr[1] "{count} aplicações Flatpak atualizadas"
 msgstr[2] "{count} aplicações Flatpak atualizadas"
 
-#, rust-format
 msgid "flatpak: {reason}"
 msgstr "flatpak: {reason}"
 
@@ -500,31 +641,24 @@ msgstr "Outra tarefa ainda está a decorrer."
 msgid "Refreshing the catalogue"
 msgstr "A atualizar o catálogo"
 
-#, rust-format
 msgid "Adding {url}"
 msgstr "A adicionar {url}"
 
-#, rust-format
 msgid "{words} · refresh the catalogue to see what it offers"
 msgstr "{words} · atualize o catálogo para ver o que oferece"
 
-#, rust-format
 msgid "{url} added to your own installation"
 msgstr "{url} adicionado à sua instalação pessoal"
 
-#, rust-format
 msgid "Removing {name}"
 msgstr "A remover {name}"
 
-#, rust-format
 msgid "{name} removed from your own installation"
 msgstr "{name} removido da sua instalação pessoal"
 
-#, rust-format
 msgid "Enabling {url}"
 msgstr "A ativar {url}"
 
-#, rust-format
 msgid "Disabling {url}"
 msgstr "A desativar {url}"
 
@@ -537,17 +671,15 @@ msgstr "Ligação copiada"
 msgid "No launcher was found for this Alpine package."
 msgstr "Não foi encontrado um lançador para este pacote Alpine."
 
-#, rust-format
 msgid ""
 "{apps} apps · {packages} packages · {installed} installed · {updates} "
 "updates\n"
 "{size} on disk"
 msgstr ""
-"{apps} aplicações · {packages} pacotes · {installed} instalados · "
-"{updates} atualizações\n"
+"{apps} aplicações · {packages} pacotes · {installed} instalados · {updates} "
+"atualizações\n"
 "{size} no disco"
 
-#, rust-format
 msgid "Catalog updated {date} at {time}"
 msgstr "Catálogo atualizado {date} às {time}"
 
@@ -595,50 +727,45 @@ msgstr "Atualização"
 msgid "Removing"
 msgstr "A remover"
 
-#, rust-format
 msgid "Installing {name} for this user only"
 msgstr "A instalar {name} apenas para este utilizador"
 
-#, rust-format
 msgid "Updating {name}"
 msgstr "A atualizar {name}"
 
-#, rust-format
 msgid "Updating {name} for this user only"
 msgstr "A atualizar {name} apenas para este utilizador"
 
-#, rust-format
 msgid "Removing {name} for this user only"
 msgstr "A remover {name} apenas para este utilizador"
 
-#, rust-format
 msgid "{name} installed for this user only"
 msgstr "{name} instalado apenas para este utilizador"
 
-#, rust-format
 msgid "{name} updated"
 msgstr "{name} atualizado"
 
-#, rust-format
 msgid "{name} updated for this user only"
 msgstr "{name} atualizado apenas para este utilizador"
 
-#, rust-format
 msgid "{name} removed"
 msgstr "{name} removido"
 
-#, rust-format
 msgid "{name} removed for this user only"
 msgstr "{name} removido apenas para este utilizador"
 
-#, rust-format
 msgid "The catalogue could not be updated. {reason}"
 msgstr "Não foi possível atualizar o catálogo. {reason}"
+
+msgid "AppImage Could Not Be Opened"
+msgstr "Não foi possível abrir a AppImage"
 
 msgid ""
 "One place for applications and system tools, whether they come from apk "
 "repositories or from flatpak."
-msgstr "Um único local para aplicações e ferramentas de sistema, quer provenham de repositórios apk, quer de flatpak."
+msgstr ""
+"Um único local para aplicações e ferramentas de sistema, quer provenham de "
+"repositórios apk, quer de flatpak."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Application"
@@ -733,7 +860,9 @@ msgid "Refresh Catalogue"
 msgstr "Atualizar catálogo"
 
 msgid "This is taking longer than usual. A mirror may be slow or offline."
-msgstr "Isto está a demorar mais do que o habitual. Um espelho pode estar lento ou indisponível."
+msgstr ""
+"Isto está a demorar mais do que o habitual. Um espelho pode estar lento ou "
+"indisponível."
 
 # Matched against installed GNOME translation catalogs.
 msgid "No applications found"
@@ -749,13 +878,29 @@ msgstr "Nenhuma aplicação disponível"
 msgid "Refresh the catalogue or check your repositories in Manage."
 msgstr "Atualize o catálogo ou verifique os seus repositórios em Gerir."
 
+msgid "AppImages"
+msgstr "AppImage"
+
 msgid "Nothing installed yet"
 msgstr "Ainda não instalou nada"
 
 msgid ""
 "Applications you install appear here, with the version that is on the "
 "machine."
-msgstr "As aplicações que instalar aparecem aqui, com a versão que está na máquina."
+msgstr ""
+"As aplicações que instalar aparecem aqui, com a versão que está na máquina."
+
+msgid "Could not start the AppImage."
+msgstr "Não foi possível iniciar o AppImage."
+
+msgid "Another change is running."
+msgstr "Está outra alteração em curso."
+
+msgid "Removing AppImage"
+msgstr "A remover a AppImage"
+
+msgid "AppImage removed"
+msgstr "AppImage removida"
 
 msgid "No Results Found"
 msgstr "Nenhum resultado encontrado"
@@ -770,7 +915,9 @@ msgstr "O catálogo ainda não foi criado"
 msgid ""
 "The store reads one file that a first refresh writes. Nothing has been "
 "downloaded and nothing has been installed yet."
-msgstr "A loja lê um único ficheiro, escrito numa primeira atualização. Nada foi ainda transferido nem instalado."
+msgstr ""
+"A loja lê um único ficheiro, escrito numa primeira atualização. Nada foi "
+"ainda transferido nem instalado."
 
 msgid "Build the catalogue now"
 msgstr "Criar o catálogo agora"
@@ -781,28 +928,24 @@ msgstr "Verifique atualizações para criar o catálogo."
 msgid "Press the button below to build it."
 msgstr "Prima o botão abaixo para o criar."
 
-#, rust-format
 msgid "{count} result"
 msgid_plural "{count} results"
 msgstr[0] "{count} resultado"
 msgstr[1] "{count} resultado"
 msgstr[2] "{count} resultados"
 
-#, rust-format
 msgid "{count} installed app"
 msgid_plural "{count} installed apps"
 msgstr[0] "{count} aplicação instalada"
 msgstr[1] "{count} aplicação instalada"
 msgstr[2] "{count} aplicações instaladas"
 
-#, rust-format
 msgid "{count} update"
 msgid_plural "{count} updates"
 msgstr[0] "{count} atualização"
 msgstr[1] "{count} atualização"
 msgstr[2] "{count} atualizações"
 
-#, rust-format
 msgid "Showing {shown} of {total}"
 msgstr "A mostrar {shown} de {total}"
 
@@ -832,13 +975,16 @@ msgid "Catalogue status"
 msgstr "Estado do catálogo"
 
 msgid "Fetch repository indexes and rebuild the catalogue and search index"
-msgstr "Obter índices de repositórios e reconstruir o catálogo e o índice de pesquisa"
+msgstr ""
+"Obter índices de repositórios e reconstruir o catálogo e o índice de pesquisa"
 
 msgid "Check for updates in the background"
 msgstr "Verificar atualizações em segundo plano"
 
 msgid "At login, once you’re online. You can also refresh manually."
-msgstr "No início de sessão, assim que estiver online. Também pode atualizar manualmente."
+msgstr ""
+"No início de sessão, assim que estiver online. Também pode atualizar "
+"manualmente."
 
 msgid "Managed by UFlinux · enabled"
 msgstr "Gerido pelo UFlinux · ativado"
@@ -846,7 +992,6 @@ msgstr "Gerido pelo UFlinux · ativado"
 msgid "Managed by UFlinux · off"
 msgstr "Gerido pelo UFlinux · desativado"
 
-#, rust-format
 msgid "{key} · {origin} · managed by the system"
 msgstr "{key} · {origin} · gerido pelo sistema"
 
@@ -881,26 +1026,52 @@ msgstr "Nenhuma atualização confirmada"
 msgid "Nothing to update"
 msgstr "Nada para atualizar"
 
-#, rust-format
 msgid "{updates} · {size} to download"
 msgstr "{updates} · {size} para transferir"
 
-#, rust-format
 msgid "{base} · {sources} did not answer"
 msgstr "{base} · {sources} não responderam"
 
-#, rust-format
+msgid "updated"
+msgstr "atualizado"
+
+msgid "unchanged"
+msgstr "sem alterações"
+
+msgid "from cache"
+msgstr "da cache"
+
+msgid "failed"
+msgstr "falhou"
+
+msgid "skipped"
+msgstr "ignorado"
+
 msgid "{entries} entries · {updates} with an update · {size} read · {took}"
 msgstr "{entries} entradas · {updates} com atualização · {size} lidos · {took}"
+
+msgid ""
+"{entries} entries · {applications} applications · {utilities} system tools · "
+"{components} flatpak components · {installed} installed · {updates} with an "
+"update · catalogue {catalogue} · index {index} · {read} read · {took}"
+msgstr ""
+"{entries} entradas · {applications} aplicações · {utilities} ferramentas do "
+"sistema · {components} componentes do Flatpak · {installed} instalado · "
+"{updates} com atualização · catálogo {catalogue} · índice {index} · {read} "
+"lidos · {took}"
+
+msgid "{source} · {change} · {records} records · {size}"
+msgstr "{source} · {change} · {records} entradas · {size}"
 
 msgid "Refresh failed"
 msgstr "A atualização falhou"
 
-#, rust-format
 msgid ""
 "the refresh helper is not installed at {path}, so the catalogue cannot be "
 "rebuilt"
-msgstr "o auxiliar de atualização não está instalado em {path}, por isso não é possível reconstruir o catálogo"
+msgstr ""
+"o auxiliar de atualização não está instalado em {path}, por isso não é "
+"possível reconstruir o catálogo"
 
 msgid "starting the refresh helper"
 msgstr "a iniciar o auxiliar de atualização"
@@ -911,30 +1082,27 @@ msgstr "a ler o relatório de atualização"
 msgid "waiting for the refresh helper"
 msgstr "a aguardar o auxiliar de atualização"
 
-#, rust-format
 msgid "the refresh helper exited with {status}"
 msgstr "o auxiliar de atualização terminou com o estado {status}"
 
-#, rust-format
 msgid "{error}; the first 200 bytes were: {bytes}"
 msgstr "{error}; os primeiros 200 bytes foram: {bytes}"
 
-#, rust-format
 msgid "version {version} · {size} to download · {origin}"
 msgstr "versão {version} · {size} para transferir · {origin}"
 
-#, rust-format
 msgid ""
 "version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
 "add to the download."
-msgstr "versão {version} · {size} para a aplicação · {origin} · {scope}. Os ambientes de execução podem adicionar-se à transferência."
+msgstr ""
+"versão {version} · {size} para a aplicação · {origin} · {scope}. Os "
+"ambientes de execução podem adicionar-se à transferência."
 
-#, rust-format
 msgid ""
 "version {installed} installed{installation} · {available} available · {size}"
-msgstr "versão {installed} instalada{installation} · {available} disponível · {size}"
+msgstr ""
+"versão {installed} instalada{installation} · {available} disponível · {size}"
 
-#, rust-format
 msgid "version {installed} installed{installation} · {size} on disk"
 msgstr "versão {installed} instalada{installation} · {size} no disco"
 
@@ -953,10 +1121,11 @@ msgstr "apenas para este utilizador"
 msgid "Search applications"
 msgstr "Pesquisar aplicações"
 
-#, rust-format
 msgid ""
 "cannot reach the privileged helper ({reason}), so nothing can be installed"
-msgstr "não é possível contactar o auxiliar privilegiado ({reason}), por isso não será possível instalar nada"
+msgstr ""
+"não é possível contactar o auxiliar privilegiado ({reason}), por isso não "
+"será possível instalar nada"
 
 msgid "The system helper is unavailable."
 msgstr "O auxiliar de sistema está indisponível."
@@ -973,21 +1142,36 @@ msgstr "o auxiliar não indicou motivo"
 msgid "no system flatpak applications to update"
 msgstr "não há aplicações Flatpak do sistema para atualizar"
 
-#, rust-format
 msgid "{count} system flatpak application updated"
 msgid_plural "{count} system flatpak applications updated"
 msgstr[0] "{count} aplicação Flatpak do sistema atualizada"
 msgstr[1] "{count} aplicações Flatpak do sistema atualizadas"
 msgstr[2] "{count} aplicações Flatpak do sistema atualizadas"
 
-#, rust-format
 msgid ""
 "{bus} is not on the system bus: install uflinux-software-system to make "
 "changes"
-msgstr "{bus} não está no barramento do sistema: instale uflinux-software-system para fazer alterações"
+msgstr ""
+"{bus} não está no barramento do sistema: instale uflinux-software-system "
+"para fazer alterações"
 
 msgid "the authentication was declined, so nothing was changed"
 msgstr "a autenticação foi recusada, por isso nada foi alterado"
+
+msgid "Catalogue unavailable"
+msgstr "Catálogo indisponível"
+
+msgid "{count} copy to update"
+msgid_plural "{count} copies to update"
+msgstr[0] "{count} cópia para atualizar"
+msgstr[1] "{count} cópias para atualizar"
+msgstr[2] "{count} cópias para atualizar"
+
+msgid "{count} installed copy"
+msgid_plural "{count} installed copies"
+msgstr[0] "{count} cópia instalada"
+msgstr[1] "{count} cópias instaladas"
+msgstr[2] "{count} cópias instaladas"
 
 msgid "running apk"
 msgstr "a executar o apk"
@@ -1000,6 +1184,9 @@ msgstr "a ler a informação do ficheiro"
 
 msgid "creating package snapshot"
 msgstr "a criar um instantâneo do pacote"
+
+msgid "There is not enough space to stage this package."
+msgstr "Não existe espaço suficiente para preparar este pacote."
 
 msgid "reading package bytes"
 msgstr "a ler os bytes do pacote"
@@ -1049,7 +1236,6 @@ msgstr "Esta operação não está autorizada para a sessão atual."
 msgid "Another transaction is still running."
 msgstr "Outra transação ainda está a decorrer."
 
-#, rust-format
 msgid "No such {what}."
 msgstr "Não existe: {what}."
 
@@ -1064,11 +1250,14 @@ msgstr "Os descritores de repositórios Flatpak têm de usar HTTPS."
 
 msgid ""
 "The official Flatpak source is disabled, missing, or could not be verified."
-msgstr "A fonte Flatpak oficial está desativada, em falta ou não pôde ser verificada."
+msgstr ""
+"A fonte Flatpak oficial está desativada, em falta ou não pôde ser verificada."
 
 msgid ""
 "An app or runtime would come from a Flatpak source outside the official list."
-msgstr "Uma aplicação ou ambiente de execução viria de uma fonte Flatpak fora da lista oficial."
+msgstr ""
+"Uma aplicação ou ambiente de execução viria de uma fonte Flatpak fora da "
+"lista oficial."
 
 msgid "Unknown built-in Flatpak source."
 msgstr "Fonte Flatpak integrada desconhecida."
@@ -1079,6 +1268,15 @@ msgstr "A fonte Flatpak pessoal está desativada ou difere da fonte incluída."
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "A referência Flatpak usa um URL de repositório não suportado."
+
+msgid "This Flatpak bundle is built for a different architecture."
+msgstr "Este pacote Flatpak foi compilado para outra arquitetura."
+
+msgid "The Flatpak bundle uses an unsupported repository URL."
+msgstr "Este pacote Flatpak usa uma URL de repositório não suportada."
+
+msgid "The Flatpak bundle has no application ID."
+msgstr "Este pacote Flatpak não tem ID de aplicação."
 
 msgid "software cache"
 msgstr "cache de software"
@@ -1114,7 +1312,8 @@ msgid "Authorization is required to install software"
 msgstr "É necessária autorização para instalar software"
 
 msgid "Install an application from the official UFlinux software sources"
-msgstr "Instalar uma aplicação a partir das fontes de software oficiais do UFlinux"
+msgstr ""
+"Instalar uma aplicação a partir das fontes de software oficiais do UFlinux"
 
 msgid "This installation requires an active local session"
 msgstr "Esta instalação requer uma sessão local ativa"
@@ -1136,7 +1335,9 @@ msgstr "Adicionar, desativar ou remover um repositório de software"
 
 msgid ""
 "Authentication is required to change which repositories this machine uses"
-msgstr "É necessária autenticação para alterar os repositórios que esta máquina utiliza"
+msgstr ""
+"É necessária autenticação para alterar os repositórios que esta máquina "
+"utiliza"
 
 msgid "Install an Alpine package with an unverified signature"
 msgstr "Instalar um pacote Alpine com uma assinatura não verificada"
@@ -1144,7 +1345,9 @@ msgstr "Instalar um pacote Alpine com uma assinatura não verificada"
 msgid ""
 "Administrator authorization is required to install an unverified Alpine "
 "package"
-msgstr "É necessária autorização de administrador para instalar um pacote Alpine não verificado"
+msgstr ""
+"É necessária autorização de administrador para instalar um pacote Alpine não "
+"verificado"
 
 msgid "Find, install and update applications on UFlinux"
 msgstr "Procurar, instalar e atualizar aplicações no UFlinux"
@@ -1154,7 +1357,11 @@ msgid ""
 "from. An application offered by more than one source is one entry with a "
 "choice of where to take it, and the entry says which source it would use and "
 "why."
-msgstr "Uma lista do que pode ser colocado nesta máquina, independentemente do repositório de origem. Uma aplicação oferecida por mais de uma fonte é uma entrada com a opção de onde obtê-la, e a entrada indica qual fonte seria utilizada e porquê."
+msgstr ""
+"Uma lista do que pode ser colocado nesta máquina, independentemente do "
+"repositório de origem. Uma aplicação oferecida por mais de uma fonte é uma "
+"entrada com a opção de onde obtê-la, e a entrada indica qual fonte seria "
+"utilizada e porquê."
 
 msgid ""
 "The store answers appstream:// links. A link naming a component id, from a "
@@ -1162,35 +1369,53 @@ msgid ""
 "than being handed to a browser, and the command line takes the same "
 "reference; an id this machine's catalogue does not know is answered by "
 "saying so, on the page you were already looking at."
-msgstr "A loja responde a ligações appstream://. Uma ligação que nomeia um ID de componente, de um website ou de outro programa, abre a página dessa aplicação aqui em vez de ser entregue a um navegador, e a linha de comandos aceita a mesma referência; um ID que o catálogo desta máquina não conhece é respondido dizendo-o, na página em que já estava a ver."
+msgstr ""
+"A loja responde a ligações appstream://. Uma ligação que nomeia um ID de "
+"componente, de um website ou de outro programa, abre a página dessa "
+"aplicação aqui em vez de ser entregue a um navegador, e a linha de comandos "
+"aceita a mesma referência; um ID que o catálogo desta máquina não conhece é "
+"respondido dizendo-o, na página em que já estava a ver."
 
 msgid ""
 "Search over the apk repositories in /etc/apk/repositories and over the "
 "configured flatpak remotes, with results as you type"
-msgstr "Procurar nos repositórios apk no /etc/apk/repositories e nos remotos flatpak configurados, com resultados à medida que digita"
+msgstr ""
+"Procurar nos repositórios apk no /etc/apk/repositories e nos remotos flatpak "
+"configurados, com resultados à medida que digita"
 
 msgid ""
 "Install, remove and update apk and machine-wide flatpaks through a root "
 "helper that is asked for authorisation per operation"
-msgstr "Instalar, remover e atualizar pacotes apk e flatpaks de toda a máquina através de um auxiliar de root que é solicitado para autorização por operação"
+msgstr ""
+"Instalar, remover e atualizar pacotes apk e flatpaks de toda a máquina "
+"através de um auxiliar de root que é solicitado para autorização por operação"
 
 msgid ""
 "A flatpak application can instead be installed for the current user only, in "
 "that user's own installation, with no authorisation asked for"
-msgstr "Uma aplicação flatpak pode, em alternativa, ser instalada apenas para o utilizador atual, na instalação desse utilizador, sem que seja solicitada autorização"
+msgstr ""
+"Uma aplicação flatpak pode, em alternativa, ser instalada apenas para o "
+"utilizador atual, na instalação desse utilizador, sem que seja solicitada "
+"autorização"
 
 msgid "An updates page listing what has a newer version and where from"
-msgstr "Uma página de atualizações listando o que tem uma versão mais recente e de onde"
+msgstr ""
+"Uma página de atualizações listando o que tem uma versão mais recente e de "
+"onde"
 
 msgid ""
 "A per-application choice of source, and an ordered list of sources for "
 "everything else"
-msgstr "Uma escolha de fonte por aplicação, e uma lista ordenada de fontes para tudo o resto"
+msgstr ""
+"Uma escolha de fonte por aplicação, e uma lista ordenada de fontes para tudo "
+"o resto"
 
 msgid ""
 "System tools and libraries kept out of the way, since neither is a thing a "
 "person picks"
-msgstr "Ferramentas e bibliotecas do sistema mantidas fora do caminho, uma vez que nenhuma delas é algo que uma pessoa escolhe"
+msgstr ""
+"Ferramentas e bibliotecas do sistema mantidas fora do caminho, uma vez que "
+"nenhuma delas é algo que uma pessoa escolhe"
 
 msgid "app store"
 msgstr "loja de aplicações"
@@ -1207,179 +1432,11 @@ msgstr "pacotes"
 msgid "repositories"
 msgstr "repositórios"
 
-msgid "creating private package directory"
-msgstr "a criar o diretório privado de pacotes"
-
-msgid "The package changed after review."
-msgstr "O pacote foi alterado após a revisão."
-
-msgid "Choose a valid Type 2 AppImage."
-msgstr "Escolha um AppImage válido de tipo 2."
-
-msgid "This AppImage is built for a different architecture."
-msgstr "Este AppImage foi compilado para outra arquitetura."
-
-msgid "reading AppImage size"
-msgstr "a ler o tamanho do AppImage"
-
-msgid "reading AppImage header"
-msgstr "a ler o cabeçalho do AppImage"
-
-msgid "creating AppImage directory"
-msgstr "a criar o diretório do AppImage"
-
-msgid "creating AppImage review directory"
-msgstr "a criar o diretório de revisão do AppImage"
-
-msgid "reading AppImage contents"
-msgstr "a ler o conteúdo do AppImage"
-
-msgid "This AppImage has no AppRun entry point."
-msgstr "Este AppImage não tem ponto de entrada AppRun."
-
-msgid "installing AppImage"
-msgstr "instalando o AppImage"
-
-msgid "removing AppImage"
-msgstr "a remover o AppImage"
-
-msgid "finding AppImage"
-msgstr "a procurar o AppImage"
-
-msgid "starting AppImage"
-msgstr "a iniciar o AppImage"
-
-msgid "reading AppImage output"
-msgstr "a ler a saída do AppImage"
-
-msgid "running AppImage"
-msgstr "a executar o AppImage"
-
-msgid "The AppImage exited with an error."
-msgstr "O AppImage terminou com um erro."
-
 msgid ""
-"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
-"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
-"to review them for installation.\n"
-"\n"
-"Options:\n"
-"  -h, --help           Show this help\n"
-"  -V, --version        Show the version\n"
-"      --show ID        Open the page of one application\n"
-"      --install ID     Open that page and install the application\n"
+"First release: browsing and search over apk repositories and flatpak "
+"remotes, install, remove and update through a polkit-authorized helper, an "
+"updates page, and a choice of source per application."
 msgstr ""
-"Utilização: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Abre a loja de software. Um id de componente, ou uma ligação appstream:// que nomeie um,\n"
-"abre a página dessa aplicação. Abra ficheiros .apk, .flatpakref, .flatpak ou .AppImage\n"
-"para os rever para instalação.\n"
-"\n"
-"Opções:\n"
-"  -h, --help           Mostre esta ajuda\n"
-"  -V, --version        Mostre a versão\n"
-"      --show ID        Abrir a página de uma aplicação\n"
-"      --install ID     Abrir essa página e instalar a aplicação\n"
-
-msgid "An installed AppImage ID is required."
-msgstr "É necessário um ID de uma AppImage instalada"
-
-msgid "Alpine packages, Flatpaks and AppImages"
-msgstr "Pacotes Alpine, Flatpak e AppImage"
-
-msgid "Install for This User"
-msgstr "Instalar para este utilizador"
-
-msgid "creating Flatpak review directory"
-msgstr "a criar o diretório de revisão do Flatpak"
-
-#, rust-format
-msgid ""
-"Flatpak bundle {id}\n"
-"Branch {branch} ({architecture})\n"
-"Install {location}"
-msgstr ""
-"Pacote Flatpak {id}\n"
-"Ramificação {branch} ({architecture})\n"
-"Instalação {location}"
-
-#, rust-format
-msgid ""
-"\n"
-"\n"
-"The install may add this repository:\n"
-"{url}"
-msgstr ""
-"\n"
-"\n"
-"A instalação pode adicionar este repositório:\n"
-"{url}"
-
-#, rust-format
-msgid ""
-"AppImage for {architecture} · {size}\n"
-"Install for this user"
-msgstr ""
-"AppImage para {architecture} · {size}\n"
-"Instalar para este utilizador"
-
-msgid "Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
-msgstr "Escolha um pacote Alpine, uma referência ou pacote Flatpak, ou uma AppImage."
-
-msgid "AppImage Could Not Be Opened"
-msgstr "Não foi possível abrir a AppImage"
-
-msgid "AppImages"
-msgstr "AppImage"
-
-msgid "Could not start the AppImage."
-msgstr "Não foi possível iniciar o AppImage."
-
-msgid "Another change is running."
-msgstr "Está outra alteração em curso."
-
-msgid "Removing AppImage"
-msgstr "A remover a AppImage"
-
-msgid "AppImage removed"
-msgstr "AppImage removida"
-
-msgid "There is not enough space to stage this package."
-msgstr "Não existe espaço suficiente para preparar este pacote."
-
-msgid "This Flatpak bundle is built for a different architecture."
-msgstr "Este pacote Flatpak foi compilado para outra arquitetura."
-
-msgid "The Flatpak bundle uses an unsupported repository URL."
-msgstr "Este pacote Flatpak usa uma URL de repositório não suportada."
-
-msgid "The Flatpak bundle has no application ID."
-msgstr "Este pacote Flatpak não tem ID de aplicação."
-
-msgid "updated"
-msgstr "atualizado"
-
-msgid "unchanged"
-msgstr "sem alterações"
-
-msgid "from cache"
-msgstr "da cache"
-
-msgid "failed"
-msgstr "falhou"
-
-msgid "skipped"
-msgstr "ignorado"
-
-#, rust-format
-msgid "{entries} entries · {applications} applications · {utilities} system tools · {components} flatpak components · {installed} installed · {updates} with an update · catalogue {catalogue} · index {index} · {read} read · {took}"
-msgstr "{entries} entradas · {applications} aplicações · {utilities} ferramentas do sistema · {components} componentes do Flatpak · {installed} instalado · {updates} com atualização · catálogo {catalogue} · índice {index} · {read} lidos · {took}"
-
-#, rust-format
-msgid "{source} · {change} · {records} records · {size}"
-msgstr "{source} · {change} · {records} entradas · {size}"
-
-msgid "First release: browsing and search over apk repositories and flatpak remotes, install, remove and update through a polkit-authorized helper, an updates page, and a choice of source per application."
-msgstr "Primeira versão: navegação e pesquisa nos repositórios apk e nos Flatpak remotos, instalação, remoção e atualização através de um auxiliar autorizado pelo polkit, uma página de atualizações e uma escolha de fonte por aplicação."
+"Primeira versão: navegação e pesquisa nos repositórios apk e nos Flatpak "
+"remotos, instalação, remoção e atualização através de um auxiliar autorizado "
+"pelo polkit, uma página de atualizações e uma escolha de fonte por aplicação."

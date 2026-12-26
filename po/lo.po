@@ -15,6 +15,16 @@ msgstr ""
 msgid "Reading Flatpak sources"
 msgstr "ກຳລັງອ່ານການອ້າງອີງ Flatpak"
 
+msgid "1 update is available"
+msgstr "ມີອັບເດດທີ່ໃຊ້ໄດ້ 1 ຢ່າງ"
+
+msgid "{count} update is available"
+msgid_plural "{count} updates are available"
+msgstr[0] "ມີອັບເດດທີ່ໃຊ້ໄດ້ {count} ຢ່າງ"
+
+msgid "Software updates"
+msgstr "ອັບເດດຊອບແວ"
+
 msgid "Building the search index"
 msgstr "ກຳລັງສ້າງດັດຊະນີການຄົ້ນຫາ"
 
@@ -46,8 +56,7 @@ msgid ""
 "apk was still going after half an hour and was stopped. Run it by hand to "
 "see what it is waiting for."
 msgstr ""
-"apk ຍັງດຳເນີນຢູ່ຫຼັງຈາກຜ່ານໄປເຄິ່ງຊົ່ວໂມງ ຈຶ່ງຖືກຢຸດ. ໃຫ້ແລ່ນມັນດ້ວຍຕົນເອງ "
-"ເພື່ອເບິ່ງວ່າມັນລໍຖ້າຫຍັງຢູ່."
+"apk ຍັງດຳເນີນຢູ່ຫຼັງຈາກຜ່ານໄປເຄິ່ງຊົ່ວໂມງ ຈຶ່ງຖືກຢຸດ. ໃຫ້ແລ່ນມັນດ້ວຍຕົນເອງ ເພື່ອເບິ່ງວ່າມັນລໍຖ້າຫຍັງຢູ່."
 
 msgid "waiting for apk"
 msgstr "ກຳລັງລໍຖ້າ apk"
@@ -64,9 +73,7 @@ msgstr "ກຳລັງເລີ່ມໂປຣແກຣມຊ່ວຍປັບ
 msgid ""
 "The store's refresh helper stopped before it finished. Its own output says "
 "what it was fetching."
-msgstr ""
-"ໂປຣແກຣມຊ່ວຍປັບໃໝ່ຂອງຮ້ານໄດ້ຢຸດລົງກ່ອນເສັດສິ້ນ. ຜົນທີ່ມັນພິມອອກມາ "
-"ບອກວ່າມັນກຳລັງດຶງຫຍັງຢູ່."
+msgstr "ໂປຣແກຣມຊ່ວຍປັບໃໝ່ຂອງຮ້ານໄດ້ຢຸດລົງກ່ອນເສັດສິ້ນ. ຜົນທີ່ມັນພິມອອກມາ ບອກວ່າມັນກຳລັງດຶງຫຍັງຢູ່."
 
 msgid "Nothing happened."
 msgstr "ບໍ່ມີຫຍັງເກີດຂຶ້ນ."
@@ -75,11 +82,9 @@ msgid "The answer could not be written."
 msgstr "ບັນທຶກຄຳຕອບບໍ່ໄດ້."
 
 msgid ""
-"The store's system service has to be activated as root, because none of what"
-" it does can be done without."
-msgstr ""
-"ຕ້ອງເປີດໃຊ້ບໍລິການລະບົບຂອງຮ້ານດ້ວຍສິດ root "
-"ເພາະວຽກທີ່ມັນເຮັດທຸກຢ່າງຕ້ອງໃຊ້ສິດນັ້ນ."
+"The store's system service has to be activated as root, because none of what "
+"it does can be done without."
+msgstr "ຕ້ອງເປີດໃຊ້ບໍລິການລະບົບຂອງຮ້ານດ້ວຍສິດ root ເພາະວຽກທີ່ມັນເຮັດທຸກຢ່າງຕ້ອງໃຊ້ສິດນັ້ນ."
 
 msgid "The call came with no request in it, so nothing was changed."
 msgstr "ການເອີ້ນມາໂດຍບໍ່ມີຄຳຮ້ອງ ຈຶ່ງບໍ່ມີຫຍັງຖືກປ່ຽນແປງ."
@@ -93,6 +98,12 @@ msgstr "ຄຳຮ້ອງໄຟລ໌ຕິດຕັ້ງບໍ່ຖືກຕ
 msgid "The Flatpak reference changed after review."
 msgstr "ການອ້າງອີງ Flatpak ປ່ຽນໄປຫຼັງຈາກກວດສອບ."
 
+msgid "creating private package directory"
+msgstr "ສ້າງໂຟນເດີແພັກເຈດສ່ວນຕົວ"
+
+msgid "The package changed after review."
+msgstr "ແພັກເຈດປ່ຽນແປງຫຼັງກວດສອບ."
+
 msgid "Alpine could not verify the package signature."
 msgstr "Alpine ກວດສອບລາຍເຊັນຂອງແພັກເກດບໍ່ໄດ້."
 
@@ -103,25 +114,95 @@ msgstr "bus ບໍ່ຍອມບອກວ່າໃຜເປັນຜູ້ຮ�
 msgid "The store's worker stopped while the job was running."
 msgstr "ໂປຣແກຣມເຮັດວຽກຂອງຮ້ານໄດ້ຢຸດລົງ ຂະນະທີ່ວຽກກຳລັງດຳເນີນ."
 
-#, rust-format
+msgid "Choose a valid Type 2 AppImage."
+msgstr "ເລືອກ AppImage ປະເພດ 2 ທີ່ຖືກຕ້ອງ."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "AppImage ນີ້ຖືກສ້າງສຳລັບໂຄງສ້າງອື່ນ."
+
+msgid "reading AppImage size"
+msgstr "ອ່ານຂະໜາດ AppImage"
+
+msgid "reading AppImage header"
+msgstr "ອ່ານຫົວຂໍ້ AppImage"
+
+msgid "creating AppImage directory"
+msgstr "ສ້າງໂຟນເດີ AppImage"
+
+msgid "creating AppImage review directory"
+msgstr "ສ້າງໂຟນເດີກວດສອບ AppImage"
+
+msgid "reading AppImage contents"
+msgstr "ອ່ານເນື້ອຫາ AppImage"
+
+msgid "This AppImage has no AppRun entry point."
+msgstr "AppImage ນີ້ບໍ່ມີຈຸດເຂົ້າ AppRun."
+
+msgid "installing AppImage"
+msgstr "ກຳລັງຕິດຕັ້ງ AppImage"
+
+msgid "removing AppImage"
+msgstr "ກຳລັງລຶບ AppImage"
+
+msgid "finding AppImage"
+msgstr "ກຳລັງຊອກຫາ AppImage"
+
+msgid "starting AppImage"
+msgstr "ກຳລັງເລີ່ມ AppImage"
+
+msgid "reading AppImage output"
+msgstr "ອ່ານຜົນໄດ້ຮັບ AppImage"
+
+msgid "running AppImage"
+msgstr "ກຳລັງເຮັດວຽກ AppImage"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage ອອກມາພ້ອມຂໍ້ຜິດພາດ."
+
+msgid ""
+"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming "
+"one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage "
+"files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+msgstr ""
+"ການໃຊ້: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"ເປີດຮ້ານຂາຍຊອບແວ. ລະຫັດອົງປະກອບ, ຫຼື ລິ້ງ appstream:// ທີ່ລະບຸຊື່, ເປີດ\n"
+"ໜ້າຂອງແອັບນັ້ນ. ເປີດໄຟລ໌ .apk, .flatpakref, .flatpak ຫຼື .AppImage\n"
+"ເພື່ອກວດສອບສຳລັບການຕິດຕັ້ງ.\n"
+"\n"
+"ຕົວເລືອກ:\n"
+"  -h, --help           ເປີດຊ່ວຍເຫຼືອນີ້\n"
+"  -V, --version        ເປີດເຜີຍເວີຊັນ\n"
+"      --show ID        ເປີດໜ້າຂອງແອັບໜຶ່ງ\n"
+"      --install ID     ເປີດໜ້ານັ້ນ ແລະ ຕິດຕັ້ງແອັບ\n"
+
+msgid "An installed AppImage ID is required."
+msgstr "ຕ້ອງການ ID ຂອງ AppImage ທີ່ຕິດຕັ້ງ"
+
 msgid "This store shows one application at a time, so {list} was left closed."
 msgstr "ຮ້ານນີ້ສະແດງແອັບໄດ້ເທື່ອລະໜຶ່ງ, ຈຶ່ງປ່ອຍ {list} ໃຫ້ປິດຢູ່."
 
-#, rust-format
 msgid "{word} is not an option this store has; --help lists the ones it does."
 msgstr "{word} ບໍ່ແມ່ນຕົວເລືອກຂອງຮ້ານນີ້; ເບິ່ງຕົວເລືອກທັງໝົດໄດ້ດ້ວຍ --help."
 
-#, rust-format
 msgid ""
 "{flag} names an application and needs one after it, as in {flag} "
 "org.gimp.GIMP."
 msgstr "{flag} ຕ້ອງການຊື່ແອັບຕາມຫຼັງ, ເຊັ່ນ {flag} org.gimp.GIMP."
 
-#, rust-format
 msgid "the server answered {status}"
 msgstr "ເຊີເວີຕອບກັບ {status}"
 
-#, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "ບອກ {type} ແທນການສົ່ງຮູບພາບ"
 
@@ -137,7 +218,6 @@ msgstr "ກຳລັງບັນທຶກຮູບພາບ"
 msgid "publishing artwork"
 msgstr "ກຳລັງເຜີຍແຜ່ຮູບພາບ"
 
-#, rust-format
 msgid "Estimated download including dependencies: {size}"
 msgstr "ການດາວໂຫຼດທີ່ຄາດຄະເນ ລວມທັງຄ່າຂຶ້ນ: {size}"
 
@@ -147,11 +227,9 @@ msgstr "ໜ້າວຽກ"
 msgid "Loading catalogue"
 msgstr "ການໂຫຼດຄັງສິນຄ້າ"
 
-#, rust-format
 msgid "Tasks · {title} · {percent}%"
 msgstr "ວຽກ · {title} · {percent}%"
 
-#, rust-format
 msgid "Tasks · {title}"
 msgstr "ວຽກ · {title}"
 
@@ -251,6 +329,9 @@ msgstr "ຕິດຕັ້ງຈາກໄຟລ໌"
 msgid "Review"
 msgstr "ທົບທວນ"
 
+msgid "Alpine packages, Flatpaks and AppImages"
+msgstr "ແພັກເກດ Alpine, Flatpak ແລະ AppImage"
+
 msgid "This AppStream link does not identify an application."
 msgstr "ລິ້ງ AppStream ນີ້ບໍ່ໄດ້ລະບຸແອັບພລິເຄຊັນ."
 
@@ -267,13 +348,15 @@ msgstr "ໄຟລ໌ເປີດບໍ່ໄດ້"
 msgid "Close"
 msgstr "ປິດ"
 
-#, rust-format
 msgid "Install {name}?"
 msgstr "ຕິດຕັ້ງ {name}?"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cancel"
 msgstr "ຍົກເລີກ"
+
+msgid "Install for This User"
+msgstr "ຕິດຕັ້ງສຳລັບຜູ້ໃຊ້ນີ້"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Install"
@@ -284,23 +367,18 @@ msgstr "ແພັກເກັດທີ່ຍັງບໍ່ໄດ້ຮັບກ
 
 msgid ""
 "Alpine could not verify this signature. Installing gives the package system "
-"access. Continue only if you trust its origin. Any dependencies must already"
-" be installed."
+"access. Continue only if you trust its origin. Any dependencies must already "
+"be installed."
 msgstr ""
-"Alpine ບໍ່ສາມາດກວດສອບລາຍເຊັນນີ້ໄດ້. "
-"ການຕິດຕັ້ງຈະໃຫ້ລະບົບແພັກເກັດສາມາດເຂົ້າເຖິງໄດ້. "
-"ສືບຕໍ່ພຽງແຕ່ຖ້າທ່ານໄວ້ວາງໃຈແຫຼ່ງກຳເນີດຂອງມັນ. "
-"ພາລາມິເຕີທີ່ຂຶ້ນກັບກັນທັງໝົດຕ້ອງໄດ້ຕິດຕັ້ງແລ້ວ."
+"Alpine ບໍ່ສາມາດກວດສອບລາຍເຊັນນີ້ໄດ້. ການຕິດຕັ້ງຈະໃຫ້ລະບົບແພັກເກັດສາມາດເຂົ້າເຖິງໄດ້. "
+"ສືບຕໍ່ພຽງແຕ່ຖ້າທ່ານໄວ້ວາງໃຈແຫຼ່ງກຳເນີດຂອງມັນ. ພາລາມິເຕີທີ່ຂຶ້ນກັບກັນທັງໝົດຕ້ອງໄດ້ຕິດຕັ້ງແລ້ວ."
 
 msgid "Install Unverified Package"
 msgstr "ຕິດຕັ້ງແພັກເກັດທີ່ຍັງບໍ່ໄດ້ກວດສອບ"
 
-msgid ""
-"Another change is running. Try opening the file again when it finishes."
-msgstr ""
-"ການປ່ຽນແປງອີກຢ່າງໜຶ່ງກຳລັງດຳເນີນຢູ່. ລອງເປີດໄຟລ໌ອີກຄັ້ງເມື່ອມັນສຳເລັດ."
+msgid "Another change is running. Try opening the file again when it finishes."
+msgstr "ການປ່ຽນແປງອີກຢ່າງໜຶ່ງກຳລັງດຳເນີນຢູ່. ລອງເປີດໄຟລ໌ອີກຄັ້ງເມື່ອມັນສຳເລັດ."
 
-#, rust-format
 msgid "Installing {name}"
 msgstr "ການຕິດຕັ້ງ {name}"
 
@@ -308,7 +386,6 @@ msgstr "ການຕິດຕັ້ງ {name}"
 msgid "Installing"
 msgstr "ກຳລັງຕິດຕັ້ງ"
 
-#, rust-format
 msgid "{name} installed"
 msgstr "{name} ຕິດຕັ້ງແລ້ວ"
 
@@ -318,17 +395,37 @@ msgstr "ຣີເຟຣຊ໌ແອັບທີ່ຕິດຕັ້ງໄວ້
 msgid "Finishing…"
 msgstr "ກຳລັງສຳເລັດ…"
 
+msgid ""
+"\n"
+"\n"
+"The install may also add this runtime repository:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"ການຕິດຕັ້ງອາດເພີ່ມຄັງຣັນໄທມ໌ນີ້ດ້ວຍ:\n"
+"{runtime}"
+
+msgid ""
+"\n"
+"\n"
+"The runtime repository could not be reviewed:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"ບໍ່ສາມາດກວດເບິ່ງຄັງຣັນໄທມ໌ໄດ້:\n"
+"{runtime}"
+
 msgid "creating APK review directory"
 msgstr "ກຳລັງສ້າງໂຟລເດີກວດສອບ APK"
 
 msgid "reading Alpine architecture"
 msgstr "ກຳລັງອ່ານໂຄງສ້າງຂອງ Alpine"
 
-#, rust-format
 msgid "This APK is built for {architecture}."
 msgstr "APK ນີ້ສ້າງມາສຳລັບ {architecture}."
 
-#, rust-format
 msgid ""
 "Alpine package {version} ({architecture})\n"
 "Install for all users\n"
@@ -340,7 +437,6 @@ msgstr ""
 "\n"
 "{summary}"
 
-#, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
 "Install {location}\n"
@@ -354,29 +450,39 @@ msgstr ""
 "ການຕິດຕັ້ງອາດເພີ່ມຄັງນີ້:\n"
 "{url}"
 
-#, rust-format
-msgid ""
-"\n"
-"\n"
-"The install may also add this runtime repository:\n"
-"{runtime}"
-msgstr ""
-"\n"
-"\n"
-"ການຕິດຕັ້ງອາດເພີ່ມຄັງຣັນໄທມ໌ນີ້ດ້ວຍ:\n"
-"{runtime}"
+msgid "creating Flatpak review directory"
+msgstr "ກຳລງສ້າງ ທົຜັດທານ Flatpak"
 
-#, rust-format
+msgid ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"Install {location}"
+msgstr ""
+"ຜ່ຳ Flatpak {id}\n"
+"ກິ່ງ {branch} ({architecture})\n"
+"ຕິດຕັ້ງ {location}"
+
 msgid ""
 "\n"
 "\n"
-"The runtime repository could not be reviewed:\n"
-"{runtime}"
+"The install may add this repository:\n"
+"{url}"
 msgstr ""
 "\n"
 "\n"
-"ບໍ່ສາມາດກວດເບິ່ງຄັງຣັນໄທມ໌ໄດ້:\n"
-"{runtime}"
+"ການຕິດຕັ້ງອາດເພີ່ມທີ່ເກັບນີ້:\n"
+"{url}"
+
+msgid ""
+"AppImage for {architecture} · {size}\n"
+"Install for this user"
+msgstr ""
+"AppImage ສຳລັບ {architecture} · {size}\n"
+"ຕິດຕັ້ງສຳລັບຜູ້ໃຊ້ນີ້"
+
+msgid ""
+"Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
+msgstr "ເລືອກແພັກເກດ Alpine, ອ້າງອີງ ຫຼື ຜ່ຳ Flatpak, ຫຼື AppImage."
 
 msgid "Toggle Sidebar"
 msgstr "ສະຫຼັບແຖບຂ້າງ"
@@ -415,7 +521,6 @@ msgstr "ບາງແຫຼ່ງຕິດຕັ້ງອັບເດດບໍ່
 msgid "Retry"
 msgstr "ລອງອີກເທື່ອ"
 
-#, rust-format
 msgid ""
 "The preferences file could not be read, so the defaults are in use: {reason}"
 msgstr "ອ່ານໄຟລ໌ຄ່ານິຍົມບໍ່ໄດ້, ຈຶ່ງໃຊ້ຄ່າເລີ່ມຕົ້ນ: {reason}"
@@ -427,7 +532,6 @@ msgid ""
 "This app is already installed or unavailable from the configured sources."
 msgstr "ແອັບນີ້ຖືກຕິດຕັ້ງໄວ້ແລ້ວ ຫຼື ບໍ່ມີໃຫ້ໃຊ້ຈາກແຫຼ່ງ"
 
-#, rust-format
 msgid "No application named {name} is known to this catalogue."
 msgstr "ບໍ່ມີແອັບຊື່ {name} ໃນບັນຊີນີ້."
 
@@ -459,11 +563,9 @@ msgid "Search Results"
 msgstr "ຜົນການຄົ້ນຫາ"
 
 # Matched against installed GNOME translation catalogs.
-#, rust-format
 msgid "Remove {name}?"
 msgstr "ຖອນ {name} ບໍ?"
 
-#, rust-format
 msgid "Remove {name} from {source}? Other installed copies will be kept."
 msgstr "ຖອນ {name} ຈາກ {source} ບໍ? ສຳເນາງອື່ນທີ່ຕິດຕັ້ງຢູ່ຈະຖືກເກັບໄວ້."
 
@@ -480,23 +582,19 @@ msgstr "ໃຫ້ເພີ່ມແຫຼ່ງ Flatpak ນີ້ໃຫ້ບັ
 msgid "Updating everything"
 msgstr "ກຳລັງອັບເດດທັງໝົດ"
 
-#, rust-format
 msgid "Packages: {reason}"
 msgstr "ແພັກເກດ: {reason}"
 
-#, rust-format
 msgid "System Flatpak: {reason}"
 msgstr "Flatpak ຂອງລະບົບ: {reason}"
 
 msgid "no flatpak applications to update"
 msgstr "ບໍ່ມີແອັບ flatpak ທີ່ຕ້ອງອັບເດດ"
 
-#, rust-format
 msgid "{count} flatpak application updated"
 msgid_plural "{count} flatpak applications updated"
 msgstr[0] "ອັບເດດແອັບ flatpak ຈຳນວນ {count} ແລ້ວ"
 
-#, rust-format
 msgid "flatpak: {reason}"
 msgstr "flatpak: {reason}"
 
@@ -506,31 +604,24 @@ msgstr "ສິ່ງອື່ນຍັງກຳລັງເຮັດວຽກຢ
 msgid "Refreshing the catalogue"
 msgstr "ກຳລັງປັບໃໝ່ບັນຊີ"
 
-#, rust-format
 msgid "Adding {url}"
 msgstr "ກຳລັງເພີ່ມ {url}"
 
-#, rust-format
 msgid "{words} · refresh the catalogue to see what it offers"
 msgstr "{words} · ປັບໃໝ່ບັນຊີເພື່ອເບິ່ງວ່າມີຫຍັງບາງ"
 
-#, rust-format
 msgid "{url} added to your own installation"
 msgstr "ເພີ່ມ {url} ເຂົ້າໃນການຕິດຕັ້ງຂອງທ່ານແລ້ວ"
 
-#, rust-format
 msgid "Removing {name}"
 msgstr "ກຳລັງຖອນ {name}"
 
-#, rust-format
 msgid "{name} removed from your own installation"
 msgstr "ຖອນ {name} ອອກຈາກການຕິດຕັ້ງຂອງທ່ານແລ້ວ"
 
-#, rust-format
 msgid "Enabling {url}"
 msgstr "ກຳລັງເປີດ {url}"
 
-#, rust-format
 msgid "Disabling {url}"
 msgstr "ກຳລັງປິດ {url}"
 
@@ -543,15 +634,14 @@ msgstr "ຄັດລອກລິ້ງແລ້ວ"
 msgid "No launcher was found for this Alpine package."
 msgstr "ບໍ່ພົບໂປຣແກຣມເລີນຊ໌ສຳລັບແພັກເກັດ Alpine ນີ້."
 
-#, rust-format
 msgid ""
-"{apps} apps · {packages} packages · {installed} installed · {updates} updates\n"
+"{apps} apps · {packages} packages · {installed} installed · {updates} "
+"updates\n"
 "{size} on disk"
 msgstr ""
 "ແອັບ {apps} · ແພັກເກດ {packages} · ຕິດຕັ້ງແລ້ວ {installed} · ອັບເດດ {updates}\n"
 "{size} ໃນດິສກ໌"
 
-#, rust-format
 msgid "Catalog updated {date} at {time}"
 msgstr "ຄາຕາລັອກໄດ້ຮັບການອັບເດດ {date} ໃນ {time}"
 
@@ -599,52 +689,43 @@ msgstr "ການອັບເດດ"
 msgid "Removing"
 msgstr "ກຳລັງຖອນ"
 
-#, rust-format
 msgid "Installing {name} for this user only"
 msgstr "ກຳລັງຕິດຕັ້ງ {name} ສຳລັບຜູ້ໃຊ້ນີ້ພຽງຄົນດຽວ"
 
-#, rust-format
 msgid "Updating {name}"
 msgstr "ກຳລັງອັບເດດ {name}"
 
-#, rust-format
 msgid "Updating {name} for this user only"
 msgstr "ກຳລັງອັບເດດ {name} ສຳລັບຜູ້ໃຊ້ນີ້ພຽງຄົນດຽວ"
 
-#, rust-format
 msgid "Removing {name} for this user only"
 msgstr "ກຳລັງຖອນ {name} ສຳລັບຜູ້ໃຊ້ນີ້ພຽງຄົນດຽວ"
 
-#, rust-format
 msgid "{name} installed for this user only"
 msgstr "{name} ຕິດຕັ້ງແລ້ວສຳລັບຜູ້ໃຊ້ນີ້ພຽງຄົນດຽວ"
 
-#, rust-format
 msgid "{name} updated"
 msgstr "{name} ອັບເດດແລ້ວ"
 
-#, rust-format
 msgid "{name} updated for this user only"
 msgstr "{name} ອັບເດດແລ້ວສຳລັບຜູ້ໃຊ້ນີ້ພຽງຄົນດຽວ"
 
-#, rust-format
 msgid "{name} removed"
 msgstr "{name} ຖອນແລ້ວ"
 
-#, rust-format
 msgid "{name} removed for this user only"
 msgstr "{name} ຖອນແລ້ວສຳລັບຜູ້ໃຊ້ນີ້ພຽງຄົນດຽວ"
 
-#, rust-format
 msgid "The catalogue could not be updated. {reason}"
 msgstr "ອັບເດດບັນຊີບໍ່ໄດ້. {reason}"
+
+msgid "AppImage Could Not Be Opened"
+msgstr "ເປີດ AppImage ບໍ່ໄດ້"
 
 msgid ""
 "One place for applications and system tools, whether they come from apk "
 "repositories or from flatpak."
-msgstr ""
-"ສະຖານທີ່ດຽວສຳລັບແອັບ ແລະ ເຄື່ອງມືລະບົບ ຈະມາຈາກ repository apk ຫຼື flatpak "
-"ກໍຕາມ."
+msgstr "ສະຖານທີ່ດຽວສຳລັບແອັບ ແລະ ເຄື່ອງມືລະບົບ ຈະມາຈາກ repository apk ຫຼື flatpak ກໍຕາມ."
 
 msgid "Application"
 msgstr "ແອັບພລິເຄຊັນ"
@@ -748,6 +829,9 @@ msgstr "ບໍ່ມີແອັບພລິເຄຊັນທີ່ມີ"
 msgid "Refresh the catalogue or check your repositories in Manage."
 msgstr "ປັບໃໝ່ຄັງສິນຄ້າ ຫຼື ກວດເບິ່ງຣີໂພຊິໂຕຣີຂອງທ່ານໃນພາກຄຸ້ມຄອງ."
 
+msgid "AppImages"
+msgstr "AppImage"
+
 msgid "Nothing installed yet"
 msgstr "ຍັງບໍ່ມີຫຍັງທີ່ຕິດຕັ້ງ"
 
@@ -755,6 +839,18 @@ msgid ""
 "Applications you install appear here, with the version that is on the "
 "machine."
 msgstr "ແອັບທີ່ທ່ານຕິດຕັ້ງຈະສະແດງຢູ່ນີ້ ພ້ອມເວີຊັນທີ່ຢູ່ໃນເຄື່ອງ."
+
+msgid "Could not start the AppImage."
+msgstr "ບໍ່ສາມາດເລີ່ມ AppImage ໄດ້."
+
+msgid "Another change is running."
+msgstr "ການປ່ຽນແປງອື່ນກຳລັງດຳເນີນ."
+
+msgid "Removing AppImage"
+msgstr "ກຳລັງລຶບ AppImage"
+
+msgid "AppImage removed"
+msgstr "ລຶບ AppImage ແລ້ວ"
 
 msgid "No Results Found"
 msgstr "ບໍ່ພົບຜົນ"
@@ -769,8 +865,7 @@ msgid ""
 "The store reads one file that a first refresh writes. Nothing has been "
 "downloaded and nothing has been installed yet."
 msgstr ""
-"ຮ້ານຄ້າອ່ານໜຶ່ງໄຟລ໌ທີ່ການໂຫຼດໃໝ່ຄັ້ງທຳອິດຂຽນຂຶ້ນ. ຍັງບໍ່ມີການດາວໂຫຼດ ແລະ "
-"ຍັງບໍ່ມີການຕິດຕັ້ງຫຍັງທັງໝົດ."
+"ຮ້ານຄ້າອ່ານໜຶ່ງໄຟລ໌ທີ່ການໂຫຼດໃໝ່ຄັ້ງທຳອິດຂຽນຂຶ້ນ. ຍັງບໍ່ມີການດາວໂຫຼດ ແລະ ຍັງບໍ່ມີການຕິດຕັ້ງຫຍັງທັງໝົດ."
 
 msgid "Build the catalogue now"
 msgstr "ສ້າງຄັງສິນຄ້າຕອນນີ້"
@@ -781,22 +876,18 @@ msgstr "ກວດອັບເດດເພື່ອສ້າງລາຍການ
 msgid "Press the button below to build it."
 msgstr "ກົດປຸ່ມດ້ານລຸ່ມເພື່ອສ້າງມັນ."
 
-#, rust-format
 msgid "{count} result"
 msgid_plural "{count} results"
 msgstr[0] "ຜົນ{count}"
 
-#, rust-format
 msgid "{count} installed app"
 msgid_plural "{count} installed apps"
 msgstr[0] "ແອັບທີ່ຕິດຕັ້ງແລ້ວ {count}"
 
-#, rust-format
 msgid "{count} update"
 msgid_plural "{count} updates"
 msgstr[0] "ການອັບເດດ {count}"
 
-#, rust-format
 msgid "Showing {shown} of {total}"
 msgstr "ກຳລັງສະແດງ {shown} ຈາກ {total}"
 
@@ -826,8 +917,7 @@ msgid "Catalogue status"
 msgstr "ສະຖານະຂອງຄັງລາຍການ"
 
 msgid "Fetch repository indexes and rebuild the catalogue and search index"
-msgstr ""
-"ເອົາດັດຊະນີຂອງຮ່າງຂໍ້ມູນ ແລ້ວສ້າງຄັງລາຍການ ແລະ ດັດຊະນີການຄົ້ນຫາຂຶ້ນໃໝ່"
+msgstr "ເອົາດັດຊະນີຂອງຮ່າງຂໍ້ມູນ ແລ້ວສ້າງຄັງລາຍການ ແລະ ດັດຊະນີການຄົ້ນຫາຂຶ້ນໃໝ່"
 
 msgid "Check for updates in the background"
 msgstr "ກວດສອບການອັບເດດໃນພື້ນຫຼັງ"
@@ -841,7 +931,6 @@ msgstr "ຈັດການໂດຍ UFlinux · ເປີດໃຊ້ແລ້ວ
 msgid "Managed by UFlinux · off"
 msgstr "ຈັດການໂດຍ UFlinux · ປິດ"
 
-#, rust-format
 msgid "{key} · {origin} · managed by the system"
 msgstr "{key} · {origin} · ລະບົບຈັດການ"
 
@@ -875,22 +964,45 @@ msgstr "ບໍ່ມີການອັບເດດທີ່"
 msgid "Nothing to update"
 msgstr "ບໍ່ມີຫຍັງທີ່ຕ້ອງອັບເດດ"
 
-#, rust-format
 msgid "{updates} · {size} to download"
 msgstr "{updates} · ຕ້ອງດາວໂຫຼດ {size}"
 
-#, rust-format
 msgid "{base} · {sources} did not answer"
 msgstr "{base} · {sources} ບໍ່ໄດ້ຕອບ"
 
-#, rust-format
+msgid "updated"
+msgstr "ອັບເດດແລ້ວ"
+
+msgid "unchanged"
+msgstr "ບໍ່ປ່ຽນແປງ"
+
+msgid "from cache"
+msgstr "ຈາກຄາເຊ"
+
+msgid "failed"
+msgstr "ລົ້ມເຫຼວ"
+
+msgid "skipped"
+msgstr "ຂ້າມ"
+
 msgid "{entries} entries · {updates} with an update · {size} read · {took}"
 msgstr "{entries} ລາຍການ · {updates} ມີອັບເດດ · ອ່ານ {size} · {took}"
+
+msgid ""
+"{entries} entries · {applications} applications · {utilities} system tools · "
+"{components} flatpak components · {installed} installed · {updates} with an "
+"update · catalogue {catalogue} · index {index} · {read} read · {took}"
+msgstr ""
+"{entries} ລາຍການ · ແອັບ {applications} · ເຄື່ອງມືລະບົບ {utilities} · ອົງປະກອບ "
+"Flatpak {components} · ຕິດຕັ້ງແລ້ວ {installed} · ມີອັບເດດ {updates} · ຄາຕາລ໋ອກ "
+"{catalogue} · ດັດຊະນີ {index} · ອ່ານ {read} · {took}"
+
+msgid "{source} · {change} · {records} records · {size}"
+msgstr "{source} · {change} · {records} ລາຍການ · {size}"
 
 msgid "Refresh failed"
 msgstr "ອັບເດດບໍ່ສຳເລັດ"
 
-#, rust-format
 msgid ""
 "the refresh helper is not installed at {path}, so the catalogue cannot be "
 "rebuilt"
@@ -905,19 +1017,15 @@ msgstr "ກຳລັງອ່ານລາຍງານການປັບໃໝ່
 msgid "waiting for the refresh helper"
 msgstr "ກຳລັງລໍຖ້າໂປຣແກຣມຊ່ວຍປັບໃໝ່"
 
-#, rust-format
 msgid "the refresh helper exited with {status}"
 msgstr "ໂປຣແກຣມຊ່ວຍປັບໃໝ່ອອກດ້ວຍ {status}"
 
-#, rust-format
 msgid "{error}; the first 200 bytes were: {bytes}"
 msgstr "{error}; 200 ບາຍທຳອິດແມ່ນ: {bytes}"
 
-#, rust-format
 msgid "version {version} · {size} to download · {origin}"
 msgstr "ເວີຊັນ {version} · ດາວໂຫຼດ {size} · ຈາກ {origin}"
 
-#, rust-format
 msgid ""
 "version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
 "add to the download."
@@ -925,12 +1033,10 @@ msgstr ""
 "ເວີຊັນ {version} · {size} ສຳລັບແອັບ · {origin} · {scope}. "
 "ສິ່ງແວດລ້ອມເຮັດວຽກອາດເພີ່ມການດາວໂຫຼດ."
 
-#, rust-format
 msgid ""
 "version {installed} installed{installation} · {available} available · {size}"
 msgstr "ຕິດຕັ້ງເວີຊັນ {installed}{installation} · ມີ {available} · {size}"
 
-#, rust-format
 msgid "version {installed} installed{installation} · {size} on disk"
 msgstr "ຕິດຕັ້ງເວີຊັນ {installed}{installation} · {size} ໃນດິສກ໌"
 
@@ -949,11 +1055,9 @@ msgstr "ສຳລັບຜູ້ໃຊ້ນີ້ພຽງຄົນດຽວ"
 msgid "Search applications"
 msgstr "ແອັບພລິເຄຊັນການຄົ້ນຫາ"
 
-#, rust-format
 msgid ""
 "cannot reach the privileged helper ({reason}), so nothing can be installed"
-msgstr ""
-"ເຂົ້າເຖິງໂປຣແກຣມຊ່ວຍສິດທິພິເສດບໍ່ໄດ້ ({reason}), ຈຶ່ງຕິດຕັ້ງຫຍັງບໍ່ໄດ້"
+msgstr "ເຂົ້າເຖິງໂປຣແກຣມຊ່ວຍສິດທິພິເສດບໍ່ໄດ້ ({reason}), ຈຶ່ງຕິດຕັ້ງຫຍັງບໍ່ໄດ້"
 
 msgid "The system helper is unavailable."
 msgstr "root helper ຂອງລະບົບບໍ່ມີໃຫ້ໃຊ້."
@@ -970,20 +1074,28 @@ msgstr "ໂປຣແກຣມຊ່ວຍບໍ່ໄດ້ບອກເຫດຜ
 msgid "no system flatpak applications to update"
 msgstr "ບໍ່ມີແອັບ flatpak ຂອງລະບົບທີ່ຕ້ອງອັບເດດ"
 
-#, rust-format
 msgid "{count} system flatpak application updated"
 msgid_plural "{count} system flatpak applications updated"
 msgstr[0] "ອັບເດດແອັບ flatpak ຂອງລະບົບຈຳນວນ {count} ແລ້ວ"
 
-#, rust-format
 msgid ""
 "{bus} is not on the system bus: install uflinux-software-system to make "
 "changes"
-msgstr ""
-"{bus} ບໍ່ຢູ່ເທິງ bus ຂອງລະບົບ: ຕິດຕັ້ງ uflinux-software-system ເພື່ອປ່ຽນແປງ"
+msgstr "{bus} ບໍ່ຢູ່ເທິງ bus ຂອງລະບົບ: ຕິດຕັ້ງ uflinux-software-system ເພື່ອປ່ຽນແປງ"
 
 msgid "the authentication was declined, so nothing was changed"
 msgstr "ການຢືນຢັນຕົວຕົນຖືກປະຕິເສດ ຈຶ່ງບໍ່ມີຫຍັງຖືກປ່ຽນແປງ"
+
+msgid "Catalogue unavailable"
+msgstr "ກາຕາລ໋ອກບໍ່ມີໃຫ້ໃຊ້"
+
+msgid "{count} copy to update"
+msgid_plural "{count} copies to update"
+msgstr[0] "ສຳເນົາ {count} ລາຍການທີ່ຕ້ອງອັບເດດ"
+
+msgid "{count} installed copy"
+msgid_plural "{count} installed copies"
+msgstr[0] "ສຳເນົາທີ່ຕິດຕັ້ງແລ້ວ {count} ລາຍການ"
 
 msgid "running apk"
 msgstr "ກຳລັງແລ່ນ apk"
@@ -996,6 +1108,9 @@ msgstr "ກຳລັງອ່ານຂໍ້ມູນໄຟລ໌"
 
 msgid "creating package snapshot"
 msgstr "ກຳລັງສ້າງສຳເນົາສະຖານະຂອງແພັກເກດ"
+
+msgid "There is not enough space to stage this package."
+msgstr "ບ່ອນເກັບບໍ່ພຽງພໍສຳລັບແພັກເກດນີ້."
 
 msgid "reading package bytes"
 msgstr "ກຳລັງອ່ານຂໍ້ມູນແພັກເກດເປັນບາຍ"
@@ -1045,7 +1160,6 @@ msgstr "ການດຳເນີນການນີ້ບໍ່ໄດ້ຮັບ
 msgid "Another transaction is still running."
 msgstr "ອີກການດຳເນີນການໜຶ່ງຍັງດຳເນີນຢູ່."
 
-#, rust-format
 msgid "No such {what}."
 msgstr "ບໍ່ມີ {what} ນີ້."
 
@@ -1063,8 +1177,7 @@ msgid ""
 msgstr "ແຫຼ່ງ Flatpak ທາງການຖືກປິດ, ບໍ່ມີ, ຫຼື ກວດສອບບໍ່ໄດ້."
 
 msgid ""
-"An app or runtime would come from a Flatpak source outside the official "
-"list."
+"An app or runtime would come from a Flatpak source outside the official list."
 msgstr "ແອັບ ຫຼື ລັນທາມ ຈະມາຈາກແຫຼ່ງ Flatpak ທີ່ບໍ່ຢູ່ໃນບັນຊີທາງການ."
 
 msgid "Unknown built-in Flatpak source."
@@ -1076,6 +1189,15 @@ msgstr "ແຫຼ່ງ Flatpak ສ່ວນຕົວຖືກປິດ ຫຼ�
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "ການອ້າງອີງ Flatpak ໃຊ້ URL ຣີໂພຊິໂຕຣີທີ່ບໍ່ຮອງຮັບ."
+
+msgid "This Flatpak bundle is built for a different architecture."
+msgstr "ຜ່ຳ Flatpak ນີ້ສຳລັບໂຄງສ້າງອື່ນ."
+
+msgid "The Flatpak bundle uses an unsupported repository URL."
+msgstr "ຜ່ຳ Flatpak ນີ້ໃຊ້ URL ຂອງທີ່ເກັບທີ່ບໍ່ຮອງຮັບ."
+
+msgid "The Flatpak bundle has no application ID."
+msgstr "ຜ່ຳ Flatpak ນີ້ບໍ່ມີ ID ແອັບ."
 
 msgid "software cache"
 msgstr "ຄາເຊີຊອບແວ"
@@ -1141,9 +1263,7 @@ msgstr "ຕິດຕັ້ງຊຸດ Alpine ທີ່ມີລາຍເຊັ�
 msgid ""
 "Administrator authorization is required to install an unverified Alpine "
 "package"
-msgstr ""
-"ຕ້ອງມີການອະນຸຍາດຈາກຜູ້ບໍລິຫານ ເພື່ອຕິດຕັ້ງຊຸດ Alpine "
-"ທີ່ມີລາຍເຊັນບໍ່ໄດ້ຮັບການຢືນຢັນ"
+msgstr "ຕ້ອງມີການອະນຸຍາດຈາກຜູ້ບໍລິຫານ ເພື່ອຕິດຕັ້ງຊຸດ Alpine ທີ່ມີລາຍເຊັນບໍ່ໄດ້ຮັບການຢືນຢັນ"
 
 msgid "Find, install and update applications on UFlinux"
 msgstr "ຊອກຫາ, ຕິດຕັ້ງ ແລະ ອັບເດດແອັບພລິເຄຊັນໃນ UFlinux"
@@ -1151,12 +1271,12 @@ msgstr "ຊອກຫາ, ຕິດຕັ້ງ ແລະ ອັບເດດແ�
 msgid ""
 "One list of what can be put on this machine, whatever repository it comes "
 "from. An application offered by more than one source is one entry with a "
-"choice of where to take it, and the entry says which source it would use and"
-" why."
+"choice of where to take it, and the entry says which source it would use and "
+"why."
 msgstr ""
 "ລາຍການໜຶ່ງຂອງສິ່ງທີ່ສາມາດໃສ່ໃນເຄື່ອງນີ້ ບໍ່ວ່າມັນມາຈາກ repository ໃດກໍ່ຕາມ. "
-"ແອັບພລິເຄຊັນທີ່ມີຫຼາຍກວ່າໜຶ່ງແຫຼ່ງສະເໜີ ຈະເປັນລາຍການດຽວ "
-"ພ້ອມທາງເລືອກວ່າຈະເອົາມັນໄປໃສ ແລະ ລາຍການນັ້ນຈະບອກວ່າຈະໃຊ້ແຫຼ່ງໃດ ແລະ ເປັນຫຍັງ"
+"ແອັບພລິເຄຊັນທີ່ມີຫຼາຍກວ່າໜຶ່ງແຫຼ່ງສະເໜີ ຈະເປັນລາຍການດຽວ ພ້ອມທາງເລືອກວ່າຈະເອົາມັນໄປໃສ ແລະ "
+"ລາຍການນັ້ນຈະບອກວ່າຈະໃຊ້ແຫຼ່ງໃດ ແລະ ເປັນຫຍັງ"
 
 msgid ""
 "The store answers appstream:// links. A link naming a component id, from a "
@@ -1165,18 +1285,17 @@ msgid ""
 "reference; an id this machine's catalogue does not know is answered by "
 "saying so, on the page you were already looking at."
 msgstr ""
-"ຮ້ານຄ້າຕອບສະໜອງລິ້ງ appstream://. ລິ້ງທີ່ກ່າວເຖິງ id ຂອງອົງປະກອບ ຈາກເວັບໄຊ "
-"ຫຼືຈາກໂປຣແກຣມອື່ນ ຈະເປີດໜ້າຂອງແອັບພລິເຄຊັນນັ້ນຢູ່ທີ່ນີ້ "
-"ແທນທີ່ຈະຖືກສົ່ງໄປໃຫ້ເບຣວເຊີ, ແລະ ແຖບຄຳສັ່ງກໍ່ໄດ້ຮັບການອ້າງອີງດຽວກັນ; id "
-"ທີ່ຄັງຂໍ້ມູນຂອງເຄື່ອງນີ້ບໍ່ຮູ້ ຈະຖືກຕອບວ່າແບບນັ້ນ "
+"ຮ້ານຄ້າຕອບສະໜອງລິ້ງ appstream://. ລິ້ງທີ່ກ່າວເຖິງ id ຂອງອົງປະກອບ ຈາກເວັບໄຊ ຫຼືຈາກໂປຣແກຣມອື່ນ "
+"ຈະເປີດໜ້າຂອງແອັບພລິເຄຊັນນັ້ນຢູ່ທີ່ນີ້ ແທນທີ່ຈະຖືກສົ່ງໄປໃຫ້ເບຣວເຊີ, ແລະ "
+"ແຖບຄຳສັ່ງກໍ່ໄດ້ຮັບການອ້າງອີງດຽວກັນ; id ທີ່ຄັງຂໍ້ມູນຂອງເຄື່ອງນີ້ບໍ່ຮູ້ ຈະຖືກຕອບວ່າແບບນັ້ນ "
 "ຢູ່ໃນໜ້າທີ່ເຈົ້າກຳລັງເບິ່ງຢູ່ແລ້ວ."
 
 msgid ""
 "Search over the apk repositories in /etc/apk/repositories and over the "
 "configured flatpak remotes, with results as you type"
 msgstr ""
-"ຄົ້ນຫາໃນ repository apk ທີ່ /etc/apk/repositories ແລະ ໃນ remote flatpak "
-"ທີ່ຕັ້ງຄ່າໄວ້, ໂດຍຜົນຈະສະແດງຂຶ້ນຂະນະທີ່ທ່ານພິມ"
+"ຄົ້ນຫາໃນ repository apk ທີ່ /etc/apk/repositories ແລະ ໃນ remote flatpak ທີ່ຕັ້ງຄ່າໄວ້, "
+"ໂດຍຜົນຈະສະແດງຂຶ້ນຂະນະທີ່ທ່ານພິມ"
 
 msgid ""
 "Install, remove and update apk and machine-wide flatpaks through a root "
@@ -1186,11 +1305,10 @@ msgstr ""
 "ທີ່ຖືກຂໍອະນຸຍາດສຳລັບແຕ່ລະການດຳເນີນງານ"
 
 msgid ""
-"A flatpak application can instead be installed for the current user only, in"
-" that user's own installation, with no authorisation asked for"
+"A flatpak application can instead be installed for the current user only, in "
+"that user's own installation, with no authorisation asked for"
 msgstr ""
-"ແທນທີ່ຈະເປັນເຊັ່ນນັ້ນ, ອັດຕະໂນມັດ flatpak "
-"ສາມາດຖືກຕິດຕັ້ງສຳລັບຜູ້ໃຊ້ປັດຈຸບັນພຽງຄົນດຽວເທົ່ານັ້ນ, "
+"ແທນທີ່ຈະເປັນເຊັ່ນນັ້ນ, ອັດຕະໂນມັດ flatpak ສາມາດຖືກຕິດຕັ້ງສຳລັບຜູ້ໃຊ້ປັດຈຸບັນພຽງຄົນດຽວເທົ່ານັ້ນ, "
 "ໃນການຕິດຕັ້ງຂອງຜູ້ໃຊ້ຄົນນັ້ນເອງ, ໂດຍບໍ່ມີການຂໍອະນຸຍາດ"
 
 msgid "An updates page listing what has a newer version and where from"
@@ -1204,9 +1322,7 @@ msgstr "ການເລືອກແຫຼ່ງຂໍ້ມູນສຳລັບ
 msgid ""
 "System tools and libraries kept out of the way, since neither is a thing a "
 "person picks"
-msgstr ""
-"ເຄື່ອງມື ແລະ ຫ້ອງສະໝຸດຂອງລະບົບ ຖືໄວ້ຫ່າງຈາກທາງ "
-"ເພາະວ່າທັງສອງບໍ່ແມ່ນສິ່ງທີ່ຄົນເລືອກ."
+msgstr "ເຄື່ອງມື ແລະ ຫ້ອງສະໝຸດຂອງລະບົບ ຖືໄວ້ຫ່າງຈາກທາງ ເພາະວ່າທັງສອງບໍ່ແມ່ນສິ່ງທີ່ຄົນເລືອກ."
 
 msgid "app store"
 msgstr "ຮ້ານແອັບ"
@@ -1223,180 +1339,10 @@ msgstr "ແພັກເກັດ"
 msgid "repositories"
 msgstr "ຣີໂພຊິໂຕຣີ"
 
-msgid "creating private package directory"
-msgstr "ສ້າງໂຟນເດີແພັກເຈດສ່ວນຕົວ"
-
-msgid "The package changed after review."
-msgstr "ແພັກເຈດປ່ຽນແປງຫຼັງກວດສອບ."
-
-msgid "Choose a valid Type 2 AppImage."
-msgstr "ເລືອກ AppImage ປະເພດ 2 ທີ່ຖືກຕ້ອງ."
-
-msgid "This AppImage is built for a different architecture."
-msgstr "AppImage ນີ້ຖືກສ້າງສຳລັບໂຄງສ້າງອື່ນ."
-
-msgid "reading AppImage size"
-msgstr "ອ່ານຂະໜາດ AppImage"
-
-msgid "reading AppImage header"
-msgstr "ອ່ານຫົວຂໍ້ AppImage"
-
-msgid "creating AppImage directory"
-msgstr "ສ້າງໂຟນເດີ AppImage"
-
-msgid "creating AppImage review directory"
-msgstr "ສ້າງໂຟນເດີກວດສອບ AppImage"
-
-msgid "reading AppImage contents"
-msgstr "ອ່ານເນື້ອຫາ AppImage"
-
-msgid "This AppImage has no AppRun entry point."
-msgstr "AppImage ນີ້ບໍ່ມີຈຸດເຂົ້າ AppRun."
-
-msgid "installing AppImage"
-msgstr "ກຳລັງຕິດຕັ້ງ AppImage"
-
-msgid "removing AppImage"
-msgstr "ກຳລັງລຶບ AppImage"
-
-msgid "finding AppImage"
-msgstr "ກຳລັງຊອກຫາ AppImage"
-
-msgid "starting AppImage"
-msgstr "ກຳລັງເລີ່ມ AppImage"
-
-msgid "reading AppImage output"
-msgstr "ອ່ານຜົນໄດ້ຮັບ AppImage"
-
-msgid "running AppImage"
-msgstr "ກຳລັງເຮັດວຽກ AppImage"
-
-msgid "The AppImage exited with an error."
-msgstr "AppImage ອອກມາພ້ອມຂໍ້ຜິດພາດ."
-
 msgid ""
-"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
-"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
-"to review them for installation.\n"
-"\n"
-"Options:\n"
-"  -h, --help           Show this help\n"
-"  -V, --version        Show the version\n"
-"      --show ID        Open the page of one application\n"
-"      --install ID     Open that page and install the application\n"
+"First release: browsing and search over apk repositories and flatpak "
+"remotes, install, remove and update through a polkit-authorized helper, an "
+"updates page, and a choice of source per application."
 msgstr ""
-"ການໃຊ້: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"ເປີດຮ້ານຂາຍຊອບແວ. ລະຫັດອົງປະກອບ, ຫຼື ລິ້ງ appstream:// ທີ່ລະບຸຊື່, ເປີດ\n"
-"ໜ້າຂອງແອັບນັ້ນ. ເປີດໄຟລ໌ .apk, .flatpakref, .flatpak ຫຼື .AppImage\n"
-"ເພື່ອກວດສອບສຳລັບການຕິດຕັ້ງ.\n"
-"\n"
-"ຕົວເລືອກ:\n"
-"  -h, --help           ເປີດຊ່ວຍເຫຼືອນີ້\n"
-"  -V, --version        ເປີດເຜີຍເວີຊັນ\n"
-"      --show ID        ເປີດໜ້າຂອງແອັບໜຶ່ງ\n"
-"      --install ID     ເປີດໜ້ານັ້ນ ແລະ ຕິດຕັ້ງແອັບ\n"
-
-msgid "An installed AppImage ID is required."
-msgstr "ຕ້ອງການ ID ຂອງ AppImage ທີ່ຕິດຕັ້ງ"
-
-msgid "Alpine packages, Flatpaks and AppImages"
-msgstr "ແພັກເກດ Alpine, Flatpak ແລະ AppImage"
-
-msgid "Install for This User"
-msgstr "ຕິດຕັ້ງສຳລັບຜູ້ໃຊ້ນີ້"
-
-msgid "creating Flatpak review directory"
-msgstr "ກຳລງສ້າງ ທົຜັດທານ Flatpak"
-
-#, rust-format
-msgid ""
-"Flatpak bundle {id}\n"
-"Branch {branch} ({architecture})\n"
-"Install {location}"
-msgstr ""
-"ຜ່ຳ Flatpak {id}\n"
-"ກິ່ງ {branch} ({architecture})\n"
-"ຕິດຕັ້ງ {location}"
-
-#, rust-format
-msgid ""
-"\n"
-"\n"
-"The install may add this repository:\n"
-"{url}"
-msgstr ""
-"\n"
-"\n"
-"ການຕິດຕັ້ງອາດເພີ່ມທີ່ເກັບນີ້:\n"
-"{url}"
-
-#, rust-format
-msgid ""
-"AppImage for {architecture} · {size}\n"
-"Install for this user"
-msgstr ""
-"AppImage ສຳລັບ {architecture} · {size}\n"
-"ຕິດຕັ້ງສຳລັບຜູ້ໃຊ້ນີ້"
-
-msgid ""
-"Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
-msgstr "ເລືອກແພັກເກດ Alpine, ອ້າງອີງ ຫຼື ຜ່ຳ Flatpak, ຫຼື AppImage."
-
-msgid "AppImage Could Not Be Opened"
-msgstr "ເປີດ AppImage ບໍ່ໄດ້"
-
-msgid "AppImages"
-msgstr "AppImage"
-
-msgid "Could not start the AppImage."
-msgstr "ບໍ່ສາມາດເລີ່ມ AppImage ໄດ້."
-
-msgid "Another change is running."
-msgstr "ການປ່ຽນແປງອື່ນກຳລັງດຳເນີນ."
-
-msgid "Removing AppImage"
-msgstr "ກຳລັງລຶບ AppImage"
-
-msgid "AppImage removed"
-msgstr "ລຶບ AppImage ແລ້ວ"
-
-msgid "There is not enough space to stage this package."
-msgstr "ບ່ອນເກັບບໍ່ພຽງພໍສຳລັບແພັກເກດນີ້."
-
-msgid "This Flatpak bundle is built for a different architecture."
-msgstr "ຜ່ຳ Flatpak ນີ້ສຳລັບໂຄງສ້າງອື່ນ."
-
-msgid "The Flatpak bundle uses an unsupported repository URL."
-msgstr "ຜ່ຳ Flatpak ນີ້ໃຊ້ URL ຂອງທີ່ເກັບທີ່ບໍ່ຮອງຮັບ."
-
-msgid "The Flatpak bundle has no application ID."
-msgstr "ຜ່ຳ Flatpak ນີ້ບໍ່ມີ ID ແອັບ."
-
-msgid "updated"
-msgstr "ອັບເດດແລ້ວ"
-
-msgid "unchanged"
-msgstr "ບໍ່ປ່ຽນແປງ"
-
-msgid "from cache"
-msgstr "ຈາກຄາເຊ"
-
-msgid "failed"
-msgstr "ລົ້ມເຫຼວ"
-
-msgid "skipped"
-msgstr "ຂ້າມ"
-
-#, rust-format
-msgid "{entries} entries · {applications} applications · {utilities} system tools · {components} flatpak components · {installed} installed · {updates} with an update · catalogue {catalogue} · index {index} · {read} read · {took}"
-msgstr "{entries} ລາຍການ · ແອັບ {applications} · ເຄື່ອງມືລະບົບ {utilities} · ອົງປະກອບ Flatpak {components} · ຕິດຕັ້ງແລ້ວ {installed} · ມີອັບເດດ {updates} · ຄາຕາລ໋ອກ {catalogue} · ດັດຊະນີ {index} · ອ່ານ {read} · {took}"
-
-#, rust-format
-msgid "{source} · {change} · {records} records · {size}"
-msgstr "{source} · {change} · {records} ລາຍການ · {size}"
-
-msgid "First release: browsing and search over apk repositories and flatpak remotes, install, remove and update through a polkit-authorized helper, an updates page, and a choice of source per application."
-msgstr "ການອອກຄັ້ງທຳອິດ: ເບິ່ງແລະຄົ້ນຫາໃນຣີໂພຊິໂຕຣີ apk ແລະ ຣີໂມດ flatpak, ຕິດຕັ້ງ, ຖອນ ແລະ ອັບເດດຜ່ານຕົວຊ່ວຍທີ່ polkit ອະນຸມັດ, ໜ້າອັບເດດ, ແລະ ການເລືອກແຫຼ່ງສຳລັບແຕ່ລະແອັບ."
+"ການອອກຄັ້ງທຳອິດ: ເບິ່ງແລະຄົ້ນຫາໃນຣີໂພຊິໂຕຣີ apk ແລະ ຣີໂມດ flatpak, ຕິດຕັ້ງ, ຖອນ ແລະ "
+"ອັບເດດຜ່ານຕົວຊ່ວຍທີ່ polkit ອະນຸມັດ, ໜ້າອັບເດດ, ແລະ ການເລືອກແຫຼ່ງສຳລັບແຕ່ລະແອັບ."

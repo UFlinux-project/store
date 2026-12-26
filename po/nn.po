@@ -15,6 +15,17 @@ msgstr ""
 msgid "Reading Flatpak sources"
 msgstr "Les Flatpak-kjelder"
 
+msgid "1 update is available"
+msgstr "1 oppdatering er tilgjengeleg"
+
+msgid "{count} update is available"
+msgid_plural "{count} updates are available"
+msgstr[0] "{count} oppdatering er tilgjengeleg"
+msgstr[1] "{count} oppdateringar er tilgjengelege"
+
+msgid "Software updates"
+msgstr "Programvareoppdateringar"
+
 msgid "Building the search index"
 msgstr "Byggjer søkeindeks"
 
@@ -95,6 +106,12 @@ msgstr "Ugyldig førespurnad om installasjonsfil."
 msgid "The Flatpak reference changed after review."
 msgstr "Flatpak-referansen endra seg etter gjennomgangen."
 
+msgid "creating private package directory"
+msgstr "opprettar privat pakke-mappe"
+
+msgid "The package changed after review."
+msgstr "Pakken endra seg etter gjennomgang."
+
 msgid "Alpine could not verify the package signature."
 msgstr "Alpine kunne ikkje verifisere signaturen til pakken."
 
@@ -107,17 +124,91 @@ msgstr ""
 msgid "The store's worker stopped while the job was running."
 msgstr "Prosessen til butikken stoppa medan jobben gjekk."
 
-#, rust-format
+msgid "Choose a valid Type 2 AppImage."
+msgstr "Vel eit gyldig Type 2 AppImage."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "Denne AppImage-en er bygd for ei anna arkitektur."
+
+msgid "reading AppImage size"
+msgstr "les AppImage-storleik"
+
+msgid "reading AppImage header"
+msgstr "les AppImage-topptekst"
+
+msgid "creating AppImage directory"
+msgstr "opprettar AppImage-mappe"
+
+msgid "creating AppImage review directory"
+msgstr "opprettar gjennomgangsmappe for AppImage"
+
+msgid "reading AppImage contents"
+msgstr "les AppImage-innhald"
+
+msgid "This AppImage has no AppRun entry point."
+msgstr "Denne AppImage-en har noko AppRun-inngangspunkt."
+
+msgid "installing AppImage"
+msgstr "installerer AppImage"
+
+msgid "removing AppImage"
+msgstr "fjernar AppImage"
+
+msgid "finding AppImage"
+msgstr "finn AppImage"
+
+msgid "starting AppImage"
+msgstr "startar AppImage"
+
+msgid "reading AppImage output"
+msgstr "les AppImage-utdata"
+
+msgid "running AppImage"
+msgstr "køyrer AppImage"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage-en avslutta med ein feil."
+
+msgid ""
+"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming "
+"one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage "
+"files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+msgstr ""
+"Bruk: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opnar programvarebutikken. Ein komponent-id, eller ei appstream://-lenkje "
+"som nemner ein,\n"
+"opnar sida til programmet. Opne .apk-, .flatpakref-, .flatpak- "
+"eller .AppImage-filer\n"
+"for å sjå dei gjennom til installasjon.\n"
+"\n"
+"Val:\n"
+"  -h, --help           Vis denne hjelpa\n"
+"  -V, --version        Vis versjonen\n"
+"      --show ID        Opne sida for eitt program\n"
+"      --install ID     Opne den sida og installer programmet\n"
+
+msgid "An installed AppImage ID is required."
+msgstr "Ein ID for ein installert AppImage er nødvendig"
+
 msgid "This store shows one application at a time, so {list} was left closed."
 msgstr ""
 "Denne butiksen viser eitt program om gongen, så {list} vart verande stengd."
 
-#, rust-format
 msgid "{word} is not an option this store has; --help lists the ones it does."
 msgstr ""
 "{word} er ikkje eit val denne butiksen har; --help viser kva som finst."
 
-#, rust-format
 msgid ""
 "{flag} names an application and needs one after it, as in {flag} "
 "org.gimp.GIMP."
@@ -125,11 +216,9 @@ msgstr ""
 "{flag} nemner eit program og treng eitt etter seg, som i {flag} "
 "org.gimp.GIMP."
 
-#, rust-format
 msgid "the server answered {status}"
 msgstr "tenaren svarte {status}"
 
-#, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "sa {type} i staden for å senda eit bilete"
 
@@ -145,7 +234,6 @@ msgstr "skriv grafikk"
 msgid "publishing artwork"
 msgstr "publiserer grafikk"
 
-#, rust-format
 msgid "Estimated download including dependencies: {size}"
 msgstr "Estimert nedlasting med avhengnader: {size}"
 
@@ -155,11 +243,9 @@ msgstr "Oppgåver"
 msgid "Loading catalogue"
 msgstr "Lastar katalog"
 
-#, rust-format
 msgid "Tasks · {title} · {percent}%"
 msgstr "Oppgåver · {title} · {percent}%"
 
-#, rust-format
 msgid "Tasks · {title}"
 msgstr "Oppgåver · {title}"
 
@@ -259,6 +345,9 @@ msgstr "Installer frå fil"
 msgid "Review"
 msgstr "Gjennomgang"
 
+msgid "Alpine packages, Flatpaks and AppImages"
+msgstr "Alpine-pakkar, Flatpakar og AppImage-ar"
+
 msgid "This AppStream link does not identify an application."
 msgstr "Denne AppStream-lenkja identifiserer ikkje eit program."
 
@@ -275,13 +364,15 @@ msgstr "Kunne ikkje opne fila"
 msgid "Close"
 msgstr "Lukk"
 
-#, rust-format
 msgid "Install {name}?"
 msgstr "Installer {name}?"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cancel"
 msgstr "Avbryt"
+
+msgid "Install for This User"
+msgstr "Installer for denne brukaren"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Install"
@@ -305,7 +396,6 @@ msgstr "Installer uverifisert pakke"
 msgid "Another change is running. Try opening the file again when it finishes."
 msgstr "Ei annan endring er i gang. Prøv å opne fila att når ho er ferdig."
 
-#, rust-format
 msgid "Installing {name}"
 msgstr "Installerer {name}"
 
@@ -313,7 +403,6 @@ msgstr "Installerer {name}"
 msgid "Installing"
 msgstr "Installerer"
 
-#, rust-format
 msgid "{name} installed"
 msgstr "{name} installert"
 
@@ -323,17 +412,37 @@ msgstr "Oppdaterar installerte program"
 msgid "Finishing…"
 msgstr "Fullfører…"
 
+msgid ""
+"\n"
+"\n"
+"The install may also add this runtime repository:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Installasjonen kan også leggja til denne pakkebrønnen for køyretid:\n"
+"{runtime}"
+
+msgid ""
+"\n"
+"\n"
+"The runtime repository could not be reviewed:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"Pakkebrønnen for køyretid kunne ikkje kontrollerast:\n"
+"{runtime}"
+
 msgid "creating APK review directory"
 msgstr "opprettar mappe for APK-gjennomgang"
 
 msgid "reading Alpine architecture"
 msgstr "les Alpine-arkitektur"
 
-#, rust-format
 msgid "This APK is built for {architecture}."
 msgstr "Denne APK-en er bygd for {architecture}."
 
-#, rust-format
 msgid ""
 "Alpine package {version} ({architecture})\n"
 "Install for all users\n"
@@ -345,7 +454,6 @@ msgstr ""
 "\n"
 "{summary}"
 
-#, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
 "Install {location}\n"
@@ -359,29 +467,40 @@ msgstr ""
 "Installasjonen kan leggje til dette pakkearkivet:\n"
 "{url}"
 
-#, rust-format
-msgid ""
-"\n"
-"\n"
-"The install may also add this runtime repository:\n"
-"{runtime}"
-msgstr ""
-"\n"
-"\n"
-"Installasjonen kan også leggja til denne pakkebrønnen for køyretid:\n"
-"{runtime}"
+msgid "creating Flatpak review directory"
+msgstr "opprettar Flatpak-gjennomgangsmappe"
 
-#, rust-format
+msgid ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"Install {location}"
+msgstr ""
+"Flatpak-bunt {id}\n"
+"Grein {branch} ({architecture})\n"
+"Installer {location}"
+
 msgid ""
 "\n"
 "\n"
-"The runtime repository could not be reviewed:\n"
-"{runtime}"
+"The install may add this repository:\n"
+"{url}"
 msgstr ""
 "\n"
 "\n"
-"Pakkebrønnen for køyretid kunne ikkje kontrollerast:\n"
-"{runtime}"
+"Installasjonen kan leggje til dette lageret:\n"
+"{url}"
+
+msgid ""
+"AppImage for {architecture} · {size}\n"
+"Install for this user"
+msgstr ""
+"AppImage for {architecture} · {size}\n"
+"Installer for denne brukaren"
+
+msgid ""
+"Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
+msgstr ""
+"Vel ein Alpine-pakke, ein Flatpak-referanse eller -bunt, eller ein AppImage."
 
 msgid "Toggle Sidebar"
 msgstr "Slå på/av sidefelt"
@@ -421,7 +540,6 @@ msgstr ""
 msgid "Retry"
 msgstr "Prøv att"
 
-#, rust-format
 msgid ""
 "The preferences file could not be read, so the defaults are in use: {reason}"
 msgstr "Valfila kunne ikkje lesast, så standardverdiane er i bruk: {reason}"
@@ -435,7 +553,6 @@ msgstr ""
 "Dette programmet er allereie installert eller utilgjengeleg frå dei "
 "konfigurerte kjeldene."
 
-#, rust-format
 msgid "No application named {name} is known to this catalogue."
 msgstr "Det finst ikkje noko program som heiter {name} i denne katalogen."
 
@@ -467,11 +584,9 @@ msgid "Search Results"
 msgstr "Søkjeresultat"
 
 # Matched against installed GNOME translation catalogs.
-#, rust-format
 msgid "Remove {name}?"
 msgstr "Fjerna {name}?"
 
-#, rust-format
 msgid "Remove {name} from {source}? Other installed copies will be kept."
 msgstr "Fjerna {name} frå {source}? Andre installerte kopiar blir behaldne."
 
@@ -483,29 +598,26 @@ msgid "Another change is still running."
 msgstr "Ei annan endring er framleis i gang."
 
 msgid "Add this Flatpak source for your user account before installing."
-msgstr "Legg til denne Flatpak-kjelda for brukarkontoen din før du installerer."
+msgstr ""
+"Legg til denne Flatpak-kjelda for brukarkontoen din før du installerer."
 
 msgid "Updating everything"
 msgstr "Oppdaterer alt"
 
-#, rust-format
 msgid "Packages: {reason}"
 msgstr "Pakkar: {reason}"
 
-#, rust-format
 msgid "System Flatpak: {reason}"
 msgstr "System-Flatpak: {reason}"
 
 msgid "no flatpak applications to update"
 msgstr "ingen flatpak-program å oppdatere"
 
-#, rust-format
 msgid "{count} flatpak application updated"
 msgid_plural "{count} flatpak applications updated"
 msgstr[0] "oppdaterte {count} flatpak-program"
 msgstr[1] "oppdaterte {count} flatpak-program"
 
-#, rust-format
 msgid "flatpak: {reason}"
 msgstr "flatpak: {reason}"
 
@@ -515,31 +627,24 @@ msgstr "Nokre andre ting er framleis i gang."
 msgid "Refreshing the catalogue"
 msgstr "Oppdaterer katalogen"
 
-#, rust-format
 msgid "Adding {url}"
 msgstr "Legg til {url}"
 
-#, rust-format
 msgid "{words} · refresh the catalogue to see what it offers"
 msgstr "{words} · last inn katalogen på nytt for å sjå kva han tilbyr"
 
-#, rust-format
 msgid "{url} added to your own installation"
 msgstr "{url} er lagd til i di eiga installasjon"
 
-#, rust-format
 msgid "Removing {name}"
 msgstr "Fjernar {name}"
 
-#, rust-format
 msgid "{name} removed from your own installation"
 msgstr "{name} er fjerna frå di eiga installasjon"
 
-#, rust-format
 msgid "Enabling {url}"
 msgstr "Slår på {url}"
 
-#, rust-format
 msgid "Disabling {url}"
 msgstr "Slår av {url}"
 
@@ -552,7 +657,6 @@ msgstr "Lenkja er kopiert"
 msgid "No launcher was found for this Alpine package."
 msgstr "Fann ingen startar for denne Alpine-pakken."
 
-#, rust-format
 msgid ""
 "{apps} apps · {packages} packages · {installed} installed · {updates} "
 "updates\n"
@@ -562,7 +666,6 @@ msgstr ""
 "oppdateringar\n"
 "{size} på disk"
 
-#, rust-format
 msgid "Catalog updated {date} at {time}"
 msgstr "Katalogen vart oppdatert {date} kl. {time}"
 
@@ -610,45 +713,38 @@ msgstr "Oppdatering"
 msgid "Removing"
 msgstr "Fjernar"
 
-#, rust-format
 msgid "Installing {name} for this user only"
 msgstr "Installerer {name} berre for denne brukaren"
 
-#, rust-format
 msgid "Updating {name}"
 msgstr "Oppdaterer {name}"
 
-#, rust-format
 msgid "Updating {name} for this user only"
 msgstr "Oppdaterer {name} berre for denne brukaren"
 
-#, rust-format
 msgid "Removing {name} for this user only"
 msgstr "Fjernar {name} berre for denne brukaren"
 
-#, rust-format
 msgid "{name} installed for this user only"
 msgstr "{name} installert berre for denne brukaren"
 
-#, rust-format
 msgid "{name} updated"
 msgstr "{name} oppdatert"
 
-#, rust-format
 msgid "{name} updated for this user only"
 msgstr "{name} oppdatert berre for denne brukaren"
 
-#, rust-format
 msgid "{name} removed"
 msgstr "{name} fjerna"
 
-#, rust-format
 msgid "{name} removed for this user only"
 msgstr "{name} fjerna berre for denne brukaren"
 
-#, rust-format
 msgid "The catalogue could not be updated. {reason}"
 msgstr "Katalogen kunne ikkje oppdaterast. {reason}"
+
+msgid "AppImage Could Not Be Opened"
+msgstr "Kunne ikkje opne AppImage"
 
 msgid ""
 "One place for applications and system tools, whether they come from apk "
@@ -764,6 +860,9 @@ msgstr "Ingen appar tilgjengelege"
 msgid "Refresh the catalogue or check your repositories in Manage."
 msgstr "Oppdater katalogen eller sjekk repositorya dine i Handtere."
 
+msgid "AppImages"
+msgstr "AppImage-ar"
+
 msgid "Nothing installed yet"
 msgstr "Ingenting er installert enno"
 
@@ -772,6 +871,18 @@ msgid ""
 "machine."
 msgstr ""
 "Programma du installerer, kjem fram her, med versjonen som er på maskina."
+
+msgid "Could not start the AppImage."
+msgstr "Kunne ikkje starta AppImage."
+
+msgid "Another change is running."
+msgstr "Endring ei anna endring pågår."
+
+msgid "Removing AppImage"
+msgstr "Fjernar AppImage"
+
+msgid "AppImage removed"
+msgstr "AppImage er fjerna"
 
 msgid "No Results Found"
 msgstr "Ingen treff"
@@ -799,25 +910,21 @@ msgstr "Sjå etter oppdateringar for å byggje katalogen."
 msgid "Press the button below to build it."
 msgstr "Trykk på knappen under for å byggje han."
 
-#, rust-format
 msgid "{count} result"
 msgid_plural "{count} results"
 msgstr[0] "{count} treff"
 msgstr[1] "{count} treff"
 
-#, rust-format
 msgid "{count} installed app"
 msgid_plural "{count} installed apps"
 msgstr[0] "{count} installert app"
 msgstr[1] "{count} installerte appar"
 
-#, rust-format
 msgid "{count} update"
 msgid_plural "{count} updates"
 msgstr[0] "{count} oppdatering"
 msgstr[1] "{count} oppdateringar"
 
-#, rust-format
 msgid "Showing {shown} of {total}"
 msgstr "Viser {shown} av {total}"
 
@@ -861,7 +968,6 @@ msgstr "Styrast av UFlinux · aktivert"
 msgid "Managed by UFlinux · off"
 msgstr "Styrast av UFlinux · av"
 
-#, rust-format
 msgid "{key} · {origin} · managed by the system"
 msgstr "{key} · {origin} · styrt av systemet"
 
@@ -895,23 +1001,46 @@ msgstr "Ingen oppdateringar bekrefta"
 msgid "Nothing to update"
 msgstr "Ingenting å oppdatere"
 
-#, rust-format
 msgid "{updates} · {size} to download"
 msgstr "{updates} · {size} å laste ned"
 
-#, rust-format
 msgid "{base} · {sources} did not answer"
 msgstr "{base} · {sources} svarte ikkje"
 
-#, rust-format
+msgid "updated"
+msgstr "oppdatert"
+
+msgid "unchanged"
+msgstr "uendra"
+
+msgid "from cache"
+msgstr "frå hurtigbufferen"
+
+msgid "failed"
+msgstr "mislykkast"
+
+msgid "skipped"
+msgstr "hoppa over"
+
 msgid "{entries} entries · {updates} with an update · {size} read · {took}"
 msgstr ""
 "{entries} oppføringar · {updates} med ei oppdatering · {size} lest · {took}"
 
+msgid ""
+"{entries} entries · {applications} applications · {utilities} system tools · "
+"{components} flatpak components · {installed} installed · {updates} with an "
+"update · catalogue {catalogue} · index {index} · {read} read · {took}"
+msgstr ""
+"{entries} oppføringar · {applications} program · {utilities} systemverktøy · "
+"{components} Flatpak-komponentar · {installed} installert · {updates} med ei "
+"oppdatering · katalog {catalogue} · indeks {index} · {read} lest · {took}"
+
+msgid "{source} · {change} · {records} records · {size}"
+msgstr "{source} · {change} · {records} oppføringar · {size}"
+
 msgid "Refresh failed"
 msgstr "Oppdatering mislukka"
 
-#, rust-format
 msgid ""
 "the refresh helper is not installed at {path}, so the catalogue cannot be "
 "rebuilt"
@@ -928,32 +1057,28 @@ msgstr "les oppdateringsrapport"
 msgid "waiting for the refresh helper"
 msgstr "ventar på hjelparen for innlasting"
 
-#, rust-format
 msgid "the refresh helper exited with {status}"
 msgstr "hjelparen for innlasting avslutta med {status}"
 
-#, rust-format
 msgid "{error}; the first 200 bytes were: {bytes}"
 msgstr "{error}; dei første 200 bytea var: {bytes}"
 
-#, rust-format
 msgid "version {version} · {size} to download · {origin}"
 msgstr "versjon {version} · {size} å lasta ned · {origin}"
 
-#, rust-format
 msgid ""
 "version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
 "add to the download."
-msgstr "versjon {version} · {size} for appen · {origin} · {scope}. Køyringsmiljø kan auke nedlastinga."
+msgstr ""
+"versjon {version} · {size} for appen · {origin} · {scope}. Køyringsmiljø kan "
+"auke nedlastinga."
 
-#, rust-format
 msgid ""
 "version {installed} installed{installation} · {available} available · {size}"
 msgstr ""
 "versjon {installed} installert{installation} · {available} tilgjengeleg · "
 "{size}"
 
-#, rust-format
 msgid "version {installed} installed{installation} · {size} on disk"
 msgstr "versjon {installed} installert{installation} · {size} på disk"
 
@@ -972,7 +1097,6 @@ msgstr "berre for denne brukaren"
 msgid "Search applications"
 msgstr "Søk etter program"
 
-#, rust-format
 msgid ""
 "cannot reach the privileged helper ({reason}), so nothing can be installed"
 msgstr ""
@@ -994,13 +1118,11 @@ msgstr "hjelparen oppgav ikkje nokon grunn"
 msgid "no system flatpak applications to update"
 msgstr "ingen system-Flatpak-program å oppdatere"
 
-#, rust-format
 msgid "{count} system flatpak application updated"
 msgid_plural "{count} system flatpak applications updated"
 msgstr[0] "oppdaterte {count} system-Flatpak-program"
 msgstr[1] "oppdaterte {count} system-Flatpak-program"
 
-#, rust-format
 msgid ""
 "{bus} is not on the system bus: install uflinux-software-system to make "
 "changes"
@@ -1010,6 +1132,19 @@ msgstr ""
 
 msgid "the authentication was declined, so nothing was changed"
 msgstr "godkjenninga vart avvist, så ingenting vart endra"
+
+msgid "Catalogue unavailable"
+msgstr "Katalog utilgjengeleg"
+
+msgid "{count} copy to update"
+msgid_plural "{count} copies to update"
+msgstr[0] "{count} kopi skal oppdaterast"
+msgstr[1] "{count} kopiar skal oppdaterast"
+
+msgid "{count} installed copy"
+msgid_plural "{count} installed copies"
+msgstr[0] "{count} installert kopi"
+msgstr[1] "{count} installerte kopiar"
 
 msgid "running apk"
 msgstr "køyrer apk"
@@ -1022,6 +1157,9 @@ msgstr "les filinformasjon"
 
 msgid "creating package snapshot"
 msgstr "opprettar augneblinksbilete av pakken"
+
+msgid "There is not enough space to stage this package."
+msgstr "Ikje nok plass til å gjere denne pakken klar."
 
 msgid "reading package bytes"
 msgstr "les bytes frå pakken"
@@ -1071,7 +1209,6 @@ msgstr "Denne operasjonen er ikkje tillaten for gjeldande økt."
 msgid "Another transaction is still running."
 msgstr "Endå ein transaksjon går framleis."
 
-#, rust-format
 msgid "No such {what}."
 msgstr "Ingen slik {what}."
 
@@ -1101,10 +1238,21 @@ msgstr "Ukjend innebygd Flatpak-kjelde."
 
 msgid ""
 "The personal Flatpak source is disabled or differs from the shipped source."
-msgstr "Den personlege Flatpak-kjelda er slått av eller skil seg frå den medfølgjande kjelda."
+msgstr ""
+"Den personlege Flatpak-kjelda er slått av eller skil seg frå den "
+"medfølgjande kjelda."
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "Flatpak-referansen brukar ein pakkebrønn-URL som ikkje blir stødd."
+
+msgid "This Flatpak bundle is built for a different architecture."
+msgstr "Denne Flatpak-bunten er laga for ein annan arkitektur."
+
+msgid "The Flatpak bundle uses an unsupported repository URL."
+msgstr "Denne Flatpak-bunten brukar ein lager-URL som ikkje er støtta."
+
+msgid "The Flatpak bundle has no application ID."
+msgstr "Denne Flatpak-bunten har ingen program-ID."
 
 msgid "software cache"
 msgstr "hurtigbuffer for programvare"
@@ -1257,179 +1405,11 @@ msgstr "pakkar"
 msgid "repositories"
 msgstr "pakkelager"
 
-msgid "creating private package directory"
-msgstr "opprettar privat pakke-mappe"
-
-msgid "The package changed after review."
-msgstr "Pakken endra seg etter gjennomgang."
-
-msgid "Choose a valid Type 2 AppImage."
-msgstr "Vel eit gyldig Type 2 AppImage."
-
-msgid "This AppImage is built for a different architecture."
-msgstr "Denne AppImage-en er bygd for ei anna arkitektur."
-
-msgid "reading AppImage size"
-msgstr "les AppImage-storleik"
-
-msgid "reading AppImage header"
-msgstr "les AppImage-topptekst"
-
-msgid "creating AppImage directory"
-msgstr "opprettar AppImage-mappe"
-
-msgid "creating AppImage review directory"
-msgstr "opprettar gjennomgangsmappe for AppImage"
-
-msgid "reading AppImage contents"
-msgstr "les AppImage-innhald"
-
-msgid "This AppImage has no AppRun entry point."
-msgstr "Denne AppImage-en har noko AppRun-inngangspunkt."
-
-msgid "installing AppImage"
-msgstr "installerer AppImage"
-
-msgid "removing AppImage"
-msgstr "fjernar AppImage"
-
-msgid "finding AppImage"
-msgstr "finn AppImage"
-
-msgid "starting AppImage"
-msgstr "startar AppImage"
-
-msgid "reading AppImage output"
-msgstr "les AppImage-utdata"
-
-msgid "running AppImage"
-msgstr "køyrer AppImage"
-
-msgid "The AppImage exited with an error."
-msgstr "AppImage-en avslutta med ein feil."
-
 msgid ""
-"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
-"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
-"to review them for installation.\n"
-"\n"
-"Options:\n"
-"  -h, --help           Show this help\n"
-"  -V, --version        Show the version\n"
-"      --show ID        Open the page of one application\n"
-"      --install ID     Open that page and install the application\n"
+"First release: browsing and search over apk repositories and flatpak "
+"remotes, install, remove and update through a polkit-authorized helper, an "
+"updates page, and a choice of source per application."
 msgstr ""
-"Bruk: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Opnar programvarebutikken. Ein komponent-id, eller ei appstream://-lenkje som nemner ein,\n"
-"opnar sida til programmet. Opne .apk-, .flatpakref-, .flatpak- eller .AppImage-filer\n"
-"for å sjå dei gjennom til installasjon.\n"
-"\n"
-"Val:\n"
-"  -h, --help           Vis denne hjelpa\n"
-"  -V, --version        Vis versjonen\n"
-"      --show ID        Opne sida for eitt program\n"
-"      --install ID     Opne den sida og installer programmet\n"
-
-msgid "An installed AppImage ID is required."
-msgstr "Ein ID for ein installert AppImage er nødvendig"
-
-msgid "Alpine packages, Flatpaks and AppImages"
-msgstr "Alpine-pakkar, Flatpakar og AppImage-ar"
-
-msgid "Install for This User"
-msgstr "Installer for denne brukaren"
-
-msgid "creating Flatpak review directory"
-msgstr "opprettar Flatpak-gjennomgangsmappe"
-
-#, rust-format
-msgid ""
-"Flatpak bundle {id}\n"
-"Branch {branch} ({architecture})\n"
-"Install {location}"
-msgstr ""
-"Flatpak-bunt {id}\n"
-"Grein {branch} ({architecture})\n"
-"Installer {location}"
-
-#, rust-format
-msgid ""
-"\n"
-"\n"
-"The install may add this repository:\n"
-"{url}"
-msgstr ""
-"\n"
-"\n"
-"Installasjonen kan leggje til dette lageret:\n"
-"{url}"
-
-#, rust-format
-msgid ""
-"AppImage for {architecture} · {size}\n"
-"Install for this user"
-msgstr ""
-"AppImage for {architecture} · {size}\n"
-"Installer for denne brukaren"
-
-msgid "Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
-msgstr "Vel ein Alpine-pakke, ein Flatpak-referanse eller -bunt, eller ein AppImage."
-
-msgid "AppImage Could Not Be Opened"
-msgstr "Kunne ikkje opne AppImage"
-
-msgid "AppImages"
-msgstr "AppImage-ar"
-
-msgid "Could not start the AppImage."
-msgstr "Kunne ikkje starta AppImage."
-
-msgid "Another change is running."
-msgstr "Endring ei anna endring pågår."
-
-msgid "Removing AppImage"
-msgstr "Fjernar AppImage"
-
-msgid "AppImage removed"
-msgstr "AppImage er fjerna"
-
-msgid "There is not enough space to stage this package."
-msgstr "Ikje nok plass til å gjere denne pakken klar."
-
-msgid "This Flatpak bundle is built for a different architecture."
-msgstr "Denne Flatpak-bunten er laga for ein annan arkitektur."
-
-msgid "The Flatpak bundle uses an unsupported repository URL."
-msgstr "Denne Flatpak-bunten brukar ein lager-URL som ikkje er støtta."
-
-msgid "The Flatpak bundle has no application ID."
-msgstr "Denne Flatpak-bunten har ingen program-ID."
-
-msgid "updated"
-msgstr "oppdatert"
-
-msgid "unchanged"
-msgstr "uendra"
-
-msgid "from cache"
-msgstr "frå hurtigbufferen"
-
-msgid "failed"
-msgstr "mislykkast"
-
-msgid "skipped"
-msgstr "hoppa over"
-
-#, rust-format
-msgid "{entries} entries · {applications} applications · {utilities} system tools · {components} flatpak components · {installed} installed · {updates} with an update · catalogue {catalogue} · index {index} · {read} read · {took}"
-msgstr "{entries} oppføringar · {applications} program · {utilities} systemverktøy · {components} Flatpak-komponentar · {installed} installert · {updates} med ei oppdatering · katalog {catalogue} · indeks {index} · {read} lest · {took}"
-
-#, rust-format
-msgid "{source} · {change} · {records} records · {size}"
-msgstr "{source} · {change} · {records} oppføringar · {size}"
-
-msgid "First release: browsing and search over apk repositories and flatpak remotes, install, remove and update through a polkit-authorized helper, an updates page, and a choice of source per application."
-msgstr "Fyrste utgjevinga: bla og søk på tvers av apk-repository og flatpak-fjernkjelder, installer, fjern og oppdater gjennom ein polkit-autorisert hjelpar, ei oppdateringsside og val av kjelde for kvart program."
+"Fyrste utgjevinga: bla og søk på tvers av apk-repository og flatpak-"
+"fjernkjelder, installer, fjern og oppdater gjennom ein polkit-autorisert "
+"hjelpar, ei oppdateringsside og val av kjelde for kvart program."

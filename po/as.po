@@ -15,6 +15,17 @@ msgstr ""
 msgid "Reading Flatpak sources"
 msgstr "Flatpak উৎসসমূহ পঢ়ি আছে"
 
+msgid "1 update is available"
+msgstr "১টা আপডেট উপলব্ধ আছে"
+
+msgid "{count} update is available"
+msgid_plural "{count} updates are available"
+msgstr[0] "{count}টা আপডেট উপলব্ধ আছে"
+msgstr[1] "{count}টা আপডেট উপলব্ধ আছে"
+
+msgid "Software updates"
+msgstr "চফ্টৱেৰ আপডেটসমূহ"
+
 msgid "Building the search index"
 msgstr "সন্ধান সূচী নিৰ্মাণ কৰি আছে"
 
@@ -46,8 +57,8 @@ msgid ""
 "apk was still going after half an hour and was stopped. Run it by hand to "
 "see what it is waiting for."
 msgstr ""
-"apk আধা ঘণ্টাৰ পিছতো চলি আছিল, সেয়া বন্ধ কৰা হৈছে। ই কিৰ বাবে অপেক্ষা কৰিছে"
-" সেয়া চাবলৈ হাতে চলাওক।"
+"apk আধা ঘণ্টাৰ পিছতো চলি আছিল, সেয়া বন্ধ কৰা হৈছে। ই কিৰ বাবে অপেক্ষা কৰিছে "
+"সেয়া চাবলৈ হাতে চলাওক।"
 
 msgid "waiting for apk"
 msgstr "apk ৰ বাবে অপেক্ষা কৰি আছে"
@@ -56,8 +67,7 @@ msgid "apk"
 msgstr "apk"
 
 msgid "Another copy of the store's system service already owns its bus name."
-msgstr ""
-"দোকানৰ ব্যৱস্থা সেৱাৰ আন এটা প্ৰতিলিপে বাছৰ নামটো ইতিমধ্যে ধৰি ৰাখিছে।"
+msgstr "দোকানৰ ব্যৱস্থা সেৱাৰ আন এটা প্ৰতিলিপে বাছৰ নামটো ইতিমধ্যে ধৰি ৰাখিছে।"
 
 msgid "starting the store's refresh helper"
 msgstr "দোকানৰ পুনৰ্তাজা সহায়ক আৰম্ভ কৰি আছে"
@@ -66,8 +76,8 @@ msgid ""
 "The store's refresh helper stopped before it finished. Its own output says "
 "what it was fetching."
 msgstr ""
-"ষ্ট’ৰৰ সতেজকৰণ সহায়কটো শেষ হোৱাৰ আগতেই বন্ধ হ’ল। ই কি সংগ্ৰহ কৰি আছিল সেয়া"
-" ইয়াৰ নিজৰ আউটপুটত কোৱা আছে।"
+"ষ্ট’ৰৰ সতেজকৰণ সহায়কটো শেষ হোৱাৰ আগতেই বন্ধ হ’ল। ই কি সংগ্ৰহ কৰি আছিল সেয়া ইয়াৰ "
+"নিজৰ আউটপুটত কোৱা আছে।"
 
 msgid "Nothing happened."
 msgstr "একো হোৱা নাই।"
@@ -76,11 +86,11 @@ msgid "The answer could not be written."
 msgstr "উত্তৰটো লিখিব পৰা নগ'ল।"
 
 msgid ""
-"The store's system service has to be activated as root, because none of what"
-" it does can be done without."
+"The store's system service has to be activated as root, because none of what "
+"it does can be done without."
 msgstr ""
-"দোকানৰ ব্যৱস্থা সেৱা root হিচাপে সক্ৰিয় কৰিব লাগে, কাৰণ ইয়াৰ অবিহনে ইয়াৰ "
-"কোনো কামেই নহয়।"
+"দোকানৰ ব্যৱস্থা সেৱা root হিচাপে সক্ৰিয় কৰিব লাগে, কাৰণ ইয়াৰ অবিহনে ইয়াৰ কোনো "
+"কামেই নহয়।"
 
 msgid "The call came with no request in it, so nothing was changed."
 msgstr "কলটোত কোনো অনুৰোধ নাছিল, সেয়ে একো সলনি কৰা নহ'ল।"
@@ -94,6 +104,12 @@ msgstr "স্থাপন ফাইলৰ অনুৰোধটো অবৈধ
 msgid "The Flatpak reference changed after review."
 msgstr "পৰীক্ষাৰ পিছত Flatpak সংকেত সলনি হৈছে।"
 
+msgid "creating private package directory"
+msgstr "ব্যক্তিগত পেকেজ ডাইৰেক্টৰি সৃষ্টি কৰা"
+
+msgid "The package changed after review."
+msgstr "পৰ্যালোচনাৰ পিছত পেকেজ সলনি হৈছে।"
+
 msgid "Alpine could not verify the package signature."
 msgstr "Alpine-এ পেকেজৰ স্বাক্ষৰ প্ৰমাণ কৰিব পৰা নাই।"
 
@@ -106,17 +122,87 @@ msgstr ""
 msgid "The store's worker stopped while the job was running."
 msgstr "কাম চলি থকাৰ সময়তে ষ্ট’ৰৰ কৰ্মীটো বন্ধ হৈ গ’ল।"
 
-#, rust-format
+msgid "Choose a valid Type 2 AppImage."
+msgstr "এটা বৈধ প্ৰকাৰ ২ AppImage বাছনি কৰক।"
+
+msgid "This AppImage is built for a different architecture."
+msgstr "এই AppImage টো আন এটা স্থাপত্যৰ বাবে নিৰ্মাণ কৰা হৈছে।"
+
+msgid "reading AppImage size"
+msgstr "AppImage আকাৰ পঢ়ি আছে"
+
+msgid "reading AppImage header"
+msgstr "AppImage শিৰলিখা পঢ়ি আছে"
+
+msgid "creating AppImage directory"
+msgstr "AppImage ডাইৰেক্টৰি সৃষ্টি কৰি আছে"
+
+msgid "creating AppImage review directory"
+msgstr "AppImage পৰ্যালোচনা ডাইৰেক্টৰি সৃষ্টি কৰি আছে"
+
+msgid "reading AppImage contents"
+msgstr "AppImage সমল পঢ়ি আছে"
+
+msgid "This AppImage has no AppRun entry point."
+msgstr "এই AppImage-ৰ কোনো AppRun প্ৰৱেশ বিন্দু নাই।"
+
+msgid "installing AppImage"
+msgstr "AppImage ইনস্টল কৰি আছে"
+
+msgid "removing AppImage"
+msgstr "AppImage আঁতৰাই আছে"
+
+msgid "finding AppImage"
+msgstr "AppImage বিচাৰি আছে"
+
+msgid "starting AppImage"
+msgstr "AppImage আৰম্ভ কৰি আছে"
+
+msgid "reading AppImage output"
+msgstr "AppImage আউটপুট পঢ়ি আছে"
+
+msgid "running AppImage"
+msgstr "AppImage চলিত আছে"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage ত্ৰুটিৰ সৈতে বন্ধ হ’ল।"
+
+msgid ""
+"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming "
+"one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage "
+"files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+msgstr ""
+"ব্যৱহাৰ: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"ছফ্টৱেৰ বজাৰ খোলে। এটা উপাংশৰ আইডি, বা এটা উল্লেখ কৰা appstream:// সংযোগে\n"
+"সেই অনুপ্ৰয়োগৰ পৃষ্ঠা খোল। .apk, .flatpakref, .flatpak বা .AppImage ফাইল খোলক\n"
+"ইনষ্টলৰ বাবে পৰ্যালোচনা কৰিবলৈ।\n"
+"\n"
+"বিকল্পসমূহ:\n"
+"  -h, --help           এই সহায় দেখুৱাও\n"
+"  -V, --version        সংস্কৰণ দেখুৱাও\n"
+"      --show ID        এটা অনুপ্ৰয়োগৰ পৃষ্ঠা খোলক\n"
+"      --install ID     সেই পৃষ্ঠা খোলক আৰু অনুপ্ৰয়োগ ইনষ্টল কৰক\n"
+
+msgid "An installed AppImage ID is required."
+msgstr "এটা ইনস্টল করা AppImage ID প্রয়োজন"
+
 msgid "This store shows one application at a time, so {list} was left closed."
-msgstr ""
-"এই ভঁৰালয়ে এবাৰত এটা এপ্লিকেচনহে দেখুৱায়, সেয়ে {list} বন্ধ হৈ থাকিল।"
+msgstr "এই ভঁৰালয়ে এবাৰত এটা এপ্লিকেচনহে দেখুৱায়, সেয়ে {list} বন্ধ হৈ থাকিল।"
 
-#, rust-format
 msgid "{word} is not an option this store has; --help lists the ones it does."
-msgstr ""
-"{word} এই ভঁৰালত থকা এটা বিকল্প নহয়; --help-য়ে থকাবোৰ তালিকাভুক্ত কৰে।"
+msgstr "{word} এই ভঁৰালত থকা এটা বিকল্প নহয়; --help-য়ে থকাবোৰ তালিকাভুক্ত কৰে।"
 
-#, rust-format
 msgid ""
 "{flag} names an application and needs one after it, as in {flag} "
 "org.gimp.GIMP."
@@ -124,11 +210,9 @@ msgstr ""
 "{flag}-য়ে এটা এপ্লিকেচনৰ নাম দিয়ে আৰু তাৰ পিছত এটাৰ প্ৰয়োজন, যেনে {flag} "
 "org.gimp.GIMP."
 
-#, rust-format
 msgid "the server answered {status}"
 msgstr "চাৰ্ভাৰে {status} বুলি উত্তৰ দিলে"
 
-#, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "ছবি পঠিওৱাৰ পৰিৱৰ্তে {type} বুলি ক'লে"
 
@@ -144,7 +228,6 @@ msgstr "ছবিসমূহ লিখি আছে"
 msgid "publishing artwork"
 msgstr "ছবিসমূহ প্ৰকাশ কৰি আছে"
 
-#, rust-format
 msgid "Estimated download including dependencies: {size}"
 msgstr "নিৰ্ভৰশীলতাসমূহসহ অনুমানিত ডাউনল’ড: {size}"
 
@@ -154,11 +237,9 @@ msgstr "কাৰ্যসমূহ"
 msgid "Loading catalogue"
 msgstr "কেটালগ লোড কৰি আছে"
 
-#, rust-format
 msgid "Tasks · {title} · {percent}%"
 msgstr "কাৰ্য · {title} · {percent}%"
 
-#, rust-format
 msgid "Tasks · {title}"
 msgstr "কাৰ্য · {title}"
 
@@ -258,6 +339,9 @@ msgstr "ফাইলৰ পৰা ইনষ্টল কৰক"
 msgid "Review"
 msgstr "পৰ্যালোচনা কৰক"
 
+msgid "Alpine packages, Flatpaks and AppImages"
+msgstr "Alpine পেকেজ, Flatpak আৰু AppImage"
+
 msgid "This AppStream link does not identify an application."
 msgstr "এই AppStream লিংকটোৱে কোনো এপ্লিকেচন চিনাক্ত নকৰে।"
 
@@ -274,13 +358,15 @@ msgstr "ফাইলখন খোলিব নোৱাৰিলোঁ"
 msgid "Close"
 msgstr "বন্ধ কৰক"
 
-#, rust-format
 msgid "Install {name}?"
 msgstr "{name} ইনষ্টল কৰম?"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cancel"
 msgstr "বাতিল কৰক"
+
+msgid "Install for This User"
+msgstr "এই ব্যৱহাৰকাৰীৰ বাবে ইনষ্টল কৰক"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Install"
@@ -291,21 +377,19 @@ msgstr "অপ্ৰমাণিত পেকেজ"
 
 msgid ""
 "Alpine could not verify this signature. Installing gives the package system "
-"access. Continue only if you trust its origin. Any dependencies must already"
-" be installed."
+"access. Continue only if you trust its origin. Any dependencies must already "
+"be installed."
 msgstr ""
 "আল্পাইনে এই ছিগনেচাৰটো যাচাই কৰিব নোৱাৰিলে। ইনষ্টল কৰিলে পেকেজ ছিষ্টেমক "
-"প্ৰৱেশাধিকাৰ দিয়ে। ইয়াৰ উৎসত আপুনি বিশ্বাস কৰিলেহে আগবাঢ়ক। যিকোনো "
-"ডিপেন্ডেন্সী ইতিমধ্যে ইনষ্টল হৈ থকা আৱশ্যক।"
+"প্ৰৱেশাধিকাৰ দিয়ে। ইয়াৰ উৎসত আপুনি বিশ্বাস কৰিলেহে আগবাঢ়ক। যিকোনো ডিপেন্ডেন্সী "
+"ইতিমধ্যে ইনষ্টল হৈ থকা আৱশ্যক।"
 
 msgid "Install Unverified Package"
 msgstr "অপ্ৰমাণিত পেকেজ ইনষ্টল কৰা"
 
-msgid ""
-"Another change is running. Try opening the file again when it finishes."
+msgid "Another change is running. Try opening the file again when it finishes."
 msgstr "আন এটা পৰিৱৰ্তন চলি আছে। ই শেষ হ'লে ফাইলটো পুনৰ খোলাৰ চেষ্টা কৰক।"
 
-#, rust-format
 msgid "Installing {name}"
 msgstr "{name} ইনষ্টল কৰি আছে"
 
@@ -313,7 +397,6 @@ msgstr "{name} ইনষ্টল কৰি আছে"
 msgid "Installing"
 msgstr "স্থাপন কৰি আছে"
 
-#, rust-format
 msgid "{name} installed"
 msgstr "{name} ইনষ্টল হ'ল"
 
@@ -323,17 +406,37 @@ msgstr "ইনষ্টল কৰা এপসমূহ ৰিফ্ৰেছ �
 msgid "Finishing…"
 msgstr "সমাপ্ত কৰি আছে…"
 
+msgid ""
+"\n"
+"\n"
+"The install may also add this runtime repository:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"স্থাপনৰ সময়ত এই ৰানটাইম ৰিপজিটৰীও যোগ হ'ব পাৰে:\n"
+"{runtime}"
+
+msgid ""
+"\n"
+"\n"
+"The runtime repository could not be reviewed:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"এই ৰানটাইম ৰিপজিটৰী পৰীক্ষা কৰিব নোৱাৰিলে:\n"
+"{runtime}"
+
 msgid "creating APK review directory"
 msgstr "APK পৰীক্ষা ডাইৰেক্টৰী প্ৰস্তুত কৰি আছে"
 
 msgid "reading Alpine architecture"
 msgstr "Alpine স্থাপত্য পঢ়ি আছে"
 
-#, rust-format
 msgid "This APK is built for {architecture}."
 msgstr "এই APK টো {architecture}-ৰ বাবে নিৰ্মাণ কৰা হৈছে।"
 
-#, rust-format
 msgid ""
 "Alpine package {version} ({architecture})\n"
 "Install for all users\n"
@@ -345,7 +448,6 @@ msgstr ""
 "\n"
 "{summary}"
 
-#, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
 "Install {location}\n"
@@ -359,29 +461,40 @@ msgstr ""
 "স্থাপনে এই ৰিপ’জিটৰীটো যোগ কৰিব পাৰে:\n"
 "{url}"
 
-#, rust-format
-msgid ""
-"\n"
-"\n"
-"The install may also add this runtime repository:\n"
-"{runtime}"
-msgstr ""
-"\n"
-"\n"
-"স্থাপনৰ সময়ত এই ৰানটাইম ৰিপজিটৰীও যোগ হ'ব পাৰে:\n"
-"{runtime}"
+msgid "creating Flatpak review directory"
+msgstr "Flatpak পৰ্যালোচনা সূচী প্ৰস্তুত কৰি"
 
-#, rust-format
+msgid ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"Install {location}"
+msgstr ""
+"Flatpak বান্ডিল {id}\n"
+"শাখা {branch} ({architecture})\n"
+"ইনষ্টল {location}"
+
 msgid ""
 "\n"
 "\n"
-"The runtime repository could not be reviewed:\n"
-"{runtime}"
+"The install may add this repository:\n"
+"{url}"
 msgstr ""
 "\n"
 "\n"
-"এই ৰানটাইম ৰিপজিটৰী পৰীক্ষা কৰিব নোৱাৰিলে:\n"
-"{runtime}"
+"ইনষ্টলে এই ভঁৰাল যোগ কৰিব পাৰে:\n"
+"{url}"
+
+msgid ""
+"AppImage for {architecture} · {size}\n"
+"Install for this user"
+msgstr ""
+"{architecture}-ৰ বাবে AppImage · {size}\n"
+"এই ব্যৱহাৰকাৰীৰ বাবে ইনষ্টল কৰক"
+
+msgid ""
+"Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
+msgstr ""
+"এটা Alpine পেকেজ, এটা Flatpak সংদৰ্শ বা বান্ডিল, বা এটা AppImage বাছনি কৰক।"
 
 msgid "Toggle Sidebar"
 msgstr "ছাইডবাৰ টগল কৰা"
@@ -421,21 +534,17 @@ msgstr "কিছু ৰিপ’জিটৰী হালনাগাদ কৰ
 msgid "Retry"
 msgstr "পুনৰ চেষ্টা"
 
-#, rust-format
 msgid ""
 "The preferences file could not be read, so the defaults are in use: {reason}"
-msgstr ""
-"অগ্ৰাধিকাৰৰ ফাইলটো পঢ়িব নোৱাৰিলে, সেয়ে ডিফল্ট ব্যৱহাৰ হৈ আছে: {reason}"
+msgstr "অগ্ৰাধিকাৰৰ ফাইলটো পঢ়িব নোৱাৰিলে, সেয়ে ডিফল্ট ব্যৱহাৰ হৈ আছে: {reason}"
 
 msgid "The system service is unavailable. System-wide changes are disabled."
 msgstr "চিষ্টেম সেৱা উপলব্ধ নহয়। চিষ্টেমজোৰা পৰিৱৰ্তন নিষ্ক্ৰিয়."
 
 msgid ""
 "This app is already installed or unavailable from the configured sources."
-msgstr ""
-"এই এপটো ইতিমধ্যে ইনষ্টল হৈছে বা কনফিগাৰ কৰা ছোৰ্চসমূহৰ পৰা উপলব্ধ নাই।"
+msgstr "এই এপটো ইতিমধ্যে ইনষ্টল হৈছে বা কনফিগাৰ কৰা ছোৰ্চসমূহৰ পৰা উপলব্ধ নাই।"
 
-#, rust-format
 msgid "No application named {name} is known to this catalogue."
 msgstr "এই তালিকাত {name} নামৰ কোনো এপ্লিকেচন জনা নাযায়।"
 
@@ -466,11 +575,9 @@ msgstr "এপ সন্ধান কৰক"
 msgid "Search Results"
 msgstr "বিচাৰৰ ফলাফল"
 
-#, rust-format
 msgid "Remove {name}?"
 msgstr "{name} আঁতৰাব নেকি?"
 
-#, rust-format
 msgid "Remove {name} from {source}? Other installed copies will be kept."
 msgstr "{source}-ৰ পৰা {name} আঁতৰাব নেকি? আন স্থাপন প্ৰতিলিখবোৰ ৰখা হ'ব।"
 
@@ -481,30 +588,25 @@ msgid "Another change is still running."
 msgstr "আন এটা পৰিৱৰ্তন এতিয়াও চলি আছে"
 
 msgid "Add this Flatpak source for your user account before installing."
-msgstr ""
-"স্থাপন কৰাৰ আগতে আপোনাৰ ব্যৱহাৰকাৰীৰ খাতাৰ বাবে এই Flatpak উৎস যোগ কৰক।"
+msgstr "স্থাপন কৰাৰ আগতে আপোনাৰ ব্যৱহাৰকাৰীৰ খাতাৰ বাবে এই Flatpak উৎস যোগ কৰক।"
 
 msgid "Updating everything"
 msgstr "সকলো হালনাগাদ কৰি আছে"
 
-#, rust-format
 msgid "Packages: {reason}"
 msgstr "পেকেজসমূহ: {reason}"
 
-#, rust-format
 msgid "System Flatpak: {reason}"
 msgstr "ছিষ্টেম Flatpak: {reason}"
 
 msgid "no flatpak applications to update"
 msgstr "আপডেট কৰিবলৈ কোনো flatpak এপ্লিকেচন নাই"
 
-#, rust-format
 msgid "{count} flatpak application updated"
 msgid_plural "{count} flatpak applications updated"
 msgstr[0] "{count} টা flatpak এপ্লিকেচন আপডেট কৰা হ'ল"
 msgstr[1] "{count} টা flatpak এপ্লিকেচন আপডেট কৰা হ'ল"
 
-#, rust-format
 msgid "flatpak: {reason}"
 msgstr "flatpak: {reason}"
 
@@ -514,31 +616,24 @@ msgstr "আন কিবা এটা এতিয়াও চলি আছে�
 msgid "Refreshing the catalogue"
 msgstr "তালিকা ৰিফ্ৰেছ কৰি আছে"
 
-#, rust-format
 msgid "Adding {url}"
 msgstr "{url} যোগ কৰি আছে"
 
-#, rust-format
 msgid "{words} · refresh the catalogue to see what it offers"
 msgstr "{words} · কি আগবঢ়ায় চাবলৈ তালিকাটো সতেজ কৰক"
 
-#, rust-format
 msgid "{url} added to your own installation"
 msgstr "{url} আপোনাৰ নিজা স্থাপনত যোগ কৰা হ'ল"
 
-#, rust-format
 msgid "Removing {name}"
 msgstr "{name} আঁতৰাই আছে"
 
-#, rust-format
 msgid "{name} removed from your own installation"
 msgstr "{name} আপোনাৰ নিজা স্থাপনৰ পৰা আঁতৰোৱা হ'ল"
 
-#, rust-format
 msgid "Enabling {url}"
 msgstr "{url} অন কৰি আছে"
 
-#, rust-format
 msgid "Disabling {url}"
 msgstr "{url} অফ কৰি আছে"
 
@@ -551,15 +646,15 @@ msgstr "সংযোগটো কপি কৰা হ’ল"
 msgid "No launcher was found for this Alpine package."
 msgstr "এই Alpine পেকেজৰ বাবে কোনো লঞ্চাৰ পোৱা নগ’ল।"
 
-#, rust-format
 msgid ""
-"{apps} apps · {packages} packages · {installed} installed · {updates} updates\n"
+"{apps} apps · {packages} packages · {installed} installed · {updates} "
+"updates\n"
 "{size} on disk"
 msgstr ""
-"{apps} টা এপ · {packages} টা পেকেজ · {installed} টা স্থাপিত · {updates} টা আপডেট\n"
+"{apps} টা এপ · {packages} টা পেকেজ · {installed} টা স্থাপিত · {updates} টা "
+"আপডেট\n"
 "{size} ডিস্কত"
 
-#, rust-format
 msgid "Catalog updated {date} at {time}"
 msgstr "কেটেলগ আপডেট হ’ল {date} {time}-ত"
 
@@ -605,52 +700,45 @@ msgstr "আপডেট কৰা"
 msgid "Removing"
 msgstr "আঁতৰাই আছে"
 
-#, rust-format
 msgid "Installing {name} for this user only"
 msgstr "এই ব্যৱহাৰকাৰীৰ বাবেহে {name} ইনষ্টল কৰি আছে"
 
-#, rust-format
 msgid "Updating {name}"
 msgstr "{name} হালনাগাদ কৰি আছে"
 
-#, rust-format
 msgid "Updating {name} for this user only"
 msgstr "এই ব্যৱহাৰকাৰীৰ বাবেহে {name} হালনাগাদ কৰি আছে"
 
-#, rust-format
 msgid "Removing {name} for this user only"
 msgstr "এই ব্যৱহাৰকাৰীৰ বাবেহে {name} আঁতৰাই আছে"
 
-#, rust-format
 msgid "{name} installed for this user only"
 msgstr "{name} এই ব্যৱহাৰকাৰীৰ বাবেহে ইনষ্টল হ’ল"
 
-#, rust-format
 msgid "{name} updated"
 msgstr "{name} হালনাগাদ হ’ল"
 
-#, rust-format
 msgid "{name} updated for this user only"
 msgstr "{name} এই ব্যৱহাৰকাৰীৰ নিজা স্থাপনতহে হালনাগাদ হ’ল"
 
-#, rust-format
 msgid "{name} removed"
 msgstr "{name} আঁতৰোৱা হ’ল"
 
-#, rust-format
 msgid "{name} removed for this user only"
 msgstr "{name} এই ব্যৱহাৰকাৰীৰ নিজা স্থাপনৰ পৰাহে আঁতৰোৱা হ’ল"
 
-#, rust-format
 msgid "The catalogue could not be updated. {reason}"
 msgstr "তালিকাটো আপডেট কৰিব নোৱাৰিলে। {reason}"
+
+msgid "AppImage Could Not Be Opened"
+msgstr "AppImage খোলিব নোৱাৰি"
 
 msgid ""
 "One place for applications and system tools, whether they come from apk "
 "repositories or from flatpak."
 msgstr ""
-"এপ্লিকেচন আৰু ব্যৱস্থা সঁজুলিৰ বাবে এটা ঠাই, সেয়া apk ৰিপজিটৰীৰ পৰাহে আহক "
-"বা flatpak-ৰ পৰাহে।"
+"এপ্লিকেচন আৰু ব্যৱস্থা সঁজুলিৰ বাবে এটা ঠাই, সেয়া apk ৰিপজিটৰীৰ পৰাহে আহক বা "
+"flatpak-ৰ পৰাহে।"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Application"
@@ -760,6 +848,9 @@ msgstr "কোনো এপ উপলব্ধ নাই"
 msgid "Refresh the catalogue or check your repositories in Manage."
 msgstr "কেটেলগটো ৰিফ্ৰেছ কৰক বা মেনেজত আপোনাৰ ৰিপ’জিটৰিসমূহ পৰীক্ষা কৰক।"
 
+msgid "AppImages"
+msgstr "AppImage সমূহ"
+
 msgid "Nothing installed yet"
 msgstr "এতিয়ালৈকে একো ইনষ্টল হোৱা নাই"
 
@@ -767,6 +858,18 @@ msgid ""
 "Applications you install appear here, with the version that is on the "
 "machine."
 msgstr "আপুনি ইনষ্টল কৰা এপসমূহ ইয়াত মেচিনত থকা সংস্কৰণৰ সৈতে দেখা যাব।"
+
+msgid "Could not start the AppImage."
+msgstr "AppImage আৰম্ভ কৰিব নোৱাৰি।"
+
+msgid "Another change is running."
+msgstr "আন এটা সলনি চলি আছে।"
+
+msgid "Removing AppImage"
+msgstr "AppImage আঁলি আছে"
+
+msgid "AppImage removed"
+msgstr "AppImage আঁলোৱা হ’ল"
 
 msgid "No Results Found"
 msgstr "কোনো ফলাফল পোৱা নগ’ল"
@@ -781,8 +884,8 @@ msgid ""
 "The store reads one file that a first refresh writes. Nothing has been "
 "downloaded and nothing has been installed yet."
 msgstr ""
-"ষ্ট’ৰটোৱে প্ৰথম ৰিফ্ৰেছে লিখা এটা ফাইল পঢ়ে। এতিয়ালৈকে একো ডাউনল’ড হোৱা নাই"
-" আৰু একো ইনষ্টল হোৱা নাই।"
+"ষ্ট’ৰটোৱে প্ৰথম ৰিফ্ৰেছে লিখা এটা ফাইল পঢ়ে। এতিয়ালৈকে একো ডাউনল’ড হোৱা নাই আৰু "
+"একো ইনষ্টল হোৱা নাই।"
 
 msgid "Build the catalogue now"
 msgstr "এতিয়াই কেটেলগটো নিৰ্মাণ কৰক"
@@ -793,25 +896,21 @@ msgstr "কেটালগটো নিৰ্মাণ কৰিবলৈ আপ
 msgid "Press the button below to build it."
 msgstr "ইয়াক নিৰ্মাণ কৰিবলৈ তলৰ বুটামটো টিপক।"
 
-#, rust-format
 msgid "{count} result"
 msgid_plural "{count} results"
 msgstr[0] "{count} ফলাফল"
 msgstr[1] "{count} ফলাফল"
 
-#, rust-format
 msgid "{count} installed app"
 msgid_plural "{count} installed apps"
 msgstr[0] "{count} ইনষ্টল কৰা এপছ"
 msgstr[1] "{count} ইনষ্টল কৰা এপছ"
 
-#, rust-format
 msgid "{count} update"
 msgid_plural "{count} updates"
 msgstr[0] "{count} আপডেটসমূহ"
 msgstr[1] "{count} আপডেটসমূহ"
 
-#, rust-format
 msgid "Showing {shown} of {total}"
 msgstr "{total} ৰ ভিতৰত {shown} দেখুওৱা হৈছে"
 
@@ -841,15 +940,13 @@ msgid "Catalogue status"
 msgstr "কেটালগ অৱস্থা"
 
 msgid "Fetch repository indexes and rebuild the catalogue and search index"
-msgstr ""
-"ৰিপ’জিটৰী ইনডেক্সসমূহ সংগ্ৰহ কৰি কেটালগ আৰু সাৰ্চ ইনডেক্স পুনৰ নিৰ্মাণ কৰক"
+msgstr "ৰিপ’জিটৰী ইনডেক্সসমূহ সংগ্ৰহ কৰি কেটালগ আৰু সাৰ্চ ইনডেক্স পুনৰ নিৰ্মাণ কৰক"
 
 msgid "Check for updates in the background"
 msgstr "পটভূমিত আপডেটৰ বাবে পৰীক্ষা কৰক"
 
 msgid "At login, once you’re online. You can also refresh manually."
-msgstr ""
-"লগইন কৰাৰ সময়ত, আপুনি অনলাইন হোৱাৰ পিছত। আপুনি হাতেৰেও ৰিফ্ৰেছ কৰিব পাৰে।"
+msgstr "লগইন কৰাৰ সময়ত, আপুনি অনলাইন হোৱাৰ পিছত। আপুনি হাতেৰেও ৰিফ্ৰেছ কৰিব পাৰে।"
 
 msgid "Managed by UFlinux · enabled"
 msgstr "UFlinux-ৰ দ্বাৰা পৰিচালিত · সক্ৰিয়"
@@ -857,7 +954,6 @@ msgstr "UFlinux-ৰ দ্বাৰা পৰিচালিত · সক্ৰ�
 msgid "Managed by UFlinux · off"
 msgstr "UFlinux-ৰ দ্বাৰা পৰিচালিত · বন্ধ"
 
-#, rust-format
 msgid "{key} · {origin} · managed by the system"
 msgstr "{key} · {origin} · চিষ্টেমৰ দ্বাৰা পৰিচালিত"
 
@@ -893,29 +989,51 @@ msgstr "কোনো আপডেট নিশ্চিত নহ’ল"
 msgid "Nothing to update"
 msgstr "আপডেট কৰিবলগীয়া কিছু নাই"
 
-#, rust-format
 msgid "{updates} · {size} to download"
 msgstr "{updates} · ডাউনল’ড কৰিবলৈ {size}"
 
-#, rust-format
 msgid "{base} · {sources} did not answer"
 msgstr "{base} · {sources}-এ উত্তৰ নিলে"
 
-#, rust-format
+msgid "updated"
+msgstr "হালনাগাদ কৰা হ'ল"
+
+msgid "unchanged"
+msgstr "অপৰিৱৰ্তিত"
+
+msgid "from cache"
+msgstr "ক্যাছৰ পৰা"
+
+msgid "failed"
+msgstr "ব্যৰ্থ"
+
+msgid "skipped"
+msgstr "এৰি যোৱা হ'ল"
+
 msgid "{entries} entries · {updates} with an update · {size} read · {took}"
 msgstr ""
 "{entries} টা প্ৰবিষ্ট · {updates} টাত আপডেট আছে · {size} পঢ়া হ'ল · {took}"
 
+msgid ""
+"{entries} entries · {applications} applications · {utilities} system tools · "
+"{components} flatpak components · {installed} installed · {updates} with an "
+"update · catalogue {catalogue} · index {index} · {read} read · {took}"
+msgstr ""
+"{entries} টা প্ৰবিষ্ট · {applications} টা অনুপ্ৰয়োগ · {utilities} টা চিষ্টেম সঁজুলি "
+"· {components} টা Flatpak উপাদান · {installed} টা ইনষ্টল কৰা · {updates} টাত "
+"আপডেট আছে · কেটলগ {catalogue} · সূচী {index} · {read} পঢ়া হ'ল · {took}"
+
+msgid "{source} · {change} · {records} records · {size}"
+msgstr "{source} · {change} · {records} টা প্ৰবিষ্ট · {size}"
+
 msgid "Refresh failed"
 msgstr "হালনাগাদ ব্যৰ্থ"
 
-#, rust-format
 msgid ""
 "the refresh helper is not installed at {path}, so the catalogue cannot be "
 "rebuilt"
 msgstr ""
-"সতেজকৰণ সহায়কটো {path}-ত স্থাপন হোৱা নাই, সেয়ে তালিকাটো পুনৰ নিৰ্মাণ কৰিব "
-"নোৱাৰি"
+"সতেজকৰণ সহায়কটো {path}-ত স্থাপন হোৱা নাই, সেয়ে তালিকাটো পুনৰ নিৰ্মাণ কৰিব নোৱাৰি"
 
 msgid "starting the refresh helper"
 msgstr "পুনৰ্তাজা সহায়ক আৰম্ভ কৰি আছে"
@@ -926,19 +1044,15 @@ msgstr "পুনৰ্তাজা প্ৰতিবেদন পঢ়ি আ
 msgid "waiting for the refresh helper"
 msgstr "পুনৰ্তাজা সহায়কৰ বাবে অপেক্ষা কৰি আছে"
 
-#, rust-format
 msgid "the refresh helper exited with {status}"
 msgstr "সতেজকৰণ সহায়কটোৱে {status} এৰি গ'ল"
 
-#, rust-format
 msgid "{error}; the first 200 bytes were: {bytes}"
 msgstr "{error}; প্ৰথম 200 টা বাইট আছিল: {bytes}"
 
-#, rust-format
 msgid "version {version} · {size} to download · {origin}"
 msgstr "সংস্কৰণ {version} · {size} ডাউনল'ড · {origin}"
 
-#, rust-format
 msgid ""
 "version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
 "add to the download."
@@ -946,13 +1060,10 @@ msgstr ""
 "সংস্কৰণ {version} · এপৰ বাবে {size} · {origin} · {scope}. ৰানটাইমে ডাউনল’ড "
 "বঢ়াব পাৰে।"
 
-#, rust-format
 msgid ""
 "version {installed} installed{installation} · {available} available · {size}"
-msgstr ""
-"সংস্কৰণ {installed} স্থাপিত{installation} · {available} উপলব্ধ · {size}"
+msgstr "সংস্কৰণ {installed} স্থাপিত{installation} · {available} উপলব্ধ · {size}"
 
-#, rust-format
 msgid "version {installed} installed{installation} · {size} on disk"
 msgstr "সংস্কৰণ {installed} স্থাপিত{installation} · {size} ডিস্কত"
 
@@ -972,12 +1083,10 @@ msgstr "এই ব্যৱহাৰকাৰীৰ বাবেহে"
 msgid "Search applications"
 msgstr "এপ্লিকেচন সন্ধান কৰক"
 
-#, rust-format
 msgid ""
 "cannot reach the privileged helper ({reason}), so nothing can be installed"
 msgstr ""
-"বিশেষাধিকাৰপ্ৰাপ্ত সহায়কটোলৈ পোৱা নগ'ল ({reason}), সেয়ে একো স্থাপন কৰিব "
-"নোৱাৰি"
+"বিশেষাধিকাৰপ্ৰাপ্ত সহায়কটোলৈ পোৱা নগ'ল ({reason}), সেয়ে একো স্থাপন কৰিব নোৱাৰি"
 
 msgid "The system helper is unavailable."
 msgstr "ছিষ্টেম সহায়কটো উপলব্ধ নহয়।"
@@ -994,13 +1103,11 @@ msgstr "সহায়কটোৱে কোনো কাৰণ দিয়া
 msgid "no system flatpak applications to update"
 msgstr "আপডেট কৰিবলৈ কোনো ছিষ্টেম flatpak এপ্লিকেচন নাই"
 
-#, rust-format
 msgid "{count} system flatpak application updated"
 msgid_plural "{count} system flatpak applications updated"
 msgstr[0] "{count} টা ছিষ্টেম flatpak এপ্লিকেচন আপডেট কৰা হ'ল"
 msgstr[1] "{count} টা ছিষ্টেম flatpak এপ্লিকেচন আপডেট কৰা হ'ল"
 
-#, rust-format
 msgid ""
 "{bus} is not on the system bus: install uflinux-software-system to make "
 "changes"
@@ -1009,6 +1116,19 @@ msgstr ""
 
 msgid "the authentication was declined, so nothing was changed"
 msgstr "প্ৰমাণীকৰণ নাকচ কৰা হৈছে, গতিকে একো সলনি হোৱা নাই"
+
+msgid "Catalogue unavailable"
+msgstr "ক্যাটালগ অনুপলব্ধ"
+
+msgid "{count} copy to update"
+msgid_plural "{count} copies to update"
+msgstr[0] "আপডেট কৰিবলৈ {count}টা কপি"
+msgstr[1] "আপডেট কৰিবলৈ {count}টা কপি"
+
+msgid "{count} installed copy"
+msgid_plural "{count} installed copies"
+msgstr[0] "{count}টা ইনষ্টল কৰা কপি"
+msgstr[1] "{count}টা ইনষ্টল কৰা কপি"
 
 msgid "running apk"
 msgstr "apk চলোৱা হৈছে"
@@ -1021,6 +1141,9 @@ msgstr "ফাইলৰ তথ্য পঢ়ি আছে"
 
 msgid "creating package snapshot"
 msgstr "পেকেজৰ প্ৰতিচ্ছবি প্ৰস্তুত কৰি আছে"
+
+msgid "There is not enough space to stage this package."
+msgstr "এই পেকেজখন ৰাখিবলৈ যথেষ্ট ঠাই নাই।"
 
 msgid "reading package bytes"
 msgstr "পেকেজৰ বাইটসমূহ পঢ়ি আছে"
@@ -1070,7 +1193,6 @@ msgstr "এই কাৰ্যটো বৰ্তমানৰ অধিবেশ
 msgid "Another transaction is still running."
 msgstr "আন এটা কাৰ্য এতিয়াও চলি আছে।"
 
-#, rust-format
 msgid "No such {what}."
 msgstr "{what} পোৱা নগ'ল।"
 
@@ -1088,8 +1210,7 @@ msgid ""
 msgstr "বৈধ Flatpak উৎস নিষ্ক্ৰিয়, নাই, বা প্ৰমাণ কৰিব পৰা নগ'ল।"
 
 msgid ""
-"An app or runtime would come from a Flatpak source outside the official "
-"list."
+"An app or runtime would come from a Flatpak source outside the official list."
 msgstr "এটা এপ বা ৰানটাইম বৈধ তালিকাৰ বাহিৰৰ Flatpak উৎসৰ পৰা আহিব।"
 
 msgid "Unknown built-in Flatpak source."
@@ -1101,6 +1222,15 @@ msgstr "ব্যক্তিগত Flatpak উৎস অফ আছে বা �
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "Flatpak সংকেতই অসমৰ্থিত ভঁৰালৰ URL ব্যৱহাৰ কৰে।"
+
+msgid "This Flatpak bundle is built for a different architecture."
+msgstr "এই Flatpak বান্ডিলখন আন এটা আৰ্কিটেকচাৰৰ বাবে নিৰ্মাণ কৰা হৈছে।"
+
+msgid "The Flatpak bundle uses an unsupported repository URL."
+msgstr "Flatpak বান্ডিলটোৱে এটা অনুপৃষ্ঠত ভঁৰালৰ URL ব্যৱহাৰ কৰে।"
+
+msgid "The Flatpak bundle has no application ID."
+msgstr "Flatpak বান্ডিলটোৰ কোনো এপ্লিকেচন ID নাই।"
 
 msgid "software cache"
 msgstr "ছফ্টৱেৰ ভঁৰাল"
@@ -1174,13 +1304,12 @@ msgstr "UFlinux-ত এপ্লিকেচনসমূহ বিচাৰি, 
 msgid ""
 "One list of what can be put on this machine, whatever repository it comes "
 "from. An application offered by more than one source is one entry with a "
-"choice of where to take it, and the entry says which source it would use and"
-" why."
+"choice of where to take it, and the entry says which source it would use and "
+"why."
 msgstr ""
 "এই মেচিনত কি কি ৰখা যাব পাৰে, সেইটোৰ এটা তালিকা—সেইটো যিকোনো ৰিপ’জিটৰীৰ পৰা "
-"অহা হওক। এটাৰো অধিক উৎসে আগবঢ়োৱা এপ্লিকেচন হ’ল এটা এণ্ট্ৰি, য’ত সেইটো ক’ত "
-"ল’ব সেই বিষয়ে বাছনি থাকে; আৰু এণ্ট্ৰিটোৱে কোনটো উৎস ব্যৱহাৰ কৰিব আৰু কিয় "
-"সেই কথা ক’য়।"
+"অহা হওক। এটাৰো অধিক উৎসে আগবঢ়োৱা এপ্লিকেচন হ’ল এটা এণ্ট্ৰি, য’ত সেইটো ক’ত ল’ব "
+"সেই বিষয়ে বাছনি থাকে; আৰু এণ্ট্ৰিটোৱে কোনটো উৎস ব্যৱহাৰ কৰিব আৰু কিয় সেই কথা ক’য়।"
 
 msgid ""
 "The store answers appstream:// links. A link naming a component id, from a "
@@ -1189,29 +1318,28 @@ msgid ""
 "reference; an id this machine's catalogue does not know is answered by "
 "saying so, on the page you were already looking at."
 msgstr ""
-"ষ্টৰে appstream:// লিংকসমূহৰ উত্তৰ দিয়ে। ৱেবছাইটৰ পৰা বা আন এটা প্ৰগ্ৰামৰ "
-"পৰা অহা, কোনো কম্প’নেণ্ট id নাম দিয়া লিংকে সেই এপ্লিকেচনৰ পৃষ্ঠাটো ইয়াত "
-"খোলে, ব্ৰাউজাৰলৈ দিয়া নহয়; আৰু কমাণ্ড লাইনে একে প্ৰসংগ লয়। এই মেচিনৰ "
-"কেটেলগে নাজানে এনে id-এ, আপুনি ইতিমধ্যে চাই থকা পৃষ্ঠাতে সেই কথা কৈ উত্তৰ "
-"দিয়া হয"
+"ষ্টৰে appstream:// লিংকসমূহৰ উত্তৰ দিয়ে। ৱেবছাইটৰ পৰা বা আন এটা প্ৰগ্ৰামৰ পৰা "
+"অহা, কোনো কম্প’নেণ্ট id নাম দিয়া লিংকে সেই এপ্লিকেচনৰ পৃষ্ঠাটো ইয়াত খোলে, "
+"ব্ৰাউজাৰলৈ দিয়া নহয়; আৰু কমাণ্ড লাইনে একে প্ৰসংগ লয়। এই মেচিনৰ কেটেলগে নাজানে "
+"এনে id-এ, আপুনি ইতিমধ্যে চাই থকা পৃষ্ঠাতে সেই কথা কৈ উত্তৰ দিয়া হয"
 
 msgid ""
 "Search over the apk repositories in /etc/apk/repositories and over the "
 "configured flatpak remotes, with results as you type"
 msgstr ""
-"/etc/apk/repositories ৰ ভিতৰত থকা APK ৰিপ’জিটৰিসমূহত আৰু কনফিগাৰ কৰা flatpak"
-" ৰিম’টসমূহত সন্ধান কৰক, আপুনি টাইপ কৰাৰ লগে লগে ফলাফল পাব।"
+"/etc/apk/repositories ৰ ভিতৰত থকা APK ৰিপ’জিটৰিসমূহত আৰু কনফিগাৰ কৰা flatpak "
+"ৰিম’টসমূহত সন্ধান কৰক, আপুনি টাইপ কৰাৰ লগে লগে ফলাফল পাব।"
 
 msgid ""
 "Install, remove and update apk and machine-wide flatpaks through a root "
 "helper that is asked for authorisation per operation"
 msgstr ""
-"প্ৰতিটো অপাৰেচনৰ বাবে অনুমতি বিচাৰা এটা root helper ৰ জৰিয়তে apk আৰু "
-"মেচিন-ওসম্প্ত flatpaks ইনষ্টল, আঁতৰাওক আ"
+"প্ৰতিটো অপাৰেচনৰ বাবে অনুমতি বিচাৰা এটা root helper ৰ জৰিয়তে apk আৰু মেচিন-"
+"ওসম্প্ত flatpaks ইনষ্টল, আঁতৰাওক আ"
 
 msgid ""
-"A flatpak application can instead be installed for the current user only, in"
-" that user's own installation, with no authorisation asked for"
+"A flatpak application can instead be installed for the current user only, in "
+"that user's own installation, with no authorisation asked for"
 msgstr ""
 "এটা flatpak এপ্লিকেচন ইয়াৰ পৰিৱৰ্তে কেৱল বৰ্তমান ব্যৱহাৰকাৰীৰ বাবে, সেই "
 "ব্যৱহাৰকাৰীৰ নিজৰ ইনষ্টলেচনত, কোনো অনুমতি নোভিচাৰি ইনষ্টল কৰিব পাৰি"
@@ -1248,181 +1376,11 @@ msgstr "পেকেজসমূহ"
 msgid "repositories"
 msgstr "ৰিপ’জিটৰিসমূহ"
 
-msgid "creating private package directory"
-msgstr "ব্যক্তিগত পেকেজ ডাইৰেক্টৰি সৃষ্টি কৰা"
-
-msgid "The package changed after review."
-msgstr "পৰ্যালোচনাৰ পিছত পেকেজ সলনি হৈছে।"
-
-msgid "Choose a valid Type 2 AppImage."
-msgstr "এটা বৈধ প্ৰকাৰ ২ AppImage বাছনি কৰক।"
-
-msgid "This AppImage is built for a different architecture."
-msgstr "এই AppImage টো আন এটা স্থাপত্যৰ বাবে নিৰ্মাণ কৰা হৈছে।"
-
-msgid "reading AppImage size"
-msgstr "AppImage আকাৰ পঢ়ি আছে"
-
-msgid "reading AppImage header"
-msgstr "AppImage শিৰলিখা পঢ়ি আছে"
-
-msgid "creating AppImage directory"
-msgstr "AppImage ডাইৰেক্টৰি সৃষ্টি কৰি আছে"
-
-msgid "creating AppImage review directory"
-msgstr "AppImage পৰ্যালোচনা ডাইৰেক্টৰি সৃষ্টি কৰি আছে"
-
-msgid "reading AppImage contents"
-msgstr "AppImage সমল পঢ়ি আছে"
-
-msgid "This AppImage has no AppRun entry point."
-msgstr "এই AppImage-ৰ কোনো AppRun প্ৰৱেশ বিন্দু নাই।"
-
-msgid "installing AppImage"
-msgstr "AppImage ইনস্টল কৰি আছে"
-
-msgid "removing AppImage"
-msgstr "AppImage আঁতৰাই আছে"
-
-msgid "finding AppImage"
-msgstr "AppImage বিচাৰি আছে"
-
-msgid "starting AppImage"
-msgstr "AppImage আৰম্ভ কৰি আছে"
-
-msgid "reading AppImage output"
-msgstr "AppImage আউটপুট পঢ়ি আছে"
-
-msgid "running AppImage"
-msgstr "AppImage চলিত আছে"
-
-msgid "The AppImage exited with an error."
-msgstr "AppImage ত্ৰুটিৰ সৈতে বন্ধ হ’ল।"
-
 msgid ""
-"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
-"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
-"to review them for installation.\n"
-"\n"
-"Options:\n"
-"  -h, --help           Show this help\n"
-"  -V, --version        Show the version\n"
-"      --show ID        Open the page of one application\n"
-"      --install ID     Open that page and install the application\n"
+"First release: browsing and search over apk repositories and flatpak "
+"remotes, install, remove and update through a polkit-authorized helper, an "
+"updates page, and a choice of source per application."
 msgstr ""
-"ব্যৱহাৰ: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"ছফ্টৱেৰ বজাৰ খোলে। এটা উপাংশৰ আইডি, বা এটা উল্লেখ কৰা appstream:// সংযোগে\n"
-"সেই অনুপ্ৰয়োগৰ পৃষ্ঠা খোল। .apk, .flatpakref, .flatpak বা .AppImage ফাইল খোলক\n"
-"ইনষ্টলৰ বাবে পৰ্যালোচনা কৰিবলৈ।\n"
-"\n"
-"বিকল্পসমূহ:\n"
-"  -h, --help           এই সহায় দেখুৱাও\n"
-"  -V, --version        সংস্কৰণ দেখুৱাও\n"
-"      --show ID        এটা অনুপ্ৰয়োগৰ পৃষ্ঠা খোলক\n"
-"      --install ID     সেই পৃষ্ঠা খোলক আৰু অনুপ্ৰয়োগ ইনষ্টল কৰক\n"
-
-msgid "An installed AppImage ID is required."
-msgstr "এটা ইনস্টল করা AppImage ID প্রয়োজন"
-
-msgid "Alpine packages, Flatpaks and AppImages"
-msgstr "Alpine পেকেজ, Flatpak আৰু AppImage"
-
-msgid "Install for This User"
-msgstr "এই ব্যৱহাৰকাৰীৰ বাবে ইনষ্টল কৰক"
-
-msgid "creating Flatpak review directory"
-msgstr "Flatpak পৰ্যালোচনা সূচী প্ৰস্তুত কৰি"
-
-#, rust-format
-msgid ""
-"Flatpak bundle {id}\n"
-"Branch {branch} ({architecture})\n"
-"Install {location}"
-msgstr ""
-"Flatpak বান্ডিল {id}\n"
-"শাখা {branch} ({architecture})\n"
-"ইনষ্টল {location}"
-
-#, rust-format
-msgid ""
-"\n"
-"\n"
-"The install may add this repository:\n"
-"{url}"
-msgstr ""
-"\n"
-"\n"
-"ইনষ্টলে এই ভঁৰাল যোগ কৰিব পাৰে:\n"
-"{url}"
-
-#, rust-format
-msgid ""
-"AppImage for {architecture} · {size}\n"
-"Install for this user"
-msgstr ""
-"{architecture}-ৰ বাবে AppImage · {size}\n"
-"এই ব্যৱহাৰকাৰীৰ বাবে ইনষ্টল কৰক"
-
-msgid ""
-"Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
-msgstr ""
-"এটা Alpine পেকেজ, এটা Flatpak সংদৰ্শ বা বান্ডিল, বা এটা AppImage বাছনি কৰক।"
-
-msgid "AppImage Could Not Be Opened"
-msgstr "AppImage খোলিব নোৱাৰি"
-
-msgid "AppImages"
-msgstr "AppImage সমূহ"
-
-msgid "Could not start the AppImage."
-msgstr "AppImage আৰম্ভ কৰিব নোৱাৰি।"
-
-msgid "Another change is running."
-msgstr "আন এটা সলনি চলি আছে।"
-
-msgid "Removing AppImage"
-msgstr "AppImage আঁলি আছে"
-
-msgid "AppImage removed"
-msgstr "AppImage আঁলোৱা হ’ল"
-
-msgid "There is not enough space to stage this package."
-msgstr "এই পেকেজখন ৰাখিবলৈ যথেষ্ট ঠাই নাই।"
-
-msgid "This Flatpak bundle is built for a different architecture."
-msgstr "এই Flatpak বান্ডিলখন আন এটা আৰ্কিটেকচাৰৰ বাবে নিৰ্মাণ কৰা হৈছে।"
-
-msgid "The Flatpak bundle uses an unsupported repository URL."
-msgstr "Flatpak বান্ডিলটোৱে এটা অনুপৃষ্ঠত ভঁৰালৰ URL ব্যৱহাৰ কৰে।"
-
-msgid "The Flatpak bundle has no application ID."
-msgstr "Flatpak বান্ডিলটোৰ কোনো এপ্লিকেচন ID নাই।"
-
-msgid "updated"
-msgstr "হালনাগাদ কৰা হ'ল"
-
-msgid "unchanged"
-msgstr "অপৰিৱৰ্তিত"
-
-msgid "from cache"
-msgstr "ক্যাছৰ পৰা"
-
-msgid "failed"
-msgstr "ব্যৰ্থ"
-
-msgid "skipped"
-msgstr "এৰি যোৱা হ'ল"
-
-#, rust-format
-msgid "{entries} entries · {applications} applications · {utilities} system tools · {components} flatpak components · {installed} installed · {updates} with an update · catalogue {catalogue} · index {index} · {read} read · {took}"
-msgstr "{entries} টা প্ৰবিষ্ট · {applications} টা অনুপ্ৰয়োগ · {utilities} টা চিষ্টেম সঁজুলি · {components} টা Flatpak উপাদান · {installed} টা ইনষ্টল কৰা · {updates} টাত আপডেট আছে · কেটলগ {catalogue} · সূচী {index} · {read} পঢ়া হ'ল · {took}"
-
-#, rust-format
-msgid "{source} · {change} · {records} records · {size}"
-msgstr "{source} · {change} · {records} টা প্ৰবিষ্ট · {size}"
-
-msgid "First release: browsing and search over apk repositories and flatpak remotes, install, remove and update through a polkit-authorized helper, an updates page, and a choice of source per application."
-msgstr "প্ৰথম সংস্কৰণ: apk ভঁৰাল আৰু flatpak ৰিম’টসমূহত ব্ৰাউজ কৰা আৰু সন্ধান, polkit-অনুমোদিত সহায়কৰে সংস্থাপন, আঁতৰোৱা আৰু উন্নয়ন, এটা উন্নয়ন পৃষ্ঠা, আৰু প্ৰতিটো অনুপ্ৰয়োগৰ বাবে উৎসৰ বাছনি।"
+"প্ৰথম সংস্কৰণ: apk ভঁৰাল আৰু flatpak ৰিম’টসমূহত ব্ৰাউজ কৰা আৰু সন্ধান, polkit-"
+"অনুমোদিত সহায়কৰে সংস্থাপন, আঁতৰোৱা আৰু উন্নয়ন, এটা উন্নয়ন পৃষ্ঠা, আৰু প্ৰতিটো অনুপ্ৰয়োগৰ "
+"বাবে উৎসৰ বাছনি।"

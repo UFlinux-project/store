@@ -15,6 +15,16 @@ msgstr ""
 msgid "Reading Flatpak sources"
 msgstr "កំពុងអានការយោង Flatpak"
 
+msgid "1 update is available"
+msgstr "មានបច្ចុប្បន្នភាព 1 ដែលអាចប្រើបាន"
+
+msgid "{count} update is available"
+msgid_plural "{count} updates are available"
+msgstr[0] "មានបច្ចុប្បន្នភាព {count} ដែលអាចប្រើបាន"
+
+msgid "Software updates"
+msgstr "បច្ចុប្បន្នភាពកម្មវិធី"
+
 msgid "Building the search index"
 msgstr "កំពុងបង្កើតសន្ទស្សន៍ស្វែងរក"
 
@@ -65,8 +75,7 @@ msgid ""
 "The store's refresh helper stopped before it finished. Its own output says "
 "what it was fetching."
 msgstr ""
-"ម៉ាស៊ីនជំនួយផ្ទុកឡើងវិញរបស់ Store បានឈប់មុននឹងបញ្ចប់។ "
-"លទ្ធផលបញ្ចេញរបស់វាបង្ហាញថាវាកំពុងទាញយកអ្វី។"
+"ម៉ាស៊ីនជំនួយផ្ទុកឡើងវិញរបស់ Store បានឈប់មុននឹងបញ្ចប់។ លទ្ធផលបញ្ចេញរបស់វាបង្ហាញថាវាកំពុងទាញយកអ្វី។"
 
 msgid "Nothing happened."
 msgstr "គ្មានអ្វីកើតឡើងទេ។"
@@ -75,8 +84,8 @@ msgid "The answer could not be written."
 msgstr "មិនអាចសរសេរចម្លើយបានទេ។"
 
 msgid ""
-"The store's system service has to be activated as root, because none of what"
-" it does can be done without."
+"The store's system service has to be activated as root, because none of what "
+"it does can be done without."
 msgstr ""
 "សេវាប្រព័ន្ធរបស់ Store ត្រូវធ្វើសកម្មភាពជា root ព្រោះគ្មានអ្វីដែលវាធ្វើ "
 "អាចធ្វើបានដោយគ្មានសិទ្ធិនោះទេ។"
@@ -93,39 +102,112 @@ msgstr "សំណើឯកសារដំឡើងមិនត្រឹមត្
 msgid "The Flatpak reference changed after review."
 msgstr "ការយោង Flatpak បានផ្លាស់ប្តូរបន្ទាប់ពីការពិនិត្យ។"
 
+msgid "creating private package directory"
+msgstr "បង្កើតថតកញ្ចប់ឯកជន"
+
+msgid "The package changed after review."
+msgstr "កញ្ចប់បានផ្លាស់ប្តូរបន្ទាប់ពីពិនិត្យ។"
+
 msgid "Alpine could not verify the package signature."
 msgstr "Alpine មិនអាចផ្ទៀងផ្ទាត់ហត្ថលេខាកញ្ចប់បានទេ។"
 
 msgid ""
 "The bus would not say who is asking, so the refresh cannot run as anybody."
 msgstr ""
-"bus មិនប្រាប់ថាអ្នកណាជាអ្នកស្នើ "
-"ដូច្នេះការធ្វើបច្ចុប្បន្នភាពមិនអាចដំណើរការក្នុងនាមអ្នកណាបានទេ។"
+"bus មិនប្រាប់ថាអ្នកណាជាអ្នកស្នើ ដូច្នេះការធ្វើបច្ចុប្បន្នភាពមិនអាចដំណើរការក្នុងនាមអ្នកណាបានទេ។"
 
 msgid "The store's worker stopped while the job was running."
 msgstr "ដំណើរការការងាររបស់ Store បានឈប់ខណៈដែលកិច្ចការកំពុងដំណើរការ។"
 
-#, rust-format
+msgid "Choose a valid Type 2 AppImage."
+msgstr "ជ្រើសរើស AppImage ប្រភេទ 2 ដែលត្រឹមត្រូវ។"
+
+msgid "This AppImage is built for a different architecture."
+msgstr "AppImage នេះត្រូវបានបង្កើតសម្រាប់ស្ថាបត្យកម្មផ្សេង។"
+
+msgid "reading AppImage size"
+msgstr "អានទំហំ AppImage"
+
+msgid "reading AppImage header"
+msgstr "អានក្បាល AppImage"
+
+msgid "creating AppImage directory"
+msgstr "បង្កើតថត AppImage"
+
+msgid "creating AppImage review directory"
+msgstr "បង្កើតថតពិនិត្យ AppImage"
+
+msgid "reading AppImage contents"
+msgstr "អានខ្លឹមសារ AppImage"
+
+msgid "This AppImage has no AppRun entry point."
+msgstr "AppImage នេះគ្មានចំណុចបញ្ចូល AppRun ទេ។"
+
+msgid "installing AppImage"
+msgstr "កំពុងដំឡើង AppImage"
+
+msgid "removing AppImage"
+msgstr "កំពុងលុប AppImage"
+
+msgid "finding AppImage"
+msgstr "កំពុងរក AppImage"
+
+msgid "starting AppImage"
+msgstr "កំពុងចាប់ផ្តើម AppImage"
+
+msgid "reading AppImage output"
+msgstr "អានលទ្ធផល AppImage"
+
+msgid "running AppImage"
+msgstr "កំពុងដំណើរការ AppImage"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage បានចាកចេញដោយកំហុស។"
+
+msgid ""
+"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming "
+"one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage "
+"files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+msgstr ""
+"ការប្រើប្រាស់: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"បើកហាងកម្មវិធី។ អត្តសញ្ញាណសមាសភាគ ឬតំណ appstream:// ដែលដាក់ឈ្មោះមួយ បើក\n"
+"ទំព័រកម្មវិធីនោះ។ បើកឯកសារ ‎.apk ‎.flatpakref ‎.flatpak ឬ ‎.AppImage\n"
+"ដើម្បីពិនិត្យសម្រាប់ដំឡើង។\n"
+"\n"
+"ជម្រើស៖\n"
+"  -h, --help           បង្ហាញជំនួយនេះ\n"
+"  -V, --version        បង្ហាញកំណែ\n"
+"      --show ID        បើកទំព័រកម្មវិធីមួយ\n"
+"      --install ID     បើកទំព័រនោះ និងដំឡើងកម្មវិធី\n"
+
+msgid "An installed AppImage ID is required."
+msgstr "ត្រូវការ ID របស់ AppImage ដែលបានដំឡើង"
+
 msgid "This store shows one application at a time, so {list} was left closed."
 msgstr "ហាងនេះបង្ហាញកម្មវិធីម្ដងមួយ ដូច្នេះ {list} ត្រូវបានទុកឱ្យបិទ។"
 
-#, rust-format
 msgid "{word} is not an option this store has; --help lists the ones it does."
 msgstr "{word} មិនមែនជាជម្រើសដែលហាងនេះមានទេ; --help បញ្ជីជម្រើសដែលមាន។"
 
-#, rust-format
 msgid ""
 "{flag} names an application and needs one after it, as in {flag} "
 "org.gimp.GIMP."
-msgstr ""
-"{flag} ដាក់ឈ្មោះកម្មវិធី ហើយត្រូវការឈ្មោះបន្ទាប់ពីវា ដូចជា {flag} "
-"org.gimp.GIMP។"
+msgstr "{flag} ដាក់ឈ្មោះកម្មវិធី ហើយត្រូវការឈ្មោះបន្ទាប់ពីវា ដូចជា {flag} org.gimp.GIMP។"
 
-#, rust-format
 msgid "the server answered {status}"
 msgstr "ម៉ាស៊ីនបម្រើបានឆ្លើយ {status}"
 
-#, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "បានប្រាប់ {type} ជំនួសការផ្ញារូបភាព"
 
@@ -141,7 +223,6 @@ msgstr "កំពុងសរសេររូបភាព"
 msgid "publishing artwork"
 msgstr "កំពុងបញ្ចេញរូបភាព"
 
-#, rust-format
 msgid "Estimated download including dependencies: {size}"
 msgstr "ទំហំទាញយកប៉ាន់ស្មាន រួមទាំងភាពអាស្រ័យ: {size}"
 
@@ -151,11 +232,9 @@ msgstr "ភារកិច្ច"
 msgid "Loading catalogue"
 msgstr "កំពុងផ្ទុកកាតាឡុក"
 
-#, rust-format
 msgid "Tasks · {title} · {percent}%"
 msgstr "កិច្ចការ · {title} · {percent}%"
 
-#, rust-format
 msgid "Tasks · {title}"
 msgstr "កិច្ចការ · {title}"
 
@@ -255,6 +334,9 @@ msgstr "ដំឡើងពីឯកសារ"
 msgid "Review"
 msgstr "ពិនិត្យឡើងវិញ"
 
+msgid "Alpine packages, Flatpaks and AppImages"
+msgstr "កញ្ចប់ Alpine, Flatpak និង AppImage"
+
 msgid "This AppStream link does not identify an application."
 msgstr "តំណ AppStream នេះមិនបានកំណត់អត្តសញ្ញាណកម្មវិធីទេ។"
 
@@ -271,13 +353,15 @@ msgstr "មិនអាចបើកឯក"
 msgid "Close"
 msgstr "បិទ"
 
-#, rust-format
 msgid "Install {name}?"
 msgstr "ដំឡើង {name}?"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cancel"
 msgstr "បោះបង់"
+
+msgid "Install for This User"
+msgstr "ដំឡើងសម្រាប់អ្នកប្រើនេះ"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Install"
@@ -288,24 +372,18 @@ msgstr "កញ្ចប់មិនទាន់បានផ្ទៀងផ្ទ
 
 msgid ""
 "Alpine could not verify this signature. Installing gives the package system "
-"access. Continue only if you trust its origin. Any dependencies must already"
-" be installed."
+"access. Continue only if you trust its origin. Any dependencies must already "
+"be installed."
 msgstr ""
-"Alpine មិនអាចផ្ទៀងផ្ទាត់ហត្ថលេខានេះបានទេ។ "
-"ការដំឡើងផ្តល់សិទ្ធិចូលប្រព័ន្ធកញ្ចប់។ "
-"បន្តតែប្រសិនបើអ្នកទុកចិត្តប្រភពដើមរបស់វា។ "
-"ការពឹងផ្អែកណាមួយត្រូវតែបានដំឡើងរួចហើយ។"
+"Alpine មិនអាចផ្ទៀងផ្ទាត់ហត្ថលេខានេះបានទេ។ ការដំឡើងផ្តល់សិទ្ធិចូលប្រព័ន្ធកញ្ចប់។ "
+"បន្តតែប្រសិនបើអ្នកទុកចិត្តប្រភពដើមរបស់វា។ ការពឹងផ្អែកណាមួយត្រូវតែបានដំឡើងរួចហើយ។"
 
 msgid "Install Unverified Package"
 msgstr "ដំឡើងកញ្ចប់ដែលមិនទាន់ផ្ទៀងផ្ទាត់"
 
-msgid ""
-"Another change is running. Try opening the file again when it finishes."
-msgstr ""
-"ការផ្លាស់ប្តូរមួយផ្សេងទៀតកំពុងដំណើរការ។ "
-"សូមព្យាយាមបើកឯកសារឡើងវិញនៅពេលវាបញ្ចប់។"
+msgid "Another change is running. Try opening the file again when it finishes."
+msgstr "ការផ្លាស់ប្តូរមួយផ្សេងទៀតកំពុងដំណើរការ។ សូមព្យាយាមបើកឯកសារឡើងវិញនៅពេលវាបញ្ចប់។"
 
-#, rust-format
 msgid "Installing {name}"
 msgstr "កំពុងដំឡើង {name}"
 
@@ -313,7 +391,6 @@ msgstr "កំពុងដំឡើង {name}"
 msgid "Installing"
 msgstr "កំពុងដំឡើង"
 
-#, rust-format
 msgid "{name} installed"
 msgstr "{name} បានដំឡើងរួចហើយ"
 
@@ -323,17 +400,37 @@ msgstr "កំពុងធ្វើឱ្យកម្មវិធីដែលប
 msgid "Finishing…"
 msgstr "កំពុងបញ្ចប់…"
 
+msgid ""
+"\n"
+"\n"
+"The install may also add this runtime repository:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"ការដំឡើងអាចបន្ថែមឃ្លាំងបរិស្ថានដំណើរការនេះដែរ:\n"
+"{runtime}"
+
+msgid ""
+"\n"
+"\n"
+"The runtime repository could not be reviewed:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"មិនអាចពិនិត្យឃ្លាំងបរិស្ថានដំណើរការបានទេ:\n"
+"{runtime}"
+
 msgid "creating APK review directory"
 msgstr "កំពុងបង្កើតថតពិនិត្យ APK"
 
 msgid "reading Alpine architecture"
 msgstr "កំពុងអានស្ថាបត្យកម្មរបស់ Alpine"
 
-#, rust-format
 msgid "This APK is built for {architecture}."
 msgstr "APK នេះត្រូវបានសង់សម្រាប់ {architecture}។"
 
-#, rust-format
 msgid ""
 "Alpine package {version} ({architecture})\n"
 "Install for all users\n"
@@ -345,7 +442,6 @@ msgstr ""
 "\n"
 "{summary}"
 
-#, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
 "Install {location}\n"
@@ -359,29 +455,39 @@ msgstr ""
 "ការដំឡើងអាចបន្ថែមឃ្លាំងនេះ:\n"
 "{url}"
 
-#, rust-format
-msgid ""
-"\n"
-"\n"
-"The install may also add this runtime repository:\n"
-"{runtime}"
-msgstr ""
-"\n"
-"\n"
-"ការដំឡើងអាចបន្ថែមឃ្លាំងបរិស្ថានដំណើរការនេះដែរ:\n"
-"{runtime}"
+msgid "creating Flatpak review directory"
+msgstr "កំពុងបង្កើតថតពិនិត្យ Flatpak"
 
-#, rust-format
+msgid ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"Install {location}"
+msgstr ""
+"កញ្ចប់ Flatpak {id}\n"
+"សាខា {branch} ({architecture})\n"
+"ដំឡើង {location}"
+
 msgid ""
 "\n"
 "\n"
-"The runtime repository could not be reviewed:\n"
-"{runtime}"
+"The install may add this repository:\n"
+"{url}"
 msgstr ""
 "\n"
 "\n"
-"មិនអាចពិនិត្យឃ្លាំងបរិស្ថានដំណើរការបានទេ:\n"
-"{runtime}"
+"ការដំឡើងអាចបន្ថែមកន្លែងផ្ទុកនេះ:\n"
+"{url}"
+
+msgid ""
+"AppImage for {architecture} · {size}\n"
+"Install for this user"
+msgstr ""
+"AppImage សម្រាប់ {architecture} · {size}\n"
+"ដំឡើងសម្រាប់អ្នកប្រើនេះ"
+
+msgid ""
+"Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
+msgstr "ជ្រើសរើសកញ្ចប់ Alpine, ការយោង ឬកញ្ចប់ Flatpak, ឬ AppImage."
 
 msgid "Toggle Sidebar"
 msgstr "បើក/ប"
@@ -420,7 +526,6 @@ msgstr "ឃ្លាំងប្រភពមួយចំនួនមិនអា
 msgid "Retry"
 msgstr "ការព្យាយាមឡើងវិញ"
 
-#, rust-format
 msgid ""
 "The preferences file could not be read, so the defaults are in use: {reason}"
 msgstr "មិនអាចអានឯកសារចំណូលចិត្តបានទេ ដូច្នេះកំពុងប្រើតម្លៃលំនាំដើម: {reason}"
@@ -432,7 +537,6 @@ msgid ""
 "This app is already installed or unavailable from the configured sources."
 msgstr "កម្មវិធីនេះត្រូវបានដំឡើងរួចហើយ ឬមិនអាចរកបានពីប្រភពដែលបានកំណត់។"
 
-#, rust-format
 msgid "No application named {name} is known to this catalogue."
 msgstr "កាតាឡុកនេះមិនស្គាល់កម្មវិធីឈ្មោះ {name} ទេ។"
 
@@ -464,14 +568,11 @@ msgid "Search Results"
 msgstr "លទ្ធផលនៃការស្វែងរក"
 
 # Matched against installed GNOME translation catalogs.
-#, rust-format
 msgid "Remove {name}?"
 msgstr "ដកចេញ {name}?"
 
-#, rust-format
 msgid "Remove {name} from {source}? Other installed copies will be kept."
-msgstr ""
-"ដក {name} ចេញពី {source}? ច្បាប់ចម្លងដែលបានដំឡើងផ្សេងទៀតនឹងត្រូវរក្សាទុក។"
+msgstr "ដក {name} ចេញពី {source}? ច្បាប់ចម្លងដែលបានដំឡើងផ្សេងទៀតនឹងត្រូវរក្សាទុក។"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Remove"
@@ -486,23 +587,19 @@ msgstr "បន្ថែមប្រភព Flatpak នេះទៅគណនីអ
 msgid "Updating everything"
 msgstr "កំពុងធ្វើបច្ចុប្បន្នភាពទាំងអស់"
 
-#, rust-format
 msgid "Packages: {reason}"
 msgstr "កញ្ចប់: {reason}"
 
-#, rust-format
 msgid "System Flatpak: {reason}"
 msgstr "Flatpak របស់ប្រព័ន្ធ: {reason}"
 
 msgid "no flatpak applications to update"
 msgstr "គ្មានកម្មវិធី flatpak ត្រូវធ្វើបច្ចុប្បន្នភាព"
 
-#, rust-format
 msgid "{count} flatpak application updated"
 msgid_plural "{count} flatpak applications updated"
 msgstr[0] "បានធ្វើបច្ចុប្បន្នភាពកម្មវិធី flatpak ចំនួន {count}"
 
-#, rust-format
 msgid "flatpak: {reason}"
 msgstr "flatpak: {reason}"
 
@@ -512,31 +609,24 @@ msgstr "មានអ្វីផ្សេងទៀតកំពុងដំណើ
 msgid "Refreshing the catalogue"
 msgstr "កំពុងធ្វើឱ្យកាតាឡុកស្រស់"
 
-#, rust-format
 msgid "Adding {url}"
 msgstr "កំពុងបន្ថែម {url}"
 
-#, rust-format
 msgid "{words} · refresh the catalogue to see what it offers"
 msgstr "{words} · សូមផ្ទុកកាតាឡុកឡើងវិញ ដើម្បីមើលអ្វីដែលវាផ្ដល់"
 
-#, rust-format
 msgid "{url} added to your own installation"
 msgstr "បានបន្ថែម {url} ទៅក្នុងការដំឡើងផ្ទាល់ខ្លួនរបស់អ្នក"
 
-#, rust-format
 msgid "Removing {name}"
 msgstr "កំពុងដក {name} ចេញ"
 
-#, rust-format
 msgid "{name} removed from your own installation"
 msgstr "បានដក {name} ចេញពីការដំឡើងផ្ទាល់ខ្លួនរបស់អ្នក"
 
-#, rust-format
 msgid "Enabling {url}"
 msgstr "កំពុងបើក {url}"
 
-#, rust-format
 msgid "Disabling {url}"
 msgstr "កំពុងបិទ {url}"
 
@@ -549,15 +639,14 @@ msgstr "បានចម្លងតំណ"
 msgid "No launcher was found for this Alpine package."
 msgstr "មិនបានរកឃើញឧបករណ៍ដំណើរការសម្រាប់កញ្ចប់ Alpine នេះទេ។"
 
-#, rust-format
 msgid ""
-"{apps} apps · {packages} packages · {installed} installed · {updates} updates\n"
+"{apps} apps · {packages} packages · {installed} installed · {updates} "
+"updates\n"
 "{size} on disk"
 msgstr ""
 "កម្មវិធី {apps} · កញ្ចប់ {packages} · បានដំឡើង {installed} · បច្ចុប្បន្នភាព {updates}\n"
 "លើថាស {size}"
 
-#, rust-format
 msgid "Catalog updated {date} at {time}"
 msgstr "កាតាឡុកត្រូវបានធ្វើបច្ចុប្បន្នភាព {date} នៅ {time}"
 
@@ -603,52 +692,43 @@ msgstr "ការធ្វើបច្ចុប្បន្នភាព"
 msgid "Removing"
 msgstr "កំពុងយកចេញ"
 
-#, rust-format
 msgid "Installing {name} for this user only"
 msgstr "កំពុងដំឡើង {name} សម្រាប់តែអ្នកប្រើនេះ"
 
-#, rust-format
 msgid "Updating {name}"
 msgstr "កំពុងធ្វើបច្ចុប្បន្នភាព {name}"
 
-#, rust-format
 msgid "Updating {name} for this user only"
 msgstr "កំពុងធ្វើបច្ចុប្បន្នភាព {name} សម្រាប់តែអ្នកប្រើនេះ"
 
-#, rust-format
 msgid "Removing {name} for this user only"
 msgstr "កំពុងយក {name} ចេញសម្រាប់តែអ្នកប្រើនេះ"
 
-#, rust-format
 msgid "{name} installed for this user only"
 msgstr "បានដំឡើង {name} សម្រាប់តែអ្នកប្រើនេះ"
 
-#, rust-format
 msgid "{name} updated"
 msgstr "បានធ្វើបច្ចុប្បន្នភាព {name}"
 
-#, rust-format
 msgid "{name} updated for this user only"
 msgstr "បានធ្វើបច្ចុប្បន្នភាព {name} សម្រាប់តែអ្នកប្រើនេះ"
 
-#, rust-format
 msgid "{name} removed"
 msgstr "បានយក {name} ចេញ"
 
-#, rust-format
 msgid "{name} removed for this user only"
 msgstr "បានយក {name} ចេញសម្រាប់តែអ្នកប្រើនេះ"
 
-#, rust-format
 msgid "The catalogue could not be updated. {reason}"
 msgstr "មិនអាចធ្វើបច្ចុប្បន្នភាពកាតាឡុកបានទេ។ {reason}"
+
+msgid "AppImage Could Not Be Opened"
+msgstr "មិនអាចបើក AppImage"
 
 msgid ""
 "One place for applications and system tools, whether they come from apk "
 "repositories or from flatpak."
-msgstr ""
-"កន្លែងតែមួយសម្រាប់កម្មវិធី និងឧបករណ៍ប្រព័ន្ធ មិនថាពួកវាមកពីឃ្លាំង apk ឬពី "
-"flatpak ទេ។"
+msgstr "កន្លែងតែមួយសម្រាប់កម្មវិធី និងឧបករណ៍ប្រព័ន្ធ មិនថាពួកវាមកពីឃ្លាំង apk ឬពី flatpak ទេ។"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Application"
@@ -758,6 +838,9 @@ msgstr "គ្មានកម្មវិធីអាចប្រើបាន"
 msgid "Refresh the catalogue or check your repositories in Manage."
 msgstr "ធ្វើបច្ចុប្បន្នភាពកាតាឡុក ឬពិនិត្យឃ្លាំងរបស់អ្នកនៅក្នុងគ្រប់គ្រង។"
 
+msgid "AppImages"
+msgstr "AppImage"
+
 msgid "Nothing installed yet"
 msgstr "មិនទាន់មានអ្វីដំឡើងទេ"
 
@@ -765,6 +848,18 @@ msgid ""
 "Applications you install appear here, with the version that is on the "
 "machine."
 msgstr "កម្មវិធីដែលអ្នកដំឡើង បង្ហាញនៅទីនេះ ជាមួយកំណែដែលមាននៅលើម៉ាស៊ីន។"
+
+msgid "Could not start the AppImage."
+msgstr "មិនអាចចាប់ផ្តើម AppImage បានទេ។"
+
+msgid "Another change is running."
+msgstr "ការផ្លាស់ប្តូរមួយកំពុងដំណើរការ។"
+
+msgid "Removing AppImage"
+msgstr "ដកចេញ AppImage"
+
+msgid "AppImage removed"
+msgstr "បានដក AppImage ចេញ"
 
 msgid "No Results Found"
 msgstr "មិនបានរកឃើញលទ្ធផល"
@@ -791,22 +886,18 @@ msgstr "ត្រួតពិនិត្យបច្ចុប្បន្នភ
 msgid "Press the button below to build it."
 msgstr "ចុចប៊ូតុងខាងក្រោម ដើម្បីសង់វា។"
 
-#, rust-format
 msgid "{count} result"
 msgid_plural "{count} results"
 msgstr[0] "{count} លទ្ធផល"
 
-#, rust-format
 msgid "{count} installed app"
 msgid_plural "{count} installed apps"
 msgstr[0] "{count} កម្មវិធីដែលបានដំឡើង"
 
-#, rust-format
 msgid "{count} update"
 msgid_plural "{count} updates"
 msgstr[0] "{count} ការធ្វើបច្ចុប្បន្នភាព"
 
-#, rust-format
 msgid "Showing {shown} of {total}"
 msgstr "កំពុងបង្ហាញ {shown} ក្នុងចំណោម {total}"
 
@@ -841,9 +932,7 @@ msgid "Check for updates in the background"
 msgstr "ពិនិត្យមើលការធ្វើបច្ចុប្បន្នភាពនៅផ្ទៃខាងក្រោយ"
 
 msgid "At login, once you’re online. You can also refresh manually."
-msgstr ""
-"នៅពេលចូលប្រើ នៅពេលអ្នកភ្ជាប់អ៊ីនធឺណិតហើយ។ "
-"អ្នកក៏អាចធ្វើឱ្យស្រស់ឡើងវិញដោយដៃបានដែរ។"
+msgstr "នៅពេលចូលប្រើ នៅពេលអ្នកភ្ជាប់អ៊ីនធឺណិតហើយ។ អ្នកក៏អាចធ្វើឱ្យស្រស់ឡើងវិញដោយដៃបានដែរ។"
 
 msgid "Managed by UFlinux · enabled"
 msgstr "គ្រប់គ្រងដោយ UFlinux · បានបើក"
@@ -851,7 +940,6 @@ msgstr "គ្រប់គ្រងដោយ UFlinux · បានបើក"
 msgid "Managed by UFlinux · off"
 msgstr "គ្រប់គ្រងដោយ UFlinux · បានបិទ"
 
-#, rust-format
 msgid "{key} · {origin} · managed by the system"
 msgstr "{key} · {origin} · ត្រូវបានគ្រប់គ្រងដោយប្រព័ន្ធ"
 
@@ -886,29 +974,49 @@ msgstr "មិនមានការធ្វើបច្ចុប្បន្ន
 msgid "Nothing to update"
 msgstr "គ្មានអ្វីត្រូវធ្វើបច្ចុប្បន្នភាព"
 
-#, rust-format
 msgid "{updates} · {size} to download"
 msgstr "{updates} · {size} ត្រូវទាញយក"
 
-#, rust-format
 msgid "{base} · {sources} did not answer"
 msgstr "{base} · {sources} មិនបានឆ្លើយ"
 
-#, rust-format
+msgid "updated"
+msgstr "បានធ្វើបច្ចុប្បន្នភាព"
+
+msgid "unchanged"
+msgstr "មិនផ្លាស់ប្ដូរ"
+
+msgid "from cache"
+msgstr "ពីសម្ងំ"
+
+msgid "failed"
+msgstr "បានបរាជ័យ"
+
+msgid "skipped"
+msgstr "បានរំលង"
+
 msgid "{entries} entries · {updates} with an update · {size} read · {took}"
+msgstr "ការចូល {entries} · មានបច្ចុប្បន្នភាព {updates} · បានអាន {size} · {took}"
+
+msgid ""
+"{entries} entries · {applications} applications · {utilities} system tools · "
+"{components} flatpak components · {installed} installed · {updates} with an "
+"update · catalogue {catalogue} · index {index} · {read} read · {took}"
 msgstr ""
-"ការចូល {entries} · មានបច្ចុប្បន្នភាព {updates} · បានអាន {size} · {took}"
+"ការចូល {entries} · កម្មវិធី {applications} · ឧបករណ៍ប្រព័ន្ធ {utilities} · ធាតុ "
+"Flatpak {components} · បានដំឡើង {installed} · មានបច្ចុប្បន្នភាព {updates} · "
+"កាតាឡុក {catalogue} · សូចនាករ {index} · បានអាន {read} · {took}"
+
+msgid "{source} · {change} · {records} records · {size}"
+msgstr "{source} · {change} · ការចូល {records} · {size}"
 
 msgid "Refresh failed"
 msgstr "បរាជ័យក្នុងការធ្វើបច្ចុប្បន្នភាព"
 
-#, rust-format
 msgid ""
 "the refresh helper is not installed at {path}, so the catalogue cannot be "
 "rebuilt"
-msgstr ""
-"ម៉ាស៊ីនជំនួយផ្ទុកឡើងវិញមិនត្រូវបានដំឡើងនៅ {path} ទេ "
-"ដូច្នេះមិនអាចសង់កាតាឡុកឡើងវិញបានទេ"
+msgstr "ម៉ាស៊ីនជំនួយផ្ទុកឡើងវិញមិនត្រូវបានដំឡើងនៅ {path} ទេ ដូច្នេះមិនអាចសង់កាតាឡុកឡើងវិញបានទេ"
 
 msgid "starting the refresh helper"
 msgstr "កំពុងចាប់ផ្តើមម៉ាស៊ីនជំនួយផ្ទុកឡើងវិញ"
@@ -919,19 +1027,15 @@ msgstr "កំពុងអានរបាយការណ៍ផ្ទុកឡើ
 msgid "waiting for the refresh helper"
 msgstr "កំពុងរង់ចាំម៉ាស៊ីនជំនួយផ្ទុកឡើងវិញ"
 
-#, rust-format
 msgid "the refresh helper exited with {status}"
 msgstr "ម៉ាស៊ីនជំនួយផ្ទុកឡើងវិញបានចេញដោយ {status}"
 
-#, rust-format
 msgid "{error}; the first 200 bytes were: {bytes}"
 msgstr "{error}; បៃ ២០០ ដំបូងគឺ: {bytes}"
 
-#, rust-format
 msgid "version {version} · {size} to download · {origin}"
 msgstr "កំណែ {version} · ទំហំទាញយក {size} · {origin}"
 
-#, rust-format
 msgid ""
 "version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
 "add to the download."
@@ -939,12 +1043,10 @@ msgstr ""
 "កំណែ {version} · {size} សម្រាប់កម្មវិធី · {origin} · {scope}។ "
 "បរិស្ថានដំណើរការអាចបន្ថែមទំហំទាញយក។"
 
-#, rust-format
 msgid ""
 "version {installed} installed{installation} · {available} available · {size}"
 msgstr "កំណែ {installed} បានដំឡើង{installation} · មាន {available} · {size}"
 
-#, rust-format
 msgid "version {installed} installed{installation} · {size} on disk"
 msgstr "កំណែ {installed} បានដំឡើង{installation} · លើថាស {size}"
 
@@ -964,12 +1066,9 @@ msgstr "សម្រាប់តែអ្នកប្រើនេះ"
 msgid "Search applications"
 msgstr "ស្វែងរកកម្មវិធី"
 
-#, rust-format
 msgid ""
 "cannot reach the privileged helper ({reason}), so nothing can be installed"
-msgstr ""
-"មិនអាចទំនាក់ទំនងម៉ាស៊ីនជំនួយសិទ្ធិខ្ពស់បានទេ ({reason}) "
-"ដូច្នេះមិនអាចដំឡើងអ្វីទាំងអស់"
+msgstr "មិនអាចទំនាក់ទំនងម៉ាស៊ីនជំនួយសិទ្ធិខ្ពស់បានទេ ({reason}) ដូច្នេះមិនអាចដំឡើងអ្វីទាំងអស់"
 
 msgid "The system helper is unavailable."
 msgstr "root helper របស់ប្រព័ន្ធមិនអាចប្រើបានទេ។"
@@ -986,22 +1085,28 @@ msgstr "ម៉ាស៊ីនជំនួយមិនបានបញ្ជាក
 msgid "no system flatpak applications to update"
 msgstr "គ្មានកម្មវិធី flatpak របស់ប្រព័ន្ធ ត្រូវធ្វើបច្ចុប្បន្នភាព"
 
-#, rust-format
 msgid "{count} system flatpak application updated"
 msgid_plural "{count} system flatpak applications updated"
 msgstr[0] "បានធ្វើបច្ចុប្បន្នភាពកម្មវិធី flatpak របស់ប្រព័ន្ធ ចំនួន {count}"
 
-#, rust-format
 msgid ""
 "{bus} is not on the system bus: install uflinux-software-system to make "
 "changes"
-msgstr ""
-"{bus} មិនមានលើ bus របស់ប្រព័ន្ធទេ: សូមដំឡើង uflinux-software-system "
-"ដើម្បីកែប្រែ"
+msgstr "{bus} មិនមានលើ bus របស់ប្រព័ន្ធទេ: សូមដំឡើង uflinux-software-system ដើម្បីកែប្រែ"
 
 msgid "the authentication was declined, so nothing was changed"
-msgstr ""
-"ការផ្ទៀងផ្ទាត់អត្តសញ្ញាណត្រូវបានបដិសេធ ដូច្នេះគ្មានអ្វីត្រូវបានផ្លាស់ប្តូរទេ"
+msgstr "ការផ្ទៀងផ្ទាត់អត្តសញ្ញាណត្រូវបានបដិសេធ ដូច្នេះគ្មានអ្វីត្រូវបានផ្លាស់ប្តូរទេ"
+
+msgid "Catalogue unavailable"
+msgstr "កាតាឡុកមិនអាចប្រើបានទេ"
+
+msgid "{count} copy to update"
+msgid_plural "{count} copies to update"
+msgstr[0] "ច្បាប់ចម្លង {count} ដែលត្រូវធ្វើបច្ចុប្បន្នភាព"
+
+msgid "{count} installed copy"
+msgid_plural "{count} installed copies"
+msgstr[0] "ច្បាប់ចម្លងដែលបានដំឡើង {count}"
 
 msgid "running apk"
 msgstr "កំពុងដំណើរការ apk"
@@ -1014,6 +1119,9 @@ msgstr "កំពុងអានព័ត៌មានអំពីឯកសារ
 
 msgid "creating package snapshot"
 msgstr "កំពុងបង្កើតច្បាប់ចម្លងនៃកញ្ចប់"
+
+msgid "There is not enough space to stage this package."
+msgstr "គ្មានទីទំហំគ្រប់គ្រាន់ដើម្បីរៀបចំកញ្ចប់នេះទេ។"
 
 msgid "reading package bytes"
 msgstr "កំពុងអានបៃនៃកញ្ចប់"
@@ -1063,7 +1171,6 @@ msgstr "ប្រតិបត្តិការនេះមិនត្រូវ
 msgid "Another transaction is still running."
 msgstr "ប្រតិបត្តិការមួយទៀតកំពុងដំណើរការនៅឡើយ។"
 
-#, rust-format
 msgid "No such {what}."
 msgstr "មិនមាន {what} នេះទេ។"
 
@@ -1081,8 +1188,7 @@ msgid ""
 msgstr "ប្រភព Flatpak ផ្លូវការត្រូវបានបិទ ខ្វះខាត ឬមិនអាចផ្ទៀងផ្ទាត់បានទេ។"
 
 msgid ""
-"An app or runtime would come from a Flatpak source outside the official "
-"list."
+"An app or runtime would come from a Flatpak source outside the official list."
 msgstr "កម្មវិធី ឬ runtime នឹងមកពីប្រភព Flatpak ក្រៅបញ្ជីផ្លូវការ។"
 
 msgid "Unknown built-in Flatpak source."
@@ -1094,6 +1200,15 @@ msgstr "ប្រភព Flatpak ផ្ទាល់ខ្លួនត្រូវ
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "ការយោង Flatpak ប្រើ URL ឃ្លាំងដែលមិនត្រូវបានគាំទ្រ។"
+
+msgid "This Flatpak bundle is built for a different architecture."
+msgstr "កញ្ចប់ Flatpak នេះត្រូវបានសង់សម្រាប់ស្ថាបត្យកម្មផ្សេង។"
+
+msgid "The Flatpak bundle uses an unsupported repository URL."
+msgstr "កញ្ចប់ Flatpak នេះប្រើ URL កន្លែងផ្ទុកដែលមិនគាំទ្រ។"
+
+msgid "The Flatpak bundle has no application ID."
+msgstr "កញ្ចប់ Flatpak នេះគ្មាន ID កម្មវិធី។"
 
 msgid "software cache"
 msgstr "កាសកម្មវិធី"
@@ -1120,8 +1235,7 @@ msgid "Find, install and update applications"
 msgstr "ស្វែងរក ដំឡើង និងធ្វើបច្ចុប្បន្នភាពកម្មវិធី"
 
 msgid "app;store;install;update;upgrade;package;software;repository;"
-msgstr ""
-"កម្មវិធី;ហាង;ដំឡើង;ធ្វើបច្ចុប្បន្នភាព;ដំឡើងកម្រិត;កញ្ចប់;សូហ្វវែរ;ឃ្លាំង;"
+msgstr "កម្មវិធី;ហាង;ដំឡើង;ធ្វើបច្ចុប្បន្នភាព;ដំឡើងកម្រិត;កញ្ចប់;សូហ្វវែរ;ឃ្លាំង;"
 
 msgid "Install applications and the packages they need"
 msgstr "ដំឡើងកម្មវិធី និងកញ្ចប់ដែលពួកវាត្រូវការ"
@@ -1152,8 +1266,7 @@ msgstr "បន្ថែម បិទ ឬដកឃ្លាំងសូហ្វ�
 
 msgid ""
 "Authentication is required to change which repositories this machine uses"
-msgstr ""
-"ត្រូវការការផ្ទៀងផ្ទាត់អត្តសញ្ញាណ ដើម្បីផ្លាស់ប្តូរថាម៉ាស៊ីននេះប្រើឃ្លាំងណា"
+msgstr "ត្រូវការការផ្ទៀងផ្ទាត់អត្តសញ្ញាណ ដើម្បីផ្លាស់ប្តូរថាម៉ាស៊ីននេះប្រើឃ្លាំងណា"
 
 msgid "Install an Alpine package with an unverified signature"
 msgstr "ដំឡើងកញ្ចប់ Alpine ដែលមានហត្ថលេខាមិនបានផ្ទៀងផ្ទាត់"
@@ -1161,9 +1274,7 @@ msgstr "ដំឡើងកញ្ចប់ Alpine ដែលមានហត្ថ�
 msgid ""
 "Administrator authorization is required to install an unverified Alpine "
 "package"
-msgstr ""
-"ត្រូវការសិទ្ធិអនុញ្ញាតពីអ្នកគ្រប់គ្រង ដើម្បីដំឡើងកញ្ចប់ Alpine "
-"ដែលមិនបានផ្ទៀងផ្ទាត់"
+msgstr "ត្រូវការសិទ្ធិអនុញ្ញាតពីអ្នកគ្រប់គ្រង ដើម្បីដំឡើងកញ្ចប់ Alpine ដែលមិនបានផ្ទៀងផ្ទាត់"
 
 msgid "Find, install and update applications on UFlinux"
 msgstr "ស្វែងរក ដំឡើង និងធ្វើបច្ចុប្បន្នភាពកម្មវិធីនៅ UFlinux"
@@ -1171,13 +1282,11 @@ msgstr "ស្វែងរក ដំឡើង និងធ្វើបច្ច�
 msgid ""
 "One list of what can be put on this machine, whatever repository it comes "
 "from. An application offered by more than one source is one entry with a "
-"choice of where to take it, and the entry says which source it would use and"
-" why."
+"choice of where to take it, and the entry says which source it would use and "
+"why."
 msgstr ""
-"បញ្ជីមួយនៃអ្វីដែលអាចដាក់លើម៉ាស៊ីននេះ មិនថាវាមកពីឃ្លាំងណាទេ។ "
-"កម្មវិធីដែលផ្តល់ជូនដោយប្រភពច្រើនជាងមួយ "
-"គឺជាធាតុមួយដែលមានជម្រើសថាត្រូវយកវាទៅណា ហើយធាតុនោះបញ្ជាក់ថាវានឹងប្រើប្រភពណា "
-"និងហេតុអ្វី។"
+"បញ្ជីមួយនៃអ្វីដែលអាចដាក់លើម៉ាស៊ីននេះ មិនថាវាមកពីឃ្លាំងណាទេ។ កម្មវិធីដែលផ្តល់ជូនដោយប្រភពច្រើនជាងមួយ "
+"គឺជាធាតុមួយដែលមានជម្រើសថាត្រូវយកវាទៅណា ហើយធាតុនោះបញ្ជាក់ថាវានឹងប្រើប្រភពណា និងហេតុអ្វី។"
 
 msgid ""
 "The store answers appstream:// links. A link naming a component id, from a "
@@ -1186,35 +1295,31 @@ msgid ""
 "reference; an id this machine's catalogue does not know is answered by "
 "saying so, on the page you were already looking at."
 msgstr ""
-"ហាងឆេងឆ្លើយតបនឹងតំណ appstream://។ តំណដែលបញ្ជាក់ឈ្មោះ id របស់សមាសធាតុ "
-"មកពីគេហទំព័រ ឬមកពីកម្មវិធីផ្សេង នឹងបើកទំព័ររបស់កម្មវិធីនោះនៅទីនេះ "
-"ជំនួសឱ្យការបញ្ជូនវាទៅកាន់កម្មវិធីរុករក "
-"ហើយបន្ទាត់បញ្ជាក៏ទទួលបានឯកសារយោងដូចគ្នា។ id "
-"ដែលកាតាឡុករបស់ម៉ាស៊ីននេះមិនស្គាល់ ត្រូវបានឆ្លើយតបដោយប្រាប់ដូច្នេះ "
-"នៅលើទំព័រដែលអ្នកកំពុងមើលរួចហើយ។"
+"ហាងឆេងឆ្លើយតបនឹងតំណ appstream://។ តំណដែលបញ្ជាក់ឈ្មោះ id របស់សមាសធាតុ មកពីគេហទំព័រ "
+"ឬមកពីកម្មវិធីផ្សេង នឹងបើកទំព័ររបស់កម្មវិធីនោះនៅទីនេះ ជំនួសឱ្យការបញ្ជូនវាទៅកាន់កម្មវិធីរុករក "
+"ហើយបន្ទាត់បញ្ជាក៏ទទួលបានឯកសារយោងដូចគ្នា។ id ដែលកាតាឡុករបស់ម៉ាស៊ីននេះមិនស្គាល់ "
+"ត្រូវបានឆ្លើយតបដោយប្រាប់ដូច្នេះ នៅលើទំព័រដែលអ្នកកំពុងមើលរួចហើយ។"
 
 msgid ""
 "Search over the apk repositories in /etc/apk/repositories and over the "
 "configured flatpak remotes, with results as you type"
 msgstr ""
-"ស្វែងរកនៅលើឃ្លាំង apk ក្នុង /etc/apk/repositories និងនៅលើរីម៉ូត flatpak "
-"ដែលបានកំណត់ ដោយមានលទ្ធផលនៅពេលអ្នកវាយ"
+"ស្វែងរកនៅលើឃ្លាំង apk ក្នុង /etc/apk/repositories និងនៅលើរីម៉ូត flatpak ដែលបានកំណត់ "
+"ដោយមានលទ្ធផលនៅពេលអ្នកវាយ"
 
 msgid ""
 "Install, remove and update apk and machine-wide flatpaks through a root "
 "helper that is asked for authorisation per operation"
 msgstr ""
-"ដំឡើង ដកចេញ និងធ្វើបច្ចុប្បន្នភាព apk និង flatpaks ទូទាំងម៉ាស៊ីន តាមរយៈ root"
-" helper ដែលត្រូវបានស្នើសុំការអនុញ្ញាតសម្រាប់ប្រតិបត្តិការនីមួយៗ"
+"ដំឡើង ដកចេញ និងធ្វើបច្ចុប្បន្នភាព apk និង flatpaks ទូទាំងម៉ាស៊ីន តាមរយៈ root helper "
+"ដែលត្រូវបានស្នើសុំការអនុញ្ញាតសម្រាប់ប្រតិបត្តិការនីមួយៗ"
 
 msgid ""
-"A flatpak application can instead be installed for the current user only, in"
-" that user's own installation, with no authorisation asked for"
+"A flatpak application can instead be installed for the current user only, in "
+"that user's own installation, with no authorisation asked for"
 msgstr ""
-"ជំនួសវិញ កម្មវិធី flatpak "
-"អាចត្រូវបានដំឡើងសម្រាប់អ្នកប្រើប្រាស់បច្ចុប្បន្នតែម្នាក់ប៉ុណ្ណោះ "
-"នៅក្នុងការដំឡើងផ្ទាល់ខ្លួនរបស់អ្នកប្រើប្រាស់នោះ "
-"ដោយមិនមានការស្នើសុំការអនុញ្ញាតឡើយ"
+"ជំនួសវិញ កម្មវិធី flatpak អាចត្រូវបានដំឡើងសម្រាប់អ្នកប្រើប្រាស់បច្ចុប្បន្នតែម្នាក់ប៉ុណ្ណោះ "
+"នៅក្នុងការដំឡើងផ្ទាល់ខ្លួនរបស់អ្នកប្រើប្រាស់នោះ ដោយមិនមានការស្នើសុំការអនុញ្ញាតឡើយ"
 
 msgid "An updates page listing what has a newer version and where from"
 msgstr "ទំព័រធ្វើបច្ចុប្បន្នភាព ដែលរាយបញ្ជីអ្វីដែលមានកំណែថ្មីជាង និងមកពីណា"
@@ -1228,8 +1333,8 @@ msgid ""
 "System tools and libraries kept out of the way, since neither is a thing a "
 "person picks"
 msgstr ""
-"ឧបករណ៍ និងបណ្ណាល័យប្រព័ន្ធត្រូវរក្សាឱ្យនៅឆ្ងាយពីផ្លូវ "
-"ព្រោះទាំងពីរមិនមែនជាវត្ថុដែលមនុស្សជ្រើសរើសទេ ⟦1⟧"
+"ឧបករណ៍ និងបណ្ណាល័យប្រព័ន្ធត្រូវរក្សាឱ្យនៅឆ្ងាយពីផ្លូវ ព្រោះទាំងពីរមិនមែនជាវត្ថុដែលមនុស្សជ្រើសរើសទេ "
+"⟦1⟧"
 
 msgid "app store"
 msgstr "ហាងកម្មវិធី"
@@ -1246,180 +1351,11 @@ msgstr "កញ្ចប់"
 msgid "repositories"
 msgstr "ឃ្លាំង"
 
-msgid "creating private package directory"
-msgstr "បង្កើតថតកញ្ចប់ឯកជន"
-
-msgid "The package changed after review."
-msgstr "កញ្ចប់បានផ្លាស់ប្តូរបន្ទាប់ពីពិនិត្យ។"
-
-msgid "Choose a valid Type 2 AppImage."
-msgstr "ជ្រើសរើស AppImage ប្រភេទ 2 ដែលត្រឹមត្រូវ។"
-
-msgid "This AppImage is built for a different architecture."
-msgstr "AppImage នេះត្រូវបានបង្កើតសម្រាប់ស្ថាបត្យកម្មផ្សេង។"
-
-msgid "reading AppImage size"
-msgstr "អានទំហំ AppImage"
-
-msgid "reading AppImage header"
-msgstr "អានក្បាល AppImage"
-
-msgid "creating AppImage directory"
-msgstr "បង្កើតថត AppImage"
-
-msgid "creating AppImage review directory"
-msgstr "បង្កើតថតពិនិត្យ AppImage"
-
-msgid "reading AppImage contents"
-msgstr "អានខ្លឹមសារ AppImage"
-
-msgid "This AppImage has no AppRun entry point."
-msgstr "AppImage នេះគ្មានចំណុចបញ្ចូល AppRun ទេ។"
-
-msgid "installing AppImage"
-msgstr "កំពុងដំឡើង AppImage"
-
-msgid "removing AppImage"
-msgstr "កំពុងលុប AppImage"
-
-msgid "finding AppImage"
-msgstr "កំពុងរក AppImage"
-
-msgid "starting AppImage"
-msgstr "កំពុងចាប់ផ្តើម AppImage"
-
-msgid "reading AppImage output"
-msgstr "អានលទ្ធផល AppImage"
-
-msgid "running AppImage"
-msgstr "កំពុងដំណើរការ AppImage"
-
-msgid "The AppImage exited with an error."
-msgstr "AppImage បានចាកចេញដោយកំហុស។"
-
 msgid ""
-"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
-"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
-"to review them for installation.\n"
-"\n"
-"Options:\n"
-"  -h, --help           Show this help\n"
-"  -V, --version        Show the version\n"
-"      --show ID        Open the page of one application\n"
-"      --install ID     Open that page and install the application\n"
+"First release: browsing and search over apk repositories and flatpak "
+"remotes, install, remove and update through a polkit-authorized helper, an "
+"updates page, and a choice of source per application."
 msgstr ""
-"ការប្រើប្រាស់: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"បើកហាងកម្មវិធី។ អត្តសញ្ញាណសមាសភាគ ឬតំណ appstream:// ដែលដាក់ឈ្មោះមួយ បើក\n"
-"ទំព័រកម្មវិធីនោះ។ បើកឯកសារ ‎.apk ‎.flatpakref ‎.flatpak ឬ ‎.AppImage\n"
-"ដើម្បីពិនិត្យសម្រាប់ដំឡើង។\n"
-"\n"
-"ជម្រើស៖\n"
-"  -h, --help           បង្ហាញជំនួយនេះ\n"
-"  -V, --version        បង្ហាញកំណែ\n"
-"      --show ID        បើកទំព័រកម្មវិធីមួយ\n"
-"      --install ID     បើកទំព័រនោះ និងដំឡើងកម្មវិធី\n"
-
-msgid "An installed AppImage ID is required."
-msgstr "ត្រូវការ ID របស់ AppImage ដែលបានដំឡើង"
-
-msgid "Alpine packages, Flatpaks and AppImages"
-msgstr "កញ្ចប់ Alpine, Flatpak និង AppImage"
-
-msgid "Install for This User"
-msgstr "ដំឡើងសម្រាប់អ្នកប្រើនេះ"
-
-msgid "creating Flatpak review directory"
-msgstr "កំពុងបង្កើតថតពិនិត្យ Flatpak"
-
-#, rust-format
-msgid ""
-"Flatpak bundle {id}\n"
-"Branch {branch} ({architecture})\n"
-"Install {location}"
-msgstr ""
-"កញ្ចប់ Flatpak {id}\n"
-"សាខា {branch} ({architecture})\n"
-"ដំឡើង {location}"
-
-#, rust-format
-msgid ""
-"\n"
-"\n"
-"The install may add this repository:\n"
-"{url}"
-msgstr ""
-"\n"
-"\n"
-"ការដំឡើងអាចបន្ថែមកន្លែងផ្ទុកនេះ:\n"
-"{url}"
-
-#, rust-format
-msgid ""
-"AppImage for {architecture} · {size}\n"
-"Install for this user"
-msgstr ""
-"AppImage សម្រាប់ {architecture} · {size}\n"
-"ដំឡើងសម្រាប់អ្នកប្រើនេះ"
-
-msgid ""
-"Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
-msgstr "ជ្រើសរើសកញ្ចប់ Alpine, ការយោង ឬកញ្ចប់ Flatpak, ឬ AppImage."
-
-msgid "AppImage Could Not Be Opened"
-msgstr "មិនអាចបើក AppImage"
-
-msgid "AppImages"
-msgstr "AppImage"
-
-msgid "Could not start the AppImage."
-msgstr "មិនអាចចាប់ផ្តើម AppImage បានទេ។"
-
-msgid "Another change is running."
-msgstr "ការផ្លាស់ប្តូរមួយកំពុងដំណើរការ។"
-
-msgid "Removing AppImage"
-msgstr "ដកចេញ AppImage"
-
-msgid "AppImage removed"
-msgstr "បានដក AppImage ចេញ"
-
-msgid "There is not enough space to stage this package."
-msgstr "គ្មានទីទំហំគ្រប់គ្រាន់ដើម្បីរៀបចំកញ្ចប់នេះទេ។"
-
-msgid "This Flatpak bundle is built for a different architecture."
-msgstr "កញ្ចប់ Flatpak នេះត្រូវបានសង់សម្រាប់ស្ថាបត្យកម្មផ្សេង។"
-
-msgid "The Flatpak bundle uses an unsupported repository URL."
-msgstr "កញ្ចប់ Flatpak នេះប្រើ URL កន្លែងផ្ទុកដែលមិនគាំទ្រ។"
-
-msgid "The Flatpak bundle has no application ID."
-msgstr "កញ្ចប់ Flatpak នេះគ្មាន ID កម្មវិធី។"
-
-msgid "updated"
-msgstr "បានធ្វើបច្ចុប្បន្នភាព"
-
-msgid "unchanged"
-msgstr "មិនផ្លាស់ប្ដូរ"
-
-msgid "from cache"
-msgstr "ពីសម្ងំ"
-
-msgid "failed"
-msgstr "បានបរាជ័យ"
-
-msgid "skipped"
-msgstr "បានរំលង"
-
-#, rust-format
-msgid "{entries} entries · {applications} applications · {utilities} system tools · {components} flatpak components · {installed} installed · {updates} with an update · catalogue {catalogue} · index {index} · {read} read · {took}"
-msgstr "ការចូល {entries} · កម្មវិធី {applications} · ឧបករណ៍ប្រព័ន្ធ {utilities} · ធាតុ Flatpak {components} · បានដំឡើង {installed} · មានបច្ចុប្បន្នភាព {updates} · កាតាឡុក {catalogue} · សូចនាករ {index} · បានអាន {read} · {took}"
-
-#, rust-format
-msgid "{source} · {change} · {records} records · {size}"
-msgstr "{source} · {change} · ការចូល {records} · {size}"
-
-msgid "First release: browsing and search over apk repositories and flatpak remotes, install, remove and update through a polkit-authorized helper, an updates page, and a choice of source per application."
-msgstr "កំណែដំបូង៖ ការរុករក និងស្វែងរកលើឃ្លាំង apk និងឃ្លាំងពីចម្ងាយ flatpak، ការដំឡើង ដោះចេញ និងធ្វើបច្ចុប្បន្នភាពតាមរយៈកម្មវិធីជំនួយដែល polkit អនុញ្ញាត، ទំព័របច្ចុប្បន្នភាព، និងជម្រើសប្រភពសម្រាប់កម្មវិធីនីមួយៗ។"
+"កំណែដំបូង៖ ការរុករក និងស្វែងរកលើឃ្លាំង apk និងឃ្លាំងពីចម្ងាយ flatpak، ការដំឡើង ដោះចេញ "
+"និងធ្វើបច្ចុប្បន្នភាពតាមរយៈកម្មវិធីជំនួយដែល polkit អនុញ្ញាត، ទំព័របច្ចុប្បន្នភាព، "
+"និងជម្រើសប្រភពសម្រាប់កម្មវិធីនីមួយៗ។"

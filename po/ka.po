@@ -15,6 +15,17 @@ msgstr ""
 msgid "Reading Flatpak sources"
 msgstr "Flatpak-ის წყაროების წაკითხვა"
 
+msgid "1 update is available"
+msgstr "1 განახლება ხელმისაწვდომია"
+
+msgid "{count} update is available"
+msgid_plural "{count} updates are available"
+msgstr[0] "ხელმისაწვდომია {count} განახლება"
+msgstr[1] "ხელმისაწვდომია {count} განახლება"
+
+msgid "Software updates"
+msgstr "პროგრამული განახლებები"
+
 msgid "Building the search index"
 msgstr "ძიების ინდექსის აგება"
 
@@ -94,6 +105,12 @@ msgstr "დაყენების ფაილის არასწორი 
 msgid "The Flatpak reference changed after review."
 msgstr "Flatpak-ის მითითება მიმოხილვის შემდეგ შეიცვალა."
 
+msgid "creating private package directory"
+msgstr "პაკეტის პირადი საქაღალდის შექმნა"
+
+msgid "The package changed after review."
+msgstr "პაკეტი გადახედვის შემდეგ შეიცვალა."
+
 msgid "Alpine could not verify the package signature."
 msgstr "Alpine-მა ვერ დაადასტურა პაკეტის ხელმოწერა."
 
@@ -106,18 +123,92 @@ msgstr ""
 msgid "The store's worker stopped while the job was running."
 msgstr "მაღაზიის პროცესი დავალების შესრულებისას შეწყდა."
 
-#, rust-format
+msgid "Choose a valid Type 2 AppImage."
+msgstr "აირჩიეთ მოქმედი ტიპი 2 AppImage."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "ეს AppImage აგებულია სხვა არქიტექტურისთვის."
+
+msgid "reading AppImage size"
+msgstr "AppImage ზომის წაკითხვა"
+
+msgid "reading AppImage header"
+msgstr "AppImage სათაურის წაკითხვა"
+
+msgid "creating AppImage directory"
+msgstr "AppImage საქაღალდის შექმნა"
+
+msgid "creating AppImage review directory"
+msgstr "AppImage გადახედვის საქაღალდის შექმნა"
+
+msgid "reading AppImage contents"
+msgstr "AppImage შიგთავსის წაკითხვა"
+
+msgid "This AppImage has no AppRun entry point."
+msgstr "ამ AppImage-ს არ აქვს AppRun შესვლის წერტილი."
+
+msgid "installing AppImage"
+msgstr "AppImage-ის დაყენება"
+
+msgid "removing AppImage"
+msgstr "AppImage-ის წაშლა"
+
+msgid "finding AppImage"
+msgstr "AppImage-ის პოვნა"
+
+msgid "starting AppImage"
+msgstr "AppImage-ის გაშვება"
+
+msgid "reading AppImage output"
+msgstr "AppImage გამოტანის წაკითხვა"
+
+msgid "running AppImage"
+msgstr "AppImage-ის გაშვება"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage დასრულდა შეცდომით."
+
+msgid ""
+"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"Opens the software store. A component id, or an appstream:// link naming "
+"one, opens\n"
+"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage "
+"files\n"
+"to review them for installation.\n"
+"\n"
+"Options:\n"
+"  -h, --help           Show this help\n"
+"  -V, --version        Show the version\n"
+"      --show ID        Open the page of one application\n"
+"      --install ID     Open that page and install the application\n"
+msgstr ""
+"გამოყენება: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
+"\n"
+"ხსნის პროგრამების მაღაზიას. კომპონენტის id, ან appstream:// ბმული რომელიც "
+"ასახელებს,\n"
+"ხსნის ამ აპლიკაციის გვერდს. გახსენით .apk, .flatpakref, .flatpak "
+"ან .AppImage ფაილები,\n"
+"დაათვალიერეთ დაყენებისთვის.\n"
+"\n"
+"პარამეტრები:\n"
+"  -h, --help           დახმარების ჩვენება\n"
+"  -V, --version        ვერსიის ჩვენება\n"
+"      --show ID        გახსენით ერთი აპლიკაციის გვერდი\n"
+"      --install ID     გახსენით ეს გვერდი და დააყენეთ აპლიკაცია\n"
+
+msgid "An installed AppImage ID is required."
+msgstr "აღვრწნული AppImage-ის ID-ია საჭირო"
+
 msgid "This store shows one application at a time, so {list} was left closed."
 msgstr ""
 "ამ მაღაზიას ერთდროულად ერთი აპლიკაცია აჩვენებს, ამიტომ {list} დახურული დარჩა."
 
-#, rust-format
 msgid "{word} is not an option this store has; --help lists the ones it does."
 msgstr ""
 "{word} არ არის პარამეტრი, რომელიც ამ მაღაზიას აქვს; --help არსებულებს "
 "ჩამოთვლის."
 
-#, rust-format
 msgid ""
 "{flag} names an application and needs one after it, as in {flag} "
 "org.gimp.GIMP."
@@ -125,11 +216,9 @@ msgstr ""
 "{flag} აპლიკაციის სახელს ასახელებს და მის შემდეგ სახელს მოითხოვს, როგორც "
 "{flag} org.gimp.GIMP."
 
-#, rust-format
 msgid "the server answered {status}"
 msgstr "სერვერმა უპასუხა {status}"
 
-#, rust-format
 msgid "said {type} rather than sending a picture"
 msgstr "{type} თქვა, სურათის გაგების ნაცვლად"
 
@@ -145,7 +234,6 @@ msgstr "გრაფიკის ჩაწერა"
 msgid "publishing artwork"
 msgstr "გრაფიკის გამოქვეყნება"
 
-#, rust-format
 msgid "Estimated download including dependencies: {size}"
 msgstr "დაახლოებითი ჩამოსატვირთი მოცულობა დამოკიდებულებებით: {size}"
 
@@ -155,11 +243,9 @@ msgstr "დავალებები"
 msgid "Loading catalogue"
 msgstr "კატალოგის ჩატვირთვა"
 
-#, rust-format
 msgid "Tasks · {title} · {percent}%"
 msgstr "დავალებები · {title} · {percent}%"
 
-#, rust-format
 msgid "Tasks · {title}"
 msgstr "დავალებები · {title}"
 
@@ -259,6 +345,9 @@ msgstr "დაყენება ფაილიდან"
 msgid "Review"
 msgstr "დათვალიერება"
 
+msgid "Alpine packages, Flatpaks and AppImages"
+msgstr "Alpine-ის პაკეტები, Flatpak და AppImage"
+
 msgid "This AppStream link does not identify an application."
 msgstr "ეს AppStream ბმული არ ასახელებს აპლიკაციას."
 
@@ -275,12 +364,14 @@ msgstr "ფაილის გახსნა ვერ მოხერხდა
 msgid "Close"
 msgstr "დახურვა"
 
-#, rust-format
 msgid "Install {name}?"
 msgstr "დავაყენოთ {name}?"
 
 msgid "Cancel"
 msgstr "გაუქმება"
+
+msgid "Install for This User"
+msgstr "ამ მომხმარებლისთვის დაყენება"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Install"
@@ -306,7 +397,6 @@ msgstr ""
 "მეორე ცვლილება მიმდინარეობს. სცადეთ ფაილის ხელახლა გახსნა, როცა ის "
 "დასრულდება."
 
-#, rust-format
 msgid "Installing {name}"
 msgstr "{name}-ის დაყენება"
 
@@ -314,7 +404,6 @@ msgstr "{name}-ის დაყენება"
 msgid "Installing"
 msgstr "ინსტალირება"
 
-#, rust-format
 msgid "{name} installed"
 msgstr "{name} დაყენებულია"
 
@@ -324,17 +413,37 @@ msgstr "მონტაჟებული აპლიკაციების �
 msgid "Finishing…"
 msgstr "დასრულება…"
 
+msgid ""
+"\n"
+"\n"
+"The install may also add this runtime repository:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"დაყენებამ შეიძლება ეს გაშვების გარემოს საწყობიც დაამატოს:\n"
+"{runtime}"
+
+msgid ""
+"\n"
+"\n"
+"The runtime repository could not be reviewed:\n"
+"{runtime}"
+msgstr ""
+"\n"
+"\n"
+"გაშვების გარემოს საწყობის განხილვა ვერ მოხერხდა:\n"
+"{runtime}"
+
 msgid "creating APK review directory"
 msgstr "APK-ის მიმოხილვის დირექტორიის შექმნა"
 
 msgid "reading Alpine architecture"
 msgstr "Alpine-ის არქიტექტურის წაკითხვა"
 
-#, rust-format
 msgid "This APK is built for {architecture}."
 msgstr "ეს APK აგებულია {architecture}-თვის."
 
-#, rust-format
 msgid ""
 "Alpine package {version} ({architecture})\n"
 "Install for all users\n"
@@ -346,7 +455,6 @@ msgstr ""
 "\n"
 "{summary}"
 
-#, rust-format
 msgid ""
 "Flatpak branch {branch}\n"
 "Install {location}\n"
@@ -360,29 +468,40 @@ msgstr ""
 "დაყენებამ შეიძლება ეს საწყობიც დაამატოს:\n"
 "{url}"
 
-#, rust-format
-msgid ""
-"\n"
-"\n"
-"The install may also add this runtime repository:\n"
-"{runtime}"
-msgstr ""
-"\n"
-"\n"
-"დაყენებამ შეიძლება ეს გაშვების გარემოს საწყობიც დაამატოს:\n"
-"{runtime}"
+msgid "creating Flatpak review directory"
+msgstr "Flatpak-ის მიმოხილვის საქაღალდის შექმნა"
 
-#, rust-format
+msgid ""
+"Flatpak bundle {id}\n"
+"Branch {branch} ({architecture})\n"
+"Install {location}"
+msgstr ""
+"Flatpak კომპლექტი {id}\n"
+"ტოტი {branch} ({architecture})\n"
+"დაყენება {location}"
+
 msgid ""
 "\n"
 "\n"
-"The runtime repository could not be reviewed:\n"
-"{runtime}"
+"The install may add this repository:\n"
+"{url}"
 msgstr ""
 "\n"
 "\n"
-"გაშვების გარემოს საწყობის განხილვა ვერ მოხერხდა:\n"
-"{runtime}"
+"დაყენებამ შესაძლოა დაამატოს ეს საცავი:\n"
+"{url}"
+
+msgid ""
+"AppImage for {architecture} · {size}\n"
+"Install for this user"
+msgstr ""
+"AppImage {architecture}-ისთვის · {size}\n"
+"ამ მომხმარებლისთვის დაყენება"
+
+msgid ""
+"Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
+msgstr ""
+"აირჩიეთ Alpine-ის პაკეტი, Flatpak-ის მითითება ან კომპლექტი, ან AppImage."
 
 msgid "Toggle Sidebar"
 msgstr "გვერდითი პანელი ჩვენების ჩართ/გამორთ"
@@ -422,7 +541,6 @@ msgstr ""
 msgid "Retry"
 msgstr "ხელახლა ცდა"
 
-#, rust-format
 msgid ""
 "The preferences file could not be read, so the defaults are in use: {reason}"
 msgstr ""
@@ -436,7 +554,6 @@ msgid ""
 "This app is already installed or unavailable from the configured sources."
 msgstr "ეს აპლიკაცია უკვე მონტაჟებულია ან მიუწვდომელია მითითებული წყაროებიდან."
 
-#, rust-format
 msgid "No application named {name} is known to this catalogue."
 msgstr "ამ კატალოგს {name} სახელიანი აპლიკაცია არ აქვს."
 
@@ -468,11 +585,9 @@ msgid "Search Results"
 msgstr "ძიების შედეგები"
 
 # Matched against installed GNOME translation catalogs.
-#, rust-format
 msgid "Remove {name}?"
 msgstr "ამოვღო {name}?"
 
-#, rust-format
 msgid "Remove {name} from {source}? Other installed copies will be kept."
 msgstr "ამოვღო {name} აქედან {source}? დანარჩენი დაყენებული ასლები დარჩება."
 
@@ -489,24 +604,20 @@ msgstr "დაამატეთ ეს Flatpak წყარო თქვენ�
 msgid "Updating everything"
 msgstr "ყველაფრის განახლება"
 
-#, rust-format
 msgid "Packages: {reason}"
 msgstr "პაკეტები: {reason}"
 
-#, rust-format
 msgid "System Flatpak: {reason}"
 msgstr "სისტემური Flatpak: {reason}"
 
 msgid "no flatpak applications to update"
 msgstr "გასაახლებელი flatpak აპლიკაცია არ არის"
 
-#, rust-format
 msgid "{count} flatpak application updated"
 msgid_plural "{count} flatpak applications updated"
 msgstr[0] "{count} flatpak აპლიკაცია განახლდა"
 msgstr[1] "{count} flatpak აპლიკაცია განახლდა"
 
-#, rust-format
 msgid "flatpak: {reason}"
 msgstr "flatpak: {reason}"
 
@@ -516,31 +627,24 @@ msgstr "სხვა რამ ჯერ კიდევ მიმდინა�
 msgid "Refreshing the catalogue"
 msgstr "კატალოგის განახლება"
 
-#, rust-format
 msgid "Adding {url}"
 msgstr "{url}-ის დამატება"
 
-#, rust-format
 msgid "{words} · refresh the catalogue to see what it offers"
 msgstr "{words} · განაახლეთ კატალოგი, რომ ნახოთ რას გთავაზობთ"
 
-#, rust-format
 msgid "{url} added to your own installation"
 msgstr "{url} დაემატა თქვენს პირად ინსტალაციას"
 
-#, rust-format
 msgid "Removing {name}"
 msgstr "{name}-ის ამოღება"
 
-#, rust-format
 msgid "{name} removed from your own installation"
 msgstr "{name} ამოღებულია თქვენი პირადი ინსტალიაციიდან"
 
-#, rust-format
 msgid "Enabling {url}"
 msgstr "{url}-ის ჩართვა"
 
-#, rust-format
 msgid "Disabling {url}"
 msgstr "{url}-ის გამორთვა"
 
@@ -553,7 +657,6 @@ msgstr "ბმული კოპირებულია"
 msgid "No launcher was found for this Alpine package."
 msgstr "ამ Alpine პაკეტისთვის ლანჩერი ვერ მოიძებნა."
 
-#, rust-format
 msgid ""
 "{apps} apps · {packages} packages · {installed} installed · {updates} "
 "updates\n"
@@ -563,7 +666,6 @@ msgstr ""
 "განახლება\n"
 "{size} დისკზე"
 
-#, rust-format
 msgid "Catalog updated {date} at {time}"
 msgstr "კატალოგი განახლდა {date} საათზე {time}"
 
@@ -612,45 +714,38 @@ msgstr "განახლება"
 msgid "Removing"
 msgstr "ამოღება"
 
-#, rust-format
 msgid "Installing {name} for this user only"
 msgstr "{name}-ის დაყენება მხოლოდ ამ მომხმარებლისთვის"
 
-#, rust-format
 msgid "Updating {name}"
 msgstr "{name}-ის განახლება"
 
-#, rust-format
 msgid "Updating {name} for this user only"
 msgstr "{name}-ის განახლება მხოლოდ ამ მომხმარებლისთვის"
 
-#, rust-format
 msgid "Removing {name} for this user only"
 msgstr "{name}-ის ამოღება მხოლოდ ამ მომხმარებლისთვის"
 
-#, rust-format
 msgid "{name} installed for this user only"
 msgstr "{name} დაყენებულია მხოლოდ ამ მომხმარებლისთვის"
 
-#, rust-format
 msgid "{name} updated"
 msgstr "{name} განახლებულია"
 
-#, rust-format
 msgid "{name} updated for this user only"
 msgstr "{name} განახლებულია მხოლოდ ამ მომხმარებლისთვის"
 
-#, rust-format
 msgid "{name} removed"
 msgstr "{name} ამოღებულია"
 
-#, rust-format
 msgid "{name} removed for this user only"
 msgstr "{name} ამოღებულია მხოლოდ ამ მომხმარებლისთვის"
 
-#, rust-format
 msgid "The catalogue could not be updated. {reason}"
 msgstr "კატალოგის განახლება ვერ მოხერხდა. {reason}"
+
+msgid "AppImage Could Not Be Opened"
+msgstr "AppImage-ის გახსნა ვერ მოხერხდა"
 
 msgid ""
 "One place for applications and system tools, whether they come from apk "
@@ -764,6 +859,9 @@ msgstr "აპლიკაციები მიუწვდომელია"
 msgid "Refresh the catalogue or check your repositories in Manage."
 msgstr "განაახლეთ კატალოგი ან შეამოწმეთ რეპოზიტორიები მართვის განყოფილებაში."
 
+msgid "AppImages"
+msgstr "AppImage"
+
 msgid "Nothing installed yet"
 msgstr "ჯერ ვერაფერია დაყენებული"
 
@@ -771,6 +869,18 @@ msgid ""
 "Applications you install appear here, with the version that is on the "
 "machine."
 msgstr "თქვენ მიერ დაყენებული აპლიკაციები აქ ჩანს, მანქანაზე არსებული ვერსიით."
+
+msgid "Could not start the AppImage."
+msgstr "AppImage გაშვება ვერ მოხერხდა."
+
+msgid "Another change is running."
+msgstr "სხვა ცვლილება მიმდინარეობს."
+
+msgid "Removing AppImage"
+msgstr "AppImage-ის წაშლა"
+
+msgid "AppImage removed"
+msgstr "AppImage წაიშალა"
 
 # Matched against installed GNOME translation catalogs.
 msgid "No Results Found"
@@ -798,25 +908,21 @@ msgstr "კატალოგის ასაშენებლად შეა�
 msgid "Press the button below to build it."
 msgstr "დააძირეთ ქვემოთ ლაყანის, მის ასამისათვის."
 
-#, rust-format
 msgid "{count} result"
 msgid_plural "{count} results"
 msgstr[0] "{count} შედეგი"
 msgstr[1] "{count} შედეგი"
 
-#, rust-format
 msgid "{count} installed app"
 msgid_plural "{count} installed apps"
 msgstr[0] "{count} დაყენებული აპლიკაცია"
 msgstr[1] "{count} დაყენებული აპლიკაცია"
 
-#, rust-format
 msgid "{count} update"
 msgid_plural "{count} updates"
 msgstr[0] "{count} განახლება"
 msgstr[1] "{count} განახლება"
 
-#, rust-format
 msgid "Showing {shown} of {total}"
 msgstr "ჩვენდება {shown} / {total}"
 
@@ -862,7 +968,6 @@ msgstr "მართავს UFlinux · ჩართულია"
 msgid "Managed by UFlinux · off"
 msgstr "მართავს UFlinux · გამორთულია"
 
-#, rust-format
 msgid "{key} · {origin} · managed by the system"
 msgstr "{key} · {origin} · მართავს სისტემა"
 
@@ -897,22 +1002,46 @@ msgstr "განახლებები დადასტურებულ�
 msgid "Nothing to update"
 msgstr "განახლების საჭიროება არ არის"
 
-#, rust-format
 msgid "{updates} · {size} to download"
 msgstr "{updates} · {size} სახდირთად"
 
-#, rust-format
 msgid "{base} · {sources} did not answer"
 msgstr "{base} · {sources} არ უპასუხია"
 
-#, rust-format
+msgid "updated"
+msgstr "განახლდა"
+
+msgid "unchanged"
+msgstr "უცვლელი"
+
+msgid "from cache"
+msgstr "ქეშიდან"
+
+msgid "failed"
+msgstr "ჩავარდა"
+
+msgid "skipped"
+msgstr "გამოტოვებულია"
+
 msgid "{entries} entries · {updates} with an update · {size} read · {took}"
 msgstr "{entries} ჩანაწერი · {updates} განახლებით · წაკითხული {size} · {took}"
+
+msgid ""
+"{entries} entries · {applications} applications · {utilities} system tools · "
+"{components} flatpak components · {installed} installed · {updates} with an "
+"update · catalogue {catalogue} · index {index} · {read} read · {took}"
+msgstr ""
+"{entries} ჩანაწერი · {applications} აპლიკაცია · {utilities} სისტემის "
+"ხელსაწყო · {components} Flatpak-ის კომპონენტი · {installed} მონტაჟებული · "
+"{updates} განახლებით · კატალოგი {catalogue} · ინდექსი {index} · წაკითხული "
+"{read} · {took}"
+
+msgid "{source} · {change} · {records} records · {size}"
+msgstr "{source} · {change} · {records} ჩანაწერი · {size}"
 
 msgid "Refresh failed"
 msgstr "განახლება ჩავარდა"
 
-#, rust-format
 msgid ""
 "the refresh helper is not installed at {path}, so the catalogue cannot be "
 "rebuilt"
@@ -929,32 +1058,28 @@ msgstr "განახლების ანგარიშის წაკი�
 msgid "waiting for the refresh helper"
 msgstr "განმახლებელი დამხმარე პროგრამის მოლოდინი"
 
-#, rust-format
 msgid "the refresh helper exited with {status}"
 msgstr "განმახლებელი დამხმარე პროგრამა დასრულდა {status}"
 
-#, rust-format
 msgid "{error}; the first 200 bytes were: {bytes}"
 msgstr "{error}; პირველი 200 ბაიტი იყო: {bytes}"
 
-#, rust-format
 msgid "version {version} · {size} to download · {origin}"
 msgstr "ვერსია {version} · {size} ჩამოსასვლელი · {origin}"
 
-#, rust-format
 msgid ""
 "version {version} · {size} for the app · {origin} · {scope}. Runtimes may "
 "add to the download."
-msgstr "ვერსია {version} · {size} აპლიკაციისთვის · {origin} · {scope}. გაშვების გარემოებამ შეიძლება გაზარდოს ჩამოსატვირთი."
+msgstr ""
+"ვერსია {version} · {size} აპლიკაციისთვის · {origin} · {scope}. გაშვების "
+"გარემოებამ შეიძლება გაზარდოს ჩამოსატვირთი."
 
-#, rust-format
 msgid ""
 "version {installed} installed{installation} · {available} available · {size}"
 msgstr ""
 "ვერსია {installed} დაყენებულია{installation} · {available} ხელმისაწვდომია · "
 "{size}"
 
-#, rust-format
 msgid "version {installed} installed{installation} · {size} on disk"
 msgstr "ვერსია {installed} დაყენებულია{installation} · {size} დისკზე"
 
@@ -973,7 +1098,6 @@ msgstr "მხოლოდ ამ მომხმარებლისთვი�
 msgid "Search applications"
 msgstr "აპლიკაციების ძიება"
 
-#, rust-format
 msgid ""
 "cannot reach the privileged helper ({reason}), so nothing can be installed"
 msgstr ""
@@ -995,13 +1119,11 @@ msgstr "დამხმარე პროგრამამ მიზეზი 
 msgid "no system flatpak applications to update"
 msgstr "გასაახლებელი სისტემური flatpak აპლიკაცია არ არის"
 
-#, rust-format
 msgid "{count} system flatpak application updated"
 msgid_plural "{count} system flatpak applications updated"
 msgstr[0] "{count} სისტემური flatpak აპლიკაცია განახლდა"
 msgstr[1] "{count} სისტემური flatpak აპლიკაცია განახლდა"
 
-#, rust-format
 msgid ""
 "{bus} is not on the system bus: install uflinux-software-system to make "
 "changes"
@@ -1011,6 +1133,19 @@ msgstr ""
 
 msgid "the authentication was declined, so nothing was changed"
 msgstr "აუტენტიფიკაცია უარყოფილია, ამიტომ არაფერი შეცვლილა"
+
+msgid "Catalogue unavailable"
+msgstr "კატალოგი მიუწვდომელია"
+
+msgid "{count} copy to update"
+msgid_plural "{count} copies to update"
+msgstr[0] "{count} ასლი განახლებისთვის"
+msgstr[1] "{count} ასლი განახლებისთვის"
+
+msgid "{count} installed copy"
+msgid_plural "{count} installed copies"
+msgstr[0] "{count} დაყენებული ასლი"
+msgstr[1] "{count} დაყენებული ასლი"
 
 msgid "running apk"
 msgstr "apk-ის შესრულება"
@@ -1023,6 +1158,9 @@ msgstr "ფაილის ინფორმაციის წაკითხ�
 
 msgid "creating package snapshot"
 msgstr "პაკეტის მომენტური ასლის შექმნა"
+
+msgid "There is not enough space to stage this package."
+msgstr "ამ პაკეტის მოსამზადებლად ადგილი არ არის საკმარისი."
 
 msgid "reading package bytes"
 msgstr "პაკეტის ბაიტების წაკითხვა"
@@ -1072,7 +1210,6 @@ msgstr "ეს ოპერაცია არ არის ნებადა�
 msgid "Another transaction is still running."
 msgstr "სხვა ცვლილება ჯერ კიდევ მიმდინარეობს."
 
-#, rust-format
 msgid "No such {what}."
 msgstr "ასეთი {what} არ არსებობს."
 
@@ -1104,6 +1241,15 @@ msgstr "პირადი Flatpak წყარო გამორთული�
 
 msgid "The Flatpak reference uses an unsupported repository URL."
 msgstr "Flatpak-ის მითითება მხარდაუჭერელ რეპოზიტორიის URL-ს იყენებს."
+
+msgid "This Flatpak bundle is built for a different architecture."
+msgstr "ეს Flatpak კომპლექტი სხვა არქიტექტურისთვისაა აგებული."
+
+msgid "The Flatpak bundle uses an unsupported repository URL."
+msgstr "ამ Flatpak კომპლექტს არმხარდაჭერილი საცავის URL აქვს."
+
+msgid "The Flatpak bundle has no application ID."
+msgstr "ამ Flatpak კომპლექტს აპლიკაციის ID არ აქვს."
 
 msgid "software cache"
 msgstr "პროგრამული უზრუნველყოფის ქეში"
@@ -1257,179 +1403,12 @@ msgstr "პაკეტები"
 msgid "repositories"
 msgstr "რეპოზიტორიები"
 
-msgid "creating private package directory"
-msgstr "პაკეტის პირადი საქაღალდის შექმნა"
-
-msgid "The package changed after review."
-msgstr "პაკეტი გადახედვის შემდეგ შეიცვალა."
-
-msgid "Choose a valid Type 2 AppImage."
-msgstr "აირჩიეთ მოქმედი ტიპი 2 AppImage."
-
-msgid "This AppImage is built for a different architecture."
-msgstr "ეს AppImage აგებულია სხვა არქიტექტურისთვის."
-
-msgid "reading AppImage size"
-msgstr "AppImage ზომის წაკითხვა"
-
-msgid "reading AppImage header"
-msgstr "AppImage სათაურის წაკითხვა"
-
-msgid "creating AppImage directory"
-msgstr "AppImage საქაღალდის შექმნა"
-
-msgid "creating AppImage review directory"
-msgstr "AppImage გადახედვის საქაღალდის შექმნა"
-
-msgid "reading AppImage contents"
-msgstr "AppImage შიგთავსის წაკითხვა"
-
-msgid "This AppImage has no AppRun entry point."
-msgstr "ამ AppImage-ს არ აქვს AppRun შესვლის წერტილი."
-
-msgid "installing AppImage"
-msgstr "AppImage-ის დაყენება"
-
-msgid "removing AppImage"
-msgstr "AppImage-ის წაშლა"
-
-msgid "finding AppImage"
-msgstr "AppImage-ის პოვნა"
-
-msgid "starting AppImage"
-msgstr "AppImage-ის გაშვება"
-
-msgid "reading AppImage output"
-msgstr "AppImage გამოტანის წაკითხვა"
-
-msgid "running AppImage"
-msgstr "AppImage-ის გაშვება"
-
-msgid "The AppImage exited with an error."
-msgstr "AppImage დასრულდა შეცდომით."
-
 msgid ""
-"Usage: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"Opens the software store. A component id, or an appstream:// link naming one, opens\n"
-"that application's page. Open .apk, .flatpakref, .flatpak or .AppImage files\n"
-"to review them for installation.\n"
-"\n"
-"Options:\n"
-"  -h, --help           Show this help\n"
-"  -V, --version        Show the version\n"
-"      --show ID        Open the page of one application\n"
-"      --install ID     Open that page and install the application\n"
+"First release: browsing and search over apk repositories and flatpak "
+"remotes, install, remove and update through a polkit-authorized helper, an "
+"updates page, and a choice of source per application."
 msgstr ""
-"გამოყენება: uflinux-software [OPTION…] [appstream://COMPONENT | FILE…]\n"
-"\n"
-"ხსნის პროგრამების მაღაზიას. კომპონენტის id, ან appstream:// ბმული რომელიც ასახელებს,\n"
-"ხსნის ამ აპლიკაციის გვერდს. გახსენით .apk, .flatpakref, .flatpak ან .AppImage ფაილები,\n"
-"დაათვალიერეთ დაყენებისთვის.\n"
-"\n"
-"პარამეტრები:\n"
-"  -h, --help           დახმარების ჩვენება\n"
-"  -V, --version        ვერსიის ჩვენება\n"
-"      --show ID        გახსენით ერთი აპლიკაციის გვერდი\n"
-"      --install ID     გახსენით ეს გვერდი და დააყენეთ აპლიკაცია\n"
-
-msgid "An installed AppImage ID is required."
-msgstr "აღვრწნული AppImage-ის ID-ია საჭირო"
-
-msgid "Alpine packages, Flatpaks and AppImages"
-msgstr "Alpine-ის პაკეტები, Flatpak და AppImage"
-
-msgid "Install for This User"
-msgstr "ამ მომხმარებლისთვის დაყენება"
-
-msgid "creating Flatpak review directory"
-msgstr "Flatpak-ის მიმოხილვის საქაღალდის შექმნა"
-
-#, rust-format
-msgid ""
-"Flatpak bundle {id}\n"
-"Branch {branch} ({architecture})\n"
-"Install {location}"
-msgstr ""
-"Flatpak კომპლექტი {id}\n"
-"ტოტი {branch} ({architecture})\n"
-"დაყენება {location}"
-
-#, rust-format
-msgid ""
-"\n"
-"\n"
-"The install may add this repository:\n"
-"{url}"
-msgstr ""
-"\n"
-"\n"
-"დაყენებამ შესაძლოა დაამატოს ეს საცავი:\n"
-"{url}"
-
-#, rust-format
-msgid ""
-"AppImage for {architecture} · {size}\n"
-"Install for this user"
-msgstr ""
-"AppImage {architecture}-ისთვის · {size}\n"
-"ამ მომხმარებლისთვის დაყენება"
-
-msgid "Choose an Alpine package, a Flatpak reference or bundle, or an AppImage."
-msgstr "აირჩიეთ Alpine-ის პაკეტი, Flatpak-ის მითითება ან კომპლექტი, ან AppImage."
-
-msgid "AppImage Could Not Be Opened"
-msgstr "AppImage-ის გახსნა ვერ მოხერხდა"
-
-msgid "AppImages"
-msgstr "AppImage"
-
-msgid "Could not start the AppImage."
-msgstr "AppImage გაშვება ვერ მოხერხდა."
-
-msgid "Another change is running."
-msgstr "სხვა ცვლილება მიმდინარეობს."
-
-msgid "Removing AppImage"
-msgstr "AppImage-ის წაშლა"
-
-msgid "AppImage removed"
-msgstr "AppImage წაიშალა"
-
-msgid "There is not enough space to stage this package."
-msgstr "ამ პაკეტის მოსამზადებლად ადგილი არ არის საკმარისი."
-
-msgid "This Flatpak bundle is built for a different architecture."
-msgstr "ეს Flatpak კომპლექტი სხვა არქიტექტურისთვისაა აგებული."
-
-msgid "The Flatpak bundle uses an unsupported repository URL."
-msgstr "ამ Flatpak კომპლექტს არმხარდაჭერილი საცავის URL აქვს."
-
-msgid "The Flatpak bundle has no application ID."
-msgstr "ამ Flatpak კომპლექტს აპლიკაციის ID არ აქვს."
-
-msgid "updated"
-msgstr "განახლდა"
-
-msgid "unchanged"
-msgstr "უცვლელი"
-
-msgid "from cache"
-msgstr "ქეშიდან"
-
-msgid "failed"
-msgstr "ჩავარდა"
-
-msgid "skipped"
-msgstr "გამოტოვებულია"
-
-#, rust-format
-msgid "{entries} entries · {applications} applications · {utilities} system tools · {components} flatpak components · {installed} installed · {updates} with an update · catalogue {catalogue} · index {index} · {read} read · {took}"
-msgstr "{entries} ჩანაწერი · {applications} აპლიკაცია · {utilities} სისტემის ხელსაწყო · {components} Flatpak-ის კომპონენტი · {installed} მონტაჟებული · {updates} განახლებით · კატალოგი {catalogue} · ინდექსი {index} · წაკითხული {read} · {took}"
-
-#, rust-format
-msgid "{source} · {change} · {records} records · {size}"
-msgstr "{source} · {change} · {records} ჩანაწერი · {size}"
-
-msgid "First release: browsing and search over apk repositories and flatpak remotes, install, remove and update through a polkit-authorized helper, an updates page, and a choice of source per application."
-msgstr "პირველი გამოცემა: დათვალიერება და ძებნა apk რეპოზიტორიებსა და flatpak დისტანციურ წყაროებში, დაყენება, წაშლა და განახლება polkit-ის მიერ ავტორიზებული დამხმარე პროგრამით, განახლებების გვერდი და წყაროს არჩევანი თითოეული აპლიკაციისთვის."
+"პირველი გამოცემა: დათვალიერება და ძებნა apk რეპოზიტორიებსა და flatpak "
+"დისტანციურ წყაროებში, დაყენება, წაშლა და განახლება polkit-ის მიერ "
+"ავტორიზებული დამხმარე პროგრამით, განახლებების გვერდი და წყაროს არჩევანი "
+"თითოეული აპლიკაციისთვის."
