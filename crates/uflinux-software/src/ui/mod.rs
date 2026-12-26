@@ -122,6 +122,8 @@ pub struct Store {
     /// The last refresh report, which is the only thing the repository page can say about the
     /// catalogue besides "not built yet".
     last_refresh: RefCell<Option<refresh::Report>>,
+    report_monitor: OnceCell<gio::FileMonitor>,
+    report_pending: Cell<bool>,
     /// The update count the updates page actually listed, once it has listed one. The catalogue's
     /// own estimate is what the pill shows before then, and the two disagree whenever a source
     /// fails to answer; a pill that contradicts the page it is the pill for is worse than one
@@ -160,7 +162,9 @@ impl Store {
         header.set_title_widget(Some(&mode));
         add_header_actions(&header, &jobs);
         let back = gtk::Button::from_icon_name("sidebar-show-symbolic");
-        back.set_tooltip_text(Some(&crate::tr("Toggle Sidebar")));
+        let toggle = crate::tr("Toggle Sidebar");
+        back.set_tooltip_text(Some(&toggle));
+        back.update_property(&[gtk::accessible::Property::Label(&toggle)]);
         back.set_visible(false);
         header.pack_start(&back);
         let sidebar = adw::Sidebar::new();
@@ -312,12 +316,7 @@ impl Store {
         narrow.add_setter(&compact, "visible", Some(&true.to_value()));
         window.add_breakpoint(breakpoint);
         window.add_breakpoint(narrow);
-        let target = split.downgrade();
-        back.connect_clicked(move |_| {
-            if let Some(split) = target.upgrade() {
-                split.set_show_content(!split.shows_content());
-            }
-        });
+        back.set_action_name(Some("win.sidebar"));
 
         let store = Self {
             window,
@@ -370,6 +369,8 @@ impl Store {
             search_box: RefCell::new(None),
             category: RefCell::new(None),
             last_refresh: RefCell::new(None),
+            report_monitor: OnceCell::new(),
+            report_pending: Cell::new(false),
             weak,
         };
         store
@@ -456,6 +457,9 @@ impl Store {
         let weak = self.weak.clone();
         let source = self.jobs.attach(move || {
             if let Some(store) = weak.upgrade() {
+                if !store.jobs.busy() && store.report_pending.take() {
+                    store.worker.ask(Request::CheckReport);
+                }
                 if let Some(updates) = store.updates.get() {
                     updates.set_busy(store.jobs.busy());
                 }
@@ -506,30 +510,47 @@ impl Store {
         });
         self.keep_sources.borrow_mut().push(source);
 
-        let weak = Rc::downgrade(self);
-        let path = paths::cache_dir().join(paths::REFRESH_REPORT);
-        let mut last_seen = None;
-        let source = glib::timeout_add_seconds_local(1, move || {
+        self.jobs.set_loading(true);
+        self.discover();
+    }
+
+    fn watch_reports(&self) {
+        // Subscribe before the first catalogue request. The worker samples the
+        // report before opening the catalogue so a pre-existing report cannot
+        // cause an extra reload just after the window appears.
+        let file = gio::File::for_path(paths::cache_dir().join(paths::REFRESH_REPORT));
+        let interval = if let Ok(monitor) =
+            file.monitor_file(gio::FileMonitorFlags::NONE, gio::Cancellable::NONE)
+        {
+            let weak = self.weak.clone();
+            monitor.connect_changed(move |_, _, _, _| {
+                if let Some(store) = weak.upgrade() {
+                    store.check_report();
+                }
+            });
+            let _ = self.report_monitor.set(monitor);
+            // Recover from dropped events or a replaced cache directory.
+            60
+        } else {
+            1
+        };
+        let weak = self.weak.clone();
+        let source = glib::timeout_add_seconds_local(interval, move || {
             let Some(store) = weak.upgrade() else {
                 return glib::ControlFlow::Break;
             };
-            if !store.jobs.busy()
-                && let Ok(modified) = std::fs::metadata(&path).and_then(|file| file.modified())
-                && last_seen != Some(modified)
-                && let Ok(text) = std::fs::read_to_string(&path)
-                && let Ok(report) = refresh::parse(&text)
-            {
-                last_seen = Some(modified);
-                *store.last_refresh.borrow_mut() = Some(report);
-                store.worker.ask(Request::Reload);
-                store.reload_pages();
-            }
+            store.check_report();
             glib::ControlFlow::Continue
         });
         self.keep_sources.borrow_mut().push(source);
+    }
 
-        self.jobs.set_loading(true);
-        self.discover();
+    fn check_report(&self) {
+        if self.jobs.busy() {
+            self.report_pending.set(true);
+        } else {
+            self.worker.ask(Request::CheckReport);
+        }
     }
 
     fn application(&self) -> &ApplicationPage {
@@ -669,6 +690,12 @@ impl Store {
                             "That application is not in the catalogue any more.",
                         ));
                     }
+                }
+            }
+            Reply::Report { report, external } => {
+                self.last_refresh.replace(Some(report.clone()));
+                if *external {
+                    self.reload_pages();
                 }
             }
             Reply::Featured(featured) => {
@@ -1764,10 +1791,25 @@ impl Store {
             }
         });
         window.add_action(&focus);
+        let sidebar = gio::SimpleAction::new("sidebar", None);
+        let weak = self.weak.clone();
+        sidebar.connect_activate(move |_, _| {
+            let Some(store) = weak.upgrade() else { return };
+            store.navigation.pop();
+            if store.split.is_collapsed() {
+                store.split.set_show_content(!store.split.shows_content());
+            } else {
+                store
+                    .sidebar_body
+                    .child_focus(gtk::DirectionType::TabForward);
+            }
+        });
+        window.add_action(&sidebar);
         // The accelerator belongs to the application, which is where GTK looks them up from: the
         // `win.` prefix is how a window action is named there.
         if let Some(application) = window.application() {
             application.set_accels_for_action("win.focus-search", &["<Control>f"]);
+            application.set_accels_for_action("win.sidebar", &["F9"]);
         }
 
         let prefs = self.prefs.borrow();
@@ -2324,6 +2366,7 @@ fn open_window(app: &adw::Application) -> Rc<Store> {
     let store = Rc::new_cyclic(|store| Store::new(app, store.clone()));
     let window = store.window().clone();
     app.add_window(&window);
+    store.watch_reports();
     store.worker.ask(Request::Categories);
     window.present();
     store.start();

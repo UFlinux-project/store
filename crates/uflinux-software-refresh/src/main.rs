@@ -22,6 +22,7 @@
 //! having to be open. Nothing is ever written that would make the store show less than it
 //! did before: both caches are replaced at the end, together, or not at all.
 
+use std::collections::{BTreeSet, HashSet};
 use std::io::Write;
 use std::panic::catch_unwind;
 use std::path::PathBuf;
@@ -259,19 +260,13 @@ fn run(args: &Arguments) -> Result<bool, String> {
                 && check.recent()
                 && let Some(report) = request.recent_generation(scope, &check.generation)
             {
-                if ufstore_core::atomic::read_json::<String>(&marker)
-                    .ok()
-                    .as_ref()
-                    != Some(&check.generation)
-                {
-                    notify_once(
-                        &cache,
-                        &check.fresh,
-                        &marker,
-                        &check.generation,
-                        report.updates,
-                    )?;
-                }
+                notify_once(
+                    &cache,
+                    &check.fresh,
+                    &marker,
+                    Some(&check.generation),
+                    report.updates,
+                )?;
                 return Ok(false);
             }
             // Invalidate before any fetch. A crash or partial run cannot bless
@@ -382,12 +377,12 @@ fn run(args: &Arguments) -> Result<bool, String> {
                         &cache,
                         &check.fresh,
                         &marker,
-                        &check.generation,
+                        Some(&check.generation),
                         report.updates,
                     )?;
                 }
             } else if login && !fresh.is_empty() {
-                notify_if_needed(&cache, &fresh)?;
+                notify_once(&cache, &fresh, &marker, None, report.updates)?;
             }
             if args.json {
                 print!(
@@ -447,61 +442,112 @@ fn under_pressure() -> bool {
         .is_some_and(|kb| kb < 160 * 1024)
 }
 
-fn notify_if_needed(
-    cache: &CacheLayout,
-    fresh: &std::collections::HashSet<String>,
-) -> Result<(), String> {
-    let updates = confirmed_updates(cache, fresh)?;
-    if updates > 0
-        && let Err(error) = notify_updates(updates)
-    {
-        eprintln!("uflinux-software-refresh: could not notify about updates: {error}");
+// A catalogue generation can change without any new update. Remember the
+// actual offers under the same refresh lock used to publish the catalogue.
+#[derive(Default, serde::Serialize, serde::Deserialize, PartialEq, Eq)]
+struct Announced {
+    generation: Option<String>,
+    offers: BTreeSet<Update>,
+}
+
+#[derive(serde::Serialize, serde::Deserialize, PartialEq, Eq, PartialOrd, Ord)]
+struct Update {
+    source: String,
+    component: String,
+    package: String,
+    version: String,
+}
+
+impl Announced {
+    fn reconcile(&mut self, fresh: &HashSet<String>, mut current: BTreeSet<Update>) -> bool {
+        let added = !current.is_subset(&self.offers);
+        // Missing or failed repositories cannot confirm that an update went away.
+        self.offers.retain(|offer| !fresh.contains(&offer.source));
+        self.offers.append(&mut current);
+        added
     }
-    Ok(())
 }
 
 fn notify_once(
     cache: &CacheLayout,
-    fresh: &std::collections::HashSet<String>,
+    fresh: &HashSet<String>,
     marker: &std::path::Path,
-    generation: &str,
+    generation: Option<&str>,
     updates: usize,
 ) -> Result<(), String> {
-    if updates > 0 {
-        notify_if_needed(cache, fresh)?;
+    use ufstore_core::atomic::{read_json, write_json};
+    let mut previous = read_json::<Announced>(marker).unwrap_or_default();
+    if generation.is_some() && previous.generation.as_deref() == generation {
+        return Ok(());
     }
-    ufstore_core::atomic::write_json(marker, &generation).map_err(|e| e.message())
+    let mut offers = BTreeSet::new();
+    let mut count = 0;
+    if updates > 0 {
+        let bytes = std::fs::read(cache.catalog_path()).map_err(|error| error.to_string())?;
+        let catalogue = ufstore_catalog::read(&bytes).map_err(|error| error.message())?;
+        for index in (0..catalogue.len()).filter(|&i| catalogue.has_update_at(i)) {
+            let Some(entry) = catalogue.entry_at(index) else {
+                continue;
+            };
+            let mut confirmed = false;
+            for offer in entry.offerings.into_iter().filter(|o| o.is_update()) {
+                let source = match offer.kind {
+                    SourceKind::Apk => offer.source_key,
+                    SourceKind::Flatpak => {
+                        let scope = if offer.scope.unwrap_or_default() == ufstore_core::Scope::User
+                        {
+                            "user"
+                        } else {
+                            "system"
+                        };
+                        format!("{} ({scope})", offer.source_key)
+                    }
+                };
+                if fresh.contains(&source) {
+                    confirmed = true;
+                    offers.insert(Update {
+                        source,
+                        component: entry.id.as_str().to_owned(),
+                        package: offer.package,
+                        version: offer.version,
+                    });
+                }
+            }
+            count += usize::from(confirmed);
+        }
+    }
+    if previous.reconcile(fresh, offers)
+        && let Err(error) = notify_updates(count)
+    {
+        eprintln!("uflinux-software-refresh: could not notify about updates: {error}");
+        return Ok(());
+    }
+    previous.generation = generation.map(str::to_owned);
+    write_json(marker, &previous).map_err(|e| e.message())
 }
 
-fn confirmed_updates(
-    cache: &CacheLayout,
-    fresh: &std::collections::HashSet<String>,
-) -> Result<usize, String> {
-    let bytes = std::fs::read(cache.catalog_path()).map_err(|error| error.to_string())?;
-    let catalogue = ufstore_catalog::read(&bytes).map_err(|error| error.message())?;
-    Ok((0..catalogue.len())
-        .filter(|&index| {
-            catalogue.has_update_at(index)
-                && catalogue.entry_at(index).is_some_and(|entry| {
-                    entry.offerings.iter().any(|offer| {
-                        offer.is_update()
-                            && match offer.kind {
-                                SourceKind::Apk => fresh.contains(&offer.source_key),
-                                SourceKind::Flatpak => {
-                                    let scope = if offer.scope.unwrap_or_default()
-                                        == ufstore_core::Scope::User
-                                    {
-                                        "user"
-                                    } else {
-                                        "system"
-                                    };
-                                    fresh.contains(&format!("{} ({scope})", offer.source_key))
-                                }
-                            }
-                    })
-                })
-        })
-        .count())
+#[test]
+fn announce_only_new_offers_across_partial_checks() {
+    let offer = |source: &str, version: &str| Update {
+        source: source.into(),
+        component: "app".into(),
+        package: "app".into(),
+        version: version.into(),
+    };
+    let mut seen = Announced::default();
+    let both = HashSet::from(["apk".into(), "flatpak".into()]);
+    let all = || BTreeSet::from([offer("apk", "2"), offer("flatpak", "3")]);
+    assert!(seen.reconcile(&both, all()));
+    assert!(!seen.reconcile(&both, all()));
+    assert!(!seen.reconcile(
+        &HashSet::from(["apk".into()]),
+        BTreeSet::from([offer("apk", "2")])
+    ));
+    assert!(!seen.reconcile(&both, all()));
+    assert!(!seen.reconcile(&both, BTreeSet::from([offer("apk", "2")])));
+    assert!(seen.reconcile(&both, BTreeSet::from([offer("apk", "3")])));
+    assert!(!seen.reconcile(&both, BTreeSet::new()));
+    assert!(seen.reconcile(&both, all()));
 }
 
 fn notify_updates(updates: usize) -> Result<(), gio::glib::Error> {

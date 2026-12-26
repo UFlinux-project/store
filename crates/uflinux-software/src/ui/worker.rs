@@ -30,6 +30,7 @@ use std::sync::Condvar;
 use std::sync::Mutex;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::thread;
+use std::time::{Duration, Instant};
 
 use glib::source::SourceId;
 
@@ -53,8 +54,8 @@ fn offset(page: usize) -> usize {
     page.saturating_sub(1).saturating_mul(PAGE)
 }
 
-/// One slot per list plus details, categories, sources and reload.
-const INBOX_DEPTH: usize = 7;
+/// One slot per list plus details, categories, sources, report check and reload.
+const INBOX_DEPTH: usize = 8;
 
 /// Which page asked, so an answer can be delivered without the interface having to
 /// remember what it was waiting for. The generation does that job for staleness.
@@ -87,6 +88,8 @@ pub enum Request {
     /// The source list on the repository page: `/etc/apk/repositories` and the flatpak
     /// remotes of both installations.
     Sources,
+    /// The refresh helper may have atomically replaced the report.
+    CheckReport,
     /// The catalogue was rebuilt: throw the mapped bytes away and read the new ones.
     Reload,
 }
@@ -95,6 +98,10 @@ pub enum Request {
 /// buffer for longer than one answer.
 #[derive(Debug)]
 pub enum Reply {
+    Report {
+        report: super::refresh::Report,
+        external: bool,
+    },
     Rows {
         which: Which,
         generation: u64,
@@ -218,11 +225,18 @@ struct Inbox {
     closed: Arc<AtomicBool>,
 }
 
+enum Wake {
+    Work(Request),
+    Trim,
+    Closed,
+}
+
 impl Inbox {
     fn push(&self, request: Request) {
         let mut queue = self.shared.lock().expect("the inbox is never poisoned");
         queue.retain(|old| !matches!((old, &request),
-            (Request::Reload, Request::Reload)
+            (Request::CheckReport, Request::CheckReport | Request::Reload)
+            | (Request::Reload, Request::Reload)
             | (Request::Categories, Request::Categories)
             | (Request::Sources, Request::Sources)
             | (Request::Details { .. }, Request::Details { .. }))
@@ -240,28 +254,84 @@ impl Inbox {
         self.signal.notify_one();
     }
 
-    fn wait_pop(&self) -> Option<Request> {
+    fn wait_pop(&self, trim_at: Option<Instant>) -> Wake {
         let mut queue = self.shared.lock().expect("the inbox is never poisoned");
-        while queue.is_empty() && !self.closed.load(Ordering::Relaxed) {
-            queue = self
-                .signal
-                .wait(queue)
-                .expect("the catalogue thread has no reason to die");
+        loop {
+            if self.closed.load(Ordering::Relaxed) {
+                return Wake::Closed;
+            }
+            if let Some(request) = queue.pop_front() {
+                return Wake::Work(request);
+            }
+            queue = if let Some(deadline) = trim_at {
+                let Some(delay) = deadline.checked_duration_since(Instant::now()) else {
+                    return Wake::Trim;
+                };
+                self.signal
+                    .wait_timeout(queue, delay)
+                    .expect("inbox lock")
+                    .0
+            } else {
+                self.signal.wait(queue).expect("inbox lock")
+            };
         }
-        if self.closed.load(Ordering::Relaxed) {
-            return None;
-        }
-        queue.pop_front()
     }
+}
+
+// Read metadata and contents from the same file, even if a second atomic
+// replacement happens during parsing. Failed reads are eligible for retry.
+fn changed_report(
+    path: &std::path::Path,
+    seen: &mut Option<(u64, std::time::SystemTime)>,
+) -> Option<super::refresh::Report> {
+    use std::os::unix::fs::MetadataExt;
+    let file = fs::File::open(path).ok()?;
+    let metadata = file.metadata().ok()?;
+    let stamp = (metadata.ino(), metadata.modified().ok()?);
+    if *seen == Some(stamp) {
+        return None;
+    }
+    let report = super::refresh::parse(&io::read_to_string(file).ok()?).ok()?;
+    *seen = Some(stamp);
+    Some(report)
 }
 
 /// The thread's loop: one request at a time, in order, and the answer is queued before the
 /// next request is taken. That ordering is what lets the interface use a generation counter
 /// to tell a stale answer from a current one.
 fn serve(inbox: Inbox, sender: &mut queue::Sender<Reply>) {
-    let mut serving = None;
-    while let Some(request) = inbox.wait_pop() {
+    let mut serving: Option<Serving> = None;
+    let mut trim_at = None;
+    let path = paths::cache_dir().join(paths::REFRESH_REPORT);
+    let mut seen = None;
+    loop {
+        let request = match inbox.wait_pop(trim_at) {
+            Wake::Work(request) => request,
+            Wake::Closed => break,
+            Wake::Trim => {
+                if let Some(state) = serving.as_mut() {
+                    state.trim();
+                }
+                trim_at = None;
+                continue;
+            }
+        };
+        let first = serving.is_none();
+        let check = matches!(request, Request::CheckReport);
+        if first || check || matches!(request, Request::Reload) {
+            if let Some(report) = changed_report(&path, &mut seen) {
+                sender.send(Reply::Report {
+                    report,
+                    external: check && !first,
+                });
+            } else if check && !first {
+                continue;
+            }
+        }
         let state = serving.get_or_insert_with(Serving::open);
+        if check && first {
+            continue;
+        }
         let reply = match request {
             Request::Rows {
                 which,
@@ -288,8 +358,8 @@ fn serve(inbox: Inbox, sender: &mut queue::Sender<Reply>) {
                 id,
                 serial,
             },
-            Request::Categories | Request::Reload => {
-                if matches!(request, Request::Reload) {
+            Request::Categories | Request::Reload | Request::CheckReport => {
+                if !first && !matches!(request, Request::Categories) {
                     state.reload();
                 }
                 sender.send(Reply::Featured(state.featured()));
@@ -305,6 +375,10 @@ fn serve(inbox: Inbox, sender: &mut queue::Sender<Reply>) {
             Request::Sources => Reply::Sources { rows: sources() },
         };
         sender.send(reply);
+        // Unchanged refresh reports return above, leaving the deadline alone.
+        trim_at = state
+            .has_derived_data()
+            .then(|| Instant::now() + Duration::from_secs(60));
     }
 }
 
@@ -350,8 +424,24 @@ struct Serving {
 }
 
 impl Serving {
-    /// Reads `catalog.bin` and opens the search index beside it. Both are caches, so either
-    /// being missing is a state to show rather than a failure to report loudly.
+    fn has_derived_data(&self) -> bool {
+        self.index_checked
+            || self
+                .catalog
+                .as_ref()
+                .is_some_and(|c| c.browse.get().is_some())
+    }
+
+    // Keep the last complete generation, even if a refresh on disk failed.
+    fn trim(&mut self) {
+        self.index = None;
+        self.index_checked = false;
+        if let Some(catalog) = self.catalog.as_mut() {
+            catalog.browse.take();
+        }
+    }
+
+    /// The search index is opened lazily on the first nonempty query.
     fn open() -> Self {
         let path = paths::catalog_path();
         let (catalog, problem) = match Backing::read(&path) {
@@ -967,6 +1057,25 @@ mod tests {
     }
 
     #[test]
+    fn idle_trim_preserves_catalog_and_rebuilds_browse() {
+        let (_dir, mut state) = serving(&[entry("id", "App", EntryKind::Application, None)]);
+        assert_eq!(state.rows(Which::Explore, "", None, false, 1).1, 1);
+        assert!(state.has_derived_data());
+        let inbox = Inbox::default();
+        assert!(matches!(inbox.wait_pop(Some(Instant::now())), Wake::Trim));
+        state.trim();
+        assert!(!state.has_derived_data());
+        assert!(state.details("id").is_some());
+        assert_eq!(state.rows(Which::Explore, "", None, false, 1).1, 1);
+        assert!(state.has_derived_data());
+        inbox.push(Request::Categories);
+        assert!(matches!(
+            inbox.wait_pop(Some(Instant::now())),
+            Wake::Work(Request::Categories)
+        ));
+    }
+
+    #[test]
     fn failed_reload_keeps_a_queryable_generation_until_replacement() {
         let (_dir, mut state) = serving(&[entry("old", "First", EntryKind::Application, None)]);
         state.replace(Serving {
@@ -1204,9 +1313,13 @@ mod tests {
             });
         }
         inbox.push(Request::Sources);
+        inbox.push(Request::CheckReport);
+        inbox.push(Request::CheckReport);
         inbox.push(Request::Categories);
         inbox.push(Request::Sources);
         inbox.push(Request::Reload);
+        assert_eq!(inbox.shared.lock().unwrap().len(), INBOX_DEPTH - 1);
+        inbox.push(Request::CheckReport);
         // Not `wait_pop`, which is the worker's blocking read: what is being checked is what
         // the queue holds, not how the thread sleeps on it.
         let kept: Vec<Request> = inbox
@@ -1228,8 +1341,26 @@ mod tests {
              refresh that never happened"
         );
         assert!(
-            matches!(kept.last(), Some(Request::Reload)),
+            matches!(kept.last(), Some(Request::CheckReport)),
             "what was asked last is what the list ends up showing"
         );
+    }
+
+    #[test]
+    fn report_checks_coalesce_events_and_follow_atomic_replacements() {
+        let cache = tempfile::tempdir().unwrap();
+        let report = cache.path().join("report");
+        let next = cache.path().join("next");
+        let mut seen = None;
+        assert!(changed_report(&report, &mut seen).is_none());
+        fs::write(&report, "incomplete").unwrap();
+        assert!(changed_report(&report, &mut seen).is_none());
+        assert_eq!(seen, None);
+        for entries in [10, 11] {
+            fs::write(&next, format!(r#"{{"entries":{entries}}}"#)).unwrap();
+            fs::rename(&next, &report).unwrap();
+            assert_eq!(changed_report(&report, &mut seen).unwrap().entries, entries);
+            assert!(changed_report(&report, &mut seen).is_none());
+        }
     }
 }
