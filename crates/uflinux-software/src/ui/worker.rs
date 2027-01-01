@@ -341,8 +341,23 @@ fn serve(inbox: Inbox, sender: &mut queue::Sender<Reply>) {
                 show_all,
                 pages,
             } => {
-                let (rows, total, problem) =
+                let (mut rows, mut total, problem) =
                     state.rows(which, &query, category.as_deref(), show_all, pages);
+                if pages == 1 && problem.is_none() && which != Which::Updates {
+                    let steam = state.catalog.as_ref().is_some_and(|c| {
+                        c.view()
+                            .find(&ComponentId::new("com.valvesoftware.steam").unwrap())
+                            .is_some()
+                    });
+                    super::bridge::include(
+                        &mut rows,
+                        &mut total,
+                        which,
+                        &query,
+                        category.as_deref(),
+                        steam,
+                    );
+                }
                 Reply::Rows {
                     which,
                     generation,

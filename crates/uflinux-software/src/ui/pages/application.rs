@@ -44,6 +44,7 @@ pub struct ApplicationPage {
     screenshot_handler: RefCell<Option<glib::SignalHandlerId>>,
     about: gtk::Label,
     about_group: adw::PreferencesGroup,
+    bridge: gtk::Box,
     facts: adw::ExpanderRow,
     /// The rows under "Details". `AdwPreferencesGroup` has no child iterator, so the rows a page
     /// adds are kept here to be taken away again when the next entry is shown.
@@ -190,6 +191,8 @@ impl ApplicationPage {
         sources.set_model(Some(&labels));
         source_group.add(&sources);
         body.append(&source_group);
+        let bridge = gtk::Box::new(gtk::Orientation::Vertical, 0);
+        body.append(&bridge);
 
         let screenshots = gtk::Box::new(gtk::Orientation::Vertical, 8);
         screenshots.set_margin_start(18);
@@ -283,6 +286,7 @@ impl ApplicationPage {
             screenshot_handler: RefCell::default(),
             about,
             about_group,
+            bridge,
             facts,
             fact_rows: RefCell::new(Vec::new()),
             store,
@@ -331,6 +335,7 @@ impl ApplicationPage {
         let Some(store) = self.store.upgrade() else {
             return;
         };
+        crate::ui::bridge::alternative(&store, &self.bridge, entry.id.as_str());
         let mut visible = entry.clone();
         visible.offerings.retain(|offer| {
             let target = store.install_target(offer);

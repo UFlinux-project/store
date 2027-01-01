@@ -1,5 +1,6 @@
 //! The store window, navigation, and coordination of background jobs.
 
+mod bridge;
 pub mod css;
 pub mod icons;
 pub mod jobs;
@@ -414,6 +415,23 @@ impl Store {
                 store.named.take();
             }
         });
+        let weak = self.weak.clone();
+        // An external Bridge wizard can change the library while Store is in the background.
+        let library = glib::user_data_dir().join("uflinux-bridge");
+        let last = std::cell::Cell::new(None);
+        self.window.connect_is_active_notify(move |window| {
+            if !window.is_active() {
+                return;
+            }
+            let modified = library.metadata().and_then(|m| m.modified()).ok();
+            if last.replace(modified) != modified
+                && let Some(s) = weak.upgrade()
+                && s.ready.get()
+                && !s.jobs.busy()
+            {
+                s.reload_pages();
+            }
+        });
         let search = self.search_entry();
         self.update_search_hint();
         search.set_margin_top(6);
@@ -754,6 +772,10 @@ impl Store {
     /// answer arrives, which for a local read is the next time round the main loop.
     pub fn open_entry(&self, id: &str) {
         self.named.take();
+        if let Some(preset) = id.strip_prefix("bridge:") {
+            bridge::details(self, preset);
+            return;
+        }
         self.request_detail(id);
     }
 

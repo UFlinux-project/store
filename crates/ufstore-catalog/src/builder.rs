@@ -432,6 +432,7 @@ impl CatalogBuilder {
                         record.origin.as_str(),
                         "hylki"
                             | "mission-center"
+                            | "uflinux-bridge"
                             | "uflinux-files"
                             | "uflinux-hardinfo2"
                             | "uflinux-rds"

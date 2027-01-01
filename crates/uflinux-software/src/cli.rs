@@ -127,7 +127,7 @@ pub fn parse(arguments: &[String]) -> Invocation {
         && arguments.iter().any(|arg| {
             arg.starts_with("file:")
                 || std::path::Path::new(arg).extension().is_some_and(|ext| {
-                    ["apk", "flatpakref", "flatpak", "appimage"]
+                    ["apk", "flatpakref", "flatpak", "appimage", "exe"]
                         .iter()
                         .any(|suffix| ext.eq_ignore_ascii_case(suffix))
                 })
@@ -391,6 +391,10 @@ mod tests {
                 "Portable App.AppImage",
             ]
         );
+        assert!(matches!(
+            parse(&arguments(&["/tmp/Windows Setup.ExE"])),
+            Invocation::Files(_)
+        ));
         assert!(matches!(
             parse(&arguments(&["Portable App.AppImage"])),
             Invocation::Files(_)

@@ -104,6 +104,14 @@ impl Store {
             }
             self.toast(&crate::tr("Choose a local installation file."));
         };
+        if path
+            .extension()
+            .is_some_and(|ext| ext.eq_ignore_ascii_case("exe"))
+        {
+            self.reviewing_file.set(true);
+            self.bridge_request(vec!["--open-exe".into(), path]);
+            return;
+        }
         let scope = self.prefs.borrow().flatpak_scope;
         self.reviewing_file.set(true);
         let weak = self.weak.clone();
@@ -320,7 +328,7 @@ impl Store {
         }
     }
 
-    fn file_review_finished(self: &Rc<Self>) {
+    pub(super) fn file_review_finished(self: &Rc<Self>) {
         self.reviewing_file.set(false);
         self.review_next_file();
     }
