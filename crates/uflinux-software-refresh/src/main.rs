@@ -132,6 +132,45 @@ fn permission(preferences: &Preferences, unreadable: bool) -> Permission {
     }
 }
 
+// Only the one-shot worker changes its own placement. Respect foreign
+// hierarchies and keep working on systems without delegated CPU control.
+fn background_priority() {
+    use std::{fs, path::Path};
+    let placed = fs::read_to_string("/proc/self/cgroup")
+        .ok()
+        .and_then(|groups| {
+            let path = groups.lines().find_map(|line| line.strip_prefix("0::/"))?;
+            // SAFETY: getuid has no preconditions.
+            let uid = unsafe { libc::getuid() };
+            let prefix = format!("uflinux-{uid}-");
+            let (parent, rest) = match path.split_once('/')? {
+                (id, rest)
+                    if id
+                        .strip_prefix('c')
+                        .is_some_and(|n| n.parse::<u64>().is_ok()) =>
+                {
+                    (id, rest)
+                }
+                _ => ("", path),
+            };
+            let (session, _) = rest.split_once('/')?;
+            session.strip_prefix(&prefix)?.parse::<u32>().ok()?;
+            let dir = Path::new("/sys/fs/cgroup")
+                .join(parent)
+                .join(session)
+                .join("background");
+            fs::write(dir.join("cgroup.procs"), "0").ok()?;
+            dir.join("cpu.weight").exists().then_some(())
+        });
+    // SAFETY: scalar arguments only. Best-effort I/O class, priority 6.
+    unsafe {
+        if placed.is_none() {
+            libc::nice(5);
+        }
+        libc::syscall(libc::SYS_ioprio_set, 1, 0, (2 << 13) | 6);
+    }
+}
+
 fn main() -> ExitCode {
     gettextrs::setlocale(gettextrs::LocaleCategory::LcAll, "");
     let _ = gettextrs::bindtextdomain(
@@ -152,6 +191,9 @@ fn main() -> ExitCode {
         }
     };
 
+    if args.command == Command::Refresh && args.unattended {
+        background_priority();
+    }
     match run(&args) {
         Ok(problems) => {
             if problems {

@@ -1609,9 +1609,12 @@ impl Store {
                 let desktop = std::path::Path::new("/").join(path);
                 let app = gio::DesktopAppInfo::from_filename(&desktop)?;
                 let preferred = || -> Option<gio::DesktopAppInfo> {
-                    if !glib::user_config_dir()
-                        .join("uflinux/graphics.json")
-                        .is_file()
+                    let managed = std::env::var("UFLINUX_COMPOSITOR").as_deref() == Ok("mutter")
+                        && std::path::Path::new("/usr/libexec/uflinux-workload").is_file();
+                    if !managed
+                        && !glib::user_config_dir()
+                            .join("uflinux/graphics.json")
+                            .is_file()
                     {
                         return None;
                     }
