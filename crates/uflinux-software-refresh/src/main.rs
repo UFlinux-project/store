@@ -171,7 +171,11 @@ fn background_priority() {
     }
 }
 
+mod resolve;
 fn main() -> ExitCode {
+    if std::env::args_os().nth(1).as_deref() == Some(std::ffi::OsStr::new("resolve")) {
+        return resolve::run(std::env::args().skip(2).collect());
+    }
     gettextrs::setlocale(gettextrs::LocaleCategory::LcAll, "");
     let _ = gettextrs::bindtextdomain(
         "uflinux-software",

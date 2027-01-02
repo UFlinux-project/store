@@ -8,6 +8,8 @@ pub enum Invocation {
     Explore,
     Files(Vec<String>),
     RunAppImage(String),
+    BridgeOpen(String),
+    BridgePreset(String),
     /// One application's page, with the page's own button pressed once it is up when `install`
     /// says so. The install goes through the button and not through a second code path, so the
     /// scope preference and the source priority are the ones the person would have got by clicking.
@@ -35,6 +37,12 @@ impl Invocation {
     /// invocation and the fifth take the same road into the same window.
     pub fn uris(&self, program: &str) -> Vec<String> {
         let mut argv = vec![program.to_string()];
+        if let Self::BridgeOpen(file) = self {
+            argv.extend(["--bridge-open".into(), file.clone()]);
+        }
+        if let Self::BridgePreset(id) = self {
+            argv.extend(["--bridge-preset".into(), id.clone()]);
+        }
         if let Self::Files(files) = self {
             argv.extend(files.iter().cloned());
         }
@@ -77,12 +85,37 @@ pub fn version() -> String {
     format!("uflinux-software {}", env!("CARGO_PKG_VERSION"))
 }
 
+pub fn windows_file(path: &std::path::Path) -> bool {
+    path.extension()
+        .is_some_and(|s| s.eq_ignore_ascii_case("exe") || s.eq_ignore_ascii_case("msi"))
+}
+
 /// Reads `arguments`, which are the command line after its own name.
 pub fn parse(arguments: &[String]) -> Invocation {
     let Some(first) = arguments.first() else {
         return Invocation::Explore;
     };
     match first.as_str() {
+        "--bridge-preset" => {
+            return match arguments {
+                [_, id] if matches!(id.as_str(), "steam" | "epic-games") => {
+                    Invocation::BridgePreset(id.clone())
+                }
+                _ => Invocation::Reject(tr("Choose a supported Bridge preset.")),
+            };
+        }
+        "--bridge-open" => {
+            use gio::prelude::FileExt;
+            return match arguments {
+                [_, path]
+                    if std::path::Path::new(path).is_absolute()
+                        && windows_file(std::path::Path::new(path)) =>
+                {
+                    Invocation::BridgeOpen(gio::File::for_path(path).uri().to_string())
+                }
+                _ => Invocation::Reject(tr("Choose a local EXE or MSI file.")),
+            };
+        }
         "--run-appimage" => {
             return match arguments {
                 [_, id] if crate::appimage::valid_id(id) => Invocation::RunAppImage(id.clone()),
@@ -127,7 +160,7 @@ pub fn parse(arguments: &[String]) -> Invocation {
         && arguments.iter().any(|arg| {
             arg.starts_with("file:")
                 || std::path::Path::new(arg).extension().is_some_and(|ext| {
-                    ["apk", "flatpakref", "flatpak", "appimage", "exe"]
+                    ["apk", "flatpakref", "flatpak", "appimage", "exe", "msi"]
                         .iter()
                         .any(|suffix| ext.eq_ignore_ascii_case(suffix))
                 })
@@ -258,6 +291,38 @@ mod tests {
 
     fn arguments(arguments: &[&str]) -> Vec<String> {
         arguments.iter().map(|word| (*word).to_string()).collect()
+    }
+
+    #[test]
+    fn advisor_handoff() {
+        let path = "/tmp/-My Game №4.MSI";
+        let invocation = parse(&arguments(&["--bridge-open", path]));
+        let argv = invocation.uris("store");
+        assert_eq!(argv[1], "--bridge-open");
+        assert_eq!(
+            gio::File::for_uri(&argv[2]).path().unwrap(),
+            std::path::Path::new(path)
+        );
+        assert!(matches!(parse(&arguments(&[path])), Invocation::Files(_)));
+        for arg in [
+            "app.exe",
+            "/etc/passwd",
+            "/tmp/file.exe.zip",
+            "https://example.com/app.msi",
+        ] {
+            assert!(matches!(
+                parse(&arguments(&["--bridge-open", arg])),
+                Invocation::Reject(_)
+            ));
+        }
+        assert!(matches!(
+            parse(&arguments(&["--bridge-preset", "unknown"])),
+            Invocation::Reject(_)
+        ));
+        assert_eq!(
+            parse(&arguments(&["--bridge-preset", "epic-games"])),
+            Invocation::BridgePreset("epic-games".into())
+        );
     }
 
     fn named(id: &str) -> Invocation {

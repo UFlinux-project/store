@@ -103,8 +103,25 @@ impl Repositories {
             .title(crate::tr("Preferences"))
             .build();
         let settling = std::rc::Rc::new(std::cell::Cell::new(false));
-        let scope = scope_row(store, &settling);
+        let scope = scope_row(store.clone(), &settling);
         preferences.add(&scope);
+        if let Some(schema) = gio::SettingsSchemaSource::default()
+            .and_then(|s| s.lookup("org.uflinux.Bridge.Advisor", true))
+        {
+            let advisor = gio::Settings::new_full(&schema, None::<&gio::SettingsBackend>, None);
+            let reset = adw::ButtonRow::builder()
+                .title(crate::tr("Reset Windows App Suggestions"))
+                .start_icon_name("edit-undo-symbolic")
+                .build();
+            let weak = store.clone();
+            reset.connect_activated(move |_| {
+                advisor.reset("dismissed");
+                if let Some(store) = weak.upgrade() {
+                    store.toast(&crate::tr("Windows app suggestions restored."));
+                }
+            });
+            preferences.add(&reset);
+        }
         let login = adw::SwitchRow::builder()
             .title(crate::tr("Check for updates in the background"))
             .subtitle(crate::tr(

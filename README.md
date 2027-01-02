@@ -188,3 +188,9 @@ checked-in fixture tree.
 ## License
 
 GPL-3.0-only. See `LICENSE`.
+
+## Windows application suggestions
+
+Files and the desktop MIME handler open UFlinux App Advisor. It calls `/usr/libexec/uflinux-software-refresh resolve ID…` for a JSON array of matching apps in the local catalog. Each record contains the canonical ID, display name, installation status and desktop launcher. Missing or unreadable catalogs return an empty array. No refresh runs and the resolver receives only app IDs.
+
+Advisor opens a page with `--show ID`, a supported launcher with `--bridge-preset SLUG` or the Windows setup prompt with `--bridge-open PATH`. The last form avoids a second recommendation. For files opened directly in Store, Advisor runs with `--from-store` and returns status 20 to request Windows compatibility. Store keeps the selected path in its user session. Only the official Bridge package identifier and source go to the privileged installation service.

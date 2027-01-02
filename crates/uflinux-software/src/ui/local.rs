@@ -44,8 +44,8 @@ pub fn add_action(store: &Store) {
             .accept_label(crate::tr("Review"))
             .build();
         let packages = gtk::FileFilter::new();
-        packages.set_name(Some(&crate::tr("Alpine packages, Flatpaks and AppImages")));
-        for suffix in ["apk", "flatpakref", "flatpak", "appimage"] {
+        packages.set_name(Some(&crate::tr("Packages, AppImages and Windows programs")));
+        for suffix in ["apk", "flatpakref", "flatpak", "appimage", "exe", "msi"] {
             packages.add_suffix(suffix);
         }
         let filters = gio::ListStore::new::<gtk::FileFilter>();
@@ -83,7 +83,9 @@ impl Store {
                     ));
                 }
             } else {
-                self.file_queue.borrow_mut().push_back(file.clone());
+                self.file_queue
+                    .borrow_mut()
+                    .push_back((file.clone(), false));
             }
         }
         if let Some((id, also)) = components.split_first() {
@@ -96,20 +98,17 @@ impl Store {
         if self.reviewing_file.get() || !self.ready.get() {
             return;
         }
-        let path = loop {
+        let (path, advised) = loop {
             let next = self.file_queue.borrow_mut().pop_front();
-            let Some(file) = next else { return };
+            let Some((file, advised)) = next else { return };
             if let Some(path) = file.path() {
-                break path;
+                break (path, advised);
             }
             self.toast(&crate::tr("Choose a local installation file."));
         };
-        if path
-            .extension()
-            .is_some_and(|ext| ext.eq_ignore_ascii_case("exe"))
-        {
+        if crate::cli::windows_file(&path) {
             self.reviewing_file.set(true);
-            self.bridge_request(vec!["--open-exe".into(), path]);
+            self.review_windows(path, advised);
             return;
         }
         let scope = self.prefs.borrow().flatpak_scope;

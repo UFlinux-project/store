@@ -160,10 +160,39 @@ pub(super) fn details(store: &Store, id: &str) {
         dialog.present(Some(store.window()));
     });
 }
+const ADVISOR: &str = "/usr/bin/uflinux-bridge-advisor";
 impl Store {
+    pub(super) fn review_windows(self: &std::rc::Rc<Self>, path: PathBuf, advised: bool) {
+        if advised || !std::path::Path::new(ADVISOR).is_file() {
+            self.bridge_request(vec!["--open-windows".into(), path]);
+            return;
+        }
+        let weak = self.weak.clone();
+        glib::spawn_future_local(async move {
+            let file = path.clone();
+            let status = gio::spawn_blocking(move || {
+                Command::new(ADVISOR).arg("--from-store").arg(file).status()
+            })
+            .await;
+            let Some(store) = weak.upgrade() else { return };
+            match status {
+                Ok(Ok(s)) if s.code() == Some(20) => {
+                    store.bridge_request(vec!["--open-windows".into(), path]);
+                }
+                Ok(Ok(s)) if s.success() => store.file_review_finished(),
+                _ => {
+                    store.toast(&tr("App Advisor could not review this file."));
+                    store.file_review_finished();
+                }
+            }
+        });
+    }
+
     pub(super) fn bridge_request(&self, args: Vec<PathBuf>) {
         let weak = self.weak.clone();
-        let file = args.first().is_some_and(|s| s.as_os_str() == "--open-exe");
+        let file = args
+            .first()
+            .is_some_and(|s| s.as_os_str() == "--open-windows");
         let done = move |store: &Store| {
             if file && let Some(s) = store.weak.upgrade() {
                 s.file_review_finished();
@@ -235,7 +264,7 @@ mod tests {
         assert_eq!(presets("x86_64").len(), 1);
         assert_eq!(presets("x86_64")[0].id, "epic-games");
         for host in ["aarch64", "riscv64", "ppc64le"] {
-            assert_eq!(presets(host).len(), 2)
+            assert_eq!(presets(host).len(), 2);
         }
         assert!(presets("unknown").is_empty());
     }

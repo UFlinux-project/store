@@ -2854,7 +2854,6 @@ dependencies = [
  "gtk4",
  "libadwaita",
  "libc",
- "memmap2",
  "serde",
  "serde_json",
  "tempfile",
@@ -2917,6 +2916,8 @@ dependencies = [
 name = "ufstore-catalog"
 version = "0.1.0"
 dependencies = [
+ "libc",
+ "memmap2",
  "serde",
  "serde_json",
  "sha2",

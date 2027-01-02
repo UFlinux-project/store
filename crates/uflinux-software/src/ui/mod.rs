@@ -96,7 +96,7 @@ pub struct Store {
     detail_serial: Cell<u64>,
     settling_app: RefCell<Option<String>>,
     known_changes: RefCell<Vec<AppChange>>,
-    file_queue: RefCell<std::collections::VecDeque<gio::File>>,
+    file_queue: RefCell<std::collections::VecDeque<(gio::File, bool)>>,
     reviewing_file: Cell<bool>,
     stack: adw::ViewStack,
     explore: Explore,
@@ -2322,7 +2322,19 @@ pub fn run(argv: Vec<String>) -> ExitCode {
             app.activate();
         } else {
             let store = active_store(app).unwrap_or_else(|| open_window(app));
-            if references[0] == "--install" {
+            if references[0] == "--bridge-preset" {
+                if let Some(id) = references.get(1).and_then(|v| v.to_str()) {
+                    bridge::details(&store, id);
+                }
+            } else if references[0] == "--bridge-open" {
+                if let [_, file] = references {
+                    let file = command.create_file_for_arg(file);
+                    if file.path().as_deref().is_some_and(crate::cli::windows_file) {
+                        store.file_queue.borrow_mut().push_back((file, true));
+                        store.review_next_file();
+                    }
+                }
+            } else if references[0] == "--install" {
                 if let Some(id) = references.get(1).and_then(|id| id.to_str()) {
                     let also = references[2..]
                         .iter()

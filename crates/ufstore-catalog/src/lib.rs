@@ -22,6 +22,7 @@
 //! given the data, and it arranges it.
 
 pub mod aliases;
+pub mod backing;
 pub mod binary;
 pub mod builder;
 pub mod entry;
